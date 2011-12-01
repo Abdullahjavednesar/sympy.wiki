@@ -1,4 +1,4 @@
-#summary How to install SymPy
+
 
 ([ All downloads])
 

@@ -1,4 +1,4 @@
-#summary Introduction to concrete mathematics and term rewriting in SymPy
+
 
 = Concrete mathematics =
 

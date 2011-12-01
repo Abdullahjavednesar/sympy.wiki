@@ -1,4 +1,4 @@
-#summary How to run tests in parallel
+
 
 = Introduction =
 

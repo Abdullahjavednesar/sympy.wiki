@@ -1,5 +1,5 @@
-#summary Review of Øyvind Jensens GSOC 2010 project
-#labels GSoC
+
+
 
 = About Me =
 

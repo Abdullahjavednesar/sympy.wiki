@@ -1,4 +1,4 @@
-#summary Suggestions for further development of the plotting module
+
 
 Please see [PlottingFuture] for the central list of plotting goals.
 

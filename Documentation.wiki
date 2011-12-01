@@ -1,5 +1,5 @@
-#summary Documentation to sympy.
-#labels Featured
+
+
 
 = !SymPy documentation =
 
