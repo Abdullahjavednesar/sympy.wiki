@@ -244,7 +244,8 @@ This list should be included at the bottom of the release notes.  Mark anyone wh
 _Note, this relies on https://github.com/sympy/sympy/pull/748_
 
 A Mac OS X PackageMaker project file can be found under the `data/OS X Package` directory. It references the isympy shell, its man page, and the `sympy` subdirectory. To build a new Installer package, open the project file and hit 'Build'. The resulting file can be distributed for Macs running OS X version 10.5 "Leopard" and above.
-#How to make new 64-bit release of SymPy for Windows 
+
+##How to make new 64-bit release of SymPy for Windows 
 
 The Windows SymPy binary("sympy-0.7.1.win32.exe") doesn't work, when the user using 64-bit Python release.
 
