@@ -1,4 +1,4 @@
-#summary Documentation to the svn version of SymPy
+
 
 = Introduction =
 

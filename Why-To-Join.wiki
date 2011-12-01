@@ -1,4 +1,4 @@
-#summary Reasons to join SymPy development.
+
 
 = Introduction =
 

@@ -1,5 +1,5 @@
-#summary Compares implementation details of symbolic and sympy.
-#labels Phase-Design
+
+
 
 = Introduction =
 

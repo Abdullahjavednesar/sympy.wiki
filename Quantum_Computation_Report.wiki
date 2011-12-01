@@ -1,4 +1,4 @@
-#summary A short look at Addison Cugini's experience coding with Sympy for GSoC.
+
 
 = About Me =
 I am Addison Cugini, a physics major entering my fourth year of college at Cal Poly, San Luis Obispo. Beyond physics, I have an interest in computation and computer science.

@@ -1,4 +1,4 @@
-﻿#summary Simple "cookbook" how to hack on SymPy
+﻿
 
 --- Most of this page is now *obsoleted* by [http://docs.sympy.org/sympy-patches-tutorial.html SymPy Patches Tutorial] ---
 

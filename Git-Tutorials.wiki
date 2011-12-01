@@ -1,4 +1,4 @@
-#summary Video tutorials about git
+
 
 <wiki:toc max_depth="1" />
 

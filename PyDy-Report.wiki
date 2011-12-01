@@ -1,5 +1,5 @@
-#summary Review of the 2009 Summer of Code project.
-#labels PyDy,GSoC
+
+
 
 = About Me =
 My name is Dale Lukas Peterson ('Luke') and I am a Ph.D candidate in the Mechanical and Aerospace Engineering department at the University of California Davis.  My research emphasis is dynamical systems and control, with a special interest in bicycle dynamics and control.  

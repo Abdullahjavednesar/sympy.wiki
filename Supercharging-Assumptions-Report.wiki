@@ -1,6 +1,6 @@
-#summary Review of the 2010 Assumptions & Logic: Supercharging SymPy GSoC Project
-#labels GSoC
-#sidebar TableOfContents
+
+
+
 
 = About Me =
   My name is Christian Muise, and I am currently starting my fourth year of graduate school at the University of Toronto in the PhD program for Computer Science. My research focuses on Automated Planning and Satisfiability. I have a strong interest in various forms of logic, supported by a number of graduate courses and specific research projects.

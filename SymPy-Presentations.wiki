@@ -1,4 +1,4 @@
-#summary Presentations about SymPy
+
 
 On this page you can find presentations about !SymPy that were given at conferences.
 

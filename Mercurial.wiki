@@ -1,4 +1,4 @@
-#summary How to develop SymPy using Mercurial
+
 
 = Why Mercurial? =
 

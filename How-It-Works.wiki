@@ -1,4 +1,4 @@
-#summary This document describes the main ideas of how SymPy works.
+
 
 The internals of !SymPy has changed many times. The current state in the trunk is described in SymPySvn.
 

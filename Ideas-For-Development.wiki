@@ -1,4 +1,4 @@
-#summary Some ideas for future development/directions
+
 
 Here are some ideas where sympy could be effectively used. All of those are things that can be done in Maple/Mathematica, but it is much more convenient and easier to have it in Python.
 

@@ -1,5 +1,5 @@
-#summary Google Summer of Code
-#labels GSoC
+
+
 
 == 2007 ==
 

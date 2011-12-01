@@ -1,4 +1,4 @@
-#summary How-to on updating the mpmath install in SymPy.
+
 
 *Follow this guide to update the mpmath install in !SymPy whenever mpmath is updated.  If you discover any other things that belong here when updating, please edit the wiki and add them. *
 
