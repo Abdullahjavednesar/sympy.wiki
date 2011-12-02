@@ -1,4 +1,4 @@
-
+# old wiki Summer Of Code
 
 
 This page served for applying for 2007 GSoC. See [http://code.google.com/p/sympy/wiki/GSoC2007 GSoC2007] for uptodate information about !SymPy's involvement in 2007 GSoC.

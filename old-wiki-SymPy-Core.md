@@ -1,4 +1,4 @@
-
+# old wiki SymPy Core
 
 # Introduction
 

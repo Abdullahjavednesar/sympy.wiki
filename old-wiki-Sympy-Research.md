@@ -1,4 +1,4 @@
-
+# old wiki Sympy Research
 
 
 # Introduction

@@ -1,4 +1,4 @@
-
+# old wiki Pretty Printing
 
 
 This page is *obsoleted* by http://wiki.sympy.org/wiki/Pretty_Printing
