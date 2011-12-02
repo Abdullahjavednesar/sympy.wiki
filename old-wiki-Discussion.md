@@ -5,7 +5,7 @@ This page is obsolete and not accurate anymore. We do patch reviews now and all 
 
 Below is some old info:
 
-= Introduction =
+# Introduction
 
 This page contains arguments for and against some decisions made in sympy.
 
@@ -19,7 +19,7 @@ independent on when we call eval(). The user just wants sympy to work, he's
 not interested in such a low level stuff.
 
 
-= eval() =
+# eval()
 
 We used to call .eval() manually, but we switched to an automatic evaluation implemented using a metaclass, see the Documentation. This is much more elegant, it cleaned the source  code of the whole SymPy, so now not only the user doesn't need to know about the eval() at all, but even the developers don't have to think about it most of the time.
 
@@ -29,7 +29,7 @@ specified. I am rather skeptical, I don't want eval() to do any magic.
 my conclusion now i that `ln(a*b)` and exp(a+b) should be rewritten on
 expand(), but not on eval().
 
-= Series =
+# Series
 
 need to create a special class for series (probably a child of mul, which
 would only accept polynoms of one variable), which would implement
@@ -40,7 +40,7 @@ but try first without it, if it works.
 It seems to work somehow. Let's forget about it now. Let's thing it through when we really need it.
 
 
-= Caching =
+# Caching
 
 objects could remember a pointer to evaluated self. so that next time they
 just return the pointer. maybe also there could be a huge database (dict) of
@@ -48,7 +48,7 @@ hashes and evaluated objs. (memory intensive probably)
 
 The same with some methods in `limits.py` - they should cache results.
 
-= New features =
+# New features
 
   * factorisation
   * integration according to issac98.pdf
@@ -60,7 +60,7 @@ The same with some methods in `limits.py` - they should cache results.
   * complex numbers
 
 
-= References =
+# References
 
 See the issue tracker, where most of the discussions take part.
 

@@ -1,6 +1,6 @@
 
 
-= Introduction =
+# Introduction
 
 We are looking for new developers - so far there were more than 40 people who contributed patches, some of them are long term !SymPy developers. Are you using !SymPy? We are interested to hear from you - join our mailinglist and if you have some nice code, we would like to include it in !SymPy. See WhyToJoin for some reasons why you should join us. :)
 
@@ -14,7 +14,7 @@ When writing some code for !SymPy, please follow the guidelines in the [http://d
 So please subscribe to both the mailinglists and issues, to be in touch with the other developers. Submit enough patches and you will be given hg push access (but all code is reviewed anyway, see below). Start by going into the Issues and try to fix/implement something, or create a new issue for something you want to implement and then do it and send your patch to [http://groups.google.com/group/sympy-patches sympy-patches], or append it to the issue. We'll review it and commit it.
 
 
-= Rules =
+# Rules
 
 We have just two rules:
 
@@ -27,14 +27,14 @@ If you think some other test case should be modified, please discuss it on the m
 This also means, that any refactoring is easy to do, just make sure all the tests run. And because refactoring is easy, we are not afraid of making huge changes if we think the code will be more readable or simpler. If you want to find more about this kind of attitude, google the phrase "extreme programming".
 
 To execute tests before a commit, use:
-{{{
+```
 python setup.py test
-}}}
+```
 The result should look like the ExampleTestRun.
 
 Optionally, when debugging, you may want to only execute some particular tests using `py.test`, or only the doctests using `python setup.py test_doc`. But before each commit, test the whole package including docstrings. You may also use DistributedTesting, it's much faster.
 
-= How to work with git in !SymPy =
+# How to work with git in !SymPy
 
   * `git clone git://github.com/sympy/sympy.git` to get the !SymPy repository
   * do some modifications in your local copy (implement a new feature, fix a bug, add some new files using `git add` etc.)
@@ -47,7 +47,7 @@ Optionally, when debugging, you may want to only execute some particular tests u
 
 See GitTutorials for more information on working with git.
 
-= Lists =
+# Lists
 
 Besides the mailing list, there is a list where all issue changes are sent:
 

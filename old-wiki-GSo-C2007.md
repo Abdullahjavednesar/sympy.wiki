@@ -1,7 +1,7 @@
 
 
 
-= Introduction =
+# Introduction
 
 [http://code.google.com/p/sympy/ SymPy] has participated in GSoC 2007 under the umbrella of Python Software Foundation (PSF), the Space Telescope Science Institute (STScI) and Portland State University (PSU). Students were able to send their applications to any of those institutions and !SymPy got 11 applications in total, almost all of which were very high quality ([http://groups.google.com/group/sympy/browse_thread/thread/0b68a42be34923a4 details]). The student applications were competing with all the other at PSF, STScI and PSU. At the end, 5 best succeeded. You can find here who their mentor was, which organisation they were accepted to, their final reports and tutorials (documentation) to their projects. 
 
@@ -9,7 +9,7 @@ Besides their projects, they were able to form a nice team together with other !
 
 Overall, it was a huge success and we owe many thanks to Google and PSF, STScI and PSU for allowing all of this to happen. We will try to participate in GSoC 2008 as well. All relevant information will be announced on the front page, so just follow the news in there.
 
-= Details =
+# Details
 
 || *student* || *svn account* || *mentor* || *mentoring organisation* || *report* || *tutorial* ||
 || Robert Schwarz || lethargo || Fabian Seoane || PSF || PolynomialsReport || PolynomialsTutorial ||
@@ -18,7 +18,7 @@ Overall, it was a huge success and we owe many thanks to Google and PSF, STScI a
 || Chris Wu || Chris.Wu || Mike Haertel || PSU || LinAlgReport || LinearAlgebraTutorial ||
 || Jason Gedge || inferno1386 || Jim Jewett || PSF || GeometryReport || GeometryModule ||
 
-== Other information ==
+## Other information
 
 Students regularly updated their blogs about their progress, that are all aggregated at: http://planet.sympy.org/
 

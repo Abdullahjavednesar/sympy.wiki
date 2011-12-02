@@ -4,7 +4,7 @@
 You can watch the progress during the summer at http://planet.sympy.org/
 
 
-= Details =
+# Details
 
 || *student* || *mentor* || *mentoring organisation* || *blog* || *report* || *proposal* ||
 || Priit Laes  || Ondřej Čertík || PSF || http://plaes.org/blog/tags/sympy || || http://socghop.appspot.com/student_project/show/google/gsoc2009/python/t124024631607 || 
@@ -13,11 +13,11 @@ You can watch the progress during the summer at http://planet.sympy.org/
 || Fabian Pedregosa || Mateusz Paprocki || PSU || http://fseoane.net/blog/ || AssumptionsReport || http://socghop.appspot.com/student_project/show/google/gsoc2009/portland_state/t124024247737 ||
 || Dale Peterson || Ondřej Čertík || PSU || http://dlpeterson.com/blog/ || PyDyReport || http://socghop.appspot.com/student_project/show/google/gsoc2009/portland_state/t124024249684 ||
 
-= Old info =
+# Old info
 
 Older information follows:
 
-= Introduction =
+# Introduction
 
 
 [http://code.google.com/p/sympy/ SymPy] is going to participate, the same way as in 2007 (see [http://code.google.com/p/sympy/wiki/GSoC2007 GSoC2007]) and 2008 (see [http://code.google.com/p/sympy/wiki/GSoC2008 GSoC2008]).
@@ -30,13 +30,13 @@ We hope, that you will continue contributing to !SymPy even after the summer end
 
 We encourage you to read the GSoC 2007 and 2008 students reports (see the wiki link above) and feel free to ask them directly for their experience - either on the mailinglist, or privately.
 
-= Ideas list =
+# Ideas list
 
 On our public wiki: http://wiki.sympy.org/wiki/GSoC2009Ideas
 
 Feel free to discuss other ideas on our mailinglist.
 
-= How to apply =
+# How to apply
 
 On March 23 Google will open applications for students as described on the official [http://socghop.appspot.com/document/show/program/google/gsoc2009/timeline timeline], the deadline is April 3. If !SymPy is accepted as an organization, apply to it. Otherwise please apply directly to mentorship organizations, you can apply to anyone you want, in 2007 it was Python Software Foundation (PSF), Portland State University and the Space Telescope Science Institute that students were successful at, in 2008 it was PSF. The applications at each organization will be judged and the best ones will be selected (according to the number of slots that Google assigns to each organization).
 
@@ -44,7 +44,7 @@ Informally however, it's good to get involved with the !SymPy project before, so
 
 [http://wiki.sympy.org/wiki/Ond%C5%99ej_%C4%8Cert%C3%ADk Ondřej]'s note: if you want me to proof read your appliction (recommended:), send it to me before you send it to PSF or other orgs.
 
-= Links =
+# Links
 
 *GSoC2009 FAQ*: http://code.google.com/opensource/gsoc/2009/faqs.html
 

@@ -2,7 +2,7 @@
 
 Please see [PlottingFuture] for the central list of plotting goals.
 
-==Plot Interaction==
+## Plot Interaction
 
 It would be good if one could call at any time onto the plot object things like p.set_axis_visible(False), p.get_viewpoint() or p.save_image() or maybe in another syntax:
 p.set('axis_visible',True) and so on. *Properties are perfect for this, see my comment below ;-)*
@@ -34,10 +34,10 @@ Feel free to add other settings to this list!
 
 Many of them are already implemented, but it would be nice to have a consistent way of using the plot object.
 
-====Brian's Comment====
+#### Brian's Comment
 
 We should make a goal to encapsulate all user-accessible member variables with properties. For example:
-{{{
+```
 class PlotObject(object):
     ...
     def _set_visible(self, visible):
@@ -45,27 +45,27 @@ class PlotObject(object):
     def _get_visible(self):
         return self._visible
     visible = property(_get_visible, _set_visible)
-}}}
+```
 You can see some of these I've already done towards the bottom of plot_mode_base.py, but there are many that are only available directly. A sub-goal of this should be adding the underscore prefix to all member variables, and have the only legitimate access be through properties.
 
 I totally agree that these should be accessible from Plot.whatever and p`[`n`]`.whatever. Also I think we should keep a hierarchy, i.e. it should be p.axes.visible rather than p.axes_visible, etc.
 
-== Camera ==
+## Camera
 
 What will need a little work are the camera settings, because the camera is now not instantiated until the interactive window is opened.
 
-====Brian's Comment====
+#### Brian's Comment
 
 This is made slightly more complicated by the camera's reliance on OpenGL matrix calls (which need a GL context, in our case a pyglet window, to function). We could always replace this stuff with our own matrix transform maths, or store camera transformations a different way and apply them to the model matrix each frame when a context is available.
 
 *update:* another thing, you have to be careful of [http://en.wikipedia.org/wiki/Gimbal_lock gimbal lock], which results from the fact that euler rotations are performed on non-independent axes.
 
-====Basti Comment====
+#### Basti Comment
 
 A solution would be to have two camera objects. One that is accessible for the user through p.camera and where just the things are stored a user would like to set. When the window is initialized the render_camera would have to take the variables from the plot.camera and calculate whatever is necessary. But then we must be aware of data inconsistencies, because on one side the plot.camera can be changed through a running script and on the other side the render_camera will be changed interactively. We would have to implement a function called in the _main_loop_ that tells if something was changed and if so, resets the render_camera.
  
 
-==Image Capture Resolution Independence==
+## Image Capture Resolution Independence
 
 This really is not easy to achieve, if the image gets bigger then the screen, because I couldn't find a way to render in the offset. There are some ways described in the net, but as I see it there is always a big platform dependency.
 
@@ -73,11 +73,11 @@ I tried a little workaround with moving the window (of course invisible) over th
 
 Anyway it should be possible to render to two windows at the same time. This would allow the user to interactively choose his view and save an image in any size smaller than his desktop without having to close the interactive window.
 
-====Brian's Comment====
+#### Brian's Comment
 
 The reason I've avoided an offscreen rendering approach is that it requires the use of GL extensions, which (as you said) are mostly platform dependent. Some available options are discussed [http://www.mesa3d.org/brianp/sig97/offscrn.htm here].
 
-==Some other features that crossed my mind==
+## Some other features that crossed my mind
 
   * Rotating with keys doesn't feel natural to me. I would like a mode where the rotations are going around the axes of the ploted object, not around the screen axes. *I prefer the way it is, but it is actually really easy to do it the way you've described. How about CAPSLOCK toggle or asdw for "my way" and jkli for "your way"? Also, note that z,c and 1,3 currently provide the functionality you describe for the Z axis --Brian* _it seems very natural to me, once you realize, that it is like if you were walking in some 3D shooting game and instead of going around enemy, you saw the plot. :) --Ondrej_
 

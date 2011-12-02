@@ -7,34 +7,34 @@
 This serves as a quick cookbook. For detailed tutorial about Hg and !SymPy, see the [http://code.google.com/p/sympy/wiki/Mercurial Mercurial] wiki.
 
 
-= Download Hg =
+# Download Hg
 
-{{{
+```
 $ hg clone http://hg.sympy.org/sympy/
-}}}
+```
 
-= Hack =
+# Hack
 
 Implement new features, tests, bugfixes. Commit
-{{{
+```
 hg ci
-}}}
+```
 as many times as you want.
 
 Make sure your `~/.hgrc` contains your username and email, that goes into the patch:
-{{{
+```
 [ui]
 username = Ondrej Certik <ondrej@somewhere.com>
-}}}
+```
 
-= Publish your patches =
+# Publish your patches
 
 What has changed?
-{{{
+```
 hg out
-}}}
+```
 Create one (or a few) nice patches from all your commits (i.e. join some commits together to form logical chunks to be easier to review && apply):
-{{{
+```
 hg qimport -r tip
 hg qimport -r qparent
 hg qimport -r qparent
@@ -45,63 +45,63 @@ hg qpop
 hg qfold 1516
 hg qfold 1517
 ...
-}}}
+```
 edit the log message
-{{{
+```
 hg qrefresh -e
-}}}
+```
 Send it to list:
-{{{
+```
 hg email -o
-}}}
+```
 
-= Other =
+# Other
 
 Because empty files cannot be represented in standard patches, you need to use this
-{{{
+```
 [diff]
 git = true
-}}}
+```
 in your `~/.hgrc` to enable "git patches".
 
-== how to convert from MQ to regular changesets ==
+## how to convert from MQ to regular changesets
 
-{{{
+```
 hg qdelete -r qbase:qtip
-}}}
+```
 
-= Links =
+# Links
 
-== How to setup the email ==
+## How to setup the email
 
 Then you need to put this to your ~/.hgrc:
-{{{
+```
 [email]
 to = sympy-patches@googlegroups.com
 from = Ondrej Certik <your@email>
 method = /usr/sbin/sendmail
-}}}
+```
 more info here:
 http://code.google.com/p/sympy/issues/detail?id=451
 
-== How to apply patches directly from Mail Client ==
+## How to apply patches directly from Mail Client
 
 For Mutt, put something like the following into .muttrc:
-{{{
+```
 folder-hook =sympy-patches/ 'macro pager A "<pipe-entry>(umask 022; hg -R ~/src/sympy/sympy import -)<enter>"'
-}}}
+```
 
 Then, when you press 'A', a patch will be imported into sympy repository.
 
 
-== other ==
+## other
 
 http://selenic.com/pipermail/mercurial/2007-March/012580.html
 
-== Notes ==
+## Notes
 
 This was the conversation on #sympy. The documentation here should be improved according to:
-{{{
+```
 <kirr> Seems reasonable.
 <ondrej> and let the subclasses redefine the taylor term to provide a super fast series, if there is some better algorithm
 <ondrej> particular classes in I have inmind is exp and log
@@ -236,4 +236,4 @@ This was the conversation on #sympy. The documentation here should be improved a
 <ondrej> ok, enough talk, I am going to commit those patches and paste this conversation to a wiki
 <ondrej> and we'll clean it up later
 <kirr> Yes, perfection is the enemy of good.
-}}}
+```

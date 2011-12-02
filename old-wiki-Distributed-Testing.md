@@ -1,9 +1,9 @@
 
 
-= Introduction =
+# Introduction
 
 Create a file `conftest.py` in the sympy root directory:
-{{{
+```
 dist_hosts = [
         "localhost",
         "localhost",
@@ -11,17 +11,17 @@ dist_hosts = [
         "pc232",
         "pc232",
         ]
-}}}
+```
 with addresses of computers you would like to use for testing. You don't need to install anything on them (except python). Now run:
-{{{
+```
 py.test -d
-}}}
+```
 That's it. 
 
-= Result =
+# Result
 
 And the result will look like this for a successful run:
-{{{
+```
 ondra@fuji:~/sympy$ py.test -d
   Test started, hosts: localhost[0], localhost[1], localhost[2], pc232[0], pc232[1]  
 local top directory: /home/ondra/sympy
@@ -290,9 +290,9 @@ test_MrvCompareLeadTerm_simple_2
        pc232[0]: PASSED  ...cfun.tests.test_orthogonal_polynomials.py test_chebyshev
 
 ====================  247 test run in 16.25s (rsync: 1.66) =====================
-}}}
+```
 and like this for a failure:
-{{{
+```
 ondra@fuji:~/sympy$ py.test -d
   Test started, hosts: localhost[0], localhost[1], localhost[2], pc232[0], pc232[1]  
 local top directory: /home/ondra/sympy
@@ -575,4 +575,4 @@ E       assert Order(x)+Order(1) == Order(1)
 [/home/ondra/pytestcache-pc232/sympy/sympy/modules/series/tests/test_order.py:46]
 ________________________________________________________________________________
 ===============  247 test run, 1 failed in 14.58s (rsync: 1.62) ================
-}}}
+```

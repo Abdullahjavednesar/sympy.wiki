@@ -5,10 +5,10 @@
 
 See my [http://asmeurersympy.wordpress.com/ blog] for more details on my 2009 Google Summer of Code experiences.  Also, the blog post has some advice for anyone who may want to apply for GSoC in the future.
 
-=About Me=
+# About Me
 My name is Aaron Meurer, and I am a second year math and computer science major at New Mexico Tech in Socorro, New Mexico, USA.   
 
-=Introduction=
+# Introduction
 My project was to implement Ordinary Differential Equations solvers in sympy.  The final module that I completed is able to do the following:
 
   * Solve ODEs using the following methods (with `dsolve()`):
@@ -31,13 +31,13 @@ In addition, I also did work to do the following.
   * Expand hints for the expand() function.
   * Refactor powsimp() to be able to simplify only the exponent or only the base.
 
-=GSoC Review=
-== Beginning ==
+# GSoC Review
+## Beginning
 Let me start from the beginning.  Around late February to early March of this year, I discovered the existence of Google Summer of Code.  I knew that I wanted to do some kind of work this summer, preferably an internship, so it piqued my interest.  At that time, the mentoring organizations were still applying for GSoC 2009, so I could only look at the ones from 2008.  Most of them were either Linux things or Web things, neither of which I had any experience in or am I much interested in.  I took a free course in Python at my University the previous semester, and it was the programming language that I knew best at the time.  I had learned some Java in my first semester CS class (did I mention that this was my first year at college?), and I hated it, and I was still learning C for my second semester CS class.  So I looked at what the Python Foundation had to offer.  I am a double major in math and computer science, so I looked under the math/science heading.  That's when I saw SymPy.
 
 I should not that I have been ahead in Math.  It was my second semester, and I was taking Discrete Mathematics, Ordinary Differential Equations, Basic Concepts of Math, and Vector Analysis.  So I looked for project ideas on the SymPy page that related to what I knew.  The only one that I saw, other than core improvements, was to improve the ODE solving capabilities.  I got into contact with the community and looked at the source, finding that it was only capable of solving 1st order linear equations and some special cases of 2nd order linear homogeneous equations with constant coefficients.  I already at that point knew several methods from my ODE course, and I knew much of what I would learn.  
 
-==Application Period==
+## Application Period
 The most difficult part of the Google Summer of Code, in my opinion, is the application period.  For starters, you have to do it while you are still in classes, so you pretty much have to do it in your free time.  Also, if you have never applied for Google Summer of Code before, you do not really know what a good application should look like.  I have long had my application available on the <a href="http://wiki.sympy.org/wiki/User:Asmeurer/GSoC2009_Application">SymPy Wiki</a>, and I will reference it here a few times.  First off, it was recommended to me by some of the SymPy developers that I put as many potential things that I could do in the summer in my application as I though I could do.  I was still only about half way through my ODEs course when I wrote the application, but I had the syllabus so I knew the methods I would be learning at least by name.  So that is exactly what I did:  I packed my application with every possible thing that I knew we would be learning about in ODEs.  
 
 After I felt that I had a strong application, and Ondrej had proofread it for me, I submitted it.  There were actually two identical applications, one for the Python Software Foundation, and one for Portland State University.  This is because SymPy was not accepted as a mentoring organization directly, so they had to use those two foundations as proxies.  A requirement of acceptance is to submit a patch that passes review.  I decided to add a Bernoulli solver, because Bernoulli can be solved in the general case much like the 1st order linear ODE, which was already implemented.  
@@ -46,10 +46,10 @@ After I applied, there was an acceptance period.  I used that period to become a
 
 Also, it was important to learn git, SymPy's version control system.  The learning curve it pretty steep if you have never used version control system before, but once you can use it, it becomes a great tool at your disposal.  
 
-==Acceptance==
+## Acceptance
 After being accepted, I toned down my work with SymPy to work on finishing up my classes.  My classes finished a few weeks before the official start, so I used that period to get a jump start on my project.
 
-==The GSoC Period==
+## The GSoC Period
 For the start of the period, I followed my timeline.  I implemented 1st order ODEs with homogeneous coefficients and 1st order exact ODEs.  These were both pretty simple to do, as I expected.  
 
 The next thing I wanted to do was separable.  My goal at this point was to get every relevant exercise from my textbook to work with my solvers.  One of the exercises from my <a href="http://books.google.com.np/books?id=29utVed7QMIC&amp;lpg=PA24&amp;ots=uxLSUKt_3P&amp;hl=en&amp;pg=PA56#v=onepage&amp;q=&amp;f=false">book</a> (Pg. 56, No. 21) was `dy/dx=exp**(x + y)`.  I soon discovered that it was impossible for SymPy to separate `e**(x + y)` into `exp(x)*exp(y)`, because the second would be automatically combined in the core.  I also discovered that `expand()`, which should have been the function to split that, expanded using all possible methods indiscriminately.  Part of my `separatevars()` function that I was writing to separate variables in expressions would be to split things like `x + y*x` into `x*(1 + y)` and `2*x*y + x**2 + y**2` into `(x + y)**2`, but `expand()`
@@ -87,8 +87,8 @@ I spent the last couple of weeks writing up the necessary algorithms to setup th
 
 I finished off the summer by writing extensive documentation for all of my solvers and functions.  Hopefully someone who uses SymPy to solve ODEs can learn something about ODE solving methods as well as how to use the function I wrote when they read my documentation. 
 
-== Post-GSoC ==
+## Post-GSoC
 I plan on continuing development with SymPy now that the Google Summer of Code period is over.  SymPy is an amazing project, mixing Python and Computer Algebra, and I want to help it grow.  I may even apply again in a future year to implement some other thing in SymPy, or maybe apply as a mentor for SymPy to help someone else improve it.  
 
-== Commits ==
+## Commits
 All of my commits on [http://github.com/asmeurer/sympy/commits/odes-GSoC-2009 this branch] fell under the 2009 Google Summer of Code period (19b33d943e06a3b4ac9cdebb41901af853dc2224). 

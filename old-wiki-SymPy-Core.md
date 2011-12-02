@@ -1,14 +1,14 @@
 
 
-= Introduction =
+# Introduction
 
 As everytime with a fork, it's difficult to write "objective" wiki page about it, so for now, we just present opinions of individual people. All of them have write access to this wiki, so that they can change the wiki to reflect their opinions accurately (feel free to modify your opinion at any time - the point is not to show that someone is wrong, but to state our points clearly and maybe arrive at some consensus, also the full history is archived in the svn, so nothing is lost). People are sorted alphabetically.
 
-== Fredrik Johansson ==
+## Fredrik Johansson
 
 My opinion, like Pearu's, is that it would have been difficult to do the changes directly in sympy as it would break a lot of existing code, and effort would be spent getting that code to run instead of experimenting with the core.
 
-== Kirill Smelkov ==
+## Kirill Smelkov
 
 Yes, changing fundamental thing breaks a lot of code, but the changes (of course!) shall be targeted to improve the whole thing. Hence the need to bring it to the project. Yes, merging fundamental changes is a pain, but if the merge is kept in mind from the beginning, the pain can be lowered -- changes should be structured into smaller parts, and eventually, some of that smaller parts can be merged without breaking things too much, or at all.
 *If* there is a motivation for the merge, everything can be easier, but when no merge is planned -- it is a disaster.
@@ -42,7 +42,7 @@ From the now-old "new" core we learnt, that a "merge" was just a breakage, and n
 <kirr> separate issue tracker: just tag issues with say sympycore or something like that for easier search/etc...
 
 
-=== Resume ===
+### Resume
 
 [http://www.selenic.com/mercurial/wiki Mercurial] makes it easy to experiment in a branch.
 That is to incrementally develop patches on some topic until they are ready.
@@ -73,7 +73,7 @@ We also believe that having two incompatible symbolic manipulation libraries in 
 
 With our strategy, !SymPy will always work and also it will benefit from new fundamental improvements.
 
-== Pearu Peterson ==
+## Pearu Peterson
 
 What Fredrik said above is exactly why it is so difficult to fix
 fundamental issues in sympy. Also, I agree with Ondřej that the 
@@ -132,15 +132,15 @@ research will continue and one day we won't need to worry about changing
 the core of sympy but instead work on extending sympy with new concepts and algorithms.
 
 
-= Reactions =
+# Reactions
 
 Feel free to add any reactions you want to the above opinions. Feel free to change your opinion above at any time if you think it was not accurate - the point is to arrive at some consensus, or at least explain our motivations.
 
-== Fredrik Johansson ==
+## Fredrik Johansson
 
-== Kirill Smelkov ==
+## Kirill Smelkov
 
-== Ondřej Čertík ==
+## Ondřej Čertík
 
 _ The merge never included all of the features in the branch nor was all of the original functionality of sympy restored. This does not sound good and _
 
@@ -184,7 +184,7 @@ stopped working on it, then I created swiginac together with Ola, played with gi
 and wrote sympy, also I am quite involved in Sage.calculus. I also
 tried and studied all CAS systems in the links on the sympy's webpage.
 
-== Pearu Peterson ==
+## Pearu Peterson
 
 I am a bit disappointed that Ondřej feels that the merge was a mistake, I also spent
 lots of time on working on it, more than I planned initially but I don't have regrets.
@@ -203,11 +203,11 @@ easily resolved keeping in mind that they still share the same fundamental ideas
   * btw, sympycore does not use ordered_classes anymore.. The Basic class in sympycore has been simplified considerably.
 
 
-= IRC discussion =
+# IRC discussion
 
 We were also discussing about our plans on IRC:
 
-{{{
+```
 (04:21:13 PM) ondrej: hi pearu
 (04:23:25 PM) ondrej: just got home from mountains
 (04:30:01 PM) pearu: hi, nice to meet you here
@@ -358,7 +358,7 @@ We were also discussing about our plans on IRC:
 (05:41:34 PM) pearu: ok
 (05:42:37 PM) ondrej: let's put the discussion into the wiki?
 (05:42:38 PM) fredrik: my 2c is just that IS is never going to be faster than isinstance in the best case, and therefore i don't see a benefit with it
-}}}
+```
 
 See also a blogspot explaining the relation between sympycore and sympy and Sage:
 

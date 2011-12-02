@@ -12,13 +12,13 @@ An announcement will be sent to the sympy mailing list whenever mpmath is update
 
   * Use:
 
-{{{
+```
 python bin/adapt_paths.py > /tmp/x
 patch -p0 < /tmp/x
-}}}
+```
 to fix the import statements in the mpmath tests.  Remove any .orig files that `patch` creates (`find sympy/mpmath | grep orig`). Read the docstring of `adapt_paths.py` for more info.
 
-  * Run `./bin/strip_whitespace sympy/mpmath/ --recursive` to fix carriage returns in the mpmath source files.  {{{./bin/test sympy/utilities/tests/test_code_quality.py}}} will verify that everything is fixed here.
+  * Run `./bin/strip_whitespace sympy/mpmath/ --recursive` to fix carriage returns in the mpmath source files.  ```./bin/test sympy/utilities/tests/test_code_quality.py``` will verify that everything is fixed here.
 
   * Copy the Sphinx docs ~~from the `doc/source` directory of mpmath~~ _as of mpmath 0.16, the docs are a separate download_ to the `doc/src/modules/mpmath` directory of sympy.  Again, remember to delete the old docs first so that you don't end up keeping any deleted files.  Then do `cd doc; make html` and verify that the docs build correctly.  It might also be a good idea to run `make clean` here first to clear out any docs that might have already been built.  Open the built docs (in `_build`) in a web browser and make sure it looks correct.  Pay close attention to any Sphinx warnings or errors relating to mpmath when it builds.  As of mpmath 0.16, you will need to update the paths to some plots in the function docstrings, which are mostly in mpmath/function_docs.py, from `/plots` to `/modules/mpmath/plots`.  You should also fix any whitespace problems in the doc files.  The code quality test currently doesn't test those, but git will warn you about them when you try to commit.  
 

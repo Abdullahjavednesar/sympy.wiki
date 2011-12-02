@@ -1,6 +1,6 @@
 ﻿
 
-= Introduction =
+# Introduction
 
 This page documents the major changes made to !SymPy in each release and git (small bugfixes are not included here).
 
@@ -8,7 +8,7 @@ This page documents the major changes made to !SymPy in each release and git (sm
 We try to mimic http://kernelnewbies.org/LinuxChanges
 </wiki:comment>
 
-== git ==
+## git
 
 You can see all changes in the git repository here:
 
@@ -16,17 +16,17 @@ http://git.sympy.org/?p=sympy.git;a=summary
 
 Find the latest release tag and see what is new since then.
 
-== 0.7.1 ==
+## 0.7.1
 date: 29 July 2011
 
 You can see the release notes for this release at https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.1.
 
-== 0.7.0 ==
+## 0.7.0
 date: 28 June 2011
 
 You can see the release notes for this release at https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.0.
 
-== 0.6.7 ==
+## 0.6.7
 
 date: 17 March 2010
 
@@ -62,7 +62,7 @@ The following 5 people helped reviewing patches:
   * Ronan Lamy
   * Vinzent Steinberg
 
-== 0.6.6 ==
+## 0.6.6
 
 date: 20 December 2009
 
@@ -127,7 +127,7 @@ The following 10 people helped reviewing patches:
   * Ronan Lamy
   * Vinzent Steinberg
 
-== 0.6.5 ==
+## 0.6.5
 
 date: 17 July 2009
 
@@ -216,7 +216,7 @@ The following people submitted code for this release (sorted by number of patche
   *	Thomas Sidoti
   *	Vinay Kumar
 
-== 0.6.4 ==
+## 0.6.4
 
 date: 4 April 2009
 
@@ -264,7 +264,7 @@ The following people helped review patches:
   * Alan Bromborsky
   * Ondrej Certik
 
-== 0.6.3 ==
+## 0.6.3
 
 date: 19 November 2008
 
@@ -317,11 +317,11 @@ The following people helped review patches:
   * Brian Granger
   * Ondrej Certik
 
-== 0.6.2 ==
+## 0.6.2
 
 date: 17 August 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
   * !SymPy is now 50% faster on average (cache:on) and 130% (cache:off) compared to previous release.
   * adaptive and faster evalf() ([http://hg.sympy.org/sympy/rev/f2603e998194 commit 1], [http://hg.sympy.org/sympy/rev/16104562dc53 2], [http://hg.sympy.org/sympy/rev/77e7ddf1e3f4 3], [http://hg.sympy.org/sympy/rev/ee9372681a64 4], [http://hg.sympy.org/sympy/rev/e61438b324d3 5])
@@ -342,7 +342,7 @@ date: 17 August 2008
   * var('x,y,z') now works ([http://hg.sympy.org/sympy/rev/1030f3b48a9e commit])
   * many bug fixes
 
-===== changes that affected speed: =====
+##### changes that affected speed:
 
   * `((x+y+z)**50).expand()` is now 4.8x faster ([http://hg.sympy.org/sympy/rev/af4887673d3d commit 1], [http://hg.sympy.org/sympy/rev/a8b30539405e 2] + following changes which all summed up)
   * big assumptions cleanup and rewrite ([http://hg.sympy.org/sympy/rev/282cd00aaaa1 commit1], [http://hg.sympy.org/sympy/rev/a8301bbe56fc 2], [http://hg.sympy.org/sympy/rev/d455e5d19826 3], [http://hg.sympy.org/sympy/rev/27890fc7df0a 4], [http://hg.sympy.org/sympy/rev/913d34d179c5 5], [http://hg.sympy.org/sympy/rev/78f62e09c6b3 6], [http://hg.sympy.org/sympy/rev/2686e5b35812 7], [http://hg.sympy.org/sympy/rev/44046f890462 8], [http://hg.sympy.org/sympy/rev/2f6b3d5cc571 9], [http://hg.sympy.org/sympy/rev/a6ddc80bd679 10], [http://hg.sympy.org/sympy/rev/86fb85c10898 11], [http://hg.sympy.org/sympy/rev/27bf7b1fcf51 12], [http://hg.sympy.org/sympy/rev/3da1ce1a590d 13], [http://hg.sympy.org/sympy/rev/ac93092655ce 14], [http://hg.sympy.org/sympy/rev/7fd4ccbf8177 15], [http://hg.sympy.org/sympy/rev/07d1d690579c 16], [http://hg.sympy.org/sympy/rev/8a93cd729d4b 17], [http://hg.sympy.org/sympy/rev/ac803c9988d1 18], [http://hg.sympy.org/sympy/rev/7077bdb157ad 19], [http://hg.sympy.org/sympy/rev/960c13f64fbc 20], [http://hg.sympy.org/sympy/rev/65694f0c4930 21], [http://hg.sympy.org/sympy/rev/37e7c1592ee4 22], [http://hg.sympy.org/sympy/rev/929e567d9d59 23], [http://hg.sympy.org/sympy/rev/37f28f01a0a8 24], [http://hg.sympy.org/sympy/rev/f082b056f0ef 25])
@@ -350,7 +350,7 @@ date: 17 August 2008
   * we try not to let 'is_commutative' to go through (slow) assumptions path ([http://hg.sympy.org/sympy/rev/ee75a18ca7b2 commit 1], [http://hg.sympy.org/sympy/rev/de81757d7898 2])
   * Add/Mul were optimized (for some cases significantly) ([http://hg.sympy.org/sympy/rev/66657a9d94f4 commit 1], [http://hg.sympy.org/sympy/rev/3950c0a9c67f 2], [http://hg.sympy.org/sympy/rev/964fd3f4314d 3], [http://hg.sympy.org/sympy/rev/3b39ffb44b3a 4], [http://hg.sympy.org/sympy/rev/be61828f7a46 5], [http://hg.sympy.org/sympy/rev/8a31d8eebe32 6])
 
-===== general cleanup: =====
+##### general cleanup:
 
   * isympy and sympy.interactive code were merged ([http://hg.sympy.org/sympy/rev/d0d91349a007 commit])
   * multiple inheritance removed (!NoArithMeths, !NoRelMeths, !RelMeths, !ArithMeths are gone) ([http://hg.sympy.org/sympy/rev/06cad30fdaef commit 1], [http://hg.sympy.org/sympy/rev/aaf5c230783e 2], [http://hg.sympy.org/sympy/rev/79d490a601ab 3], [http://hg.sympy.org/sympy/rev/fa9012e14995 4], [http://hg.sympy.org/sympy/rev/05e95f08f3c5 5], [http://hg.sympy.org/sympy/rev/8744641b59a3 6])
@@ -380,11 +380,11 @@ The following people helped review patches:
   * Ondřej Čertík
   * Mateusz Paprocki
 
-== 0.6.1 ==
+## 0.6.1
 
 date: 22 July 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
   * almost all functions and constants can be converted to Sage ([http://hg.sympy.org/sympy/rev/414880e1c8be commit 1], [http://hg.sympy.org/sympy/rev/245efb21d82f 2])
   * univariate factorization algorithm was fixed ([http://hg.sympy.org/sympy/rev/1bf5f90b3a97 commit])
@@ -395,7 +395,7 @@ date: 22 July 2008
   * optional compiling of functions to machine code ([http://hg.sympy.org/sympy/rev/8af2d333319c commit])
   * msolve: solving of nonlinear equation systems using Newton's method ([http://hg.sympy.org/sympy/rev/c70e9302f0d4 commit])
 
-===== changes that affected speed: =====
+##### changes that affected speed:
 
   * `((x+y+z)**50).expand()` is now 3 times faster ([http://hg.sympy.org/sympy/rev/16cfc09420ee commit])
   * caching was removed from the Order class: 1.5x speedups in series tests ([http://hg.sympy.org/sympy/rev/c23f4a589832 commit 1], [http://hg.sympy.org/sympy/rev/aee6b586dbca 2], [http://hg.sympy.org/sympy/rev/e192c4e04e2e 3], [http://hg.sympy.org/sympy/rev/ff575d1e085b 4], [http://hg.sympy.org/sympy/rev/d09500d91a83 5])
@@ -419,11 +419,11 @@ The following people helped review patches:
   * Ondřej Čertík
   * Mateusz Paprocki
 
-== 0.6.0 ==
+## 0.6.0
 
 date: 7 July 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
  * all documentation wiki pages moved to [http://docs.sympy.org/ docs.sympy.org]
  * mpmath was integrated in !SymPy, numerics module removed
@@ -461,11 +461,11 @@ The following people helped review patches:
   * Sebastian Krämer
   * Ondřej Čertík
 
-== 0.5.15 ==
+## 0.5.15
 
 date: 24 May 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
   * all !SymPy functions support vector arguments, e.g. sin([1, 2, 3]) ([http://hg.sympy.org/sympy/rev/3cff481efa3b commit 1], [http://hg.sympy.org/sympy/rev/0b48760c55f9 2])
   * lambdify can now use numpy/math/mpmath ([http://hg.sympy.org/sympy/rev/e513289b6a6b 1], [http://hg.sympy.org/sympy/rev/99999069151e 2], [http://hg.sympy.org/sympy/rev/7b1100a86d25 3])
@@ -489,11 +489,11 @@ The following 8 people have contributed patches to this release:
   * Nimish Telang
   * Ondřej Čertík
 
-== 0.5.14 ==
+## 0.5.14
 
 date: 26 Apr 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
   * !SymPy is now 25% faster on average compared to the previous release (see below)
   * Documentation was improved a *lot* ([http://hg.sympy.org/sympy/rev/26d75a5b7dbc commit 1], [http://hg.sympy.org/sympy/rev/a0a01fc08c63 2], [http://hg.sympy.org/sympy/rev/526612998a02 3]). See http://docs.sympy.org/
@@ -510,7 +510,7 @@ date: 26 Apr 2008
   * .nseries() methods implemented (more robust/faster than .oseries) ([http://hg.sympy.org/sympy/rev/81f8e2c98500 commit 1], [http://hg.sympy.org/sympy/rev/a2eed9dc6a91 2])
   * multivariate Lambdas implemented ([http://hg.sympy.org/sympy/rev/0097b68ac3c5 commit 1])
   
-===== changes that affected speed: =====
+##### changes that affected speed:
 
   * `__eq__`/`__ne__`/`__nonzero__` returns True/False directly so dict lookups are not expensive anymore ([http://hg.sympy.org/sympy/rev/1f52bd36839c commit 1], [http://hg.sympy.org/sympy/rev/d9965888a005 2], [http://hg.sympy.org/sympy/rev/9e7131a4533b 3], [http://hg.sympy.org/sympy/rev/76542a035dd6 4], [http://hg.sympy.org/sympy/rev/92af27a9e8bd 5], [http://hg.sympy.org/sympy/rev/edcd763c6999 6])
   * `sum(x**i/i,i=1..400)` is now 4.8x faster ([http://hg.sympy.org/sympy/rev/9fa720169ed9 commit 1], [http://hg.sympy.org/sympy/rev/15fc2acb7231 2], [http://hg.sympy.org/sympy/rev/a602e5369326 3], [http://hg.sympy.org/sympy/rev/2e496abeb32b 4], [http://hg.sympy.org/sympy/rev/4962f6641827 5])
@@ -534,11 +534,11 @@ The following 15 people have contributed patches to this release:
     * Ondřej Čertík
     * Kirill Smelkov
 
-== 0.5.13 ==
+## 0.5.13
 
 date: 6 Mar 2008
 
-===== user-visible changes: =====
+##### user-visible changes:
 
   * !SymPy is now 2x faster in average compared to the previous release (see below)
   * `integrate()` can handle most of the basic integrals now ([http://hg.sympy.org/sympy/rev/045f9b4d28e1 commit])
@@ -561,7 +561,7 @@ date: 6 Mar 2008
 
 
 
-===== changes that affected speed: =====
+##### changes that affected speed:
 
   * first patches with 25% speedup ([http://hg.sympy.org/sympy/rev/5db289e227f9 commit 1], [http://hg.sympy.org/sympy/rev/b8a3f509123d 2], [http://hg.sympy.org/sympy/rev/2146efe6d6ed 3], [http://hg.sympy.org/sympy/rev/9ae600a3134f 4])
   * Basic.cos et. al. removed, use C.cos instead ([http://hg.sympy.org/sympy/rev/fa487034bbb1 commit 1], [http://hg.sympy.org/sympy/rev/add2007e2df6 2], [http://hg.sympy.org/sympy/rev/5393aaff17f0 3], [http://hg.sympy.org/sympy/rev/7b94988ea0fc 4])
@@ -579,7 +579,7 @@ date: 6 Mar 2008
   * unknown assumptions are now cached as well as known assumptions ([http://hg.sympy.org/sympy/rev/c54cd4b2c5aa commit])
 
 
-===== general cleanup: =====
+##### general cleanup:
 
   * !BasicMeths merged into Basic ([http://hg.sympy.org/sympy/rev/652651dc90e5 commit 1], [http://hg.sympy.org/sympy/rev/a95ff37e15a1 2], [http://hg.sympy.org/sympy/rev/5b77303888e2 3], [http://hg.sympy.org/sympy/rev/241e2f20a139 4], [http://hg.sympy.org/sympy/rev/31044aa38e49 5], [http://hg.sympy.org/sympy/rev/20a6ba547347 6], [http://hg.sympy.org/sympy/rev/f4630ac97369 7], [http://hg.sympy.org/sympy/rev/873665a234e3 8])
   * cache subsystem was cleaned up -- now it supports only immutable objects ([http://hg.sympy.org/sympy/rev/0a53991871e4 commit 1], [http://hg.sympy.org/sympy/rev/3fbb7fe833ba 2], [http://hg.sympy.org/sympy/rev/d42933e9bdeb 3], [http://hg.sympy.org/sympy/rev/aea7205bb832 4], [http://hg.sympy.org/sympy/rev/1e7b490b3a7b 5])
@@ -595,7 +595,7 @@ The following 8 people have contributed patches to this release:
     * Ondřej Čertík
     * Kirill Smelkov
 
-== 0.5.12 ==
+## 0.5.12
 
 date: 27 Jan 2008
 
@@ -632,7 +632,7 @@ The following 10 people have contributed patches to this release:
     * Ondřej Čertík
     * Kirill Smelkov
 
-== 0.5.11 ==
+## 0.5.11
 
 date: 07 Jan 2008
 
@@ -640,7 +640,7 @@ date: 07 Jan 2008
   * `var("k")` fixed ([http://hg.sympy.org/sympy/rev/6d226ac58d84 commit])
   * script for automatic testing of plotting in pure environment added ([http://hg.sympy.org/sympy/rev/79ff83053040 commit 1], [http://hg.sympy.org/sympy/rev/535bde464363 2])
 
-== 0.5.10 ==
+## 0.5.10
 
 date: 04 Jan 2008
 
@@ -659,7 +659,7 @@ date: 04 Jan 2008
   * known issues
     * 3D plotting doesn't work in this release if you install it using `./setup.py install`. It only works if you use it directly without installing. Fixed in 0.5.11.
 
-== 0.5.9 ==
+## 0.5.9
 
 date: 22 Dec 2007
 
@@ -668,7 +668,7 @@ date: 22 Dec 2007
   * Matrix printing improved ([http://hg.sympy.org/sympy/rev/9c2a2ccc5929 commit 1], [http://hg.sympy.org/sympy/rev/a603a56661ea 2], [http://hg.sympy.org/sympy/rev/506201f33afd 3], [http://hg.sympy.org/sympy/rev/f95b75a13dea 4])
   * Printing internals were documented ([http://hg.sympy.org/sympy/rev/5636b9da4297 commit])
 
-== 0.5.8 ==
+## 0.5.8
 
   * `_eval_apply()` was renamed to `canonize()`
   * Added `var` from [http://www.sagemath.org SAGE]
@@ -684,7 +684,7 @@ People who contributed to this release:
   * Ondřej Čertík
   * Kirill Smelkov
 
-== 0.5.7 ==
+## 0.5.7
 
   * `isympy` now uses 2D unicode PrettyPrinting by default
   * Convergence acceleration / extrapolation methods for series and sequences
@@ -697,7 +697,7 @@ People who contributed to this release:
   * Ondřej Čertík
   * Kirill Smelkov
 
-== 0.5.6 ==
+## 0.5.6
 
   * `_sage_()` methods implemented to convert any !SymPy expression to a SAGE expression.
   * `isympy` fixed so that it always tries the local unpacked sympy first (the one in the directory where `isympy` sits) and only then the system wide installation of sympy (Debian package for example)
@@ -705,7 +705,7 @@ People who contributed to this release:
   * known issues:
       * the series expansion fails for some more complex expressions (the same problem since !SymPy 0.5.0), see the relevant [http://code.google.com/p/sympy/issues/list?can=2&q=%22series+bug%22 issues].
 
-== 0.5.5 ==
+## 0.5.5
 
   * `sympy.abc` module for quickly importing predefined symbols
   * nice pretty printing when a unicode terminal is available
@@ -716,7 +716,7 @@ People who contributed to this release:
   * known issues:
       * the series expansion fails for some more complex expressions (the same problem since !SymPy 0.5.0), see the relevant [http://code.google.com/p/sympy/issues/list?can=2&q=%22series+bug%22 issues].
 
-== 0.5.4 ==
+## 0.5.4
 
   * `Log` and `ApplyLog` classes were simplified to `log`, as was in the 0.4.3 version (the same for all other classes, like `sin`, `cos`, etc.), for the current uptodate documentation see SymPySvn.
   * limits algorithm was fixed and it works very reliably (there are some bugs in the series facility though that make some limits fail), see this [http://groups.google.com/group/sympy/browse_thread/thread/98a044bd5ac537ca post] for more details
@@ -724,7 +724,7 @@ People who contributed to this release:
   * known issues:
       * the series expansion fails for some more complex expressions (the same problem since !SymPy 0.5.0), see this [http://groups.google.com/group/sympy/browse_thread/thread/98a044bd5ac537ca post] for more details
 
-== 0.5.3 ==
+## 0.5.3
 
   * faster `import sympy` statement
   * using the `integrate(3*t**2, (t,0,x))` syntax again (as was in the 0.4.3 version)
@@ -738,7 +738,7 @@ People who contributed to this release:
      * there are many problems in the limits module that needs to be refactored (see the  [http://code.google.com/p/sympy/issues/detail?id=298 issue 298]), but all tests pass correctly (fixed in 0.5.4)
      * the series expansion fails for some more complex expressions
 
-== 0.5.2 ==
+## 0.5.2
 
   * concrete mathematics module written
   * geometry module
@@ -749,14 +749,14 @@ People who contributed to this release:
      * `import sympy` is slow again (fixed in 0.5.3)
      * the series expansion fails for some more complex expressions
 
-== 0.5.1 ==
+## 0.5.1
 
   * importing sympy (`import sympy`) was made a lot faster (2.4s against 0.1s)
   * known issues: 
      * there are many problems in the limits module (needs to be refactored), but all tests pass correctly (fixed in 0.5.4)
      * the series expansion fails for some more complex expressions
 
-== 0.5.0 ==
+## 0.5.0
 
   * new core (from 10x to 100x speedup compared to 0.4.3)
   * multivariate functions
@@ -768,7 +768,7 @@ People who contributed to this release:
      * there are many problems in the limits module (needs to be refactored), but all tests pass correctly (fixed in 0.5.4)
      * the series expansion fails for some more complex expressions
 
-== 0.4.3 ==
+## 0.4.3
 
   * assumptions improved
   * plotting module uses pyglet (no more hangups) and more improvements
@@ -779,7 +779,7 @@ People who contributed to this release:
   * preliminary support for binary arithmetics
   * more special functions (zeta, incomplete gamma etc.) 
 
-== 0.4.2 ==
+## 0.4.2
 
   * augmented matrix manipulation including 2d slicing
   * general matrix inversion
@@ -790,11 +790,11 @@ People who contributed to this release:
   * geometry module enhanced
   * factorization ( `factor(x**6-1)` )
 
-== 0.4.1 ==
+## 0.4.1
 
   * added `sympy.modules.plotting.renderables` and `sympy.modules.plotting.scene` modules
 
-== 0.4.0 ==
+## 0.4.0
 
   * determinants
   * groebner bases (initial implementation). multivariate division, gcd
@@ -818,7 +818,7 @@ People who contributed to this release:
   * A table of integrals implemented
   * Basic equations solving, algebraic (solve) and differential (dsolve)
 
-== 0.3 ==
+## 0.3
 
   * symbolic matrices (normal operations like `+`, `*`, dirac and pauli matrices)
   * Pauli algebra implemented using the NCSymbol class
@@ -835,6 +835,6 @@ People who contributed to this release:
   * a lot of refactorings and small fixes (the c() was renamed to Basic.sympify())
   * debian package
 
-== 0.2 ==
+## 0.2
 
 This is the first release.

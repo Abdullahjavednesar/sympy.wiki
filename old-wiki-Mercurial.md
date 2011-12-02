@@ -1,6 +1,6 @@
 
 
-= Why Mercurial? =
+# Why Mercurial?
 
 Mercurial is much better than Subversion. With svn, one has to implement a new feature locally, then test it and then commit, but the quality of such a commit is much lower than with Mercurial (hg), that is distributed, which means everyone can commit locally and thus won't be afraid of losing his changes. One commits several times locally, looks at the changes, tests them, reverts them etc., until one is satisfied with the result. Only then "commits the svn way" (which is called pushing in Mercurial). 
 
@@ -16,21 +16,21 @@ and watch this video from the author of Mercurial:
 
 http://video.google.com/videoplay?docid=-7724296011317502612
 
-= Details =
+# Details
 
 Web:
 
 http://hg.sympy.org/sympy/
 
 Mercurial:
-{{{
+```
 $ hg clone http://hg.sympy.org/sympy/
-}}}
+```
 
-== usage ==
+## usage
 
 The same as with Subversion:
-{{{
+```
 $ cd sympy
 $ hg up
 0 files updated, 0 files merged, 0 files removed, 0 files unresolved
@@ -55,7 +55,7 @@ date:        Sat Oct 20 13:40:49 2007 +0200
 summary:     README was incredibly improved
 
 $
-}}}
+```
 
 The difference is that all of this happens locally and thus you can work offline (in the underground, in the plane, airport, bus, forrest, anywhere).
 
@@ -63,10 +63,10 @@ The difference is that all of this happens locally and thus you can work offline
 
 -------
 
-== how to commit the svn way ==
+## how to commit the svn way
 
 It's called pushing.
-{{{
+```
 $ hg out
 comparing with http://hg.sympy.org/sympy/
 searching for changes
@@ -80,15 +80,15 @@ $ hg push
 pushing to http://hg.sympy.org/sympy/
 searching for changes
 ssl required
-}}}
+```
 Accessing the repository over http is read only. Create for example a bundle:
-{{{
+```
 $ hg bundle /tmp/mysuper.patch
-}}}
+```
 and send it to Issues, or the mailinglist. We'll review it and either apply or help you improve it. You can also use the `hg email` when you configure it (see `hg help email`).
 
 Some long time active !SymPy developers have a write access using ssh, change "http://" to "ssh://hg@" like this:
-{{{
+```
 $ hg out ssh://hg@hg.sympy.org/sympy/
 comparing with ssh://hg@hg.sympy.org/sympy/
 searching for changes
@@ -105,19 +105,19 @@ remote: adding changesets
 remote: adding manifests
 remote: adding file changes
 remote: added 1 changesets with 1 changes to 1 files
-}}}
+```
 You can make this default by changing the `.hg/hgrc` from:
-{{{
+```
 [paths]
 default = http://hg.sympy.org/sympy/
-}}}
+```
 to:
-{{{
+```
 [paths]
 default = ssh://hg@hg.sympy.org/sympy/
-}}}
+```
 
-== Useful info ==
+## Useful info
 
  * [http://hgbook.red-bean.com/hgbookch12.html Mercurial Queues] extension can be of great  help while working on your patches.
  * when using ssh:// transport, it is convenient to use ssh-agent.

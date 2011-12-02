@@ -2,7 +2,7 @@
 
 This page shows the `curvilinear_coordinates.py` example, which demonstrates how to use sympy to calculate metric tensors (and other things like a laplace operator) in curvilinear coordinates.
 
-{{{
+```
 $ python examples/advanced/curvilinear_coordinates.py
 ________________________________________________________________________________
 Transformation: polar
@@ -271,4 +271,4 @@ n (ν)⋅sinh(μ) + 4⋅a ⋅cos (ν)⋅cosh (μ)⋅sin (ν)⋅sinh(μ) + 4⋅a 
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
    ⎞ ⎛   4    2        2       2        2         4    4        4         4     4       4   ⎞             
 (ν)⎠⋅⎝4⋅a ⋅cos (ν)⋅cosh (μ)⋅sin (ν)⋅sinh (μ) + 2⋅a ⋅cos (ν)⋅sinh (μ) + 2⋅a ⋅cosh (μ)⋅sin (ν)⎠             
-}}}
+```

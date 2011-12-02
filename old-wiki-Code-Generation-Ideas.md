@@ -1,4 +1,6 @@
-= Introduction =
+
+
+# Introduction
 
 This page is intended for sketches and design ideas related to the code generation features of Sympy which I (Øyvind) will improve during the GSOC 2010 project http://socghop.appspot.com/gsoc/student_project/show/google/gsoc2010/python/t127230762991 .  
 
@@ -6,19 +8,19 @@ Everyone should feel free to add comments, suggestions and corrections.
 
 I am thinking aloud here, so don't expect everything to be 100% clever.  On the contrary, expect that anything I write on this page can be substantially revised in the future, as my understanding evolves.  I will use this page as a working document and try to keep it up to date both with my current understanding of the issues and the actual implementation, so that in the end of the summer I can convert this page into documentation of the implemented code.  
 
-= Details =
+# Details
 
-== Examples ==
+## Examples
 
 A simple example of the functionality is a low-level implementation of a matrix vector product.  We may express the matrix-vector product as
 
-```python
+```
 y(i) = M(i,j)*x(j)                (implicit sum over repeated indices)
 ```
 
 The corresponding code should include the following loop:
 
-```python
+```
 y = 0
 do i=1, dim_1
   do j = 1, dim_2
@@ -26,16 +28,17 @@ do i=1, dim_1
   end do
 end do
 ```
+
 Here, dim_1 and dim_2 should be input arguments that must be supplied to the routine at runtime along with the arrays y, M and x.   The integers i,j are local variables.
 
-== Math interpretation step ==
+## Math interpretation step
 
 Before the code can be generated, it is necessary to have a clear idea of what the symbolic relation is supposed to express.  The math expression that implement a mathematical statement in code may not correspond directly with the hand written form, as exemplified by the matrix vector loop above.  Each element y(i) is calculated as a sum over j where the terms are added one at a time.   In order to implement the loop as above, `y(i)` must be added to the right hand side expression, `M(i,j)*x(j)` in an "interpretation step".
 
 I am unsure whether the interpretation step should be implemented in the Printers or in the codegen utility:  The modification of right hand side must go hand in hand with proper initialization of the result vector.  What is the correct initialization depends on whether it is identified as an InOutArgument or an OutputArgument, and currently this information is only available in codegen.  On the other hand, what the Printers are doing is of course interpreting math to code, so it would also naturally belong there.
 
 Alternatively, the loop can be implemented in a slightly different way:
-```python
+```
 do i=1, dim_1
   temp = 0
   do j = 1, dim_2
@@ -48,7 +51,7 @@ end do
 This has an advantage of simplicity and it does not require initialization of y, so it would no doubt belong in the Printers.  The disadvantage is that the loops must be ordered such that all left hand side indices are in the outer loops, and this may hinder loop optimizations.  For instance, the above loop is optimized for C where arrays are column-first, but cannot easily be optimized for Fortran row-first arrays.  That would require reordering indices of the array.
 
 
-== Code generation step ==
+## Code generation step
 
 Fortran and C code printers will be used
 
@@ -70,7 +73,7 @@ Scalar arguments are already implemented, but we need a mechanism to handle arra
 
   * We should have a way to to optimize loops over arrays.  Since Fortran and C  store arrays row-wise and column-wise, respectively, the loop order must be determined in the sub-classes of CodeGen.
 
-=== More about the Index class ===
+### More about the Index class
 
 Motivation:
 
@@ -82,19 +85,19 @@ The Index instances will store a label as well as upper and lower bounds of its 
 
 Index objects are not atomic since they contain other symbols, so it would not make sense to inherit from Symbol.
 
-== Code compilation step ==
+## Code compilation step
 
 The plan is to have a ~~singleton~~ compiler object that encapsulates system resources such as compilers and libraries (blas, lapack etc.) and creates compiled binaries with python bindings.  
 
 Luckily, we don't need to start from scratch, some options are
 
-=== compilers ===
-  # CCompiler from distutils
-  # scipy_distutils is extended to handle fortran compilation (used by f2py)
-  # fwrap has compilation functionality (also based on scipy_distutils?) 
+### compilers
+   1. CCompiler from distutils
+   1. scipy_distutils is extended to handle fortran compilation (used by f2py)
+   1. fwrap has compilation functionality (also based on scipy_distutils?) 
 
-=== python bindings ===
-  # Cython can create python bindings to C
-  # fwrap can create python bindings to Fortran
-  # swig can be used to make python bindings to C
-  # f2py can be used to make python bindings to Fortran
+### python bindings
+   1. Cython can create python bindings to C
+   1. fwrap can create python bindings to Fortran
+   1. swig can be used to make python bindings to C
+   1. f2py can be used to make python bindings to Fortran

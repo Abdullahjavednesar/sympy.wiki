@@ -1,7 +1,7 @@
 
 
 
-= Introduction =
+# Introduction
 
 This page collects documentation notes for the new trunk, which merged new core developed by Pearu with !SymPy. More information can be found in 
 [http://code.google.com/p/sympy/issues/detail?id=144 Issue 144]
@@ -10,7 +10,7 @@ Usage:
 
 simply checkout the trunk, most things should be working the same way as before.
 
-= Mathematical constants =
+# Mathematical constants
 
 The following mathematical constants are defined in `sympy`:
 
@@ -22,9 +22,9 @@ The following mathematical constants are defined in `sympy`:
 
 Use `.evalf()` method to get floating point approximation with the current precision `Basic.set_precision()`.
 
-== Examples ==
+## Examples
 
-{{{
+```
 >>> Basic.set_precision()
 28
 >>> pi.evalf(), E.evalf()
@@ -36,42 +36,42 @@ Use `.evalf()` method to get floating point approximation with the current preci
  2.718281828459045235360287471352662497757)
 >>> I,I**2,oo,nan
 (I, -1, oo, nan)
-}}}
+```
 
-= Assigning properties to symbols and expressions =
+# Assigning properties to symbols and expressions
 
-== Construction call ==
+## Construction call
 
   <symbolic class>(<constructor arguments>, property1=value1, property2, ..)
 
-== Method call ==
+## Method call
 
   `<expr>.assume(property1=value1, property2=value2, ..)`
 
-== Parameters ==
+## Parameters
 
   * `property1, ...` --- names of mathematical properties
   * `value1, ...` --- `True` or `False` or `None`
 
-== Details ==
+## Details
 
   * The following predefined mathematical propeties are supported (opposite properties are given in parenthesis):
 
-    # `positive` (`nonpositive`), `negative` (`nonnegative`) --- `expr` can have only positive or negative real values, respectively
-    # `complex` (`noncomplex`) --- `expr` has values from the set of complex numbers
-    # `real` (`nonreal`) --- `expr` has values from the set of real numbers
-    # `rational` (`irrational`) --- `expr` has values from the set of rational numbers
-    # `integer` (`noninteger`) --- `expr` has values from the set of integers
-    # `odd` (`even`) --- `expr` value is an odd integer
-    # `prime` (`composite`) --- `expr` value is a prime
-    # `zero` (`nonzero`) --- `expr` value is zero
-    # `bounded` (`unbounded`) --- `expr` absolute value is bounded
-    # `finite` (`infinitesimal`) --- `expr` value is nonzero and finite
-    # `commutative` (`noncimmutative`) --- `expr` value commutes with other values with respect to multiplication
-    # `homogeneous` (`inhomogeneous`) --- `expr` value is a homogeneous function with respect to its arguments
-    # `comparable` --- `expr` value can be compared with numbers (`expr.evalf()` returns `Number` object).
-    # `pi` is alias to `integer`, `positive` properties
-    # `nni` is alias to `integer`, 'nonnegative' properties
+     1. `positive` (`nonpositive`), `negative` (`nonnegative`) --- `expr` can have only positive or negative real values, respectively
+     1. `complex` (`noncomplex`) --- `expr` has values from the set of complex numbers
+     1. `real` (`nonreal`) --- `expr` has values from the set of real numbers
+     1. `rational` (`irrational`) --- `expr` has values from the set of rational numbers
+     1. `integer` (`noninteger`) --- `expr` has values from the set of integers
+     1. `odd` (`even`) --- `expr` value is an odd integer
+     1. `prime` (`composite`) --- `expr` value is a prime
+     1. `zero` (`nonzero`) --- `expr` value is zero
+     1. `bounded` (`unbounded`) --- `expr` absolute value is bounded
+     1. `finite` (`infinitesimal`) --- `expr` value is nonzero and finite
+     1. `commutative` (`noncimmutative`) --- `expr` value commutes with other values with respect to multiplication
+     1. `homogeneous` (`inhomogeneous`) --- `expr` value is a homogeneous function with respect to its arguments
+     1. `comparable` --- `expr` value can be compared with numbers (`expr.evalf()` returns `Number` object).
+     1. `pi` is alias to `integer`, `positive` properties
+     1. `nni` is alias to `integer`, 'nonnegative' properties
 
   * If property value is `False`, the opposite property is set. For example, setting `positive=False` is equivalent to `nonpositive=True`.
   * Assigned properties can be unset using property value `None`.
@@ -79,7 +79,7 @@ Use `.evalf()` method to get floating point approximation with the current preci
   * `expr` properties can be requested via `.is_property` attributes. If no information is known for a given property then `.is_property` attribute is `None`.
   * `expr` properties can be set using `property=value` keyword arguments in the corresponding class constructor.
 
-== Rules ==
+## Rules
 
 From a set of properties on can derive more properties. For example, if
 an expression has property `positive` then it follows that the expression
@@ -99,9 +99,9 @@ The following rules apply for derived properties:
   * if `x` sets _P_^1^ to `False` or `True` or `None`, then its opposite property `_P_^2^` is set to  `True` or `False` or `None`, respectively.
 
 
-== Examples ==
+## Examples
 
-{{{
+```
 >>> x = Symbol('x')
 >>> x.is_real
 >>> x.assume(positive=True)
@@ -120,26 +120,26 @@ True
 True
 >>> y.is_odd
 False
-}}}
+```
 
-= O – the domain of order terms (Landau symbols) =
+# O – the domain of order terms (Landau symbols)
 
   `O(f, x)` represents the Landau symbol _O(f, x -> 0)_.
 
-== Call ==
+## Call
 
   `O(f, x, y, ..)`
 
-== Parameters ==
+## Parameters
 
   * `f` --- an arithmetical expression representing a function in x, y, etc.
   * `x, y` --- variables, assumed to be infinitesimal and positive symbols
 
-== Return value ==
+## Return value
 
   an `O` or `Zero` instance.
 
-== Details ==
+## Details
 
  * According to the mathematical definition, for a function f with variables x,y, .., the  Landau symbol _g = O(f, x, y, ..)_ is a representative of a class of functions having the following property: there exists a constant M and a neighborhood of the limit point _(0, 0, ..)_ such that _|g| <= M|f|_ for all values _(x,y,..)_ in that neighborhood. Note that in general `O(f(x,y),x,y) + O(g(x,y),x,y)` is not the same as `O(f(x,y)+g(x,y), x,y)`.
 
@@ -157,9 +157,9 @@ False
 
  * Using `O` in the argument expression of a function leads to either Add or Order instance after applying the rule: _f(g(x) + O(h(x),x)) -> f(g(x)) + O(h(x) f'(g(x)), x)_ provided that _f'(g(x))_ is not zero.
 
-== Examples ==
+## Examples
 
-{{{
+```
 >>> from sympy.core import *
 >>> x,y=Symbol('x'), Symbol('y')
 >>> O(x,x),O(3*x,x),O(x+x**2),O(x+1/x),O(x+1/x+exp(2/x))
@@ -176,13 +176,13 @@ False
 exp(1 + x) + O(x ** 3, x)
 >>> cos(O(x))
 1 + O(x ** 2, x)
-}}}
+```
 
-= Functions =
+# Functions
 
 To define a new function in !SymPy, a three step process is needed. First of all we need to create _the_ function with its name, the number of arguments, default properties, series handling and, especially, evaluation procedure. As an example consider the following code:
 
-{{{
+```
 class Im(DefinedFunction):
     nofargs = 1
 
@@ -195,7 +195,7 @@ class Im(DefinedFunction):
             return S.NaN
         elif arg.is_real:
             return S.Zero
-}}}
+```
 
 This way new function called _Im_ has been defined (which stands here for the simplified version of an imaginary part function, which is implemented in `sympy/functions/elementary/complexes.py`). Later this function will be identified via this name in lower case form.
 
@@ -213,13 +213,13 @@ If you follow the above steps you will get a !SymPy compatible function. However
 
 It is important to notice that thte function defined is just an ordinary Python object so it is created with following syntax: `function_name()` with no arguments eg. `Im()`. One must not mix this with application of arguments to a function, which is done with calling an instance of defined function class ie. `Im()(x)` where `x` is a symbol. This way instance of `Apply` class is created which will handle 'runtime' properties of this function. Try in _isympy_ shell the following:
 
-{{{
+```
 >>> type(Basic.Log())
 <class 'sympy.core.defined_function.Log'>
 
 >>> type(Basic.Log()(x))
 <class 'sympy.core.defined_function.ApplyLog'>
-}}}
+```
 
 For usage simplicity `Basic` class provides `singleton` attribute, which is a mapping of simple names to instances of defined functions. For example you can write just `log` for the logarithm function rather than `Log()`. However notice that this is available only on run time and in library code you are obliged to use the _full_ form.
 
@@ -227,38 +227,38 @@ When you issue log(x) in _isympy_ shell or `Log()(x)` in library code, new insta
 
 Having only an instance of defined function class we are able to work with the function itself eg. we can compute function derivative. However the result might be interesting:
 
-{{{
+```
 >>> log.fdiff()
 lambda _x: 1 / _x
-}}}
+```
 
 or 
 
-{{{
+```
 >>> sin.fdiff()
 cos
-}}}
+```
 
 In the first example we got anonymous function (or just lambda for functional programmers). In the other we got another defined function. In both cases the result is unevaluated function (notice the `f` in front of `diff`). To compute the well known derivative we need function application rather than definition, eg.
 
-{{{
+```
 >>> log.fdiff()(x)
 1 / x
 
 >>> log(y).diff(y)
 1 / y
-}}}
+```
 
 or 
 
-{{{
+```
 >>> sin(2*x).diff(x)
 2*cos(x)
-}}}
+```
 
 By default instance of `Apply` is created. You can change this behavior by overriding this class and implementing new specific one. Going back to the very first example, we can define the following:
 
-{{{
+```
 class ApplyIm(Apply):
 
     def _eval_is_real(self):
@@ -266,7 +266,7 @@ class ApplyIm(Apply):
 
     def _eval_complex_expand(self):
         return self.func(self.args[0].as_real_imag()[1])
-}}}
+```
 
 When implementing such class we care about the _runtime_ behavior of our defined function. Previously we stated that `is_real=True`. However now we have to restate the same in `_eval` form.
 
@@ -278,7 +278,7 @@ The last step is to write tests for all functionalities you have implemented. Es
 
 Currently, there are all elementary functions implemented (exponential, trigonometric, hyperbolic and their inverses), complex components (real and imaginary parts, conjugate, argument and absolute value) and integer functions like floor and ceiling. All of these are located in `core/defined_functions.py`. There is also a preliminary support for some special functions ie. complete and incomplete gamma and zeta, and combinatorial functions, in _specfun_ module. In most cases symbolic evaluation is done, however improvements are needed to power series expansions (especially handling of singularities) and assumptions. 
 
-= Developers notes =
+# Developers notes
 
 Below some design decisions in the `sympy.core` are explained.
 
