@@ -1,5 +1,7 @@
 # old wiki Technical Tasks
 
+old wiki
+
 # Introduction
 
 This wiki describes how to work with setup.py. Help:

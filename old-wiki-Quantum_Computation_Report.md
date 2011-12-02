@@ -1,5 +1,7 @@
 # old wiki Quantum_Computation_Report
 
+old wiki
+
 # About Me
 I am Addison Cugini, a physics major entering my fourth year of college at Cal Poly, San Luis Obispo. Beyond physics, I have an interest in computation and computer science.
 

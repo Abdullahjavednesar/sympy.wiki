@@ -1,5 +1,7 @@
 # old wiki Why To Join
 
+old wiki
+
 # Introduction
 
 So you are playing with the idea to become a !SymPy developer, but are not yet convinced? Well, here are some arguments to consider.

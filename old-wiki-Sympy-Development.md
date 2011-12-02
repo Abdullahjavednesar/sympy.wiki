@@ -1,5 +1,7 @@
 # old wiki Sympy Development
 
+old wiki
+
 # Introduction
 
 We are looking for new developers - so far there were more than 40 people who contributed patches, some of them are long term !SymPy developers. Are you using !SymPy? We are interested to hear from you - join our mailinglist and if you have some nice code, we would like to include it in !SymPy. See WhyToJoin for some reasons why you should join us. :)

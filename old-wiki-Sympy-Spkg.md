@@ -1,5 +1,7 @@
 # old wiki Sympy Spkg
 
+old wiki
+
 # Download & setup Sage
 
 ```

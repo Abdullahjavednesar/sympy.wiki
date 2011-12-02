@@ -1,5 +1,6 @@
 # old wiki Sympy Versus Symbolic
 
+old wiki
 
 # Introduction
 
