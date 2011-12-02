@@ -1,5 +1,7 @@
 # old wiki TeXmac Interface
 
+old wiki
+
 # Introduction
 
 !SymPy can be used in !TeXmacs. To run a session just select `Insert/Session/SymPy` and `sympy]` prompt will show up to you. If you can't find !SymPy under `Insert/Session/` menu, then select `Insert/Session/Other` and type `sympy` and press return twice.
