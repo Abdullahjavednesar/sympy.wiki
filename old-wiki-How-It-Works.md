@@ -1,4 +1,4 @@
-
+# old wiki How It Works
 
 The internals of !SymPy has changed many times. The current state in the trunk is described in SymPySvn.
 

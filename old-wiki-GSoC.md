@@ -13,6 +13,6 @@
 
 [http://code.google.com/p/sympy/wiki/GSoC2009 GSoC2009]
 
-== 2010 == 
+## 2010 
 
 [http://code.google.com/p/sympy/wiki/GSoC2010 GSoC2010]

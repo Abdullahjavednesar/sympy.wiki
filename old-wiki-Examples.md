@@ -1,4 +1,4 @@
-
+# old wiki Examples
 
 
 *Note*: This document was superseded by [http://code.google.com/p/sympy/wiki/Tutorial Tutorial], that contains everything here plus much more.
