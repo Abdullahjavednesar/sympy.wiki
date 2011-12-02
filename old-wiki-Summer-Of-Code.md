@@ -9,7 +9,7 @@ See also [http://code.google.com/p/sympy/wiki/GHOP2007 GHOP2007-8].
 
 !SymPy is a symbolic manipulation package, written in pure Python. Its aim is to become a full featured CAS in Python, while keeping the code as simple as possible in order to be comprehensible and easily extensible. See http://code.google.com/p/sympy for more details.
 
-== Detailed ideas ==
+## Detailed ideas
 
   * Anything in Issues
   * symbolic integration. 
@@ -18,7 +18,7 @@ See also [http://code.google.com/p/sympy/wiki/GHOP2007 GHOP2007-8].
   * equations solving
   * objects with indices (tensors) 
 
-== Other ideas ==
+## Other ideas
 
 Could be found here:
 
@@ -26,7 +26,7 @@ http://code.google.com/p/sympy/wiki/Motivation
 
 Join the sympy mailinglist and tell us if you have any other ideas. If you choose any of the above, let us know as well, so we can ellaborate on the idea some more.
 
-== How to apply ==
+## How to apply
 
 *Deadline*: March 26th, 2007
 
