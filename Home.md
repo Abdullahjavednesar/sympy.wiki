@@ -15,7 +15,8 @@ Links
 `Planet SymPy (blogs) <http://planet.sympy.org>`_ |
 `Mailing list <http://groups.google.com/group/sympy>`_ |
 `Download current version <http://sympy.org/download.html>`_ |
-`Documentation <http://docs.sympy.org/dev/index.html>`_
+`Documentation <http://docs.sympy.org/dev/index.html>`_ |
+`Issues tracker <http://code.google.com/p/sympy/issues/list>`_
 
 
 What is SymPy?
