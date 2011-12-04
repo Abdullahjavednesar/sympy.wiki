@@ -86,13 +86,13 @@ This script takes a number of options and arguments and then passes them to
 $bin/test
 ```
 
-To run just the tests in ``sympy/core/basic.py`` file:
+To run just the tests for ``sympy/core/basic.py`` file:
 
 ```bash
 $bin/test test_basic
 ```
 
-Run all tests for *functions* module and tests in the
+Run all tests for *functions* module and tests for the
 ``sympy/core/tests/test_basic.py`` file:
         
 ```bash
@@ -105,6 +105,11 @@ Run all tests for *core* and *utilities* modules:
 $bin/test /core /utilities
 ```
 
+Run code quality tests:
+
+```bash
+$bin/test code_quality
+```
 
 ``python setup.py test``
 ------------------------
