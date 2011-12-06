@@ -137,6 +137,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 |-
 | hg qnew -f some.patch
 | ?
+|-
+| hg resolve -a -m
+| git add -u
 |}
 
 == Setup ==
