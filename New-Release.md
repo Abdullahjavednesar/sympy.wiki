@@ -247,10 +247,12 @@ A Mac OS X PackageMaker project file can be found under the `data/OS X Package` 
 
 ## Building package for MacPorts
 
+_Note, this relies on https://github.com/sympy/sympy/pull/830_
+
 `Portfile` can be found under the `data/Macports`. You have to:
 
 1. Bump version number in Portfile's version field
-2. Provide correct checksums of .tar.gz file (md5, sha1, rmd160) by running `md5 sympy-x.x.x.tar.gz`, `openssl sha1 sympy-x.x.x.tar.gz`, `openssl sympy-x.x.x3.tar.gz`
+2. Provide correct checksums of .tar.gz file (md5, sha1, rmd160). You can check them by running `md5 sympy-x.x.x.tar.gz`, `openssl sha1 sympy-x.x.x.tar.gz`, `openssl sympy-x.x.x3.tar.gz`
 3. Submit ticket to https://trac.macports.org/newticket
 
 ##How to make new 64-bit release of SymPy for Windows 
