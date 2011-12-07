@@ -245,6 +245,14 @@ _Note, this relies on https://github.com/sympy/sympy/pull/748_
 
 A Mac OS X PackageMaker project file can be found under the `data/OS X Package` directory. It references the isympy shell, its man page, and the `sympy` subdirectory. To build a new Installer package, open the project file and hit 'Build'. The resulting file can be distributed for Macs running OS X version 10.5 "Leopard" and above.
 
+## Building package for MacPorts
+
+`Portfile` can be found under the `data/Macports`. You have to:
+
+1. Bump version number in Portfile's version field
+2. Provide correct checksums of .tar.gz file (md5, sha1, rmd160) by running `md5 sympy-x.x.x.tar.gz`, `openssl sha1 sympy-x.x.x.tar.gz`, `openssl sympy-x.x.x3.tar.gz`
+3. Submit ticket to https://trac.macports.org/newticket
+
 ##How to make new 64-bit release of SymPy for Windows 
 
 The Windows SymPy binary("sympy-0.7.1.win32.exe") doesn't work, when the user using 64-bit Python release.
