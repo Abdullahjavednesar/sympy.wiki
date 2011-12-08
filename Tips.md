@@ -67,6 +67,26 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 - Decomposition of functions:
  To decompose a fraction into its components or partialize we use the apart () function
 
+- There is a class representing mathematical infinity in SymPy, called `oo`, you can use it wherever you want. Example: `oo > 99999`.
+
+- Want to calculate a limit? Limits in SymPy follow the syntax: `limit(function, variable, point)`, so to compute the limit of f(x) as x -> 0, you would use `limit(f, x, 0)`.
+
+- You can calculate the limit at infinity. Examples: `limit(x, x, oo)`, `limit(1/x, x, oo)`.
+
+- To get the square root of an expression use `sqrt()` function. For example: `sqrt(x**2)`, `sqrt(2)`.
+
+- There are `Min()` and `Max()` functions in Sympy, returning the minimum and the maximum value of a list of expressions correspondingly. For example: `Min(1,2)`.
+
+- To get the binomial coefficient - `C(n, k)`, use `binomial()` function. For example: `binomial(15, 8)`.
+
+- There is an implementation of factorial function over nonnegative integers in SymPy. Examples: `factorial(7)`, `factorial(n)`.
+
+- If you want to know the sign of an expression, call `sign()` function. It will return -1 for negative expressions, 1 for positive, and 0 for zero expressions. Example: `sign(x + y)`.
+
+- Use `solve()` to solve algebraic equations. We suppose all equations are equaled to 0, so solving `x**2 == 1` translates into: `solve(x**2 - 1, x)`.
+
+- `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()`.
+
 
 # Intermediate
 
