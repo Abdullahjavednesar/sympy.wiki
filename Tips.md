@@ -23,9 +23,9 @@ ex. `x=pi.evalf()` or `y=E.evalf()`
 
 - All symbolic things are implemented using subclasses of the Basic class.
 
-- obj.args will give the arguments of obj. This can be used to move through the expression tree, such as 'obj.args[0].args[2].args'.
+- obj.args will give the arguments of obj. This can be used to move through the expression tree, such as `obj.args[0].args[2].args`.
 
-- For any SymPy object, obj == obj.func(*obj.args) should hold.
+- For any SymPy object, `obj == obj.func(*obj.args)` should hold.
 
 - Some SymPy trig functions are named differently than their counterparts in other systems. In particular, SymPy inverse functions are asin, acos, and atan not arcsin/arccos/arctan.
 
@@ -81,7 +81,7 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Want to calculate a limit? Limits in SymPy follow the syntax: `limit(function, variable, point)`, so to compute the limit of f(x) as x -> 0, you would use `limit(f, x, 0)`.
 
-- To compute a one-sided limit, use 'limit(func, var, point, dir="+")', where dir="+"(default) calculates the limit from the right, and dir="-" from the left.
+- To compute a one-sided limit, use `limit(func, var, point, dir="+")`, where dir="+"(default) calculates the limit from the right, and dir="-" from the left.
 
 - You can calculate the limit at infinity. Examples: `limit(x, x, oo)`, `limit(1/x, x, oo)`.
 
@@ -97,7 +97,7 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Use `solve()` to solve algebraic equations. We suppose all equations are equaled to 0, so solving `x**2 == 1` translates into: `solve(x**2 - 1, x)`.
 
-- `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()` and 'I**2 = -1'.
+- `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()` and `I**2 = -1`.
 
 - You can use `print_gtk(expr)` function to print any expression to [Gtkmathview](http://helm.cs.unibo.it/mml-widget/), a GTK widget that displays MathML code. Example: `print_gtk(x**2+7)`. The [Gtkmathview](http://helm.cs.unibo.it/mml-widget/) program is required.
 
