@@ -87,6 +87,11 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()`.
 
+- You can use `print_gtk(expr)` function to print any expression to [Gtkmathview](http://helm.cs.unibo.it/mml-widget/), a GTK widget that displays MathML code. Example: `print_gtk(x**2+7)`. The [Gtkmathview](http://helm.cs.unibo.it/mml-widget/) program is required.
+
+- You can create normal distribution with mean value `mu` and standard deviation `sigma` with `Normal(mu, sigma)` function. Example: `N = Normal(0, 1)`.
+
+- To generate random numbers from the desired distribution you can use `random` method. For example, to generate random number in the interval from 5 to 15 you should call `N = Normal(10, 5)` and then `N.random()` functions.
 
 # Intermediate
 
