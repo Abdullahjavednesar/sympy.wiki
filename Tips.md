@@ -4,6 +4,8 @@
 
 - You can define many numbered symbols at once using the slice syntax of symbols. `symbols('a4:10')` will create symbols `a4` through `a9` and `symbols('a:3')` will give 3 symbols: `a0`, `a1`, `a2`.  You can also do `symbols('a:z')` to create the symbols `a`, `b`, ..., `z`.
 
+- SymPy runs under the Python Programming Language, so things may behave differently than in independent computer algebra systems like Maple or Mathematica.
+
 - I, E, S, N, C, O, or Q are special variables which already have values; It's best not to overwrite them.
 
 - SymPy, like Python, has no implied multiplication. I.e. `2x` would not work but `2*x` would.
@@ -16,6 +18,14 @@ ex. `x=pi.evalf()` or `y=E.evalf()`
 - The best method to test equality is to use the simplify function to check whether the difference of two expressions is `0`. For example, to check the equality of `(x-1)**2` and `x**2 - 2*x + 1`, print `simplify((x-1) ** 2 - (x**2 - 2*x + 1))` and see if it equals `0`.
 
 - `=` is used to assign values to variables; `==` checks for equality. More info can found at the Documentation Tutorial [here](http://docs.sympy.org/0.7.1/gotchas.html#equals-signs).
+
+- The equality operator (==) tests whether expressions have identical form, not if they are mathematically equivalent.
+
+- All symbolic things are implemented using subclasses of the Basic class.
+
+- obj.args will give the arguments of obj. This can be used to move through the expression tree, such as 'obj.args[0].args[2].args'.
+
+- For any SymPy object, obj == obj.func(*obj.args) should hold.
 
 - Some SymPy trig functions are named differently than their counterparts in other systems. In particular, SymPy inverse functions are asin, acos, and atan not arcsin/arccos/arctan.
 
@@ -71,6 +81,8 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Want to calculate a limit? Limits in SymPy follow the syntax: `limit(function, variable, point)`, so to compute the limit of f(x) as x -> 0, you would use `limit(f, x, 0)`.
 
+- To compute a one-sided limit, use 'limit(func, var, point, dir="+")', where dir="+"(default) calculates the limit from the right, and dir="-" from the left.
+
 - You can calculate the limit at infinity. Examples: `limit(x, x, oo)`, `limit(1/x, x, oo)`.
 
 - To get the square root of an expression use `sqrt()` function. For example: `sqrt(x**2)`, `sqrt(2)`.
@@ -85,7 +97,7 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Use `solve()` to solve algebraic equations. We suppose all equations are equaled to 0, so solving `x**2 == 1` translates into: `solve(x**2 - 1, x)`.
 
-- `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()`.
+- `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()` and 'I**2 = -1'.
 
 - You can use `print_gtk(expr)` function to print any expression to [Gtkmathview](http://helm.cs.unibo.it/mml-widget/), a GTK widget that displays MathML code. Example: `print_gtk(x**2+7)`. The [Gtkmathview](http://helm.cs.unibo.it/mml-widget/) program is required.
 
@@ -118,6 +130,15 @@ x**20 + 20*x**19 + 190*x**18 + 1140*x**17 +\\
 ```
 
 - If you have some functions in an expression that you don't want, you can get rid of them by using `expr.replace(function, Id)`.  This will replace all instances of the function `function`, with `Id`, which is just the identity function.  For example, if your expression is `sin(Abs(x)) + cos(Abs(x))`, and you don't want the absolute values, you can do `expr.replace(Abs, Id)` to get rid of them.  This gives `sin(x) + cos(x)`. (Notice that you have to use SymPy's `Abs`, and not the Python built-in `abs` function.)
+
+- To get a list of all the symbols in an expression, use .atoms(Symbol)
+```py
+    >>> from sympy.abc import x, y, z
+    >>> e = y - z*atan(x**3)
+
+    >>> e.atoms(Symbol)
+    set([x, y, z])
+```
 
 - When defining a variable in terms of a symbol with an assignment (=) sign, the assigned variable will not change even if the variable containing the symbol does. When you type `x = Symbol('x')`, `y = x`, and `x = 25`, printing `y` will still give `x`, not `25`.
 
