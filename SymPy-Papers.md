@@ -1,30 +1,34 @@
 Here is an incomplete list of papers and presentations that mention SymPy.  If you know of one that is not here, please add it.  See also [Google Scholar](http://scholar.google.com/scholar?q=sympy&hl=en&btnG=Search&as_sdt=1%2C32&as_sdtp=on).  There is a relevant [issue](http://code.google.com/p/sympy/issues/detail?id=2800) in the issue tracker.  There are some TODOs for this page there.
 
-- [General Symbolic Quantum Mechanics for SymPy](http://meetings.aps.org/Meeting/CAL10/Event/135895) - Matt Curry, Addison Cugini, and Brian Granger
+**Papers which use SymPy:**
 
-- [Quantum Mechanics, Quantum Computation, and the Density Operator in SymPy](http://digitalcommons.calpoly.edu/physsp/38/) - Addison Cugini
+- 2010, [General Symbolic Quantum Mechanics for SymPy](http://meetings.aps.org/Meeting/CAL10/Event/135895) - Matt Curry, Addison Cugini, and Brian Granger
 
-- [Python for Scientists and Engineers](http://www.computer.org/csdl/mags/cs/2011/02/mcs2011020009.html) - K. Millman and Michael Aivazis
+- 2011, [Quantum Mechanics, Quantum Computation, and the Density Operator in SymPy](http://digitalcommons.calpoly.edu/physsp/38/) - Addison Cugini
 
-- [From Equation to Code: Automated Scientific Computing](http://andy.terrel.us/Professional/papers_and_talks/Terrel2011.pdf) - Andy Terrel
+- 2011, [From Equation to Code: Automated Scientific Computing](http://andy.terrel.us/Professional/papers_and_talks/Terrel2011.pdf) - Andy Terrel
 
-- [Python and Coding Theory ](http://www.usna.edu/Users/math/wdj/teach/sm450/sm450_python-notes3.pdf) - David Joyner
+- 2010, [Code Generation: A Strategy for Neural Network Simulators](http://www.springerlink.com/content/12614h7817602680/) - Dan Goodman
 
-- [Cython: The Best of Both Worlds](http://sage.math.washington.edu/tmp/stein-cise-comments-may22.pdf#page=29) - Stefan Behnel, Rob Bradshaw, and Craig Citro
+- 2011, [Building a Framework for Predictive Science](http://www.cacr.caltech.edu/~mmckerns/McKerns2011_proc_10th_scipy_conf.pdf) - Michael McKerns, Leif Strand, Tim Sullivan, Alta Fang, and Michael Aivazis
 
-- [Multiprocess System for Virtual Instruments in Python](http://conference.scipy.org/proceedings/SciPy2009/paper_12/full_text.pdf) - Brian D'Urso
+**Papers which mention SymPy:**
 
-- [Python: An Ecosystem for Scientific Computing](http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?arnumber=5582063) - F. Perez, B.E. Granger, and J.D. Hunter
+- 2011, [Python for Scientists and Engineers](http://www.computer.org/csdl/mags/cs/2011/02/mcs2011020009.html) - K. Millman and Michael Aivazis
 
-- [Code Generation: A Strategy for Neural Network Simulators](http://www.springerlink.com/content/12614h7817602680/) - Dan Goodman
+- 2010, [Python and Coding Theory ](http://www.usna.edu/Users/math/wdj/teach/sm450/sm450_python-notes3.pdf) - David Joyner
 
-- [Combining FCA Software and Sage](http://researchrepository.napier.ac.uk/3939/1/cla10.pdf) - Uta Priss
+- 2011, [Symbolic and Numerical Calculus Using Sage](http://sage.math.washington.edu/tmp/stein-cise-comments-may22.pdf#page=29) - Ondřej Certík, Fredrik Johansson, William Stein and Burcin Erocal
 
-- [Bode Plots in Maxima Computer Algebra Systems](http://www.kirp.chtf.stuba.sk/pc11/data/papers/075.pdf) - D. Gajdošík and K. Žáková
+- 2009, [Multiprocess System for Virtual Instruments in Python](http://conference.scipy.org/proceedings/SciPy2009/paper_12/full_text.pdf) - Brian D'Urso
 
-- [Can We Create an Open-Source CAS?](http://wstein.org/talks/2008-issac/abstract/ist08-stein.pdf) - Willian Stein
+- 2011, [Python: An Ecosystem for Scientific Computing](http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?arnumber=5582063) - F. Perez, B.E. Granger, and J.D. Hunter
 
-- [Building a Framework for Predictive Science](http://www.cacr.caltech.edu/~mmckerns/McKerns2011_proc_10th_scipy_conf.pdf) - Michael McKerns, Leif Strand, Tim Sullivan, Alta Fang, and Michael Aivazis
+- 2010, [Combining FCA Software and Sage](http://researchrepository.napier.ac.uk/3939/1/cla10.pdf) - Uta Priss
+
+- 2011, [Bode Plots in Maxima Computer Algebra Systems](http://www.kirp.chtf.stuba.sk/pc11/data/papers/075.pdf) - D. Gajdošík and K. Žáková
+
+- 2008, [Can We Create an Open-Source CAS?](http://wstein.org/talks/2008-issac/abstract/ist08-stein.pdf) - Willian Stein
 
 
 **Below is a list of presentations about SymPy that were given at conferences:**
