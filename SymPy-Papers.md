@@ -2,15 +2,19 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 
 **Papers which use SymPy:**
 
-- 2010, [General Symbolic Quantum Mechanics for SymPy](http://meetings.aps.org/Meeting/CAL10/Event/135895) - Matt Curry, Addison Cugini, and Brian Granger
+- 2011, [Symbolic Quantum Circuit Simplication in SymPy](http://digitalcommons.calpoly.edu/physsp/39/) - Matthew Curry
 
 - 2011, [Quantum Mechanics, Quantum Computation, and the Density Operator in SymPy](http://digitalcommons.calpoly.edu/physsp/38/) - Addison Cugini
 
 - 2011, [From Equation to Code: Automated Scientific Computing](http://andy.terrel.us/Professional/papers_and_talks/Terrel2011.pdf) - Andy Terrel
 
+- 2011, [Building a Framework for Predictive Science](http://www.cacr.caltech.edu/~mmckerns/McKerns2011_proc_10th_scipy_conf.pdf) - Michael McKerns, Leif Strand, Tim Sullivan, Alta Fang, and Michael Aivazis
+
 - 2010, [Code Generation: A Strategy for Neural Network Simulators](http://www.springerlink.com/content/12614h7817602680/) - Dan Goodman
 
-- 2011, [Building a Framework for Predictive Science](http://www.cacr.caltech.edu/~mmckerns/McKerns2011_proc_10th_scipy_conf.pdf) - Michael McKerns, Leif Strand, Tim Sullivan, Alta Fang, and Michael Aivazis
+- 2010, [General Symbolic Quantum Mechanics for SymPy](http://meetings.aps.org/Meeting/CAL10/Event/135895) - Matt Curry, Addison Cugini, and Brian Granger
+
+- 2010, [Design and Implementation Issues of a Computer Algebra System in an Interpreted, Dynamically Typed Programming Language](http://mattpap.github.com/masters-thesis/html/index.html) - Mateusz Paprocki
 
 **Papers which mention SymPy:**
 
