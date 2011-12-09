@@ -6,7 +6,7 @@
 
 - SymPy runs under the Python Programming Language, so things may behave differently than in independent computer algebra systems like Maple or Mathematica.
 
-- I, E, S, N, C, O, or Q are special variables which already have values; It's best not to overwrite them.
+- C, O, S, I, N, E, and Q are special variables which already have meanings; it's best not to overwrite them. For example, I and E stand for the imaginary unit and Euler's number, respectively.
 
 - SymPy, like Python, has no implied multiplication. I.e. `2x` would not work but `2*x` would.
 
@@ -15,7 +15,7 @@
 - You can store special values in normal variables. so that you don't have to add ".evalf()" when you use the value.
 ex. `x=pi.evalf()` or `y=E.evalf()`
 
-- The best method to test equality is to use the simplify function to check whether the difference of two expressions is `0`. For example, to check the equality of `(x-1)**2` and `x**2 - 2*x + 1`, print `simplify((x-1) ** 2 - (x**2 - 2*x + 1))` and see if it equals `0`.
+- The best method to test equality is to use the simplify function to check whether the difference of two expressions is `0`. For example, to check the equality of `(x-1)**2` and `x**2 - 2*x + 1`, print `simplify((x-1) ** 2 - (x**2 - 2*x + 1))` and see if it equals `0`. If you suspect that an expression really does equal zero but simplify can't demonstrate it, try confirm your answer with `expr.equals(0)`; this will answer False if expr is not (and cannot be) zero and None if it can't decide.
 
 - `=` is used to assign values to variables; the equality operator (==) tests whether expressions have identical form, not if they are mathematically equivalent.
 
@@ -42,7 +42,7 @@ TypeError: 'tuple' object does not support item assignment
 ```
 The last difference is that if you want a tuple with only only one element, you must put a comma after the element, e.x. `x = (1,)`.
 
-- The `Dummy()` command can be used to take place of an undetermined variable that cannot be equal to anything else. `Dummy('x') == Symbol('x')` and `Dummy('x') == Dummy('x')` would both return false because each Dummy symbol is unique.
+- The `Dummy()` command can be used to take place of an undetermined variable that cannot be equal to anything else. `Dummy('x') == Symbol('x')` and `Dummy('x') == Dummy('x')` would both return False because each Dummy symbol is unique.
 
 - If you need help, the quickest resource is using the built in help tool by entering `help(functionname)`. For example, if you need to find out what `sin(x)` does, type `help(sin)`, or alternatively, `sin?` if you are using IPython.
 
@@ -67,7 +67,16 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Want to have SymPy print out numeric results? Use `expr.evalf()` or `N(expr)`.  For example, `N(pi)` will return `3.14159265358979` instead of `pi`.
 
+- If you want to numerically evaluate each of the elements in a list that was just printed, map `N` onto each of them:
+```py
+[-sqrt(7)/2 + 3/2, sqrt(7)/2 + 3/2]
+>>> map(N, _)
+[0.177124344467705, 2.82287565553230]
+```
+
 - Want to do definite integration? Use the `integrate()` function. The arguments are `integrate(function, (variable, bottom bound, top bound))`. For example, `integrate(sin(x), (x, 0, pi/2))` will return `1`.
+
+- Want to add or multiply a list of elements? Use `sum` or `prod`: `sum([1,2,3])` gives `6`. If there is a rule that defines each element, use the `summation` or `product`: `summation(1/i, (i, 1, 3))` gives `11/6` while `product(1/x, (x, 1, 3))` gives `1/6`.
 
 - The expand method works not only for algebraic functions, but also for trigonometric functions. For example, `sin(x + y).expand(trig=True)` will return `sin(x)*cos(y) + sin(y)*cos(x)`.
 
@@ -93,6 +102,14 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - If you want to know the sign of an expression, call `sign()` function. It will return -1 for negative expressions, 1 for positive, and 0 for zero expressions. Example: `sign(x + y)`.
 
+- The `factors()` method will give you a dictionary of the (easy) factors of a number (and factorint, larger factors with more advanced techniques); `divisors` will list the divisors:
+```py
+>>> S(24).factors()
+{2: 3, 3: 1}
+>>> list(divisors(24))
+[1, 2, 3, 4, 6, 8, 12, 24]
+```
+
 - Use `solve()` to solve algebraic equations. We suppose all equations are equaled to 0, so solving `x**2 == 1` translates into: `solve(x**2 - 1, x)`.
 
 - `I` represents imaginary unit in SymPy, so you can use it where necessary. For example: `exp(I*x).expand()` and `I**2 = -1`.
@@ -107,7 +124,7 @@ Addition and subtraction work in the same way. This occurs because Sympy uses [P
 
 - Have a long expression that you want to copy from a console? Often, long expressions wrap at unintelligible places (like in the middle of a number). You can use python's textwrap module to help with this. In the example below, the breaks in the first output of `eq` are as they were in a cmd window of Windows.
 
-```python
+```py
 >>> from sympy.abc import x
 >>> eq=((x+1)**20).expand()
 >>> eq
@@ -148,15 +165,17 @@ def add(n1, n2):
 
 - SymPy has a lovely Geometry tool. To declare points, use `pointname = Point(x, y)`. Most other objects are self-explanatory, such as `Triangle(point1, point2, point3)`, and `Circle(centerpoint, radius)`.
 
-- Want to combine fraction terms? Use the together function. For example, `together(1/x + 1/y + 1/z)` will return
-`(x*y + x*z + y*z)/(x*y*z)`.
+- Want to combine fraction terms? Use the together function. For example, `together(1/x + 1/y/x + 1/z)` will return
+`(x*y + y*z + z)/(x*y*z)`, having cancelled the `x` that the `normal()` method would have left: `(1/x + 1/y/x + 1/z).normal()` returns `(x**2*y + x*y*z + x*z)/(x**2*y*z)`.
+
+- Want to break apart a fraction? Use the `numer, `denom` or `fraction` functions, e.g. `fraction(x/y)` gives `(x, y)`.
 
 - Numerical computing using Sympy:
 
 SymPy represents π as a symbolic entity. The numerical approximation
 of π can be obtained by the use of either the evalf() method or N().
 
-``` python
+```py
 pi
 >>> pi.evalf()
 3.14159265358979
