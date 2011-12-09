@@ -17,9 +17,7 @@ ex. `x=pi.evalf()` or `y=E.evalf()`
 
 - The best method to test equality is to use the simplify function to check whether the difference of two expressions is `0`. For example, to check the equality of `(x-1)**2` and `x**2 - 2*x + 1`, print `simplify((x-1) ** 2 - (x**2 - 2*x + 1))` and see if it equals `0`.
 
-- `=` is used to assign values to variables; `==` checks for equality. More info can found at the Documentation Tutorial [here](http://docs.sympy.org/0.7.1/gotchas.html#equals-signs).
-
-- The equality operator (==) tests whether expressions have identical form, not if they are mathematically equivalent.
+- `=` is used to assign values to variables; the equality operator (==) tests whether expressions have identical form, not if they are mathematically equivalent.
 
 - All symbolic things are implemented using subclasses of the Basic class.
 
