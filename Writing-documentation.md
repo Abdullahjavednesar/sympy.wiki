@@ -36,8 +36,7 @@ documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst
 
 ## TOCs and indexes
 
-Tables of content (TOC), e.g. on the [documentation front
-page](http://docs.sympy.org), and indexes mush have the items listed in
-alphabetical order.
+In tables of content (TOC), e.g. on the [documentation front
+page](http://docs.sympy.org), modules (classes, functions) must be listed in alphabetical order.
 
 
