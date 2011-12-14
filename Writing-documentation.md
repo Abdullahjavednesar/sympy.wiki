@@ -31,7 +31,7 @@ Deprecation warnings should use the _note_ Sphinx directive,
 
 	.. note:: Deprecated in Sympy 0.7.1.
 
-For more information on available options see [A guide to NumPy/SciPy
+For more information on supported sections and other formatting options see [A guide to NumPy/SciPy
 documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt).
 
 ## TOCs and indexes
