@@ -85,12 +85,13 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Statistics
      - Yes
      - Yes
-   * - Equation solving:
-     - 
-     - 
    * -
      - 
      - 
+   * - Equation solving:
+     - 
+     - 
+
    * - Differential Equations
      - Yes
      - No
@@ -100,12 +101,13 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Algebraic Equations
      - No
      - No
-   * - Functions:
-     - 
-     - 
    * -
      - 
      - 
+   * - Functions:
+     - 
+     - 
+  
    * - Modulus or Absolute Function
      - Yes
      - Yes
@@ -115,12 +117,13 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Factorial
      - Yes
      - No
-   * - Calculus:
-     - 
-     - 
    * -
      - 
      - 
+   * - Calculus:
+     - 
+     - 
+
    * - Limits
      - No
      - No
@@ -134,12 +137,13 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Jacobian Matrix
      - No
      - Yes
-   * - Special Functions: 
-     - 
-     - 
    * -
      - 
      - 
+   * - Special Functions: 
+     - 
+     - 
+  
    * - Gamma Function
      - Yes
      - No
