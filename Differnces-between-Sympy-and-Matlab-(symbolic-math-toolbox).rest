@@ -54,7 +54,7 @@ Os Comparison Table
 Functionality performed:
 
 Please refer the table below to look at the different mathematical tasks performed between the two.
-
+----------------
 
 .. list-table::
    :header-rows: 1
@@ -88,7 +88,6 @@ Please refer the table below to look at the different mathematical tasks perform
    * -Equation solving:
      - 
      - 
-
    * - Differential Equations
      - Yes
      - No
@@ -104,7 +103,6 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Functions:
      - 
      - 
-  
    * - Modulus or Absolute Function
      - Yes
      - Yes
@@ -120,11 +118,9 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Calculus:
      - 
      - 
-
    * - Limits
      - No
      - No
-
    * - Integration
      - Yes
      - Yes
@@ -157,10 +153,10 @@ Please refer the table below to look at the different mathematical tasks perform
      - No
    * - wrightOmega Function
      - No
-     - No
+     - Yes
    * - Zeta Function
-     - No
-     - No
+     - Yes
+     - Yes
    * - Taylor Series
      - No
      - Yes
