@@ -54,7 +54,7 @@ Os Comparison Table
 Functionality performed:
 
 Please refer the table below to look at the different mathematical tasks performed between the two.
-----------------
+
 
 .. list-table::
    :header-rows: 1
