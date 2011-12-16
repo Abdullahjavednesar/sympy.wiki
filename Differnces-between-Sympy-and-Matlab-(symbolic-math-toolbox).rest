@@ -115,8 +115,8 @@ Please refer the table below to look at the different mathematical tasks perform
      - No
 
    * - Integration
-     - 
-     - 
+     - Yes
+     - Yes
    * - Differentiation
      - Yes
      - Yes
