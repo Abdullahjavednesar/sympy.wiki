@@ -79,7 +79,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Matrices
      - No
      - No
-   * - Pattern Matching
+   * - **Pattern Matching**
      - Yes
      - No
    * - Statistics
