@@ -88,7 +88,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * -
      - 
      - 
-   * - **Equation solving:**
+   * -Equation solving:
      - 
      - 
 
@@ -104,7 +104,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * -
      - 
      - 
-   * -** Functions:**
+   * - Functions:
      - 
      - 
   
@@ -120,7 +120,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * -
      - 
      - 
-   * -** Calculus:**
+   * - Calculus:
      - 
      - 
 
@@ -140,7 +140,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * -
      - 
      - 
-   * -** Special Functions: **
+   * - Special Functions: 
      - 
      - 
   
