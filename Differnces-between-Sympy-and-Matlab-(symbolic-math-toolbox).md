@@ -50,7 +50,7 @@ Os Comparison Table
      - No
      - No
 
-
+-----------------
 Functionality performed:
 
 Please refer the table below to look at the different mathematical tasks performed between the two.
