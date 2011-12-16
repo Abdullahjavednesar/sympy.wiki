@@ -58,7 +58,6 @@ Please refer the table below to look at the different mathematical tasks perform
 
 .. list-table::
    :header-rows: 1
-
    * - Mathematical Tasks Performed
      - Sympy (v0.7.1)
      - Symbolic Math Toolbox (v5.7)
