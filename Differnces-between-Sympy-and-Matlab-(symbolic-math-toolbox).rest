@@ -88,6 +88,9 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Equation solving:
      - 
      - 
+   * -
+     - 
+     - 
    * - Differential Equations
      - Yes
      - No
@@ -97,8 +100,10 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Algebraic Equations
      - No
      - No
-
    * - Functions:
+     - 
+     - 
+   * -
      - 
      - 
    * - Modulus or Absolute Function
@@ -111,6 +116,9 @@ Please refer the table below to look at the different mathematical tasks perform
      - Yes
      - No
    * - Calculus:
+     - 
+     - 
+   * -
      - 
      - 
    * - Limits
@@ -127,8 +135,11 @@ Please refer the table below to look at the different mathematical tasks perform
      - No
      - Yes
    * - Special Functions: 
-     - Yes
-     - No
+     - 
+     - 
+   * -
+     - 
+     - 
    * - Gamma Function
      - Yes
      - No
