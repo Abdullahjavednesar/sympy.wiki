@@ -48,6 +48,7 @@ The best place to begin is the [[Tutorial]]. A lot of useful information can als
 * [[FAQ]] -- Frequently Asked Questions about SymPy
 * [[Quick examples]] -- This page shows example commands for doing common calculations in SymPy
 * [[Cookbook]] - Various recipes
+* [[Presentations]] - Slides, tutorials and posters from conferences
 
 Projects / Ideas
 ================
