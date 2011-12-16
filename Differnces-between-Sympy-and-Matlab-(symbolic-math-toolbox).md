@@ -1,4 +1,4 @@
-About
+**About**
 
 Symbolic Math toolbox is a software which is optimized to for handling and operating on symbolic math expressions within the Matlab numeric environment. It contains hundreds of matlab symbolic functions used for various mathematical operations like integration,differentiation etc...
 
@@ -7,7 +7,7 @@ Refer the link for more information.
 
 http://docs.sympy.org/dev/tutorial.html
 
-Accessibility
+**Accessibility**
 
 Symbolic Math
 All functions can be accessed through the matlab command window or directly through mupad's noteboook interface.
@@ -18,12 +18,12 @@ Refer this link on how to access sympy functionality through commandline.
 
 http://docs.sympy.org/dev/tutorial.html#isympy-console
 
-Operating system requirements:
+**Operating system requirements:**
 Since symbolic math toolbox comes with matlab, it can/cannot run on certain operating systems. 
 Sympy runs on most of the os's which support python 2.4 or higher.
 
 Here is a comparison between sympy and symbolic math toolbox for the same.
-Comparison
+## OS Comparison Table
 -----------------
 
 .. list-table::
@@ -48,7 +48,7 @@ Comparison
      - No
      - No
 
-Functionality performed:
+**Functionality performed:**
 
 Please refer the table below to look at the different mathematical tasks performed between the two.
 
