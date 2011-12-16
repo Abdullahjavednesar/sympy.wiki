@@ -52,3 +52,50 @@ Since symbolic math toolbox comes with matlab, it can/cannot run on certain oper
 Sympy runs on most of the os's which support python 2.4 or higher.
 
 Here is a comparison between sympy and symbolic math toolbox for the same.
+
+Os Comparison Table
+-----------------
+.. list-table::
+   :header-rows: 1
+
+   * - Name of the OS
+     - Sympy (v0.7.1)
+     - Symbolic Math Toolbox (v5.7)
+   * - Windows
+     - Yes
+     - Yes
+   * - Linux
+     - Yes
+     - Yes
+   * - BSD
+     - Yes
+     - No
+   * - Unix
+     - Yes
+     - No
+   * - Dos
+     - No
+     - No
+
+
+-----------------  
+Functionality performed:
+
+Please refer the table below to look at the different mathematical tasks performed between the two.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Mathematical Tasks Performed
+     - Sympy (v0.7.1)
+     - Symbolic Math Toolbox (v5.7)
+   * - Basic Arithmetic
+     - Yes
+     - Yes
+   * - Series Expansion
+     - Yes
+     - Yes
+   * - Complex Numbers
+     - Yes
+
+   
