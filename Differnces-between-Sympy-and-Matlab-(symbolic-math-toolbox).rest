@@ -26,7 +26,7 @@ Sympy runs on most of the os's which support python 2.4 or higher.
 
 Here is a comparison between sympy and symbolic math toolbox for the same.
 
-
+Os Comparison Table
 -----------------
 .. list-table::
    :header-rows: 1
