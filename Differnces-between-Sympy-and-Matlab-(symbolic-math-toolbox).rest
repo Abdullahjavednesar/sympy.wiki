@@ -10,9 +10,11 @@ http://docs.sympy.org/dev/tutorial.html
 **Accessibility**
 
 Symbolic Math
+
 All functions can be accessed through the matlab command window or directly through mupad's noteboook interface.
 
 Sympy
+
 It can be used through python interpreter (idle) or sympy's isympy.
 Refer this link on how to access sympy functionality through commandline.
 
