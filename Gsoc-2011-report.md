@@ -55,7 +55,10 @@ Accepted Students
      - [[GSoC 2011 Application Sherjil Ozair: Symbolic Linear Algebra|GSoC-2011-Application-Sherjil-Ozair:-Symbolic-Linear-Algebra]]
      - http://sherjilozair.wordpress.com/
      - [[GSoC 2011 Report Sherjil Ozair: Symbolic Linear Algebra|GSoC-2011-Report-Sherjil-Ozair:-Symbolic-Linear-Algebra]]
-   * - Porting to Python 3
+   * - Porting to PythComparison
+-----------------
+
+
      - Vladimir Peric
      - Ronan Lamy
      - [[GSoC 2011 Application: Vladimir Perić: Porting to Python 3|GSoC-2011-report:-Vladimir-Perić:-Porting-to-Python-3]]
