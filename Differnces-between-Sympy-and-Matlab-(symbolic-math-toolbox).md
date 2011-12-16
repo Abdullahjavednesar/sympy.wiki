@@ -81,9 +81,7 @@ Please refer the table below to look at the different mathematical tasks perform
      - Yes
      - Yes
    * - Equation solving:
-
      - 
-
      - 
    * - Differential Equations
      - Yes
