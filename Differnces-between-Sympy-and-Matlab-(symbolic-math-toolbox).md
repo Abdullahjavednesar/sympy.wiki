@@ -53,10 +53,12 @@ Os Comparison Table
 Functionality performed:
 
 Please refer the table below to look at the different mathematical tasks performed between the two.
+
 Mathematical Tasks
 
 .. list-table::
    :header-rows: 1
+
    * - Mathematical Tasks Performed
      - Sympy (v0.7.1)
      - Symbolic Math Toolbox (v5.7)
@@ -64,6 +66,7 @@ Mathematical Tasks
    * - Basic Arithmetic
      - Yes
      - Yes
+
    * - Series Expansion
      - Yes
      - Yes
