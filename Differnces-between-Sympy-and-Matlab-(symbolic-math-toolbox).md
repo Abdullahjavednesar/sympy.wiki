@@ -83,7 +83,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Statistics
      - Yes
      - Yes
-   * - Equation solving:
+   * - ## Equation solving:
      - 
      - 
    * - Differential Equations
@@ -96,7 +96,7 @@ Please refer the table below to look at the different mathematical tasks perform
      - No
      - No
 
-   * - Functions:
+   * - ## Functions:
      - 
      - 
    * - Modulus or Absolute Function
@@ -108,7 +108,7 @@ Please refer the table below to look at the different mathematical tasks perform
    * - Factorial
      - Yes
      - No
-   * - Calculus:
+   * - ## Calculus:
      - 
      - 
    * - Limits
