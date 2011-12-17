@@ -63,123 +63,93 @@ Please refer the table below to look at the different mathematical tasks perform
 Mathematical Tasks
 .. list-table::
    :header-rows: 2
-
    * - Mathematical Tasks Performed
      - Sympy (v0.7.1)
      - Symbolic Math Toolbox (v5.7)
-
    * - Basic Arithmetic
      - Yes
      - Yes
-
    * - Series Expansion
      - Yes
      - Yes
-
    * - Complex Numbers
      - Yes
      - No
-
    * - Spherical Harmonics
      - Yes
      - No
-
    * - Matrices
      - No
      - No
-
    * - Pattern Matching
      - Yes
      - No
-
    * - Statistics
      - Yes
      - Yes
-
    * -Equation solving:
      - 
      - 
-
    * - Differential Equations
      - Yes
      - No
-
    * - O.D.E(ordinary differential equations)
      - Yes
      - No
-
    * - Algebraic Equations
      - No
      - No 
-
    * - Functions:
      - 
      - 
-
    * - Modulus or Absolute Function
      - Yes
      - Yes
-
    * - Trigonometic Functions
      - Yes
      - No
-
    * - Factorial
      - Yes
      - No
-
    * - Calculus:
      - 
      - 
-
    * - Limits
      - No
      - No
-
    * - Integration
      - Yes
      - Yes
-
    * - Differentiation
      - Yes
      - Yes
-
    * - Jacobian Matrix
      - No
      - Yes 
- 
    * - Special Functions: 
      - 
      -  
-
    * - Gamma Function
      - Yes
      - No
-
    * - Lambert W Function
      - No
      - Yes
-
    * - Bessel Type Function
      - Yes
      - No
-
    * - Heaviside Function
      - Yes
      - No
-
    * - Dirac delta function
      - No
      - No
-
    * - wrightOmega Function
      - No
      - Yes
-
    * - Zeta Function
      - Yes
      - Yes
-
    * - Taylor Series
      - No
      - Yes
