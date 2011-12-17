@@ -64,7 +64,7 @@ Please refer the table below to look at the different mathematical tasks perform
 Mathematical Tasks
 
 .. list-table::
-   :header-rows: 3
+
 
    * - Mathematical Tasks Performed
      - Sympy (v0.7.1)
