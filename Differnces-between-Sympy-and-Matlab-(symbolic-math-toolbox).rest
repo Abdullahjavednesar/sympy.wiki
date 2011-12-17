@@ -61,37 +61,28 @@ Mathematical Tasks
    * - Mathematical Tasks Performed
      - Sympy (v0.7.1)
      - Symbolic Math Toolbox (v5.7)
-
    * - Basic Arithmetic
      - Yes
      - Yes
-
    * - Series Expansion
      - Yes
      - Yes
-
    * - Complex Numbers
      - Yes
      - No
-
    * - Spherical Harmonics
      - Yes
      - No
-
    * - Matrices
      - No
      - No
-
    * - Pattern Matching
      - Yes
      - No
-
    * - Statistics
      - Yes
      - Yes
-   * -
-     - 
-     - 
+  
    * -Equation solving:
      - 
      - 
@@ -103,12 +94,9 @@ Mathematical Tasks
      - No
    * - Algebraic Equations
      - No
-     - No
-   * -
-     - 
-     -
+     - No 
    * - Functions:
-     - /c8296943c4fc55b21799ba7393ca43b4109a4a15
+     - 
      - 
    * - Modulus or Absolute Function
      - Yes
@@ -119,9 +107,6 @@ Mathematical Tasks
    * - Factorial
      - Yes
      - No
-   * -
-     - 
-     - 
    * - Calculus:
      - 
      - 
@@ -136,10 +121,7 @@ Mathematical Tasks
      - Yes
    * - Jacobian Matrix
      - No
-     - Yes
-   * -
-     - 
-     - 
+     - Yes  
    * - Special Functions: 
      - 
      -  
