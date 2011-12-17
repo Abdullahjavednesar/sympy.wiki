@@ -28,7 +28,7 @@ Here is a comparison between sympy and symbolic math toolbox for the same.
 Os Comparison Table
 
 .. list-table::
-    :header-rows:3
+   :header-rows:1
 
    * - Name of the OS
      - Sympy (v0.7.1)
