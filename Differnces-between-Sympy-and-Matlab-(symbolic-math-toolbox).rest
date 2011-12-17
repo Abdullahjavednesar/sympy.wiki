@@ -63,7 +63,7 @@ Please refer the table below to look at the different mathematical tasks perform
 
 Mathematical Tasks
 
-.. list-table::
+.. list-table1::
 
 
    * - Mathematical Tasks Performed
