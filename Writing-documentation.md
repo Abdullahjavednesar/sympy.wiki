@@ -15,24 +15,31 @@ Docstrings should follow [PEP 257 - Docstring
 conventions](http://www.python.org/dev/peps/pep-0257/) and [PEP 287 -
 reStructuredText docstring format](http://www.python.org/dev/peps/pep-0287/). In
 order to make section underlining work nicely in docstrings,  [numpydoc Sphinx
-extension](http://pypi.python.org/pypi/numpydoc) is used. Here are some of the
-section titles that the extension supports in docstrings (but are not mandatory
-to use):
+extension](http://pypi.python.org/pypi/numpydoc) is used. Function and method docstrings can be made up of the following sections (order matters):
 
-* Parameters
-* See Also 
-* Notes
-* References
-* Examples
+1. Short summary
+2. Deprecation warning
+3. Extended summary
+4. Parameters
+5. Returns
+6. Other parameters
+7. Raises
+8. See Also 
+9. Notes
+10. References
+11. Examples
 
-Do not use unsupported section titles! Some parts of docstrings should use
-alternative  formatting mechanisms (i.e. not underlining), for example
-Deprecation warnings should use the _note_ Sphinx directive,
+For more information on supported sections and other formatting options see **[A guide to NumPy/SciPy
+documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**.
+
+A few tips:
+
+* Do not use unsupported sections! 
+* Not all sections start with underlined section header. _Summary_ and _Extended summary_ sections don't use any additional formatting mechanism, while the _Deprecation warning_ section uses just _note_ Sphinx directive,
 
 	.. note:: Deprecated in Sympy 0.7.1.
 
-For more information on supported sections and other formatting options see [A guide to NumPy/SciPy
-documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt).
+* Don't use sections that are not necessary. Avoid cluttered docstrings. Sometimes extra sections will just obfuscate the docstring and make function harder to understand.
 
 ## TOCs and indexes
 
