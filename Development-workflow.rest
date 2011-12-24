@@ -116,49 +116,32 @@ Note, however, that some functions do have uppercase letters where it makes sens
 Documentation strings
 ----------------------
 
-The beginning of the docstring of methods or properties would look like this::
+``prime``'s docstring is an example of a well formatted docstring::
 
-    """
-    A brief, single sentence description of the method or property.
-    
-    A more detailed description is optional, but it must be wrapped so that no
-    line is longer than 80 characters.
-    
-    According to the "try_block_diag" parameter, it will try to form block
-    diagonal matrices using the method get_diag_blocks(), invert these
-    individually, and then reconstruct the full inverse matrix.
+        """Return the nth prime. 
 
-    Examples
-    --------
-    >>> from sympy import Matrix
-    >>> m = Matrix(4, 3, lambda i, j: i*3 + j)
-    >>> m
-    [0,  1,  2]
-    [3,  4,  5]
-    [6,  7,  8]
-    [9, 10, 11]
-    >>> m.extract([0,1,3],[0,1])   #doctest: +NORMALIZE_WHITESPACE
-    [0,  1]
-    [3,  4]
-    [9, 10]
-    
-    References
-    ----------
-    .. [1] W. Zhou & D.J. Jeffrey, "Fraction-free matrix factors: new forms
-    for LU and QR factors". Frontiers in Computer Science in China,
-    Vol 2, no. 1, pp. 67-80, 2008.
+	Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
+	approximately n*log(n) and can never be larger than 2**n.
 
-    See Also
-    --------
-    .submatrix()   : extract block from Matrix
-    .T, diag()
-    
-    """
-    
-Also, if you create a new module, the docstring has to contain the description of the
-main functions or classes when present.
+	See Also
+	========
+	sympy.ntheory.primetest.isprime, primerange, primepi
 
+	References
+	==========
+	.. [1] http://primes.utm.edu/glossary/xpage/BertrandsPostulate.html
 
+	Examples
+	========
+	>>> from sympy import prime
+	>>> prime(10)
+	29
+	>>> prime(1)
+	2
+
+	"""
+
+For more information see [[Writing documentation]] article on wiki.
 
 Workflow process
 =================
