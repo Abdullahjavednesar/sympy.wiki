@@ -43,15 +43,20 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
 ```
 	.. note:: Deprecated in Sympy 0.7.1.
 ```
+
   * Don't use sections that are not necessary. Avoid cluttered docstrings. Sometimes extra sections will just obfuscate the docstring and make function harder to understand.
+
   * For section underlining use equals sign, `=======`.
+
+  * Text that should be printed `verbatim` should be surrounded by two backticks (\`\`).  Text that is surrounded by only one set of backticks will be rendered as LaTeX math by MathJax.
 
 ### Examples
 
 `prime`'s docstring is an example of a well formatted docstring.
 
 ```python
-"""Return the nth prime. 
+"""
+Return the nth prime. 
 
 Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
 approximately n*log(n) and can never be larger than 2**n.
@@ -82,4 +87,21 @@ Note that in the See Also section, `isprime` is referenced by absolute path whil
 In tables of content (TOC), e.g. on the [documentation front
 page](http://docs.sympy.org), modules (classes, functions) must be listed in alphabetical order.
 
+## Other notes
+_TODO: Expand and refactor this section_
 
+- Docstrings should contain information aimed for users of the function.  Comments specific to the code, or other notes that would only distract users should go in comments in the code, not in docstrings.
+
+- If you want to write more extensive documentation, or documentation that is not centered around an API reference, write a document in the Sphinx docs (located in `doc/`).  
+
+- All public functions, classes, and methods should have docstrings with doctests.  You can use the `./bin/coverage_doctest.py` script to test the docstring/doctest coverage of a file or module.
+
+- All public functions, classes, and methods should be imported into the Sphinx docs.  We presently do not have an easy way to check this, but there is [an issue](http://code.google.com/p/sympy/issues/detail?id=2896) to create one.
+
+- The best way to tell if you've formatted your docstring correctly is to first make sure that it is imported into Sphinx, then build the Sphinx docs (`cd doc; make html`).  First, make sure that Sphinx doesn't output any errors. Second, open the page in `_build/html` and make sure that it is formatted correctly.
+
+- Don't think of doctests as tests.  Think of them as examples that happen to be tested.  They should demonstrate the API of the function to the user, i.e., what the input parameters look like, what the output looks like, and what it does.  If you just want to test something, add a test to the relevant `test_*.py` file.
+
+- Doctests should be complicated enough that they fully demonstrate the API and functionality of the function, but simple enough that a user can understand them without too much thought.  The perfect doctest tells the user exactly what he needs to know about the function without him reading any other part of the docstring.
+
+- Run the doctests with `./bin/doctest`.  
