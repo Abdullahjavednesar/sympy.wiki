@@ -73,6 +73,16 @@ $ /tmp/test_sympy.sh |less
 
 And check manually, that no py.test run generated a stack trace. (search for "COMMIT" in the `less` environment, when all tests have finished)
 
+## Do the slow tests pass?
+
+Run the slow tests with 
+
+```bash
+$ ./bin/test --slow
+```
+
+Note that these will take a really long time to finish.  This should be tested in all relevant configurations.
+
 ## Do all examples work?
 
 ```bash
