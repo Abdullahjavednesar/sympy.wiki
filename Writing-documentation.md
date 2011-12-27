@@ -86,6 +86,85 @@ Note that in the See Also section, `isprime` is referenced by absolute path whil
 In tables of content (TOC), e.g. on the [documentation front
 page](http://docs.sympy.org), modules (classes, functions) must be listed in alphabetical order.
 
+## Importing docstrings into documentation
+
+Here is a part of the `doc/src/modules/geometry.txt` file that imports the relevant docstrings from geometry module into documentation:
+
+```
+Utils
+~~~~~
+
+.. module:: sympy.geometry.util
+
+.. autofunction:: intersection
+
+.. autofunction:: convex_hull
+
+.. autofunction:: are_similar
+
+Points
+~~~~~~
+
+.. module:: sympy.geometry.point
+
+.. autoclass:: Point
+   :members:
+
+Lines
+~~~~~
+
+.. module:: sympy.geometry.line
+
+.. autoclass:: LinearEntity
+   :members:
+
+.. autoclass:: Line
+   :members:
+
+.. autoclass:: Ray
+   :members:
+
+.. autoclass:: Segment
+   :members:
+
+Curves
+~~~~~~
+
+.. module:: sympy.geometry.curve
+
+.. autoclass:: Curve
+   :members:
+
+Ellipses
+~~~~~~~~
+
+.. module:: sympy.geometry.ellipse
+
+.. autoclass:: Ellipse
+   :members:
+
+.. autoclass:: Circle
+   :members:
+
+Polygons
+~~~~~~~~
+
+.. module:: sympy.geometry.polygon
+
+.. autoclass:: Polygon
+   :members:
+
+.. autoclass:: RegularPolygon
+   :members:
+
+.. autoclass:: Triangle
+   :members:
+```
+
+First namespace is set to particular submodule (file) with `.. module::` directive, then docstrings are imported with `.. autoclass::` or `.. autofunction::` relative to that submodule (file). Other methods are either cumbersome to use (using full paths for all objects) or break something (importing relative to main module using `.. module:: sympy.geometry` breaks _viewcode_ Sphinx extension).
+
+All files in `doc/src/modules/` should use this format.
+
 ## Other notes
 _TODO: Expand and refactor this section_
 
