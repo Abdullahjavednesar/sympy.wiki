@@ -1,5 +1,5 @@
 =================
-SymPy /vs/ Sage
+SymPy vs. Sage
 =================
 
 .. image:: SymPy.png   /vs/   .. image:: Sage.png
@@ -300,7 +300,7 @@ The syntax for series expansion is: *.series(var, point, order)*::
     1 + ── + ──── + ────── + O⎝x  ⎠
         2     24     720
 
-It is possible to make use of *series(x*cos(x), x)* by creating a wrapper around Basic.series().
+It is possible to make use of *series(x*cos(x), x)* by creating a wrapper around Basic.series().::
 
     In [31]: from sympy import Symbol, cos, series
 
@@ -333,14 +333,16 @@ Integration
 
 The *integrals* module in SymPy implements methods calculating definite and undefinite integrals of expressions.
 Principal method in this module is integrate()
-	- integrate(f, x) returns the indefinite integral |int1|
-	- integrate(f, (x, a, b)) returns the definite integral |int2|
+
+- integrate(f, x) returns the indefinite integral |int1|
+- integrate(f, (x, a, b)) returns the definite integral |int2|
 
 .. |int1| image:: int1.png
 .. |int2| image:: int2.png
 
 SymPy can integrate:
-  - polynomial funtions::
+
+- polynomial funtions::
 
     In [6]: from sympy import *
 
@@ -356,7 +358,7 @@ SymPy can integrate:
     ── + x  + 4⋅x
     3 
 
-  - rational funtions::
+- rational funtions::
     
     In [1]: integrate((x+1)/(x**2+4*x+4), x)
     Out[1]: 
@@ -364,7 +366,7 @@ SymPy can integrate:
     log(x + 2) + ─────
                  x + 2
 
-  - exponential-polynomial functions::
+- exponential-polynomial functions::
 
     In [5]: integrate(5*x**2 * exp(x) * sin(x), x)
     Out[5]: 
@@ -373,7 +375,7 @@ SymPy can integrate:
     ────────────── - ────────────── + 5⋅x⋅ℯ ⋅cos(x) - ─────────── - ──────────
           2                2                               2             2 
 
-  - non-elementary integrals::
+- non-elementary integrals::
 
     In [11]: integrate(exp(-x**2)*erf(x), x)
       ___    2   
@@ -381,8 +383,8 @@ SymPy can integrate:
     ─────────────
           4 
 
-Here is an example of a definite integral (Calculate |int3|)::
-  .. |int3| image:: int3.png
+Here is an example of a definite integral (Calculate \[\int_0^{\pi/2} x^2\cos{x}\,dx\])::
+
     In [1]: integrate(x**2 * cos(x), (x, 0, pi/2))
     Out[1]: 
           2
@@ -392,34 +394,34 @@ Here is an example of a definite integral (Calculate |int3|)::
 
 **Sage**
 
-Sage can integrate some simple functions on its own::
+Sage can integrate some simple functions on its own
 
-  - polynomial functions::
+- polynomial functions::
       
     f = x^2 + 2*x + 4     # ** and ^ represent the same thing
     f.integral(x)
       1/3*x^3 + x^2 + 4*x
 
-  - rational functions::
+- rational functions::
 
     f = (x+1)/(x^2 + 4*x + 4)
     f.integral(x)
       1/(x + 2) + log(x + 2)
 
-  - exponential-polynomial functions::
+- exponential-polynomial functions::
 
     f = 5*x^2 * exp(x) * sin(x)
     f.integral(x)
       5/2*(x^2 - 1)*e^x*sin(x) - 5/2*(x^2 - 2*x + 1)*e^x*cos(x)
       
-  - non-elementary integrals::
+- non-elementary integrals::
 
     f = exp(-x**2)*erf(x)
     f.integral(x)
       1/4*sqrt(pi)*erf(x)^2
 
-The output of |int3| in Sage is::
-  .. |int3| image:: int3.png
+The output of \(\int_0^{\pi/2} x^2\cos{x}\,dx\) in Sage is::
+
     f = x^2 * cos(x)
     f.integral(x, 0, pi/2)
       1/4*pi^2 - 2
@@ -430,6 +432,7 @@ Complex numbers
 """""""""""""""""
 
 **SymPy**
+::
 
     In [1]: from sympy import Symbol, exp, I
 
@@ -467,7 +470,7 @@ Functions
 **SymPy**
 
 **trigonometric**
-
+::
     In [1]: cos(x-y).expand(trig=True)
     Out[1]: sin(x)⋅sin(y) + cos(x)⋅cos(y)
 
@@ -482,7 +485,7 @@ Functions
     ⅈ⋅sin⎝x ⎠
 
 **zeta function**
-
+::
     In [4]: zeta(5, x**2)
     Out[4]: 
      ⎛    2⎞
@@ -499,7 +502,7 @@ Functions
     90
 
 **factorials and gamma function**
-
+::
     In [7]: a = Symbol('a')
 
     In [8]: b = Symbol('b', integer=True)
@@ -515,7 +518,7 @@ Functions
                              12          2
 
 **polynomials**
-
+::
     In [14]: chebyshevt(8,x)
     Out[14]: 
          8        6        4       2    
@@ -536,7 +539,7 @@ Functions
 **Sage**
 
 **trigonometric**
-
+::
     (cos(90)+sin(30)).n(100)
       -1.4361052402220319423532262217
 
@@ -557,7 +560,7 @@ The example below returns the Riemann zeta function evaluated at a complex numbe
 **factorials and gamma function**
 
 The *factorial(*args, coerce=True, hold=False, dont_call_method_on_arg=False)* function return the factorial of n (the output is an integer or a symbolic expression).
-
+::
     x = var('x')
     factorial(10)
       3628800
@@ -580,7 +583,7 @@ These examples return the Gamma function and the incomplete form of it, evaluate
       0.0020969148645 - 0.059981913655*I
 
 **polynomials**
-
+::
     x = polygen(QQ, 'x')
     chebyshev_U(2, x)
       4*x^2 - 1
@@ -699,7 +702,7 @@ One basic operation involving matrices is the determinant::
     Out[9]: -10
 
 *print_nonzero(symb='x')* shows location of non-zero entries for fast shape lookup.
-
+::
     In [10]: M = Matrix(( [2, 0, 0, 1, 0], [3, 5, 0, 1, 0], [10, 4, 0, 1, 2], [1, 6, 0, 0, 0], [0, 4, 0, 2, 2] ))
     In [12]: M
     Out[12]: 
@@ -764,13 +767,14 @@ Geometry
 **SymPy**
 
 The geometry module can be used to create two-dimensional geometrical entities and query information about them.
-These entities are available::
-  * Point
-  * Line, Ray, Segment
-  * Ellipse, Circle
-  * Polygon, RegularPolygon, Triangle
+These entities are available
 
-  - Check if points are collinear::
+* Point
+* Line, Ray, Segment
+* Ellipse, Circle
+* Polygon, RegularPolygon, Triangle
+
+- Check if points are collinear::
 
     In [37]: from sympy import *
 
@@ -788,7 +792,7 @@ These entities are available::
     In [43]: Point.is_collinear(x, z)
     Out[43]: True
 
-  - Segment declaration, slope, length, midpoint::
+- Segment declaration, slope, length, midpoint::
 
     In [1]: import sympy
 
@@ -822,17 +826,19 @@ These entities are available::
 
 **Sage**
 
-The *point(points, **kwds)* function return either a 2d or 3d point or sum of points. Here are some examples::
+The *point(points, **kwds)* function return either a 2d or 3d point or sum of points. Here are some examples
 
-    point([(1,2), (1,3), (2,2)])
-      .. image:: point1.png
+``point([(1,2), (1,3), (2,2)])``
+
+.. image:: points1.png
          :height: 500
          :width: 300
          :scale: 40 %
          :alt: Points of a triangle
 
-    point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)
-      .. image:: point2.png
+``point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)``
+      
+.. image:: points2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -946,12 +952,14 @@ The *show()* function is the same as the *pprint()* function from SymPy::
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int4.png
+
+.. image:: int4.png
 
 The *pretty_print()* function can be considered similar to the *show()* function, but the output is slightly different (pretty_print() displays the integral on one line, whereas show() displays it on three lines.)::
 
     pretty_print(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int5.png
+
+.. image:: int5.png
 
 ''''''''''
 Plotting
@@ -966,7 +974,7 @@ PyGlet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     >>> Plot(sin(x*10)*cos(y*5) - x*y)
     [0]: -x*y + sin(10*x)*cos(5*y), 'mode=cartesian'
 
-    .. image:: plot.png
+.. image:: plot.png
        :height: 500
        :width: 300
        :scale: 40 %
@@ -984,7 +992,7 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
     t = text("hypotrochoid", (5,4), rgbcolor=(1,0,0))
     show(p+t, axes=false)
       
-      .. image:: plot2.png
+.. image:: plot2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -993,7 +1001,8 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
 The function sin(x)/x has the following plot::
 
     plot(sin(x)/x, x, -100, 100).show(ymin=-1)
-      .. image:: plot3.png
+
+.. image:: plot3.png
          :height: 500
          :width: 300
          :scale: 40 %
