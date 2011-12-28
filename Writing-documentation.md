@@ -81,6 +81,17 @@ Examples
 ###Notes about See Also section
 Note that in the See Also section, `isprime` is referenced by absolute path while `primerange` and `primepi` just by their names. The reason for this is that the later two functions and `prime` are all in the same file (`sympy/ntheory/generate.py`) and they are all imported relative to that file in `doc/src/modules/ntheory.txt`. On the other hand, `isprime` is from `sympy/ntheory/primetest.py` and is imported relative to `sympy.ntheory.primetest`. Relative imports in `ntheory.txt` are achieved with `.. module::` directive.
 
+If description spans more than one line, subsequent lines must be indented. Here is an example from `sympy.matrices.rot_axis3` function docstring:
+
+    See Also
+    ========
+    rot_axis1: Returns a rotation matrix for a rotation of theta (in radians) 
+        about the 1-axis
+    rot_axis2: Returns a rotation matrix for a rotation of theta (in radians) 
+        about the 2-axis
+
+In this particular case the entire description is probably not even necessary because it is obvious that `rot_axis1` and `rot_axis2` have the same functionnality as `rot_axis3`. Nevertheless, the format is correct.
+
 ## TOCs and indexes
 
 In tables of content (TOC), e.g. on the [documentation front
