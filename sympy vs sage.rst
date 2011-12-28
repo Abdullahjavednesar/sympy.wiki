@@ -2,7 +2,7 @@
 SymPy /vs/ Sage
 =================
 
-.. image:: img/SymPy.png   /vs/   .. image:: img/Sage.png
+.. image:: /img/SymPy.png   /vs/   .. image:: /img/Sage.png
 
 SymPy_ and Sage_ are *Computer algebra systems*.
 
@@ -163,7 +163,7 @@ In Sage, to return the exact value of expressions, *n()*, *.n(digits)* and *nume
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: img/int4.png
+      .. image:: /img/int4.png
 
 ''''''''''
 Calculus
@@ -252,27 +252,27 @@ Differentiation
     f.diff(x)
       -3*x^2*sin(x^3)
     show(f)                # show() is one of the pprint functions in Sage
-      .. image:: img/so1.png
+      .. image:: /img/so1.png
     show(f.diff(x))
-      .. image:: img/so2.png
+      .. image:: /img/so2.png
 
     f = atan(2*x); f
       arctan(2*x)
     f.diff(x)
       2/(4*x^2 + 1)
     show(f)
-      .. image:: img/so3.png
+      .. image:: /img/so3.png
     show(f.diff(x))
-      .. image:: img/so4.png
+      .. image:: /img/so4.png
 
     f = 1/tan(x); f
       1/tan(x)
     f.diff(x)
       -(tan(x)^2 + 1)/tan(x)^2
     show(f)
-      .. image:: img/so5.png
+      .. image:: /img/so5.png
     show(f.diff(x))
-      .. image:: img/so6.png
+      .. image:: /img/so6.png
 
 """"""""""""""""""
 Series expansion
@@ -336,8 +336,8 @@ Principal method in this module is integrate()
 	- integrate(f, x) returns the indefinite integral |int1|
 	- integrate(f, (x, a, b)) returns the definite integral |int2|
 
-.. |int1| image:: img/int1.png
-.. |int2| image:: img/int2.png
+.. |int1| image:: /img/int1.png
+.. |int2| image:: /img/int2.png
 
 SymPy can integrate:
   - polynomial funtions::
@@ -382,7 +382,7 @@ SymPy can integrate:
           4
 
 Here is an example of a definite integral (Calculate |int3|)::
-  .. |int3| image:: img/int3.png
+  .. |int3| image:: /img/int3.png
     In [1]: integrate(x**2 * cos(x), (x, 0, pi/2))
     Out[1]:
           2
@@ -419,7 +419,7 @@ Sage can integrate some simple functions on its own::
       1/4*sqrt(pi)*erf(x)^2
 
 The output of |int3| in Sage is::
-  .. |int3| image:: img/int3.png
+  .. |int3| image:: /img/int3.png
     f = x^2 * cos(x)
     f.integral(x, 0, pi/2)
       1/4*pi^2 - 2
@@ -825,14 +825,14 @@ These entities are available::
 The *point(points, **kwds)* function return either a 2d or 3d point or sum of points. Here are some examples::
 
     point([(1,2), (1,3), (2,2)])
-      .. image:: img/point1.png
+      .. image:: /img/point1.png
          :height: 500
          :width: 300
          :scale: 40 %
          :alt: Points of a triangle
 
     point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)
-      .. image:: img/point2.png
+      .. image:: /img/point2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -946,12 +946,12 @@ The *show()* function is the same as the *pprint()* function from SymPy::
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: img/int4.png
+      .. image:: /img/int4.png
 
 The *pretty_print()* function can be considered similar to the *show()* function, but the output is slightly different (pretty_print() displays the integral on one line, whereas show() displays it on three lines.)::
 
     pretty_print(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: img/int5.png
+      .. image:: /img/int5.png
 
 ''''''''''
 Plotting
@@ -966,12 +966,12 @@ PyGlet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     >>> Plot(sin(x*10)*cos(y*5) - x*y)
     [0]: -x*y + sin(10*x)*cos(5*y), 'mode=cartesian'
 
-    .. image:: img/plot.png
+    .. image:: /img/plot.png
        :height: 500
        :width: 300
        :scale: 40 %
        :alt: Output of the plotting example
-       :target: img/plot.png
+       :target: /img/plot.png
 
 **Sage**
 
@@ -984,7 +984,7 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
     t = text("hypotrochoid", (5,4), rgbcolor=(1,0,0))
     show(p+t, axes=false)
 
-      .. image:: img/plot2.png
+      .. image:: /img/plot2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -993,7 +993,7 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
 The function sin(x)/x has the following plot::
 
     plot(sin(x)/x, x, -100, 100).show(ymin=-1)
-      .. image:: img/plot3.png
+      .. image:: /img/plot3.png
          :height: 500
          :width: 300
          :scale: 40 %
