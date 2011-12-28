@@ -163,7 +163,8 @@ In Sage, to return the exact value of expressions, *n()*, *.n(digits)* and *nume
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int4.png
+
+.. image:: int4.png
     
 ''''''''''
 Calculus
