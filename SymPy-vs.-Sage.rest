@@ -1,5 +1,5 @@
 ====================
-|SymPy| /vs/ |Sage|
+SymPy vs. Sage
 ====================
 
 .. |SymPy| image:: pics/SymPy.png
