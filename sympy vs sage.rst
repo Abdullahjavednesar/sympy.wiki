@@ -2,7 +2,7 @@
 SymPy /vs/ Sage
 =================
 
-.. image:: SymPy.png   /vs/   .. image:: Sage.png
+.. image:: img/SymPy.png   /vs/   .. image:: img/Sage.png
 
 SymPy_ and Sage_ are *Computer algebra systems*.
 
@@ -98,21 +98,21 @@ To perform partial fraction decomposition *apart(expr, x)* must be used. To comb
 Here are some examples of these two and other common functions in ISymPy::
 
     In [8]: 1/( (x**2+2*x+1)*(x**2-1) )
-    Out[8]: 
-               1           
+    Out[8]:
+               1
     ───────────────────────
     ⎛ 2    ⎞ ⎛ 2          ⎞
     ⎝x  - 1⎠⋅⎝x  + 2⋅x + 1⎠
 
     In [9]: apart(1/( (x**2+2*x+1)*(x**2-1) ), x)
-    Out[9]: 
-          1           1            1            1    
+    Out[9]:
+          1           1            1            1
     - ───────── - ────────── - ────────── + ─────────
       8⋅(x + 1)            2            3   8⋅(x - 1)
-                  4⋅(x + 1)    2⋅(x + 1) 
+                  4⋅(x + 1)    2⋅(x + 1)
 
     In [10]: together(1/(x**2+2*x) - 3/(x+y) + 1/(x+y+z))
-    Out[10]: 
+    Out[10]:
     x⋅(x + 2)⋅(x + y) - 3⋅x⋅(x + 2)⋅(x + y + z) + (x + y)⋅(x + y + z)
     ─────────────────────────────────────────────────────────────────
                       x⋅(x + 2)⋅(x + y)⋅(x + y + z)
@@ -140,11 +140,11 @@ Here are some examples of algebra in Sage::
     expand((x-1)^2)
       x^2 - 2*x + 1
 
-    f = I + x - x 
+    f = I + x - x
     simplify(f)
       I
 
-    f = (cos(x)*sin(y))/sin(y)+(sin(x)*cos(y))/sin(x) 
+    f = (cos(x)*sin(y))/sin(y)+(sin(x)*cos(y))/sin(x)
     simplify(f)
       cos(x) + cos(y)
 
@@ -163,8 +163,8 @@ In Sage, to return the exact value of expressions, *n()*, *.n(digits)* and *nume
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int4.png
-    
+      .. image:: img/int4.png
+
 ''''''''''
 Calculus
 ''''''''''
@@ -179,14 +179,14 @@ Limits in SymPy have the following syntax: *limit(function, variable, point)*.
 Here are some examples::
 
   - limit of f(x)= sin(x)/x as x -> 0::
-    
+
     In [20]: from sympy import *
 
     In [21]: x = Symbol('x')
 
     In [22]: limit(sin(x)/x, x, 0)
     Out[22]: 1
-  
+
   - limit of f(x)= 2*x+1 as x -> 5/2::
 
     In [24]: limit(2*x+1, x, 5/2)
@@ -224,23 +224,23 @@ Differentiation
     In [2]: x = Symbol('x')
 
     In [3]: diff(cos(x**3), x)
-    Out[3]: 
+    Out[3]:
         2    ⎛ 3⎞
     -3⋅x ⋅sin⎝x ⎠
 
     In [4]: diff(atan(2*x), x)
-    Out[4]: 
-       2    
+    Out[4]:
+       2
     ────────
-       2    
+       2
     4⋅x  + 1
 
     In [6]: diff(1/tan(x), x)
-    Out[6]: 
-         2       
+    Out[6]:
+         2
     - tan (x) - 1
     ─────────────
-         2      
+         2
       tan (x)
 
 **Sage**::
@@ -252,27 +252,27 @@ Differentiation
     f.diff(x)
       -3*x^2*sin(x^3)
     show(f)                # show() is one of the pprint functions in Sage
-      .. image:: so1.png
+      .. image:: img/so1.png
     show(f.diff(x))
-      .. image:: so2.png
-    
+      .. image:: img/so2.png
+
     f = atan(2*x); f
       arctan(2*x)
     f.diff(x)
       2/(4*x^2 + 1)
     show(f)
-      .. image:: so3.png
+      .. image:: img/so3.png
     show(f.diff(x))
-      .. image:: so4.png
+      .. image:: img/so4.png
 
     f = 1/tan(x); f
       1/tan(x)
     f.diff(x)
       -(tan(x)^2 + 1)/tan(x)^2
     show(f)
-      .. image:: so5.png
+      .. image:: img/so5.png
     show(f.diff(x))
-      .. image:: so6.png
+      .. image:: img/so6.png
 
 """"""""""""""""""
 Series expansion
@@ -287,15 +287,15 @@ The syntax for series expansion is: *.series(var, point, order)*::
     In [28]: x = Symbol('x')
 
     In [29]: cos(x).series(x, 0, 14)
-    Out[29]: 
-         2    4     6      8       10         12            
+    Out[29]:
+         2    4     6      8       10         12
         x    x     x      x       x          x         ⎛ 14⎞
     1 - ── + ── - ─── + ───── - ─────── + ───────── + O⎝x  ⎠
-        2    24   720   40320   3628800   479001600         
+        2    24   720   40320   3628800   479001600
 
     In [30]: (1/cos(x**2)).series(x, 0, 14)
-    Out[30]: 
-         4      8       12         
+    Out[30]:
+         4      8       12
         x    5⋅x    61⋅x      ⎛ 14⎞
     1 + ── + ──── + ────── + O⎝x  ⎠
         2     24     720
@@ -307,11 +307,11 @@ It is possible to make use of *series(x*cos(x), x)* by creating a wrapper around
     In [32]: x = Symbol('x')
 
     In [33]: series(cos(x), x)
-    Out[33]: 
-         2    4        
+    Out[33]:
+         2    4
         x    x     ⎛ 6⎞
     1 - ── + ── + O⎝x ⎠
-        2    24 
+        2    24
 
 **Sage**
 
@@ -319,7 +319,7 @@ Series expansion can be used with the *taylor(f, *args)* function::
 
     taylor(cos(x), x, 0, 14)
       -1/87178291200*x^14 + 1/479001600*x^12 - 1/3628800*x^10 + 1/40320*x^8 - 1/720*x^6 + 1/24*x^4 - 1/2*x^2 + 1
-    
+
     var('x, k')
       (x, k)
     taylor(sqrt (1 - k^2*sin(x)^2), x, 0, 6)
@@ -336,8 +336,8 @@ Principal method in this module is integrate()
 	- integrate(f, x) returns the indefinite integral |int1|
 	- integrate(f, (x, a, b)) returns the definite integral |int2|
 
-.. |int1| image:: int1.png
-.. |int2| image:: int2.png
+.. |int1| image:: img/int1.png
+.. |int2| image:: img/int2.png
 
 SymPy can integrate:
   - polynomial funtions::
@@ -351,42 +351,42 @@ SymPy can integrate:
     In [9]: x = Symbol('x')
 
     In [10]: integrate(x**2 + 2*x + 4, x)
-     3           
-    x     2      
+     3
+    x     2
     ── + x  + 4⋅x
-    3 
+    3
 
   - rational funtions::
-    
+
     In [1]: integrate((x+1)/(x**2+4*x+4), x)
-    Out[1]: 
-                   1  
+    Out[1]:
+                   1
     log(x + 2) + ─────
                  x + 2
 
   - exponential-polynomial functions::
 
     In [5]: integrate(5*x**2 * exp(x) * sin(x), x)
-    Out[5]: 
-       2  x             2  x                             x             x      
+    Out[5]:
+       2  x             2  x                             x             x
     5⋅x ⋅ℯ ⋅sin(x)   5⋅x ⋅ℯ ⋅cos(x)        x          5⋅ℯ ⋅sin(x)   5⋅ℯ ⋅cos(x)
     ────────────── - ────────────── + 5⋅x⋅ℯ ⋅cos(x) - ─────────── - ──────────
-          2                2                               2             2 
+          2                2                               2             2
 
   - non-elementary integrals::
 
     In [11]: integrate(exp(-x**2)*erf(x), x)
-      ___    2   
+      ___    2
     ╲╱ π ⋅erf (x)
     ─────────────
-          4 
+          4
 
 Here is an example of a definite integral (Calculate |int3|)::
-  .. |int3| image:: int3.png
+  .. |int3| image:: img/int3.png
     In [1]: integrate(x**2 * cos(x), (x, 0, pi/2))
-    Out[1]: 
+    Out[1]:
           2
-         π 
+         π
     -2 + ──
          4
 
@@ -395,7 +395,7 @@ Here is an example of a definite integral (Calculate |int3|)::
 Sage can integrate some simple functions on its own::
 
   - polynomial functions::
-      
+
     f = x^2 + 2*x + 4     # ** and ^ represent the same thing
     f.integral(x)
       1/3*x^3 + x^2 + 4*x
@@ -411,7 +411,7 @@ Sage can integrate some simple functions on its own::
     f = 5*x^2 * exp(x) * sin(x)
     f.integral(x)
       5/2*(x^2 - 1)*e^x*sin(x) - 5/2*(x^2 - 2*x + 1)*e^x*cos(x)
-      
+
   - non-elementary integrals::
 
     f = exp(-x**2)*erf(x)
@@ -419,11 +419,11 @@ Sage can integrate some simple functions on its own::
       1/4*sqrt(pi)*erf(x)^2
 
 The output of |int3| in Sage is::
-  .. |int3| image:: int3.png
+  .. |int3| image:: img/int3.png
     f = x^2 * cos(x)
     f.integral(x, 0, pi/2)
       1/4*pi^2 - 2
-    
+
 
 """""""""""""""""
 Complex numbers
@@ -436,13 +436,13 @@ Complex numbers
     In [2]: x = Symbol("x")
 
     In [3]: exp(I*2*x).expand()
-    Out[3]: 
+    Out[3]:
      2⋅ⅈ⋅x
-    ℯ     
+    ℯ
 
     In [4]: exp(I*2*x).expand(complex=True)
-    Out[4]: 
-       -2⋅im(x)                 -2⋅im(x)             
+    Out[4]:
+       -2⋅im(x)                 -2⋅im(x)
     ⅈ⋅ℯ        ⋅sin(2⋅re(x)) + ℯ        ⋅cos(2⋅re(x))
 
     In [5]: x = Symbol("x", real=True)
@@ -472,19 +472,19 @@ Functions
     Out[1]: sin(x)⋅sin(y) + cos(x)⋅cos(y)
 
     In [2]: cos(2*x).expand(trig=True)
-    Out[2]: 
-         2       
+    Out[2]:
+         2
     2⋅cos (x) - 1
 
     In [3]: sinh(I*x**2)
-    Out[3]: 
+    Out[3]:
          ⎛ 2⎞
     ⅈ⋅sin⎝x ⎠
 
 **zeta function**
 
     In [4]: zeta(5, x**2)
-    Out[4]: 
+    Out[4]:
      ⎛    2⎞
     ζ⎝5, x ⎠
 
@@ -492,9 +492,9 @@ Functions
     Out[5]: ζ(5, 2)
 
     In [6]: zeta(4, 1)
-    Out[6]: 
+    Out[6]:
      4
-    π 
+    π
     ──
     90
 
@@ -508,8 +508,8 @@ Functions
     Out[9]: a!
 
     In [13]: gamma(b+2).series(b, 0, 3)
-    Out[13]: 
-                            2  2             2  2                        
+    Out[13]:
+                            2  2             2  2
                            π ⋅b    EulerGamma ⋅b                2    ⎛ 3⎞
     1 + b - EulerGamma⋅b + ───── + ────────────── - EulerGamma⋅b  + O⎝b ⎠
                              12          2
@@ -517,19 +517,19 @@ Functions
 **polynomials**
 
     In [14]: chebyshevt(8,x)
-    Out[14]: 
-         8        6        4       2    
+    Out[14]:
+         8        6        4       2
     128⋅x  - 256⋅x  + 160⋅x  - 32⋅x  + 1
 
     In [15]: legendre(3, x)
-    Out[15]: 
-       3      
+    Out[15]:
+       3
     5⋅x    3⋅x
     ──── - ───
-     2      2 
+     2      2
 
     In [16]: hermite(3, x**2)
-    Out[16]: 
+    Out[16]:
        6       2
     8⋅x  - 12⋅x
 
@@ -599,12 +599,12 @@ Differential equations
 In *isympy*::
 
     In [10]: f(x).diff(x, x) + f(x)
-    Out[10]: 
-             2      
-            d       
+    Out[10]:
+             2
+            d
     f(x) + ───(f(x))
-             2      
-           dx       
+             2
+           dx
 
     In [11]: dsolve(f(x).diff(x, x) + f(x), f(x))
     Out[11]: f(x) = C₁⋅sin(x) + C₂⋅cos(x)
@@ -613,7 +613,7 @@ In *isympy*::
 
 You can use Sage to investigate ordinary differential equations. To solve the equation x'+x-1=0::
 
-    t = var('t')    
+    t = var('t')
     x = function('x', t)
     d = diff(x, t) + x - 1
     desolve(d, [x, t])
@@ -628,7 +628,7 @@ Algebraic equations
 In *isympy*::
 
     In [3]: solve(x**3 + 2*x**3 - 1, x)
-    Out[3]: 
+    Out[3]:
     ⎡ 2/3     2/3   6 ___       2/3   6 ___  ⎤
     ⎢3       3      ╲╱ 3 ⋅ⅈ    3      ╲╱ 3 ⋅ⅈ ⎥
     ⎢────, - ──── - ───────, - ──── + ───────⎥
@@ -636,11 +636,11 @@ In *isympy*::
 
 
     In [5]: solve( [x**2 + 4*y**2 -2, -10*x + 2*y -15], [x, y])
-    Out[5]:                                                                                                                                                      
-    ⎡⎛          ____              ____  ⎞  ⎛          ____              ____   ⎞⎤                                                                                  
-    ⎢⎜  150   ╲╱ 23 ⋅ⅈ   15   5⋅╲╱ 23 ⋅ⅈ ⎟  ⎜  150   ╲╱ 23 ⋅ⅈ   15   5⋅╲╱ 23 ⋅  ⎟⎥                                                                                   
-    ⎢⎜- ─── - ────────, ─── - ──────────⎟, ⎜- ─── + ────────, ─── + ────────── ⎟⎥                                                                                
-    ⎣⎝  101     101     202      101    ⎠  ⎝  101     101     202      101     ⎠⎦                                                                                
+    Out[5]:
+    ⎡⎛          ____              ____  ⎞  ⎛          ____              ____   ⎞⎤
+    ⎢⎜  150   ╲╱ 23 ⋅ⅈ   15   5⋅╲╱ 23 ⋅ⅈ ⎟  ⎜  150   ╲╱ 23 ⋅ⅈ   15   5⋅╲╱ 23 ⋅  ⎟⎥
+    ⎢⎜- ─── - ────────, ─── - ──────────⎟, ⎜- ─── + ────────, ─── + ────────── ⎟⎥
+    ⎣⎝  101     101     202      101    ⎠  ⎝  101     101     202      101     ⎠⎦
 
 **Sage**
 
@@ -665,7 +665,7 @@ In SymPy, matrices are created as instances from the Matrix class::
     In [1]: from sympy import Matrix
 
     In [2]: Matrix([ [1, 0 , 0], [0, 1, 0], [0, 0, 1] ])
-    Out[2]: 
+    Out[2]:
     ⎡1  0  0⎤
     ⎢       ⎥
     ⎢0  1  0⎥
@@ -677,7 +677,7 @@ It is possible to slice submatrices, since this is Python::
     In [4]: M = Matrix(2, 3, [1, 2, 3, 4, 5, 6])
 
     In [5]: M[0:2,0:2]
-    Out[5]: 
+    Out[5]:
     ⎡1  2⎤
     ⎢    ⎥
     ⎣4  5⎦
@@ -686,7 +686,7 @@ It is possible to slice submatrices, since this is Python::
     Out[6]: [6]
 
     In [7]: M[:,2]
-    Out[7]: 
+    Out[7]:
     ⎡3⎤
     ⎢ ⎥
     ⎣6⎦
@@ -702,7 +702,7 @@ One basic operation involving matrices is the determinant::
 
     In [10]: M = Matrix(( [2, 0, 0, 1, 0], [3, 5, 0, 1, 0], [10, 4, 0, 1, 2], [1, 6, 0, 0, 0], [0, 4, 0, 2, 2] ))
     In [12]: M
-    Out[12]: 
+    Out[12]:
     ⎡2   0  0  1  0⎤
     ⎢              ⎥
     ⎢3   5  0  1  0⎥
@@ -727,17 +727,17 @@ Matrix transposition with **transpose()**::
     In [15]: m = Matrix(( (1,2+I), (3,4) ))
 
     In [16]: m
-    Out[16]: 
+    Out[16]:
     ⎡1  2 + ⅈ⎤
     ⎢        ⎥
     ⎣3    4  ⎦
 
     In [17]: m.transpose()
-    Out[17]: 
+    Out[17]:
     ⎡  1    3⎤
     ⎢        ⎥
     ⎣2 + ⅈ  4⎦
-    
+
     In [19]: m.T == m.transpose()
     Out[19]: True
 
@@ -756,7 +756,7 @@ Sage provides standard constructions from linear algebra::
     A = M([2, 5, 6, 4, 7, 10, 1, 0, 3])
     det(A)
       -10
-  
+
 ''''''''''
 Geometry
 ''''''''''
@@ -813,9 +813,9 @@ These entities are available::
     Out[9]: 2/3
 
     In [10]: s.length
-    Out[10]: 
+    Out[10]:
       ____
-    ╲╱ 13 
+    ╲╱ 13
 
     In [11]: s.midpoint
     Out[11]: (5/2,)
@@ -825,14 +825,14 @@ These entities are available::
 The *point(points, **kwds)* function return either a 2d or 3d point or sum of points. Here are some examples::
 
     point([(1,2), (1,3), (2,2)])
-      .. image:: point1.png
+      .. image:: img/point1.png
          :height: 500
          :width: 300
          :scale: 40 %
          :alt: Points of a triangle
 
     point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)
-      .. image:: point2.png
+      .. image:: img/point2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -844,7 +844,7 @@ Pattern matching
 
 **SymPy**
 
-Using the *.match* method and the *Wild* class you can perform pattern matching on expressions. 
+Using the *.match* method and the *Wild* class you can perform pattern matching on expressions.
 The method returns a dictionary with the needed substitutions. Here is an example::
 
     In [11]: from sympy import *
@@ -887,7 +887,7 @@ Printing
 
 **SymPy**
 
-There are many ways of printing mathematical expressions. 
+There are many ways of printing mathematical expressions.
 Two of the most common methods are::
     * Standard printing
     * Pretty printing
@@ -904,14 +904,14 @@ Two of the most common methods are::
     Integral(c**2 + 2*c, c)
 
 *Pretty printing* is a nice ascii-art printing with the help of a *pprint* function::
-  
+
     In [1]: from sympy import Integral, pprint   # IPython session (pprint enabled by default)
 
     In [2]: from sympy.abc import c
 
     In [3]: pprint(c**3)
      3
-    c 
+    c
 
     In [4]: pprint(2/c)
     2
@@ -919,10 +919,10 @@ Two of the most common methods are::
     c
 
     In [5]: pprint(Integral(c**2+2*c, c))
-    ⌠              
-    ⎮ ⎛ 2      ⎞   
+    ⌠
+    ⎮ ⎛ 2      ⎞
     ⎮ ⎝c  + 2⋅c⎠ dc
-    ⌡ 
+    ⌡
 
 **Sage**
 
@@ -932,7 +932,7 @@ There are three common ways to print expressions in Sage::
     * Pretty printing
 
 *Standard printing* in Sage is almost identical with the printing from SymPy (Note that there is no print() function in Sage)::
-    
+
     c = var('c')
       c^3
     2/c
@@ -946,12 +946,12 @@ The *show()* function is the same as the *pprint()* function from SymPy::
     f.integral(x, 1, +Infinity)
       integrate(x^(-2*x), x, 1, +Infinity)
     show(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int4.png
+      .. image:: img/int4.png
 
 The *pretty_print()* function can be considered similar to the *show()* function, but the output is slightly different (pretty_print() displays the integral on one line, whereas show() displays it on three lines.)::
 
     pretty_print(integrate(x^(-2*x), x, 1, +Infinity))
-      .. image:: int5.png
+      .. image:: img/int5.png
 
 ''''''''''
 Plotting
@@ -966,12 +966,12 @@ PyGlet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     >>> Plot(sin(x*10)*cos(y*5) - x*y)
     [0]: -x*y + sin(10*x)*cos(5*y), 'mode=cartesian'
 
-    .. image:: plot.png
+    .. image:: img/plot.png
        :height: 500
        :width: 300
        :scale: 40 %
        :alt: Output of the plotting example
-       :target: plot.png
+       :target: img/plot.png
 
 **Sage**
 
@@ -983,8 +983,8 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
     p = polygon(L, rgbcolor=(1/8,1/4,1/2))
     t = text("hypotrochoid", (5,4), rgbcolor=(1,0,0))
     show(p+t, axes=false)
-      
-      .. image:: plot2.png
+
+      .. image:: img/plot2.png
          :height: 500
          :width: 300
          :scale: 40 %
@@ -993,7 +993,7 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false), you ca
 The function sin(x)/x has the following plot::
 
     plot(sin(x)/x, x, -100, 100).show(ymin=-1)
-      .. image:: plot3.png
+      .. image:: img/plot3.png
          :height: 500
          :width: 300
          :scale: 40 %
