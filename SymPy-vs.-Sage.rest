@@ -194,7 +194,7 @@ Here are some examples.
     Out[24]: 6.00000000000000
 
                                x
-- limit of f(x)= (3+sin(x))*e  as x -> ∞
+- limit of f(x)= (3+sin(x))*e  as x -> ∞::
 
     In [26]: limit((3 + sin(x))*exp(x), x, oo)
     Out[26]: ∞
