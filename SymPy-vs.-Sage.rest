@@ -24,10 +24,10 @@ The latest stable release of SymPy is 0.7.1.
 
 SymPy can be used
 
-  - Inside Python, as a library
-  - As an interactive command line, using IPython
-  - For programs (writing interpreted and compiled programs)
-  - And scripts (writing stand-alone Python scripts that use the SymPy library)
+- Inside Python, as a library
+- As an interactive command line, using IPython
+- For programs (writing interpreted and compiled programs)
+- And scripts (writing stand-alone Python scripts that use the SymPy library)
 
 ++++++
 Sage
