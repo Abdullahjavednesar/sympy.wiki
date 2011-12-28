@@ -78,7 +78,7 @@ Accepted Students
      - Mateusz Paprocki
      - [[GSoC 2011 Application Jeremias Yehdegho: Implementing F5|GSoC-2011-Application-Jeremias-Yehdegho:-Implementing-F5]]
      - https://f1728.wordpress.com/
-     - [[GSoC 2011 Report Jeremias Yehdegho: Implementing F5|GSoC-2011-Report-Jeremias-Yehdegho:-Implementing-F5]]
+     - [[GSoC 2011 Report Jeremias Yehdegho: Implementing F5|GSoC-2011-Report-Jeremias-Yehdegho:-Implementing-F5]] 
 
 More Stuff
 ----------
@@ -88,7 +88,7 @@ Traffic
 
 `Traffic <https://github.com/sympy/sympy/graphs/traffic>`_ data for March at github.  Google announced that SymPy was a mentoring organization on March 18, 2011.
 
-.. image:: img/github_gsoc_2011_traffic.png
+.. image:: github_gsoc_2011_traffic.png
 
 Forks
 ^^^^^
