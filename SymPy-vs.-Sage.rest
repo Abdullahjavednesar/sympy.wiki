@@ -22,7 +22,7 @@ SymPy
 SymPy was created by Ondřej Čertík and the development began in 2006. In 2007, SymPy was realeased to the public.
 The latest stable release of SymPy is 0.7.1.
 
-SymPy can be used::
+SymPy can be used
 
   - Inside Python, as a library
   - As an interactive command line, using IPython
