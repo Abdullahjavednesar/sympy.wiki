@@ -55,7 +55,8 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
 `prime`'s docstring is an example of a well formatted docstring.
 
 ```python
-"""Return the nth prime. 
+"""
+Return the nth prime. 
 
 Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
 approximately n*log(n) and can never be larger than 2**n.
