@@ -38,12 +38,12 @@ Sage
 Sage was created by William A. Stein and the development began in 2005. The first public release was in the same year.
 The latest stable release of Sage is Sage 4.7.2.
 
-Sage can be used in several ways::
+Sage can be used in several ways
 
-  - Notebook graphical interface
-  - Interactive command line
-  - Programs (writing interpreted and compiled programs)
-  - Scripts (writing stand-alone Python scripts that use the Sage library)
+- Notebook graphical interface
+- Interactive command line
+- Programs (writing interpreted and compiled programs)
+- Scripts (writing stand-alone Python scripts that use the Sage library)
 
 ++++++++++++++++++++
 Sympy (!)= Sage
