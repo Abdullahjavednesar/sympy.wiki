@@ -73,6 +73,16 @@ $ /tmp/test_sympy.sh |less
 
 And check manually, that no py.test run generated a stack trace. (search for "COMMIT" in the `less` environment, when all tests have finished)
 
+## Do the slow tests pass?
+
+Run the slow tests with 
+
+```bash
+$ ./bin/test --slow
+```
+
+Note that these will take a really long time to finish.  This should be tested in all relevant configurations.
+
 ## Do all examples work?
 
 ```bash
@@ -233,7 +243,9 @@ git push git@github.com:sympy/sympy.git master
 ## Get list of authors who contributed to the release
 Use `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u` to get the list of contributors (see [this page](http://stackoverflow.com/questions/6482436/list-of-authors-in-git-since-a-given-commit)). 
 
-This is a good time to update the `.mailmap` file, so that there are no duplicates.  You may need to email the people in question concerning the preferred spelling of their names/preferred email addresses, though you should generally prefer real email address to auto-generated addresses (like `devnull@localhost` or `john@example.(None)`), and names with accents to names without accents.  This should also be in sync with the AUTHORS file.  If you can't contact someone about the preferred email or name spelling, just use the version in the AUTHORS file. Note that when you update the `.mailmap` file, you should use the command `git log --format="%aN <%ae>" | sort -u`, which will show the whole log and include email addresses. 
+This is a good time to update the `.mailmap` file, so that there are no duplicates.  You may need to email the people in question concerning the preferred spelling of their names/preferred email addresses, though you should generally prefer real email address to auto-generated addresses (like `devnull@localhost` or `john@example.(None)`), and names with accents to names without accents.  This should also be in sync with the AUTHORS file.  If you can't contact someone about the preferred email or name spelling, just use the version in the AUTHORS file. Note that when you update the `.mailmap` file, you should use the command `git log --format="%aN <%aE>" | sort -u`, which will show the whole log and include email addresses. 
+
+Make .mailmap completely up-to-date, and then it will be easy to find if there are any people missing from AUTHORS/aboutus.txt.  There are five people in AUTHORS who are not in the git history (they are marked with a *), and one person in the git history who is not in AUTHORS (by request). Therefore, the number of people in AUTHORS should be exactly four more than from `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u | wc -l`.  Otherwise, people are missing, and they should be added before the release. Missing people in AUTHORS/aboutus should be added in the order of the first contribution.  The easiest way to determine this for a missing person is to find the first commit that of that person (or technically, the first merge commit that put it in master), check that commit out, and look at the state of AUTHORS from that point in history.  
 
 Sort the authors everywhere by last name.  Note that we decided to do this, instead of sorting by number commits or number of lines changed for fairness purposes (for example, if someone updates mpmath, they will unfairly have a larger count of line's changed; this can also happen, e.g., if someone moves some files around).  You can change the above bash command to use `sort -u +1 -2` which sorts on the second "field" in the list, which should be the last name.
 

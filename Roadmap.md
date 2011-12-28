@@ -5,7 +5,7 @@ The items in each block represent what we should work on in each version and wha
 ## sympy 0.6.0 ##
 
 * good numpy and mpmath integration
-* good Sage integration + tests (so that things like {{issue|881}}, {{issue|882}} or {{issue|924}} never occur again)
+* good Sage integration + tests (so that things like #881 #882 or #924 never occur again)
 * All useful SymPy modules and all important features should be documented at http://docs.sympy.org/, so that anyone who tries to find if SymPy can do something, can easily find it in docs.
 * assumptions
 

@@ -2,15 +2,13 @@ The sympy git server is at http://git.sympy.org/ . The main Sympy repository may
 
 The first and the most important thing is that you should understand that git is '''different'''. For example it uses staging area (so called index) for iteratively preparing commits. This and other great and unique features of git make it the preference of many developers, so go read its documentation - you would not regret!
 
- - git project page  http://git.or.cz/
- - git faq explaining many things http://git.or.cz/gitwiki/GitFaq
-   make sure you read mails referenced from the faq - they are really brilliant,
-   e.g. this mail by Linus about git and renames:
+* git project page  http://git.or.cz/
+* git faq explaining many things http://git.or.cz/gitwiki/GitFaq
+*: make sure you read mails referenced from the faq - they are really brilliant, e.g. this mail by Linus about git and renames:
+*: http://permalink.gmane.org/gmane.comp.version-control.git/217
 
-   http://permalink.gmane.org/gmane.comp.version-control.git/217
-
- - git wiki http://git.or.cz/gitwiki
- - git documentation http://git.or.cz/gitwiki/GitDocumentation
+* git wiki http://git.or.cz/gitwiki
+* git documentation http://git.or.cz/gitwiki/GitDocumentation
 
 
 Here is a nice cheatsheet which will probably make your life easier in the beginning:

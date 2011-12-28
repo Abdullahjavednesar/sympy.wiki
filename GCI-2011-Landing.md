@@ -184,24 +184,32 @@ Tests should throughly test the output of the function, so that we can know righ
 In addition to tests, examples for the main functionality of classes and functions must be present in the appropriate docstrings:
 
 ```
-def center(self):
-    """The center of the ellipse.
-
-    Returns
-    -------
-    center : number
-
+def prime(n):
+    """Return the nth prime. 
+    
+    Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
+    approximately n*log(n) and can never be larger than 2**n.
+    
+    See Also
+    ========
+    sympy.ntheory.primetest.isprime, primerange, primepi
+    
+    References
+    ==========
+    .. [1] http://primes.utm.edu/glossary/xpage/BertrandsPostulate.html
+    
     Examples
-    --------
-    >>> from sympy import Point, Ellipse
-    >>> p1 = Point(0, 0)
-    >>> e1 = Ellipse(p1, 3, 1)
-    >>> e1.center
-    Point(0, 0)
-
+    ========
+    >>> from sympy import prime
+    >>> prime(10)
+    29
+    >>> prime(1)
+    2
+    
     """
-    ...
 ```
+
+More details about docstrings is written in [[Writing documentation]].
 
 Unlike tests, the purpose of these examples, or _doctests_ as they are called, is to show the user how to use the function.  They should be instructive.
 
