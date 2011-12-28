@@ -177,9 +177,9 @@ Limits
 **SymPy**
 
 Limits in SymPy have the following syntax: *limit(function, variable, point)*.
-Here are some examples::
+Here are some examples.
 
-  - limit of f(x)= sin(x)/x as x -> 0::
+- limit of f(x)= sin(x)/x as x -> 0::
     
     In [20]: from sympy import *
 
@@ -188,13 +188,13 @@ Here are some examples::
     In [22]: limit(sin(x)/x, x, 0)
     Out[22]: 1
   
-  - limit of f(x)= 2*x+1 as x -> 5/2::
+- limit of f(x)= 2*x+1 as x -> 5/2::
 
     In [24]: limit(2*x+1, x, 5/2)
     Out[24]: 6.00000000000000
 
                                x
-  - limit of f(x)= (3+sin(x))*e  as x -> ∞
+- limit of f(x)= (3+sin(x))*e  as x -> ∞
 
     In [26]: limit((3 + sin(x))*exp(x), x, oo)
     Out[26]: ∞
