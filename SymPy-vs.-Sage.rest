@@ -1152,31 +1152,50 @@ Two of the most common methods are:
     >>> print Integral(c**2+2*c, c)
     Integral(c**2 + 2*c, c)
 
-*Pretty printing* is a nice ascii-art printing with the help of a *pprint* function.
-However, the proper way to set up pretty printing in SymPy is to use *init_printing()*:
+*Pretty printing* is a nice ascii-art printing with the help of a *pprint* function:
 
 ::
   
-    In [1]: from sympy import Integral, init_printing   # IPython session (pretty printing enabled by default)
+    In [1]: from sympy import Integral, pprint   # IPython session (pprint enabled by default)
 
     In [2]: from sympy.abc import c
 
-    In [3]: init_printing()
-
-    In [4]: c**3
+    In [3]: pprint(c**3)
      3
     c 
 
-    In [5]: 2/c
+    In [4]: pprint(2/c)
     2
     ─
     c
 
-    In [6]: Integral(c**2+2*c, c)
+    In [5]: pprint(Integral(c**2+2*c, c))
     ⌠              
     ⎮ ⎛ 2      ⎞   
     ⎮ ⎝c  + 2⋅c⎠ dc
     ⌡ 
+
+However, the proper way to set up pretty printing in SymPy is to use *init_printing(pretty_print=True, order=None, use_unicode=None, wrap_line=None, num_columns=None, no_global=False, ip=None)*:
+
+::
+
+    >>> from sympy import init_printing
+    >>> init_printing(use_unicode=False, wrap_line=False, no_global=True)
+    >>> from sympy import Integral, Symbol
+    >>> x = Symbol('x')
+    >>> Integral(x**3+2*x+1, x)
+      /                 
+     |                  
+     | / 3          \   
+     | \x  + 2*x + 1/ dx
+     |                  
+    /                   
+    >>> init_printing(pretty_print=True)
+    >>> Integral(x**3+2*x+1, x)
+    ⌠                  
+    ⎮ ⎛ 3          ⎞   
+    ⎮ ⎝x  + 2⋅x + 1⎠ dx
+    ⌡
 
 **Sage**
 
