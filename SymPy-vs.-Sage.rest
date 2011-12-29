@@ -853,7 +853,7 @@ The *solve()* function solves equations. To use it, you must specify some variab
 
     sage: x = var('x')
     sage: solve( (x^2 + 4*y^2 -2, -10*x + 2*y -15), (x, y) )
-    [[x == -1/101*I*sqrt(23) - 150/101, y == -5/101*I*sqrt(23) + 15/202], [x == 1/101*I*sqrt(23) - 150/101, y == 5/101*I*sqrt(23) + 15/202]]
+    [ [x == -1/101*I*sqrt(23) - 150/101, y == -5/101*I*sqrt(23) + 15/202], [x == 1/101*I*sqrt(23) - 150/101, y == 5/101*I*sqrt(23) + 15/202] ]
 
 ''''''''''''''''
 Linear Algebra
