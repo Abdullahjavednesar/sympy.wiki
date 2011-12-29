@@ -61,7 +61,9 @@ Sage can be used in several ways:
 - Scripts (writing stand-alone Python scripts that use the Sage library)
 
 The overall goal of Sage is to create a viable, free, open-source alternative to Maple, Mathematica, Magma and MATLAB.
-Sage integrates many specialized mathematics software into a common interface, for which a user needs to know only Python. However, Sage is not pure Python, since it makes use of many external packages written in many other languages and it is actually a collection of dozens different computer algebra systems.
+Sage integrates many specialized mathematics software into a common interface, for which a user needs to know only Python. 
+
+However, Sage is not pure Python, since it makes use of many external packages written in many other languages and it is actually a collection of dozens different computer algebra systems.
 
 \+ \+: full scientific stack, very functional, fast, large community.
 
