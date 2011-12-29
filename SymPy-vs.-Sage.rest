@@ -2,8 +2,10 @@
 SymPy vs. Sage
 ====================
 
-.. |SymPy| image:: pics/SymPy.png
-.. |Sage| image:: pics/Sage.png
+|SymPy| vs. |Sage|
+
+.. |SymPy| image:: SymPy.png
+.. |Sage| image:: Sage.png
 
 SymPy_ and Sage_ are *Computer algebra systems*.
 
@@ -20,13 +22,19 @@ SymPy
 
 **Sympy** is a Python library for symbolic computation that aims to become a full-featured computer algebra system and to keep the code simple to promote extensibility and comprehensibility.
 
-SymPy was created by Ondřej Čertík and the development began in 2006. In 2007, SymPy was realeased to the public.
-The latest stable release of SymPy is 0.7.1.
+SymPy was started by Ondřej Čertík in 2005 and he wrote some code in 2006 as well. In 11 March 2007, SymPy was realeased to the public.
+The latest stable release of SymPy is 0.7.1 (29 July 2011). There are more than 120 contributors to SymPy.
 
 SymPy can be used:
 
 - Inside Python, as a library
 - As an interactive command line, using IPython
+
+SymPy is entirely written in Python and does not require any external libraries, but various programs that can extend its capabilites can be installed.
+
+\+ \+: small library, pure Python, very functional, extensible, large community.
+
+\- \-: slow, needs better documentation.
 
 ++++++
 Sage
@@ -34,15 +42,22 @@ Sage
 
 **Sage** (previously **SAGE**) is a mathematical software with features covering many aspects of mathematics, including algebra, number theory and calculus.
 
-Sage was created by William A. Stein and the development began in 2005. The first public release was in the same year.
-The latest stable release of Sage is Sage 4.7.2.
+Sage was created by William A. Stein and the development began in 2005. The first public release was in the same year (24 February 2005).
+The latest stable release of Sage is Sage 4.7.2 (23 May 2011). There are more than 150 contributors to Sage.
 
 Sage can be used in several ways:
 
 - Notebook graphical interface
 - Interactive command line
-- Programs (writing interpreted and compiled programs)
+- Programs (writing interpreted programs)
 - Scripts (writing stand-alone Python scripts that use the Sage library)
+
+The overall goal of Sage is to create a viable, free, open-source alternative to Maple, Mathematica, Magma and MATLAB.
+Sage integrates many specialized mathematics software into a common interface, for which a user needs to know only Python. However, Sage is not pure Python, since it makes use of many external packages written in many other languages and it is actually a collection of dozens different computer algebra systems.
+
+\+ \+: full scientific stack, very functional, fast, large community.
+
+\- \-: very large, not a library, complicated design.
 
 ++++++++++++++++++++
 Sympy (!)= Sage
@@ -52,7 +67,7 @@ Both *SymPy* and *Sage* are cost free open source CASes written entirely in Pyth
 
 One of the differences between SymPy and Sage is the fact that Sage comes with a GUI - the Notebook graphical interface. This Notebook is useful because it allows you to write and run code, display 2d and 3d plots and organize and share your work. The Notebook is run by typing *notebook()* after you cd into the Sage directory and run *./sage*.
 The *notebook()* command starts the Sage notebook and opens your default browser to view it.
-However, SymPy can use plotting as well, by installing PyGlet.
+However, SymPy can use plotting as well, by installing Pyglet.
 
 ------------------------
 Operating System Support
@@ -71,6 +86,7 @@ Download & Installation
 ------------------------
 
 Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
+
 Sage can be installed either from a pre-built binary tarball or from source. The binary method is fastest and has fewest prerequisites. The source method may take a long time (from 1 hour to 14 days), depending on the computer (it took about two weeks to build Sage on the T-Mobile G1 Android telephone).
 
 --------------
@@ -80,7 +96,7 @@ Functionality
 +----------+----------+------------+-----------------------------------+---------------------------------------------------------------------------------------------------+
 |          | Formula  | Arbitrary  |             Calculus              |                                            Solvers                                                |
 |  System  |          |            +-------------+---------------------+-----------+--------------+-----------------------+------------------------+-----------------------+
-|          | editor   | precision  | Integration | Integral transforms | Equations | Inequalities | Diophantine equations | Differential equations | Recurrence relations  |
+|          | editor   | precision  | Integration |Integral transforms* | Equations | Inequalities | Diophantine equations | Differential equations | Recurrence relations  |
 +----------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+-----------------------+
 |  SymPy   |    No    |    Yes     |    Yes      |        No           |   Yes     |     Yes      |          No           |           Yes          |          Yes          |
 +----------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+-----------------------+
@@ -97,6 +113,69 @@ Functionality
 |  Sage    |   Yes   |   Yes   |     Yes      |   Yes    |   Yes   |
 +----------+---------+---------+--------------+----------+---------+
 
+\* Will be available in SymPy 0.7.2
+
+'''''''''''''''''''''''''
+Some syntax differences
+'''''''''''''''''''''''''
+
+*Sage* and *SymPy* may look very similar, but those are two very different systems with completely different internal design, non-overlapping features sets (e.g. Sage is very good at number theory and abstract algebra, but SymPy has sophisticated pretty printing and code generation frameworks) and quite different semantics.
+
+SymPy uses Python constructs only. Here is an example:
+
+::
+
+    >>> 2/7        # Python evaluates this to 0
+    0
+
+    >>> from __future__ import division         # We obtain a different result if we import division from __future__
+    >>> 2/7
+    0.285714285714
+
+In Sage, the example returns a Rational:
+
+::
+
+    sage: 2/7
+    2/7
+
+To obtain a Rational in SymPy, one of these methods must be used:
+
+::
+
+    >>> from sympy import Rational
+    >>> Rational(2, 7)
+    2/7
+
+    >>> from sympy import S
+    >>> S(2)/7
+    2/7
+
+In SymPy, to raise something to a power, you must use \*\*, not ^ as the latter uses the Python meaning, which is xor. 
+
+However, in Sage, both \*\* and ^ can be used to perform exponentation. This shows that Sage has a modified version of Python.
+
+::
+
+    In [1]: (x+1)^2       
+    ---------------------------------------------------------------------------
+    TypeError                                 Traceback (most recent call last)
+    /home/aoi_hana/sympy/<ipython-input-6-52730bce1577> in <module>()
+    ----> 1 (x+1)^2
+
+    TypeError: unsupported operand type(s) for ^: 'Add' and 'int'
+
+    In [2]: (x+1)**2
+    Out[2]: 
+           2
+    (x + 1)
+
+    sage: (x+1)^2
+    (x+1)^2
+
+    sage: (x+1)**2
+    (x+1)^2
+
 ''''''''''
 Algebra
 ''''''''''
@@ -104,7 +183,7 @@ Algebra
 **SymPy**
 
 To perform partial fraction decomposition *apart(expr, x)* must be used. To combine expressions, *together(expr, x)* is what you need.
-Here are some examples of these two and other common functions in ISymPy:
+Here are some examples of these two and other common functions in iSymPy:
 
 ::
 
@@ -151,39 +230,39 @@ Here are some examples of algebra in Sage:
 
 ::
 
-    1/( (x**2+2*x+1)*(x**2-1) )
-      1/((x^2 - 1)*(x^2 + 2*x + 1))
+    sage: 1/( (x**2+2*x+1)*(x**2-1) )
+    1/((x^2 - 1)*(x^2 + 2*x + 1))
 
-    expand((x-1)^2)
-      x^2 - 2*x + 1
+    sage: expand((x-1)^2)
+    x^2 - 2*x + 1
 
-    f = I + x - x 
-    simplify(f)
-      I
+    sage: f = I + x - x 
+    sage: simplify(f)
+    I
 
-    f = (cos(x)*sin(y))/sin(y)+(sin(x)*cos(y))/sin(x) 
-    simplify(f)
-      cos(x) + cos(y)
+    sage: f = (cos(x)*sin(y))/sin(y)+(sin(x)*cos(y))/sin(x) 
+    sage: simplify(f)
+    cos(x) + cos(y)
 
 In Sage, to return the exact value of expressions, *n()*, *.n(digits)* and *numerical_approx(var, prec)* are used:
 
 ::
 
-    n(pi)
-      3.14159265358979
+    sage: n(pi)
+    3.14159265358979
 
-    N(sqrt(2)*pi, digits=50)
-      4.4428829381583662470158809900606936986146216893757
+    sage: N(sqrt(2)*pi, digits=50)
+    4.4428829381583662470158809900606936986146216893757
 
-    numerical_approx(pi, prec=200)
-      3.1415926535897932384626433832795028841971693993751058209749
+    sage: numerical_approx(pi, prec=200)
+    3.1415926535897932384626433832795028841971693993751058209749
 
-    f = x^(-2*x)
-    f.integral(x, 1, +Infinity)
-      integrate(x^(-2*x), x, 1, +Infinity)
-    show(integrate(x^(-2*x), x, 1, +Infinity))
+    sage: f = x^(-2*x)
+    sage: f.integral(x, 1, +Infinity)
+    integrate(x^(-2*x), x, 1, +Infinity)
+    sage: show(integrate(x^(-2*x), x, 1, +Infinity))
       
-.. image:: pics/int4.png
+.. image:: int4.png
     
 ''''''''''
 Calculus
@@ -213,8 +292,8 @@ Limit of f(x)= 2*x+1 as x -> 5/2
 
 ::
 
-    In [24]: limit(2*x+1, x, 5/2)
-    Out[24]: 6.00000000000000
+    In [24]: limit(2*x+1, x, S(5)/2)     # The *S()* method must be used for 5/2 to be Rational in SymPy
+    Out[24]: 6
 
 **Sage**
 
@@ -222,16 +301,19 @@ The limit() function has this syntax: *limit(ex, dir=None, taylor=False, algorit
 
 ::
 
-    x = var('x')
-    f = (1+1/x)^x
-    f.limit(x = oo)
-      e
+    sage: x = var('x')
+    sage: f = (1+1/x)^x
+    sage: f.limit(x = oo)
+    e
 
-    f.limit(x = 5)
-      7776/3125
+    sage: f.limit(x = 5)
+    7776/3125
 
-    f.limit(x = I, taylor=True)
-      (-I + 1)^I
+    sage: f.limit(x = I, taylor=True)
+    (-I + 1)^I
+
+    sage: limit(2*x+1, x=5/2)       # 5/2 is Rational in Sage by default
+    6
 
 """""""""""""""""
 Differentiation
@@ -269,53 +351,53 @@ Differentiation
 
 ::
 
-    var ('x')        # declaration of variable x
-      x
-    f = cos(x**3); f
-      cos(x^3)
-    f.diff(x)
-      -3*x^2*sin(x^3)
-    show(f)                # show() is one of the pprint functions in Sage
+    sage: var ('x')        # declaration of variable x
+    x
+    sage: f = cos(x**3); f
+    cos(x^3)
+    sage: f.diff(x)
+    -3*x^2*sin(x^3)
+    sage: show(f)          # show() is one of the pprint functions in Sage
       
-.. image:: pics/so1.png
+.. image:: so1.png
 
 ::    
   
-    show(f.diff(x))
+    sage: show(f.diff(x))
       
-.. image:: pics/so2.png
+.. image:: so2.png
 
 ::    
   
-    f = atan(2*x); f
-      arctan(2*x)
-    f.diff(x)
-      2/(4*x^2 + 1)
-    show(f)
+    sage: f = atan(2*x); f
+    arctan(2*x)
+    sage: f.diff(x)
+    2/(4*x^2 + 1)
+    sage: show(f)
       
-.. image:: pics/so3.png
+.. image:: so3.png
 
 ::  
   
-    show(f.diff(x))
+    sage: show(f.diff(x))
       
-.. image:: pics/so4.png
+.. image:: so4.png
 
 ::
   
-    f = 1/tan(x); f
-      1/tan(x)
-    f.diff(x)
-      -(tan(x)^2 + 1)/tan(x)^2
-    show(f)
+    sage: f = 1/tan(x); f
+    1/tan(x)
+    sage: f.diff(x)
+    -(tan(x)^2 + 1)/tan(x)^2
+    sage: show(f)
       
-.. image:: pics/so5.png
+.. image:: so5.png
 
 ::    
  
-    show(f.diff(x))
+    sage: show(f.diff(x))
       
-.. image:: pics/so6.png
+.. image:: so6.png
 
 """"""""""""""""""
 Series expansion
@@ -364,13 +446,16 @@ Series expansion can be used with the *taylor(f, *args)* function:
 
 ::
 
-    taylor(cos(x), x, 0, 14)
-      -1/87178291200*x^14 + 1/479001600*x^12 - 1/3628800*x^10 + 1/40320*x^8 - 1/720*x^6 + 1/24*x^4 - 1/2*x^2 + 1
+    sage: taylor(cos(x), x, 0, 14)
+    -1/87178291200*x^14 + 1/479001600*x^12 - 1/3628800*x^10 + 1/40320*x^8 - 1/720*x^6 + 1/24*x^4 - 1/2*x^2 + 1
     
-    var('x, k')
-      (x, k)
-    taylor(sqrt (1 - k^2*sin(x)^2), x, 0, 6)
-      -1/720*(45*k^6 - 60*k^4 + 16*k^2)*x^6 - 1/24*(3*k^4 - 4*k^2)*x^4 - 1/2*k^2*x^2 + 1
+    sage: taylor(1/cos(x**2), x, 0, 14)
+    61/720*x^12 + 5/24*x^8 + 1/2*x^4 + 1
+    
+    sage: var('x, k')
+    (x, k)
+    sage: taylor(sqrt (1 - k^2*sin(x)^2), x, 0, 6)
+    -1/720*(45*k^6 - 60*k^4 + 16*k^2)*x^6 - 1/24*(3*k^4 - 4*k^2)*x^4 - 1/2*k^2*x^2 + 1
 
 """""""""""""
 Integration
@@ -378,14 +463,14 @@ Integration
 
 **SymPy**
 
-The *integrals* module in SymPy implements methods calculating definite and undefinite integrals of expressions.
+The *integrals* module in SymPy implements methods calculating definite and indefinite integrals of expressions.
 Principal method in this module is *integrate()*:
 
 - integrate(f, x) returns the indefinite integral |int1|
 - integrate(f, (x, a, b)) returns the definite integral |int2|
 
-.. |int1| image:: pics/int1.png
-.. |int2| image:: pics/int2.png
+.. |int1| image:: int1.png
+.. |int2| image:: int2.png
 
 SymPy can integrate:
 
@@ -440,7 +525,7 @@ SymPy can integrate:
 
 Here is an example of a definite integral (Calculate |integral1|):
   
-.. |integral1| image:: pics/int3.png
+.. |integral1| image:: int3.png
 
 ::
 
@@ -459,42 +544,42 @@ Sage can integrate some simple functions on its own:
 
 ::
       
-    f = x^2 + 2*x + 4     # ** and ^ represent the same thing
-    f.integral(x)
+    sage: f = x^2 + 2*x + 4     # ** and ^ represent the same thing
+    sage: f.integral(x)
     1/3*x^3 + x^2 + 4*x
 
 - rational functions:
 
 ::
 
-    f = (x+1)/(x^2 + 4*x + 4)
-    f.integral(x)
+    sage: f = (x+1)/(x^2 + 4*x + 4)
+    sage: f.integral(x)
     1/(x + 2) + log(x + 2)
 
 - exponential-polynomial functions:
 
 ::
 
-    f = 5*x^2 * exp(x) * sin(x)
-    f.integral(x)
+    sage: f = 5*x^2 * exp(x) * sin(x)
+    sage: f.integral(x)
     5/2*(x^2 - 1)*e^x*sin(x) - 5/2*(x^2 - 2*x + 1)*e^x*cos(x)
       
 - non-elementary integrals:
 
 ::
 
-    f = exp(-x**2)*erf(x)
-    f.integral(x)
+    sage: f = exp(-x**2)*erf(x)
+    sage: f.integral(x)
     1/4*sqrt(pi)*erf(x)^2
 
 The output of |integral2| in Sage is:
   
-.. |integral2| image:: pics/int3.png
+.. |integral2| image:: int3.png
 
 ::
 
-    f = x^2 * cos(x)
-    f.integral(x, 0, pi/2)
+    sage: f = x^2 * cos(x)
+    sage: f.integral(x, 0, pi/2)
     1/4*pi^2 - 2
     
 
@@ -529,13 +614,13 @@ Complex numbers
 
 This is an example of a complex number in Sage:
 
-::
+::  
 
-    C = ComplexField()
-    I = C.0
-    b = 1.5 + 2.5*I
-    loads(b.dumps()) == b
-      True
+    sage: C = ComplexField()
+    sage: I = C.0
+    sage: b = 15/10 + 25/10*I
+    sage: b
+    1.50000000000000 + 2.50000000000000*I
 
 """""""""""
 Functions
@@ -559,6 +644,11 @@ Functions
     Out[3]: 
          ⎛ 2⎞
     ⅈ⋅sin⎝x ⎠
+
+    In [11]: sinh(acosh(x))
+    Out[11]: 
+      _______   _______
+    ╲╱ x - 1 ⋅╲╱ x + 1 
 
 **zeta function**
 
@@ -624,11 +714,14 @@ Functions
 
 ::
 
-    (cos(90)+sin(30)).n(100)
-      -1.4361052402220319423532262217
+    sage: (cos(90)+sin(30)).n(100)
+    -1.4361052402220319423532262217
 
-    (cos(3) + tan(3)).n(5)
-      -1.1
+    sage: (cos(3) + tan(3)).n(5)
+    -1.1
+
+    sage: sinh(arccosh(x), hold=True).simplify()
+    sqrt(x - 1)*sqrt(x + 1)
 
 **zeta function**
 
@@ -636,12 +729,12 @@ The example below returns the Riemann zeta function evaluated at a complex numbe
 
 ::
 
-    i = ComplexField(30).gen()
-    z = 1 + i
-    z.zeta()
-      0.58215805981 - 0.92684856430*I
-    zeta(z)
-      0.58215805981 - 0.92684856430*I
+    sage: i = ComplexField(30).gen()
+    sage: z = 1 + i
+    sage: z.zeta()
+    0.58215805981 - 0.92684856430*I
+    sage: zeta(z)
+    0.58215805981 - 0.92684856430*I
 
 **factorials and gamma function**
 
@@ -649,45 +742,46 @@ The *factorial(*args, coerce=True, hold=False, dont_call_method_on_arg=False)* f
 
 ::
 
-    x = var('x')
-    factorial(10)
-      3628800
+    sage: x = var('x')
+    sage: factorial(10)
+    3628800
 
 The *gamma()* function is used for other nonnegative numbers that are not integers:
 
 ::
 
-    factorial(3/4)
-      gamma(7/4)
-    factorial(2.3)
-      2.68343738195577
+    sage: x = var('x')
+    sage: factorial(3/4)
+    gamma(7/4)
+    sage: factorial(2.3)
+    2.68343738195577
 
 These examples return the Gamma function and the incomplete form of it, evaluated for a complex number:
 
 ::
 
-    i = ComplexField(30).0
-    (1+i).gamma()
-      0.49801566824 - 0.15494982828*I
+    sage: i = ComplexField(30).0
+    sage: (1+i).gamma()
+    0.49801566824 - 0.15494982828*I
 
-    C, i = ComplexField(30).objgen()
-    (1+i).gamma_inc(2 + 3*i)
-      0.0020969148645 - 0.059981913655*I
+    sage: C, i = ComplexField(30).objgen()
+    sage: (1+i).gamma_inc(2 + 3*i)
+    0.0020969148645 - 0.059981913655*I
 
 **polynomials**
 
 ::
 
-    x = polygen(QQ, 'x')
-    chebyshev_U(2, x)
-      4*x^2 - 1
+    sage: x = polygen(QQ, 'x')
+    sage: chebyshev_U(2, x)
+    4*x^2 - 1
 
 Special functions like chebyshev or bessel have only numerical use in Sage. For symbolic use, the Maxima interface included in Sage must be used directly:
 
 ::
 
-    maxima.eval("f:bessel_y(v, w)")
-      'bessel_y(v,w)'
+    sage: maxima.eval("f:bessel_y(v, w)")
+    'bessel_y(v,w)'
 
 """"""""""""""""""""""""
 Differential equations
@@ -695,7 +789,7 @@ Differential equations
 
 **SymPy**
 
-In *isympy*:
+In *iSymPy*:
 
 ::
 
@@ -716,11 +810,11 @@ You can use Sage to investigate ordinary differential equations. To solve the eq
 
 ::
 
-    t = var('t')    
-    x = function('x', t)
-    d = diff(x, t) + x - 1
-    desolve(d, [x, t])
-      (c + e^t)*e^(-t)
+    sage: t = var('t')    
+    sage: x = function('x', t)
+    sage: d = diff(x, t) + x - 1
+    sage: desolve(d, [x, t])
+    (c + e^t)*e^(-t)
 
 """""""""""""""""""""
 Algebraic equations
@@ -728,7 +822,7 @@ Algebraic equations
 
 **SymPy**
 
-In *isympy*:
+In *iSymPy*:
 
 ::
 
@@ -753,9 +847,13 @@ The *solve()* function solves equations. To use it, you must specify some variab
 
 ::
 
-    x = var('x')
-    solve(x^3 + 2*x^3 - 1, x)
-      [x == 1/6*(I*sqrt(3) - 1)*3^(2/3), x == 1/6*(-I*sqrt(3) - 1)*3^(2/3), x == 1/3*3^(2/3)]
+    sage: x = var('x')
+    sage: solve(x^3 + 2*x^3 - 1, x)
+    [x == 1/6*(I*sqrt(3) - 1)*3^(2/3), x == 1/6*(-I*sqrt(3) - 1)*3^(2/3), x == 1/3*3^(2/3)]
+
+    sage: x = var('x')
+    sage: solve( (x^2 + 4*y^2 -2, -10*x + 2*y -15), (x, y) )
+    [[x == -1/101*I*sqrt(23) - 150/101, y == -5/101*I*sqrt(23) + 15/202], [x == 1/101*I*sqrt(23) - 150/101, y == 5/101*I*sqrt(23) + 15/202]]
 
 ''''''''''''''''
 Linear Algebra
@@ -864,20 +962,36 @@ Sage provides standard constructions from linear algebra:
 
 ::
 
-    A = Matrix([[1, 0 , 0], [0, 1, 0], [0, 0, 1]])
-      [1 0 0]
-      [0 1 0]
-      [0 0 1]
+    sage: A = Matrix([ [1, 0 , 0], [0, 1, 0], [0, 0, 1] ])
+    [1 0 0]
+    [0 1 0]
+    [0 0 1]
 
 *det(x)* returns the determinant of x:
 
 ::
 
-    M = MatrixSpace(QQ, 3, 3)
-    A = M([2, 5, 6, 4, 7, 10, 1, 0, 3])
-    det(A)
-      -10
-  
+    sage: M = MatrixSpace(QQ, 3, 3)
+    sage: A = M([2, 5, 6, 4, 7, 10, 1, 0, 3])
+    sage: det(A)
+    -10
+
+It is not possible to define a matrix with various types of numbers.
+
+::
+
+    sage: M = MatrixSpace(CC, 2, 2)   # Complex numbers matrix
+    sage: A = M( [1,2+I,3,4] )      # both integer and complex numbers
+    sage: transpose(A)
+    [1.00000000000000                           3.00000000000000]
+    [2.00000000000000 + 1.00000000000000*I      4.00000000000000]
+
+    sage: M = MatrixSpace(ZZ, 2, 2)   # integer numbers
+    sage: A = M( [1,2,3,4] )
+    sage: transpose(A)
+    [1 3]
+    [2 4]
+
 ''''''''''
 Geometry
 ''''''''''
@@ -952,16 +1066,16 @@ The *point(points, **kwds)* function return either a 2d or 3d point or sum of po
 
 ::
 
-    point([(1,2), (1,3), (2,2)])
+    sage: point([(1,2), (1,3), (2,2)])
       
-.. image:: pics/points1.png
+.. image:: points1.png
    :alt: Points of a triangle
 
 ::
 
-    point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)
+    sage: point([(cos(theta), sin(theta)) for theta in srange(0, 2*pi, pi/8)]).show(frame=True)
       
-.. image:: pics/points2.png
+.. image:: points2.png
    :alt: The trigonometric circle highlighted by points
 
 ''''''''''''''''''
@@ -1002,15 +1116,15 @@ The *wild(n=0)* function returns the n-th wild-card for pattern matching and sub
 
 ::
 
-    x,y = var('x,y')
-    w0 = SR.wild(0); w1 = SR.wild(1)
-    pattern = sin(x)*w0*w1^2; pattern
+    sage: x,y = var('x,y')
+    sage: w0 = SR.wild(0); w1 = SR.wild(1)
+    sage: pattern = sin(x)*w0*w1^2; pattern
     $0*$1^2*sin(x)
-    f = atan(sin(x)*3*x^2); f
+    sage: f = atan(sin(x)*3*x^2); f
     arctan(3*x^2*sin(x))
-    f.has(pattern)
+    sage: f.has(pattern)
     True
-    f.subs(pattern == x^2)
+    sage: f.subs(pattern == x^2)
     arctan(x^2)
 
 ''''''''''
@@ -1023,7 +1137,7 @@ There are many ways of printing mathematical expressions.
 Two of the most common methods are:
 
 - Standard printing
-- Pretty printing
+- Pretty printing using the init_printing() method
 
 *Standard printing* is the return value of *str(expression)*:
 
@@ -1038,24 +1152,27 @@ Two of the most common methods are:
     >>> print Integral(c**2+2*c, c)
     Integral(c**2 + 2*c, c)
 
-*Pretty printing* is a nice ascii-art printing with the help of a *pprint* function:
+*Pretty printing* is a nice ascii-art printing with the help of a *pprint* function.
+However, the proper way to set up pretty printing in SymPy is to use *init_printing()*:
 
 ::
   
-    In [1]: from sympy import Integral, pprint   # IPython session (pprint enabled by default)
+    In [1]: from sympy import Integral, init_printing   # IPython session (pretty printing enabled by default)
 
     In [2]: from sympy.abc import c
 
-    In [3]: pprint(c**3)
+    In [3]: init_printing()
+
+    In [4]: c**3
      3
     c 
 
-    In [4]: pprint(2/c)
+    In [5]: 2/c
     2
     ─
     c
 
-    In [5]: pprint(Integral(c**2+2*c, c))
+    In [6]: Integral(c**2+2*c, c)
     ⌠              
     ⎮ ⎛ 2      ⎞   
     ⎮ ⎝c  + 2⋅c⎠ dc
@@ -1073,31 +1190,31 @@ There are three common ways to print expressions in Sage:
 
 ::
     
-    c = var('c')
-      c^3
+    sage: c = var('c')
+    c^3
+    sage: 2/c
     2/c
-      2/c
-    integrate(c**2+2*c, c)
-      1/3*c^3 + c^2
+    sage: integrate(c**2+2*c, c)
+    1/3*c^3 + c^2
 
 The *show()* function is the same as the *pprint()* function from SymPy:
 
 ::
 
-    f = x^(-2*x)
-    f.integral(x, 1, +Infinity)
-      integrate(x^(-2*x), x, 1, +Infinity)
-    show(integrate(x^(-2*x), x, 1, +Infinity))
+    sage: f = x^(-2*x)
+    sage: f.integral(x, 1, +Infinity)
+    integrate(x^(-2*x), x, 1, +Infinity)
+    sage: show(integrate(x^(-2*x), x, 1, +Infinity))
       
-.. image:: pics/int4.png
+.. image:: int4.png
 
 The *pretty_print()* function can be considered similar to the *show()* function, but the output is slightly different (pretty_print() displays the integral on one line, whereas show() displays it on three lines.):
 
 ::
 
-    pretty_print(integrate(x^(-2*x), x, 1, +Infinity))
+    sage: pretty_print(integrate(x^(-2*x), x, 1, +Infinity))
       
-.. image:: pics/int5.png
+.. image:: int5.png
 
 ''''''''''
 Plotting
@@ -1105,7 +1222,7 @@ Plotting
 
 **SymPy**
 
-PyGlet is required to use the plotting function of SymPy in 2d and 3d. Here is an example:
+Pyglet is required to use the plotting function of SymPy in 2d and 3d. Here is an example:
 
 ::
 
@@ -1114,7 +1231,7 @@ PyGlet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     >>> Plot(sin(x*10)*cos(y*5) - x*y)
     [0]: -x*y + sin(10*x)*cos(5*y), 'mode=cartesian'
 
-.. image:: pics/plot.png
+.. image:: plot.png
    :alt: Output of the plotting example
 
 **Sage**
@@ -1124,22 +1241,21 @@ For example, here is a blue hypotrochoid. By typing *show(p, axes=false)*, you c
 
 ::
 
-    L = [[6*cos(pi*i/100)+5*cos((6/2)*pi*i/100),\
-    6*sin(pi*i/100)-5*sin((6/2)*pi*i/100)] for i in range(200)]
-    p = polygon(L, rgbcolor=(1/8,1/4,1/2))
-    t = text("hypotrochoid", (5,4), rgbcolor=(1,0,0))
-    show(p+t, axes=false)
+    sage: L = [[6*cos(pi*i/100)+5*cos((6/2)*pi*i/100), 6*sin(pi*i/100)-5*sin((6/2)*pi*i/100)] for i in range(200)]
+    sage: p = polygon(L, rgbcolor=(1/8,1/4,1/2))
+    sage: t = text("hypotrochoid", (5,4), rgbcolor=(1,0,0))
+    sage: show(p+t, axes=false)
       
-.. image:: pics/plot2.png
+.. image:: plot2.png
    :alt: Hypotrochoid (axes are disabled)
 
 The function sin(x)/x has the following plot:
 
 ::
 
-    plot(sin(x)/x, x, -100, 100).show(ymin=-1)
+    sage: plot(sin(x)/x, x, -100, 100).show(ymin=-1)
 
-.. image:: pics/plot3.png
+.. image:: plot3.png
    :alt: Output of sin(x)/x
 
 ''''''''''''
