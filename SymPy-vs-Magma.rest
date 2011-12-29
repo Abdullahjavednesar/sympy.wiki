@@ -1,5 +1,6 @@
 Differences Between SymPy and Magma
 ===================================
+
 Brief History
 *************
 
@@ -21,31 +22,31 @@ Magma focuses on Algebra (like Algebraic Number Theory, Linear Algebra, Commutat
 
 The third difference is in the printing way. There are many ways how expression can be printed. I'll give you some example.
 
-*Standard:*
+**Standard:**
 
- x**2 / (x*8)**3
+ :math:`x**2 / (x*8)**3`
  
-*Sympy (Standard):*
+**Sympy (Standard):**
 
- x**2 / (x*8)**3
+ :math:`x**2 / (x*8)**3`
 
 You see that "Standard Printing" can be so confusing, if used with complicated formula. 
 
 Magma has a little improvements too in this area. It changes '**' symbol with '^' symbol.
 
-*Magma (Standard):*
+**Magma (Standard):**
 
- x^2 / (x*8)^3
+ :math:`x^2 / (x*8)^3`
  
 But the best way to have an easy-to-read, even for a complicated formula, is with using SymPy's pprint() method.
 
-*SymPy (pprint() method):*
+**SymPy (pprint() method):**
 
-   2  
-  x   
-------
-  3    
- x (24)
+ :math:`x^2` 
+
+ :math:`---------`
+
+ :math:`x^3(24)`
 
 Did you see the difference? pprint() method is the simplest, right?
 
@@ -57,68 +58,59 @@ Let's see some examples of how these 2 Mathematical Systems is solving the same 
 Problem no. 1
 +++++++++++++
 
-*Problem:*
+**Problem:**
 
  Using Magma and SymPy, solve this formula: (x*2)^3, with using 'x' as a symbol.
 
-*SymPy:*
+**SymPy:**
+
+.. code:: Python
 
  from sympy import *
- 
  x = Symbol('x')
- 
  pprint((x*2)**3)
  
-*Magma:*
+**Magma:**
 
  (Magma cannot solve symbolic mathematics problem)
  
-*Conclusion*
+**Conclusion**
  
  In this part, SymPy is proved to be a better way to solve a symbolic mathematics problem.
 
 Problem no. 2
 +++++++++++++
 
-*Problem:*
+**Problem:**
 
  Using Magma and SymPy, create a list with value from 1 to 10. Iterate it, and times each of them.
  
-*SymPy:*
+**SymPy:**
+
+.. code:: Python
 
  from sympy import *
- 
  x = [1,2,3,4,5,6,7,8,9,10)
- 
  x_count = 0
- 
  for each_x in x:
- 
-   x_count += 1
- 
+     x_count += 1
  i = 0
- 
  y = x[i]
- 
  while(i < count-1):
- 
-   z = x[i+1]
- 	
-   zz = y*z
- 	
-   print(zz)
- 	
-   y = zz
- 	
-   i += 1
+     z = x[i+1]
+     zz = y*z
+     print(zz)
+     y = zz
+     i += 1
   
-*Magma:*
+**Magma:**
+
+.. code:: Python
 
  x := [1,2,3,4,5,6,7,8,9,10];
- 
  print &*x;
 
-*Conclusion*
+**Conclusion**
 
  In this problem, Magma is proved to be a better way in operating a list.
 
@@ -132,7 +124,7 @@ We’re sure that everything in this world, has both weaknesses and advantages. 
 
 If you want to decide whether using Magma or SymPy, please consider it based on what you really need. I'll give you some advices.
 
-*Use SymPy if:*
+**Use SymPy if:**
 
 -You have experience with Python or another Object Oriented Programming Language (Like Java, C, C#, etc)
 
@@ -141,7 +133,7 @@ If you want to decide whether using Magma or SymPy, please consider it based on 
 -You want to use an Open Source Program
 
 
-*Use Magma if:*
+**Use Magma if:**
 
 -You want to focus on developing Algebraic Program. Because Magma has in-depth coverage of all the major branches of algebra, number theory, algebraic geometry and finite incidence geometry
 
@@ -150,7 +142,7 @@ If you want to decide whether using Magma or SymPy, please consider it based on 
 Examine their features, and find what's the best for you.
 
 
-*I'm Yosi Pramajaya, and this is my article explaining the differences between Magma and SymPy. It's a work in progress for GCI 2011.*
+**I'm Yosi Pramajaya, and this is my article explaining the differences between Magma and SymPy. It's a work in progress for GCI 2011.**
 
 
 
