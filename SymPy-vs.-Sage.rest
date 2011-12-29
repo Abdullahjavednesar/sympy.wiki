@@ -1137,6 +1137,7 @@ There are many ways of printing mathematical expressions.
 Two of the most common methods are:
 
 - Standard printing
+- Pretty printing using the pprint() function
 - Pretty printing using the init_printing() method
 
 *Standard printing* is the return value of *str(expression)*:
