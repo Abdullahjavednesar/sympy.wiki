@@ -344,3 +344,14 @@ But the most important changes up front (at the top).  This includes major new f
   * Send an email to the list.  Include a copy of the release notes and the list of people who contributed to the release.
   * Make sure that there are milestone labels in the issue tracker for at least two versions in the future.  So if 0.7.0 is the most recently released version, make sure there are Milestone-release0.7.1 and Milestone-release0.7.2 labels.
   * Make sure any issues in the issue tracker that were fixed by the release are closed (this should not be done until the 0.7.0 branch is merged with master).
+
+## GCI Task :: Package the latest version of SymPy for the major distribution : OpenSUSE
+
+What have I done:
+ 
+ * I used SUSE Studio (because using it will become very easy)
+ * I used SymPy 0.7.1 (and add the installer for linux at /sympy-installer directory
+ * I've included Python there, so you just need to install the SymPy
+ * I've built the package in 2 formats: Live CD / DVD (.iso) and VM Ware / VirtualBox / KVM (.vmdk)
+
+That way is easier, and can be done by anyone.
