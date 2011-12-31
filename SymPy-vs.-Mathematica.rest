@@ -718,7 +718,7 @@ The output of |integral2| in Mathematica is:
 
 ::
 
-    In[1]:= Integrate[x^2*Cos[x], {x, 0, \[Pi]/2}]
+    In[1]:= Integrate[x^2*Cos[x], {x, 0, Pi/2}]
     Out[1]=
 
 .. image:: m23.png    
@@ -736,7 +736,7 @@ It is possible to get an approximation with *NIntegrate*:
 
 ::
 
-    In[1]:= NIntegrate[E^-E^x^2, {x, 1, \[Infinity]}]
+    In[1]:= NIntegrate[E^-E^x^2, {x, 1, Infinity}]
     Out[1]= 0.00849838
 
 """""""""""""""""
@@ -1321,7 +1321,7 @@ This is a complete graph with 10 vertices:
 
 ::
 
-    In[1]:= p = Table[{Cos[2 n \[Pi]/9], Sin[2 n \[Pi]/9]}, {n, 0, 9}];
+    In[1]:= p = Table[{Cos[2 n Pi/9], Sin[2 n Pi/9]}, {n, 0, 9}];
     In[2]:= Graphics[{Opacity[0.7], Blue, Line[Tuples[p, 2]], Red, PointSize[0.03], Point[p]}]
     Out[2]=
 
