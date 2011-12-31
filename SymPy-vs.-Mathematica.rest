@@ -590,7 +590,7 @@ This is the plot of successive series approximations to *sin(x)/x*:
     In[1]:= Plot[Evaluate[Table[Normal[Series[Sin[x]/x, {x, 0, n}]], {n, 20}]], {x, 0, 2 Pi}]
     Out[1]=
 
-.. image:: plot3.png
+.. image:: plot14.png
 
 """""""""""""
 Integration
@@ -1544,7 +1544,7 @@ Pyglet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     In[1]: Plot(cos(x*y*10))
     Out[1]: [0]: cos(10*x*y), 'mode=cartesian'
 
-.. image:: plot2.png
+.. image:: plot13.png
 
 **Mathematica**
 
