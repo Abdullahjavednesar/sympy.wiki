@@ -1221,7 +1221,7 @@ Matrix transposition is with *Transpose[m]*:
 ::
 
     In[1]:= Transpose[ { {1, 2+I}, {3, 4} } ] //MatrixForm
-    Out[1]=
+    Out[1]//MatrixForm=
 
 .. image:: m36.png
 
