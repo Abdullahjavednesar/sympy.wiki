@@ -199,7 +199,7 @@ Diophantine equations provide classic examples of undecidability.
 
 **Mathematica** applies methods based on the latest advances in number theory to solve them. Here are a few examples:
 
-1. *FindInstance[expr, vars, dom, n]* method finds particular solutions to Diophantine equations.
+* *FindInstance[expr, vars, dom, n]* method finds particular solutions to Diophantine equations.
 
 Find a solution instance of a system of equations:
 
@@ -219,7 +219,7 @@ Find a real solution instance of a system of equations and inequalities:
 
 .. image:: m2.png
 
-2. *Reduce[expr, vars, dom]* method is used to perform general reduction of Diophantine equations and inequalities.
+* *Reduce[expr, vars, dom]* method is used to perform general reduction of Diophantine equations and inequalities.
     
 Reduce equations and inequalities:
 
