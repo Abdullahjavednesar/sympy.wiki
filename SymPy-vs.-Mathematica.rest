@@ -71,7 +71,7 @@ If you want to get Mathematica for more than 15 days, then you can choose one of
 
 \+ \+: full scientific stack, fast, very functional, available in English, Chinese and Japanese.
 
-\- \-: very large, expensive, not open source (proprietary), no tensors support.
+\- \-: very large, expensive, not a library, not open source (proprietary).
 
 ++++++++++++++++++++++++
 Sympy (!)= Mathematica
