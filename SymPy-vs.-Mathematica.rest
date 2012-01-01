@@ -128,11 +128,13 @@ As you can see in the tables below, there are some differences between the avail
 
 \* Will be available in SymPy 0.7.2
 
+**Note**
+
+This document contains some examples from Mathematica's documentation and are under a different license than SymPy.
+
 '''''''''''''''''''''''''''''''''''''
 Some feature and syntax differences              
 '''''''''''''''''''''''''''''''''''''
-**Note**
-This document contains some examples from Mathematica's documentation and are under a different license than SymPy.
 
 """""""""
 Tensors
