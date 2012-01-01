@@ -1022,7 +1022,7 @@ Series expansion at poles:
 
 .. image:: plot1.png
 
-*LegendreQ[n, z]* gives the Legendre polynomial Pn(x):
+*LegendreP[n, z]* gives the Legendre polynomial Pn(x):
 
 ::
 
