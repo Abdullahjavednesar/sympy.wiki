@@ -484,7 +484,7 @@ Principal method in this module is *integrate()*:
 
 SymPy can integrate:
 
-- polynomial funtions:
+- polynomial functions:
 
 ::
 
@@ -502,7 +502,7 @@ SymPy can integrate:
     ── + x  + 4⋅x
     3 
 
-- rational funtions:
+- rational functions:
 
 ::
     
