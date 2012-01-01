@@ -139,8 +139,6 @@ Tensors
 **SymPy** has a module for tensors that defines indexed objects. However, the module isn't related to mathematical tensors, but it's useful for code generation.
 Here are some examples:
 
-To express the following matrix element example you would write:
-
 ::
 
     1) The Indexed class represents the entire indexed object.
@@ -157,6 +155,8 @@ To express the following matrix element example you would write:
     3) IndexedBase represents the `stem' of an indexed object, here `M'.
        The stem used by itself is usually taken to represent the entire
        array.
+
+To express the above matrix element example you would write:
 
 ::
 
