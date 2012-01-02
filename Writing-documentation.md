@@ -63,14 +63,17 @@ approximately n*log(n) and can never be larger than 2**n.
 
 See Also
 ========
+
 sympy.ntheory.primetest.isprime, primerange, primepi
 
 References
 ==========
+
 .. [1] http://primes.utm.edu/glossary/xpage/BertrandsPostulate.html
 
 Examples
 ========
+
 >>> from sympy import prime
 >>> prime(10)
 29
