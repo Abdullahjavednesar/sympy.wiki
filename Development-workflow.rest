@@ -717,12 +717,12 @@ If you prefer to test code manually, you will first have to set up your
 environment as described in the Workflow process section. Then, you need to
 obtain the patched files. If you're reviewing a pull request, you should get
 the requested branch into your sympy folder. Go into your folder and execute
-(<req> being the username of the pull requester and <branchname> being
+(<username> being the username of the pull requester and <branchname> being
 the git branch of the pull request)::
 
-    $ git remote add <req> git://github.com/<req>/sympy.git
-    $ git fetch <req>
-    $ git checkout -b <branchname> <req>/<branchname>
+    $ git remote add <username> git://github.com/<username>/sympy.git
+    $ git fetch <username>
+    $ git checkout -b <branchname> <username>/<branchname>
 
 After obtaining the pull request or patch, go to your sympy root directory and
 execute::
