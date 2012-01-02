@@ -762,7 +762,7 @@ before being considered as ready for release.
 
 - All tests must pass.
     - Rationale: We need to make sure we're not releasing buggy code.
-    - If new features are being implemented and/or fixes are added,
+    - If new features are being implemented and/or bug fixes are added,
       tests should be added for them as well.
 - The reviews (at least 1) must all be positive.
     - Rationale: We'd like everyone to agree on the merits of the patch.
