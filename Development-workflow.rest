@@ -720,7 +720,7 @@ the requested branch into your sympy folder. Go into your folder and execute
 (<req> being the username of the pull requester and <branchname> being
 the git branch of the pull request)::
 
-    $ git remote add <req> git@github.com:<req>/sympy.git
+    $ git remote add <req> git://github.com/<req>/sympy.git
     $ git fetch <req>
     $ git checkout -b <branchname> <req>/<branchname>
 
