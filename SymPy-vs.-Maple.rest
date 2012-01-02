@@ -1348,7 +1348,7 @@ The *nprintf()* command is the same as *sprintf()*, except that it returns a Map
 
 ::
 
-    > sprintf("%o %x", 2805, 2805); **or** nprintf("%o %x", 2805, 2805);
+    > sprintf("%o %x", 2805, 2805); or nprintf("%o %x", 2805, 2805);
 
 .. image:: o35.png
 .. image:: o36.png
