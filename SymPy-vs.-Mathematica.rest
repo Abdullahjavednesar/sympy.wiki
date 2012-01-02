@@ -71,7 +71,7 @@ If you want to get Mathematica for more than 15 days, then you can choose one of
 
 \+ \+: full scientific stack, fast, very functional, available in English, Chinese and Japanese.
 
-\- \-: very large, expensive, not open source (proprietary), no tensors support.
+\- \-: very large, expensive, not a library, not open source (proprietary).
 
 ++++++++++++++++++++++++
 Sympy (!)= Mathematica
@@ -128,20 +128,39 @@ As you can see in the tables below, there are some differences between the avail
 
 \* Will be available in SymPy 0.7.2
 
-''''''''''''''''''''''''''''''''''''
-Some features & syntax differences              
-''''''''''''''''''''''''''''''''''''
+**Note**
+
+This document contains some examples from Mathematica's documentation and are under a different license than SymPy.
+
+'''''''''''''''''''''''''''''''''''''
+Some feature and syntax differences              
+'''''''''''''''''''''''''''''''''''''
 
 """""""""
 Tensors
 """""""""
 
-**SymPy** has a module for tensors that defines indexed objects.
+**SymPy** has a module for tensors that defines indexed objects. However, the module isn't related to mathematical tensors, but it's useful for code generation.
 Here are some examples:
 
-To express the following matrix element example you would write:
+::
 
-.. image:: m5.png
+    1) The Indexed class represents the entire indexed object.
+               |
+            ___|___
+           '       '
+            M[i, j]
+           /   \__\______
+           |             |
+           |             |
+           |     2) The Idx class represent indices and each Idx can
+           |           optionally contain information about its range.
+           |
+    3) IndexedBase represents the `stem' of an indexed object, here `M'.
+       The stem used by itself is usually taken to represent the entire
+       array.
+
+To express the above matrix element example you would write:
 
 ::
 
@@ -187,7 +206,38 @@ If an IndexedBase object has no shape information, it is assumed that the array 
     In [8]: M[i, j].ranges
     Out[8]: [(0, m - 1), (0, n - 1)]
 
-**Mathematica** doesn't have support for tensors.
+**Mathematica** has the Ricci package for tensors:
+
+This is an example of a 2x5x3 tensor:
+
+::
+
+    In[1]:= t = Table[i1 + i2 i3, {i1, 2}, {i2, 5}, {i3, 3}]
+    Out[1]=
+    {{{2, 3, 4}, {3, 5, 7}, {4, 7, 10}, {5, 9, 13}, {6, 11, 16}}, {{3, 4, 5}, {4, 6, 8}, {5, 8, 11}, {6, 10, 14}, {7, 12, 17}}}
+
+*MatrixForm* displays the elements of the tensor in a two-dimensional array.
+
+::
+
+    In[1]:= t = Table[i1 + i2 i3, {i1, 2}, {i2, 5}, {i3, 3}] // MatrixForm
+    Out[1]=
+
+.. image:: m5.png
+
+Finding an element in a tensor:
+
+::
+
+    In[1]:= t[ [1, 3, 1] ]
+    Out[1]= 4
+
+*ArrayDepth[t]* gives the rank of the tensor. The rank of the tensor is equal to the number of indices needed to specify each element.
+
+::
+
+    In[1]:= ArrayDepth[t]
+    Out[1]= 3
 
 """""""""""""""""""""""
 Diophantine equations
@@ -201,40 +251,40 @@ Diophantine equations provide classic examples of undecidability.
 
 * *FindInstance[expr, vars, dom, n]* method finds particular solutions to Diophantine equations.
 
-Find a solution instance of a system of equations:
+Find an integer solution instance:
 
 ::
 
-    In[1]:= FindInstance[x^2 + y^2 + z^2 == -1 && z^2 == 2 x - 5 y, {x, y, z}]
-    Out[1]= 
+    In[1]:= FindInstance[x^2 - 3 y^2 == 1 && 10 < x < 100, {x, y}, Integers]
+    Out[1]=
 
 .. image:: m1.png
 
-Find a real solution instance of a system of equations and inequalities:
+Find several instances:
 
 ::
 
-    In[2]:= FindInstance[x^2 + y^2 + z^2 <= 1 && 9 z^3 == 2 x - 5 y - 7, {x, y, z}, Reals]
-    Out[2]= 
+    In[1]:= FindInstance[x^2 - 3 y^2 == 1 && 10 < x < 1000, {x, y}, Integers, 3]
+    Out[1]=
 
 .. image:: m2.png
 
 * *Reduce[expr, vars, dom]* method is used to perform general reduction of Diophantine equations and inequalities.
     
-Reduce equations and inequalities:
+Reduce a linear system of equations:
 
 ::
 
-    In[1]:= Reduce[x^2 - y^3 == 1, {x, y}]
+    In[1]:= Reduce[2 x + 3 y - 5 z == 1 && 3 x - 4 y + 7 z == 3, {x, y, z}, Integers]
     Out[1]= 
 
 .. image:: m3.png
 
-Use specific domains:
+Reduce a linear system of equations and inequalities:
 
 ::
 
-    In[1]:= Reduce[x^2 - 7 y^2 == 1 && x > 0 && y > 0, {x, y}, Reals]
+    In[1]:= Reduce[2 x + 3 y == 4 && 3 x - 4 y <= 5 && x - 2 y > -21, {x, y, z}, Integers]
     Out[1]= 
 
 .. image:: m4.png
@@ -609,7 +659,7 @@ Principal method in this module is *integrate()*:
 
 SymPy can integrate:
 
-- polynomial funtions:
+- polynomial functions:
 
 ::
 
@@ -627,7 +677,7 @@ SymPy can integrate:
     ── + x  + 4⋅x
     3 
 
-- rational funtions:
+- rational functions:
 
 ::
     
@@ -972,7 +1022,7 @@ Series expansion at poles:
 
 .. image:: plot1.png
 
-*LegendreQ[n, z]* gives the Legendre polynomial Pn(x):
+*LegendreP[n, z]* gives the Legendre polynomial Pn(x):
 
 ::
 
