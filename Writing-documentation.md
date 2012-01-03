@@ -19,7 +19,7 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
 
 ###Notes
 
-* Function and method docstrings can be made up of the following sections (order matters):
+* Function and method docstrings can be made up of the following sections:
 
   1. Short summary
   2. Deprecation warning
@@ -33,7 +33,7 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
   10. References
   11. Examples
 
-  Do not use unsupported sections! 
+  Do not use unsupported sections! New and rewritten/edited docstrings should have sections ordered in the order seen above, but old docstrings can be left as they are - it would be too much work and mess to change them. Order matters because it is easier for user to find particular information if sections are ordered consistently across SymPy (and also NumPy, SciPy,..).
 
   For more details see **[A guide to NumPy/SciPy
   documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**. There is also 
