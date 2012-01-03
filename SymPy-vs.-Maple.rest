@@ -644,8 +644,6 @@ Complex numbers
 
 **Maple**
 
-###
-
 ::
 
     > exp(I*2*x);
