@@ -127,6 +127,61 @@ Functionality
 
 This document contains some examples from Maple's documentation and are under a different license than SymPy.
 
+''''''''''''''''''''''''''
+Some syntax differences
+''''''''''''''''''''''''''
+
+In SymPy, to raise something to a power, you must use \*\*, not ^ as the latter uses the Python meaning, which is xor. 
+
+::
+
+    In [1]: (x+1)^2       
+    ---------------------------------------------------------------------------
+    TypeError                                 Traceback (most recent call last)
+    /home/aoi_hana/sympy/<ipython-input-6-52730bce1577> in <module>()
+    ----> 1 (x+1)^2
+
+    TypeError: unsupported operand type(s) for ^: 'Add' and 'int'
+
+    In [2]: (x+1)**2
+    Out[2]: 
+           2
+    (x + 1)
+
+However, in Maple, both ^ and \*\* mean exponentiation:
+
+::
+
+    > (x+1)^2;
+           2
+    (x + 1) 
+    > (x+1)**2;
+           2
+    (x + 1) 
+
+Another difference between SymPy and Maple is that you have to define symbols in SymPy before you can use them, while in Maple it isn't necessary.
+
+**SymPy**
+
+::
+
+    >>> x**2 + 2*x + 1
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    NameError: name 'x' is not defined
+
+    >>> from sympy import Symbol
+    >>> x = Symbol('x')
+    >>> x**2 + 2*x + 1
+    x**2 + 2*x + 1
+
+**Maple**
+
+::
+
+    > x**2 + 2*x + 1;
+    x^2 + 2*x + 1
+
 ''''''''''
 Algebra
 ''''''''''
@@ -183,8 +238,11 @@ Here are some examples of algebra in Maple:
 
 ::
 
-    > expand(1/(x+1)(x-1))
-    1/(x(x-1)+1)
+    > expand((x^2+x+1)/(x+2));
+      2                  
+     x        x       1  
+    ----- + ----- + -----
+    x + 2   x + 2   x + 2
 
 The *evalf()* method evaluates expressions:
 
@@ -200,7 +258,7 @@ The *evalf()* method evaluates expressions:
 
 ::
 
-    > with(Algebraic);
+    > with(Algebraic):
     > Divide(x^2+1, x+I, 'q');
     true
 
@@ -586,21 +644,24 @@ Complex numbers
 
 **Maple**
 
+###
+
 ::
 
-    > exp(I*2*x)
+    > exp(I*2*x);
 
 .. image:: o12.png
 
 ::
 
-    > Complex(2 + 3*I)
+    > assume(x, 'real');
+    > exp((I*2)*x);
+    exp((2*I)*x)
+
+    > Complex(2 + 3*I);
     2+3I
 
-    > Complex(I*2*x)
-    Complex(I*2*x)
-
-    > Complex(4/5, 2)
+    > Complex(4/5, 2);
     4/5+2*I
 
 """""""""""
@@ -1025,7 +1086,7 @@ The function *hadamard(A)* computes a bound on the maxnorm of det(A) where A is 
 
 ::
 
-    > with(LinearAlgebra);
+    > with(LinearAlgebra):
     > A := matrix(2, 2, [1, 3, 18, 3]);
 
 .. image:: o22.png
@@ -1124,7 +1185,7 @@ Define a point (*point(P,Px,Py)*):
 
 ::
 
-    > with(geometry);
+    > with(geometry):
     > point(A, 2, 3);
     A
 
@@ -1142,7 +1203,7 @@ Note that it is necessary to define at least three points for the *AreCollinear(
 
 ::
 
-    > with(geometry);
+    > with(geometry):
     > point(A, 0, 0), point(B, 3, 1), point(C, 5, 5), point(F, 2, 2);
     > AreCollinear(A, B, C);
     false
@@ -1153,7 +1214,7 @@ Define a segment (*segment(seg, [P1, P2])*):
 
 ::
 
-    > with(geometry);
+    > with(geometry):
     > point(A, 1, 2), point(B, 2, -3);
     A, B
     > segment(AB, [A,B])
@@ -1290,6 +1351,7 @@ There are several methods to print expressions in Maple:
 * print(e1, e2, ...) command
 * lprint(expr1, expr2,...) command
 * fprintf, sprintf, nprintf, printf commands
+* 2d ascii pretty printing in command line
 
 The *print(e1, e2, ...)* command is equal to the *pprint()* method from SymPy.
 
@@ -1358,6 +1420,8 @@ The *nprintf()* command is the same as *sprintf()*, except that it returns a Map
     > printf("%-2.5s:%2.5s:%2.5s", S, Sym, SymPyV);
 
 .. image:: o37.png
+
+Maple also has a 2d ASCII pretty printer that is used with the command line interface.
 
 ''''''''''
 Plotting
