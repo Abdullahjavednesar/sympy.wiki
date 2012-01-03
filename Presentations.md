@@ -2,7 +2,7 @@ On this page you can find presentations about SymPy that were given at conferenc
 
 | **Date** | **Author** | **Venue** | **Slides** | **Video** |
 |:---------|:-----------|:----------|:-----------|:----------|
-| 2011-12-07 | Mateusz Paprocki | [SciPy.In 2011](http://www.scipy.in/scipyin/2011) Conference, Mumbai, India, [Tutorial](http://mattpap.github.com/scipy-2011-tutorial/html/index.html) | |
+| 2011-12-07 | Mateusz Paprocki | [SciPy.In 2011](http://www.scipy.in/scipyin/2011) Conference, Mumbai, India | [Tutorial](http://mattpap.github.com/scipy-2011-tutorial/html/index.html) | |
 | 2011-08-27 | Mateusz Paprocki | [EuroSciPy 2011](http://www.euroscipy.org) Conference, Paris, France | [Poster](http://sympy.googlecode.com/svn/materials/presentations/euroscipy2011.pdf) | |
 | 2011-07-14 | Mark Dewing | [SciPy 2011](http://conference.scipy.org/scipy2011/) Conference, Austin, TX, USA | [scipy2011.pdf](http://sympy.googlecode.com/svn/materials/presentations/scipy2011.pdf) | |
 | 2011-07-12 | Mateusz Paprocki and Aaron Meurer | [SciPy 2011](http://conference.scipy.org/scipy2011/) Conference, Austin, TX, USA | [Tutorial](http://mattpap.github.com/scipy-2011-tutorial/html/index.html) | Parts: [1](http://www.archive.org/details/TuesdayTutorial-Room101-Part1), [2](http://www.archive.org/details/TuesdayTutorial-Room101-Part2), [3](http://www.archive.org/details/TuesdayTutorial-Room101-Part3), [4](http://www.archive.org/details/TuesdayTutorial-Room101-Part4) |
