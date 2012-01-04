@@ -670,6 +670,7 @@ To return a complex number in 'a+bI' format in Maple, there is the *evalc(expr)*
 
 ::
 
+<<<<<<< HEAD
     > evalc(exp(2*I*x));
 
 .. image:: cn1.png
@@ -695,6 +696,17 @@ Complex numbers division in Maple:
     > (2+3*I)/(3+7*I);
 
 .. image:: cn4.png
+=======
+    > assume(x, 'real');
+    > exp((I*2)*x);
+    exp((2*I)*x)
+
+    > Complex(2 + 3*I);
+    2+3I
+
+    > Complex(4/5, 2);
+    4/5+2*I
+>>>>>>> origin/master
 
 """""""""""
 Functions
