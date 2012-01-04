@@ -513,11 +513,13 @@ SymPy can integrate:
 
     In [7]: import sys
 
-    In [8]: sys.displayhook = pprint
+    In [8]: from sympy import init_printing
 
-    In [9]: x = Symbol('x')
+    In [9]: init_printing(use_unicode=False, wrap_line=False, no_global=True)
 
-    In [10]: integrate(x**2 + 2*x + 4, x)
+    In [10]: x = Symbol('x')
+
+    In [11]: integrate(x**2 + 2*x + 4, x)
      3           
     x     2      
     ── + x  + 4⋅x
