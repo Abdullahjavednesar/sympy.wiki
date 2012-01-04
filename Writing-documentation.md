@@ -49,6 +49,8 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
   * For section underlining use equals sign, `=======`.
 
   * Text that should be printed `verbatim` should be surrounded by two backticks (\`\`).  Text that is surrounded by only one set of backticks will be rendered as LaTeX math by MathJax.
+ 
+  * In the past the doctest runner didn't work if there was no blank line before the docstring's closing quotes. This bug has since been fixed. The blank line is nevertheless recommended in the PEPs.
 
 ### Examples
 
