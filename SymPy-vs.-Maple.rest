@@ -513,11 +513,13 @@ SymPy can integrate:
 
     In [7]: import sys
 
-    In [8]: sys.displayhook = pprint
+    In [8]: from sympy import init_printing
 
-    In [9]: x = Symbol('x')
+    In [9]: init_printing(use_unicode=False, wrap_line=False, no_global=True)
 
-    In [10]: integrate(x**2 + 2*x + 4, x)
+    In [10]: x = Symbol('x')
+
+    In [11]: integrate(x**2 + 2*x + 4, x)
      3           
     x     2      
     ── + x  + 4⋅x
@@ -1254,7 +1256,7 @@ Define a segment (*segment(seg, [P1, P2])*):
     > DefinedAs(AB)
     [A,B]		(3)
     > map(coord
-    [[1, 2], [2, -3]]
+    [ [1, 2], [2, -3] ]
 
 ''''''''''''''''''
 Pattern matching
@@ -1316,6 +1318,7 @@ There are many ways of printing mathematical expressions.
 Two of the most common methods are:
 
 - Standard printing
+- Pretty printing using the pprint() function
 - Pretty printing using the init_printing() method
 
 *Standard printing* is the return value of *str(expression)*:
