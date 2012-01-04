@@ -642,6 +642,22 @@ Complex numbers
     In [6]: exp(I*2*x).expand(complex=True)
     Out[6]: ⅈ⋅sin(2⋅x) + cos(2⋅x)
 
+    In [7]: exp(-2 + 3*I*x).expand(complex=True)
+    Out[7]: 
+      -2             -2         
+    ⅈ⋅ℯ  ⋅sin(3⋅x) + ℯ  ⋅cos(3⋅x)
+
+Complex number division in iSymPy:
+
+::
+
+    In [4]: from sympy import I
+    In [5]: ((2 + 3*I)/(3 + 7*I)).expand(complex=True)
+    Out[5]: 
+    27   5⋅ⅈ
+    ── - ───
+    58    58
+
 **Maple**
 
 ::
@@ -650,17 +666,35 @@ Complex numbers
 
 .. image:: o12.png
 
+To return a complex number in 'a+bI' format in Maple, there is the *evalc(expr)* command, which is a symbolic evaluator over the complex field.
+
 ::
 
-    > assume(x, 'real');
-    > exp((I*2)*x);
-    exp((2*I)*x)
+    > evalc(exp(2*I*x));
 
-    > Complex(2 + 3*I);
-    2+3I
+.. image:: cn1.png
 
-    > Complex(4/5, 2);
-    4/5+2*I
+::
+
+    > assume(x::real);
+    > evalc(exp((2*I)*x));
+
+.. image:: cn2.png
+
+::
+
+    > assume(x::real);
+    > evalc(exp(-2+(3*I)*x));
+
+.. image:: cn3.png
+
+Complex numbers division in Maple:
+
+::
+
+    > (2+3*I)/(3+7*I);
+
+.. image:: cn4.png
 
 """""""""""
 Functions
