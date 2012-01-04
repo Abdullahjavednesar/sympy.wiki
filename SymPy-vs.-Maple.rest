@@ -651,7 +651,7 @@ Complex number division in iSymPy:
 
 ::
 
-    In[4]: from sympy import I
+    In [4]: from sympy import I
     In [5]: ((2 + 3*I)/(3 + 7*I)).expand(complex=True)
     Out[5]: 
     27   5⋅ⅈ
