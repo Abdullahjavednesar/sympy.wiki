@@ -40,8 +40,5 @@ SymPy is available online at `SymPy Live`_. The site was developed specifically 
 
 .. _`SymPy Live`: http://live.sympy.org/
 
-\+ \+: small library, pure Python, very functional, extensible, large community.
-
-\- \-: slow, needs better documentation.
 
 +++++++++++++
