@@ -53,3 +53,55 @@ In 2007, Axiom was forked into two different open-source projects: OpenAxiom, an
 
 - Axiom is a literate program. 
 - The source code is becoming available in a set of volumes which are available on the [Axiom Developer](axiom-developer.org) website. These volumes contain the actual source code of the system.
+
+++++++++++++++++++++++++++++++++++++
+Difference between Sympy and Axiom
+++++++++++++++++++++++++++++++++++++
+
+-------------------------
+Operating System Support
+-------------------------
+
++----------------+---------+----------+-------+-----+---------+-------------------------------------+
+| System         | Windows | Mac OS X | Linux | BSD | Solaris |                Other                |
++----------------+---------+----------+-------+-----+---------+-------------------------------------+
+|  SymPy         |   Yes   |    Yes   |  Yes  | Yes |   Yes   |  Any system that supports Python    |
++----------------+---------+----------+-------+-----+---------+-------------------------------------+
+|  Axiom         |   Yes   |    Yes   |  Yes  | No  |   No    |                  No                 |
++----------------+---------+----------+-------+-----+---------+-------------------------------------+
+
+-------------------------
+Download & Installation
+-------------------------
+
+Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
+
+Axiom can be downloaded and installed from this website [[http://ws.apache.org/axiom/download.cgi][Axiom download]]. 
+
+---------------
+Functionality
+---------------
+
+As you can see in the tables below, there are some differences between the available features in both mathematical systems. 
+
++---------------+----------+------------+-----------------------------------+---------------------------------------------------------------------------+
+|               | Formula  | Arbitrary  |             Calculus              |                                  Solvers                                  |
+|  System       |          |            +-------------+---------------------+-----------+--------------+-----------------------+------------------------+
+|               | editor   | precision  | Integration |Integral transforms  | Equations | Inequalities | Diophantine equations | Differential equations |
++---------------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
+|  SymPy        |    No    |    Yes     |    Yes      |        No           |   Yes     |     Yes      |          No           |           Yes          |
++---------------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
+|  Axiom        |   No     |    Yes     |    Yes      |       No            |           |              |                       |                        |
++---------------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
+
++---------------+-----------------------+---------+---------+--------------+----------+---------+
+|               |        Solvers        | Graph   | Number  | Quantifier   | Boolean  |         |
+|  System       +-----------------------+         |         |              |          | Tensors |
+|               | Recurrence relations  | theory  | theory  | elimination  | algebra  |         |
++---------------+-----------------------+---------+---------+--------------+----------+---------+
+|  SymPy        |          Yes          |   No    |   Yes   |     No       |   Yes    |   Yes   |
++---------------+-----------------------+---------+---------+--------------+----------+---------+
+| Axiom         |                       |         |         |              |          |         |
++---------------+-----------------------+---------+---------+--------------+----------+---------+
+
+
