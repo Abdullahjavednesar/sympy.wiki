@@ -264,7 +264,7 @@ Now you have your own repository for the SymPy project. If your username in GitH
     
     [[img/dev-guide-forking-result.png]]
 
-Some tools connect to GitHub using SSH. To use these tools properly you need to find and configure your API Token.
+Some tools connect to GitHub without SSH. To use these tools properly you need to find and configure your API Token.
 
 On GitHub, click `“Account Settings”` then `“Account Admin.”`
 
