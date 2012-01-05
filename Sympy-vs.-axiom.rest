@@ -111,14 +111,15 @@ Conclusion
 
 SymPy and Axiom are trying to become nice open source alternatives to Maple/Mathematica. Their goal is to become reasonably fast.
 Axiom is a general purpose Computer Algebra system. It is useful for research and development of mathematical algorithms. It defines a strongly typed, mathematically correct type hierarchy. It has a programming language and a built-in compiler.
-Efforts are underway to extend this software to
-- develop a better user interface
-- make it useful as a teaching tool
-- develop an algebra server protocol
-- integrate additional mathematics
-- rebuild the algebra in a literate programming style
-- integrate logic programming
-- develop an Axiom Journal with refereed submissions.
+Efforts are underway to extend this software to : 
+
+-  develop a better user interface.
+-  make it useful as a teaching tool.
+-  develop an algebra server protocol.
+-  integrate additional mathematics.
+-  rebuild the algebra in a literate programming style.
+-  integrate logic programming.
+-  develop an Axiom Journal with refereed submissions.
 
 Another advantage of SymPy is that since it is written in pure Python (and doesn't need anything else), it is perfectly multiplatform, it's small and easy to install and use.
 
