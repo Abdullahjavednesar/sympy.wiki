@@ -76,7 +76,7 @@ Download & Installation
 
 Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
 
-Axiom can be downloaded and installed from this website [[http://ws.apache.org/axiom/download.cgi][Axiom download]]. 
+Axiom can be downloaded and installed from this website - [[http://ws.apache.org/axiom/download.cgi][Axiom Download]]. 
 
 ---------------
 Functionality
