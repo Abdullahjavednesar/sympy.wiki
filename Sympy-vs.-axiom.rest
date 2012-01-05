@@ -1,0 +1,47 @@
+======================
+SymPy vs. Axiom
+======================
+
+|SymPy| vs. |Axiom|
+
+.. |SymPy| image::![sympy.png](http://upload.wikimedia.org/wikipedia/commons/d/de/Sympy-160px.png) 
+.. |Axiom| image::
+
+SymPy_ and Axiom_ are *Computer algebra systems*.
+
+.. _SymPy: http://sympy.org/
+.. _Axiom: http://axiom-developer.org/
+
+**Computer Algebra System**
+    A software program that facilitates symbolic mathematics.
+    The core functionality of a CAS is manipulation of mathematical expressions in symbolic form.
+
++++++++
+SymPy
++++++++
+
+**Sympy** is a Python library for symbolic computation that aims to become a full-featured computer algebra system and to keep the code simple to promote extensibility and comprehensibility.
+
+SymPy was started by Ondřej Čertík in 2005 and he wrote some code in 2006 as well. In 11 March 2007, SymPy was realeased to the public.
+The latest stable release of SymPy is 0.7.1 (29 July 2011). As of beginning of December 2001 there have been over 150 people who contributed at least one commit to SymPy.
+
+SymPy can be used:
+
+- Inside Python, as a library
+- As an interactive command line, using IPython
+
+SymPy is entirely written in Python and does not require any external libraries, but various programs that can extend its capabilites can be installed:
+
+- gmpy, Cython --> speed improvement
+- Pyglet, Matplotlib --> 2d and 3d plotting
+- IPython --> interactive sessions
+
+SymPy is available online at `SymPy Live`_. The site was developed specifically for SymPy. It is a simple web shell that looks similar to iSymPy under the standard Python interpreter. SymPy Live uses Google App Engine as computational backend.
+
+.. _`SymPy Live`: http://live.sympy.org/
+
+\+ \+: small library, pure Python, very functional, extensible, large community.
+
+\- \-: slow, needs better documentation.
+
++++++++++++++
