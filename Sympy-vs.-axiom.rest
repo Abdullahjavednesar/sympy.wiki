@@ -4,8 +4,8 @@ SymPy vs. Axiom
 
 |SymPy| vs. |Axiom|
 
-.. |SymPy| image::![sympy.png](http://upload.wikimedia.org/wikipedia/commons/d/de/Sympy-160px.png) 
-.. |Axiom| image::
+.. |SymPy| image:: sympy.png 
+.. |Axiom| image:: axiom.png
 
 SymPy_ and Axiom_ are *Computer algebra systems*.
 
