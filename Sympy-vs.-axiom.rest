@@ -121,6 +121,8 @@ Efforts are underway to extend this software to :
 -  integrate logic programming.
 -  develop an Axiom Journal with refereed submissions.
 
+Though Axiom has been acclaimed as a milestone in the field but to date has tended to be used mainly by serious mathematical researchers only.
+
 Another advantage of SymPy is that since it is written in pure Python (and doesn't need anything else), it is perfectly multiplatform, it's small and easy to install and use.
 
 You can choose to use either SymPy or Axiom, depending on what your needs are. For more information you can go to the official sites of SymPy_ and Axiom_.
