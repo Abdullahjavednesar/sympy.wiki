@@ -110,6 +110,68 @@ Some Features and syntax differences
 
 One very important aspect of Axiom is that it uses types extensively. Everything you do in Axiom takes an input of one of the many types defined in Axiom, and produces an output of a particular type. One of the greatest difficulties for the beginner (well, it was certainly hard for me!) is making sense of the types, and ensuring that your input type is commensurate with the mathematics you are trying to do with it. But this is also one of Axiom’s greatest strengths.
 
+---------
+Calculus 
+---------
+
+"""""""""""""
+Integration
+"""""""""""""
+**SymPy**
+
+The integrals module in SymPy implements methdos calculating definite un undefinite integrals of expressions.
+
+Principal method in this module is integrate()
+Given below are a few examples
+:: 
+     >>> from sympy import *
+     >>> import sys
+     >>> x=Symbol('X')
+     >>> integrate((x**2+2*x+1)/((x+1)**6+1),x)
+       atan(X**3 + 3*X**2 + 3*X + 1)/3
+ 
+Another Example
+::
+     >>> integrate((sinh(1+sqrt(x+b))+2*sqrt(x+b)) / (sqrt(x+b) * (x + cosh(1+sqrt(x
+       + b)))), x)
+       2*log(X + cosh((B + X)**(1/2) + 1))
+Another Example
+::
+    >>>integrate(tan(atan(x)/3),x)
+    Integral(tan(atan(x)/3),x)
+
+INTEGRATING ERROR FUNCTIONS
+::
+    >>> integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
+        (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
+
+**Axiom**
+
+Integration is performed with the integrate command. Sometimes Axiom gets worried that an integrand may have a pole in the region of integration, in which case the addition of the string "noPole" will alleviate its fears:
+Here is an example of integration : 
+:: 
+  integrate((x**2+2*x+1)/((x+1)**6+1),x)
+  arctan(x^3+3x^2+3x+1)/3     
+                                                                     Type - Union(Expression Integer,...)
+
+Another Example
+::
+   ->integrate((sinh(1+sqrt(x+b))+2*sqrt(x+b)) / (sqrt(x+b) * (x + cosh(1+sqrt(x
+    + b)))), x)
+    2log(-2cosh(x+b+1)-2xsinh(x+b+1)-cosh(x+b+1))-2x+b
+                 Type: Union(Expression Integer,...)
+
+Another Example
+**A strong structure-checking algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
+::
+   ->integrate(tan(atan(x)/3),x)
+     (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
+                      Type: Union(Expression Integer,...)
+INTEGRATING ERROR FUNCTIONS
+::
+     ->integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
+      (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
+                           Type: Union(Expression Integer,...)
 ''''''''''''
 Conclusion
 ''''''''''''
