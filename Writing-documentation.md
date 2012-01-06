@@ -91,6 +91,7 @@ If description spans more than one line, subsequent lines must be indented. Here
 
     See Also
     ========
+
     rot_axis1: Returns a rotation matrix for a rotation of theta (in radians) 
         about the 1-axis
     rot_axis2: Returns a rotation matrix for a rotation of theta (in radians) 
