@@ -98,6 +98,10 @@ If description spans more than one line, subsequent lines must be indented. Here
 
 In this particular case the entire description is probably not even necessary because it is obvious that `rot_axis1` and `rot_axis2` have the same functionnality as `rot_axis3`. Nevertheless, the format is correct.
 
+A common mistake is to reference classes with ``class:Classname``, ``class:`Classname` `` or ``:class:`Classname` ``. That is wrong. Classes must be referenced the same way functions are - by their name if they are in the same file as the See Also section or by full path if they are in some other file. 
+
+
+
 ## TOCs and indexes
 
 In tables of content (TOC), e.g. on the [documentation front
