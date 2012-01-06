@@ -52,7 +52,10 @@ In the 1990s it was sold to NAG and given its current name. In 2001 it was withd
 In 2007, Axiom was forked into two different open-source projects: OpenAxiom, and FriCAS.Last stable release was in November 2001.
 
 - Axiom is a literate program. 
-- The source code is becoming available in a set of volumes which are available on the [Axiom Developer](axiom-developer.org) website. These volumes contain the actual source code of the system.
+- The source code is becoming available in a set of volumes which are available on the `Axiom Developer`_ website . 
+These volumes contain the actual source code of the system.
+
+.. _`Axiom Developer`:https://axiom-developer.org/
 
 ++++++++++++++++++++++++++++++++++++
 Difference between Sympy and Axiom
@@ -76,7 +79,9 @@ Download & Installation
 
 Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
 
-Axiom can be downloaded and installed from this website - `Axiom Download`: http://ws.apache.org/axiom/download.cgi. 
+Axiom can be downloaded and installed from the `Axiom Developer`_ website.
+
+.. _`Axiom Developer`:https://axiom-developer.org/  
 
 ---------------
 Functionality
@@ -166,7 +171,10 @@ Another Example
                  Type: Union(Expression Integer,...)
 
 Another Example
-**A strong structure-checking algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
+
+**A strong structure-checking algorithm ,Risch Algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
+
+Risch, is an algorithm for the calculus operation of indefinite integration.The algorithm transforms the problem of integration into a problem in algebra.The general case has been solved and implemented in Axiom.This is one of the strongest feature of Axiom.
 ::
    ->integrate(tan(atan(x)/3),x)
      (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
@@ -179,12 +187,12 @@ Integrating Error Functions
 
 
 ''''''''''
- MATRICES
+ MATRIX
 ''''''''''
 
 **SymPy**
 
-Defining a Matrice
+Defining a Matrix
 
 ::
   >>> Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
@@ -192,7 +200,7 @@ Defining a Matrice
       [-1,  2, -1]
       [ 0, -1,  2]
 
-Inverse of a Matrice
+Inverse of a Matrix
 ::
    >>> M=Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
    >>> M.inv()
@@ -200,12 +208,12 @@ Inverse of a Matrice
    [1/2,   1, 1/2]
    [1/4, 1/2, 3/4]
 
-Determinant of a matrice
+Determinant of a matrix
 ::
    >>> M.det()
    4
 
-Transpose of a matrice
+Transpose of a matrix
 ::
    >>> M.transpose()
    [ 2, -1,  0]
@@ -214,7 +222,7 @@ Transpose of a matrice
 
 **Axiom**
 
-Defining a matrice 
+Defining a matrix
 ::
    T:Matrix(Integer):=[[2,-1,0],[-1,2,-1],[0,-1,2]]
 
@@ -225,7 +233,7 @@ Defining a matrice
         + 0   - 1   2 +
                Type: Matrix Integer
 
-The inverse of Matrice
+The inverse of Matrix
 
 If we look at the inverse of the T matrix we see:
 ::
@@ -239,7 +247,7 @@ If we look at the inverse of the T matrix we see:
                Type: Matrix Fraction Integer
 
         
-Determinant of a Matrice
+Determinant of a Matrix
 ::
    1
                Type: Fraction Integer
@@ -285,11 +293,7 @@ Differentiation
 
 **Axiom**
 
-Use the Axiom function D or 'differntiate'to differentiate an expression.
-
-To find the derivative of an expression f with respect to a variable x, enter D(f, 
-
-x).
+Use the Axiom function 'differntiate'to differentiate an expression.
 The differentiate function takes three arguments:
 (1) the function to differentiate
 (2) the list of variables for differentiation
