@@ -27,14 +27,14 @@ The latest stable release of SymPy is 0.7.1 (29 July 2011). As of beginning of D
 
 SymPy can be used:
 
-- Inside Python, as a library
-- As an interactive command line, using IPython
+- Inside Python, as a library.
+- As an interactive command line, using IPython.
 
-SymPy is entirely written in Python and does not require any external libraries, but various programs that can extend its capabilites can be installed:
+SymPy is entirely written in Python and does not require any external libraries, but various programs that can extend its capabilities can be installed:
 
-- gmpy, Cython --> speed improvement
-- Pyglet, Matplotlib --> 2d and 3d plotting
-- IPython --> interactive sessions
+- gmpy, Cython --> speed improvement.
+- Pyglet, Matplotlib --> 2d and 3d plotting.
+- IPython --> interactive sessions.
 
 SymPy is available online at `SymPy Live`_. The site was developed specifically for SymPy. It is a simple web shell that looks similar to iSymPy under the standard Python interpreter. SymPy Live uses Google App Engine as computational backend.
 
@@ -52,7 +52,7 @@ In the 1990s it was sold to NAG and given its current name. In 2001 it was withd
 In 2007, Axiom was forked into two different open-source projects: OpenAxiom, and FriCAS.Last stable release was in November 2001.
 
 - Axiom is a literate program. 
-- The source code is becoming available in a set of volumes which are available on the `Axiom Developer`_ website . 
+- The source code is becoming available in a set of volumes which are available on the `Axiom Developer`_ website. 
 These volumes contain the actual source code of the system.
 
 .. _`Axiom Developer`:https://axiom-developer.org/
@@ -119,9 +119,7 @@ Type Declaration
 ::
    ->c:PositiiveInteger :=3                       Type:PositiveInteger
 
-In SymPy, to raise something to a power, you must use **, not ^ 
-
-However in Axiom both mean However, in Axiom, both ^ and ** mean exponentiation
+In SymPy, to raise something to a power, you must use **, not ^. However, in Axiom, both ^ and ** mean exponentiation.
 
 """""""""""""
 Integration
@@ -172,9 +170,9 @@ Another Example
 
 Another Example
 
-**A strong structure-checking algorithm ,Risch Algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
+**A strong structure-checking algorithm, Risch Algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
 
-Risch, is an algorithm for the calculus operation of indefinite integration.The algorithm transforms the problem of integration into a problem in algebra.The general case has been solved and implemented in Axiom.This is one of the strongest feature of Axiom.
+Risch, is an algorithm for the calculus operation of indefinite integration. The algorithm transforms the problem of integration into a problem in algebra. The general case has been solved and implemented in Axiom. This is one of the strongest feature of Axiom.
 ::
    ->integrate(tan(atan(x)/3),x)
      (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
@@ -293,11 +291,11 @@ Differentiation
 
 **Axiom**
 
-Use the Axiom function 'differntiate'to differentiate an expression.
+Use the Axiom function 'differentiate'to differentiate an expression.
 The differentiate function takes three arguments:
-(1) the function to differentiate
-(2) the list of variables for differentiation
-(3) and a list of powers for the variables
+(1) the function to differentiate.
+(2) the list of variables for differentiation.
+(3) and a list of powers for the variables.
 
 Examples
 ::
