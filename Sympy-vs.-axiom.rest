@@ -108,18 +108,20 @@ As you can see in the tables below, there are some differences between the avail
 Some Features and syntax differences
 -------------------------------------
 
-One very important aspect of Axiom is that it uses types extensively. Everything you do in Axiom takes an input of one of the many types defined in Axiom, and produces an output of a particular type. One of the greatest difficulties for the beginner (well, it was certainly hard for me!) is making sense of the types, and ensuring that your input type is commensurate with the mathematics you are trying to do with it. But this is also one of Axiom’s greatest strengths.
+One very important aspect of Axiom is that it uses types extensively. Everything you do in Axiom takes an input of one of the many types defined in Axiom, and produces an output of a particular type. One of the greatest difficulties for the beginner is making sense of the types, and ensuring that your input type is commensurate with the mathematics you are trying to do with it. But this is also one of Axiom’s greatest strengths.
 
----------
-Calculus 
----------
+Type Declaration
+::
+   ->c:PositiiveInteger :=3                       Type:PositiveInteger
+
+
 
 """""""""""""
 Integration
 """""""""""""
 **SymPy**
 
-The integrals module in SymPy implements methdos calculating definite un undefinite integrals of expressions.
+The integrals module in SymPy implements methdos calculating definite and indefinite integrals of expressions.
 
 Principal method in this module is integrate()
 Given below are a few examples
