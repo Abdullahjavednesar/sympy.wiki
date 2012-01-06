@@ -114,7 +114,9 @@ Type Declaration
 ::
    ->c:PositiiveInteger :=3                       Type:PositiveInteger
 
+In SymPy, to raise something to a power, you must use **, not ^ 
 
+However in Axiom both mean However, in Axiom, both ^ and ** mean exponentiation
 
 """""""""""""
 Integration
@@ -142,7 +144,7 @@ Another Example
     >>>integrate(tan(atan(x)/3),x)
     Integral(tan(atan(x)/3),x)
 
-INTEGRATING ERROR FUNCTIONS
+Integrating Error Functions
 ::
     >>> integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
         (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
@@ -169,7 +171,7 @@ Another Example
    ->integrate(tan(atan(x)/3),x)
      (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
                       Type: Union(Expression Integer,...)
-INTEGRATING ERROR FUNCTIONS
+Integrating Error Functions
 ::
      ->integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
       (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
@@ -180,9 +182,10 @@ INTEGRATING ERROR FUNCTIONS
  MATRICES
 ''''''''''
 
+**SymPy**
+
 Defining a Matrice
 
-**SymPy**
 ::
   >>> Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
       [ 2, -1,  0]
@@ -235,8 +238,7 @@ If we look at the inverse of the T matrix we see:
         +1  1  1+
                Type: Matrix Fraction Integer
 
-Notice that these are all integers because the determinant of this matrix is 1
-
+        
 Determinant of a Matrice
 ::
    1
@@ -248,6 +250,8 @@ Determinant of a Matrice
 '''''''''''''''''''''''
 
 **Axiom**
+
+An Example
 ::
    Let y be the unknown function in terms of x.
    ->y := operator 'y
@@ -267,6 +271,8 @@ Determinant of a Matrice
     Integer),...)
 
 **SymPy**
+
+An Example
 ::
    >>>f(x).diff(x, x) + f(x)
    >>>dsolve(f(x).diff(x, x) + f(x), f(x))  
@@ -299,6 +305,8 @@ Examples
             Type :Expression Integer
 
 **SymPy**
+
+Examples
 ::
    >>> diff(cos(x**3), x)
    -3*X**2*sin(X**3)
