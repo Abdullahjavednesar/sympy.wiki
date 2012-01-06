@@ -110,7 +110,7 @@ Functionality
 
 +------------+-----------------------+---------+---------+--------------+----------+---------+
 |            |        Solvers        | Graph   | Number  | Quantifier   | Boolean  |         |
-|  System    |-----------------------+         |         |              |          | Tensors |
+|  System    +-----------------------+         |         |              |          | Tensors |
 |            | Recurrence relations  | theory  | theory  | elimination  | algebra  |         |
 +------------+-----------------------+---------+---------+--------------+----------+---------+
 |  SymPy     |          Yes          |   No    |   Yes   |     No       |   Yes    |   Yes   |
