@@ -172,11 +172,144 @@ INTEGRATING ERROR FUNCTIONS
      ->integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
       (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
                            Type: Union(Expression Integer,...)
+
+
+''''''''''
+ MATRICES
+''''''''''
+
+Defining a Matrice
+
+**SymPy**
+::
+  >>> Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
+      [ 2, -1,  0]
+      [-1,  2, -1]
+      [ 0, -1,  2]
+
+Inverse of a Matrice
+::
+   >>> M=Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
+   >>> M.inv()
+   [3/4, 1/2, 1/4]
+   [1/2,   1, 1/2]
+   [1/4, 1/2, 3/4]
+
+Determinant of a matrice
+::
+   >>> M.det()
+   4
+
+Transpose of a matrice
+::
+   >>> M.transpose()
+   [ 2, -1,  0]
+   [-1,  2, -1]
+   [ 0, -1,  2]
+
+**Axiom**
+
+Defining a matrice 
+::
+   T:Matrix(Integer):=[[2,-1,0],[-1,2,-1],[0,-1,2]]
+
+        + 2   - 1   0 +
+        |             |
+        |- 1   2   - 1|
+        |             |
+        + 0   - 1   2 +
+               Type: Matrix Integer
+
+The inverse of Matrice
+
+If we look at the inverse of the T matrix we see:
+::
+        T^-1
+
+        +3  2  1+
+        |       |
+        |2  2  1|
+        |       |
+        +1  1  1+
+               Type: Matrix Fraction Integer
+
+Notice that these are all integers because the determinant of this matrix is 1
+
+Determinant of a Matrice
+::
+   1
+               Type: Fraction Integer
+
+
+'''''''''''''''''''''''
+ Differential Equations
+'''''''''''''''''''''''
+
+**Axiom**
+::
+   Let y be the unknown function in terms of x.
+   ->y := operator 'y
+             y
+             Type: BasicOperator
+   ->deq := x**3 * D(y x, x, 3) + x**2 * D(y x, x, 2) - 2 * x * D(y x, x) + 2 * y x = 
+
+    2 * x**4
+    x3y′′′(x)+x2y′′(x)-2xy′(x)+2y(x)=2x4
+                      Type: Equation Expression Integer
+
+     ->solve(deq, y, x)
+    [particular=x5-10x3+20x2+415x,basis=[2x3-3x2+1x,x3-1x,x3-3x2-1x]]
+
+    Type: Union(Record(particular: Expression Integer,basis: List Expression 
+
+    Integer),...)
+
+**SymPy**
+::
+   >>>f(x).diff(x, x) + f(x)
+   >>>dsolve(f(x).diff(x, x) + f(x), f(x))  
+   f(x) = C₁⋅sin(x) + C₂⋅cos(x)
+
+
+'''''''''''''''
+Differentiation
+'''''''''''''''
+
+**Axiom**
+
+Use the Axiom function D or 'differntiate'to differentiate an expression.
+
+To find the derivative of an expression f with respect to a variable x, enter D(f, 
+
+x).
+The differentiate function takes three arguments:
+(1) the function to differentiate
+(2) the list of variables for differentiation
+(3) and a list of powers for the variables
+
+Examples
+::
+   ->differentiate(cos(x),x,3)
+   -3*X**2*sin(X**3)
+            Type :Expression Integer
+   ->differentiate(tan(x),x,1)
+
+            Type :Expression Integer
+
+**SymPy**
+::
+   >>> diff(cos(x**3), x)
+   -3*X**2*sin(X**3)
+   >>> diff(tan(x),x)
+   tan(X)**2 + 1
+   >>> diff(x**2+x,x)
+   2*X + 1
+
 ''''''''''''
 Conclusion
 ''''''''''''
 
-SymPy and Axiom are trying to become nice open source alternatives to Maple/Mathematica. Their goal is to become reasonably fast.
+SymPy and Axiom are good open source alternatives to Maple/Mathematica. Their goal is to become reasonably fast.
 Axiom is a general purpose Computer Algebra system. It is useful for research and development of mathematical algorithms. It defines a strongly typed, mathematically correct type hierarchy. It has a programming language and a built-in compiler.
 Efforts are underway to extend this software to : 
 
