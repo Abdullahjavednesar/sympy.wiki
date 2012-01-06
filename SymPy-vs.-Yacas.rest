@@ -60,9 +60,9 @@ It is possible to try Yacas online at the `My Yacas`_ section of Yacas' official
 
 .. _`My Yacas`: http://yacas.sourceforge.net/homepage.html
 
-\+ \+: small library, functional, flexible.
+\+ \+: small library, very functional, flexible.
 
-\- \-: slow, small community, needs better documentation.
+\- \-: 
 
 ++++++++++++++++++
 Sympy (!)= Yacas
@@ -168,8 +168,6 @@ Another difference between SymPy and Yacas is that you have to define symbols in
     x**2 + 2*x + 1
 
 **Yacas**
-
-::
 
     In> x^2+2*x+1
     Out> x^2+2*x+1
