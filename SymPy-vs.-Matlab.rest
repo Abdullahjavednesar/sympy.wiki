@@ -101,24 +101,7 @@ Sympy
 
 In SymPy, to raise something to a power, you must use **, not ^. However, in Symbolic Math Toolbox, both ^ and ** mean exponentiation.
 
-**Algebraic Function Manuplations**
 
-Symbolic Math Toolbox
-:: 
-  >> syms a b
-   >> f = a^2 - 2*a*b + b^2;
-   >> factor(f);
-   ans =  (a - b)^2
-   >> expand(ans)
-   ans =  a^2 - 2*a*b + b^2
-
-Sympy
-::
-  > expand((x^2+x+1)/(x+2));
-    2
-   x        x       1
-  ----- + ----- + -----
-  x + 2   x + 2   x + 2
 
 **Limits**
 
