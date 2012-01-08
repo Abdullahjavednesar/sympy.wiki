@@ -4,12 +4,12 @@ SymPy vs Symbolic Math Toolbox
 |SymPy| vs. |Symbolic Math Toolbox|
 
 .. |SymPy| image:: sympy.png 
-.. |Axiom| image:: matlab.png
+.. |Symbolic Math toolbox| image:: matlab.png
 
 SymPy_ and Symbolic Math Toolbox_ are *Computer algebra systems*.
 
 .. _SymPy: http://sympy.org/
-.. _Axiom: http://axiom-developer.org/
+.. _Symbolic Math Toolbox: http://www.mathworks.in/products/symbolic/index.html/
 
 **Computer Algebra System**
     A software program that facilitates symbolic mathematics.
@@ -99,7 +99,7 @@ Sympy
 ::
   >> a = Symbol('a1')
 
-In SymPy, to raise something to a power, you must use **, not ^. However, in Axiom, both ^ and ** mean exponentiation.
+In SymPy, to raise something to a power, you must use **, not ^. However, in Symbolic Math Toolbox, both ^ and ** mean exponentiation.
 
 **Algebraic Function Manuplations**
 
