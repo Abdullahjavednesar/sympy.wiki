@@ -204,22 +204,22 @@ Consider the following nonlinear differential equation:
 ::
   Ly := x^2*diff(y(x),x)+y(x)-x
 
-  11.png
+  image:: 11.png 
 
 We compute the series solutions at the point  which is a singular point:
 ::
   ode::series(Ly, y(x), x=0)
-  12.png
+  image:: 12.png 
 
 Then we compute the series solutions at the regular point :
 ::
   ode::series(Ly, y(x), x=1)
-  13.png
+  image:: 13.png 
 
 And we can also put some initial conditions at the point :
 ::
   ode::series({y(1)=1, Ly}, y(x), x=1)
-  14.png
+  image:: 14.png 
 
 SymPy
 ::
