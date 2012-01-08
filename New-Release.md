@@ -157,10 +157,13 @@ Currently numpy, scipy, sage, and some fortran compilers.  Open the test files t
 $ cd doc
 $ make clean
 $ make html
+$ make htmli18n
 $ epiphany _build/html/index.html # Or your preferred web browser
 ```
 
-and update the version in `src/conf.py`, update the list of contributors both in docs and in AUTHORS, using (for example, for the 0.7.0 release):
+Note that Sphinx shouldn't output any errors when building the docs (many errors result in parts of the documentation not being included, so this is important).
+
+Update the version in `src/conf.py`, update the list of contributors both in docs and in AUTHORS, using (for example, for the 0.7.0 release):
 
 ```bash 
 $ git shortlog -ns sympy-0.6.7..
