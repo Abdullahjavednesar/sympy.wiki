@@ -1,6 +1,6 @@
-===============================
+==============================
 SymPy vs Symbolic Math Toolbox
-===============================
+==============================
 |SymPy| vs. |Symbolic Math Toolbox|
 
 .. |SymPy| image:: sympy.png 
@@ -15,9 +15,9 @@ SymPy_ and Symbolic Math Toolbox_ are *Computer algebra systems*.
     A software program that facilitates symbolic mathematics.
     The core functionality of a CAS is manipulation of mathematical expressions in symbolic form.
 
-+++++++
++++++
 SymPy
-+++++++
++++++
 
 **Sympy** is a Python library for symbolic computation that aims to become a full-featured computer algebra system and to keep the code simple to promote extensibility and comprehensibility.
 
@@ -40,9 +40,9 @@ SymPy is available online at `SymPy Live`_. The site was developed specifically 
 .. _`SymPy Live`: http://live.sympy.org/
 
 
-+++++++
+++++++
 Matlab
-+++++++
+++++++
 
 Symbolic Math Toolbox™ software lets you to perform symbolic computations within the MATLAB® numeric environment. It provides tools for solving and manipulating symbolic math expressions and performing variable-precision arithmetic. The toolbox contains hundreds of symbolic functions that leverage the MuPAD® engine for a broad range of mathematical tasks 
 
@@ -67,13 +67,14 @@ to access Maple functions and the Maple workspace
 Symbolic Math Toolbox is a paid software, but a trial can be downloaded from the `Matlab`_ website. 
 
 .. _`Matlab`: http://www.mathworks.in/programs/trials/trial_request.html?s_cid=HP_FR_trials/
-++++++++++++++++++++++++++++++++++++
-Difference between Sympy and Matlab
-++++++++++++++++++++++++++++++++++++
 
--------------------------
++++++++++++++++++++++++++++++++++++
+Difference between Sympy and Matlab
++++++++++++++++++++++++++++++++++++
+
+------------------------
 Operating System Support
--------------------------
+------------------------
 
 +----------------+---------+----------+-------+-----+---------+-------------------------------------+
 | System         | Windows | Mac OS X | Linux | BSD | Solaris |                Other                |
@@ -197,7 +198,7 @@ call ::groebner::gbasis(polys, <order>, <Options>)
 
 ---------------------------------
 Solution of Differential Equation
-----------------------------------
+---------------------------------
 
 Consider the following nonlinear differential equation:
 ::
