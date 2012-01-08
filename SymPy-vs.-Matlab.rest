@@ -84,7 +84,7 @@ Operating System Support
 +----------------+---------+----------+-------+-----+---------+-------------------------------------+
 
 
------------------
+------------------
 Syntax Differences
 ------------------
 
@@ -175,7 +175,7 @@ Examples
 
 **Polynomial Algebra**
 
-`Reduced Gr¨obner bases computation`
+`Reduced Gröbner bases computation`
 
 SymPy
 
