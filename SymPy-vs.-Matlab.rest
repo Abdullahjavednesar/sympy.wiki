@@ -89,7 +89,7 @@ Syntax Differences
 ------------------
 
 
-Declaration of symbolic variables
+**Declaration of symbolic variables**
 
 Symbolic Math Toolbox
 ::
@@ -120,18 +120,18 @@ Sympy
   ----- + ----- + -----
   x + 2   x + 2   x + 2
 
-**limits**
+**Limits**
 
 Sympy
 
-example1
+Example1
 :: 
   >>> from sympy import *
   >>> x=Symbol('x')
   >>> limit (sin(x)/x,x,0)
   1
 
-example2
+Example2
 ::
   >>> from sympy import *
   >>> x=Symbol('x')
@@ -155,7 +155,7 @@ Example 1
 
   ans =1
 
-example 2
+Example 2
 :: 
   limit((sin(x + h) - sin(x))/h, h, 0)
 
@@ -170,7 +170,7 @@ Symbolic Math Toolbox
   >> diff(f) % or diff('x^2 - 3*x + 4')
   ans =  2*x - 3
 
-Diffrentiation of Multivariable Functions
+** Differentiation of Multivariable Functions**
 ::
   >> syms a b
   >> f = [a^2 + b^2 - 1, a + b - 1];
@@ -251,7 +251,7 @@ SymPy
      f(x) = C1·sin(x) + C2·cos(x)
 
 
-Series
+**Series**
 
 Symbolic Math Toolbox
 ::
@@ -283,9 +283,9 @@ Sympy
   1 + ── + ──── + ────── + O⎝x  ⎠
       2     24     720
 
-Matrix
+**Matrix**
 
-**SymPy**
+SymPy
 
 Defining a Matrix
 
