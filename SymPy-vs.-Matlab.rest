@@ -80,7 +80,7 @@ Operating System Support
 +----------------+---------+----------+-------+-----+---------+-------------------------------------+
 |  SymPy         |   Yes   |    Yes   |  Yes  | Yes |   Yes   |  Any system that supports Python    |
 +----------------+---------+----------+-------+-----+---------+-------------------------------------+
-|  Matla         |         |          |       |     |         |                                     |
+|   SMT          |   Yes   |    Yes   |  Yes  | No  |  No     |                                     |
 +----------------+---------+----------+-------+-----+---------+-------------------------------------+
 
 
@@ -325,4 +325,12 @@ Determinant of a Matrix
     >> det(M)
 
      ans = 4
+
+----------
+Conclusion
+----------
+
+SymPy aims to be a lightweight normal Python module so as to become a nice open source alternative to Symbolic Math toolbox. Its goal is to be reasonably fast, easily extended with your own ideas, be callable from Python and could be used in real world problems. Another advantage of SymPy compared to Symbolic Math Toolbox is that since it is written in pure Python (and doesn't need anything else), it is perfectly multiplatform, it's small and easy to install and use.
+
+You can choose to use either SymPy or Symbolic Math toolbox, depending on what your needs are.
 
