@@ -100,7 +100,7 @@ Sympy
 ::
   >> a = Symbol('a1')
 
-In SymPy, to raise something to a power, you must use **, not ^. However, in Symbolic Math Toolbox, both ^ and ** mean exponentiation.
+In SymPy, to raise something to a power, you must use ``**``, not ``^``. However, in Symbolic Math Toolbox, both ``^`` and ``**`` mean exponentiation.
 
 
 
@@ -154,7 +154,7 @@ Symbolic Math Toolbox
   >> diff(f) % or diff('x^2 - 3*x + 4')
   ans =  2*x - 3
 
-** Differentiation of Multivariable Functions**
+**Differentiation of Multivariable Functions**
 ::
   >> syms a b
   >> f = [a^2 + b^2 - 1, a + b - 1];
