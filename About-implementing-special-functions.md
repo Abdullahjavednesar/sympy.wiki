@@ -74,10 +74,54 @@ TODO:
 
 # Function evaluation
 
+To allow for evaluation of our function for given arguments (numbers or symbolic expressions)
+we have to add the following function to the class:
+
+```
+    @classmethod
+    def eval(cls, arg):
+        ...
+```
+
+Excerpt from the docstring:
+
+> The eval() method is called when the class cls is about to be
+> instantiated and it should return either some simplified instance
+> (possible of some other class) [...]
+
+Now we can put all the knowledge about `erf(z)` inside this function.
+For example we know the value `erf(0)` to be `0`, hence we write:
+
+```
+        # Value at zero                                                                            
+        if z is S.Zero:
+            return S.Zero
+```
+
+The code in the `eval` method will usually take the form of a
+big nested `if` tree.
+
 ## Special values
 
-* Values at single point in `C`
+We can now add further well known function values for:
+
+* Values at single points in `C`
 * Values at (real) infinities `oo` and `-oo`
+
+In our example of `erf` we know:
+
+```
+        elif arg is S.Infinity:                                                                       
+            return S.One                                                                        
+        elif arg is S.NegativeInfinity:
+            return S.NegativeOne
+```
+
+this works well for finitely many special points `z \in C`.
+If we have a function with a more complicated structure
+the the code will become more involved. For example
+the evaluation of `cos(k*2*pi)` with `k` an integer should
+always return `0`.
 
 ## Symmetries
 
@@ -86,10 +130,11 @@ TODO:
 
 ### Complex mirror symmetry
 
-The definition is given by the following transformation rule:
-$conjugate(f(x)) -> f(conjugate(x))$
+The definition of what is called "mirror symmetry" is given by the
+following transformation rule: Assume `z` to be a complex number, then
+it holds that `conjugate(f(z)) = f(conjugate(z))`.
 
-This code snippet implements what is called "mirror symmetry":
+We can implement this rule (read from left to right) with the code snippet:
 ```
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
