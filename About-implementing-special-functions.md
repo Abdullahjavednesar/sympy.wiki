@@ -1,5 +1,3 @@
-***
-
 # Into
 
 On this page I'd like to describe the process of implementing new
@@ -9,11 +7,10 @@ to take care of.
 
 # Function evaluation
 
-
 ## Special values
 
-* Values at single point in :math:`C`
-* Values at infinities
+* Values at single point in `C`
+* Values at infinities real `oo` and `-oo`
 
 ## Symmetries
 
@@ -31,9 +28,7 @@ This code snippet implements what is called "mirror symmetry":
         return self.func(self.args[0].conjugate())
 ```
 
-
 # Differentiation
-
 
 ## Multiple arguments
 
@@ -47,14 +42,16 @@ This code snippet implements what is called "mirror symmetry":
 
 # Integration
 
+* Enabling function in the integration routines.
 
-Enabling function in the integration routines.
+* Extending the tables for the `meijerG` routines
 
+* See sphinx doc:
+  [Extending the Hypergeometric Tables]
+  (http://docs.sympy.org/0.7.1/modules/simplify/hyperexpand.html#extending-the-hypergeometric-tables)
 
 # Limit calculation
-
 
 * Simple cases
 
 * Extensions to allow a function to be tractable by the `Gruntz` algorithm
-
