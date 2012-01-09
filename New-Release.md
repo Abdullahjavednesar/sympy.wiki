@@ -317,6 +317,7 @@ If you don't have privileges to write to any of these, ask Aaron, and he will ei
   * http://docs.sympy.org/ (via https://github.com/sympy/sympy_doc)
   * http://sympy.org/ (via https://github.com/sympy/sympy.github.com)
   * http://sympy.blogspot.com/
+  * https://github.com/sympy/sympy/downloads (Upload files there)
 
 ### pypi
 
