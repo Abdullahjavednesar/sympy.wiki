@@ -31,6 +31,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 ! width="50%" | hg
 ! width="50%" | git
 |-
+| hg cat -r rev some_file
+| git show rev:some_file
+|-
 | hg clone http://hg.sympy.org/sympy-git.hg
 | git clone git://git.sympy.org/sympy.git
 |-
