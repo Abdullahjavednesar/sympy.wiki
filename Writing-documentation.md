@@ -28,15 +28,15 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
   5. Returns
   6. Other parameters
   7. Raises
-  8. See Also 
-  9. Notes
-  10. References
-  11. Examples
+  8. Examples
+  9. See Also
+  10. Notes
+  11. References
 
-  Do not use unsupported sections! New and rewritten/edited docstrings should have sections ordered in the order seen above, but old docstrings can be left as they are - it would be too much work and mess to change them. Order matters because it is easier for user to find particular information if sections are ordered consistently across SymPy (and also NumPy, SciPy,..).
+  Do not use unsupported sections (TODO: Add support for them). The above is a suggested order for the sections.  Use this if you are not sure what order to put the sections in, but also use your best judgment.
 
   For more details see **[A guide to NumPy/SciPy
-  documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**. There is also 
+  documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**. There is also
   a guide to documenting classes and modules on the same page.
 
   * Not all sections start with underlined section header. _Summary_ and _Extended summary_ sections don't use any additional formatting mechanism, while the _Deprecation warning_ section uses just _note_ Sphinx directive,
@@ -49,7 +49,7 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
   * For section underlining use equals sign, `=======`.
 
   * Text that should be printed `verbatim` should be surrounded by two backticks (\`\`).  Text that is surrounded by only one set of backticks will be rendered as LaTeX math by MathJax.
- 
+
   * In the past the doctest runner didn't work if there was no blank line before the docstring's closing quotes. This bug has since been fixed. The blank line is nevertheless recommended in the PEPs.
 
 ### Examples
@@ -58,7 +58,7 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
 
 ```python
 """
-Return the nth prime. 
+Return the nth prime.
 
 Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
 approximately n*log(n) and can never be larger than 2**n.
@@ -92,14 +92,14 @@ If description spans more than one line, subsequent lines must be indented. Here
     See Also
     ========
 
-    rot_axis1: Returns a rotation matrix for a rotation of theta (in radians) 
+    rot_axis1: Returns a rotation matrix for a rotation of theta (in radians)
         about the 1-axis
-    rot_axis2: Returns a rotation matrix for a rotation of theta (in radians) 
+    rot_axis2: Returns a rotation matrix for a rotation of theta (in radians)
         about the 2-axis
 
 In this particular case the entire description is probably not even necessary because it is obvious that `rot_axis1` and `rot_axis2` have the same functionnality as `rot_axis3`. Nevertheless, the format is correct.
 
-A common mistake is to reference classes with ``class:Classname``, ``class:`Classname` `` or ``:class:`Classname` ``. That is wrong. Classes must be referenced the same way functions are - by their name if they are in the same file as the See Also section or by full path if they are in some other file. 
+A common mistake is to reference classes with ``class:Classname``, ``class:`Classname` `` or ``:class:`Classname` ``. That is wrong. Classes must be referenced the same way functions are - by their name if they are in the same file as the See Also section or by full path if they are in some other file.
 
 
 
@@ -192,7 +192,7 @@ _TODO: Expand and refactor this section_
 
 - Docstrings should contain information aimed for users of the function.  Comments specific to the code, or other notes that would only distract users should go in comments in the code, not in docstrings.
 
-- If you want to write more extensive documentation, or documentation that is not centered around an API reference, write a document in the Sphinx docs (located in `doc/`).  
+- If you want to write more extensive documentation, or documentation that is not centered around an API reference, write a document in the Sphinx docs (located in `doc/`).
 
 - All public functions, classes, and methods should have docstrings with doctests.  You can use the `./bin/coverage_doctest.py` script to test the docstring/doctest coverage of a file or module.
 
@@ -204,4 +204,4 @@ _TODO: Expand and refactor this section_
 
 - Doctests should be complicated enough that they fully demonstrate the API and functionality of the function, but simple enough that a user can understand them without too much thought.  The perfect doctest tells the user exactly what he needs to know about the function without him reading any other part of the docstring.
 
-- Run the doctests with `./bin/doctest`.  
+- Run the doctests with `./bin/doctest`.
