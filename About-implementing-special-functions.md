@@ -59,7 +59,7 @@ erf(z)
 However there is not much more we can do with it yet.
 
 The arguments (in this case `z`) are stored in the
-member variable `self.args` which is always a list,
+member variable `self.args` which is always a tuple,
 even if there is only one element in it.
 
 We can always retrieve the argument `z` by `self.args[0]`
