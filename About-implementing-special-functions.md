@@ -140,6 +140,8 @@ We can implement this rule (read from left to right) with the code snippet:
         return self.func(self.args[0].conjugate())
 ```
 
+It's better to implement the symmetry rule this way than the other way around (i.e., in .eval()) because it can then work its way down recursively. For example, f(2 + I).conjugate() would fully evaluate to f(2 - I). 
+
 # Differentiation
 
 ## Multiple arguments
