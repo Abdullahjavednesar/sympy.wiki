@@ -38,7 +38,6 @@ Currently, SymPy core has around 13000 lines of code (including extensive commen
   * pattern matching 
 
 Then there are SymPy modules (73000 lines including documentation) for these tasks:
-
   * more functions (sin, cos, tan, atan, asin, acos, factorial, zeta, legendre)
   * limits (like limit(x*log(x), x, 0) -> 0)
   * integration using extended Risch-Norman heuristic
@@ -47,7 +46,9 @@ Then there are SymPy modules (73000 lines including documentation) for these tas
   * symbolic matrices (determinants, LU decomposition...)
   * Pauli and Dirac algebra
   * geometry module
-  * plotting (2D and 3D)
+  * plotting (2D and 3D) 
+
+  
 There are extensive tests (15000 lines in 142 files) for every single feature in SymPy.
 
 - [Other dependencies?]
@@ -56,7 +57,6 @@ If you want SymPy to be available globally, you can install it using ./setup.py 
 By default, SymPy doesn’t have any dependencies besides Python. The following version of Python are supported: 2.5, 2.6, 2.7. Version 2.4 was originally supported but was dropped in SymPy 0.7.1. Support for Python 3.2+ will be added in version 0.7.2 (use git version for now). Version 0.7.2 will also support PyPy 1.6+. If you use Jython, IronPython or other interpreter, you may find out SymPy not working properly (Jython) or not importing at all (IronPython).
 
 Certain SymPy’s modules may require additional dependencies to provide more features or improve speed of computations. For example, sympy.polys and sympy.mpmath can take advantage of gmpy library to radically improve speed of otherwise pure Python library. If gmpy is not available, those modules fall back automatically to pure Python implementation of arithmetic routines. 
-
 
 
 Note that mpmath and pyglet, our floating point and plotting libraries respectively, are included with SymPy, so it is unnecessary to install them.  Indeed, SymPy will always use the version of mpmath or pyglet that comes with SymPy, even if a newer version is installed in the system.  This is done for compatibility reasons.
