@@ -25,32 +25,7 @@ Besides its obvious scientific uses, NumPy can also be used as an efficient mult
 - Scipy. [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge. If it is installed
 
 - [Code generation dependencies?] 
-Currently, SymPy core has around 13000 lines of code (including extensive comments and docstrings) and its capabilities   include:
-  * basic arithmetics *,/,+,-,**
-  * basic simplification (like a*b*b + 2*b*a*b -> 3*a*b^2)
-  * expansion (like (a+b)^2 -> a^2 + 2*a*b + b^2)
-  * functions (exp, ln, ...)
-  * complex numbers (like exp(I*x).expand(complex=True) -> cos(x)+I*sin(x))
-  * differentiation
-  * taylor (laurent) series
-  * substitution (like x -> ln(x), or sin -> cos)
-  * arbitrary precision integers, rationals and floats
-  * noncommutative symbols
-  * pattern matching 
 
-Then there are SymPy modules (73000 lines including documentation) for these tasks:
-  * more functions (sin, cos, tan, atan, asin, acos, factorial, zeta, legendre)
-  * limits (like limit(x*log(x), x, 0) -> 0)
-  * integration using extended Risch-Norman heuristic
-  * polynomials (division, gcd, square free decomposition, groebner bases, factorization)
-  * solvers (algebraic, difference and differential equations, and systems of equations)
-  * symbolic matrices (determinants, LU decomposition...)
-  * Pauli and Dirac algebra
-  * geometry module
-  * plotting (2D and 3D) 
-
-  
-There are extensive tests (15000 lines in 142 files) for every single feature in SymPy.
 
 - [Other dependencies?]
    * fwrap can create python bindings to Fortran
