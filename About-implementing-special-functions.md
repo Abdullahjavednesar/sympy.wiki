@@ -2,7 +2,7 @@
 
 On this page I'd like to describe the process of implementing new
 special functions. There should be a list of all point one usually has
-to take care of. 
+to take care of.
 
 Warning: This information is still work in progress. Some
 arguments may be incomplete or wrong.
@@ -23,7 +23,7 @@ We start a new python class with:
 ```
 class erf(Function):
     """
-    The Gauss error function.   
+    The Gauss error function.
     """
 ```
 
@@ -42,7 +42,7 @@ The new function `erf(z)` takes only one (complex) argument. We
 tell sympy this with the following varibale assignment.
 
 ```
-    nargs = 1  
+    nargs = 1
 ```
 
 This has to be done on the toplevel in the new class.
@@ -93,7 +93,7 @@ Now we can put all the knowledge about `erf(z)` inside this function.
 For example we know the value `erf(0)` to be `0`, hence we write:
 
 ```
-        # Value at zero                                                                            
+        # Value at zero
         if z is S.Zero:
             return S.Zero
 ```
@@ -111,8 +111,8 @@ We can now add further well known function values for:
 In our example of `erf` we know:
 
 ```
-        elif arg is S.Infinity:                                                                       
-            return S.One                                                                        
+        elif arg is S.Infinity:
+            return S.One
         elif arg is S.NegativeInfinity:
             return S.NegativeOne
 ```
@@ -135,12 +135,15 @@ following transformation rule: Assume `z` to be a complex number, then
 it holds that `conjugate(f(z)) = f(conjugate(z))`.
 
 We can implement this rule (read from left to right) with the code snippet:
+
 ```
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
 ```
 
-It's better to implement the symmetry rule this way than the other way around (i.e., in .eval()) because it can then work its way down recursively. For example, f(2 + I).conjugate() would fully evaluate to f(2 - I). 
+It's better to implement the symmetry rule this way than the other way around
+(i.e., in `.eval()`) because it can then work its way down recursively. For
+example, `f(2 + I).conjugate()` would fully evaluate to `f(2 - I)`.
 
 # Differentiation
 
