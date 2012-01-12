@@ -1,5 +1,6 @@
 # Release Notes for SymPy 0.7.1
-These are the release notes for SymPy 0.7.1.
+
+These are the release notes for SymPy 0.7.1. SymPy 0.7.1 was released on July 29, 2011.
 
 ## Major changes
 
