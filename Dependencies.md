@@ -56,6 +56,3 @@ There are extensive tests (15000 lines in 142 files) for every single feature in
    * fwrap can create python bindings to Fortran
    * swig can be used to make python bindings to C
    * f2py can be used to make python bindings to Fortran
-
-
-Note that mpmath and pyglet, our floating point and plotting libraries respectively, are included with SymPy, so it is unnecessary to install them.  Indeed, SymPy will always use the version of mpmath or pyglet that comes with SymPy, even if a newer version is installed in the system.  This is done for compatibility reasons.
