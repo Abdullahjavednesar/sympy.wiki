@@ -13,14 +13,7 @@ However, there are several packages that are not required to use SymPy, but that
 
 The following are the modules of SymPy that use Cython:
 
-
--Context
-
--Outreach
-
--Index
-
--Autowrap
+     * `Autowrap` 
 
 
 
