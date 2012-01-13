@@ -10,7 +10,9 @@ However, there are several packages that are not required to use SymPy, but that
 
 
 •	Cython. [What exactly is the situation with Cython?] Cython is a compiler which compiles Python-like code files to C code. Still, Cython is not a Python to C translator. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code). If cython is installed then some parts of sympy's code with be compiled to C and sympy will run faster.
+
 The following are the modules of SymPy that use Cython:
+
 o	Context
 o	Outreach
 o	Index
@@ -19,11 +21,14 @@ o	Autowrap
 
 
 •	Numpy. [Ditto] NumPy is the fundamental package needed for scientific computing with Python. It contains among other things:
+
 o	a powerful N-dimensional array object
 o	sophisticated (broadcasting) functions
 o	tools for integrating C/C++ and Fortran code
 o	useful linear algebra, Fourier transform, and random number capabilities.
+
 Besides its obvious scientific uses, NumPy can also be used as an efficient multi-dimensional container of generic data. Arbitrary data-types can be defined. This allows NumPy to seamlessly and speedily integrate with a wide variety of databases. If it is installed then Numerical Python will add a fast, compact, multidimensional array facility to Python. NumPy is the successor to both Numeric and Numarray.
+
 The following are the modules of SymPy that use Numpy:
 o	Autowrap
 o	GAsympy
@@ -38,6 +43,7 @@ The jn_zeros function uses scipy.
 •	[Code generation dependencies?]
 
 •	[Other dependencies?]
+
      o	fwrap can create python bindings to Fortran
      o	swig can be used to make python bindings to C
      o	f2py can be used to make python bindings to Fortran
