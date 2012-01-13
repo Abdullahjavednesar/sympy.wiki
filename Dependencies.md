@@ -12,7 +12,12 @@ However, there are several packages that are not required to use SymPy, but that
 - gmpy (http://code.google.com/p/gmpy/). gmpy is a Python wrapper around the GNU Multiple Precision Arithmetic Library (GMP). If gmpy is installed, it may make certain operations in SymPy faster, because it will use gmpy as the ground type instead of the built-in Python ground types.  If gmpy is not installed, it will fall back to the default Python ground types.  You can override this behavior by setting the SYMPY_GROUND_TYPES environment variable, such as `SYMPY_GROUND_TYPES=python isympy`. [Note: this should be an option to isympy!]
 
 - Cython. [What exactly is the situation with Cython?] Cython is a compiler which compiles Python-like code files to C code. Still, Cython is not a Python to C translator. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code). If cython is installed then some parts of sympy's code with be compiled to C and sympy will run faster.`cython = import_module('cython')`
-````
+The following are the modules of SymPy that use Cython:
+  * Context
+  * Outreach
+  * Index
+  * Autowrap
+
 - Numpy. [Ditto] NumPy is the fundamental package needed for scientific computing with Python. It contains among other things:
 
  * a powerful N-dimensional array object
@@ -27,7 +32,10 @@ The following are the modules of SymPy that use Numpy:
   * Latex_ex
 
 - Scipy. [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge. `scipy = import_module('scipy')`
-
+The following are the modules of SymPy that use Scipy:
+  * Gotchas
+  * Advanced
+  
 - [Code generation dependencies?] 
 
 
