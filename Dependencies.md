@@ -50,6 +50,3 @@ The jn_zeros function uses scipy.
 
 •	[Other dependencies?]
 
-* 	fwrap can create python bindings to Fortran
-* 	swig can be used to make python bindings to C
-* 	f2py can be used to make python bindings to Fortran
