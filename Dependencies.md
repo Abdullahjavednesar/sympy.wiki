@@ -24,6 +24,7 @@ The following are the modules of SymPy that use Cython:
  *  sophisticated (broadcasting) functions
  * tools for integrating C/C++ and Fortran code
  * useful linear algebra, Fourier transform, and random number capabilities.
+
 Besides its obvious scientific uses, NumPy can also be used as an efficient multi-dimensional container of generic data. Arbitrary data-types can be defined. This allows NumPy to seamlessly and speedily integrate with a wide variety of databases. If it is installed then Numerical Python will add a fast, compact, multidimensional array facility to Python. NumPy is the successor to both Numeric and Numarray. `numpy = import_module('numpy')`
 The following are the modules of SymPy that use Numpy:
   * Autowrap 
