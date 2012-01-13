@@ -1,5 +1,5 @@
 Dependencies
-One of the fundamental design decisions behind SymPy is that it should not have any external dependencies besides Python to install. Therefore, the only real "dependency" of SymPy is an installation of Python 2.4, 2.5, 2.6, or 2.7 (note that Python 2.4 support is deprecated and will no longer work in the next release).
+One of the fundamental design decisions behind SymPy is that it should not have any external dependencies besides Python to install. Therefore, the only real "dependency" of SymPy is an installation of Python 2.5, 2.6, or 2.7.
 However, there are several packages that are not required to use SymPy, but that will enhance SymPy if they are installed. These packages are:
 
 
@@ -13,9 +13,7 @@ However, there are several packages that are not required to use SymPy, but that
 
 The following are the modules of SymPy that use Cython:
 
-     * `Autowrap` 
-
-
+    - Autowrap 
 
 
 
