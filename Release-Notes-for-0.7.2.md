@@ -19,9 +19,16 @@ SymPy also supports the latest version of PyPy (1.6). However, NumPy is disabled
 ### Combinatorics
 A new module called Combinatorics was added which is the result of a successful GSoC project. It attempts to replicate the functionality of Combinatorica and currently has full featured support for Permutations, Subsets, Gray codes and Prufer Codes.
 
+### Definite Integration
+A new module called meijerint was added, which is also the result of a successful GSoC project. It implements a heuristic algorithm for (mainly) definite integration, similar to the one used in Mathematica. The code is automatically called by the standard integrate() function. This new algorithm allows computation of important integral transforms in many interesting cases, so helper functions for Laplace, Fourier and Mellin transforms were added as well.
+
 ## Other Changes
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
+
+New classes were added to represent the following special functions: classical and generalised exponential integrals (Ei, expint), triginometric (Si, Ci) and hyperbolic integrals (Shi, Chi), the polylogarithm (polylog) and the lerch transcendent (lerchphi). In addition to providing all the standard sympy functionality (differentiation, numerical evaluation, rewriting ...), they are supported by both the new meijerint module and the existing hypergeometric function simplification module.
+
+**TODO** is this too minor?: The algorithm for simplifying gamma functions using combsimp() was vastly improved.
 
 In addition to the more noticeable changes listed above, there have been numerous other smaller additions, improvements and bug fixes in the **TODO** commits in this release. See the git log for a full list of all changes. The command `git log sympy-0.7.1..sympy-0.7.2` will show all commits made between this release and the last. You can also see the issues closed since the last release [here](). (**TODO**: update this if release date changes)
 ## Authors
