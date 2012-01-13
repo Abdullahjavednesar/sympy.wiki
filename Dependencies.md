@@ -1,49 +1,33 @@
-_Please add to this page all the optional dependencies for SymPy (not development dependencies).  See [issue 2160](http://code.google.com/p/sympy/issues/detail?id=2160)_
-
 Dependencies
-------------
-
-One of the fundamental design decisions behind SymPy is that it should not have any external dependencies besides Python to install.  Therefore, the only real "dependency" of SymPy is an installation of Python 2.4, 2.5, 2.6, or 2.7 (note that Python 2.4 support is deprecated and will no longer work in the next release).
-
-However, there are several packages that are not required to use SymPy, but that will enhance SymPy if they are installed.  These packages are:
-
-- IPython (http://ipython.scipy.org/moin/).  IPython is a third party Python interactive shell that has many more features over the built-in Python interactive shell, such as tab-completetion and [what other important features should I mention here?].  If IPython is installed, isympy will automatically use it.  Otherwise, it will fall back to the regular Python interactive shell.  You can override this behavior by setting the -c option to isympy, like `isympy -c python`.
-
-- gmpy (http://code.google.com/p/gmpy/). gmpy is a Python wrapper around the GNU Multiple Precision Arithmetic Library (GMP). If gmpy is installed, it may make certain operations in SymPy faster, because it will use gmpy as the ground type instead of the built-in Python ground types.  If gmpy is not installed, it will fall back to the default Python ground types.  You can override this behavior by setting the SYMPY_GROUND_TYPES environment variable, such as `SYMPY_GROUND_TYPES=python isympy`. [Note: this should be an option to isympy!]
-
-- Cython. [What exactly is the situation with Cython?] Cython is a compiler which compiles Python-like code files to C code. Still, Cython is not a Python to C translator. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code). If cython is installed then some parts of sympy's code with be compiled to C and sympy will run faster.
-
+One of the fundamental design decisions behind SymPy is that it should not have any external dependencies besides Python to install. Therefore, the only real "dependency" of SymPy is an installation of Python 2.4, 2.5, 2.6, or 2.7 (note that Python 2.4 support is deprecated and will no longer work in the next release).
+However, there are several packages that are not required to use SymPy, but that will enhance SymPy if they are installed. These packages are:
+•	IPython (http://ipython.scipy.org/moin/). IPython is a third party Python interactive shell that has many more features over the built-in Python interactive shell, such as tab-completetion and [what other important features should I mention here?]. If IPython is installed, isympy will automatically use it. Otherwise, it will fall back to the regular Python interactive shell. You can override this behavior by setting the -c option to isympy, like isympy -c python.
+•	gmpy (http://code.google.com/p/gmpy/). gmpy is a Python wrapper around the GNU Multiple Precision Arithmetic Library (GMP). If gmpy is installed, it may make certain operations in SymPy faster, because it will use gmpy as the ground type instead of the built-in Python ground types. If gmpy is not installed, it will fall back to the default Python ground types. You can override this behavior by setting the SYMPY_GROUND_TYPES environment variable, such as SYMPY_GROUND_TYPES=python isympy. [Note: this should be an option to isympy!]
+•	Cython. [What exactly is the situation with Cython?] Cython is a compiler which compiles Python-like code files to C code. Still, Cython is not a Python to C translator. That is, it doesn't take your full program and "turns it into C" -- rather, the result makes full use of the Python runtime environment. A way of looking at it may be that your code is still Python in that it runs within the Python runtime environment, but rather than compiling to interpreted Python bytecode one compiles to native machine code (but with the addition of extra syntax for easy embedding of faster C-like code). If cython is installed then some parts of sympy's code with be compiled to C and sympy will run faster.
 The following are the modules of SymPy that use Cython:
-  
-  * Context
-  * Outreach
-  * Index
-  * Autowrap
+o	Context
+o	Outreach
+o	Index
+o	Autowrap
 
-- Numpy. [Ditto] NumPy is the fundamental package needed for scientific computing with Python. It contains among other things:
 
- * a powerful N-dimensional array object
- *  sophisticated (broadcasting) functions
- * tools for integrating C/C++ and Fortran code
- * useful linear algebra, Fourier transform, and random number capabilities.
-
-Besides its obvious scientific uses, NumPy can also be used as an efficient multi-dimensional container of generic data. Arbitrary data-types can be defined. This allows NumPy to seamlessly and speedily integrate with a wide variety of databases. If it is installed then Numerical Python will add a fast, compact, multidimensional array facility to Python. NumPy is the successor to both Numeric and Numarray. 
-
+•	Numpy. [Ditto] NumPy is the fundamental package needed for scientific computing with Python. It contains among other things:
+o	a powerful N-dimensional array object
+o	sophisticated (broadcasting) functions
+o	tools for integrating C/C++ and Fortran code
+o	useful linear algebra, Fourier transform, and random number capabilities.
+Besides its obvious scientific uses, NumPy can also be used as an efficient multi-dimensional container of generic data. Arbitrary data-types can be defined. This allows NumPy to seamlessly and speedily integrate with a wide variety of databases. If it is installed then Numerical Python will add a fast, compact, multidimensional array facility to Python. NumPy is the successor to both Numeric and Numarray.
 The following are the modules of SymPy that use Numpy:
+o	Autowrap
+o	GAsympy
+o	Matrices
+o	Latex_ex
 
-  * Autowrap
-  * GAsympy
-  * Matrices
-  * Latex_ex 
-  
-- Scipy. [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge. 
+•	Scipy. [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge.
+The jn_zeros function uses scipy.
 
-   The jn_zeros function uses scipy.
-  
-- [Code generation dependencies?] 
-
-
-- [Other dependencies?]
-   * fwrap can create python bindings to Fortran
-   * swig can be used to make python bindings to C
-   * f2py can be used to make python bindings to Fortran
+•	[Code generation dependencies?]
+•	[Other dependencies?]
+     o	fwrap can create python bindings to Fortran
+     o	swig can be used to make python bindings to C
+     o	f2py can be used to make python bindings to Fortran
