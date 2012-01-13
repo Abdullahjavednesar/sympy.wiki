@@ -32,3 +32,5 @@ One detail: whether something is "simpler" depends on what metric you apply. If 
 If your metric is "number of prime factors in the largest constant", then the former expression has a metric of 1, the latter one of 15. (This metric can indeed be more interesting.)
 
 Just a vague idea: Maybe we want a framework that can consider different metrics. If a transformation reduces a metric, we do it, if it doesn't, we skip it.
+
+> We do already have such a framework.  Look at the docstring of `simplify()`. Note that this document is specifically about *automatic* simplification, the kind that happens at expression instantiation time and that can not easily be undone. --Aaron
