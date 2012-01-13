@@ -13,32 +13,32 @@ However, there are several packages that are not required to use SymPy, but that
 
 The following are the modules of SymPy that use Cython:
 
-    - Autowrap 
+* Autowrap
 
 
 
 
 •	Numpy. [Ditto] NumPy is the fundamental package needed for scientific computing with Python. It contains among other things:
 
-o	a powerful N-dimensional array object
+* a powerful N-dimensional array object
 
-o	sophisticated (broadcasting) functions
+* 	sophisticated (broadcasting) functions
 
-o	tools for integrating C/C++ and Fortran code
+* 	tools for integrating C/C++ and Fortran code
 
-o	useful linear algebra, Fourier transform, and random number capabilities.
+* 	useful linear algebra, Fourier transform, and random number capabilities.
 
 Besides its obvious scientific uses, NumPy can also be used as an efficient multi-dimensional container of generic data. Arbitrary data-types can be defined. This allows NumPy to seamlessly and speedily integrate with a wide variety of databases. If it is installed then Numerical Python will add a fast, compact, multidimensional array facility to Python. NumPy is the successor to both Numeric and Numarray.
 
 The following are the modules of SymPy that use Numpy:
 
-o	Autowrap
+* 	Autowrap
 
-o	GAsympy
+* 	GAsympy
 
-o	Matrices
+* 	Matrices
 
-o	Latex_ex
+* 	Latex_ex
 
 
 •	Scipy. [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge.
@@ -50,6 +50,6 @@ The jn_zeros function uses scipy.
 
 •	[Other dependencies?]
 
-     o	fwrap can create python bindings to Fortran
-     o	swig can be used to make python bindings to C
-     o	f2py can be used to make python bindings to Fortran
+* 	fwrap can create python bindings to Fortran
+* 	swig can be used to make python bindings to C
+* 	f2py can be used to make python bindings to Fortran
