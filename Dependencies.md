@@ -59,7 +59,7 @@ For example, using "ipython -pylab" to provide an interactive environment, to ge
 hist(x, 100)`
 
         
- If matplotlib is available, the functions ``plot`` and ``cplot`` in mpmath can be used to plot functions respectively as x-y graphs and in the complex plane. Also, ``splot`` can be used to produce 3D surface plots.
+ If matplotlib is available, the functions **plot** and **cplot** in mpmath can be used to plot functions respectively as x-y graphs and in the complex plane. Also, **splot** can be used to produce 3D surface plots.
 
        
 Function curve plots
