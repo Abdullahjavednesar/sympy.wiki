@@ -65,26 +65,26 @@ hist(x, 100)`
 Function curve plots
 -----------------------
 
-.. image:: plot.png
+  .. image:: plot.png
 
-Output of ``plot([cos, sin], [-4, 4])``
+  Output of  "**plot([cos, sin], [-4, 4])**"
 
-.. autofunction:: mpmath.plot
+  .. autofunction:: mpmath.plot
 
-Complex function plots
+**Complex function plots**
 -------------------------
 
-.. image:: cplot.png
+  .. image:: cplot.png
 
-Output of ``fp.cplot(fp.gamma, points=100000)``
+  Output of  "**fp.cplot(fp.gamma, points=100000)**"
 
-.. autofunction:: mpmath.cplot
+  .. autofunction:: mpmath.cplot
 
-3D surface plots
+**3D surface plots**
 ----------------
 
-.. image:: splot.png
+  .. image:: splot.png
 
-Output of ``splot`` for the donut example.
+  Output of  "**splot**" for the donut example.
 
-.. autofunction:: mpmath.splot
+  .. autofunction:: mpmath.splot
