@@ -80,5 +80,10 @@ hist(x, 100)`
 
 Modules used by the external dependency-matplotlib  are
 
+* circuitplot
+
+* state
+
+* tensorproduct
 
       
