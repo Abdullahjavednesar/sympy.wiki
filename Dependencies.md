@@ -62,6 +62,25 @@ The following are the modules of SymPy that use Numpy:
 
 The jn_zeros function uses scipy.
 
+The following are the modules of SymPy that use Scipy:
+
+
+* dagger
+
+* gate    
+ 
+* matrixcache
+
+* matrixutils
+
+* qexpr
+
+* qubit
+
+* represent
+
+* tensorproduct.
+
 
 •	[Code generation dependencies?]
 
