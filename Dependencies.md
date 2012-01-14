@@ -40,6 +40,16 @@ The following are the modules of SymPy that use Numpy:
 
 * 	Latex_ex
 
+Modules used by the external dependency- Numpy are
+*        circuitplot
+*        dagger
+*        gate
+*        matrixcache
+*        matrixutils
+*        qexpr
+*        qubit
+*        represent
+*        tensorproduct. 
 
 •	**Scipy.** [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge.
 
