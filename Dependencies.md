@@ -32,55 +32,36 @@ Besides its obvious scientific uses, NumPy can also be used as an efficient mult
 
 The following are the modules of SymPy that use Numpy:
 
-* 	Autowrap
+* Autowrap
 
-* 	GAsympy
+* GAsympy
 
-* 	Matrices
+* Matrices
 
-* 	Latex_ex
+* Latex_ex
 
-Modules used by the external dependency- Numpy are
+* circuitplot
 
-*        circuitplot
+* dagger
 
-*        dagger
+* gate    
+ 
+* matrixcache
 
-*        gate
+* matrixutils
 
-*        matrixcache
+* qexpr
 
-*        matrixutils
+* qubit
 
-*        qexpr
+* represent
 
-*        qubit
-
-*        represent
-
-*        tensorproduct.
+* tensorproduct.
 
 •	**Scipy.** [Ditto] SciPy is open-source software for mathematics, science, and engineering. It is also the name of a very popular conference on scientific programming with Python. The SciPy library depends on NumPy, which provides convenient and fast N-dimensional array manipulation. The SciPy library is built to work with NumPy arrays, and provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization. Together, they run on all popular operating systems, are quick to install, and are free of charge.
 
 The jn_zeros function uses scipy.
 
-Modules used by the external dependency- Scipy are
-
-*        dagger
-
-*        gate
-
-*        matrixcache
-
-*        matrixutils
-
-*        qexpr
-
-*        qubit
-
-*        represent
-
-*        tensorproduct.
 
 •	[Code generation dependencies?]
 
@@ -96,5 +77,8 @@ hist(x, 100)`
 
         
  If matplotlib is available, the functions **plot** and **cplot** in mpmath can be used to plot functions respectively as x-y graphs and in the complex plane. Also, **splot** can be used to produce 3D surface plots.
+
+Modules used by the external dependency-matplotlib  are
+
 
       
