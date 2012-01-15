@@ -156,6 +156,30 @@ example, `f(2 + I).conjugate()` would fully evaluate to `f(2 - I)`.
 
 * Which methods to implement?
 
+## Taylor series expansions
+
+If we know a closed form expression for the `n`-th term
+in the Taylor series expansion we can implement the
+method `taylor_term(n, x, ...)`. The example shows
+the implementation of from a Fresnel function:
+
+```
+    @staticmethod
+    def taylor_term(n, x, *previous_terms):
+        if n < 0:
+            return S.Zero
+        else:
+            x = sympify(x)                                                                               
+            return x*(-x**4)**n*(S(2)**(-2*n)*pi**(2*n))/((4*n+1)*C.factorial(2*n))
+```
+
+This is then helpful for expressing Taylor expansions like:
+
+```
+z = Symbol("z")
+n = Symbol("n", integer=True)
+Sum(fresnelc(z).taylor_term(n, z), (n,0,oo))
+```
 
 # Integration
 
