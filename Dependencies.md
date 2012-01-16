@@ -1,4 +1,5 @@
-Dependencies
+_Note: this page is a work in progress.  See http://code.google.com/p/sympy/issues/detail?id=2160._
+
 One of the fundamental design decisions behind SymPy is that it should not have any external dependencies besides Python to install. Therefore, the only real "dependency" of SymPy is an installation of Python 2.5, 2.6, or 2.7.
 However, there are several packages that are not required to use SymPy, but that will enhance SymPy if they are installed. These packages are:
 
