@@ -33,7 +33,7 @@ extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _
   10. Notes
   11. References
 
-  Do not use unsupported sections (TODO: Add support for them). The above is a suggested order for the sections.  Use this if you are not sure what order to put the sections in, but also use your best judgment.
+  Do not use unsupported sections -- use "Examples" as the section even if there is only one example. (TODO: Add support for variant section names). The above is a suggested order for the sections.  Use this if you are not sure what order to put the sections in, but also use your best judgment.
 
   For more details see **[A guide to NumPy/SciPy
   documentation](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**. There is also
@@ -84,6 +84,10 @@ Examples
 
 """
 ```
+
+###Notes about the Summary section.
+The styleguide at http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring suggests that the Summary (if short) is a phrase ending in a period. It *prescribes* the function or method's effect as a command ("Do this", "Return that") not "Returns the pathname..." Again quoting about multi-line docstrings: they "consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description." Also, for the multi-line summary it is recommended that "a blank line [be inserted before] its closing quotes." Regarding quotes, also: For consistency, always use """triple double quotes""" around docstrings. Use r"""raw triple double quotes""" if you use any backslashes in your docstrings. For Unicode docstrings, use u"""Unicode triple-quoted strings""".
+
 ###Notes about See Also section
 Note that in the See Also section, `isprime` is referenced by absolute path while `primerange` and `primepi` just by their names. The reason for this is that the later two functions and `prime` are all in the same file (`sympy/ntheory/generate.py`) and they are all imported relative to that file in `doc/src/modules/ntheory.txt`. On the other hand, `isprime` is from `sympy/ntheory/primetest.py` and is imported relative to `sympy.ntheory.primetest`. Relative imports in `ntheory.txt` are achieved with `.. module::` directive.
 
@@ -92,12 +96,13 @@ If description spans more than one line, subsequent lines must be indented. Here
     See Also
     ========
 
-    rot_axis1: Returns a rotation matrix for a rotation of theta (in radians)
+    rot_axis1: returns a rotation matrix for a rotation of theta (in radians)
         about the 1-axis
-    rot_axis2: Returns a rotation matrix for a rotation of theta (in radians)
+    rot_axis2: returns a rotation matrix for a rotation of theta (in radians)
         about the 2-axis
 
-In this particular case the entire description is probably not even necessary because it is obvious that `rot_axis1` and `rot_axis2` have the same functionnality as `rot_axis3`. Nevertheless, the format is correct.
+In this particular case the entire description is probably not even necessary because it is obvious that `rot_axis1` and `rot_axis2` have the same functionnality as `rot_axis3`. Nevertheless, the format is correct. Try to make the description
+a concise fragment (not a full sentence). Think of it more of a hint; if the reader wants to know more they will look at the function described.
 
 A common mistake is to reference classes with ``class:Classname``, ``class:`Classname` `` or ``:class:`Classname` ``. That is wrong. Classes must be referenced the same way functions are - by their name if they are in the same file as the See Also section or by full path if they are in some other file.
 
