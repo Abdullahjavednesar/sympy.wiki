@@ -13,7 +13,7 @@ to various formats (e.g. html, latex,...).
 
 Docstrings should follow [PEP 257 - Docstring
 conventions](http://www.python.org/dev/peps/pep-0257/) and [PEP 287 -
-reStructuredText docstring format](http://www.python.org/dev/peps/pep-0287/). For legibililty puposes, module docstrings should not exceed column 73 and function docstrings should not exceed column 77. When wrapped at these lengths, the text (in a console window of width 81) will have the same right margin (4 columns) as on the left. (Python automatically indents module docstrings; that's why its wrapping width should be shorter is different.)
+reStructuredText docstring format](http://www.python.org/dev/peps/pep-0287/). For legibililty puposes, module docstrings should not exceed column 73 and function docstrings should not exceed column 77. When wrapped at these lengths, the text (in a console window of width 81) will have the same right margin (4 columns) as on the left. (Python automatically indents module docstrings; that's why its wrapping width is shorter.)
 
 In order to make section underlining work nicely in docstrings,  [numpydoc Sphinx
 extension](http://pypi.python.org/pypi/numpydoc) is used. Sympy docstring also _more or less_ conform to the rules of the **[Numpy/Scipy docstring standard](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)**. _More or less_ means that you should use only constructs supported by the standard (e.g. use only supported sections, respect section order,...), but on the other hand you don't have to comply with all the requirements (you don't have to use all the sections that the standard requires,...).
