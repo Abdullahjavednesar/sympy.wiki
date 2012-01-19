@@ -1,4 +1,4 @@
-This example expects basic knowledge of [http://en.wikipedia.org/wiki/Ray_transfer_matrix_analysis|the ray transfer matrix concept].
+This example expects basic knowledge of [http://en.wikipedia.org/wiki/Ray_transfer_matrix_analysis the ray transfer matrix concept].
 
 First we define the transfer matrix form for free space of length ''s'':
 
