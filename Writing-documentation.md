@@ -86,6 +86,13 @@ Examples
 """
 ```
 
+Testing of an example can be skipped by adding a special comment,
+
+```python
+>>> import sympy
+>>> sympy.doctest()      # doctest: +SKIP
+```
+
 ###Notes about the Summary section.
 The styleguide at http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring suggests that the Summary (if short) is a phrase ending in a period. It *prescribes* the function or method's effect as a command ("Do this", "Return that") not "Returns the pathname..." Again quoting about multi-line docstrings: they "consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description." Also, for the multi-line summary it is recommended that "a blank line [be inserted before] its closing quotes." Regarding quotes, also: For consistency, always use """triple double quotes""" around docstrings. Use r"""raw triple double quotes""" if you use any backslashes in your docstrings. For Unicode docstrings, use u"""Unicode triple-quoted strings""".
 
