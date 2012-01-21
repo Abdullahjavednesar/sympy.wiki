@@ -64,6 +64,15 @@ Return the nth prime.
 Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
 approximately n*log(n) and can never be larger than 2**n.
 
+Examples
+========
+
+>>> from sympy import prime
+>>> prime(10)
+29
+>>> prime(1)
+2
+
 See Also
 ========
 
@@ -73,15 +82,6 @@ References
 ==========
 
 .. [1] http://primes.utm.edu/glossary/xpage/BertrandsPostulate.html
-
-Examples
-========
-
->>> from sympy import prime
->>> prime(10)
-29
->>> prime(1)
-2
 
 """
 ```
