@@ -118,6 +118,27 @@ This command internally first runs ``sympy.test()`` and if all tests pass it
 continues with ``sympy.doctest()``. It thus runs all tests under the sympy root
 folder. It does not take any options or extra arguments.
 
+Explanation of test results
+---------------------------
+
+======  ===============================================================
+Output  Meaning
+======  ===============================================================
+.       passed
+F       failed
+X       XPassed (expected to fail but passed)
+f       XFAILed (expected to fail and indeed failed)
+s       skipped
+w       slow
+T       timeout (e.g., when ``--timeout`` is used)
+K       KeyboardInterrupt (when running the slow tests with ``--slow``,
+        you can interrupt one of them without killing the test runner)
+======  ===============================================================
+
+Colors have no additional meaning and are used just to facilitate
+interpreting the output.
+
+
 Doctests
 ========
 
