@@ -21,6 +21,11 @@ For example, suppose that you wanted to apply the rules `log(a**p) == p*log(a)` 
 
 But if you consider large inputs values, you will soon see that this makes things much less simple.  `log(factorial(10))` would become `2*log(5) + 4*log(3) + 8*log(2) + log(7)` instead of just `log(3628800)`.  You can imagine what `log(factorial(100))` would look like.  
 
+Or consider polynomials, which is simpler: `(x+a)**100` or `x**100 + ... + a**100`?
+And what's about special functions? Which is better: `Ylm(20, 10, theta, phi)` or
+the explicit definition? One answer is: it depends on what we want to do.
+
+
 *More to come…*
 
 ***
