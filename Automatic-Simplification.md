@@ -50,6 +50,18 @@ However this approach has a clear and obvious disadvantage. Many 'simple' change
 most users probably want and which some algorithms might even need to work correctly) have
 to be done manually. Who really wants `sin(0)` to stay so and not be changed to `0`?
 
+**Canonicalization**
+
+Canonicalization can be understood as a kind of transformation for objects 
+which transfers objects into a unique canonical form. For example in case
+of polynomials we can always make the coefficient of the leading term equal 1.
+
+This sort of changes may be required for some algorithms to work. But
+is it a good idea to perform them by default? And with no possibility to
+be turned off? 
+
+Even this set of very restricted rules may violate rule 4!
+
 ***
 
 Jo "toolforger": I like the general approach.
