@@ -44,7 +44,7 @@ Summarized this means that we should never touch (and change) objects
 without explicit demand (from the user or an algorithm processing the object).
 
 This special request could look like: `refine(ourObject, furtherInformation)`
-and ask to object to transform. On form currently present in sympy is "ourObject.rewrite("...")`.
+and ask the object to transform. On form currently present in sympy is `ourObject.rewrite("...")`.
 
 However this approach has a clear and obvious disadvantage. Many 'simple' changes (which
 most users probably want and which some algorithms might even need to work correctly) have
