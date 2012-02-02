@@ -28,6 +28,28 @@ the explicit definition? One answer is: it depends on what we want to do.
 
 *More to come…*
 
+**Work from general to special**
+
+> I would build a general expression that is "as written", then transform it as needed once the specific context can be clearly identified.
+
+(from: http://groups.google.com/group/sympy/browse_thread/thread/7c24047524326d33)
+
+If we go this route we would always construct a symbolic and general representation.
+For examples `legendre(5,x)` could easily be changed into a polynomial. But the
+route back to the form `legendre(5,x)` is very difficult in general. We loose
+some information about our object when we transform it to a polynomial. This could
+make further processing impossible.
+
+Summarized this means that we should never touch (and change) objects
+without explicit demand (from the user or an algorithm processing the object).
+
+This special request could look like: `refine(ourObject, furtherInformation)`
+and ask to object to transform. On form currently present in sympy is "ourObject.rewrite("...")`.
+
+However this approach has a clear and obvious disadvantage. Many 'simple' changes (which
+most users probably want and which some algorithms might even need to work correctly) have
+to be done manually. Who really wants `sin(0)` to stay so and not be changed to `0`?
+
 ***
 
 Jo "toolforger": I like the general approach.
