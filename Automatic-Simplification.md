@@ -54,13 +54,16 @@ to be done manually. Who really wants `sin(0)` to stay so and not be changed to 
 
 Canonicalization can be understood as a kind of transformation for objects 
 which transfers objects into a unique canonical form. For example in case
-of polynomials we can always make the coefficient of the leading term equal 1.
+of polynomials we can always make the coefficient of the leading monomial
+equal 1.
 
 This sort of changes may be required for some algorithms to work. But
 is it a good idea to perform them by default? And with no possibility to
-be turned off? 
+be turned off?
 
-Even this set of very restricted rules may violate rule 4!
+Even this set of very restricted transformation rules may violate rule 4!
+(Under the assumption that point 1 to 3 are fulfilled, which can be wrong
+for 2 and 3.)
 
 ***
 
