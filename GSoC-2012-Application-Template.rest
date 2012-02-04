@@ -58,9 +58,10 @@ Do the following:
 * Publish your patch for peer review by creating a pull request on GitHub.
   You must submit a patch that is successfully reviewed and pushed in to be
   accepted. We do not consider applications without patches. This shows us
-  that you know Python and that you are able to interact with the community. Furthermore, your patch must go through a GitHub pull request (as opposed to
-  a patch file on an issue, for example), as this is the easiest way for us to
-  review your code.
+  that you know Python and that you are able to interact with the
+  community. Furthermore, your patch must go through a GitHub pull request (as
+  opposed to a patch file on an issue, for example), as this is the easiest
+  way for us to review your code.
 
 * If you need help with anything, ask on the sympy list
   (http://groups.google.com/group/sympy) or our IRC channel (#sympy on
