@@ -80,6 +80,17 @@ The second section contains more detailed projects that can be done.
 
 ## Some Detailed Ideas (Projects)
 
+### Cylindrical algebraic decomposition
+
+* Implement the Cylindrical algebraic decomposition algorithm
+* Use CAD to do quantifier elimination
+* Provide an interface for solving systems of polynomial inequalities 
+
+* Some references:
+  * Cylindrical Algebraic Decomposition [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
+  * "Algorithms in Real Algebraic Geometry" [[http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted1.html]]
+
+
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
 Please contact the sympy list (or Brian E. Granger, Ondrej Certik) for questions about the physics related topics.
