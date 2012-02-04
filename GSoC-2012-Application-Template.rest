@@ -94,8 +94,8 @@ Answer the following questions in your proposal:
 * If you are proposing a project of your own, what is unique about it?
 
 * What qualifications do you have to implement your idea.  For example, if you
-  are implementing solvers for partial differential equations, what courses
-  have you taken or books have you read on PDEs?
+are implementing solvers for partial differential equations, what courses
+have you taken or books have you read on PDEs?
 
 * What makes you suited to do the project?
 
