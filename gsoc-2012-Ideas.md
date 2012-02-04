@@ -134,7 +134,7 @@ The second section contains more detailed projects that can be done.
 
 * Implement the Cylindrical algebraic decomposition algorithm
 * Use CAD to do quantifier elimination
-* Provide an interface for solving systems of polynomial inequalities 
+* Provide an interface for solving systems of polynomial inequalities
 
 * Some references:
   * Cylindrical Algebraic Decomposition [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
@@ -281,19 +281,9 @@ Fix related things/bugs in SymPy
 
 ## Potential Mentors
 
-If you are willing to mentor, please add yourself here.  I also need your link_id (go to [[http://www.google-melange.com/]] and sign in at the top.  Your link_id will be at the top of the page) so I can add you as a mentor in Google's system.  Note that you will need to accept the invitation once I invite you to become a mentor.  You can also apply to be a mentor on Google's site (see [this page](http://socghop.appspot.com/document/show/gsoc_program/google/gsoc2011/userguide#depth_mentapply)).  Please add your name here either way:
+If you are willing to mentor, please add yourself here.  Please add your name here either way:
 
 * Aaron Meurer (asmeurer)
-* Ondrej Certik <!-- Ondrej, I am assuming you are willing -Aaron --> (certik)
-* Brian E. Granger: I am willing to mentor any of the physics related projects. (ellisonbg)
-* Andy R. Terrel (aterrel)
-* Mateusz Paprocki (mattpap)
-* David joyner (wdjoyner)
-* Christian Muise (haz)
-* Ronan Lamy (rlamy)
-* Santosh Lakshman (luckymurari)
-* Luis Lira (lglira) Physics
-
 
 ## Links
 
