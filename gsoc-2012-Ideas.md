@@ -93,20 +93,20 @@ The second section contains more detailed projects that can be done.
     this project, be sure to ask on the mailing list or our IRC channel to get
     the status of the current project.
 
-  **Status** The algorithm has already been partially implemented, but there
+  * **Status** The algorithm has already been partially implemented, but there
     is plenty of work remaining to do.  Contact Aaron Meurer for more
     information.
 
-  **Idea** The Risch algorithm is a complete algorithm to integrate any
+  * **Idea** The Risch algorithm is a complete algorithm to integrate any
     elementary function.  Given an elementary function, it will either produce
     an antiderivative, or prove that none exists.  The algorithm described in
     Bronstein's book deals with transcendental functions (functions that do
     not have algebraic functions, so ``log(x)`` is transcendental, but
     ``sqrt(x)`` and ``sqrt(log(x))`` are not).
 
-  **Rating** 3-4 (hard)
+  * **Rating** 3-4 (hard)
 
-  **Prerequisites** You should have at least a semester's worth of knowledge in
+  * **Prerequisites** You should have at least a semester's worth of knowledge in
     abstract algebra.  Knowing more, especially about differential algebra,
     will be beneficial, as you will be starting from the middle of a project.
 
