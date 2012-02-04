@@ -10,7 +10,7 @@ Please put this information at the top of your proposal.
     * Short bio / overview of your background
     * Join the sympy GoogleGroup and introduce yourself
     * Get yourself an account on our Wiki and add your project proposal
-    * How can we contact you (email, IRC handle, GitHub username, etc.).
+    * How can we contact you (email, IRC handle, GitHub username, Google Code username, etc.).
 
 Your Coding Skills
 ------------------
