@@ -6,10 +6,15 @@ You
 Please put this information at the top of your proposal.
 
 * Name
+
 * University / current enrollment
+
 * Short bio / overview of your background
+
 * Join the sympy GoogleGroup and introduce yourself
+
 * Get yourself an account on our Wiki and add your project proposal
+
 * How can we contact you (email, IRC handle, GitHub username, Google Code username, etc.).
 
 Your Coding Skills
@@ -18,10 +23,12 @@ Your Coding Skills
 In your project proposal let us know
 
 * What platform do you use to code?
+
 * How long have you been using Python?  What would you consider your level of
   expertise in Python to be?  Don't worry if you are not an expert.  Python is
   an easy programming language to learn, so you can get up-to-speed very
   quickly.
+
 * Have you ever used git or another version control system?  Don't worry if
   you haven't--we will teach you everything--we simply want to know about it
   if you have.
@@ -33,7 +40,9 @@ Do the following:
 
 * Set up your platform to develop with sympy (install git,
   clone https://github.com/sympy/sympy.git, execute tests; see [[development-workflow]] for more information)
+
 * Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy)
+
 * Find something in sympy that doesn't work or needs improvement and send us a
   git patch fixing it (if you need inspiration, feel free to fix any issue
   from our easy to fix issues list
@@ -41,7 +50,9 @@ Do the following:
   issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from the
   command line with the following: ``grep -r -H "TODO"`` . You could also
   search for NotImplementedErrors and XFAILs).
+
 * Report success on the sympy list
+
 * Publish your patch for peer review by creating a pull request on GitHub.
   You must submit a patch that is successfully reviewed and pushed in to be
   accepted. We do not consider applications without patches. This shows us
@@ -50,6 +61,7 @@ Do the following:
   Furthermore, your patch must go through a GitHub pull request (as opposed to
   a patch file on an issue, for example), as this is the easiest way for us to
   review your code.
+
 * If you need help with anything, ask on the sympy list
   (http://groups.google.com/group/sympy) or our IRC channel (#sympy on
   freenode) (don't be afraid if you don't know git for example, we'll teach you
@@ -67,16 +79,22 @@ it).
 Answer the following questions in your proposal:
 
 * What do you want to achieve?
+
 * If you have chosen an idea from our list, why did you choose this specific
   idea?
+
 * If you are proposing a project of your own, what is unique about it?
+
 * What qualifications do you have to implement your idea.  For example, if you
   are implementing solvers for partial differential equations, what courses
   have you taken or books have you read on PDEs?
+
 * What makes you suited to do the project?
+
 * How much time do you plan to invest in the project before, during, and after
   the Summer of Code? (we expect full time 40h/week during GSoC, but better
   make this explicit)
+
 * Please provide a schedule of how this time will be spent on subtasks
   of the project over the period of the summer. While this is only
   preliminary, we will use it to help monitor your progress throughout
