@@ -3,6 +3,7 @@ GSoC 2012 Application Template
 
 You
 ---
+
 Please put this information at the top of your proposal.
 
 * Name
@@ -38,8 +39,9 @@ Set yourself up
 
 Do the following:
 
-* Set up your platform to develop with sympy (install git,
-  clone https://github.com/sympy/sympy.git, execute tests; see [[development-workflow]] for more information)
+* Set up your platform to develop with sympy (install git, clone
+  https://github.com/sympy/sympy.git, execute tests; see
+  [[development-workflow]] for more information)
 
 * Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy)
 
@@ -56,9 +58,7 @@ Do the following:
 * Publish your patch for peer review by creating a pull request on GitHub.
   You must submit a patch that is successfully reviewed and pushed in to be
   accepted. We do not consider applications without patches. This shows us
-  that you know Python and that you are able to interact with the community.
-
-  Furthermore, your patch must go through a GitHub pull request (as opposed to
+  that you know Python and that you are able to interact with the community. Furthermore, your patch must go through a GitHub pull request (as opposed to
   a patch file on an issue, for example), as this is the easiest way for us to
   review your code.
 
