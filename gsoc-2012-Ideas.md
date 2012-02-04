@@ -2,13 +2,15 @@
 
 This is the list of ideas for students wishing to apply for Google Summer of Code 2012.
 
-**Note that this page is still a work in progress.  Some of the stuff here has already been implemented.  Please ask on our mailing list if you are not sure.**
+B**Note that this page is still a work in progress.  Some of the stuff here has already been implemented.  Please ask on our mailing list if you are not sure.**
 
 If you are a student interested in applying, please get in touch with us on our [mailing list](http://groups.google.com/group/sympy), so that we can help you with the application.
 
 ## Ideas
 
 Please add new ideas here. This is for inspiration, you can apply with something completely different if you like. The best project for you is one you are interested in, and are knowledgeable about.  That way, you will be the most successful in your project and have the most fun doing it, while we will be the most confident in your commitment and your ability to complete it.
+
+If you do want to suggest your own idea, please discuss it with us first, so we can determine if it's already been implemented, if it is enough work to constitute a Summer's worth of coding, if it's not too much work, and if it's within the scope of our project.
 
 The ideas are in no particular order.  Ideas in bold are ones that we would really like to have implemented. Some of these things are already partially implemented.  Checkout the current source or ask on the mailing list to see where things presently stand.
 
