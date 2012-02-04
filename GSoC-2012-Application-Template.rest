@@ -76,6 +76,14 @@ https://github.com/sympy/sympy/wiki/. If add your proposal there, we
 will help you edit it (though understand that we will not help you write
 it).
 
+Note that your final application must be submitted at
+http://www.google-melange.com/. So do not worry about the formatting of your
+application on the wiki, as you will have to reformat it there.  You should
+not be too concerned with the formatting in Melange either, as we understand
+that the text edit there is not the best for making things look nice
+formatting-wise.  We are more concerned with the content of your application,
+and that it is readable.
+
 Answer the following questions in your proposal:
 
 * What do you want to achieve?
