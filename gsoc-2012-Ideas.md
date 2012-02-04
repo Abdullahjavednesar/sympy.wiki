@@ -16,7 +16,7 @@ The second section contains more detailed projects that can be done.
 
 * anything from our [[roadmap]]
 * optimize the core using Cython (see [this proof-of-concept](http://groups.google.com/group/sympy/browse_thread/thread/aa3f4263bc3f7e23))
-* asymptotic series
+
 * port to Python 3.0 ([issue 1262](http://code.google.com/p/sympy/issues/detail?id=1262))
 * Linear algebra
   * **Rewrite the Matrices module to be more like the polys module, i.e., allow Matrix to use the polys ground types, and separate the internal data (sparse vs. dense) from the Matrix interface.**  The goal is to make the matrices in SymPy much faster and more modular than they are now.
@@ -57,9 +57,8 @@ The second section contains more detailed projects that can be done.
   * implement rewriting, minimization, normalization (e.g. Skolem) of expressions
   * implement set theory, cardinal numbers, relations etc.
 * implement symbolic global optimization (value, argument) with/without constraints, use assumptions
-* **improve series expansions ([relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series))**
-  * formal power series
-  * improve limits - make sure all basic limits work
+
+
 * continue work on objects with indices (tensors)
   * include the index simplification algorithms used in [xAct](http://www.xact.es/) and [cadabra](http://cadabra.phi-sci.com/).
 * **improve the plotting module**:
@@ -68,6 +67,7 @@ The second section contains more detailed projects that can be done.
   * Make sure that all SymPy functions/expressions can be nicely plotted
   * Fix related things/bugs in SymPy
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier and Laplace transforms
+  * Fourier and Laplace transforms are implemented but we can not do many cases involving distributions
 * vector calculus, differential fields, maybe Lie algebras & groups
 * parametric integrals asymptotic expansion (integral series)
 * ordinary differential equations. Currently, SymPy only supports many basic types of differential equations, but there are plenty of methods that are not implemented. Maybe support for using Lie groups to help solve ODEs.  See [the ODE docs](http://docs.sympy.org/modules/solvers/ode.html) and the [current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py) for information on what methods are currently implemented.  Also, there is no support currently for solving systems of ODEs.  You also might want to look at [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
@@ -79,6 +79,23 @@ The second section contains more detailed projects that can be done.
 * **Symbolic quantum mechanics in SymPy.** See below for details on projects related to this.
 
 ## Some Detailed Ideas (Projects)
+
+### Series expansions
+
+  * improve series expansions 
+    * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
+
+  * formal power series
+
+  * improve limits - make sure all basic limits work
+    * limit of series
+
+  * asymptotic series
+
+  * Some references:
+    * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
+    * "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
+    * "Computing limits of Sequences" by Manuel Kauers
 
 ### Cylindrical algebraic decomposition
 
