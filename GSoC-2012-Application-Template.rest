@@ -5,19 +5,19 @@ You
 ---
 Please put this information at the top of your proposal.
 
-    * Name
-    * University / current enrollment
-    * Short bio / overview of your background
-    * Join the sympy GoogleGroup and introduce yourself
-    * Get yourself an account on our Wiki and add your project proposal
-    * How can we contact you (email, IRC handle, GitHub username, Google Code username, etc.).
+* Name
+* University / current enrollment
+* Short bio / overview of your background
+* Join the sympy GoogleGroup and introduce yourself
+* Get yourself an account on our Wiki and add your project proposal
+* How can we contact you (email, IRC handle, GitHub username, Google Code username, etc.).
 
 Your Coding Skills
 ------------------
 
 In your project proposal let us know
 
-    * What platform do you use to code?
+* What platform do you use to code?
 
 Set yourself up
 ---------------
