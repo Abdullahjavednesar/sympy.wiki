@@ -18,6 +18,13 @@ Your Coding Skills
 In your project proposal let us know
 
 * What platform do you use to code?
+* How long have you been using Python?  What would you consider your level of
+  expertise in Python to be?  Don't worry if you are not an expert.  Python is
+  an easy programming language to learn, so you can get up-to-speed very
+  quickly.
+* Have you ever used git or another version control system?  Don't worry if
+  you haven't--we will teach you everything--we simply want to know about it
+  if you have.
 
 Set yourself up
 ---------------
