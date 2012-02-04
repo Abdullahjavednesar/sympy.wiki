@@ -23,6 +23,7 @@ The second section contains more detailed projects that can be done.
   * **Implement a sparse matrix representation for Matrix, so we can efficiently manipulate large sparse matrices.** This is also related to the previous bullet point.
 * improve the integration algorithm, so that SymPy can integrate anything that can be integrated.
   * integration of functions on domains of maximum extent, etc.
+  * Interresting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by MICHAEL P. BARNETT
 * definite integration & integration on complex plane using residues
 * Groebner bases and their applications in geometry, simplification and integration
   * improve Buchberger's algorithm and implement Faugere F4 (compare their speed)
@@ -58,19 +59,24 @@ The second section contains more detailed projects that can be done.
   * implement set theory, cardinal numbers, relations etc.
 * implement symbolic global optimization (value, argument) with/without constraints, use assumptions
 
-
 * continue work on objects with indices (tensors)
   * include the index simplification algorithms used in [xAct](http://www.xact.es/) and [cadabra](http://cadabra.phi-sci.com/).
+
 * **improve the plotting module**:
   * Make the Plot() command use more backends: matplotlib, google chart API link, pyglet, asciart...
   * Implement high level features, so that it works like in Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
   * Make sure that all SymPy functions/expressions can be nicely plotted
   * Fix related things/bugs in SymPy
+
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier and Laplace transforms
   * Fourier and Laplace transforms are implemented but we can not do many cases involving distributions
+
 * vector calculus, differential fields, maybe Lie algebras & groups
+
 * parametric integrals asymptotic expansion (integral series)
+
 * ordinary differential equations. Currently, SymPy only supports many basic types of differential equations, but there are plenty of methods that are not implemented. Maybe support for using Lie groups to help solve ODEs.  See [the ODE docs](http://docs.sympy.org/modules/solvers/ode.html) and the [current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py) for information on what methods are currently implemented.  Also, there is no support currently for solving systems of ODEs.  You also might want to look at [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+
 * partial differential equations.  Currently, SymPy can solve only very simple case of separable PDEs.
 * increase image processing of PIL+SymPy functionality to match that of octave or matlab
 * improve SymPy's interoperatibility with other CAS software
@@ -96,6 +102,8 @@ The second section contains more detailed projects that can be done.
     * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
     * "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
     * "Computing limits of Sequences" by Manuel Kauers
+    * "Symbolic Asymptotics: Functions of Two Variables, Implicit Functions" by Bruno Savly and John Shackell
+    * "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly and John Shackell
 
 ### Cylindrical algebraic decomposition
 
@@ -106,7 +114,8 @@ The second section contains more detailed projects that can be done.
 * Some references:
   * Cylindrical Algebraic Decomposition [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
   * "Algorithms in Real Algebraic Geometry" [[http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted1.html]]
-
+  * "Cylindrical Algebraic Decomposition I: The Basic Algorithm" by Dennis S. Arnon, George E. Collins, Scot McCallum
+  * "Computing Cylindrical Algebraic Decomposition via Triangular Decomposition" by Marc Moreno Maza, Changbo Chen, Bican Xia, Lu Yang
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
@@ -224,8 +233,15 @@ Improve the integrator by expressing the initial integral as an integral on the 
 * **Status**:
 SymPy currently features Gosper algorithm and some heuristics for computing sums of expressions. Special preference is for summations of hypergeometric type. It would be very convenient to support more classes of expressions, like (generalized) harmonic numbers etc.
 * **Idea**:
-Algorithm due to Karr is the most powerful tool in the field of symbolic summation, which you will implement in SymPy. There are strong similarities between this method and Risch algorithm for the integration problem. You will start with implementing the indefinite case and later can extend it to support definite summation (see work due to Schneider). Possibly you will also need to work on solving difference equations.
+Algorithm due to Karr is the most powerful tool in the field of symbolic summation, which you will implement in SymPy. There are strong similarities between this method and Risch algorithm for the integration problem. You will start with implementing the indefinite case and later can extend it to support definite summation (see work due to Schneider and Kauers). Possibly you will also need to work on solving difference equations.
 * **Rating**: 3-5 (quite hard)
+
+* Some references:
+  * "A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
+  * "Symbolic Summation with Radical Expressions" by Manuel Kauers and Carsten Schneider
+  * "An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider
+  * Manuel Kauers, webpage: [[http://www.risc.jku.at/home/mkauers]]
+  * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
 
 ### Plotting module
 
