@@ -1,10 +1,6 @@
-This is based on the [Google Summer of Code 2010 application](GSoC-2010-Organization-Application) for SymPy to be an organization. The headers below were the questions that we had to answer for the application.
+This is based on the [Google Summer of Code 2011 application](GSoC-2011-Organization-Application) for SymPy to be an organization. The headers below were the questions that we had to answer for that application.  I will update the headers with this year's questions when they are announced (the application period opens February 27, 19:00 UTC).
 
-The application deadline was March 11, 3 PM Pacific Time.
-
-**I have submitted the application.  The deadline is now past, so please do not edit this page any more.  Google will notify me of our acceptance or nonacceptance on March 18, 11 PM Pacific Time.  I will notify the list at that time of Google's decision.**
-
---Aaron
+The application deadline is March 9, 23:00 UTC (3:00 PM PST).
 
 # Organization Name:
 
