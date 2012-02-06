@@ -16,6 +16,7 @@ SymPy has the following needs for linear algebra
 * Interact with numpy - NumPy objects can contain SymPy ones. SymPy Matrices can not contain NumPy arrays
 * Code generation (somewhat implemented in tensor.Indexed)
 * Fancy indexing? How much of numpy functionality can we bring over?
+* A common case in scientific computing is to have a linear operator rather than a matrix. I.e. an object for which individual indices are not available but the "multiply by a vector" operation is readily available. 
 
 ### Internal
 Matrices are used internally by SymPy modules. These are currently using Dense Matrix objects but could benefit from a good efficient sparse solver
