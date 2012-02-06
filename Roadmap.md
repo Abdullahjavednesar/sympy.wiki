@@ -1,5 +1,7 @@
 Draft of our roadmap.
 
+**NOTE:** This page is currently quite outdated. 
+
 The items in each block represent what we should work on in each version and what needs to be finished in order to bump the version.
 
 ## sympy 0.6.0 ##
