@@ -64,3 +64,26 @@ One of our goals though is for fast Sparse Matrices. For this it seems we may ne
 ### Tensor Indexing
 Tensor calculus asks that we write equations like the following
 
+$$R_{ab} - \frac{1}{2}g_{ab}R + g_{ab}\Lambda = \frac{8\pi G}{c^4}T_{ab}$$
+
+We would like to be able to express this in the SymPy language easily and elegantly. What is the best way to get equations out of this out of the Python syntax?
+
+What about contravariance/covariance? How should we represent different types of indices
+
+One option
+
+```python
+i,j,k,a,b,c,d = indicies('ijkabcd')
+g[i,j]*u[0,i] # $g_i^j * u^i$
+R[a|b, c|d] # $R_{ab}^{cd}$
+```
+
+
+
+Matrix should be a special case of Tensor. It would be nice if Matrix.matrix_multiply could be written as 
+
+```python
+def matrix_multiply(self, other):
+    i,j,k = indicies('ijk')
+    return self[i,j]*other[j,k]
+```
