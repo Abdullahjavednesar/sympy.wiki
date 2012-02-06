@@ -2,7 +2,7 @@
 
 This is the list of ideas for students wishing to apply for Google Summer of Code 2012.
 
-B**Note that this page is still a work in progress.  Some of the stuff here has already been implemented.  Please ask on our mailing list if you are not sure.**
+**Note that this page is still a work in progress.  Some of the stuff here has already been implemented.  Please ask on our mailing list if you are not sure.**
 
 If you are a student interested in applying, please get in touch with us on our [mailing list](http://groups.google.com/group/sympy), so that we can help you with the application.
 
@@ -63,10 +63,15 @@ The second section contains more detailed projects that can be done.
 * continue work on objects with indices (tensors)
   * include the index simplification algorithms used in [xAct](http://www.xact.es/) and [cadabra](http://cadabra.phi-sci.com/).
 
-* **improve the plotting module**:
-  * Make the Plot() command use more backends: matplotlib, google chart API link, pyglet, asciart...
-  * Implement high level features, so that it works like in Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
+* **improve the plotting module** Bear in mind that our plotting module is being overhauled at the moment (https://github.com/sympy/sympy/pull/673):
+  * Manipulate parameters in graphs (needs some kind of GUI (matplotlib provides widgets)) (IPython's notebook?)
+  * Animations (in matplotlib and IPython's notebook)
+  * Write/fix/extend/port backends: matplotlib, google chart API link, pyglet, asciart...
+  * The old pyglet module does not work with the new module. Simplify the old module and write a backend for it.
+  * Write an openGL backend for matplotlib (that should be discussed with the matplotlib team) (you may start with our pyglet module)
+  * Implement high level features, so that it works akin to Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
   * Make sure that all SymPy functions/expressions can be nicely plotted
+  * Work on lambdify and experimental_lambdify(from the new module) (merge them)
   * Fix related things/bugs in SymPy
 
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier and Laplace transforms
