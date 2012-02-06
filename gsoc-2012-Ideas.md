@@ -282,17 +282,6 @@ Algorithm due to Karr is the most powerful tool in the field of symbolic summati
   * Manuel Kauers, webpage: [[http://www.risc.jku.at/home/mkauers]]
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
 
-### Plotting module
-
-#### Improve the plotting module
-* **Status**:
-Currently the Plot() command can only call pyglet, which is shipped with SymPy.
-* **Plan**:
-Make the Plot() command use more backends: matplotlib, google chart API link, pyglet, asciart (and more...)
-Implement high level features, so that it works like in Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html). Make sure that all SymPy functions/expressions can be nicely plotted.
-Fix related things/bugs in SymPy
-* **Rating**: 2-3 (easy, medium)
-
 ## Potential Mentors
 
 If you are willing to mentor, please add yourself here.  Please add your name here either way:
