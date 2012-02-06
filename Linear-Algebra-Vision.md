@@ -1,6 +1,8 @@
 # Introduction
 Linear algebra is an important part of mathematics and a very important part of computational mathematics. The number of linear algebraic projects started within SymPy reflects this. Unfortunately this enthusiastic development has resulted in a number of very good but very separated projects. This article outlines a broad top-down vision of what we would like in a Linear Algebra system
 
+Note: this article so far has only a single author. Help by adding your thoughts. 
+
 # Needs 
 SymPy has the following needs for linear algebra
 ### External
