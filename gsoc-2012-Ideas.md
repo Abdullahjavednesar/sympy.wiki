@@ -47,11 +47,11 @@ The second section contains more detailed projects that can be done.
   * implement more expression rewrite functions (to an exact form that user specifies)
   * maybe put transformation rules in an external database (e.g. prolog), what about speed?
   * improve context (e.g. input) depended simplification steps in different algorithms
-    * e.g. the integrator needs different sets of rules to return "better" output for different input
-    * but there are more: recurrences, summations, solvers, polynomials with arbitrary coefficients
+      * e.g. the integrator needs different sets of rules to return "better" output for different input
+      * but there are more: recurrences, summations, solvers, polynomials with arbitrary coefficients
   * what about information carried by expressions?
-    * what is simpler: chebyshevt(1, x) or x ?
-    * what is simpler: chebyshevt(1000, x) or (...) ?
+      * what is simpler: chebyshevt(1, x) or x ?
+      * what is simpler: chebyshevt(1000, x) or (...) ?
   * improve trigonometric simplification
 * implement symbolic (formal) logics and set theory
   * implement predicate (e.g. first-order), modal, temporal, description logics
@@ -72,11 +72,11 @@ The second section contains more detailed projects that can be done.
   * hard: Implement an intelligent routine that decides on the sampling rate so that sharp edges are better plotted. An "asymptote detector" would be nice.
   * easy: Make sure that all SymPy functions/expressions can be nicely plotted
   * easy: Plot:
-    * objects from the geometry module
-    * 2D and 3D linear operators (the effect of a matrix on a plane/3D space)
-    * the effect of complex maps
-    * vector fields
-    * contours
+      * objects from the geometry module
+      * 2D and 3D linear operators (the effect of a matrix on a plane/3D space)
+      * the effect of complex maps
+      * vector fields
+      * contours
   * medium: Work on lambdify and experimental_lambdify(from the new module) (merge them)
   * Fix related things/bugs in SymPy
   * Implement high level features, so that it works akin to Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
