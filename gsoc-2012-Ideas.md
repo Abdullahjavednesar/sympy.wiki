@@ -63,16 +63,23 @@ The second section contains more detailed projects that can be done.
 * continue work on objects with indices (tensors)
   * include the index simplification algorithms used in [xAct](http://www.xact.es/) and [cadabra](http://cadabra.phi-sci.com/).
 
-* **improve the plotting module** Bear in mind that our plotting module is being overhauled at the moment (https://github.com/sympy/sympy/pull/673):
-  * Manipulate parameters in graphs (needs some kind of GUI (matplotlib provides widgets)) (IPython's notebook?)
-  * Animations (in matplotlib and IPython's notebook)
-  * Write/fix/extend/port backends: matplotlib, google chart API link, pyglet, asciart...
-  * The old pyglet module does not work with the new module. Simplify the old module and write a backend for it.
-  * Write an openGL backend for matplotlib (that should be discussed with the matplotlib team) (you may start with our pyglet module)
-  * Implement high level features, so that it works akin to Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
-  * Make sure that all SymPy functions/expressions can be nicely plotted
-  * Work on lambdify and experimental_lambdify(from the new module) (merge them)
+* **improve the plotting module** Bear in mind that our plotting module is being overhauled at the moment (https://github.com/sympy/sympy/pull/673). A very approximate difficulty guesstimate is given:
+  * medium-hard: Manipulate parameters in graphs (needs some kind of GUI (matplotlib provides widgets)) (IPython's notebook?)
+  * medium: Animations (in matplotlib and IPython's notebook)
+  * easy-medium: Write/fix/extend/port backends: matplotlib, google chart API link, pyglet, asciart...
+  * easy: The old pyglet module does not work with the new module. Simplify the old module and write a backend for it.
+  * medium-hard: Write an openGL backend for matplotlib (that should be discussed with the matplotlib team) (you may start with our pyglet module)
+  * hard: Implement an intelligent routine that decides on the sampling rate so that sharp edges are better plotted. An "asymptote detector" would be nice.
+  * easy: Make sure that all SymPy functions/expressions can be nicely plotted
+  * easy: Plot:
+    * objects from the geometry module
+    * 2D and 3D linear operators (the effect of a matrix on a plane/3D space)
+    * the effect of complex maps
+    * vector fields
+    * contours
+  * medium: Work on lambdify and experimental_lambdify(from the new module) (merge them)
   * Fix related things/bugs in SymPy
+  * Implement high level features, so that it works akin to Mathematica (http://reference.wolfram.com/mathematica/ref/Plot.html)
 
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier and Laplace transforms
   * Fourier and Laplace transforms are implemented but we can not do many cases involving distributions
