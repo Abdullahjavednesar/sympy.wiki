@@ -20,8 +20,8 @@ SymPy has the following needs for linear algebra
 ### Internal
 Matrices are used internally by SymPy modules. These are currently using Dense Matrix objects but could benefit from a good efficient sparse solver
 
-* Ricci algorithm for integration 
-* Polys 
+* Integration (indefinite)
+* Solvers 
 
 # Known issues
 ### Mutability
