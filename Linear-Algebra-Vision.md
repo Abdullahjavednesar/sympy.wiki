@@ -90,3 +90,6 @@ def matrix_multiply(self, other):
     i,j,k = indicies('ijk')
     return self[i,j]*other[j,k]
 ```
+
+Just as a small side note, what about symmetrized/antisymmetrized index tuples?
+These may even span over multiple objects. Probably gets really difficult here.
