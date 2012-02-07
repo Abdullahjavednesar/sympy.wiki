@@ -72,6 +72,7 @@ The second section contains more detailed projects that can be done.
   * hard: Implement an intelligent routine that decides on the sampling rate so that sharp edges are better plotted. An "asymptote detector" would be nice.
   * easy: Make sure that all SymPy functions/expressions can be nicely plotted
   * easy: Plot:
+      * implicit plots
       * objects from the geometry module
       * 2D and 3D linear operators (the effect of a matrix on a plane/3D space)
       * the effect of complex maps
