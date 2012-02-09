@@ -176,9 +176,9 @@ The devil is in little details, and there is high value in having all these syst
 
 #### Spin states and operators for arbitrary spin
 
-* **Status**: Spin is a critical part of quantum mechanics.  The spin algebra in quantum mechanics is rich and complex, even for spin 1/2. We would like to have a complete implementation of various spin states and operators for arbitrary spin s. We currently have a solid draft of this in sympy.physics.quantum.spin.
+* **Status**: Spin is a critical part of quantum mechanics.  The spin algebra in quantum mechanics is rich and complex, even for spin 1/2. We would like to have a complete implementation of various spin states and operators for arbitrary spin s. Last summer, we had a project add in symbolic Clebsch-Gordan/Wigner-3nj coefficients and coupling/uncoupling algebra, but there is still more that can be done.
 * **Idea**:
-Continue work on sympy.physics.quantum.spin. This would include rotation operators, testing, symbolic Clebsch-Gordon coefficients and Wiger 3j/6j symbols (we already have numerical versions), Wigner-Eckart theorem, tensors, etc.
+Continue work on sympy.physics.quantum.spin. This would include rotation operators, testing, Wigner-Eckart theorem, tensors, etc.
 While SymPy already has spherical harmonics, it would be nice to integrate those into the treatment of orbital angular momentum as well. Basically pick up Zare or Varshalovich and start implementing things. These ideas could also be expanded to SU(N) for N>2 as well (very interesting and non-trivial).
 * **Rating**: 3-4 (moderate-hard)
 
