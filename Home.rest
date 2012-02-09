@@ -60,12 +60,21 @@ Projects / Ideas
 
 Google Summer of Code
 =====================
+GSoC 2012
+---------
+* [[GSoC-2012-Ideas]] -- Ideas for Google Summer of Code projects
+* [[GSoC-2012-Organization-Application]] -- Our application to be an organization for Google Summer of Code 2012
+* [[GSoC-2012-Application-Template]] -- The template for student applications for Google Summer of Code.
+GSoC 2011
+---------
 * [[GSoC-2011-Ideas]] -- Ideas for Google Summer of Code projects
 * [[GSoC-2011-Organization-Application]] -- Our application to be an organization for Google Summer of Code 2011
 * [[GSoC-2011-Application-Template]] -- The template for student applications for Google Summer of Code.
-* [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from the past.
 * [[GSoC-2011-Current-Applications]] -- A list of active proposals. Link your GSoC2011 Project Proposal here.  
 * [[GSoC-2011-Report]] -- Report for the GSoC 2011
+GSoC pre-2011
+-------------
+* [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from the past.
 
 Google Code In
 ==============
