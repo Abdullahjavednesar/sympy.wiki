@@ -36,35 +36,57 @@ Matrices and Tensors are used in a great variety of contexts. Building a simple 
 ### Replication of Expr code
 For pure symbolics (i.e. MatrixSymbol) we must build a system to represent and simplify tensor/matrix expressions. This system will be very similar but not identical to the Expr subclasses (Add, Mul, One, Zero, etc....) How can we make our own Add/Mul/Identity/Zero objects and robust simplification routines without redoing all of this work? 
 
-# Proposals
-To accomplish this while minimizing code complexity I think we need to look for clean places to conceptually break up this problem. 
-
-
-## Storage vs. Algorithms
-
-First, lets separate data storage from algorithms in explicitly represented matrices
+# Variety
+The word Tensor means many things to many people. There are a wide variety of applications. To meet all expectations is a difficult task. Meeting all expectations with simple and elegant code will require some planning. Lets break up and categorize this variety.
 
 ### Storage
-We propose the following storage types
+If we choose to explicitly represent elements of an array we may store these elements in a number of ways. There are the following broad categories
 
-* DenseNDArray - SubContainer types
-* --- list - Mutable 
-* --- tuple - Immutable
-* --- numpy.ndarray - Fast, purely numeric. Use flags for immutability.
-* SparseNDArray - 
-* --- dict - Use flags for immutability.
-* --- scipy.sparse (fast but 2d matrices only)
-* --- List-of-lists-of-lists-of...? 
-* Purely functional 
+* Dense Storage - keep each element in memory
+* Sparse Storage - our object holds mostly zeros. We can store all the elements in less space by being clever
+* Functional Storage - our object can be represented as a function on indices. For example the identity matrix can be represented by lambda i,j: 1 if i==j else 0
+
+As mentioned above we must also determine whether or not the storage should be Mutabile. This could be accomplished by choosing between containers list, Tuple, dict, etc....
+
+There has also been talk of involving different ground types. I.e. we may want a Matrix of SymPy real numbers, sympy expressions, python floats, numpy floats, or any of the ground types in the poly's class. 
+
+NumPy is a powerful numerical library which deals with the same problem. We may wish to provide a special container which directly wraps the numpy.ndarray object or the scipy.sparse objects.
+
+### Algebra
+
+Operations on tensors form an algebra. I.e. we often want to combine tensors in some way and the rules for those combinations have some significant structure which we may wish to exploit. However, in different domains we care about different things and we may wish to expose a different algebraic structure to each domain. Lets discuss the variety here. 
+
+* Explicit computation - As in the current SymPy Matrix object, we often want to explicitly compute the elements of any operation. 
+---- This can happen as we enter the expression
+---- Or this can happen lazily
+* Forming Expressions - In this case we don't want to evaluate the elements of the resulting matrix expression. Instead we want to manipulate the expression itself. Think "(U.inv*X*U).T". This occurs in a number of fields
+* ---- We may want a fully abstract treatment involving linear operators, inner product spaces, metric tensors, with potentially infinite dimensions
+* ---- For many physics applications we want fairly but not fully abstract rules. Think fluid dynamics, relativity, continuum mechanics
+* ---- Matrices are a special class of tensors and matrix expressions deserve special treatment. There are a number of additional operations (such as inverse) that we would like to include
+* ---- Code generation
 
 ### Algorithms
-Many algorithms can be performed without knowledge of the underlying storage. Merely having index access is sufficient. For a good list of these look into sympy/matrices/matrices.py
+Many algorithms can be performed without knowledge of the underlying storage. Merely having index access is sufficient. Most of the code in the current Matrix class consists of these. Can we make these representation independent?
 
-One of our goals though is for fast Sparse Matrices. For this it seems we may need to have a few special methods which are aware of underlying representation. 
+One of our goals though is for fast Sparse Matrices. For this it seems we may need to have a few special methods which are aware of underlying representation. How can we balance general code with efficiency?
 
-### Symbolics
+### Issues with variety and code structure
+
+Lets consider the number of potential types involved in this project by enumerating the number of types in each category. 
+
+* Storage - Dense, Sparse, Functional
+* Mutability - Immutable, Mutable
+* Ground Type - float, Real, Expr, numpy.float, ...
+* Algebra - Tensor, Matrix, Code generator
+...
+
+Now consider all possible combinations. This is infeasible. We'll need to combine these ideas in a nice modular way so that we're not defining a DenseImmutableTensorOfExpr, DenseMutableMatrixOfFloat, etc... objects. 
+
+# Some Proposals 
 
 ### Tensor Indexing
+All objects we may wish to consider share a few traits. One is that they are indexed. A good general model at this level for indexing tensors may simplify the rest of the code. Care should be taken at this step.
+
 Tensor calculus asks that we write equations like the following
 
 $$R_{ab} - \frac{1}{2}g_{ab}R + g_{ab}\Lambda = \frac{8\pi G}{c^4}T_{ab}$$
@@ -77,19 +99,23 @@ One option
 
 ```python
 i,j,k,a,b,c,d = indicies('ijkabcd')
-g[i,j]*u[0,i] # $g_i^j * u^i$
-R[a|b, c|d] # $R_{ab}^{cd}$
+g[i,j]*u[i] # $g^i_j * u^i$
+R[a|b, c|d] # $R^{ab}_{cd}$
 ```
 
-
-
-Matrix should be a special case of Tensor. It would be nice if Matrix.matrix_multiply could be written as 
+Can this syntax be used throughout the code. I.e. it would be nice if Matrix.matrix_multiply and trace could be written as 
 
 ```python
 def matrix_multiply(self, other):
     i,j,k = indicies('ijk')
     return self[i,j]*other[j,k]
+
+def trace(self):
+    i = Index('i')
+    return self[i,i]
 ```
+
+This would work toward SymPy's goal of writing clear code that reflects the mathematics. 
 
 Just as a small side note, what about symmetrized/antisymmetrized index tuples?
 These may even span over multiple objects. Probably gets really difficult here.
