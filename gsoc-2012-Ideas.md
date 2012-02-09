@@ -20,8 +20,9 @@ The second section contains more detailed projects that can be done.
 * optimize the core using Cython (see [this proof-of-concept](http://groups.google.com/group/sympy/browse_thread/thread/aa3f4263bc3f7e23))
 
 * Linear algebra
-  * **Rewrite the Matrices module to be more like the polys module, i.e., allow Matrix to use the polys ground types, and separate the internal data (sparse vs. dense) from the Matrix interface.**  The goal is to make the matrices in SymPy much faster and more modular than they are now.
-  * **Implement a sparse matrix representation for Matrix, so we can efficiently manipulate large sparse matrices.** This is also related to the previous bullet point.
+  * **Rewrite the Matrices module to be more like the polys module, i.e., allow Matrix to use the polys ground types, and separate the internal data (sparse vs. dense) from the Matrix interface.**  The goal is to make the matrices in SymPy much faster and more modular than they are now. _Note: this project has been partially completed by a past GSoC student_
+  * **Implement a sparse matrix representation for Matrix, so we can efficiently manipulate large sparse matrices.** This is also related to the previous bullet point. _Note: this project has been partially completed by a past GSoC student_
+  * There are some wacky grand ideas about the linear algebra module [here](https://github.com/sympy/sympy/wiki/Linear-Algebra-Vision)
 * improve the integration algorithm, so that SymPy can integrate anything that can be integrated.
   * integration of functions on domains of maximum extent, etc.
   * Interresting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by MICHAEL P. BARNETT
