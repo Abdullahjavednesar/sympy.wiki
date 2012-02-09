@@ -57,13 +57,13 @@ NumPy is a powerful numerical library which deals with the same problem. We may 
 Operations on tensors form an algebra. I.e. we often want to combine tensors in some way and the rules for those combinations have some significant structure which we may wish to exploit. However, in different domains we care about different things and we may wish to expose a different algebraic structure to each domain. Lets discuss the variety here. 
 
 * Explicit computation - As in the current SymPy Matrix object, we often want to explicitly compute the elements of any operation. 
-* ---- This can happen as we enter the expression
-* ---- Or this can happen lazily
+  *  This can happen as we enter the expression
+  * Or this can happen lazily
 * Forming Expressions - In this case we don't want to evaluate the elements of the resulting matrix expression. Instead we want to manipulate the expression itself. Think "(U.inv*X*U).T". This occurs in a number of fields
-* ---- We may want a fully abstract treatment involving linear operators, inner product spaces, metric tensors, with potentially infinite dimensions
-* ---- For many physics applications we want fairly but not fully abstract rules. Think fluid dynamics, relativity, continuum mechanics
-* ---- Matrices are a special class of tensors and matrix expressions deserve special treatment. There are a number of additional operations (such as inverse) that we would like to include
-* ---- Code generation
+  * We may want a fully abstract treatment involving linear operators, inner product spaces, metric tensors, with potentially infinite dimensions
+  * For many physics applications we want fairly but not fully abstract rules. Think fluid dynamics, relativity, continuum mechanics
+  * Matrices are a special class of tensors and matrix expressions deserve special treatment. There are a number of additional operations (such as inverse) that we would like to include
+  * Code generation
 
 ### Algorithms
 Many algorithms can be performed without knowledge of the underlying storage. Merely having index access is sufficient. Most of the code in the current Matrix class consists of these. Can we make these representation independent?
