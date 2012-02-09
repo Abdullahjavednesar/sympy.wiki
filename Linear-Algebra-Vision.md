@@ -57,8 +57,8 @@ NumPy is a powerful numerical library which deals with the same problem. We may 
 Operations on tensors form an algebra. I.e. we often want to combine tensors in some way and the rules for those combinations have some significant structure which we may wish to exploit. However, in different domains we care about different things and we may wish to expose a different algebraic structure to each domain. Lets discuss the variety here. 
 
 * Explicit computation - As in the current SymPy Matrix object, we often want to explicitly compute the elements of any operation. 
----- This can happen as we enter the expression
----- Or this can happen lazily
+* ---- This can happen as we enter the expression
+* ---- Or this can happen lazily
 * Forming Expressions - In this case we don't want to evaluate the elements of the resulting matrix expression. Instead we want to manipulate the expression itself. Think "(U.inv*X*U).T". This occurs in a number of fields
 * ---- We may want a fully abstract treatment involving linear operators, inner product spaces, metric tensors, with potentially infinite dimensions
 * ---- For many physics applications we want fairly but not fully abstract rules. Think fluid dynamics, relativity, continuum mechanics
@@ -119,3 +119,31 @@ This would work toward SymPy's goal of writing clear code that reflects the math
 
 Just as a small side note, what about symmetrized/antisymmetrized index tuples?
 These may even span over multiple objects. Probably gets really difficult here.
+
+# Some individual projects
+
+Here are some ideas on how this work can be split up. 
+
+### Framework Building
+
+This framework needs to be built so that other projects can build off of it. This requires work and feedback from the community. 
+
+### A Good NDArray container object
+
+To reduce complexity we should separate the storage from the algorithms. A good NDArray container object might include the following
+
+* NumPy like syntax including strides X[:,:2:, 0] 
+* Dense container objects 
+* Sparse container objects
+* Functional container objects
+* Views like transposes, slices, or reshapings that refer back to the same data
+* Integration of numpy and scipy sparse
+* Efficiency
+
+### Sparse Matrix Algorithms
+
+Sherjil wrote a lot of code on this front last Summer but it was never merged into master. Much of it can likely be salvaged. 
+
+### Applications of Tensors to Physics
+
+There is lots of work in physics to do. When designing a general framework its important to know what demands will be made downstream. How general do we need to be to solve interesting problems in General Relativity for example?
