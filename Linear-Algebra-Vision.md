@@ -147,3 +147,7 @@ Sherjil wrote a lot of code on this front last Summer but it was never merged in
 ### Applications of Tensors to Physics
 
 There is lots of work in physics to do. When designing a general framework its important to know what demands will be made downstream. How general do we need to be to solve interesting problems in General Relativity for example?
+
+### User Interface
+
+Whatever we build should be comfortable and intuitive to the user. There are too many systems out there that are powerful, have a steep learning curve, and unused. Lets not become one of them. 
