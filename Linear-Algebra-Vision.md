@@ -82,7 +82,7 @@ Lets consider the number of potential types involved in this project by enumerat
 
 Now consider all possible combinations. This is infeasible. We'll need to combine these ideas in a nice modular way so that we're not defining a DenseImmutableTensorOfExpr, DenseMutableMatrixOfFloat, etc... objects. 
 
-# Some Proposals 
+# Some Thoughts
 
 ### Tensor Indexing
 All objects we may wish to consider share a few traits. One is that they are indexed. A good general model at this level for indexing tensors may simplify the rest of the code. Care should be taken at this step.
@@ -119,6 +119,16 @@ This would work toward SymPy's goal of writing clear code that reflects the math
 
 Just as a small side note, what about symmetrized/antisymmetrized index tuples?
 These may even span over multiple objects. Probably gets really difficult here.
+
+### Abstract representation of algorithms
+
+The two functions above represent matrix algorithms abstractly. This has several benefits and could turn into a theme in a linear algebra system. 
+
+* The code reflects mathematics and should be easy to understand and extend. This will be true even if the individual is unfamiliar with SymPy but is familiar with math. 
+* The code is independent of the underlying representation and allows us to write one algorithm which can be made efficient for several backends. 
+* Many modern numerical libraries are beginning to write algorithms in a backend-agnostic way. Creating "matrix algorithm" objects may allow us to help their efforts. 
+
+An abstract representation of our algorithms may serve as an abstraction layer between the mathematical objects we wish to represent and the several backends we are considering. 
 
 # Some individual projects
 
