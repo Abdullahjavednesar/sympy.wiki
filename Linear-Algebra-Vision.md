@@ -152,6 +152,12 @@ There is lots of work in physics to do. When designing a general framework its i
 
 Whatever we build should be comfortable and intuitive to the user. There are too many systems out there that are powerful, have a steep learning curve, and unused. Lets not become one of them. 
 
+### Assumptions
+
+Can we propagate known facts about matrices and tensors? 
+
+[http://scicomp.stackexchange.com/questions/74/symbolic-software-packages-for-matrix-expressions](http://scicomp.stackexchange.com/questions/74/symbolic-software-packages-for-matrix-expressions)
+
 # Interested Parties
 
 Currently most of this page is written by user [mrocklin](http://people.cs.uchicago.edu/~mrocklin/). If you're also interested feel free to shoot him an e-mail. He is playing around with some ideas on this github branch [https://github.com/mrocklin/sympy/tree/tensor](https://github.com/mrocklin/sympy/tree/tensor) . It's undocumented and changing so don't expect much. 
