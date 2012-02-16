@@ -289,6 +289,7 @@ Algorithm due to Karr is the most powerful tool in the field of symbolic summati
 If you are willing to mentor, please add yourself here.  Please add your name here either way:
 
 * Aaron Meurer (asmeurer)
+* Andy R. Terrel (aterrel)
 
 ## Links
 
