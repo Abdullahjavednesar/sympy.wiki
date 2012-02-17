@@ -290,6 +290,7 @@ If you are willing to mentor, please add yourself here.  Please add your name he
 
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
+* Sean Vig (svig)
 
 ## Links
 
