@@ -1,3 +1,5 @@
+# Matrix Expressions
+
 # Introduction 
 
 Matrices can be expressed in two ways using SymPy. They can be expressed explicitly as Matrix objects or they can be expressed as SymPy Symbols. The first is matrix specific but requires explicit representation. The second does not require explicit representation but is not specialized to matrices. 
