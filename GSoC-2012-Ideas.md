@@ -33,44 +33,50 @@ the mailing list to see where things presently stand.
 
 The second section contains more detailed projects that can be done.
 
-* anything from our [[roadmap]]
 * optimize the core using Cython (see
   [this proof-of-concept](http://groups.google.com/group/sympy/browse_thread/thread/aa3f4263bc3f7e23))
 
 * Linear algebra
-  * **Rewrite the Matrices module to be more like the polys module, i.e.,
-      allow Matrix to use the polys ground types, and separate the internal
-      data (sparse vs. dense) from the Matrix interface.** The goal is to make
-      the matrices in SymPy much faster and more modular than they are
-      now. _Note: this project has been partially completed by a past GSoC
-      student_
-  * **Implement a sparse matrix representation for Matrix, so we can
-      efficiently manipulate large sparse matrices.** This is also related to
-      the previous bullet point. _Note: this project has been partially
-      completed by a past GSoC student_
+  * Rewrite the Matrices module to be more like the polys module, i.e., allow
+    Matrix to use the polys ground types, and separate the internal data
+    (sparse vs. dense) from the Matrix interface.  The goal is to make the
+    matrices in SymPy much faster and more modular than they are now. _Note:
+    this project has been partially completed by a past GSoC student_
+  * Implement a sparse matrix representation for Matrix, so we can efficiently
+    manipulate large sparse matrices.** This is also related to the previous
+    bullet point. _Note: this project has been partially completed by a past
+    GSoC student_
   * There are some wacky grand ideas about the linear algebra module
-    [here](https://github.com/sympy/sympy/wiki/Linear-Algebra-Vision)
+    [[here|Linear-Algebra-Vision]]
 * improve the integration algorithm, so that SymPy can integrate anything that
   can be integrated.
   * integration of functions on domains of maximum extent, etc.
   * Interresting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by
     MICHAEL P. BARNETT
-* definite integration & integration on complex plane using residues
+* definite integration & integration on complex plane using residues.  Note
+  that we already have a strong algorithm that uses Meijer G-Functions
+  implemented.  So we need to first determine if such an algorithm would be
+  worthwhile, or if it would be better to extend the current algorithm.  Note
+  that there are many integrals that are easy to compute using residues that
+  cannot be computed by the current engine.  Other possibilities:  the ability
+  to closed path integrals in the complex plane, which is not possible with
+  the Meijer G algorithm.
 * Groebner bases and their applications in geometry, simplification and
   integration
   * improve Buchberger's algorithm and implement Faugere F4 (compare their
-    speed)
+    speed) _Note: This has already been implemented by a previous GSoC
+    student.  Please check with us to see the current state of Groebner bases
+    in SymPy_
 * improve polynomial algorithms (gcd, factorization) by allowing coefficients
   in algebraic extensions of the ground domain
 * implement efficient multivariate polynomials (arithmetics, gcd,
   factorization)
-  * choose a polynomial representation (e.g. recursive dense) or use task
-    dependent representations
+  * Implement a sparse representation for polynomials (see the dummy files in
+    sympy/polys/ starting with "sparse" in the SymPy source code for a start
+    to this project).
+  * Figure out which representations to use where (sparse vs. dense).
   * implement efficient arithmetics (e.g. using geobuckets (Yan) or heaps
     (Monagan & Pearce))
-  * implement factorization algorithm (Musser's or Wang's EEZ (better)) and
-    gcd (e.g. EEZ-GCD)
-  * provide high-level OO abstraction over polynomial tools you've developed
 * improve SymPy's pattern matching abilities (efficiency and generality)
   * implement similarity measure between expression trees
   * expression complexity measures (e.g. Kolmogorov's complexity)
@@ -78,15 +84,15 @@ The second section contains more detailed projects that can be done.
   * implement semantic matching (e.g. expression: cos(x), pattern: sin(a*x) +
     b)
     * e.g by using power series for this purpose (improve series speed)
+  * Expand the capabilities of Wild() and match() to support regular
+    expression-like quantifiers.
 * improve simplification and term rewriting algorithms
   * add (improve) verbatim and semi-verbatim modes (more control on expression
     rewriting)
-  * fix annoying minus sign rewriting problem (separate internal
-    representation and printing)
-  * extend simplify() function to support something more than rational
-    functions (see trim())
   * implement more expression rewrite functions (to an exact form that user
-    specifies)
+    specifies).  This may involve rewriting the rewrite framework to be more
+    expressive.  For example, should cos(x).rewrite(sin) return sqrt(1 -
+    sin(x)**2) or sin(pi/2 - x)?
   * maybe put transformation rules in an external database (e.g. prolog), what
     about speed?
   * improve context (e.g. input) depended simplification steps in different
@@ -98,7 +104,7 @@ The second section contains more detailed projects that can be done.
   * what about information carried by expressions?
       * what is simpler: chebyshevt(1, x) or x ?
       * what is simpler: chebyshevt(1000, x) or (...) ?
-  * improve trigonometric simplification
+  * improve trigonometric simplification. See for example the paper by fu et. al.
 * implement symbolic (formal) logics and set theory
   * implement predicate (e.g. first-order), modal, temporal, description
     logics
@@ -106,6 +112,7 @@ The second section contains more detailed projects that can be done.
   * implement rewriting, minimization, normalization (e.g. Skolem) of
     expressions
   * implement set theory, cardinal numbers, relations etc.
+  * This task is heavily tied to the assumptions system.
 * implement symbolic global optimization (value, argument) with/without
   constraints, use assumptions
 
@@ -143,11 +150,13 @@ The second section contains more detailed projects that can be done.
   * Fix related things/bugs in SymPy
   * Implement high level features, so that it works akin to Mathematica
     (http://reference.wolfram.com/mathematica/ref/Plot.html)
+  * Improve textplot so that it can support all kinds of plots using
+    ascii/unicode characters right in the terminal (with no dependencies).
 
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier
   and Laplace transforms
   * Fourier and Laplace transforms are implemented but we can not do many
-    cases involving distributions
+    cases involving distributions _Is this enough alone for a project though? -Aaron_
 
 * vector calculus, differential fields, maybe Lie algebras & groups
 
@@ -163,10 +172,18 @@ The second section contains more detailed projects that can be done.
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
-* partial differential equations.  Currently, SymPy can solve only very simple
-  case of separable PDEs.
+* Integral equations.  See for example the work started at
+  http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
+  a project on ODEs, for example.
+
+* partial differential equations. Currently, SymPy can't solve any PDEs,
+  though a few tools related to separation of variables are implemented. The
+  PDE module should be structured similarly to the ODE module (see the source
+  code of sympy/solvers/ode.py).
+
 * increase image processing of PIL+SymPy functionality to match that of octave
-  or matlab
+  or matlab _Is this within the scope of our project? -Aaron_
+
 * improve SymPy's interoperatibility with other CAS software
   * implement general code parsing (Mathematica, Maxima, Axiom etc.) using
     e.g. pyparsing
@@ -176,6 +193,125 @@ The second section contains more detailed projects that can be done.
     related to this.
 
 ## Some Detailed Ideas (Projects)
+
+### SymPy Live and SymPy Gamma
+
+WolframAlpha recently released a big update.  You can now pay them and get a
+bunch of features.  They also do things like save your search history.
+
+Right now, our competition to WolframAlpha is SymPy Live
+(http://live.sympy.org/), but this works a little differently.  SymPy Live is
+an exact duplicate of the console version of SymPy, running on the App Engine,
+but WolframAlpha tries to be smart about what the user wants.  A while back,
+Ondřej whipped up a thing called SymPy Gamma (http://gamma.sympy.org/), which
+is a little closer to WolframAlpha.
+
+The GSoC project would be to improve one or both of these things.  SymPy Gamma
+could be improved a lot, by making it more intelligent about what output it
+produces for different inputs, making it parse expressions that aren't given
+in exact SymPy syntax, making it produce plots, perhaps replacing the notebook
+with an IPython notebook.  SymPy Live could use a lot of the same features.
+
+Many of these things should be implemented in SymPy and simply called from the
+web applications, for example, improved parsing for SymPy Gamma.
+
+### Mobile app for iOS and/or Andriod
+
+Write a mobile app for Android and/or iOS.  Other app developers have already
+demonstrated that it's possible to run SymPy natively on both of these
+operating systems.  The project would be to write an app that gives a nice
+interface to it.  One thing that could be done would be to make a soft
+keyboard that is conducive to math input (similar to what WolframAlpha has for
+their mobile apps).  If there are issues with running SymPy on the device
+itself, we could make the app to just be a nice interface to SymPy
+Live/Gamma.  Perhaps it would be best to start doing this, and then once you
+have a nice interface, to work on running SymPy itself.
+
+An idea relating to soft keyboards: let people design their own keyboards,
+with each key showing some unicode text, and running Python code on the input.
+Then, create some site (on the App Engine for example) where we can let people
+submit their keyboards and review them, and download other people's keyboards.
+
+**NOTE: If you want to do this project, you MUST discuss it with us first, so
+  that we can be sure that we have a mentor.**
+
+### Equation editor
+
+Some kind of equation editor.  It could be considered part of a mobile app
+interface, part of a potential desktop app interface, or even a terminal
+curses interface. More users would be attracted to SymPy if it had some kind
+of 2d equation editing capabilities.
+
+For example, a curses interface could be built on top of our current
+pretty-printing system.  You would need to extend the printer to hold the
+printing information in such a way that it can be accessed by parts, then
+write a curses interface over it so that a user can select different parts of
+an equation and manipulate them.
+
+**Note: Please discuss this idea with us if you are interested, as as it
+  currently presented, it is somewhat vague.**
+
+### Step-by-step Expression Manipulation
+
+Many times, people ask how they can tell what some functions are doing.  For
+example, they want to know step by step how something like `diff(x*sin(x**2),
+x)` or `integrate(x*sin(x**2), x)` works.  For the former, the best you can do
+is to follow the code; for the latter, the algorithm doesn't work at all like
+you would do it by hand, so there's really no way.
+
+The idea is to implement a way to do this.  It would be along the lines of
+WolframAlpha, where if you do certain operations (including the above two),
+there is a button "Show steps," which shows everything step by step.
+
+Some questions:
+* What would be a good interface for this?  For the most part, it would
+probably mean reimplementing the basic "by hand" algorithms, so that you can
+determine exactly what steps are used.
+
+* What should the output look like, so that it is both readable and usable
+(e.g., maybe some kind of annotated objects representing operations that you
+can literally apply to an expression to do those things)?
+
+* For those operations where what SymPy does is pretty close to what you'd do
+by hand (e.g., differentiation), what is a good way to avoid code duplication
+and make things extensible?
+
+Note, not all of these questions are unanswered.  It's probably a good idea to
+discuss this with us (as always) if you are interested, as we will probably
+have some ideas ourselves on how to answer these questions.
+
+### Improve Documentation
+
+Your task will be to improve our documentation.  For example, you can do the
+following:
+
+- Improve docstring/doctest coverage to 100%.
+- Importe all docs into Sphinx.
+- Improving coverage_doctest.py to properly test the above, and run it with
+  sympy-bot (setup.py test)
+  (http://code.google.com/p/sympy/issues/detail?id=3075)
+- Fix up the SymPy Live extension for Sphinx, so that we can have interactive
+  docs (http://code.google.com/p/sympy/issues/detail?id=2871).
+- Allow to run the docs interactively in an IPython notebook as an alternative
+  to using the SymPy Live extension (or somehow merge the two).
+- Write further documentation (examples, tutorials, writeups for modules,
+  etc.)
+- Let us use IPython notebooks for our examples.  See
+  http://code.google.com/p/sympy/issues/detail?id=2940.
+
+Note that some of these things may require you to contribute some code to the
+IPython project.  So if you are interested, you should also discuss things
+with them as well, and make sure that they are on board with things.
+
+### Assumptions
+
+The project is to completely remove our old assumptions system, replacing it
+with the new one.  Once you complete this, you will try to improve the
+assumptions system however you can, for example, by adding new handlers and
+rules, or by extending the places the use the system (for example, solve()).
+
+Note, you absolutely MUST discuss this one with us, as we need to agree on
+your plans.  Some things were already discussed at [[Assumptions]].
 
 ### Risch algorithm for symbolic integration
 
@@ -200,7 +336,10 @@ The second section contains more detailed projects that can be done.
 
   * **Prerequisites** You should have at least a semester's worth of knowledge
     in abstract algebra.  Knowing more, especially about differential algebra,
-    will be beneficial, as you will be starting from the middle of a project.
+    will be beneficial, as you will be starting from the middle of a
+    project. Take a look at the first chapter of Bronstein's book (you should
+    be able to read it for free via Google Books) and see how much of that you
+    already know.  If you are unsure, discuss this with Aaron Meurer.
 
 
 ### Series expansions
@@ -215,6 +354,9 @@ The second section contains more detailed projects that can be done.
     * limit of series
 
   * asymptotic series
+
+  * Better support for Order term arithmetic (for example, expression of the
+    order term of the series around a point that is not 0, like O((x - a)**3)).
 
   * Some references:
     * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
@@ -243,7 +385,7 @@ The second section contains more detailed projects that can be done.
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
-Please contact the sympy list (or Brian E. Granger, Ondrej Certik) for
+Please contact the sympy list (or Brian E. Granger, Ondřej Čertík) for
 questions about the physics related topics.
 
 #### Abstract Dirac notation
@@ -268,23 +410,24 @@ questions about the physics related topics.
     and 1-dimensional infinite square well wavefunctions in
     [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py).
 * **Idea**: Implement all known analytical formulas for energies and
-wavefunctions for all QM systems that can be solved analytically (there are
-not that many). In particular, 1d: finite/infinite well, oscillator, Coulombic
-field, 1d radial equation: Coulombic field, oscillator, finite/infinite well,
-Dirac wavefunctions, 2d: Coulombic field, oscillator, finite/infinite well,
-3D: finite/infinite well. Then there are systems in cylindrical coordinates
-and other things. There will be a submodule in the quantum, that would contain
-as much analytical knowledge about these systems as possible, and one would
-retrieve the knowledge using physical parameters (e.g. (Z, n) for Hydrogen
-states, (n1, n2, n3) for 3D oscillator, and so on). When this is done, more
-things can be added --- there are many systems, whose energies can be obtained
-with a simple numerical procedure (like zeros of bessel functions), and
-systems whose solution is given as a series.  The devil is in little details,
-and there is high value in having all these systems implemented and tested,
-that they are correct. Usage of this is for testing numerical codes, that they
-can reproduce analytical results, as well as when playing with and learning
-about QM. This project should be quite easy in terms of Python/SymPy
-programming, but it requires knowledge about QM.
+    wavefunctions for all QM systems that can be solved analytically (there
+    are not that many). In particular, 1d: finite/infinite well, oscillator,
+    Coulombic field, 1d radial equation: Coulombic field, oscillator,
+    finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
+    oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
+    systems in cylindrical coordinates and other things. There will be a
+    submodule in the quantum, that would contain as much analytical knowledge
+    about these systems as possible, and one would retrieve the knowledge
+    using physical parameters (e.g. (Z, n) for Hydrogen states, (n1, n2, n3)
+    for 3D oscillator, and so on). When this is done, more things can be added
+    --- there are many systems, whose energies can be obtained with a simple
+    numerical procedure (like zeros of bessel functions), and systems whose
+    solution is given as a series.  The devil is in little details, and there
+    is high value in having all these systems implemented and tested, that
+    they are correct. Usage of this is for testing numerical codes, that they
+    can reproduce analytical results, as well as when playing with and
+    learning about QM. This project should be quite easy in terms of
+    Python/SymPy programming, but it requires knowledge about QM.
 * **Rating**: 1 (easy)
 
 #### Spin states and operators for arbitrary spin
@@ -296,32 +439,33 @@ programming, but it requires knowledge about QM.
     Clebsch-Gordan/Wigner-3nj coefficients and coupling/uncoupling algebra,
     but there is still more that can be done.
 * **Idea**:  Continue work on sympy.physics.quantum.spin. This would include
-rotation operators, testing, Wigner-Eckart theorem, tensors, etc.  While SymPy
-already has spherical harmonics, it would be nice to integrate those into the
-treatment of orbital angular momentum as well. Basically pick up Zare or
-Varshalovich and start implementing things. These ideas could also be expanded
-to SU(N) for N>2 as well (very interesting and non-trivial).
+    rotation operators, testing, Wigner-Eckart theorem, tensors, etc.  While
+    SymPy already has spherical harmonics, it would be nice to integrate those
+    into the treatment of orbital angular momentum as well. Basically pick up
+    Zare or Varshalovich and start implementing things. These ideas could also
+    be expanded to SU(N) for N>2 as well (very interesting and non-trivial).
 * **Rating**: 3-4 (moderate-hard)
 
 #### Position and momentum basis functions
 
 * **Status**:  The position and momentum basis functions in quantum mechanics
-are somewhat pathological because the basis functions are not square
-integrable. In spite of this, these representations are immensely useful and
-are introduced to students early on.  We would like to be able to handle
-position and momentum wavefunctions on arbitrary domains in 1D, 2D and 3D. We
-currently have very little on this in sympy.physics.quantum so there is a lot
-to do. NOTE: This was the topic of a GSoC project last year, and this
-description has not been updated to reflect the work that has been done and
-what could still be implemented.
+    are somewhat pathological because the basis functions are not square
+    integrable. In spite of this, these representations are immensely useful
+    and are introduced to students early on.  We would like to be able to
+    handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
+    and 3D. We currently have very little on this in sympy.physics.quantum so
+    there is a lot to do. **NOTE: This was the topic of a GSoC project last
+    year, and this description has not been updated to reflect the work that
+    has been done and what could still be implemented.**
 * **Idea**:  Implement full machinery for position and momentum wavefunctions,
-including modified Hilbert spaces, various coordinate systems, Dirac delta
-functions, basis transformations in 1D, 2D and 3D. This should use the base
-layer of quantum states and operators in sympy.physics.quantum.  The test
-suite/code should include classic examples from quantum mechanics, such as
-particle in box, H atom, simple harmonic oscillator, scattering, etc. There
-are some real subtle issues in this work in how operators, states and general
-quantum expressions are represented in the position and momentum bases.
+    including modified Hilbert spaces, various coordinate systems, Dirac delta
+    functions, basis transformations in 1D, 2D and 3D. This should use the
+    base layer of quantum states and operators in sympy.physics.quantum.  The
+    test suite/code should include classic examples from quantum mechanics,
+    such as particle in box, H atom, simple harmonic oscillator, scattering,
+    etc. There are some real subtle issues in this work in how operators,
+    states and general quantum expressions are represented in the position and
+    momentum bases.
 * **Rating**: 3-4 (moderate-hard)
 
 #### Symbolic quantum computing
@@ -340,26 +484,28 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     implemented, but it needs to be updated to take advantage of the new stuff
     in sympy.physics.quantum. Interesting, but challenging work.
 * **Idea**:  Work on sympy.physics.secondquant in the following areas:
-  1. Refactor to use the new assumptions system.
-  2. Refactor to use the stuff in sympy.physics.quantum.
-  3. Implement Wick's theorem for Bosons, including the macroscopic population
-  of the ground states.
-  4. Density matrices.
-  5. Time evolution.
-  6. Various approximations, such as perturbation theory, Hartree-Fock,
-  time-dependent Hartree-Fock, Hartree-Fock-Bogoliubov, etc.
-  7. Implement new functions for simplifying products of second quantized
-  operators in different ways (such as moving an annihilation operator R).
+    1. Refactor to use the new assumptions system.
+    2. Refactor to use the stuff in sympy.physics.quantum.
+    3. Implement Wick's theorem for Bosons, including the macroscopic
+       population of the ground states.
+    4. Density matrices.
+    5. Time evolution.
+    6. Various approximations, such as perturbation theory, Hartree-Fock,
+       time-dependent Hartree-Fock, Hartree-Fock-Bogoliubov, etc.
+    7. Implement new functions for simplifying products of second quantized
+       operators in different ways (such as moving an annihilation operator
+       R).
 * **Rating**: 5 (hard)
 
 #### Quantum mechanics on graphs
 
 * **Status**:  Using ideas from finite differences, the Laplacian can be
-generalize to general graphs. This allows a straightforward generalization of
-the Schrodinger equation to graphs. We have started to develop approaches for
-exploring this physics (please email Brian Granger for details).
+    generalized to general graphs. This allows a straightforward
+    generalization of the Schrodinger equation to graphs. We have started to
+    develop approaches for exploring this physics (please email Brian Granger
+    for details).
 * **Idea**:  Write a general library for working with general symbolic
-Hamiltonians (including time dependent ones) on graphs.
+    Hamiltonians (including time dependent ones) on graphs.
 * **Rating**: 3 (moderate)
 
 ### Polynomials module
@@ -367,100 +513,81 @@ Hamiltonians (including time dependent ones) on graphs.
 #### Efficient Groebner bases and their applications
 
 * **Status**:  Groebner bases computation is one of the most important tools
-in computer algebra, which can be used for computing multivariate polynomial
-LCM and GCD, solving systems of polynomial equations, symbolic integration,
-simplification of rational expressions, etc. Currently there is an efficient
-version of Buchberger algorithm implemented, along with naive multivariate
-polynomial arithmetics in monomial form.
+    in computer algebra, which can be used for computing multivariate
+    polynomial LCM and GCD, solving systems of polynomial equations, symbolic
+    integration, simplification of rational expressions, etc. Currently there
+    is an efficient version of Buchberger algorithm implemented, along with
+    naive multivariate polynomial arithmetics in monomial form.
 * **Idea**:  Improve efficiency of Groebner basis algorithm by using better
-selection strategy (e.g. sugar method) and implement Faugere F4 or F5
-algorithm and analyze which approach is better in what contexts. Apply
-Groebner bases in integration of rational and transcendental functions and
-simplification of rational expressions modulo a polynomial ideal
-(e.g. trigonometric functions).
+    selection strategy (e.g. sugar method) and implement Faugere F4 or F5
+    algorithm and analyze which approach is better in what contexts. Apply
+    Groebner bases in integration of rational and transcendental functions and
+    simplification of rational expressions modulo a polynomial ideal
+    (e.g. trigonometric functions).  **Note: There was a project last year
+    relating to Groebner bases.  Please take a look a the source and discuss
+    things with us to see what remains to be done.**  **Second Note: Some
+    Groebner bases algorithms, in particular F4, require string linear
+    algebra.  Thus, if you want to do that, you may have to first improve our
+    matrices (see the ideas relating to this above).**
 * **Rating**: 5 (very hard)
 
 #### Multivariate polynomials and factorization
 
 * **Status**:  Factorization of multivariate polynomials is an important tool
-in algebra systems, very useful by its own, also used in symbolic integration
-algorithms, simplification of expressions, partial fractions, etc. Currently
-multivariate factorization algorithm is based on Kronecker's method, which is
-impractical for real life problems. Undergo there is implementation of Wang's
-algorithm, the most widely used method for the task.
+    in algebra systems, very useful by its own, also used in symbolic
+    integration algorithms, simplification of expressions, partial fractions,
+    etc. Currently multivariate factorization algorithm is based on
+    Kronecker's method, which is impractical for real life problems. Undergo
+    there is implementation of Wang's algorithm, the most widely used method
+    for the task.
 * **Idea**:  Start with implementing efficient multivariate polynomial
-arithmetics and GCD algorithm. You do this by improving existing code, which
-is based on recursive dense representation or implement new methods based on
-your research in the field. There are many interesting methods, like Yan's
-geobuckets or heap based algorithms (Monagan & Pearce). Having this, implement
-efficient GCD algorithm over integers, which is not a heuristic, e.g. Zippel's
-SPMOD, Musser's EZ-GCD, Wang's EEZ-GCD. Help with implementing Wang's EEZ
-factorization algorithm or implement your favourite method, e.g. Gao's partial
-differential equations approach. You can go further and extend all this to
-polynomials with coefficients in algebraic domains or implement efficient
-multivariate factorization over finite fields.
+    arithmetics and GCD algorithm. You do this by improving existing code,
+    which is based on recursive dense representation or implement new methods
+    based on your research in the field. There are many interesting methods,
+    like Yan's geobuckets or heap based algorithms (Monagan & Pearce). Having
+    this, implement efficient GCD algorithm over integers, which is not a
+    heuristic, e.g. Zippel's SPMOD, Musser's EZ-GCD, Wang's EEZ-GCD. Help with
+    implementing Wang's EEZ factorization algorithm or implement your favorite
+    method, e.g. Gao's partial differential equations approach. You can go
+    further and extend all this to polynomials with coefficients in algebraic
+    domains or implement efficient multivariate factorization over finite
+    fields.  **Note: Some work on this may already be done.  Take a look at
+    sympy/polys/factortools.py in the SymPy source code.**
 * **Rating**: 4-5 (quite hard)
 
 #### Univariate polynomials over algebraic domains
 
 * **Status**:  Currently SymPy features efficient univariate polynomial
-arithmetics, GCD and factorization over Galois fields and integers
-(rationals). This is, however, insufficient in solving real life problems, and
-isn't very useful symbolic integration and simplification algorithms.
+    arithmetics, GCD and factorization over Galois fields and integers
+    (rationals). This is, however, insufficient in solving real life problems,
+    and has limited use for symbolic integration and simplification
+    algorithms.
 * **Idea**:  Choose a univariate polynomial representation in which elements
-of algebraic domains will be efficiently encoded. By algebraic domains we mean
-algebraic numbers and algebraic function fields. Having a good representation,
-implement efficient arithmetics and GCD algorithm. You should refer to work
-due to Monagan, Pearce, van Hoeij et. al. Having this, implement your
-favourite algorithm for factorization over discussed domains. This will
-require algorithms for computing minimal polynomials (this can be done by
-using LLL or Groebner bases). You can also go ahead and do all this in
-multivariate case.
+    of algebraic domains will be efficiently encoded. By algebraic domains we
+    mean algebraic numbers and algebraic function fields. Having a good
+    representation, implement efficient arithmetics and GCD algorithm. You
+    should refer to work due to Monagan, Pearce, van Hoeij et. al. Having
+    this, implement your favourite algorithm for factorization over discussed
+    domains. This will require algorithms for computing minimal polynomials
+    (this can be done by using LLL or Groebner bases). You can also go ahead
+    and do all this in multivariate case.
 * **Rating**: 4-5 (quite hard)
-
-### Integration module
-
-#### Implement symbolic integration via Marichev-Adamchik Mellin transform
-
-* **Status**:  SymPy's integrator supports several classes of special
-function. This is, however, insufficient in solving advanced physics and
-engineering problems.
-* **Idea**:  Extend the integrator by implementing methods for integration of
-elementary and special functions via Meijer G-functions (also known as
-Marichev-Adamchik Mellin transform). This approach is useful in both
-indefinite and definite integration. The problems are how to convert arbitrary
-input expression to a G-function and how to rewrite the resulting expression
-in terms of more familiar functions (elementary, special, hypergeometric).
-
-Look at the paper by Kelly Roach (K. Roach. Meijer g function
-representations. In ISSAC ’97: Proceedings of the 1997 international symposium
-on Symbolic and algebraic computation, pages 205–211, New York, NY, USA,
-1997. ACM.)
-* **Rating**: 3-5 (quite hard)
-
-#### Implement definite integration algorithm using residues
-
-* **Status**:  Currently the integrator handles definite integration problem
-by applying Newton-Liebnitz theorem. This is, however, only useful when there
-are no poles on the path of integration.
-* **Idea**:  Improve the integrator by expressing the initial integral as an
-integral on the complex plane and applying Cauchy integral theorem.
-* **Rating**: 3-4 (hard)
 
 ### Concrete module
 
 #### Implement Karr algorithm, a decision procedure for symbolic summation
 * **Status**:  SymPy currently features Gosper algorithm and some heuristics
-for computing sums of expressions. Special preference is for summations of
-hypergeometric type. It would be very convenient to support more classes of
-expressions, like (generalized) harmonic numbers etc.
+    for computing sums of expressions. Special preference is for summations of
+    hypergeometric type. It would be very convenient to support more classes
+    of expressions, like (generalized) harmonic numbers etc.
 * **Idea**:  Algorithm due to Karr is the most powerful tool in the field of
-symbolic summation, which you will implement in SymPy. There are strong
-similarities between this method and Risch algorithm for the integration
-problem. You will start with implementing the indefinite case and later can
-extend it to support definite summation (see work due to Schneider and
-Kauers). Possibly you will also need to work on solving difference equations.
-* **Rating**: 3-5 (quite hard)
+    symbolic summation, which you will implement in SymPy. There are strong
+    similarities between this method and Risch algorithm for the integration
+    problem. You will start with implementing the indefinite case and later
+    can extend it to support definite summation (see work due to Schneider and
+    Kauers). Possibly you will also need to work on solving difference
+    equations.
+* **Rating**: 3-5 (very hard)
 
 * Some references:
   * "A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
@@ -473,8 +600,7 @@ Kauers). Possibly you will also need to work on solving difference equations.
 
 ## Potential Mentors
 
-If you are willing to mentor, please add yourself here.  Please add your name
-here either way:
+If you are willing to mentor, please add yourself here.
 
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
