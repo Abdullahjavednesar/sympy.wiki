@@ -1,4 +1,6 @@
-# Into
+# About implementing special functions
+
+# Intro
 
 On this page I'd like to describe the process of implementing new
 special functions. There should be a list of all point one usually has
