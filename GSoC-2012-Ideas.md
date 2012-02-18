@@ -516,17 +516,23 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     in computer algebra, which can be used for computing multivariate
     polynomial LCM and GCD, solving systems of polynomial equations, symbolic
     integration, simplification of rational expressions, etc. Currently there
-    is an efficient version of Buchberger algorithm implemented, along with
-    naive multivariate polynomial arithmetics in monomial form.
+    is an efficient version of Buchberger algorithm implemented and of the
+    F5B algorithm, along with naive multivariate polynomial arithmetics 
+    in monomial form.
+    There is also the FGLM algorithm converting reduced Groebner bases of 
+    zero-dimensional ideals from one ordering to another.
 * **Idea**:  Improve efficiency of Groebner basis algorithm by using better
-    selection strategy (e.g. sugar method) and implement Faugere F4 or F5
-    algorithm and analyze which approach is better in what contexts. Apply
-    Groebner bases in integration of rational and transcendental functions and
-    simplification of rational expressions modulo a polynomial ideal
+    selection strategy (e.g. sugar method) and implement Faugere F4
+    algorithm and analyze which approach is better in what contexts. 
+    Implement the generic Groebner walk converting between Groebner basis 
+    of finite-dimensional ideals; there are efficient algorithms for it, 
+    by Tran (2000) and Fukuda et al. (2005).
+    Apply Groebner bases in integration of rational and transcendental functions
+    and simplification of rational expressions modulo a polynomial ideal
     (e.g. trigonometric functions).  **Note: There was a project last year
     relating to Groebner bases.  Please take a look a the source and discuss
     things with us to see what remains to be done.**  **Second Note: Some
-    Groebner bases algorithms, in particular F4, require string linear
+    Groebner bases algorithms, in particular F4, require strong linear
     algebra.  Thus, if you want to do that, you may have to first improve our
     matrices (see the ideas relating to this above).**
 * **Rating**: 5 (very hard)
