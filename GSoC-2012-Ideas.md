@@ -24,10 +24,12 @@ we can determine if it's already been implemented, if it is enough work to
 constitute a Summer's worth of coding, if it's not too much work, and if it's
 within the scope of our project.
 
-The ideas are in no particular order.  Ideas in bold are ones that we would
-really like to have implemented. Some of these things are already partially
-implemented.  Checkout the current source or ask on the mailing list to see
-where things presently stand.
+Even if you want to do an idea listed here, you should still contact us on our
+mailing list and discuss it with us.  Also take a look at our
+[[application template|gsoc-2012-application-template]].
+
+The ideas are in no particular order.  Checkout the current source or ask on
+the mailing list to see where things presently stand.
 
 The second section contains more detailed projects that can be done.
 
