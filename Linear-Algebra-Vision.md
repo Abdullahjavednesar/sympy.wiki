@@ -50,7 +50,11 @@ If we choose to explicitly represent elements of an array we may store these ele
 
 As mentioned above we must also determine whether or not the storage should be Mutabile. This could be accomplished by choosing between containers list, Tuple, dict, etc....
 
-There has also been talk of involving different ground types. I.e. we may want a Matrix of SymPy real numbers, sympy expressions, python floats, numpy floats, or any of the ground types in the poly's class. 
+## Ground Types
+
+The matrices should be rewritten to use the polys ground types.  This means that they will automatically use gmpy rationals when gmpy is installed, and Python otherwise (all that is already implemented in the polys).  They will also use Poly itself when the arguments are rational functions.  To make this work, it would be useful to have a Frac class (http://code.google.com/p/sympy/issues/detail?id=2042).  
+
+The idea here is that the ground types would be responsible for determining zero-equivalence.  This would solve the problems relating to rref(simplified=True).  We could also make assertions about the correctness of such things depending on the ground type, as the zero equivalence problem is decidable in certain domains (e.g., rational functions), and not in others.  Also, as Poly improves, so will this.  For example, if we have a rational function in sin(x) and cos(x), Poly() can use very targeted zero-equivalence testing that will be faster than the general testing done by simplify().
 
 NumPy is a powerful numerical library which deals with the same problem. We may wish to provide a special container which directly wraps the numpy.ndarray object or the scipy.sparse objects.
 
