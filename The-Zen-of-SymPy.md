@@ -11,3 +11,4 @@ We all know about the Zen of Python (if you're not familiar with is, go and type
     Coverage by testing matters.
     Smart tests are better than random tests.
     But random tests sometimes find what your smartest test missed.
+    The Python way is probably the right way.
