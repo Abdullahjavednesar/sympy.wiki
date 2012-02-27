@@ -1,4 +1,6 @@
-This is based on the [Google Summer of Code 2011 application](GSoC-2011-Organization-Application) for SymPy to be an organization. The headers below were the questions that we had to answer for that application.  I will update the headers with this year's questions when they are announced (the application period opens February 27, 19:00 UTC).
+This is based on the [Google Summer of Code 2011 application](GSoC-2011-Organization-Application) for SymPy to be an organization. I have updated the headers with this year's questions (the application period opened February 27, 19:00 UTC).
+
+Please do not use referenced hyperlinks (i.e., links that say text other than the link itself), as we have to copy this as plain text into the application form.
 
 The application deadline is March 9, 23:00 UTC (3:00 PM PST).
 
@@ -6,7 +8,7 @@ The application deadline is March 9, 23:00 UTC (3:00 PM PST).
 
 SymPy
 
-# Description:
+# Organization description:
 
 SymPy is a Python library for symbolic mathematics. It aims to become a full-featured computer algebra system (CAS) while keeping the code as simple as possible in order to be comprehensible and easily extensible. SymPy is written entirely in Python and does not require any external libraries, which makes it available everywhere Python can be used. It also has a liberal BSD license allowing other open source projects and commercial companies to make use of SymPy in their own projects.
 
@@ -16,15 +18,27 @@ SymPy has a large, active development team that has increased non-stop since 200
 
 It is built and tested regularly on all major platforms and all major architectures to ensure that it can reach the widest possible audience.
 
-# Home page:
+# Organization home page url:
 
 [[http://sympy.org/]]
 
-# Main Organization License (Note: this question has a popup selection for answers):
+# Main organization license (Note: this question has a popup selection for answers):
 
 New and Simplified BSD licenses
 
-# Why is your organization applying to participate in GSoC 2011? What do you hope to gain by participating?
+# Backup Admin
+
+_Ondrej, I need your Melange link-id_
+
+# What is the URL for your Ideas page?
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2012-Ideas]]
+
+# What is the main IRC channel for your organization?
+
+# What is the main development mailing list for your organization?
+
+# Why is your organization applying to participate in Google Summer of Code 2012? What do you hope to gain by participating?
 
 From previous experiences, GSoC is an effective way to get students involved in the project, by coding on a specific task with a finite timeline.
 
@@ -32,11 +46,7 @@ It will be beneficial for the project, since each year this has proven to give a
 
 In the past, SymPy has participated under the umbrella of the Python Software Foundation, the Space Telescope Science Institute, and Portland State University.  However, there is more competition for students applying under an umbrella organization, meaning that SymPy might not get as many students accepted as we would like or could handle.  Also, umbrella mentoring organizations may limit what applications are accepted to work on SymPy based on what they see as being beneficial to their own organization, instead of directly to SymPy.
 
-# If accepted, would this be your first year participating in GSoC? (Note: this question takes a boolean answer)
-
-No
-
-# Did your organization participate in past GSoCs? If so, please summarize your involvement and the successes and challenges of your participation.
+# Did your organization participate in past Google Summer of Codes? If so, please summarize your involvement and the successes and challenges of your participation.
 
 The SymPy project participated in 2007 under the umbrella of the Python Software Foundation, Portland State University and the Space Telescope Science Institute.  We had five students in total.  All five projects
 were successful. All the projects details can be found here:
@@ -59,34 +69,13 @@ A total of fifteen out of sixteen projects were successful and they incredibly b
 
 For almost all of the projects, it is almost certain that they would have never been coded if it were not for the Google Summer of Code program, because they were implemented by students who would otherwise either would not have known about SymPy or else wouldn't be able to dedicate their summer to working on it because of the stipend.
 
+# If your organization has not previously participated in Google Summer of Code, have you applied in the past? If so, for what year(s)?
 
-# If your organization participated in past GSoCs, please let us know the ratio of students passing to students allocated, e.g. 2006: 3/6 for 3 out of 6 students passed in 2006.
-
-2007: 5/5, 2008: 1/1, 2009: 4/5, 2010: 5/5.
-
-# What is the URL for your ideas page?
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2011-Ideas]]
-
-# What is the main development mailing list for your organization? This question will be shown to students who would like to get more information about applying to your organization for GSoC 2011. If your organization uses more than one list, please make sure to include a description of the list so students know which to use.
-
-## Email:
-
-sympy@googlegroups.com
-
-## Website:
-
-[[http://groups.google.com/group/sympy]]
-
-# What is the main IRC channel for your organization?
-
-\#sympy in Freenode
-
-# Does your organization have an application template you would like to see students use? If so, please provide it now. Please note that it is a very good idea to ask students to provide you with their contact information as part of your template. Their contact details will not be shared with you automatically via the GSoC 2011 site.
+# Does your organization have an application template you would like to see students use? If so, please provide it now.
 
 Please see [[https://github.com/sympy/sympy/wiki/GSoC-2011-Application-Template]].
 
-# What criteria did you use to select the individuals who will act as mentors for your organization? Please be as specific as possible:
+# What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
 Our mentors will be chosen from members of the community who have shown themselves to be committed to the development of SymPy.  This means that they will be familiar both with the code base and with git, so they will be able to help the students effectively with these.  Also, if possible, we will choose mentors who are familiar with the concepts that the student will be implementing.  In SymPy, these are often mathematically complicated, so it is useful to have a mentor who understands them well.  And of course, if someone whom we feel meets the above qualifications wants to mentor a particular student, we will let him, because that person is the most likely to be the best person to stick with that student and help him to complete his project.
 
@@ -126,28 +115,11 @@ During the program, they need to blog once a week about their progress and are e
 
 After the program is over, the students already have their blogs, which are synchronized with our [planet.sympy.org](http://planet.sympy.org/), and usually if they blogged interesting things, they already built a nice community around their blogs, and so they continue blogging about what they do. It all depends how they like our community and how they communicate with others, so we will try hard to make them feel comfortable so that they will stick around.  We do encourage all students to stick around and become regular members of the community.  Sometimes they do, and become valuable contributors and sometimes they even participate in Google Summer of Code again in future years.  Other times, they move on to do their own things, though often they will still sometimes submit bug reports or patches.  We will try to accept students who are likely to become regular contributors to the community after the program ends, because that will benefit SymPy the most. But we do realize that people can become interested in other things, so while we do not require this of students (if it were even possible to require such a thing), we let them know that our expectation as well as the expectation of the GSoC program is to "contribute to open source, while getting paid, and stick around later and contribute more," as opposed to "getting paid, while contributing to open source, and move on after the job is finished."
 
-# If you are a small or new organization applying to GSoC, please list a larger, established GSoC organization or a Googler that can vouch for you here.
+# Are you a new organization who has a Googler or other organization to vouch for you? If so, please list their name(s) here.
 
-Googlers: Robert Bradshaw, Craig Citro
+# Are you an established or larger organization who would like to vouch for a new organization applying this year? If so, please list their name(s) here.
 
-Organizations: Python Software Foundation, Portland State University
-
-# If you are a large organization who is vouching for a small organization applying to GSoC for their first time this year, please list their name and why you think they'd be good candidates for GSoC here:
-
-N/A
-
-# Anything else you'd like to tell us?
-
-SymPy has been very successful in the Google Summer of Code program under umbrella programs in the past, and we hope that we can be much more successful if we are accepted as an organization.
-
-We tried to answer all the questions above as best as we could, but ultimately, the best recommendation is looking at our past involvement in GSoC (see the links above), as well as talking to our previous umbrella organizations (PSF and PSU, see the vouching question above).
-
-# Backup Admin (Link ID):
-
-certik
-
-
-# Links
+# Links (This is not part of the application)
 - [[GSoC-2011-Ideas]] -- Ideas for Google Summer of Code projects
 - [[GSoC-2011-Application-Template]] -- The template for student applications for Google Summer of Code.
 - [[GSoC-2011-Current-Applications]] -- A list of active proposals.
