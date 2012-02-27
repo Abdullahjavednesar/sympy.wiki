@@ -28,7 +28,7 @@ New and Simplified BSD licenses
 
 # Backup Admin
 
-_Ondrej, I need your Melange link-id_
+certik   (Ondrej Certik)
 
 # What is the URL for your Ideas page?
 
