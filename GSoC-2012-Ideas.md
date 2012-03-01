@@ -604,6 +604,16 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
   * Manuel Kauers, webpage: [[http://www.risc.jku.at/home/mkauers]]
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
 
+### Linear Algebra
+
+#### Tensor core 
+
+* **Status**: SymPy has a number of disconnected projects related to Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code generation), Geometric Algebra, and various projects in Physics. 
+
+* **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization. 
+
+* **Rating**: 4 (hard)
+
 ## Potential Mentors
 
 If you are willing to mentor, please add yourself here.
@@ -611,6 +621,7 @@ If you are willing to mentor, please add yourself here.
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
 * Sean Vig (svig)
+* Matthew Rocklin (mrocklin)
 
 ## Links
 
