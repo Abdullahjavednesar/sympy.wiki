@@ -33,9 +33,6 @@ the mailing list to see where things presently stand.
 
 The second section contains more detailed projects that can be done.
 
-* optimize the core using Cython (see
-  [this proof-of-concept](http://groups.google.com/group/sympy/browse_thread/thread/aa3f4263bc3f7e23))
-
 * Linear algebra
   * Rewrite the Matrices module to be more like the polys module, i.e., allow
     Matrix to use the polys ground types, and separate the internal data
