@@ -8,6 +8,12 @@ These are the release notes for SymPy 0.7.2. SymPy 0.7.0 was released on Decembe
 
 -Dij class in sympy/functions/special/tensor_functions.py is replaced with KroneckerDelta.
 
+-sympy/galgebra/GA.py:
+
+* set_main() is no longer needed
+* make_symbols() is deprecated (use sympy.symbols() instead)
+* the symbols used in this package are no longer broadcast to the main program
+
 
 ## Major Changes
 ### Python 3 support
