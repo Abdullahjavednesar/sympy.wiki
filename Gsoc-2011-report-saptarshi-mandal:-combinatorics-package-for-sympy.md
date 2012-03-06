@@ -1,3 +1,5 @@
+#Gsoc 2011 report saptarshi mandal: combinatorics package for sympy#
+
 #About Me#
 My name is Saptarshi Mandal. When GSOC 2011 started I had graduated from IIT Kharagpur with a degree in Maths and Computing. My project involved setting up a combinatorics branch for Sympy.
 
