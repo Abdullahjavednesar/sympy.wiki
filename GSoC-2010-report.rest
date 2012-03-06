@@ -33,7 +33,7 @@ Details
      - Mateusz Paprocki
      - PSF
      - http://asmeurersympy.wordpress.com/
-     - [[RischIntegrationReport|old-wiki-Risch-Integration-Report]]
+     - [[GSoC-2010-Risch-Integration-Report]]
      - [[GsoC-2010-Application-Aaron-Meurer]]
    * - Matthew Curry
      - Brian Granger
