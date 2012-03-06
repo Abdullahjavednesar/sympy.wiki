@@ -1,3 +1,6 @@
+Gsoc 2011 report jeremias yehdegho: implementing f5
+===================================================
+
 About
 =====
 I'm Jeremias Yehdegho, student of mathematics at the Graz University of Technology where I enjoy all lectures with "algebra(ic)" in their names. A good friend of mine, who was a mentor at this year's GSoC, suggested I should apply. SymPy seemed particularly well-suited for me.
