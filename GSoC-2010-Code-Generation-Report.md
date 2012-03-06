@@ -1,4 +1,4 @@
-# old wiki Code Generation Report
+# GsoC 2010 Code Generation Report
 
 # About Me
 
@@ -71,7 +71,7 @@ As _n_ increases, the complexity of the expression increases, leading to the slo
 
 I really wish that I could have spent more time developing tests of the framework I built.  There are plenty of tests implemented for the regular test framework in Sympy, but it would be very nice to also have an extensive test case that could verify the complete framework with one single number.  There was not enough time for this, because at the end of the summer I was still in the learning phase with respect the new functionality I had created;  Despite being the author of the framework, I was still experimenting to find out what the autowrapper could do, and what it couldn't.
 
-What became clear at the very end of the Summer, as I was experimenting with 
+What became clear at the very end of the Summer, as I was experimenting with
 the outcome, was that the implementation have some limitations.  It is difficult to do array calculations involving composite index expressions, such as a divided difference: `(f[i+1] - f[i])/h`.  Issues like this are expected to show up once a fresh code meets the demands of real life, and confirm only that the work I did should be considered a first version, so there is more to do, and I do plan to continue working on it.
 
 # Acknowledgments

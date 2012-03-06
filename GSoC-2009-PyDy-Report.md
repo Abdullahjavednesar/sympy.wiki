@@ -1,15 +1,14 @@
-
-
+# GSoC 2009 PyDy Report
 
 # About Me
-My name is Dale Lukas Peterson ('Luke') and I am a Ph.D candidate in the Mechanical and Aerospace Engineering department at the University of California Davis.  My research emphasis is dynamical systems and control, with a special interest in bicycle dynamics and control.  
+My name is Dale Lukas Peterson ('Luke') and I am a Ph.D candidate in the Mechanical and Aerospace Engineering department at the University of California Davis.  My research emphasis is dynamical systems and control, with a special interest in bicycle dynamics and control.
 
 # Introduction
 This page summarizes the events of my Google Summer of code project "!PyDy: Newtonian Mechanics with Python".  The main goals of my project are:
 
    1. Provide a convenient and easy to use framework for performing kinematic and dynamic analysis of mechanical systems.
    1. Symbolic derivation of equations of motion of systems of rigid bodies and particles with applied forces or torques, and nonholonomic or holonomic constraints.
-   1. Automatic generation of first order ODE's which allow for numerical integration using existing packages such as [http://www.scipy.org/ !SciPy] and [http://numpy.scipy.org/ !NumPy]. 
+   1. Automatic generation of first order ODE's which allow for numerical integration using existing packages such as [http://www.scipy.org/ !SciPy] and [http://numpy.scipy.org/ !NumPy].
    1. Automatic generation of functions which make animation of the system very easy.
    1. Customized LaTeX output of equations of motion and symbolic vector expressions.
 
@@ -24,7 +23,7 @@ From there, I began working on the project on my own and began writing the GSoC 
 By the time my Google Summer of Code application was submitted, I had somewhere around 800-1000 lines of Python code written, and many tests written for the functionality I had implemented.
 
 # The Summer
-Classes got out June 16th and at that point I dedicated myself full time to !PyDy.  My approach was to start working on deriving the equations of motion for several examples and in doing so see what sort of functionality would be needed and what would make the derivation as straight forward and clear as possible.  A couple of examples that I worked on were the rolling disc, the rolling torus, a rigid body, and a pendulum.  
+Classes got out June 16th and at that point I dedicated myself full time to !PyDy.  My approach was to start working on deriving the equations of motion for several examples and in doing so see what sort of functionality would be needed and what would make the derivation as straight forward and clear as possible.  A couple of examples that I worked on were the rolling disc, the rolling torus, a rigid body, and a pendulum.
 
 I started a website for my project and a Google group.  This made discussion of the project with others much easier.  The details of my project are fairly technical so I won't go into them here, but all of the source is available on my [http://github.com/hazelnusse/pydy/tree/master github] and there are lots of examples of use there.
 
@@ -51,13 +50,13 @@ There are few things that I would recommend to anybody doing a GSoC project:
    1. Be consistent about working your 40 hours -- don't slack off or you will get impossibly behind.
    1. Don't be afraid to ask questions -- but make sure you have at least looked in the obvious places (i.e., searched google or read/skimmed the documentation) before you ask your question.
 
-I am still working actively on !PyDy and will continue to do so as much as possible.  It is my hope that other people who study dynamical systems will be interested in collaborative efforts to improve and extend !PyDy in order to give it much more functionality.  These sorts of applications will also really help improve Sympy -- the more users there are to test things out, the faster new changes get implemented and bugs get fixed.  
+I am still working actively on !PyDy and will continue to do so as much as possible.  It is my hope that other people who study dynamical systems will be interested in collaborative efforts to improve and extend !PyDy in order to give it much more functionality.  These sorts of applications will also really help improve Sympy -- the more users there are to test things out, the faster new changes get implemented and bugs get fixed.
 
 An important issue to me in the sciences is that of verifiability and reproducibility.  If others cannot verify your work or reproduce it, it hurts everybody because:
    1. Nobody will be able to double check to make sure you didn't make a mistake and people may carry on assuming your conclusions are correct when they may in fact be incorrect.
    1. People will waste a lot of time on duplicating efforts of others if they can't work with a common tool that is peer reviewed (Open Source) and available to everybody.
 
-With a tool like Sympy and !PyDy, people in the field of dynamical systems now have a the beginnings of a tool which is cross-platform, free, open-source and collaborative in nature -- this is how science should be!  For more information on this line of thinking, check out [http://www.openscience.org/blog/ The Open Science Project].   
+With a tool like Sympy and !PyDy, people in the field of dynamical systems now have a the beginnings of a tool which is cross-platform, free, open-source and collaborative in nature -- this is how science should be!  For more information on this line of thinking, check out [http://www.openscience.org/blog/ The Open Science Project].
 
 My most pressing goal at the moment is to use !PyDy to derive the equations of motion for a bicycle model that I use in my research.  This is a notoriously difficult system to model without making lots of simplifying assumptions, so if !PyDy can do it, I am confident that it can do nearly any system that is thrown its way.
 

@@ -1,3 +1,5 @@
+# GSoC 2008 Numerical Evaluation Report
+
 My name is Fredrik Johansson, and I participated in Google Summer of Code 2008 as a SymPy developer. The project consisted of implementing "robust high-precision numerical evaluation" for SymPy (you can read the [abstract of my application](http://code.google.com/soc/2008/psf/appinfo.html?csaid=523E75373CEC7F39).
 
 I had an advantage of already having worked on SymPy for a while when the project started. In fact, I was a SymPy developer long before I started writing my application. Being familiar with the codebase early on was very useful. I would therefore recommend future students to try to get involved as early as possible. (A good entry point is to try to write patches for some of the simpler-looking open issues, or just to try out some computations in SymPy and discuss your impressions of how they worked out on the mailing list.) Discussing your project idea with other SymPy developers before writing the application is very strongly recommended. In any case, SymPy is a great project to work on, and the other developers (hopefully also myself) are very friendly and helpful.

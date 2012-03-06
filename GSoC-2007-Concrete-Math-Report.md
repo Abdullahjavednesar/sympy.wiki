@@ -1,4 +1,4 @@
-# old wiki Concrete Math Report
+# GSoC 2007 Concrete Math Report
 
 # Introduction
 
@@ -34,4 +34,4 @@ Recurrence solving algorithms I've implemented can be adapted the case of q-diff
 
 # Conclusions
 
-I'm very happy that I took part in Google Summer of Code this year and especially that I've done the coding for SymPy. I've learned many new things during this summer about team work, project management and mathematics it self. I've found also that Python can be used for more complicated tasks, like computer algebra systems. Prior I would rather use C or O'Caml but now I see Python a better choice. 
+I'm very happy that I took part in Google Summer of Code this year and especially that I've done the coding for SymPy. I've learned many new things during this summer about team work, project management and mathematics it self. I've found also that Python can be used for more complicated tasks, like computer algebra systems. Prior I would rather use C or O'Caml but now I see Python a better choice.

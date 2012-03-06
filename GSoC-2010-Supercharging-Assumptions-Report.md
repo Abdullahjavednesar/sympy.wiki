@@ -1,4 +1,4 @@
-# old wiki Supercharging Assumptions Report
+# GSoC 2010 Supercharging Assumptions Report
 
 
 # About Me

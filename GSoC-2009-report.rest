@@ -1,5 +1,5 @@
-old wiki GSoC2009
-=================
+GSoC 2009 Report
+================
 
 Information about the 2009 Google Summer of Code and SymPy
 
@@ -23,14 +23,14 @@ Details
      - Ondřej Čertík
      - PSF
      - http://plaes.org/blog/tags/sympy
-     - 
+     -
      - [[GSoC-2009-Application-Priit-Laes]]
    * - Freddie Witherden
      - John Hunter
      - PSF
      - http://gsoc-mathtex.blogspot.com/
      - [[MathtexReport|old-wiki-Mathtex-Report]]
-     - 
+     -
    * - Aaron Meurer
      - Andy Terrel
      - PSU
@@ -42,13 +42,13 @@ Details
      - PSU
      - http://fseoane.net/blog/
      - [[AssumptionsReport|old-wiki-Assumptions-Report]]
-     - 
+     -
    * - Dale Peterson
      - Ondřej Čertík
      - PSU
      - http://dlpeterson.com/blog/
-     - [[PyDyReport|old-wiki-PyDy-Report]]
-     - 
+     - [[GSoC-2009-PyDy-Report]]
+     -
 
 Old info
 --------
@@ -58,11 +58,11 @@ Older information follows:
 Introduction
 ^^^^^^^^^^^^
 
-`SymPy <http://sympy.org>`_ is going to participate, the same way as in 2007 (see [[GSoC2007|old-wiki-GSoC-2007]]) and 2008 (see [[GSoC2008|old-wiki-GSoC2008]]).
+`SymPy <http://sympy.org>`_ is going to participate, the same way as in 2007 (see [[GSoC-2007-Report]]) and 2008 (see [[GSoC-2008-Report]]).
 
 Now it's time to get involved in the project - sign up to the SymPy mailinglist, try to fix issues, send patches, simply let us know about yourself.
 
-You don't have to be an expert in Python or other technologies. All we require is that you work on your project as your main job over the summer. If you work hard, we'll help you with everything, e.g. to improve your Python skills and to learn how to work with git, how to send patches, etc. We also require that you blog at least once a week about what you do. 
+You don't have to be an expert in Python or other technologies. All we require is that you work on your project as your main job over the summer. If you work hard, we'll help you with everything, e.g. to improve your Python skills and to learn how to work with git, how to send patches, etc. We also require that you blog at least once a week about what you do.
 
 We hope, that you will continue contributing to SymPy even after the summer ends - this is of course not a requirement, but if we had to choose between two applicants, one delivering excellent results for 2 months and then stops, the other one also working hard during the summer (maybe not being as good as the first one), but staying with SymPy after the summer, we prefer the latter, as this helps SymPy more in the end -- but as said before, this is not a requirement, just our wish (see also Google's `goals <http://code.google.com/opensource/gsoc/2009/faqs.html#0_1_goals_10025979811484476_99>`_ and the Python Software Foundation's `expectations <http://wiki.python.org/moin/SummerOfCode/Expectations>`_ wiki).
 

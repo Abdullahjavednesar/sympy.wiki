@@ -1,4 +1,4 @@
-# old wiki Plotting Report
+# GSoC 2007 Plotting Report
 
 # March - Proposal and Application Process
 
@@ -15,7 +15,7 @@ So at this point I e-mailed Ondrej about this and a few other ideas. We got alon
    1. How I would accomplish my project.
    1. A scheduling forecast for the key components.
 
-With Ondrej's help, I submitted my application to as many organizations as possible, since [SymPy](http://code.google.com/p/sympy) was not itself a mentoring organization, but could be funded under several of them. 
+With Ondrej's help, I submitted my application to as many organizations as possible, since [SymPy](http://code.google.com/p/sympy) was not itself a mentoring organization, but could be funded under several of them.
 
 # April and May - Acceptance and Preparation
 

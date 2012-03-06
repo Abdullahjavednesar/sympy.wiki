@@ -1,5 +1,5 @@
-old wiki GSoC2008
-=================
+GSoC 2008 Report
+================
 
 Information about the 2008 Google Summer of Code and SymPy
 
@@ -21,4 +21,4 @@ Details
    * - Fredrik Johansson
      - Ondřej Čertík
      - PSF
-     - [[NumericalEvaluationReport|old-wiki-Numerical-Evaluation-Report]]
+     - [[GSoC-2008-Numerical-Evaluation-Report]]
