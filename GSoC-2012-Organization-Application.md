@@ -109,15 +109,23 @@ successful in their projects.  The details are here:
 
 [[http://code.google.com/p/sympy/wiki/GSoC2010]]
 
-A total of fifteen out of sixteen projects were successful and they incredibly
+In 2011, we participated for the first time as an official mentoring
+organization. There were nine students, all of whom were successful in their
+project. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/Gsoc-2011-report]]
+
+A total of twenty four out of twenty five projects were successful and they incredibly
 boosted SymPy's development. Some of the students who did this program have
 continued developing for SymPy after the program ended, again helping to boost
-the program.  For example, the current SymPy project leader (Aaron Meurer)
+the program.  Not only are these students sticking around and writing code, but many
+have come back as mentors, both for the Google Summer of Code and Google Code-in
+programs.  For example, the current SymPy project leader (Aaron Meurer)
 participated in 2009 and 2010.  In 2011, Ondřej Čertík, the founder of the
 project and leader, asked him to step up and be the leader of the
 project. Aaron would have never have heard of the project and would not be
 doing any work at all for open source were it not for the Google Summer of
-Code program.
+Code program. Not only Aaron, but 
 
 For almost all of the projects, it is almost certain that they would have
 never been coded if it were not for the Google Summer of Code program, because
@@ -130,7 +138,7 @@ on it because of the stipend.
 # Does your organization have an application template you would like to see students use? If so, please provide it now.
 
 Please see
-[[https://github.com/sympy/sympy/wiki/GSoC-2011-Application-Template]].
+[[https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Template]].
 
 # What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
