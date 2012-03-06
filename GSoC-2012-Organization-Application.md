@@ -102,7 +102,7 @@ Software Foundation, Portland State University and the Space Telescope Science
 Institute.  We had five students in total.  All five projects were
 successful. All the projects details can be found here:
 
-[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC-2007]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2007-Report]]
 
 In 2008, we participated under the umbrella of the Python Software Foundation
 and we got one student, who was successful. All details are here:
