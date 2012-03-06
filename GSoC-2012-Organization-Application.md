@@ -41,8 +41,7 @@ architectures to ensure that it can reach the widest possible audience.
 
 [[http://sympy.org/]]
 
-# Main organization license (Note: this question has a popup selection for
-  answers):
+# Main organization license (Note: this question has a popup selection for answers):
 
 New and Simplified BSD licenses
 
@@ -56,7 +55,11 @@ certik (Ondrej Certik)
 
 # What is the main IRC channel for your organization?
 
+#sympy on freenode
+
 # What is the main development mailing list for your organization?
+
+http://groups.google.com/group/sympy
 
 # Why is your organization applying to participate in Google Summer of Code 2012? What do you hope to gain by participating?
 
@@ -67,6 +70,9 @@ It will be beneficial for the project, since each year this has proven to give
 a huge boost to the project, and it will be beneficial for the students, who
 will get the chance to write code for an open source project (and get paid for
 it).
+
+Our participation last year as an official mentoring organization for the
+first time was very successful.
 
 In the past, SymPy has participated under the umbrella of the Python Software
 Foundation, the Space Telescope Science Institute, and Portland State
