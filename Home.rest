@@ -72,9 +72,13 @@ GSoC 2011
 * [[GSoC-2011-Application-Template]] -- The template for student applications for Google Summer of Code.
 * [[GSoC-2011-Current-Applications]] -- A list of active proposals. Link your GSoC2011 Project Proposal here.  
 * [[GSoC-2011-Report]] -- Report for the GSoC 2011
-GSoC pre-2011
--------------
-* [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from the past.
+Old GSoC Reports
+----------------
+* [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from 2009 and 2010.
+* [[old-wiki-GSoC2010]] -- Report for the GSoC 2010.
+* [[old-wiki-GSoC2009]] -- Report for the GSoC 2009.
+* [[old-wiki-GSoC2008]] -- Report for the GSoC 2008.
+* [[old-wiki-GSoC-2007]] -- Report for the GSoC 2007.
 
 Google Code In
 ==============
