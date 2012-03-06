@@ -72,16 +72,28 @@ will get the chance to write code for an open source project (and get paid for
 it).
 
 Our participation last year as an official mentoring organization for the
-first time was very successful.
+first time was very successful.  A full report is available at
+[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]].  All nine of our
+students last year passed their final evaluations.  We received boosts to many
+parts of our code base as a result.  Almost all of these projects would have
+never happened without GSoC, as our active community members would not have
+the time to do this work, and, in many cases, the background knowledge
+required for the implementation.
 
-In the past, SymPy has participated under the umbrella of the Python Software
-Foundation, the Space Telescope Science Institute, and Portland State
-University.  However, there is more competition for students applying under an
-umbrella organization, meaning that SymPy might not get as many students
-accepted as we would like or could handle.  Also, umbrella mentoring
-organizations may limit what applications are accepted to work on SymPy based
-on what they see as being beneficial to their own organization, instead of
-directly to SymPy.
+This also boost our community, as many of the students are still active.
+Indeed, at the time of this writing, almost half of the core developers with
+push access to the main development repo originated as GSoC students.  Without
+this program, it is unlikely that any of them would have ever joined the
+project.
+
+Before last year, SymPy had participated in GSoC under the umbrella of the
+Python Software Foundation, the Space Telescope Science Institute, and
+Portland State University.  However, there is more competition for students
+applying under an umbrella organization, meaning that SymPy might not get as
+many students accepted as we would like or could handle.  Also, umbrella
+mentoring organizations may limit what applications are accepted to work on
+SymPy based on what they see as being beneficial to their own organization,
+instead of directly to SymPy.
 
 # Did your organization participate in past Google Summer of Codes? If so, please summarize your involvement and the successes and challenges of your participation.
 
@@ -109,28 +121,38 @@ successful in their projects.  The details are here:
 
 [[http://code.google.com/p/sympy/wiki/GSoC2010]]
 
-A total of fifteen out of sixteen projects were successful and they incredibly
-boosted SymPy's development. Some of the students who did this program have
-continued developing for SymPy after the program ended, again helping to boost
-the program.  For example, the current SymPy project leader (Aaron Meurer)
-participated in 2009 and 2010.  In 2011, Ondřej Čertík, the founder of the
-project and leader, asked him to step up and be the leader of the
-project. Aaron would have never have heard of the project and would not be
-doing any work at all for open source were it not for the Google Summer of
+In 2011, we participated as an official mentoring organization for the first
+time.  We mentored nine students, all of whom were successful.  The details
+are here:
+
+[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]]
+
+A total of 24 out of 25 GSoC projects (23 out of 24 students) were successful,
+and they incredibly boosted SymPy's development. Some of the students who did
+this program have continued developing for SymPy after the program ended,
+again helping to boost the program.  For example, the current SymPy project
+leader (Aaron Meurer) participated in 2009 and 2010.  In 2011, Ondřej Čertík,
+the founder and leader of the project, asked him to step up and be the leader
+of the project. Aaron would have never have heard of the project and would not
+be doing any work at all for open source were it not for the Google Summer of
 Code program.
 
 For almost all of the projects, it is almost certain that they would have
 never been coded if it were not for the Google Summer of Code program, because
 they were implemented by students who would otherwise either would not have
 known about SymPy or else wouldn't be able to dedicate their summer to working
-on it because of the stipend.
+on it because of the stipend.  The rest of the community would not have been
+able to implement the project themselves in most cases, due to lack of time,
+and, in some cases, lack of knowledge required to implement the project.
 
 # If your organization has not previously participated in Google Summer of Code, have you applied in the past? If so, for what year(s)?
+
+N/A
 
 # Does your organization have an application template you would like to see students use? If so, please provide it now.
 
 Please see
-[[https://github.com/sympy/sympy/wiki/GSoC-2011-Application-Template]].
+[[https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Template]].
 
 # What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
@@ -279,3 +301,7 @@ source, and move on after the job is finished."
 - [[GSoC-2011-Report]] -- Report for the GSoC 2011
 - [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
   of Code applications from the past.
+
+<!-- Ignore this: it's so emacs's ispell will ignore these words -->
+<!--  LocalWords:  GSoC UTC CAS url popup certik
+ -->
