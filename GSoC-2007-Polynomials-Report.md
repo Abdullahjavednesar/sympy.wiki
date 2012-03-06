@@ -1,5 +1,4 @@
-
-
+# GSoC 2007 Polynomials Report
 
 # Introduction
 
