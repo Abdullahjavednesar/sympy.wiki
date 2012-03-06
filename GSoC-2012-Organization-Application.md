@@ -102,24 +102,24 @@ Software Foundation, Portland State University and the Space Telescope Science
 Institute.  We had five students in total.  All five projects were
 successful. All the projects details can be found here:
 
-[[http://code.google.com/p/sympy/wiki/GSoC2007]]
+[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC-2007]]
 
 In 2008, we participated under the umbrella of the Python Software Foundation
 and we got one student, who was successful. All details are here:
 
-[[http://code.google.com/p/sympy/wiki/GSoC2008]]
+[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2008]]
 
 In 2009, we participated under the umbrella of the Python Software Foundation
 and Portland State University, for a total of five students. All but one were
 successful.  Details are here:
 
-[[http://code.google.com/p/sympy/wiki/GSoC2009]]
+[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2009]]
 
 In 2010, we participated under the umbrella of the Python Software Foundation
 and Portland State University.  There were five students, all of whom were
 successful in their projects.  The details are here:
 
-[[http://code.google.com/p/sympy/wiki/GSoC2010]]
+[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2010]]
 
 In 2011, we participated as an official mentoring organization for the first
 time.  We mentored nine students, all of whom were successful in their projects.  The details
