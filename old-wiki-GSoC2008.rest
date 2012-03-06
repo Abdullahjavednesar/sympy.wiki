@@ -1,0 +1,24 @@
+old wiki GSoC2008
+=================
+
+Information about the 2008 Google Summer of Code and SymPy
+
+Introduction
+------------
+
+`SymPy <http://sympy.org>`_ has had one student this year due to a lot of other excellent GSoC proposals. However, Fredrik has done an excellent job over the summer by integrating mpmath with sympy tightly and also implementing new numerical algorithms. Read his report below.
+
+Details
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - student
+     - mentor
+     - mentoring organisation
+     - report
+   * - Fredrik Johansson
+     - Ondřej Čertík
+     - PSF
+     - NumericalEvaluationReport
