@@ -1,5 +1,4 @@
-# old wiki Geometry Report
-
+# GSoC 2007 Geometry Report
 
 # Introduction
 This pages summarizes my experience working on a Geometry module for !SymPy under the Google Summer of Code. My name is Jason Gedge and I am going into my fourth year of a Pure Math/Computer Science double major at Memorial University of Newfoundland, Canada.
