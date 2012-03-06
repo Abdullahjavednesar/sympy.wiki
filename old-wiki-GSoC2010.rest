@@ -1,10 +1,12 @@
-# old wiki GSoC2010
+old wiki GSoC2010
+=================
 
 Information about the 2010 Google Summer of Code and SymPy
 
 You can watch the progress during the summer at http://planet.sympy.org/
 
-# Details
+Details
+-------
 
 .. list-table::
    :header-rows: 1
