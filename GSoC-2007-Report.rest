@@ -1,5 +1,5 @@
-old wiki GSoC 2007
-==================
+GSoC 2007 Report
+================
 
 Information about the 2007 Google Summer of Code and SymPy
 
