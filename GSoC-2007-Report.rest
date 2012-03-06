@@ -35,7 +35,7 @@ Details
      - Ondřej Čertík
      - STScI
      - [[GsoC-2007-Concrete-Math-Report]]
-     - [[ConcreteMathAndTermRewriting|old-wiki-Concrete-Math-And-Term-Rewriting]]
+     - [[Concrete-Math-And-Term-Rewriting]]
    * - Brian Jorgensen
      - brian.jorgensen
      - Ondřej Čertík
@@ -52,7 +52,7 @@ Details
      - inferno1386
      - Jim Jewett
      - PSF
-     - [[GeometryReport|old-wiki-Geometry-Report]]
+     - [[GSoC-2007-Geometry-Report]]
      - GeometryModule
 
 Other information
