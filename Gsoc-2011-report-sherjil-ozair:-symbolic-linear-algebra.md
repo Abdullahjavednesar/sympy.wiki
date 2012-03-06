@@ -1,3 +1,6 @@
+Gsoc 2011 report sherjil ozair: symbolic linear algebra
+=======================================================
+
 About
 =====
 I'm Sherjil Ozair, studying Computer Science and Engineering at the Indian Institute of Technology. I enjoy programming and mathematics. A senior of mine, who recognized my passion for coding, suggested me I should apply for GSoC 2011. I looked through previous list of organizations, and SymPy caught my attention, dealing with algorithms and mathematics.
