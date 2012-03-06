@@ -107,25 +107,25 @@ successful. All the projects details can be found here:
 In 2008, we participated under the umbrella of the Python Software Foundation
 and we got one student, who was successful. All details are here:
 
-[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2008]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2008-Report]]
 
 In 2009, we participated under the umbrella of the Python Software Foundation
 and Portland State University, for a total of five students. All but one were
 successful.  Details are here:
 
-[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2009]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2009-Report]]
 
 In 2010, we participated under the umbrella of the Python Software Foundation
 and Portland State University.  There were five students, all of whom were
 successful in their projects.  The details are here:
 
-[[https://github.com/sympy/sympy/wiki/old-wiki-GSoC2010]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2010-Report]]
 
 In 2011, we participated as an official mentoring organization for the first
 time.  We mentored nine students, all of whom were successful in their projects.  The details
 are here:
 
-[[https://github.com/sympy/sympy/wiki/GSoC-2011-report]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2011-Report]]
 
 A total of 24 out of 25 GSoC projects (23 out of 24 students) were successful,
 and they incredibly boosted SymPy's development. Some of the students who did
