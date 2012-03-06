@@ -1,5 +1,4 @@
-
-# old wiki Mathtex Report
+# GSoC 2009 Mathtex Report
 
 # Introduction
 
