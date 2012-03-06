@@ -76,9 +76,9 @@ Old GSoC Reports
 ----------------
 * [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from 2009 and 2010.
 * [[GSoC-2010-Report]] -- Report for the GSoC 2010.
-* [[old-wiki-GSoC2009]] -- Report for the GSoC 2009.
-* [[old-wiki-GSoC2008]] -- Report for the GSoC 2008.
-* [[old-wiki-GSoC-2007]] -- Report for the GSoC 2007.
+* [[GSoC-2009-Report]] -- Report for the GSoC 2009.
+* [[GSoC-2008-Report]] -- Report for the GSoC 2008.
+* [[GSoC-2007-Report]] -- Report for the GSoC 2007.
 
 Google Code In
 ==============
