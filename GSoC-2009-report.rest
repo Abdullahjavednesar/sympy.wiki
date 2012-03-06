@@ -29,19 +29,19 @@ Details
      - John Hunter
      - PSF
      - http://gsoc-mathtex.blogspot.com/
-     - [[MathtexReport|old-wiki-Mathtex-Report]]
+     - [[GSoC-2009-Mathtex-Report]]
      -
    * - Aaron Meurer
      - Andy Terrel
      - PSU
      - http://asmeurersympy.wordpress.com/
-     - [[ODEs Module Report|old-wiki-ODEs-Module-Report]]
+     - [[GSoC-2009-ODEs-Module-Report]]
      - [[GSoC-2009-Application-Aaron-Meurer]]
    * - Fabian Pedregosa
      - Mateusz Paprocki
      - PSU
      - http://fseoane.net/blog/
-     - [[AssumptionsReport|old-wiki-Assumptions-Report]]
+     - [[GSoC-2009-Assumptions-Report]]
      -
    * - Dale Peterson
      - Ondřej Čertík
