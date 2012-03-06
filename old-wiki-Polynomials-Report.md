@@ -1,19 +1,19 @@
 # old wiki Polynomials Report
 
 
-= Introduction =
+## Introduction
 
 This page summarizes the events of my Google Summer of code project
-"!SymPy: Multivariate Polynomial Equations and Gröbner Bases". 
+"SymPy: Multivariate Polynomial Equations and Gröbner Bases". 
 
-= About me =
+## About me
 
 My name's Robert Schwarz and I'm a third year student of mathematics
 and computer science at the University of Heidelberg, Germany. I like
 abstract math, like algebra and topology, would like to know more
 about discrete math and will probably specialize in computer algebra.
 
-= Preparations =
+## Preparations
 
 I knew of the Google Summer of Code since 2004, but thought that it
 was limited to US citizens. On Planet Ubuntu, I learned that I was
@@ -32,7 +32,7 @@ which features a lot of examples and computations, besides the
 theory. So I suggested some additions to the polynomial module, namely
 an implementations of Groebner bases with common applications.
 
-= Code work =
+## Code work
 
 My first task was to create a new representation for univariate and
 multivariate polynomials. I chose a sparse list, where the entries
@@ -68,7 +68,7 @@ representation of univariate polynomials in Python dicts, using Python
 integers directly. There already is (quite fast) factorization modular
 a prime p and some integer polynomial arithmetic.
 
-= Future =
+## Future
 
 It was a lot of fun to work with the !SymPy project (my first free
 software project I got really involved in) and am sure to hang around
@@ -76,7 +76,7 @@ in the next time. Luckily, there is a lecture about computer algebra
 at my university next semester I am going to attend, so there will be
 some algorithms to try and implement.
 
-= Administration = 
+## Administration
 
 I'm quite happy with Google's interaction, there wasn't too much
 bureaucracy until now and the mailing list provided all necessary
