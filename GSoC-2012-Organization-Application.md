@@ -122,15 +122,17 @@ successful in their projects.  The details are here:
 [[http://code.google.com/p/sympy/wiki/GSoC2010]]
 
 In 2011, we participated as an official mentoring organization for the first
-time.  We mentored nine students, all of whom were successful.  The details
+time.  We mentored nine students, all of whom were successful in their projects.  The details
 are here:
 
-[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2011-report]]
 
 A total of 24 out of 25 GSoC projects (23 out of 24 students) were successful,
 and they incredibly boosted SymPy's development. Some of the students who did
 this program have continued developing for SymPy after the program ended,
-again helping to boost the program.  For example, the current SymPy project
+again helping to boost the program.  Not only are these students sticking around and writing code, but many
+have come back as mentors, both for the Google Summer of Code and Google Code-in
+programs. For example, the current SymPy project
 leader (Aaron Meurer) participated in 2009 and 2010.  In 2011, Ondřej Čertík,
 the founder and leader of the project, asked him to step up and be the leader
 of the project. Aaron would have never have heard of the project and would not
