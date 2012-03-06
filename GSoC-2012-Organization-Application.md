@@ -125,7 +125,7 @@ participated in 2009 and 2010.  In 2011, Ondřej Čertík, the founder of the
 project and leader, asked him to step up and be the leader of the
 project. Aaron would have never have heard of the project and would not be
 doing any work at all for open source were it not for the Google Summer of
-Code program. Not only Aaron, but 
+Code program.
 
 For almost all of the projects, it is almost certain that they would have
 never been coded if it were not for the Google Summer of Code program, because
