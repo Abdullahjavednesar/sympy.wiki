@@ -1,6 +1,5 @@
 # old wiki Code Generation Report
 
-
 # About Me
 
 I am a Ph.D. candidate at the University of Bergen, Norway.  My research
@@ -13,8 +12,8 @@ quantization framework to Sympy as well as some sporadic patches.
 The project was to improve the code generation features of Sympy, making it
 possible to generate complex code that can be compiled without manual
 intervention.  In particular I wanted to have this functionality available for
-quantum mechanical calculations.  The project proposal is available [http://socghop.appspot.com/gsoc/student_project/show/google/gsoc2010/python/t127230762991 here].  More details about this project are available in the
-[http://ojensen.wordpress.com blog] that I updated regularly during the
+quantum mechanical calculations.  The project proposal is available [here](http://socghop.appspot.com/gsoc/student_project/show/google/gsoc2010/python/t127230762991).  More details about this project are available in the
+[blog](http://ojensen.wordpress.com) that I updated regularly during the
 Summer.
 
 # The Summer
@@ -66,8 +65,7 @@ the whole summer implementing.  The autowrap module also includes `ufuncify`, a 
 
 http://ojensen.files.wordpress.com/2010/08/time_numpy_sympy.png?w=450
 
-As _n_ increases, the complexity of the expression increases, leading to the slowdown. The values of each curve are normalized against the corresponding _n_=1 calculation.  More details about the plot is available in [http://ojensen.wordpress.com/2010/08/10/fast-ufunc-ish-hydrogen-solutions/ this blog post].
-
+As _n_ increases, the complexity of the expression increases, leading to the slowdown. The values of each curve are normalized against the corresponding _n_=1 calculation.  More details about the plot is available in [this blog post](http://ojensen.wordpress.com/2010/08/10/fast-ufunc-ish-hydrogen-solutions/).
 
 # Conclusion and Outlook
 
