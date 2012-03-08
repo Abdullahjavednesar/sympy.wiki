@@ -47,7 +47,7 @@ New and Simplified BSD licenses
 
 # Backup Admin
 
-certik (Ondrej Certik)
+certik (Ondřej Čertík)
 
 # What is the URL for your Ideas page?
 
@@ -55,7 +55,7 @@ certik (Ondrej Certik)
 
 # What is the main IRC channel for your organization?
 
-#sympy on freenode
+#sympy on Freenode
 
 # What is the main development mailing list for your organization?
 
@@ -169,19 +169,17 @@ whom we feel meets the above qualifications wants to mentor a particular
 student, we will let him, because that person is the most likely to be the
 best person to stick with that student and help him to complete his project.
 
-In particular, here is a list of people (SymPy Organization Members at
-github):
+<!-- If anyone knows where to get a public link with a list of these people,
+add it here. -->
 
-[[https://github.com/sympy]]
-
-who have push access to the main sympy repository (15 at the time of writing
-this text). Those are people that have already proven to be part of the SymPy
-community and proven that they can be trusted. This is an obvious pool of
-people to choose from. However, in the past, we also had excellent experience
-when we choose a mentor from outside this pool, for example a university
-professor familiar with the field of the project. In that case, we assigned a
-backup mentor from the above pool, so that the student can work with both and
-has a guidance as how to write his code and get it in.
+In particular, fifteen have push access to the main SymPy repository at
+the time of writing this text. Those are people that have already proven to
+be part of the SymPy community and proven that they can be trusted. This is an
+obvious pool of people to choose from. However, in the past, we also had
+excellent experience when we choose a mentor from outside this pool, for
+example a university professor familiar with the field of the project. In that
+case, we assigned a backup mentor from the above pool, so that the student can
+work with both and has a guidance as how to write his code and get it in.
 
 # What is your plan for dealing with disappearing students?
 
@@ -304,6 +302,6 @@ source, and move on after the job is finished."
 - [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
   of Code applications from the past.
 
-<!-- Ignore this: it's so emacs's ispell will ignore these words -->
-<!--  LocalWords:  GSoC UTC CAS url popup certik
+<!-- Ignore this: it's so Emacs's Ispell will ignore these words -->
+<!--  LocalWords:  GSoC UTC CAS url popup certik IRC Googler
  -->
