@@ -269,7 +269,7 @@ This is so that we can make sure that they can submit a patch (if they can't
 we teach them at this stage) and also so that we have some experience with how
 they interact over email.  We will communicate with them very frequently
 before they are accepted, and try to get them involved in our community.  As
-was discussed in the previous questions, if we find that if a student cannot
+was discussed in the previous questions, if we find that a student cannot
 do these fundamental things, then he or she will not be accepted to the
 program.
 
