@@ -328,7 +328,7 @@ x**9/9
 1 + x**2 + x**4 + x**6 + x**8 + ...
 ```
 
-Summation of to series is obviously element-wise:
+Summation of the series is obviously element-wise:
 
 ```python
 >>> a = PowerSeries(x, sequence=Sequence((0, oo), periodical=(1, 0)))
@@ -365,13 +365,13 @@ For the multiplication algorithm see:
     Donald E. "Knuth Art of Computer Programming, Volume 2: Seminumerical Algorithms",
     3rd ed., sec 4.7 "Manipulation of power series", p 525.
 
-The exponentiation of the series more interesting. See
+The exponentiation of the series is more interesting. See
 
     Donald E. "Knuth Art of Computer Programming, Volume 2: Seminumerical Algorithms",
     3rd ed., sec 4.7 "Manipulation of power series", p 526.
 
 The main method (that can be used and for other functions) is firstly to align
-and respresent formal power series to the from with non-zero first element.
+and represent the formal power series to the from with non-zero first element.
 
 E.g. 
 
@@ -391,7 +391,9 @@ x**2*a[2] + x**3*a[3] + x**4*a[4] + x**5*a[5] + ...
 
 >>> a.sequence.first_nonzero_n
 2
+```
 
+```python
 >>> c = a**2
 >>> c [0]
 0
@@ -465,7 +467,12 @@ Slow:
 
 # Restrictions
 
+* Only 1D (one variable) for series expansion can be used with 1D sequences.
+To make the expansion for tw variables it is need to use another structure.
+E.g. dictionary of terms or Mario Pernici [Lpoly](https://github.com/sympy/sympy/pulls/pernici)
+
 # Critics of the implementation
 
 # Further road map
+
 
