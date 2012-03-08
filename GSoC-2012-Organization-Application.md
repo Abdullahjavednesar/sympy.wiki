@@ -67,8 +67,9 @@ http://groups.google.com/group/sympy
 
 # Why is your organization applying to participate in Google Summer of Code 2012? What do you hope to gain by participating?
 
-From previous experiences, GSoC is an effective way to get students involved
-in the project, by coding on a specific task with a finite timeline.
+From previous experiences, we've found that GSoC is an effective way to get
+students involved in the project, by coding on a specific task with a finite
+timeline.
 
 It will be beneficial for the project, since each year this has proven to give
 a huge boost to the project, and it will be beneficial for the students, who
