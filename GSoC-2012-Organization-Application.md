@@ -204,10 +204,10 @@ method is best for the two of them (email, the mailing list, IRC, etc.).
 However, we will also try to get the students to stay in touch with the entire
 community through the mailing list.
 
-We will also require that students push their work to an online git
-repository such as GitHub, so that the mentor, as well as everyone in the
-project, can monitor their progress and to see the things that they are doing,
-as well as to help them fix mistakes early.
+We will also require that students push their work to an online git repository
+at GitHub, so that the mentor, as well as everyone in the project, can monitor
+their progress and to see the things that they are doing, as well as to help
+them fix mistakes early.
 
 If, despite these things, a student disappears, or does not work up to his or
 her potential, the mentor and the SymPy organization admins will try to sit
