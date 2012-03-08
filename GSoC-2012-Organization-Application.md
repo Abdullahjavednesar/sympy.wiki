@@ -81,10 +81,10 @@ first time was very successful.  A full report is available at
 students last year passed their final evaluations.  We received boosts to many
 parts of our code base as a result.  Almost all of these projects would have
 never happened without GSoC, as our active community members would not have
-the time to do this work, and, in many cases, the background knowledge
+the time to do this work nor, in many cases, the background knowledge
 required for the implementation.
 
-This also boost our community, as many of the students are still active.
+This also boosted our community, as many of the students are still active.
 Indeed, at the time of this writing, almost half of the core developers with
 push access to the main development repo originated as GSoC students.  Without
 this program, it is unlikely that any of them would have ever joined the
@@ -204,7 +204,7 @@ method is best for the two of them (email, the mailing list, IRC, etc.).
 However, we will also try to get the students to stay in touch with the entire
 community through the mailing list.
 
-We will also require that students push their work up to an online git
+We will also require that students push their work to an online git
 repository such as GitHub, so that the mentor, as well as everyone in the
 project, can monitor their progress and to see the things that they are doing,
 as well as to help them fix mistakes early.
