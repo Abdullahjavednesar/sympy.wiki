@@ -59,7 +59,7 @@ certik (Ondřej Čertík)
 
 # What is the main IRC channel for your organization?
 
-#sympy on Freenode
+\#sympy on Freenode
 
 # What is the main development mailing list for your organization?
 
