@@ -172,9 +172,9 @@ best person to stick with that student and help him to complete his project.
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
 
-In particular, fifteen have push access to the main SymPy repository at
-the time of writing this text. Those are people that have already proven to
-be part of the SymPy community and proven that they can be trusted. This is an
+In particular, fifteen people have push access to the main SymPy repository at
+the time of writing this text. Those are people that have already proven to be
+part of the SymPy community and proven that they can be trusted. This is an
 obvious pool of people to choose from. However, in the past, we also had
 excellent experience when we choose a mentor from outside this pool, for
 example a university professor familiar with the field of the project. In that
@@ -184,113 +184,141 @@ work with both and has a guidance as how to write his code and get it in.
 # What is your plan for dealing with disappearing students?
 
 To begin with, we will try to pick students who will not disappear.  We will
-require that all students who are accepted to have submitted at least one
-patch that passes review and is pushed into the code base. This will show that
-they are dedicated, because they must be willing to learn the code base enough
-to try fixing part of it, and be willing to stick around for the review
-process.
+require all students to have submit at least one patch that passes review and
+is pushed into the code base to be accepted.  This will show that they are
+dedicated, because they must be willing to learn the code base enough to try
+fixing part of it, and be willing to stick around for the review process.  It
+will also help prevent us from accepting students who are unable to complete
+the project by ensuring that they are competent enough to submit at least one
+patch.  It will also help us screen students who will likely not be very
+communicative with the community, as these are more likely to disappear.
 
-We require each student to start a blog if they don't already have one and to
-blog once a week about their progress. The mentor for each student will try to
-stay in touch more often, by whatever method is best for the student (email,
-the mailing list, IRC, etc.), but we will also try to get the students to stay
-in touch with the entire community through the mailing list.  The requirement
-that students submit a patch to be accepted will also help us screen students
-who will likely not be very communicative with the community.  We will also
-require that students push their work up to an online git repository such as
-GitHub, so that the mentor as well as everyone in the project can monitor
-their progress and to see the things that they are doing, as well as to help
-them fix mistakes early.
+We will require each student to start a blog, if they don't already have one,
+and to blog once a week about their progress.  We will additionally require
+that the mentors and the students meet at least once a week, by whatever
+method is best for the two of them (email, the mailing list, IRC, etc.).
+However, we will also try to get the students to stay in touch with the entire
+community through the mailing list.
 
-If, despite these things, a student disappears, or does not work up to their
-potential, the mentor and the SymPy organization admin will try to sit down
-with the student in an IRC conversation or via some other medium to try to see
-what is holding him back and how he can be brought back on track.  If
-necessary, we may need to adjust the goals as originally stated in the
-student's application, because it is better for a student to do a reduced
-amount of work than to do nothing at all.  If nothing works, we may be forced
-to fail the student in his midterm or final evaluation, but this will be a
-last resort, because it will be to everyone's benefit if the student can be
-brought back on track. If the student stops being responsive, we will require
-him to report daily on what work he did. If that doesn't help, then before
-failing him, we will raise the issue among all the mentors (in the past it was
-discussed with the Python Software Foundation, who was the umbrella
-organization). If SymPy is accepted as a standalone organization, we will try
-to discuss this (privately) with similar organizations, like the Python
-Software Foundation, to get an outside opinion. If there are any doubts, we
-will also use the main GSoC list for mentors. This is so that we can make sure
-that the student was not treated/failed unfairly.
+We will also require that students push their work up to an online git
+repository such as GitHub, so that the mentor, as well as everyone in the
+project, can monitor their progress and to see the things that they are doing,
+as well as to help them fix mistakes early.
 
-From the 16 students that SymPy had so far, one project had to be ended at
-midterm, and we had followed the above procedure in that case.
+If, despite these things, a student disappears, or does not work up to his or
+her potential, the mentor and the SymPy organization admins will try to sit
+down with the student in an IRC conversation or via some other medium to try
+to see what is holding him or her back and how he or she can be brought back
+on track.  If necessary, we may need to adjust the goals as originally stated
+in the student's application, because it is better for a student to do a
+reduced amount of work than to do nothing at all.  If nothing works, we may be
+forced to fail the student in his midterm or final evaluation, but this will
+be a last resort, because it will be to everyone's benefit if the student can
+be brought back on track.  If the student stops being responsive, we will
+require him to report daily on what work he did.
+
+If that doesn't help, then before failing him, we will raise the issue among
+all the mentors.  In the past it was discussed with the Python Software
+Foundation, who was the umbrella organization.  As a standalone organization,
+we will try to discuss this (privately) with similar organizations, like the
+Python Software Foundation, to get an outside opinion.  If there are any
+doubts, we will also use the main GSoC list for mentors.  This is so that we
+can make sure that the student was not treated/failed unfairly.
+
+From the 24 students that SymPy had so far, one project had to be ended at
+midterm, and we followed the above procedure in that case.
 
 # What is your plan for dealing with disappearing mentors?
 
 Traditionally, SymPy has had a lot of willing backup mentors. We are in
 frequent contact with all our mentors and we have collaborated with each other
-for several years, so we do not expect that such thing would happen. However,
-we will assign a backup mentor for each student just in case (see above for
-the link to all SymPy developers with push access; we have people to choose
-from for this position), but we do encourage students to interact with the
-whole community, and ask the whole community for help (i.e., on the IRC
-channel or on the mailing list) if they have a problem, rather than asking
-just one person.  This will help them to become better members of the
-community and will also make it easier for the whole community to monitor
-their progress.
+for several years, so we do not expect that such thing would happen.  However,
+we will assign a backup mentor for each student just in case.
 
-If, given the above, there is still some problem, both Aaron Meurer (current
-project leader) and Ondrej Certik (former project leader) are ready to step up
-and become a mentor for any project if needed.
+Furthermore, we encourage students to interact with the whole community, and
+ask the whole community for help (i.e., on the IRC channel or on the mailing
+list) if they have a problem, rather than asking just one person.  This will
+help them to become better members of the community and will also make it
+easier for the whole community to monitor their progress.  Hopefully, in the
+unlikely case that a mentor disappears or even if he has to become less
+available for a little while, it will not be a huge issue for this reason.
+Additionally, in the past, exceptional GSoC students have helped each other
+out, though obviously we will not rely on this happening.
 
-As shown by the 4 years of our experience with GSoC, this model seems to work
-very well for us.
+If, given the above, there is still some problem, both of the admins, Aaron
+Meurer (the current project leader) and Ondřej Čertík (the former project
+leader) are ready to step up and become a mentor for any project if needed.
+
+As shown by the five years of our experience with GSoC, this model seems to
+work very well for us.
 
 # What steps will you take to encourage students to interact with your project's community before, during and after the program?
 
 We require all applicants to submit a patch to the project that gets reviewed
-and pushed in.  We do not require that this be a particularly complicated.  In
-fact, we will reference to them the easy to fix issues in our tracker:
+and pushed in.  We do not require that this be a particularly complicated
+patch.  In fact, we will reference to them the easy to fix issues in our
+tracker:
 
 [[http://code.google.com/p/sympy/issues/list?q=label:EasyToFix]]
 
 This is so that we can make sure that they can submit a patch (if they can't
 we teach them at this stage) and also so that we have some experience with how
-they interact over email. We communicate with them very frequently before they
-are accepted, and try to get them involved in our community. As was discussed
-in the previous questions, if we find that the students cannot do these
-fundamental things, then they will not be accepted to the program.
+they interact over email.  We will communicate with them very frequently
+before they are accepted, and try to get them involved in our community.  As
+was discussed in the previous questions, if we find that if a student cannot
+do these fundamental things, then he or she will not be accepted to the
+program.
 
 During the program, they need to blog once a week about their progress and are
-encouraged to become active members of our community. The mentors may also
-choose to have a meeting with the students regularly to monitor their
-progress. We will leave this up to the mentor and the student to schedule,
+encouraged to become active members of our community.  The mentors will also
+have a meeting with the students regularly (once a week) to monitor their
+progress.  We will leave this up to the mentor and the student to schedule,
 because they may have problematic schedules to synchronize, but we will
-encourage them to do any meeting on our public IRC channel, so that it is
-public to the entire community.
+encourage them to do any meeting on publicly, such as on our logged public IRC
+channel, so that it is public to the entire community.  If it is more
+accessible to the mentor and student to meet in over some other medium (e.g.,
+over phone or in person), we will ask them to provide minutes of the meeting
+somehow (for example, on the student's blog).
+
+In general, we will try to teach the students that it is better to do things
+publicly.  For example, we will encourage them to ask questions on our mailing
+list or IRC channel rather than over a private email or private IRC chat.
+Even if the mentor is the only person who responds to the question, the whole
+community will be involved.  This will teach the student good habits about
+interaction in open source.  In the past, we have found that it is those
+students who have these good habits who tend to stick around.
 
 After the program is over, the students already have their blogs, which are
-synchronized with our [planet.sympy.org](http://planet.sympy.org/), and
-usually if they blogged interesting things, they already built a nice
-community around their blogs, and so they continue blogging about what they
-do. It all depends how they like our community and how they communicate with
+synchronized with [[http://planet.sympy.org/]], and usually if they blogged
+interesting things, they already built a nice community around their blogs,
+and so they continue blogging about what they do (for example, on that site
+right now, many of the recent blog posts are by prior GSoC students who have
+stuck around and continued to work with the community) .
+
+It all depends how they like our community and how they communicate with
 others, so we will try hard to make them feel comfortable so that they will
 stick around.  We do encourage all students to stick around and become regular
 members of the community.  Sometimes they do, and become valuable contributors
 and sometimes they even participate in Google Summer of Code again in future
-years.  Other times, they move on to do their own things, though often they
-will still sometimes submit bug reports or patches.  We will try to accept
-students who are likely to become regular contributors to the community after
-the program ends, because that will benefit SymPy the most. But we do realize
-that people can become interested in other things, so while we do not require
-this of students (if it were even possible to require such a thing), we let
-them know that our expectation as well as the expectation of the GSoC program
-is to "contribute to open source, while getting paid, and stick around later
-and contribute more," as opposed to "getting paid, while contributing to open
-source, and move on after the job is finished."
+years, either as a students again or as mentors.  Other times, they move on to
+do their own things, though often they will still sometimes submit bug reports
+or patches.  We will try to accept students who are likely to become regular
+contributors to the community after the program ends, because that will
+benefit SymPy the most.  But we do realize that people can become interested
+in other things, so while we do not require this of students (if it were even
+possible to require such a thing), we let them know that our expectation, as
+well as the expectation of the GSoC program, is to "contribute to open source,
+while getting paid, and stick around later and contribute more," as opposed to
+"getting paid, while contributing to open source, and move on after the job is
+finished."
 
 # Are you a new organization who has a Googler or other organization to vouch for you? If so, please list their name(s) here.
 
+No.
+
 # Are you an established or larger organization who would like to vouch for a new organization applying this year? If so, please list their name(s) here.
+
+No.
 
 # Links (This is not part of the application)
 
