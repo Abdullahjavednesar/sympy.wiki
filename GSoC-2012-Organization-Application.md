@@ -145,7 +145,7 @@ Code program.
 
 For almost all of the projects, it is almost certain that they would have
 never been coded if it were not for the Google Summer of Code program, because
-they were implemented by students who would otherwise either would not have
+they were implemented by students who otherwise either would not have
 known about SymPy or else wouldn't be able to dedicate their summer to working
 on it because of the stipend.  The rest of the community would not have been
 able to implement the project themselves in most cases, due to lack of time,
