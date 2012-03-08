@@ -9,6 +9,10 @@ form.
 
 The application deadline is March 9, 23:00 UTC (3:00 PM PST).
 
+# Organization id
+
+sympy
+
 # Organization Name:
 
 SymPy
