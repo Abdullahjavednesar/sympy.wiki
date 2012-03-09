@@ -1,13 +1,18 @@
 This is based on the
 [Google Summer of Code 2011 application](GSoC-2011-Organization-Application)
-for SymPy to be an organization. I have updated the headers with this year's
-questions (the application period opened February 27, 19:00 UTC).
+for SymPy to be an organization.
 
-Please do not use referenced hyperlinks (i.e., links that say text other than
-the link itself), as we have to copy this as plain text into the application
-form.
+The application period opened February 27, 19:00 UTC and the application
+deadline was March 9, 23:00 UTC (3:00 PM PST).
 
-The application deadline is March 9, 23:00 UTC (3:00 PM PST).
+I have submitted the text here on Melange.  Please do not edit this page, even
+to correct a typo (except for the links section at the bottom), so that we
+have this for posterity.  If you see something that you think should be
+changed, please change it at [[GSoC-2012-Organization-Application]], which for
+now is just a copy of this.
+
+Google will announce if we are accepted or not on March 16 at 19:00 UTC, and I
+will send a message to the list with the results at that time.
 
 # Organization id
 
