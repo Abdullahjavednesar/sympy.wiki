@@ -344,5 +344,5 @@ No.
   of Code applications from the past.
 
 <!-- Ignore this: it's so Emacs's Ispell will ignore these words -->
-<!--  LocalWords:  GSoC UTC CAS url popup certik IRC Googler
+<!--  LocalWords:  GSoC UTC CAS url popup certik IRC Googler Freenode
  -->
