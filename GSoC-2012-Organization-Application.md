@@ -333,9 +333,13 @@ No.
 
 Sage: The Sage project aims to gather all the great open source mathematical
 systems and put them together into a useful system.  SymPy is among the
-mathematical systems included in Sage.  As a result, their community and ours
-often interact.  We believe that they are capable of successfully mentoring
-students as a mentoring organization.
+mathematical systems included in Sage, and has been included in it since 2007.
+As a result, their community and ours often interact.  For example, some of
+our community members, such as Ondřej Čertík and Fredrik Johansson, have
+participated in Sage Days, which is where members of the Sage community get
+together to work on projects in Sage. We believe that they are capable of
+successfully mentoring students as a mentoring organization.  Feel free to
+contact us if you have any further questions.
 
 # Links (This is not part of the application)
 
