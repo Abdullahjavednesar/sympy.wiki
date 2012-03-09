@@ -1,11 +1,9 @@
 # GSoC 2012 Project Ideas
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2012.
+Code 2012. You can get inspired here, or come up with your own ideas.
 
-**Note that this page is still a work in progress.  Some of the stuff here has
-  already been implemented.  Please ask on our mailing list if you are not
-  sure.**
+**Please always ask on our [mailing list](http://groups.google.com/group/sympy) about these ideas to get the latest information about what is implemented and what exactly has to be done.**
 
 If you are a student interested in applying, please get in touch with us on
 our [mailing list](http://groups.google.com/group/sympy), so that we can help
