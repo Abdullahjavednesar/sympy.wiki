@@ -618,6 +618,7 @@ If you are willing to mentor, please add yourself here.
 * Sean Vig (svig)
 * Matthew Rocklin (mrocklin)
 * Roberto Colistete Jr. (rcolistete), about "Mobile app for Android" using Python SL4A
+* Ondrej Certik (certik)
 
 ## Links
 
