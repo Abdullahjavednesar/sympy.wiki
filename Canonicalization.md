@@ -68,6 +68,13 @@ just use it exclusively here.
   different objects?  What about `x*(y*z)` and `(x*y)*z`?  How are these
   expressions treated by other functions, which implicitly expect
   canonicalization to have occurred.
+  - One point of view is to leave everything completely unevaluated (thus
+    having a nice AST always) and only after building the whole AST calling
+    by default a canonicalizer. That way function can became more explicit
+    about what type of canonicalization they need.
+    See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
+    See: https://groups.google.com/d/msg/sympy/rKnqkU_iK44/lzMBjSfN6EcJ
+
 
 <!-- Ignore this -->
 <!--  localWords:  Canonicalization canonicalization Mul oo nan
