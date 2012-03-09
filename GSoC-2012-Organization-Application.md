@@ -348,10 +348,10 @@ contact us if you have any further questions.
 
 # Links (This is not part of the application)
 
-- [[GSoC-2011-Ideas]] -- Ideas for Google Summer of Code projects
-- [[GSoC-2011-Application-Template]] -- The template for student applications
+- [[GSoC-2012-Ideas]] -- Ideas for Google Summer of Code projects
+- [[GSoC-2012-Application-Template]] -- The template for student applications
   for Google Summer of Code.
-- [[GSoC-2011-Current-Applications]] -- A list of active proposals.
+- [[GSoC-2012-Current-Applications]] -- A list of active proposals.
 - [[GSoC-2011-Report]] -- Report for the GSoC 2011
 - [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
   of Code applications from the past.
