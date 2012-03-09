@@ -78,7 +78,8 @@ it).
 
 Our participation last year as an official mentoring organization for the
 first time was very successful.  A full report is available at
-[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]].  All nine of our
+[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]], see also the summary on the Google Open Source Blog [[http://google-opensource.blogspot.com/2011/12/students-add-to-sympy.html]].
+All nine of our
 students last year passed their final evaluations.  We received boosts to many
 parts of our code base as a result.  Almost all of these projects would have
 never happened without GSoC, as our active community members would not have
@@ -90,6 +91,12 @@ Indeed, at the time of this writing, almost half of the core developers with
 push access to the main development repo originated as GSoC students.  Without
 this program, it is unlikely that any of them would have ever joined the
 project.
+
+We have also participated in the Google Code-in, see the summary here:
+http://google-opensource.blogspot.com/2012/02/google-code-in-students-simply-best.html
+Thanks to that, many little things all over SymPy got fixed that otherwise wouldn't
+(SymPy Live improvements, mobile version of the site, translations of the site, our Sphinx documentation,
+doctests, docstrings and many other).
 
 Before last year, SymPy had participated in GSoC under the umbrella of the
 Python Software Foundation, the Space Telescope Science Institute, and
