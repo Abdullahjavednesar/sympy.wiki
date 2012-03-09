@@ -331,7 +331,11 @@ No.
 
 # Are you an established or larger organization who would like to vouch for a new organization applying this year? If so, please list their name(s) here.
 
-No.
+Sage: The Sage project aims to gather all the great open source mathematical
+systems and put them together into a useful system.  SymPy is among the
+mathematical systems included in Sage.  As a result, their community and ours
+often interact.  We believe that they are capable of successfully mentoring
+students as a mentoring organization.
 
 # Links (This is not part of the application)
 
