@@ -46,7 +46,7 @@ The second section contains more detailed projects that can be done.
 * improve the integration algorithm, so that SymPy can integrate anything that
   can be integrated.
   * integration of functions on domains of maximum extent, etc.
-  * Interresting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by
+  * Interesting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by
     MICHAEL P. BARNETT
 * definite integration & integration on complex plane using residues.  Note
   that we already have a strong algorithm that uses Meijer G-Functions
