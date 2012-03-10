@@ -75,6 +75,18 @@ just use it exclusively here.
     See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
     See: https://groups.google.com/d/msg/sympy/rKnqkU_iK44/lzMBjSfN6EcJ
 
+### Resuming one possible solution taken from mail-list discutions
+
+See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
+
+See: https://groups.google.com/d/msg/sympy/rKnqkU_iK44/lzMBjSfN6EcJ
+
+Double dispatch rules used *only* for operator precedence, not for simplification.
+That means that `x+x+y*z` is evaluated to `Add(x,Add(x,Mul(y,z)))`. No associativity
+or commutativity or anything. After the AST is created a default canonicalizer is called
+(i.e. all the logic from `.flatten()`). This way one needs not subclass Expr
+(e.g. MatrixSymbol or the quantum module). Also instead of writing algorithms
+for each operation one can write rules executed by the same algorithm.
 
 <!-- Ignore this -->
 <!--  localWords:  Canonicalization canonicalization Mul oo nan
