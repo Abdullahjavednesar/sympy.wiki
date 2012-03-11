@@ -620,6 +620,7 @@ If you are willing to mentor, please add yourself here.
 * Roberto Colistete Jr. (rcolistete), about "Mobile app for Android" using Python SL4A
 * Ondrej Certik (certik)
 * Tom Bachmann (ness01)
+* Ronan Lamy (rlamy)
 
 ## Links
 
