@@ -13,35 +13,65 @@ just use it exclusively here.
 
 ### Objects already handled in `Mul.flatten`
 
-- Infinities: `oo`, `-oo`, `zoo`, and `nan`.  These objects generally eat up
+- **Infinities**: `oo`, `-oo`, `zoo`, and `nan`.  These objects generally eat up
   other objects, where it is mathematically correct.  For example,
   `oo*positive = oo`, `zoo*non-zero = zoo`, `nan*anything=nan`.
 
-- Imaginary unit: `I` should combine with `I` to make `-1` automatically.
+- **Imaginary unit**: `I` should combine with `I` to make `-1` automatically.
   Integer powers of `I` are automatically evaluated, and complex numbers with
   real and imaginary parts are not automatically evaluated in a product, so I
   think this is the only case.
 
-- Non-commutatives:  This is a tricky one, and in some sense, completely
+- **Non-commutatives**:  This is a tricky one, and in some sense, completely
   different from the rest.  The only issue here is that the order should be
   preserved.  Also, any commutative expression should be pull out.  The way
   this is done right now is to keep track separately of the "commutative part"
-  and the "non-commutative part".  The commutative part is treated almost as
-  a separate Mul multiplying the non-commutative part.
+  and the "non-commutative part".  The commutative part is treated almost as a
+  separate Mul multiplying the non-commutative part.
 
-- Numbers:  Specifically, Integers, Rationals, and Floats.  These are always
+- **Numbers**:  Specifically, Integers, Rationals, and Floats.  These are always
   combined into a single number.  In Mul.flatten, they are treated separately
   as the coefficient.
 
-- Rational powers of rational numbers:  Right now, we apply a
-  canonicalization algorithm on rational powers of rational numbers, which
-  reduces powers of the factors of the numbers (we don't factor very large
-  integers, but this is irrelevant here I think).  For example,
-  `(63/16)**(5/6)`, `3**(5/3)*(7/16)**(5/6)`, and `(63)**(5/6)/(8*2**(1/3))`
-  are all changed into `3*6**(2/3)*7**(5/6)/16`.  Once again, all terms must
-  be gathered for this to happen correctly.  For example, `sqrt(2)` and
-  `sqrt(6)` by themselves to not simplify, but `sqrt(2)*sqrt(6)` simplfies to
-  `2*sqrt(3)`.  See
+- **Rational powers of rational numbers**:  Right now, we apply a canonicalization
+  algorithm on rational powers of rational numbers, which reduces powers of
+  the factors of the numbers (we don't factor very large integers, but this is
+  irrelevant here I think).  For example, `(63/16)**(5/6)`,
+  `3**(5/3)*(7/16)**(5/6)`, and `(63)**(5/6)/(8*2**(1/3))` are all changed
+  into `3*6**(2/3)*7**(5/6)/16`.  Once again, all terms must be gathered for
+  this to happen correctly.  For example, `sqrt(2)` and `sqrt(6)` by
+  themselves to not simplify, but `sqrt(2)*sqrt(6)` simplfies to `2*sqrt(3)`.
+  See for example
+  [issue 415](http://code.google.com/p/sympy/issues/detail?id=415), and the
+  fix that had to be applied there.
+
+- **Order Terms**:  Order terms (like `O(x**2)`) are currently special cased in both
+  Mul.flatten and Add.flatten so that things automatically combine with them.
+  So, e.g., `O(x**2)*x` becomes `O(x**3)`, `O(x**2) + x**3` becomes just
+  `O(x**2)`.
+
+### Objects not handled in Mul.flatten, but that would like to be
+
+- **Arbitrary constants**:  See
+  [issue 1336](http://code.google.com/p/sympy/issues/detail?id=1336).  It
+  would be nice to have a special type of Symbol that automatically absorbs
+  constants into it.  This could be (optionally) returned from `dsolve()` and
+  `integrate()`.  In `dsolve()`, this would eliminate the need for
+  `constantsimp()`.  There are already many tests for this in
+  `sympy/solvers/tests/test_constantsimp.py`.  This is very similar to how
+  `O()` works.
+
+- **MatrixExpr**:  A `MatrixExpr` should be only able to multiply another
+    `MatrixExpr` if their inner shapes match.  They should only be able to add
+    if their shapes match.  Matrix multiplication is non-commutative.  Any regular `Expr` (or at least a commutative one)
+    should be able to multiply a `MatrixExpr` and be pulled out as the
+    coefficient.
+
+- **Block Matrices**:
+
+- **ImmutibleMatrix**:
+
+- **Quantum Stuff**:
 
 ### Problems
 
