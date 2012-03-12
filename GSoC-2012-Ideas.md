@@ -624,6 +624,7 @@ your link-id from http://www.google-melange.com.
 * Ronan Lamy (rlamy)
 * Mateusz Paprocki (mattpap)
 * Saptarshi Mandal (saptman)
+* Christian Muise (haz)
 
 ## Links
 
