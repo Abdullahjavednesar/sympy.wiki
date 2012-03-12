@@ -105,7 +105,7 @@ just use it exclusively here.
     See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
     See: https://groups.google.com/d/msg/sympy/rKnqkU_iK44/lzMBjSfN6EcJ
 
-### Resuming one possible solution taken from mail-list discutions
+### Resuming one possible solution taken from mail-list discussions
 
 See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
 
@@ -117,6 +117,12 @@ or commutativity or anything. After the AST is created a default canonicalizer i
 (i.e. all the logic from `.flatten()`). This way one needs not subclass Expr
 (e.g. MatrixSymbol or the quantum module). Also instead of writing algorithms
 for each operation one can write rules executed by the same algorithm.
+
+### Graph Optimizers - Theano's solution
+
+Theano is an open source project that serves as a bridge between symbolic and numeric computation. Like us, they build up an symbolic expression and simplify it. Unlike us they have clearly separated these two processes. They have a nice way of specifying individual simplification rules and applying them sequentially. Looking into their system may provide us with some ideas. 
+
+Some links: [Theano main page](http://deeplearning.net/software/theano/), [optimizers](http://deeplearning.net/software/theano/optimizations.html#optimizations), [graph optimization](http://deeplearning.net/software/theano/extending/optimization.html#optimization).
 
 <!-- Ignore this -->
 <!--  localWords:  Canonicalization canonicalization Mul oo nan
