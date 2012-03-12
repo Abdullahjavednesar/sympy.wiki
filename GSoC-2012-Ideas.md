@@ -512,15 +512,15 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     polynomial LCM and GCD, solving systems of polynomial equations, symbolic
     integration, simplification of rational expressions, etc. Currently there
     is an efficient version of Buchberger algorithm implemented and of the
-    F5B algorithm, along with naive multivariate polynomial arithmetics 
+    F5B algorithm, along with naive multivariate polynomial arithmetics
     in monomial form.
-    There is also the FGLM algorithm converting reduced Groebner bases of 
+    There is also the FGLM algorithm converting reduced Groebner bases of
     zero-dimensional ideals from one ordering to another.
 * **Idea**:  Improve efficiency of Groebner basis algorithm by using better
     selection strategy (e.g. sugar method) and implement Faugere F4
-    algorithm and analyze which approach is better in what contexts. 
-    Implement the generic Groebner walk converting between Groebner basis 
-    of finite-dimensional ideals; there are efficient algorithms for it, 
+    algorithm and analyze which approach is better in what contexts.
+    Implement the generic Groebner walk converting between Groebner basis
+    of finite-dimensional ideals; there are efficient algorithms for it,
     by Tran (2000) and Fukuda et al. (2005).
     Apply Groebner bases in integration of rational and transcendental functions
     and simplification of rational expressions modulo a polynomial ideal
@@ -601,17 +601,18 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 ### Linear Algebra
 
-#### Tensor core 
+#### Tensor core
 
-* **Status**: SymPy has a number of disconnected projects related to Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code generation), Geometric Algebra, and various projects in Physics. 
+* **Status**: SymPy has a number of disconnected projects related to Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code generation), Geometric Algebra, and various projects in Physics.
 
-* **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization. 
+* **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
 * **Rating**: 4 (hard)
 
 ## Potential Mentors
 
-If you are willing to mentor, please add yourself here.
+If you are willing to mentor, please add yourself here.  In parentheses, put
+your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
