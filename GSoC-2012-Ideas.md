@@ -622,6 +622,7 @@ If you are willing to mentor, please add yourself here.
 * Tom Bachmann (ness01)
 * Ronan Lamy (rlamy)
 * Mateusz Paprocki (mattpap)
+* Saptarshi Mandal (saptman)
 
 ## Links
 
