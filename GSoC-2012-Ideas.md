@@ -166,6 +166,8 @@ The second section contains more detailed projects that can be done.
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
+
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
@@ -373,10 +375,14 @@ your plans.  Some things were already discussed at [[Assumptions]].
     [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
   * "Algorithms in Real Algebraic Geometry"
     [[http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted1.html]]
+    (usefull background ressource, but contains much more information)
   * "Cylindrical Algebraic Decomposition I: The Basic Algorithm" by Dennis
     S. Arnon, George E. Collins, Scot McCallum
   * "Computing Cylindrical Algebraic Decomposition via Triangular
     Decomposition" by Marc Moreno Maza, Changbo Chen, Bican Xia, Lu Yang
+  * "Simple CAD Construction and its Applications" by Christopher W. Brown
+  * "Improved Projection for Cylindrical Algebraic Decomposition" by Christopher W. Brown
+
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
@@ -598,6 +604,8 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     Carsten Schneider
   * Manuel Kauers, webpage: [[http://www.risc.jku.at/home/mkauers]]
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
+  * "Algorithmen für mehrfache Summen", by Torsten Sprenger
+
 
 ### Linear Algebra
 
