@@ -634,6 +634,7 @@ your link-id from http://www.google-melange.com.
 * Saptarshi Mandal (saptman)
 * Christian Muise (haz)
 * Brian Granger (ellisonbg)
+* Vinzent Steinberg (vsteinberg)
 
 ## Links
 
