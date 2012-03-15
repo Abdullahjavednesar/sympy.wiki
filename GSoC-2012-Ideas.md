@@ -635,6 +635,7 @@ your link-id from http://www.google-melange.com.
 * Christian Muise (haz)
 * Brian Granger (ellisonbg)
 * Vinzent Steinberg (vsteinberg)
+* Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.
 
 ## Links
 
