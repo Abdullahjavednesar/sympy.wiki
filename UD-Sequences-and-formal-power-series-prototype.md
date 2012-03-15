@@ -199,7 +199,7 @@ SeqPer([0, oo), (1, 0)) + SeqPer([4, oo), (0, 2))
 ```
 
 
-We can use also the multiplication of the sequence by scalar expression:
+We can use also the multiplication of the sequence by the scalar expression:
 
 ```python
 >>> 2*a
@@ -222,7 +222,7 @@ So we can use the linear combination of them:
 [3, 0, 3, 0, 3, -2, 3, ...]
 ```
 
-The multiplication of to sequences can be done as the two ways. One way is an
+The multiplication of two sequences can be done in two ways. One way is an
 element-wise multiplication:
 
 ```python
@@ -245,7 +245,7 @@ sequences.
 
     c_n=\sum_{k=0}^n a_k b_{n-k}.
 
-This way is used main method for binary '*' operation:
+This way is used main method for binary operation '*':
 
 ```python
 >>> a = Sequence((0, oo), 'a')
@@ -264,8 +264,8 @@ a[0]*b[1] + a[1]*b[0]
 a[0]*b[5] + a[1]*b[4] + a[2]*b[3] + a[3]*b[2] + a[4]*b[1] + a[5]*b[0]
 ```
 
-We can define the power of sequence (exponentiation) to an natural as the number
-of Cauchy product by itself.
+We can define the power of sequence (exponentiation) to an natural number `n` as
+the `n` times of Cauchy product by itself.
 
 ```python
 >>> a = Sequence((0, oo), 'a')
@@ -464,12 +464,44 @@ Slow:
 0
 ```
 
+Negative power
+
+```python
+    >>> tcos = TaylorSeries(x, sequence=SeqPer((0, oo), (1, 0, -1, 0)))
+    >>> tcos**(-1)
+    1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
+```
+
+Nested series
+
+```python
+>>> from sympy.functions.elementary.trigonometric import sin
+>>> from sympy.functions.combinatorial.factorials import factorial
+>>> sin(sin(x)).series(n=12)
+x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
+```
+
+That is `x - 2*x**3/6 + 12*x**5/5! + ...`
+
+
+```python
+>>> from sympy.series.sequencesexpr import SeqExp_FaDeBruno
+>>> seq = Sequence(periodical=(0, 1, 0, -1))
+>>> ns = SeqExp_FaDeBruno(seq, seq)
+>>> pprint(ns) 
+[0, 1, 0, -2, 0, 12, 0, ...]
+
+>>> ns[11]/factorial(11)
+-47/49896
+```
+
 
 # Restrictions
 
 * Only 1D (one variable) for series expansion can be used with 1D sequences.
 To make the expansion for tw variables it is need to use another structure.
 E.g. dictionary of terms or Mario Pernici [Lpoly](https://github.com/sympy/sympy/pulls/pernici)
+See also wikipedia about [Power series in several variables](http://en.wikipedia.org/wiki/Formal_power_series#Power_series_in_several_variables)
 
 # Critics of the implementation
 
