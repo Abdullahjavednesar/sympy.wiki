@@ -624,7 +624,7 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
-* Sean Vig (svig)
+* Sean Vig (flacjacket)
 * Matthew Rocklin (mrocklin)
 * Roberto Colistete Jr. (rcolistete), about "Mobile app for Android" using Python SL4A
 * Ondrej Certik (certik)
