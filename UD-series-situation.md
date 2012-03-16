@@ -39,7 +39,7 @@ and closely related with limits (Gruntz algorithms).
 ### Advantages:
 
 - A *large* volume of tests was accumulated now. You can see them, e.g.
-in the `test_nseries.py` file [4].
+in the [test_nseries.py](https://github.com/sympy/sympy/blob/master/sympy/series/tests/test_nseries.py) file [4].
 
 - A large volume of complex cases was accumulated or discussed: how to
 deal with complex series (logs, x/sin(x), cases with point other then
@@ -79,7 +79,7 @@ use limits to calculate terms.
 ## 2. The Lpoly2 Distributed polynomials in series.
 
 It is the work of Mario Pernici which is upon review process now.
-See pull request 609 for details [3].
+See [pull request 609](https://github.com/sympy/sympy/pull/609) for details [3].
 
 This approach is based on the internal representation of series as the
 polynomials, that is it has the structure.
@@ -107,11 +107,9 @@ coefficient can belong to.
 ### Disadvantages:
 
 - It can be extended, of course, but as it is based on polynomials, so
-it is a question how to deal with generalised series like: `1 + x*log(x)
-+ x**2*log(x)**2 + ...`,
+it is a question how to deal with generalised series like: `1 + x*log(x) + x**2*log(x)**2 + ...`
 
 Mario Pernici can add if it is omitted something.
-
 
 
 ## 3. Series-prototype:
@@ -121,7 +119,7 @@ Internal structure is based upon of sequences (for one variable).
 
 And there is the difference of algorithms for series calculation.
 We construct the symbolic expression which consist of series objects
-(and internaly use sequences expressions) , so we do not calculate every
+(and internally use sequences expressions) , so we do not calculate every
 time the coefficients while work with expression of series - only when
 we want to see coefficient, and use calculations with only the terms
 which are needed.
@@ -184,7 +182,9 @@ properties and algorithms, it is the reason why.
 - A lot of other topics which must be formulated.
 
 
+## About series which is work in SymPy now.
 
+[relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
 
 - According to its docstring, ``f(x).series(x, x0, n)`` is supposed to return the (n-1)th order generalized Taylor expansion of \(f(x)\) for \(x \rightarrow x_0\).
 Actually, it works only for \(x_0 = 0\) and when f doesn't have a generalized Taylor expansion, it returns some arbitrarily chosen asymptotic expansion of \(f(x)\).
