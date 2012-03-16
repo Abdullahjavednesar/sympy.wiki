@@ -1,9 +1,12 @@
 # GSoC 2012 Project Ideas
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2012. You can get inspired here, or come up with your own ideas.
+Code 2012. You can get inspired here, or come up with your own ideas. For more
+information on how to apply, see [[GSoC-2012-Application-Template]].
 
-**Please always ask on our [mailing list](http://groups.google.com/group/sympy) about these ideas to get the latest information about what is implemented and what exactly has to be done.**
+**Please always ask on our [mailing list](http://groups.google.com/group/sympy)
+about these ideas to get the latest information about what is implemented and
+what exactly has to be done.**
 
 If you are a student interested in applying, please get in touch with us on
 our [mailing list](http://groups.google.com/group/sympy), so that we can help
@@ -638,14 +641,3 @@ your link-id from http://www.google-melange.com.
 * Brian Granger (ellisonbg)
 * Vinzent Steinberg (vsteinberg)
 * Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.
-
-## Links
-
-- [[GSoC-2011-Organization-Application]] -- Our application to be an
-  organization for Google Summer of Code 2011
-- [[GSoC-2011-Application-Template]] -- The template for student applications
-  for Google Summer of Code.
-- [[GSoC-2011-Current-Applications]] -- A list of active proposals.
-- [[GSoC-2011-Report]] -- Report for the GSoC 2011
-- [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
-  of Code applications from the past.
