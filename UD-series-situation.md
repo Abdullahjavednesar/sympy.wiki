@@ -184,21 +184,6 @@ properties and algorithms, it is the reason why.
 - A lot of other topics which must be formulated.
 
 
-[1] https://github.com/sympy/sympy/wiki/GSoC-2012-Ideas
-
-[2]
-https://github.com/sympy/sympy/wiki/UD-Sequences-and-formal-power-series-prototype
-
-[3] https://github.com/sympy/sympy/pull/609
-
-[4]
-https://github.com/sympy/sympy/blob/master/sympy/series/tests/test_nseries.py
-
-[5] https://github.com/sympy/sympy/wiki/UD-series-definitions
-
-[6] https://github.com/sympy/sympy/wiki/UD-series-situation
-
-
 
 
 - According to its docstring, ``f(x).series(x, x0, n)`` is supposed to return the (n-1)th order generalized Taylor expansion of \(f(x)\) for \(x \rightarrow x_0\).
@@ -241,9 +226,26 @@ The work with processing of many various cases of series and limits was executed
 
 # Links
 
+
+[1] https://github.com/sympy/sympy/wiki/GSoC-2012-Ideas
+
+[2]
+https://github.com/sympy/sympy/wiki/UD-Sequences-and-formal-power-series-prototype
+
+[3] https://github.com/sympy/sympy/pull/609
 - [rmpoly](http://code.google.com/p/rmpoly/wiki/Tutorial) - nice Python project, by Mario Pernici. Handling polynomials and series.
+
+
+[4]
+https://github.com/sympy/sympy/blob/master/sympy/series/tests/test_nseries.py
+
+[5] https://github.com/sympy/sympy/wiki/UD-series-definitions
+
+[6] https://github.com/sympy/sympy/wiki/UD-series-situation
+
+
 
 # Part-2
 At this page we will be concentrated to the end-user's aims of series usage in sympy:
 
-[Function expansions and series-2](https://github.com/sympy/sympy/wiki/Function-expansions-and-series-2 "Function expansions and series-2")
+[Sequences-prototype](UD-Sequences-and-formal-power-series-prototype)
