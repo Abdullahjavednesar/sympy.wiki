@@ -342,8 +342,7 @@ your plans.  Some things were already discussed at [[Assumptions]].
 ### Series expansions
 
   * improve series expansions
-    *
-      [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
+    * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
 
   * formal power series
 
@@ -354,6 +353,9 @@ your plans.  Some things were already discussed at [[Assumptions]].
 
   * Better support for Order term arithmetic (for example, expression of the
     order term of the series around a point that is not 0, like O((x - a)**3)).
+
+  * All other problems, which are described in wiki page about [series](UD-series) and
+    [current situation](UD-series-situation)
 
   * Some references:
     * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
