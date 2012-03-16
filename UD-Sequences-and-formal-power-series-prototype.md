@@ -51,7 +51,7 @@ The main content of the Sequences is its coefficients:
 >>> from sympy.series.sequences import Sequence
 >>> from sympy.printing.pretty.pretty import pprint
 
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> pprint(a)
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
 ```
@@ -97,7 +97,7 @@ universal constructor with appropriated parameters.
 Symbolic (abstract) sequence:
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> a
 a
 
@@ -111,7 +111,7 @@ a[2]
 Periodical sequence:
 
 ```python
->>> seq = Sequence((0, oo), periodical=(1, 2, 3))
+>>> seq = Sequence(periodical=(1, 2, 3))
 >>> seq
 SeqPer([0, oo), (1, 2, 3))
 
@@ -188,7 +188,7 @@ By recursion:
 The summation is obviously element-wise:
 
 ```python
->>> a = Sequence((0, oo), periodical = (1, 0))
+>>> a = Sequence(periodical = (1, 0))
 >>> b = Sequence((4, oo), periodical = (0, 2))
 
 >>> a + b
@@ -226,8 +226,8 @@ The multiplication of two sequences can be done in two ways. One way is an
 element-wise multiplication:
 
 ```python
->>> a = Sequence((0, oo), 'a')
->>> b = Sequence((0, oo), periodical=(1, 0, 2))
+>>> a = Sequence('a')
+>>> b = Sequence(periodical=(1, 0, 2))
 >>> c = SeqMulEW(a, b)
 >>> c
 SeqMulEW(a, SeqPer([0, oo), (1, 0, 2)))
@@ -248,8 +248,8 @@ sequences.
 This way is used main method for binary operation '*':
 
 ```python
->>> a = Sequence((0, oo), 'a')
->>> b = Sequence((0, oo), 'b')
+>>> a = Sequence('a')
+>>> b = Sequence('b')
 >>> c = a*b
 >>> c
 a*b
@@ -268,7 +268,7 @@ We can define the power of sequence (exponentiation) to an natural number `n` as
 the `n` times of Cauchy product by itself.
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> a**3
 a**3
 
@@ -293,7 +293,7 @@ Formal Power Series algorithm.
 Shifting of sequence:
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> pprint(a.toleft(2))
 [a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
 
@@ -323,7 +323,7 @@ x**9/9
 >>> a.coeff(9)
 1/9
 
->>> a = PowerSeries(x, sequence=Sequence((0, oo), periodical=(1, 0)))
+>>> a = PowerSeries(x, sequence=Sequence(periodical=(1, 0)))
 >>> a
 1 + x**2 + x**4 + x**6 + x**8 + ...
 ```
@@ -331,8 +331,8 @@ x**9/9
 Summation of the series is obviously element-wise:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence((0, oo), periodical=(1, 0)))
->>> b = PowerSeries(x, sequence=Sequence((0, oo), periodical=(0, 2)))
+>>> a = PowerSeries(x, sequence=Sequence(periodical=(1, 0)))
+>>> b = PowerSeries(x, sequence=Sequence(periodical=(0, 2)))
 
 >>> a + b
 1 + 2*x + x**2 + 2*x**3 + x**4 + 2*x**5 + x**6 + 2*x**7 + x**8 + ...
@@ -342,8 +342,8 @@ Summation of the series is obviously element-wise:
 The formula of multiplication is similar Cauchy product of sequenses:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence((0, oo), 'a'))
->>> b = PowerSeries(x, sequence=Sequence((0, oo), 'b'))
+>>> a = PowerSeries(x, sequence=Sequence('a'))
+>>> b = PowerSeries(x, sequence=Sequence('b'))
 
 >>> c = a*b
 
@@ -430,12 +430,12 @@ Let's construct the Taylor series for hyperbolic sin and cosine as examples
 and look to the operations with them
 
 ```python
->>> a = Sequence((0, oo), periodical = (1, 0))
+>>> a = Sequence(periodical = (1, 0))
 >>> tcosh = TaylorSeries(x, sequence=a)
 >>> tcosh
 1 + x**2/2 + x**4/24 + ...
 
->>> b = Sequence((0, oo), periodical = (0, 1))
+>>> b = Sequence(periodical = (0, 1))
 >>> tsinh = TaylorSeries(x, sequence=b)
 >>> tsinh
 x + x**3/6 + x**5/120 + x**7/5040 + ...
@@ -481,18 +481,13 @@ Nested series
 x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
 ```
 
-That is `x - 2*x**3/6 + 12*x**5/5! + ...`
-
 
 ```python
->>> from sympy.series.sequencesexpr import SeqExp_FaDeBruno
->>> seq = Sequence(periodical=(0, 1, 0, -1))
->>> ns = SeqExp_FaDeBruno(seq, seq)
->>> pprint(ns) 
-[0, 1, 0, -2, 0, 12, 0, ...]
-
->>> ns[11]/factorial(11)
--47/49896
+>>> from sympy.series.taylor import TaylorSeriesNested
+>>> ts = TaylorSeries(x, sequence=Sequence(periodical=(0, 1)))
+>>> ns = TaylorSeriesNested(ts, ts)
+>>> ns
+x + x**3/3 + x**5/10 + 8*x**7/315 + ...
 ```
 
 
