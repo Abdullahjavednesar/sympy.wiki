@@ -90,4 +90,37 @@ Properties
 - Any analytic function is smooth, that is, infinitely differentiable. The converse is not true; in fact, in a certain sense, the analytic functions are sparse compared to all infinitely differentiable functions.
 
 
+# Classification closer to programming.
+Al of the above it mathematical (historical) definitions.
+
+In this section we try to classify them closer to programming.
+
+### Classification:
+
+By matter:
+
+- Series - infinte number of powers
+- Expansion - finite number of powers, with O 
+- Polynome - finite number of powers
+    
+By range:
+     
+- non negative powers (infinite or finite)  (PowerSeries, TaylorSeries)
+- finite negative and (infinite or finite) positive powers (LaurentSeries)
+- infinite negative and (infinite or finite) positive power (ClassicalLaurentSeries)
+
+By internal representation:
+  
+- coefficients near x^k (PowerSeries, GeneratingFunction)
+- coefficients near x^k/k!  (TaylorSeries, GeneratingFunctionExponential)
+- coefficients near some expression f.e. (x*log x)^k powers.
+- coefficients near x^k and multiplpication of series by some expression
+
+
+
+Image:
+
+[[img/series-class-view-1.png]]
+[[img/series-class-view-2.png]]
+
 
