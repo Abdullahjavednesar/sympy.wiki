@@ -289,7 +289,7 @@ following:
 - Importe all docs into Sphinx.
 - Improving coverage_doctest.py to properly test the above, and run it with
   sympy-bot (setup.py test)
-  (http://code.google.com/p/sympy/issues/detail?id=3075)
+  (http://code.google.com/p/sympy/issues/detail?id=2896)
 - Fix up the SymPy Live extension for Sphinx, so that we can have interactive
   docs (http://code.google.com/p/sympy/issues/detail?id=2871).
 - Allow to run the docs interactively in an IPython notebook as an alternative
