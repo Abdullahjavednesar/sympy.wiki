@@ -2,7 +2,6 @@ Discussed here https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYa
 
 ```
 # functions of multiple arguments in sympy
-# should take both 
 ```
 
 ```
