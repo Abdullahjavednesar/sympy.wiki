@@ -9,9 +9,9 @@ appropriated classes in this branch.
 
 
 ```python
->>> from sympy import S, oo, Symbol
+>>> from sympy import S, oo, Symbol, factorial
 >>> from sympy.abc import x, y, k
->>> from sympy.series.sequences import Sequence, abstract_sequences
+>>> from sympy.series.sequences import Sequence, abstract_sequences, SeqFormula
 >>> from sympy.series.sequencesexpr import SeqMulEW
 >>> from sympy.series.power import PowerSeries
 ```
@@ -241,6 +241,18 @@ SeqMulEW(a, SeqPer([0, oo), (1, 0, 2)))
 2*a[11]
 ```
 
+factorization
+
+```
+>>> a = Sequence('a')
+>>> b = Sequence(formula=(k, S(1)/factorial(k)))
+>>> c = SeqMulEW(a, b)
+>>> pprint(c)
+                 a[2]  a[3]  a[4]  a[5]  a[6]
+    [a[0], a[1], ----, ----, ----, ----, ----, ...]
+                  2     6     24   120   720
+```
+
 Another way is the [Cauchy product](http://en.wikipedia.org/wiki/Cauchy_product)
 or [discrete convolution](http://en.wikipedia.org/wiki/Convolution) of
 sequences.
@@ -298,10 +310,10 @@ Shifting of sequence:
 >>> pprint(a.shiftleft(2))
 [a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
 
->>> pprint(a.shifright(2))
+>>> pprint(a.shiftright(2))
 [0, 0, a[0], a[1], a[2], a[3], a[4], ...]
 
->>> pprint(a.shifright(2).shiftleft(2))
+>>> pprint(a.shiftright(2).shiftleft(2))
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
 ```
 
@@ -489,22 +501,80 @@ Negative power
     1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
 ```
 
-Nested series
+Nested series (Composition of the sequences)
 
+What we must obtain:
 ```python
->>> from sympy.functions.elementary.trigonometric import sin
->>> from sympy.functions.combinatorial.factorials import factorial
+>>> from sympy import sin, cos, exp
+
 >>> sin(sin(x)).series(n=12) # doctest: +SKIP
 x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
+
+>>> cos(sin(x)).series(n=12) # doctest: +SKIP
+1 - x**2/2 + 5*x**4/24 - 37*x**6/720 + 457*x**8/40320 - 389*x**10/172800 + O(x**12)
+
+>>> exp(sin(x)).series(n=12)  # doctest: +SKIP
+1 + x + x**2/2 - x**4/8 - x**5/15 - x**6/240 + x**7/90 + 31*x**8/5760 + ...
 ```
 
 
 ```python
->>> from sympy.series.taylor import TaylorSeriesNested
->>> ts = TaylorSeries(x, periodical=(0, 1))
->>> ns = TaylorSeriesNested(ts, ts)
+>>> tsin = TaylorSeries(x, periodical=(0, 1, 0, -1))
+>>> ns = tsin.compose(tsin)
 >>> ns
-x + x**3/3 + x**5/10 + 8*x**7/315 + ...
+x - x**3/3 + x**5/10 - 8*x**7/315 + ...
+
+>>> ns[11]
+-47*x**11/49896
+
+>>> ns[11:13]
+-47*x**11/49896 + 15481*x**13/97297200 + ...
+
+>>> tcos = TaylorSeries(x, periodical=(1, 0, -1, 0))
+>>> texp = TaylorSeries(x, periodical=(1))
+
+>>> tcos.compose(tsin)
+1 - x**2/2 + 5*x**4/24 - 37*x**6/720 + ...
+
+>>> texp.compose(tsin)
+1 + x + x**2/2 - x**4/8 - x**5/15 - x**6/240 + x**7/90 + ...
+```
+
+Converting TaylorSeries to PowerSeries and vice versa.
+
+Lets define some TaylorSeries:
+
+```python
+>>> ts = TaylorSeries(x, periodical=(0, 1))
+>>> ts
+x + x**3/6 + x**5/120 + x**7/5040 + ...
+
+>>> type(ts)
+<class 'sympy.series.taylor.TaylorSeries'>
+
+>>> pprint(ts.sequence)
+ [0, 1, 0, 1, 0, 1, 0, ...]
+```
+
+and convert to PowerSeries object.
+
+```python
+>>> ps = ts.to_power_series()
+```
+
+This object has another type, another bases and internal sequence, but the
+calculated terms (series) are the same:
+
+```python
+>>> ps
+x + x**3/6 + x**5/120 + x**7/5040 + ...
+
+>>> type(ps)
+<class 'sympy.series.power.PowerSeries'>
+
+
+>>> pprint(ps.sequence)
+[0, 1, 0, 1/6, 0, 1/120, 0, ...]
 ```
 
 
@@ -518,3 +588,5 @@ See also wikipedia about [Power series in several variables](http://en.wikipedia
 # Critics of the implementation
 
 # Further road map
+
+
