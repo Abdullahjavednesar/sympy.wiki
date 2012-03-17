@@ -156,9 +156,12 @@ patch and get it pushed into our current master. To do this:
   request proving that you satisfied the patch requirement.
 
 * Note that because we may be slow to review the pull requests, you do not
-  have to have your request merged by the application deadline.  But you do
-  need to at least have one submitted by then.  We will give priority to
-  reviewing requests that are needed to satisfy patch requirements.
+  have to have your request merged by the application deadline (though you
+  should try to do it if you can!).  But you do need to at least have one
+  submitted by then.  We will give priority to reviewing requests that are
+  needed to satisfy patch requirements.  It is up to you to respond to our
+  feedback in a timely enough manner so that your patch gets merged before the
+  acceptance deadline.
 
 ..  Ignore this.  These are words to be ignored by Emacs's Ispell spellchecker
 ..  LocalWords:  GSoC GitHub IRC FIXME TODO NotImplementedErrors XFAILs PDEs
