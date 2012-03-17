@@ -6,18 +6,47 @@ Things to do
 
 * Join the `SymPy mailing list
   <https://groups.google.com/forum/?fromgroups#!forum/sympy>`_ and introduce
-  yourself.
+  yourself.  Not only do we get to know you, but you can use the mailing list
+  to get feedback on project ideas and get help as you start working with the
+  codebase.
 
-* If you want to, you can add your project proposal on our Wiki
-  (https://github.com/sympy/sympy/wiki/).  This is not required, but if you
-  do, we will help you proofread it.  You may take a look at the old
-  applications on this wiki to see how they did things.
+* Write and submit a proposal to the Google Summer of Code  website
+  (http://www.google-melange.com). If you want to, you can draft your project
+  proposal on our wiki (https://github.com/sympy/sympy/wiki/).  This is not
+  required, but if you do, we will help you proofread it.  See the section
+  below for how to name and link to your application so we can easily find it.
+  You may take a look at the old applications to see how they did things, links
+  to pages containing old applications can be found on the wiki main page.
 
-* Either way, you will need to create an account on GitHub and send a patch.
-  See below.
+* You will need to create an account on GitHub and send a patch.  See below.
 
-You
----
+Writing your proposal
+---------------------
+
+To be considered, a GSoC application must have a written proposal submitted to
+http://www.google-melange.com/.
+
+If you want, you can start a wiki page to work on your proposal at
+https://github.com/sympy/sympy/wiki/.  If you add your proposal there, we will
+help you edit it and provide feedback (though understand that we will not help
+you write it).  You can add your application to our [[list of current
+applications|GSoC-2012-Current-Applications]].  To maintain a consistent naming
+scheme, title your application: "GSoC 2012 Application <Your Name>: <Project
+Name>".  Old applications can be found either through the links on the main
+page of the wiki or by browsing through [[_pages]].
+
+Note that your final application must be submitted at
+http://www.google-melange.com/, so do not worry about the formatting of your
+application on the wiki, as you will have to reformat it there.  You should
+not be too concerned with the formatting in Melange either, as we understand
+that the text editor there is not the best for making things look nice
+formatting-wise.  We are more concerned with the content of your application,
+and that it is readable.
+
+You should include the following information in your proposal:
+
+About You
+^^^^^^^^^
 
 Please put this information at the top of your proposal.
 
@@ -32,7 +61,7 @@ Please put this information at the top of your proposal.
   various usernames with you.
 
 Your Coding Skills
-------------------
+^^^^^^^^^^^^^^^^^^
 
 In your project proposal let us know
 
@@ -47,70 +76,8 @@ In your project proposal let us know
   you haven't--we will teach you everything--we simply want to know about it
   if you have.
 
-Patch requirement
------------------
-
-Do the following:
-
-* Set up your platform to develop with sympy (install git, clone
-  https://github.com/sympy/sympy.git, execute tests; see
-  [[development-workflow]] for more information)
-
-* Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy)
-
-* Find something in sympy that doesn't work or needs improvement and send us a
-  git patch fixing it (if you need inspiration, feel free to fix any issue
-  from our `easy to fix issues list
-  <http://code.google.com/p/sympy/issues/list?q=label:EasyToFix>`_. Aside from
-  the issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from
-  the command line with the following: ``grep -r -H "TODO"`` . You could also
-  search for NotImplementedErrors and XFAILs).  You could also play with SymPy
-  and find something that needs fixing or that could be implemented, and do
-  it.
-
-* If your project will use a language other than Python (e.g., JavaScript),
-  you should submit patches that use that language as well, so that we know
-  that you know you are proficient in that language.
-
-* Report success on the sympy list
-
-* Publish your patch for peer review by creating a pull request on GitHub.
-  You must submit a patch that is successfully reviewed and pushed in to be
-  accepted. We do not consider applications without patches. This shows us
-  that you know Python and that you are able to interact with the
-  community. Furthermore, your patch must go through a GitHub pull request (as
-  opposed to a patch file on an issue, for example), as this is the easiest
-  way for us to review your code.
-
-* If you need help with anything, ask on the `sympy list
-  <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
-  Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
-  know git for example. We'll teach you everything that is needed, the only
-  required thing from you is enthusiasm and willingness to learn new things)
-
-* In your application, please provide a brief summary of your contributions to
-  SymPy so far, including unmerged work. At at least one link to a merged pull
-  request proving that you satisfied the patch requirement.
-
-* Note that because we may be slow to review the pull requests, you do not
-  have to have your request merged by the application deadline.  But you do
-  need to at least have one submitted by then.  We will give priority to
-  reviewing requests that are needed to satisfy patch requirements.
-
 Your Project
-------------
-
-(Optionally) start a wiki page to work on your proposal at
-https://github.com/sympy/sympy/wiki/.  If add your proposal there, we will
-help you edit it (though understand that we will not help you write it).
-
-Note that your final application must be submitted at
-http://www.google-melange.com/. So do not worry about the formatting of your
-application on the wiki, as you will have to reformat it there.  You should
-not be too concerned with the formatting in Melange either, as we understand
-that the text editor there is not the best for making things look nice
-formatting-wise.  We are more concerned with the content of your application,
-and that it is readable.
+^^^^^^^^^^^^
 
 Answer the following questions in your proposal:
 
@@ -140,6 +107,58 @@ Answer the following questions in your proposal:
 You do not need to format your application as a question/answer format
 for the above questions, but we expect to see all of the above questions
 answered in your application somewhere.
+
+Patch requirement
+-----------------
+
+In addition to the written proposal, we require every GSoC applicant to write a
+patch and get it pushed into our current master. To do this:
+
+* Set up your platform to develop with SymPy (install git, clone
+  https://github.com/sympy/sympy.git, execute tests). The page on our
+  [[Development-workflow]] will walk you through setting up git and lays out
+  our preferred way of development.
+
+* Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy)
+
+* Find something in SymPy that doesn't work or needs improvement and send us a
+  git patch fixing it (if you need inspiration, feel free to fix any issue
+  from our `easy to fix issues list
+  <http://code.google.com/p/sympy/issues/list?q=label:EasyToFix>`_. Aside from
+  the issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from
+  the command line with the following: ``grep -r -H "TODO"`` . You could also
+  search for NotImplementedErrors and XFAILs).  You could also play with SymPy
+  and find something that needs fixing or that could be implemented, and do
+  it.
+
+* If your project will use a language other than Python (e.g., JavaScript),
+  you should submit patches that use that language as well, so that we know
+  that you know you are proficient in that language.
+
+* Report success on the SymPy list
+
+* Publish your patch for peer review by creating a pull request on GitHub.
+  You must submit a patch that is successfully reviewed and pushed in to be
+  accepted. We do not consider applications without patches. This shows us
+  that you know Python and that you are able to interact with the
+  community. Furthermore, your patch must go through a GitHub pull request (as
+  opposed to a patch file on an issue, for example), as this is the easiest
+  way for us to review your code.
+
+* If you need help with anything, ask on the `sympy list
+  <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
+  Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
+  know git for example. We'll teach you everything that is needed, the only
+  required thing from you is enthusiasm and willingness to learn new things)
+
+* In your application, please provide a brief summary of your contributions to
+  SymPy so far, including unmerged work. At at least one link to a merged pull
+  request proving that you satisfied the patch requirement.
+
+* Note that because we may be slow to review the pull requests, you do not
+  have to have your request merged by the application deadline.  But you do
+  need to at least have one submitted by then.  We will give priority to
+  reviewing requests that are needed to satisfy patch requirements.
 
 ..  Ignore this.  These are words to be ignored by Emacs's Ispell spellchecker
 ..  LocalWords:  GSoC GitHub IRC FIXME TODO NotImplementedErrors XFAILs PDEs

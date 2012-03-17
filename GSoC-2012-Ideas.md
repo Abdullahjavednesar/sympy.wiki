@@ -1,9 +1,12 @@
 # GSoC 2012 Project Ideas
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2012. You can get inspired here, or come up with your own ideas.
+Code 2012. You can get inspired here, or come up with your own ideas. For more
+information on how to apply, see [[GSoC-2012-Application-Template]].
 
-**Please always ask on our [mailing list](http://groups.google.com/group/sympy) about these ideas to get the latest information about what is implemented and what exactly has to be done.**
+**Please always ask on our [mailing list](http://groups.google.com/group/sympy)
+about these ideas to get the latest information about what is implemented and
+what exactly has to be done.**
 
 If you are a student interested in applying, please get in touch with us on
 our [mailing list](http://groups.google.com/group/sympy), so that we can help
@@ -166,6 +169,8 @@ The second section contains more detailed projects that can be done.
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
+
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
@@ -340,8 +345,7 @@ your plans.  Some things were already discussed at [[Assumptions]].
 ### Series expansions
 
   * improve series expansions
-    *
-      [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
+    * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
 
   * formal power series
 
@@ -352,6 +356,9 @@ your plans.  Some things were already discussed at [[Assumptions]].
 
   * Better support for Order term arithmetic (for example, expression of the
     order term of the series around a point that is not 0, like O((x - a)**3)).
+
+  * All other problems, which are described in wiki page about [series](UD-series) and
+    [current situation](UD-series-situation)
 
   * Some references:
     * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
@@ -373,10 +380,14 @@ your plans.  Some things were already discussed at [[Assumptions]].
     [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
   * "Algorithms in Real Algebraic Geometry"
     [[http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted1.html]]
+    (usefull background ressource, but contains much more information)
   * "Cylindrical Algebraic Decomposition I: The Basic Algorithm" by Dennis
     S. Arnon, George E. Collins, Scot McCallum
   * "Computing Cylindrical Algebraic Decomposition via Triangular
     Decomposition" by Marc Moreno Maza, Changbo Chen, Bican Xia, Lu Yang
+  * "Simple CAD Construction and its Applications" by Christopher W. Brown
+  * "Improved Projection for Cylindrical Algebraic Decomposition" by Christopher W. Brown
+
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
@@ -598,6 +609,8 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     Carsten Schneider
   * Manuel Kauers, webpage: [[http://www.risc.jku.at/home/mkauers]]
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
+  * "Algorithmen für mehrfache Summen", by Torsten Sprenger
+
 
 ### Linear Algebra
 
@@ -616,7 +629,7 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Andy R. Terrel (aterrel)
-* Sean Vig (svig)
+* Sean Vig (flacjacket)
 * Matthew Rocklin (mrocklin)
 * Roberto Colistete Jr. (rcolistete), about "Mobile app for Android" using Python SL4A
 * Ondrej Certik (certik)
@@ -626,14 +639,5 @@ your link-id from http://www.google-melange.com.
 * Saptarshi Mandal (saptman)
 * Christian Muise (haz)
 * Brian Granger (ellisonbg)
-
-## Links
-
-- [[GSoC-2011-Organization-Application]] -- Our application to be an
-  organization for Google Summer of Code 2011
-- [[GSoC-2011-Application-Template]] -- The template for student applications
-  for Google Summer of Code.
-- [[GSoC-2011-Current-Applications]] -- A list of active proposals.
-- [[GSoC-2011-Report]] -- Report for the GSoC 2011
-- [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
-  of Code applications from the past.
+* Vinzent Steinberg (vsteinberg)
+* Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.

@@ -51,7 +51,7 @@ The main content of the Sequences is its coefficients:
 >>> from sympy.series.sequences import Sequence
 >>> from sympy.printing.pretty.pretty import pprint
 
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> pprint(a)
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
 ```
@@ -97,7 +97,7 @@ universal constructor with appropriated parameters.
 Symbolic (abstract) sequence:
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> a
 a
 
@@ -111,7 +111,7 @@ a[2]
 Periodical sequence:
 
 ```python
->>> seq = Sequence((0, oo), periodical=(1, 2, 3))
+>>> seq = Sequence(periodical=(1, 2, 3))
 >>> seq
 SeqPer([0, oo), (1, 2, 3))
 
@@ -188,7 +188,7 @@ By recursion:
 The summation is obviously element-wise:
 
 ```python
->>> a = Sequence((0, oo), periodical = (1, 0))
+>>> a = Sequence(periodical = (1, 0))
 >>> b = Sequence((4, oo), periodical = (0, 2))
 
 >>> a + b
@@ -199,7 +199,7 @@ SeqPer([0, oo), (1, 0)) + SeqPer([4, oo), (0, 2))
 ```
 
 
-We can use also the multiplication of the sequence by scalar expression:
+We can use also the multiplication of the sequence by the scalar expression:
 
 ```python
 >>> 2*a
@@ -222,12 +222,12 @@ So we can use the linear combination of them:
 [3, 0, 3, 0, 3, -2, 3, ...]
 ```
 
-The multiplication of to sequences can be done as the two ways. One way is an
+The multiplication of two sequences can be done in two ways. One way is an
 element-wise multiplication:
 
 ```python
->>> a = Sequence((0, oo), 'a')
->>> b = Sequence((0, oo), periodical=(1, 0, 2))
+>>> a = Sequence('a')
+>>> b = Sequence(periodical=(1, 0, 2))
 >>> c = SeqMulEW(a, b)
 >>> c
 SeqMulEW(a, SeqPer([0, oo), (1, 0, 2)))
@@ -245,11 +245,11 @@ sequences.
 
     c_n=\sum_{k=0}^n a_k b_{n-k}.
 
-This way is used main method for binary '*' operation:
+This way is used main method for binary operation '*':
 
 ```python
->>> a = Sequence((0, oo), 'a')
->>> b = Sequence((0, oo), 'b')
+>>> a = Sequence('a')
+>>> b = Sequence('b')
 >>> c = a*b
 >>> c
 a*b
@@ -264,11 +264,11 @@ a[0]*b[1] + a[1]*b[0]
 a[0]*b[5] + a[1]*b[4] + a[2]*b[3] + a[3]*b[2] + a[4]*b[1] + a[5]*b[0]
 ```
 
-We can define the power of sequence (exponentiation) to an natural as the number
-of Cauchy product by itself.
+We can define the power of sequence (exponentiation) to an natural number `n` as
+the `n` times of Cauchy product by itself.
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> a**3
 a**3
 
@@ -293,7 +293,7 @@ Formal Power Series algorithm.
 Shifting of sequence:
 
 ```python
->>> a = Sequence((0, oo), 'a')
+>>> a = Sequence('a')
 >>> pprint(a.toleft(2))
 [a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
 
@@ -323,7 +323,7 @@ x**9/9
 >>> a.coeff(9)
 1/9
 
->>> a = PowerSeries(x, sequence=Sequence((0, oo), periodical=(1, 0)))
+>>> a = PowerSeries(x, sequence=Sequence(periodical=(1, 0)))
 >>> a
 1 + x**2 + x**4 + x**6 + x**8 + ...
 ```
@@ -331,8 +331,8 @@ x**9/9
 Summation of the series is obviously element-wise:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence((0, oo), periodical=(1, 0)))
->>> b = PowerSeries(x, sequence=Sequence((0, oo), periodical=(0, 2)))
+>>> a = PowerSeries(x, sequence=Sequence(periodical=(1, 0)))
+>>> b = PowerSeries(x, sequence=Sequence(periodical=(0, 2)))
 
 >>> a + b
 1 + 2*x + x**2 + 2*x**3 + x**4 + 2*x**5 + x**6 + 2*x**7 + x**8 + ...
@@ -342,8 +342,8 @@ Summation of the series is obviously element-wise:
 The formula of multiplication is similar Cauchy product of sequenses:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence((0, oo), 'a'))
->>> b = PowerSeries(x, sequence=Sequence((0, oo), 'b'))
+>>> a = PowerSeries(x, sequence=Sequence('a'))
+>>> b = PowerSeries(x, sequence=Sequence('b'))
 
 >>> c = a*b
 
@@ -430,12 +430,12 @@ Let's construct the Taylor series for hyperbolic sin and cosine as examples
 and look to the operations with them
 
 ```python
->>> a = Sequence((0, oo), periodical = (1, 0))
+>>> a = Sequence(periodical = (1, 0))
 >>> tcosh = TaylorSeries(x, sequence=a)
 >>> tcosh
 1 + x**2/2 + x**4/24 + ...
 
->>> b = Sequence((0, oo), periodical = (0, 1))
+>>> b = Sequence(periodical = (0, 1))
 >>> tsinh = TaylorSeries(x, sequence=b)
 >>> tsinh
 x + x**3/6 + x**5/120 + x**7/5040 + ...
@@ -464,12 +464,39 @@ Slow:
 0
 ```
 
+Negative power
+
+```python
+    >>> tcos = TaylorSeries(x, sequence=SeqPer((0, oo), (1, 0, -1, 0)))
+    >>> tcos**(-1)
+    1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
+```
+
+Nested series
+
+```python
+>>> from sympy.functions.elementary.trigonometric import sin
+>>> from sympy.functions.combinatorial.factorials import factorial
+>>> sin(sin(x)).series(n=12)
+x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
+```
+
+
+```python
+>>> from sympy.series.taylor import TaylorSeriesNested
+>>> ts = TaylorSeries(x, sequence=Sequence(periodical=(0, 1)))
+>>> ns = TaylorSeriesNested(ts, ts)
+>>> ns
+x + x**3/3 + x**5/10 + 8*x**7/315 + ...
+```
+
 
 # Restrictions
 
 * Only 1D (one variable) for series expansion can be used with 1D sequences.
 To make the expansion for tw variables it is need to use another structure.
 E.g. dictionary of terms or Mario Pernici [Lpoly](https://github.com/sympy/sympy/pulls/pernici)
+See also wikipedia about [Power series in several variables](http://en.wikipedia.org/wiki/Formal_power_series#Power_series_in_several_variables)
 
 # Critics of the implementation
 
