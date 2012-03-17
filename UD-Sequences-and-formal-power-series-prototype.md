@@ -9,9 +9,9 @@ appropriated classes in this branch.
 
 
 ```python
->>> from sympy import S, oo
->>> from sympy.abc import x, k
->>> from sympy.series.sequences import Sequence
+>>> from sympy import S, oo, Symbol
+>>> from sympy.abc import x, y, k
+>>> from sympy.series.sequences import Sequence, abstract_sequences
 >>> from sympy.series.sequencesexpr import SeqMulEW
 >>> from sympy.series.power import PowerSeries
 ```
@@ -202,23 +202,25 @@ SeqPer([0, oo), (1, 0)) + SeqPer([4, oo), (0, 2))
 We can use also the multiplication of the sequence by the scalar expression:
 
 ```python
->>> 2*a
+>>> s = Sequence(periodical = (1, 0))
+>>> y = Symbol('y')
+>>> 2*s
 2*SeqPer([0, oo), (1, 0))
 
->>> pprint(3*a)
+>>> pprint(3*s)
 [3, 0, 3, 0, 3, 0, 3, ...]
 
->>> (3*a).coefficient
+>>> (3*s).coefficient
 3
 
->>> 2*(3*a).coefficient
-6
+>>> (3*s*y*2).coefficient
+6*y
 ```
 
 So we can use the linear combination of them:
 
 ```python
->>> pprint(3*a - b)
+>>> pprint(3*s - b)
 [3, 0, 3, 0, 3, -2, 3, ...]
 ```
 
@@ -245,11 +247,10 @@ sequences.
 
     c_n=\sum_{k=0}^n a_k b_{n-k}.
 
-This way is used main method for binary operation '*':
+This way is used as the main method for the binary operation '*':
 
 ```python
->>> a = Sequence('a')
->>> b = Sequence('b')
+>>> a, b = abstract_sequences('a,b')
 >>> c = a*b
 >>> c
 a*b
@@ -294,13 +295,13 @@ Shifting of sequence:
 
 ```python
 >>> a = Sequence('a')
->>> pprint(a.toleft(2))
+>>> pprint(a.shiftleft(2))
 [a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
 
->>> pprint(a.toright(2))
+>>> pprint(a.shifright(2))
 [0, 0, a[0], a[1], a[2], a[3], a[4], ...]
 
->>> pprint(a.toright(2).toleft(2))
+>>> pprint(a.shifright(2).shiftleft(2))
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
 ```
 
@@ -328,11 +329,25 @@ x**9/9
 1 + x**2 + x**4 + x**6 + x**8 + ...
 ```
 
+or shortly implicitly 
+
+```python
+>>> a = PowerSeries(x, periodical=(1, 0))
+>>> a
+1 + x**2 + x**4 + x**6 + x**8 + ...
+
+>>> a = PowerSeries(x, 'a')
+>>> a
+a[0] + x*a[1] + x**2*a[2] + x**3*a[3] + x**4*a[4] + ...
+
+```
+
+
 Summation of the series is obviously element-wise:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence(periodical=(1, 0)))
->>> b = PowerSeries(x, sequence=Sequence(periodical=(0, 2)))
+>>> a = PowerSeries(x, periodical=(1, 0))
+>>> b = PowerSeries(x, periodical=(0, 2))
 
 >>> a + b
 1 + 2*x + x**2 + 2*x**3 + x**4 + 2*x**5 + x**6 + 2*x**7 + x**8 + ...
@@ -342,8 +357,8 @@ Summation of the series is obviously element-wise:
 The formula of multiplication is similar Cauchy product of sequenses:
 
 ```python
->>> a = PowerSeries(x, sequence=Sequence('a'))
->>> b = PowerSeries(x, sequence=Sequence('b'))
+>>> a = PowerSeries(x, 'a')
+>>> b = PowerSeries(x, 'b')
 
 >>> c = a*b
 
@@ -430,13 +445,11 @@ Let's construct the Taylor series for hyperbolic sin and cosine as examples
 and look to the operations with them
 
 ```python
->>> a = Sequence(periodical = (1, 0))
->>> tcosh = TaylorSeries(x, sequence=a)
+>>> tcosh = TaylorSeries(x, periodical=(1, 0))
 >>> tcosh
 1 + x**2/2 + x**4/24 + ...
 
->>> b = Sequence(periodical = (0, 1))
->>> tsinh = TaylorSeries(x, sequence=b)
+>>> tsinh = TaylorSeries(x, periodical=(0, 1))
 >>> tsinh
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
@@ -451,7 +464,7 @@ x + x**3/6 + x**5/120 + x**7/5040 + ...
 The first elements are calculated fast because there is no needed to
 calculate and expand the `(sympy expression)**1000`.
 
-But the later elements now are slow and restricted by stack. This is because
+But the later elements now are slow. This is because
 of that the code is rough, some calculated straightly and  with no optimization.
 
 ```python
@@ -459,15 +472,19 @@ of that the code is rough, some calculated straightly and  with no optimization.
 >>> c
 1 + ...
 
-Slow:
->>> c[100]      # doctest: +SKIP
+Slow (~ 2 sec):
+>>> c[100]  #doctest: +SKIP
 0
+
+>>> c[300] #doctest: +SKIP
+0
+
 ```
 
 Negative power
 
 ```python
-    >>> tcos = TaylorSeries(x, sequence=SeqPer((0, oo), (1, 0, -1, 0)))
+    >>> tcos = TaylorSeries(x, periodical=(1, 0, -1, 0))
     >>> tcos**(-1)
     1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
 ```
@@ -477,14 +494,14 @@ Nested series
 ```python
 >>> from sympy.functions.elementary.trigonometric import sin
 >>> from sympy.functions.combinatorial.factorials import factorial
->>> sin(sin(x)).series(n=12)
+>>> sin(sin(x)).series(n=12) # doctest: +SKIP
 x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
 ```
 
 
 ```python
 >>> from sympy.series.taylor import TaylorSeriesNested
->>> ts = TaylorSeries(x, sequence=Sequence(periodical=(0, 1)))
+>>> ts = TaylorSeries(x, periodical=(0, 1))
 >>> ns = TaylorSeriesNested(ts, ts)
 >>> ns
 x + x**3/3 + x**5/10 + 8*x**7/315 + ...
@@ -501,5 +518,3 @@ See also wikipedia about [Power series in several variables](http://en.wikipedia
 # Critics of the implementation
 
 # Further road map
-
-
