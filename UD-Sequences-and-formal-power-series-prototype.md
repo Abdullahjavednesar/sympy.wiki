@@ -11,8 +11,8 @@ appropriated classes in this branch.
 ```python
 >>> from sympy import S, oo, Symbol, factorial
 >>> from sympy.abc import x, y, k
->>> from sympy.series.sequences import Sequence, abstract_sequences, SeqFormula
->>> from sympy.series.sequencesexpr import SeqMulEW
+>>> from sympy.sequences import Sequence, abstract_sequences, SeqFormula
+>>> from sympy.sequences.expr import SeqMulEW
 >>> from sympy.series.power import PowerSeries
 ```
 
@@ -48,7 +48,7 @@ case.
 The main content of the Sequences is its coefficients:
 
 ```python
->>> from sympy.series.sequences import Sequence
+>>> from sympy.sequences import Sequence
 >>> from sympy.printing.pretty.pretty import pprint
 
 >>> a = Sequence('a')
@@ -122,7 +122,7 @@ SeqPer([0, oo), (1, 2, 3))
 Another way to construct is to use the `SeqPer` class directly:
 
 ```python
->>> from sympy.series.sequences import SeqPer
+>>> from sympy.sequences import SeqPer
 >>> seq = SeqPer((4, oo), (1, 2, 3))
 >>> pprint(seq)
 [0, ..., 1, 2, 3, 1, 2, 3, 1, ...]
@@ -354,8 +354,7 @@ a[0] + x*a[1] + x**2*a[2] + x**3*a[3] + x**4*a[4] + ...
 
 ```
 
-
-Summation of the series is obviously element-wise:
+### Summation of the series is obviously element-wise:
 
 ```python
 >>> a = PowerSeries(x, periodical=(1, 0))
@@ -366,7 +365,7 @@ Summation of the series is obviously element-wise:
 ```
 
 
-The formula of multiplication is similar Cauchy product of sequenses:
+### The formula of multiplication is similar Cauchy product of sequenses:
 
 ```python
 >>> a = PowerSeries(x, 'a')
@@ -445,7 +444,8 @@ This is similar to the formal power series, but the coefficients are placed near
 `x**n/n!` terms.
 
 ```python
->>> from sympy.series import Sequence, TaylorSeries
+>>> from sympy.series import TaylorSeries
+
 
 >>> seq = Sequence((1, oo), formula = (k, S(1)/k))
 >>> TaylorSeries(x, sequence=seq)
@@ -493,7 +493,7 @@ Slow (~ 2 sec):
 
 ```
 
-Negative power
+### Negative power
 
 ```python
     >>> tcos = TaylorSeries(x, periodical=(1, 0, -1, 0))
@@ -501,7 +501,7 @@ Negative power
     1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
 ```
 
-Nested series (Composition of the sequences)
+### Nested series (Composition of the sequences)
 
 What we must obtain:
 ```python
@@ -540,7 +540,40 @@ x - x**3/3 + x**5/10 - 8*x**7/315 + ...
 1 + x + x**2/2 - x**4/8 - x**5/15 - x**6/240 + x**7/90 + ...
 ```
 
-Converting TaylorSeries to PowerSeries and vice versa.
+
+### Reversion (Composition inversion) of power series
+
+It is inversion operation of `compose` method. That is we can obtain
+inverse function. E.g. `arcsin` from `sin`:
+
+Target result:
+
+```python
+>>> asin(x).series(n=10))  # doctest: +SKIP
+x + x**3/6 + 3*x**5/40 + 5*x**7/112 + 35*x**9/1152
+```
+
+```python
+>>> t = TaylorSeries(x, periodical=(0, 1, 0, -1))
+>>> t.reverse()
+x + x**3/6 + 3*x**5/40 + 5*x**7/112 + ...
+
+>>> t.reverse().compose(t)  # arcsin(sin(x)) == x
+x + ...
+```
+The inverse function of the inverse function is the original function:
+
+```python
+>>> t.reverse().reverse()  # sin(x)
+x - x**3/6 + x**5/120 - x**7/5040 + ...
+```
+
+
+
+
+
+
+### Converting TaylorSeries to PowerSeries and vice versa.
 
 Lets define some TaylorSeries:
 
@@ -560,6 +593,7 @@ and convert to PowerSeries object.
 
 ```python
 >>> ps = ts.to_power_series()
+
 ```
 
 This object has another type, another bases and internal sequence, but the
