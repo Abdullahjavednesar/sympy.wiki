@@ -96,7 +96,8 @@ Answer the following questions in your proposal:
 
 * How much time do you plan to invest in the project before, during, and after
   the Summer of Code? (we expect full time 40h/week during GSoC, but better
-  make this explicit)
+  make this explicit) If you plan to take any vacations over the summer, let
+  us know about it here.
 
 * Please provide a schedule of how this time will be spent on sub-tasks
   of the project over the period of the summer. While this is only
