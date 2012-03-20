@@ -418,16 +418,14 @@ questions about the physics related topics.
 
 #### Abstract Dirac notation
 
-* **Status**: Last summer we had two successful GSoC projects working on this
-    topic. The code has been merged into sympy master (in
-    sympy.physics.quantum), but there is a ton left to do.
+* **Status**: In sympy.physics.quantum we have code for symbolic Dirac notation. There is a lot there, but much more could be done on this.
 * **Idea**: Continue to improve this code by adding any number of
     features. The sky is the limit on this one. You could basically pick
     anything from quantum mechanics and implement it (a physical system,
     scattering theory, perturbation theory, etc.).  A student interested in
     working on this should minimally have already taken an upper division
     (undergrad) quantum course and have a solid understanding of quantum
-    mechanics.
+    mechanics. You would need to dig into the code and figure out what the next steps are.
 * **Rating**: 3 (moderate)
 
 #### Implement All Known Analytical Solutions to Quantum Mechanical Systems
@@ -436,7 +434,7 @@ questions about the physics related topics.
     nonrelativistic wavefunctions implemented in
     [sympy.physics.hydrogen](https://github.com/sympy/sympy/blob/master/sympy/physics/hydrogen.py)
     and 1-dimensional infinite square well wavefunctions in
-    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py).
+    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in sympy. There is still a ton of work let to do on that, so this project may be premature.**
 * **Idea**: Implement all known analytical formulas for energies and
     wavefunctions for all QM systems that can be solved analytically (there
     are not that many). In particular, 1d: finite/infinite well, oscillator,
@@ -456,7 +454,7 @@ questions about the physics related topics.
     can reproduce analytical results, as well as when playing with and
     learning about QM. This project should be quite easy in terms of
     Python/SymPy programming, but it requires knowledge about QM.
-* **Rating**: 1 (easy)
+* **Rating**: 3 (moderate)
 
 #### Spin states and operators for arbitrary spin
 
@@ -481,10 +479,9 @@ questions about the physics related topics.
     integrable. In spite of this, these representations are immensely useful
     and are introduced to students early on.  We would like to be able to
     handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
-    and 3D. We currently have very little on this in sympy.physics.quantum so
-    there is a lot to do. **NOTE: This was the topic of a GSoC project last
+    and 3D. **NOTE: This was the topic of a GSoC project last
     year, and this description has not been updated to reflect the work that
-    has been done and what could still be implemented.**
+    has been done and what could still be implemented.**  Anyone intersted in this topic should consult the list.
 * **Idea**:  Implement full machinery for position and momentum wavefunctions,
     including modified Hilbert spaces, various coordinate systems, Dirac delta
     functions, basis transformations in 1D, 2D and 3D. This should use the
@@ -524,17 +521,6 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
        operators in different ways (such as moving an annihilation operator
        R).
 * **Rating**: 5 (hard)
-
-#### Quantum mechanics on graphs
-
-* **Status**:  Using ideas from finite differences, the Laplacian can be
-    generalized to general graphs. This allows a straightforward
-    generalization of the Schrodinger equation to graphs. We have started to
-    develop approaches for exploring this physics (please email Brian Granger
-    for details).
-* **Idea**:  Write a general library for working with general symbolic
-    Hamiltonians (including time dependent ones) on graphs.
-* **Rating**: 3 (moderate)
 
 ### Polynomials module
 
