@@ -192,6 +192,10 @@ The second section contains more detailed projects that can be done.
 * **Symbolic quantum mechanics in SymPy.** See below for details on projects
     related to this.
 
+* improve SymPy's Common Subexpression Elimination (CSE) abilities.
+  * Poly factorization http://cseweb.ucsd.edu/~kastner/papers/tcad06-poly_factorization_cse.pdf
+
+
 ## Some Detailed Ideas (Projects)
 
 ### SymPy Live and SymPy Gamma
