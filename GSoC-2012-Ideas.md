@@ -307,6 +307,24 @@ Also note that according to the official GSoC FAQ, pure documentation projects
 are not allowed.  So this project *must* include a significant portion that
 involves coding.
 
+### Group theory
+
+Implement a module to work with groups.  You should take a look at the GAP
+library, as this is the canonical group theory computation system right now.
+Some things to think about:
+
+- How do you represent a group?
+- How do you represent the elements of a group?
+- Can we support both finite and infinite groups?
+- Can we support defining groups by generators?
+
+Algorithms to think about implementing:
+
+- Computation of subgroups of various types (e.g., normal subgroups).
+- Computation of Galois groups for a given polynomial.
+
+Also take a look at the Permutation class already implemented in SymPy.
+
 ### Assumptions
 
 The project is to completely remove our old assumptions system, replacing it
