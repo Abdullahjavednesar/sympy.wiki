@@ -282,8 +282,8 @@ have some ideas ourselves on how to answer these questions.
 
 ### Improve Documentation
 
-Your task will be to improve our documentation.  For example, you can do the
-following:
+Your task will be to improve our documentation.  For example, this project
+might involve doing these things:
 
 - Improve docstring/doctest coverage to 100%.
 - Importe all docs into Sphinx.
@@ -302,6 +302,10 @@ following:
 Note that some of these things may require you to contribute some code to the
 IPython project.  So if you are interested, you should also discuss things
 with them as well, and make sure that they are on board with things.
+
+Also note that according to the official GSoC FAQ, pure documentation projects
+are not allowed.  So this project *must* include a significant portion that
+involves coding.
 
 ### Assumptions
 
