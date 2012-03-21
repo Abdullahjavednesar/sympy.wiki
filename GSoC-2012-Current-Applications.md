@@ -9,8 +9,11 @@ Project Proposals:
 **About Me**
 
 Name: Rishav Binayak Das
+
 University: Indian Institute of Technology, New Delhi
+
 Short Bio: I'm a student pursuing a B.Tech. Degree in Computer Science and Engineering. Currently, I'm in my second year. I've coded in multiple platforms as part of academic projects and have prior knowledge of working with the android platform.
+
 How to Contact Me : GMAIL: rishavdas7@gmail.com
 
 **My Coding Skills**
