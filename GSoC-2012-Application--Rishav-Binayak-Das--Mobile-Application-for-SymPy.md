@@ -17,4 +17,4 @@ My project is to create a running application with a beautiful, intuitive User I
 
 At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to design a separate native application to run SymPy on.
 
-My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. Thereafter, I will come up with a User Interface and integrate the two to finish the app.
+My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. This could be done by creating an app wrapper around SymPy live or by running the code locally. Thereafter, I will come up with a intuitive keyboard User Interface and integrate the two to finish the app.
