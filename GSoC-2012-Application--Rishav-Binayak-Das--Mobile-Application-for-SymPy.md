@@ -15,4 +15,6 @@ I've worked with several programming languages such as Python, Java, C and C++ i
 **My Project**
 My project is to create a running application with a beautiful, intuitive User Interface on the Android and the IOS Platforms for SymPy. The reason I chose this idea is because of my prior experience with coding for both the platforms and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period. 
 
-I plan to spend the first few weeks developing the User Interface and then proceed to integrate the SymPy libraries with the Android Platform and then finally integrate these two sub-projects to complete the app.
+At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to design a separate native application to run SymPy on.
+
+My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. Thereafter, I will come up with a User Interface and integrate the two to finish the app.
