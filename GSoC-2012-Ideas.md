@@ -637,7 +637,15 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 * **Status**:  Currently SymPy has the ability to generate Python, C, and Fortran code from SymPy expressions.
 
-* **Idea**:  It would be very interesting to go the other way. Can we parse Python, C, and Fortran code and produce SymPy expressions? This would allow SymPy to easily read in, alter, and write out computational code. This project would enable many other projects in the future. As a first step take a look at the current  [code generation and autowrap functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally this project would create a general framework for parsers and then use this system to implement parsers for a few of the languages listed above. 
+* **Idea**:  It would be very interesting to go the other way. Can we parse
+    Python, C, and Fortran code and produce SymPy expressions? This would
+    allow SymPy to easily read in, alter, and write out computational
+    code. This project would enable many other projects in the future. As a
+    first step take a look at the current
+    [code generation and autowrap functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally
+    this project would create a general framework for parsers and then use
+    this system to implement parsers for a few of the languages listed above.
+    See the other parsing ideas on this page, as well as [[Parsing]].
 
 * **Rating**: 3 (moderate)
 
