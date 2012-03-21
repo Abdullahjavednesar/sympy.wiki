@@ -311,7 +311,7 @@ Shifting of sequence:
 [a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
 
 >>> pprint(a.shiftright(2))
-[0, 0, a[0], a[1], a[2], a[3], a[4], ...]
+[0, ..., a[0], a[1], a[2], a[3], a[4], ...]
 
 >>> pprint(a.shiftright(2).shiftleft(2))
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
@@ -438,30 +438,30 @@ For the nested functions, see
 [Faà di Bruno's Formula](http://en.wikipedia.org/wiki/Faà_di_Bruno's_formula).
 
 
-# Formal Taylor series
+# Formal PowerE series
 
 This is similar to the formal power series, but the coefficients are placed near
 `x**n/n!` terms.
 
 ```python
->>> from sympy.series import TaylorSeries
+>>> from sympy.series import PowerESeries
 
 
 >>> seq = Sequence((1, oo), formula = (k, S(1)/k))
->>> TaylorSeries(x, sequence=seq)
+>>> PowerESeries(x, sequence=seq)
 x + x**2/4 + x**3/18 + x**4/96 + x**5/600 + ...
 ```
 
 
-Let's construct the Taylor series for hyperbolic sin and cosine as examples
+Let's construct the series for hyperbolic sin and cosine as examples
 and look to the operations with them
 
 ```python
->>> tcosh = TaylorSeries(x, periodical=(1, 0))
+>>> tcosh = PowerESeries(x, periodical=(1, 0))
 >>> tcosh
 1 + x**2/2 + x**4/24 + ...
 
->>> tsinh = TaylorSeries(x, periodical=(0, 1))
+>>> tsinh = PowerESeries(x, periodical=(0, 1))
 >>> tsinh
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
@@ -496,7 +496,7 @@ Slow (~ 2 sec):
 ### Negative power
 
 ```python
-    >>> tcos = TaylorSeries(x, periodical=(1, 0, -1, 0))
+    >>> tcos = PowerESeries(x, periodical=(1, 0, -1, 0))
     >>> tcos**(-1)
     1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
 ```
@@ -519,7 +519,7 @@ x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
 
 
 ```python
->>> tsin = TaylorSeries(x, periodical=(0, 1, 0, -1))
+>>> tsin = PowerESeries(x, periodical=(0, 1, 0, -1))
 >>> ns = tsin.compose(tsin)
 >>> ns
 x - x**3/3 + x**5/10 - 8*x**7/315 + ...
@@ -530,8 +530,8 @@ x - x**3/3 + x**5/10 - 8*x**7/315 + ...
 >>> ns[11:13]
 -47*x**11/49896 + 15481*x**13/97297200 + ...
 
->>> tcos = TaylorSeries(x, periodical=(1, 0, -1, 0))
->>> texp = TaylorSeries(x, periodical=(1))
+>>> tcos = PowerESeries(x, periodical=(1, 0, -1, 0))
+>>> texp = PowerESeries(x, periodical=(1))
 
 >>> tcos.compose(tsin)
 1 - x**2/2 + 5*x**4/24 - 37*x**6/720 + ...
@@ -554,7 +554,7 @@ x + x**3/6 + 3*x**5/40 + 5*x**7/112 + 35*x**9/1152
 ```
 
 ```python
->>> t = TaylorSeries(x, periodical=(0, 1, 0, -1))
+>>> t = PowerESeries(x, periodical=(0, 1, 0, -1))
 >>> t.reverse()
 x + x**3/6 + 3*x**5/40 + 5*x**7/112 + ...
 
@@ -573,17 +573,17 @@ x - x**3/6 + x**5/120 - x**7/5040 + ...
 
 
 
-### Converting TaylorSeries to PowerSeries and vice versa.
+### Converting PowerESeries to PowerSeries and vice versa.
 
-Lets define some TaylorSeries:
+Lets define some PowerESeries:
 
 ```python
->>> ts = TaylorSeries(x, periodical=(0, 1))
+>>> ts = PowerESeries(x, periodical=(0, 1))
 >>> ts
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
 >>> type(ts)
-<class 'sympy.series.taylor.TaylorSeries'>
+<class 'sympy.series.power_e.PowerESeries'>
 
 >>> pprint(ts.sequence)
  [0, 1, 0, 1, 0, 1, 0, ...]
