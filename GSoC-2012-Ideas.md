@@ -632,7 +632,14 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
-* **Rating**: 4 (hard)
+
+### Parsing
+
+* **Status**:  Currently SymPy has the ability to generate Python, C, and Fortran code from SymPy expressions.
+
+* **Idea**:  It would be very interesting to go the other way. Can we parse Python, C, and Fortran code and produce SymPy expressions? This would allow SymPy to easily read in, alter, and write out computational code. This project would enable many other projects in the future. As a first step take a look at the current  [code generation and autowrap functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally this project would create a general framework for parsers and then use this system to implement parsers for a few of the languages listed above. 
+
+* **Rating**: 3 (moderate)
 
 ## Potential Mentors
 
