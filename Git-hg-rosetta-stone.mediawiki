@@ -1,4 +1,4 @@
-The sympy git server is at http://git.sympy.org/ . The main Sympy repository may be cloned with "git clone git://git.sympy.org/sympy.git".
+The sympy git server is at http://git.sympy.org/ . The main Sympy repository may be cloned with "git clone git://github.com/sympy/sympy.git".
 
 The first and the most important thing is that you should understand that git is '''different'''. For example it uses staging area (so called index) for iteratively preparing commits. This and other great and unique features of git make it the preference of many developers, so go read its documentation - you would not regret!
 
