@@ -1,17 +1,15 @@
-# UD series roadmap
 
-# Intruduction
 
 ## The main directions of extension
 
 (which we must take into account) widely are:
 
-1. kinds of powers:
+1. kinds of exponents:
 
     * non-zero x0 point (Taylor vs McLaren)
-    * negative powers (Laurent)
+    * negative exponents (Laurent)
     * multivariate
-    * generalized powers (complex exp)
+    * generalized exponents (rational, complex exp)
 
 2. kinds of coefficients:
 
@@ -27,9 +25,9 @@
 
     * common rational power e.g. `sqrt(x)*(1 + x + x**2 + ...)`
     * generalized series (Gruntz) with `... + c*x**p+ ...` where `c`, `p` can be complex and rational.
-    *  generalized series on basis:  `1 + log(x)*x + log(x)**x + ...`
+    * generalized series on basis:  `1 + log(x)*x + log(x)**x + ...`
 
-5. series (asymptotic extension) can have a few variants of expansion for the same function ( and various  interval of convergence)
+5. series (asymptotic extension) can have several variants of expansion for the same function ( and various  interval of convergence)
 
 6. series (as object) vs asymptotic expansion
 
