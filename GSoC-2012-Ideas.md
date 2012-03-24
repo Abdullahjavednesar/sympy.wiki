@@ -660,7 +660,6 @@ your link-id from http://www.google-melange.com.
 * Matthew Rocklin (mrocklin)
 * Roberto Colistete Jr. (rcolistete), about "Mobile app for Android" using Python SL4A
 * Ondrej Certik (certik)
-* Tom Bachmann (ness01)
 * Ronan Lamy (rlamy)
 * Mateusz Paprocki (mattpap)
 * Saptarshi Mandal (saptman)
