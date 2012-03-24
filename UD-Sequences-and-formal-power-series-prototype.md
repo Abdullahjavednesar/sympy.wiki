@@ -415,7 +415,7 @@ For those transformation the helper methods are present:
 >>> a
 x**2*a[2] + x**3*a[3] + x**4*a[4] + x**5*a[5] + ...
 
->>> a.sequence.first_nonzero_n
+>>> a.sequence.order
 2
 ```
 
