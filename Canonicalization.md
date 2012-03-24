@@ -5,6 +5,8 @@ canonicalization.  In other words, the things that are currently done by
 things like Mul.flatten and Add.flatten.  Feel free to edit it with your own
 ideas.
 
+See also [issue 1941](http://code.google.com/p/sympy/issues/detail?id=1941).
+
 ## Objects requiring custom logic
 
 I think it would be helpful to list all the kinds of objects we can think of
