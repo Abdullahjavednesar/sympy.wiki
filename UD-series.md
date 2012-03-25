@@ -11,6 +11,8 @@ Mario Pernici pull request.
 
 * [Sequences and formal power series prototype](UD-Sequences-and-formal-power-series-prototype)
 
+* [Road-map](UD-series-roadmap) future plans.
+
 * (depricated) [User interface](UD-series-user-interface) At this page we will be concentrated to the end-user's aims of series usage.
 
 
