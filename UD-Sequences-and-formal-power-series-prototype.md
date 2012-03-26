@@ -99,7 +99,7 @@ Symbolic (abstract) sequence:
 ```python
 >>> a = Sequence('a')
 >>> a
-a
+{a}
 
 >>> pprint(a)
 [a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
@@ -232,7 +232,7 @@ element-wise multiplication:
 >>> b = Sequence(periodical=(1, 0, 2))
 >>> c = SeqMulEW(a, b)
 >>> c
-SeqMulEW(a, SeqPer([0, oo), (1, 0, 2)))
+SeqMulEW({a}, SeqPer([0, oo), (1, 0, 2)))
 
 >>> pprint(c)
 [a[0], 0, 2*a[2], a[3], 0, 2*a[5], a[6], ...]
@@ -265,7 +265,7 @@ This way is used as the main method for the binary operation '*':
 >>> a, b = abstract_sequences('a,b')
 >>> c = a*b
 >>> c
-a*b
+{a}*{b}
 
 >>> c[0]
 a[0]*b[0]
@@ -283,7 +283,7 @@ the `n` times of Cauchy product by itself.
 ```python
 >>> a = Sequence('a')
 >>> a**3
-a**3
+{a}**3
 
 >>> c = a**10
 
