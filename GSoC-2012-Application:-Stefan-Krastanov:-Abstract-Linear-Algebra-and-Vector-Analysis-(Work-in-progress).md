@@ -1,4 +1,5 @@
 Discussed here https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYah8J
+
 Summarized here https://groups.google.com/d/topic/sympy/3qhNCiojEsw/discussion
 
 # Features
