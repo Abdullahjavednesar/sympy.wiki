@@ -1,6 +1,29 @@
-Discussed here https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYah8J
+# Personal Background and Skills
+My name is Stefan Krastanov and I am currently a MSc Physics student at ENS Lyon, France. I can be found on the mailing list and on the google code page (krastanov.stefan@gmail.com), on GitHub (Krastanov) and occasionally on IRC.
 
-Summarized here https://groups.google.com/d/topic/sympy/3qhNCiojEsw/discussion
+I have a descent knowledge of programing and I am comfortable in a number of high-level languages. Lisp and Python fascinate me most. I believe that I have an in-depth knowledge of the pythonic idioms. I am also able to work idiomatically in C, Fortran and C++.
+
+In the last few years the only serious coding that I have done was in python. With the exception of my past contributions to sympy, it was generally related to laboratory work (data acquisition and processing, preparation of simulations, testing, etc).
+
+I work on a linux workstation, mainly in Vim, and I use Ipython for my python work. For version control of every personal project I use git. I have used this setup for a few years and I am proficient with it.
+
+# The Project
+
+My proposal is to work on a vector analysis framework for SymPy. It evolved from my wish to work on the tensor module (a project mentioned in the ideas page). 
+
+The discussion that led to this choice is on the mailing list:
+  - Discussion https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYah8J
+  - Summary https://groups.google.com/d/topic/sympy/3qhNCiojEsw/discussion
+
+Most of the project will be based on this publication http://groups.csail.mit.edu/mac/users/wisdom/AIM-2005-003.pdf. I am contacting the authors to request the lisp source code.
+
+A detailed list of all the features that I want to implement can be found below, however, in a few words the project is about being able to represent scalar, vector and form fields in coordinate independent way in SymPy. The only way to work on vector analysis currently in sympy is to explicitly work with matrices and it is still quite clumsy.
+
+Moreover, while not absolutely necessary for the creation of an abstract tensor module, it will provide a unifying framework for future work in this direction.
+
+I have the necessary mathematical background for the subject and I would have a great use for a tool that automates most of the task related to vector analysis. Spending the required 40h per week on the project will not be a problem.
+
+# Schedule
 
 # Features
 
