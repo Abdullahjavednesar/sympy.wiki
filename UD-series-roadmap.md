@@ -1,5 +1,13 @@
 # UD - Function expansions and series - roadmap
 
+<p>&nbsp;</p>
+
+**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+
+**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+
+<p>&nbsp;</p>
+
 ## The main directions of extension
 
 (which we must take into account) widely are:
