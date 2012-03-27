@@ -1,4 +1,5 @@
 Discussed here https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYah8J
+Summarized here https://groups.google.com/d/topic/sympy/3qhNCiojEsw/discussion
 
 # Features
 
@@ -59,9 +60,27 @@ print R2.x(point2)
     - zero order form
     - tensor product of higher rank forms
     - wedge product
-      - of one-forms and then of higher rank forms
-    - 
+      - one-forms
+      - higher rank forms (not very trivial if they are not products of one forms)
+  - exterior derivative
+    - closed, exact
+  - over-a-map operations
+    - pullback of a function, vector or form field
+    - pushforward of a vector field
+    - differential of a map
+  - Lie derivatives
+  - interior products
+  - covariant derivatives, Christoffel's symbol
+  - parallel transport, geodesic motion, curvature
+  - connections, torsion
+  - metrics
+  - Hodge star operator
 
 ### Implementation Style:
-Most of the objects will derive from `Symbol` of `Function`. The manifolds and spaces will derive from `Basic` or even `object`. `Mul` and `Add` will be used (no subclassing of Expr) in some way akin to `evaluate=False`. `.flatten` will be used for the scalar part of the expressions because it is the closest thing to a canonicalizer that we have, but the rest will be canonicalized by some global function (`vector_canonicalizer` for example). At the end of the project this will be moved inside `__mul__` and `__add__` (ugly solution but to me it seems that it is the best before having some kind of AST crawlers, this was discussed on the mailing list). The rest is just implementing straightforward mathematical rules.
+Most of the objects will derive from `Symbol` of `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
 
+Contraction of a form and a vector will probably subclass Expr (otherwise Mul will be both scalar product and contraction).
+
+`Mul` and `Add` will be used (no subclassing of Expr for them) in some way akin to `evaluate=False`. `.flatten` will be used for the scalar part of the expressions because it is the closest thing to a canonicalizer that we have, but the rest will be canonicalized by some global function (`vector_canonicalizer` for example). At the end of the project this will be moved inside `__mul__` and `__add__` (ugly solution but to me it seems that it is the best before having some kind of AST crawlers, this was discussed on the mailing list).
+
+The rest is just implementing straightforward mathematical rules. Almost exclusively the "naive" algorithms will be used.
