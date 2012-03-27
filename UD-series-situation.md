@@ -2,9 +2,11 @@
 
 <p>&nbsp;</p>
 
-**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+**Note:** these are just the ideas of one person. It may not necessarily
+  coincide with the ideas of others in the community.
 
-**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+**Note:** For GSoC, it doesn't have to be this way. On the contrary, we
+  welcome the participants to describe their own ideas.
 
 <p>&nbsp;</p>
 
@@ -15,12 +17,12 @@
 - One can use formal power series to prove several relations familiar from analysis in a purely algebraic setting.
 - Some ODE can be solved by consideration of the desired result as formal series. Some recurrence formula for series coefficients can be obtained.
 - limits
-        
+
 ## Asymptotic expansion
 
 - Asymptotic expansions through series is used for approximation of functions. In some cases it is easier to work with truncated series, while processing with original function is difficult or impossible.
 - Some ODE, Integral equations can be solved by consideration of the desired result as asymptotic expansions.
-        
+
 ## Generating function
 
 - Find a closed formula for a sequence given in a recurrence relation.

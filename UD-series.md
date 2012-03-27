@@ -2,14 +2,16 @@
 
 <p>&nbsp;</p>
 
-**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+**Note:** these are just the ideas of one person. It may not necessarily
+  coincide with the ideas of others in the community.
 
-**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+**Note:** For GSoC, it doesn't have to be this way. On the contrary, we
+  welcome the participants to describe their own ideas.
 
 <p>&nbsp;</p>
 
 * [Definitions](UD-series-definitions)
-In order to clarify the discussions about Taylor series and asymptotic expansions, it is necessary to define the relevant concepts as precisely as possible. 
+In order to clarify the discussions about Taylor series and asymptotic expansions, it is necessary to define the relevant concepts as precisely as possible.
 
 * [Current situation and applications](UD-series-situation)
 In this section there is description of application of series, current situation and other issues.
@@ -22,5 +24,3 @@ Mario Pernici pull request.
 * [Road-map](UD-series-roadmap) future plans.
 
 * (depricated) [User interface](UD-series-user-interface) At this page we will be concentrated to the end-user's aims of series usage.
-
-

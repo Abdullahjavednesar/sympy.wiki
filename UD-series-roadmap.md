@@ -2,9 +2,11 @@
 
 <p>&nbsp;</p>
 
-**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+**Note:** these are just the ideas of one person. It may not necessarily
+  coincide with the ideas of others in the community.
 
-**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+**Note:** For GSoC, it doesn't have to be this way. On the contrary, we
+  welcome the participants to describe their own ideas.
 
 <p>&nbsp;</p>
 
@@ -46,10 +48,10 @@
 
 8. tasks
 
-  * calculate series expansion of function 
+  * calculate series expansion of function
      (the same and for the abstract functions)
   * construct generating functions from sequences or known coefficients
-  * construct and operate with series and asymptotic expansions 
+  * construct and operate with series and asymptotic expansions
      (the same and for abstract function and operators)
   * `evalf` (to calculate the series or coefficients)
 

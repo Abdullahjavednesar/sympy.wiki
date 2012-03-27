@@ -4,9 +4,11 @@
 
 <p>&nbsp;</p>
 
-**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+**Note:** these are just the ideas of one person. It may not necessarily
+  coincide with the ideas of others in the community.
 
-**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+**Note:** For GSoC, it doesn't have to be this way. On the contrary, we
+  welcome the participants to describe their own ideas.
 
 <p>&nbsp;</p>
 
@@ -349,7 +351,7 @@ x**9/9
 1 + x**2 + x**4 + x**6 + x**8 + ...
 ```
 
-or shortly implicitly 
+or shortly implicitly
 
 ```python
 >>> a = PowerSeries(x, periodical=(1, 0))
@@ -407,7 +409,7 @@ The exponentiation of the series is more interesting. See
 The main method (that can be used and for other functions) is firstly to align
 and represent the formal power series to the from with non-zero first element.
 
-E.g. 
+E.g.
 
 `x**4/4 + x**6/6 + x**8/8 + ...` ==> `x**4/4 * (1 + 2*x**2/3 + x**8/2 + ...)`
 
@@ -442,7 +444,7 @@ x**4*a[2]**2
 2*a[2]*a[4] + a[3]**2
 ```
 
-For the nested functions, see 
+For the nested functions, see
 [Faà di Bruno's Formula](http://en.wikipedia.org/wiki/Faà_di_Bruno's_formula).
 
 
@@ -630,5 +632,3 @@ See also wikipedia about [Power series in several variables](http://en.wikipedia
 # Critics of the implementation
 
 # Further road map
-
-
