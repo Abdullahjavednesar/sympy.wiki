@@ -12,6 +12,7 @@ I work on a linux workstation, mainly in Vim, and I use Ipython for my python wo
 My proposal is to work on a vector analysis framework for SymPy. It evolved from my wish to work on the tensor module (a project mentioned in the ideas page). 
 
 The discussion that led to this choice is on the mailing list:
+
   - Discussion https://groups.google.com/forum/#!msg/sympy/yLHpxsguI0M/4Ng4VhYYah8J
   - Summary https://groups.google.com/d/topic/sympy/3qhNCiojEsw/discussion
 
