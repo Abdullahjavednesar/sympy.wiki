@@ -169,8 +169,11 @@ The second section contains more detailed projects that can be done.
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
-  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
 
+  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
+    * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
+    * Master Thesis: http://www.mathematik.uni-kassel.de/~debeerst/master/master.pdf
+    * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
