@@ -20,7 +20,7 @@ Most of the project will be based on this publication http://groups.csail.mit.ed
 
 A detailed list of all the features that I want to implement can be found below, however, in a few words the project is about being able to represent scalar, vector and form fields in coordinate independent way in SymPy. The only way to work on vector analysis currently in sympy is to explicitly work with matrices and it is still quite clumsy.
 
-Moreover, while not absolutely necessary for the creation of an abstract tensor module, it will provide a unifying framework for future work in this direction.
+Moreover, while not absolutely necessary for the creation of an abstract tensor module, this project will provide a unifying framework for future work in this direction.
 
 I have the necessary mathematical background for the subject and I would have a great use for a tool that automates most of the task related to vector analysis. Spending the required 40h per week on the project will not be a problem.
 
