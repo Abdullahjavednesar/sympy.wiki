@@ -2,6 +2,14 @@
 
 # UD - Sequences and formal power series - prototype
 
+<p>&nbsp;</p>
+
+**Note:** this is just the ideas of one person. So it may not necessarily be the best way for whole project.
+
+**Note:** And for GSoC, it doesn't have to be that way. Contrariwise, to welcome the participants if they described their own ideas.
+
+<p>&nbsp;</p>
+
 In this page we will introduce the working prototype
 which is in the [sequences](https://github.com/goodok/sympy/tree/sequences)
 branch. Mostly all of the examples are given from the docstrings of the
