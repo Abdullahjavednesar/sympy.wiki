@@ -15,8 +15,12 @@ I've worked with several programming languages such as Python, Java, C and C++ i
 **My Project**
 My project is to create a running application with a beautiful, intuitive User Interface on the Android and the IOS Platforms for SymPy. The reason I chose this idea is because of my prior experience with coding for both the platforms and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period. 
 
-At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to design a separate native application to run SymPy on.
+At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. I plan to use SL4A to create an android app.
 
-My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. This could be done by creating an app wrapper around SymPy live or by running the code locally. Thereafter, I will come up with a intuitive keyboard User Interface and integrate the two to finish the app.
+My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. This could be done by using the scripting layer for android Thereafter, I will come up with a intuitive keyboard User Interface and integrate the two to finish the app.
 
-Update: It seems to make more sense to run SymPy via the SL4A and later use this functionality to create an installable apk which may be installed on Android devices. This is what I'm working on currently - learning to create applications for Android using the SL4A and then I'll try to run SymPy on android.
+It seems to make more sense to run SymPy via the SL4A and later use this functionality to create an installable apk which may be installed on Android devices. This is what I'm working on currently - learning to create applications for Android using the SL4A and then I'll try to run SymPy on android.
+
+In order to meet the patch submission requirement, I've submitted the following pull request: 
+
+https://github.com/sympy/sympy/pull/1154
