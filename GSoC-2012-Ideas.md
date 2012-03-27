@@ -171,9 +171,20 @@ The second section contains more detailed projects that can be done.
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
   * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
-    * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
-    * Master Thesis: http://www.mathematik.uni-kassel.de/~debeerst/master/master.pdf
-    * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
+      * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
+      * Master Thesis: http://www.mathematik.uni-kassel.de/~debeerst/master/master.pdf
+      * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
+
+  * Lie groups and symmetry related:
+      * "Computer Algebra Solving of First Order ODEs Using Symmetry Methods" by
+        E.S. Cheb-Terrab, L.G.S. Duarte and L.A.C.P. da Mota.
+        There is a short (15 pages) and an updated (24 pages) version of this paper.
+      * "Integrating factors for second order ODEs" by E.S. Cheb-Terrab and A.D. Roche
+      * "Symmetries and First Order ODE Patterns" by E.S. Cheb-Terrab and A.D. Roche
+      * "Abel ODEs: Equivalence and Integrable Classes" by E.S. Cheb-Terrab and A.D. Roche
+        Note: Original version (12 pages): July 1999. Revised version (31 pages): January 2000
+      * "First order ODEs, Symmetries and Linear Transformations" by E.S. Cheb-Terrab and T. Kolokolnikov
+
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
