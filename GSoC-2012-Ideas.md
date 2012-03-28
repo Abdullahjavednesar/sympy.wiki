@@ -179,11 +179,15 @@ The second section contains more detailed projects that can be done.
       * "Computer Algebra Solving of First Order ODEs Using Symmetry Methods" by
         E.S. Cheb-Terrab, L.G.S. Duarte and L.A.C.P. da Mota.
         There is a short (15 pages) and an updated (24 pages) version of this paper.
+      * "Computer Algebra Solving of Second Order ODEs Using Symmetry Methods" by 
+        E.S. Cheb-Terrab, L.G.S. Duarte, L.A.C.P. da Mota
       * "Integrating factors for second order ODEs" by E.S. Cheb-Terrab and A.D. Roche
       * "Symmetries and First Order ODE Patterns" by E.S. Cheb-Terrab and A.D. Roche
       * "Abel ODEs: Equivalence and Integrable Classes" by E.S. Cheb-Terrab and A.D. Roche
         Note: Original version (12 pages): July 1999. Revised version (31 pages): January 2000
       * "First order ODEs, Symmetries and Linear Transformations" by E.S. Cheb-Terrab and T. Kolokolnikov
+      * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
+      * And probably some more by these authors ...
 
 
 * Integral equations.  See for example the work started at
