@@ -216,6 +216,12 @@ The second section contains more detailed projects that can be done.
 * improve SymPy's Common Subexpression Elimination (CSE) abilities.
   * Poly factorization http://cseweb.ucsd.edu/~kastner/papers/tcad06-poly_factorization_cse.pdf
 
+* Singular analysis and test continuous.
+  * find singularities of the function and classify them
+  * test the function whether it is continuous and some point or in interval
+
+    Note: Please discuss this idea with us if you are interested, as as it currently presented,
+    it is somewhat vague.
 
 ## Some Detailed Ideas (Projects)
 
