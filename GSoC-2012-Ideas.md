@@ -160,7 +160,7 @@ The second section contains more detailed projects that can be done.
 
 * parametric integrals asymptotic expansion (integral series)
 
-* ordinary differential equations. Currently, SymPy only supports many basic
+* **Ordinary Differential Equations** Currently, SymPy only supports many basic
   types of differential equations, but there are plenty of methods that are
   not implemented. Maybe support for using Lie groups to help solve ODEs.  See
   [the ODE docs](http://docs.sympy.org/modules/solvers/ode.html) and the
