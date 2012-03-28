@@ -32,12 +32,8 @@ I have the necessary mathematical background for the subject and I would have a 
   - manifolds and coordinate systems, scalar functions
 - Week 2 (20th May - 26nd May)
   - vector functions, partial derivatives, directional derivatives, nabla
-- Week 3 (27rd May - 2nd June)
-  - integral curves, one forms
-- Week 4 (3rd June - 9th June)
-  - higher order forms, tensor and wedge products
-- Week 5 (10 June - 16th June)
-  - exterior derivative
+- Week 3-5 (27rd May - 16th June)
+  - integral curves, one forms, higher order forms, tensor and wedge products, exterior derivatives
 - Week 6-10 (17th June - 21st July)
   - over-a-map operations, Lie derivatives, interior products, covariant derivatives, geodesic motion, connections, metrics, Hodge star
 - Week 11 (22nd July - 28th July)
