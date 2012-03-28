@@ -160,17 +160,38 @@ The second section contains more detailed projects that can be done.
 
 * parametric integrals asymptotic expansion (integral series)
 
-* ordinary differential equations. Currently, SymPy only supports many basic
+* **Ordinary Differential Equations.** Currently, SymPy only supports many basic
   types of differential equations, but there are plenty of methods that are
   not implemented. Maybe support for using Lie groups to help solve ODEs.  See
-  [the ODE docs](http://docs.sympy.org/modules/solvers/ode.html) and the
+  [the ODE docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the
   [current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py)
   for information on what methods are currently implemented.  Also, there is
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
-  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
 
+  * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
+      * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
+      * Master Thesis: http://www.mathematik.uni-kassel.de/~debeerst/master/master.pdf
+      * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
+
+  * Lie groups and symmetry related:
+      * "Computer Algebra Solving of First Order ODEs Using Symmetry Methods" by
+        E.S. Cheb-Terrab, L.G.S. Duarte and L.A.C.P. da Mota.
+        There is a short (15 pages) and an updated (24 pages) version of this paper.
+      * "Computer Algebra Solving of Second Order ODEs Using Symmetry Methods" by 
+        E.S. Cheb-Terrab, L.G.S. Duarte, L.A.C.P. da Mota
+      * "Integrating factors for second order ODEs" by E.S. Cheb-Terrab and A.D. Roche
+      * "Symmetries and First Order ODE Patterns" by E.S. Cheb-Terrab and A.D. Roche
+      * "Abel ODEs: Equivalence and Integrable Classes" by E.S. Cheb-Terrab and A.D. Roche
+        Note: Original version (12 pages): July 1999. Revised version (31 pages): January 2000
+      * "First order ODEs, Symmetries and Linear Transformations" by E.S. Cheb-Terrab and T. Kolokolnikov
+      * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
+      * And probably some more by these authors ...
+
+   * Solutions in terms of Series
+      * "An algorithmic approach to exact power series solutions of second order linear homogeneous differential equations with polynomial coefficients" by Onur Kiymaz, Seref Mirasyedioglu
+      * Google for "seriessolve axiom" ...
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
@@ -195,6 +216,11 @@ The second section contains more detailed projects that can be done.
 * improve SymPy's Common Subexpression Elimination (CSE) abilities.
   * Poly factorization http://cseweb.ucsd.edu/~kastner/papers/tcad06-poly_factorization_cse.pdf
 
+* Singular analysis and test continuous.
+  * find singularities of the function and classify them.
+  * test the function whether it is continuous at some point or not. And in the interval.
+    Note: Please discuss this idea with us if you are interested, as as it currently presented,
+    it is somewhat vague.
 
 ## Some Detailed Ideas (Projects)
 
