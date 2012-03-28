@@ -3,7 +3,7 @@
 # Personal Background and Skills
 My name is Stefan Krastanov and I am currently a MSc Physics student at ENS Lyon, France. I can be found on the mailing list and on the google code page (krastanov.stefan@gmail.com), on GitHub (Krastanov) and occasionally on IRC.
 
-I have a descent knowledge of programing and I am comfortable in a number of high-level languages. Lisp and Python fascinate me most. I believe that I have an in-depth knowledge of the pythonic idioms. I am also able to work idiomatically in C, Fortran and C++.
+I have a decent knowledge of programing and I am comfortable in a number of high-level languages. Lisp and Python fascinate me most. I believe that I have an in-depth knowledge of the pythonic idioms. I am also able to work idiomatically in C, Fortran and C++.
 
 In the last few years the only serious coding that I have done was in python. With the exception of my past contributions to sympy, it was generally related to laboratory work (data acquisition and processing, preparation of simulations, testing, etc).
 
@@ -26,7 +26,27 @@ Moreover, while not absolutely necessary for the creation of an abstract tensor 
 
 I have the necessary mathematical background for the subject and I would have a great use for a tool that automates most of the task related to vector analysis. Spending the required 40h per week on the project will not be a problem.
 
-# Schedule
+# Schedule (preliminary)
+
+- Week 1 (13th May - 19th May)
+  - manifolds and coordinate systems, scalar functions
+- Week 2 (20th May - 26nd May)
+  - vector functions, partial derivatives, directional derivatives, nabla
+- Week 3 (27rd May - 2nd June)
+  - integral curves, one forms
+- Week 4 (3rd June - 9th June)
+  - higher order forms, tensor and wedge products
+- Week 5 (10 June - 16th June)
+  - exterior derivative
+- Week 6-10 (17th June - 21st July)
+  - over-a-map operations, Lie derivatives, interior products, covariant derivatives, geodesic motion, connections, metrics, Hodge star
+- Week 11 (22nd July - 28th July)
+  - writing trivial examples (tests already written during development) and notebooks with more involved examples showing real usage
+  - add the already written docstrings to the sphinx documentation
+  - insist on a pull request review and a merge :)
+- Week 12-13 (29th July - 11th august)
+  - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
+  - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners).
 
 # Features
 
