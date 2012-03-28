@@ -189,6 +189,9 @@ The second section contains more detailed projects that can be done.
       * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
       * And probably some more by these authors ...
 
+   * Solutions in terms of Series
+      * "An algorithmic approach to exact power series solutions of second order linear homogeneous differential equations with polynomial coefficients" by Onur Kiymaz, Seref Mirasyedioglu
+      * Google for "seriessolve axiom" ...
 
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
