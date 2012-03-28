@@ -120,7 +120,7 @@ print R2.x(point2)
   - Hodge star operator
 
 ### Implementation Style:
-Most of the objects will derive from `Symbol` of `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
+Most of the objects will derive from `Symbol` or `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
 
 Contraction of a form and a vector will probably subclass Expr (otherwise Mul will be both scalar product and contraction).
 
