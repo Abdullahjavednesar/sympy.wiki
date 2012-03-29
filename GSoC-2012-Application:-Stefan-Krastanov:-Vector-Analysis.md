@@ -87,9 +87,15 @@ print R2.x(point2)
 > rho*sin(theta)
 ```
 
-### List of Features (i.e. rules to implement):
+### List of Features (i.e. rules to implement) and tentative class structure:
   - defining a manifold with arbitrary (in form and number) coordinates systems
+    - `Manifold(Basic)` (it is Basic so it can be used in expressions like tensor products of manifolds)
+    - `CoordinateSystem(Basic)`
+       - a number of common ones already implemented (eg `Cartesian2D` or `Polar`)
+       - having `PointToCoordinates` and `CoordinatesToPoint` methods that are sympy functions
+    - `Point(Symbol)` having a `Manifold` and a `CoordinateSystem` among its `args`
   - scalar fields
+    - `ScalarField` a sympy function(al) that has a point2coordinate function and a coordinate2scalar function among its `args`  
   - vector fields
     - basis fields
     - directional derivatives of scalar fields
@@ -121,6 +127,7 @@ print R2.x(point2)
   - connections, torsion
   - metrics
   - Hodge star operator
+  - Other objects not directly related to vector calculus like Vector, Operator, VectorSpace, BilinearForm, Tensor, etc (*those are not fields, no calculus, just algebra*). Those may be implemented by other gsoc projects (there have been at least two propositions on the mailing list). If not only skeleton implementation of those will be done as discussed on the mailing list. This will permit work on base independent linear algebra (not the same as coordinate independent vector calculus). For example it will permit solving http://scicomp.stackexchange.com/questions/74/symbolic-software-packages-for-matrix-expressions. I add these objects in the notes here so it is clearer what will _not_ be part of the project (for example Gram–Schmidt_process on abstract vectors will not be in the project as it involves linear algebra and not vector calculus). Nonetheless, the basic objects and operations on them will be added to ensure that there will not be future conflicts.
 
 ### Implementation Style:
 Most of the objects will derive from `Symbol` or `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
