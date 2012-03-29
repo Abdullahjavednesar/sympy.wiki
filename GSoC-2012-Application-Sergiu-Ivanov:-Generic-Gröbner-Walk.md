@@ -8,6 +8,8 @@ Name: Sergiu Ivanov
 
 Enrollment: University of the Academy of Science of Moldova, http://www.edu.asm.md/en (partly in Romanian)
 
+Melange link_id: `unlimitedscolobb`
+
 Contacts: E-mail: `unlimitedscolobb` _at_ `gmail` _dot_ `com` or `sivanov` _at_ `math` _dot_ `md`, IRC: `scolobb`, GitHub username: `scolobb`.
 
 ## Background
