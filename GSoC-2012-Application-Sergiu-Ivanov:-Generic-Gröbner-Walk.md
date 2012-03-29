@@ -1,5 +1,3 @@
-# DUMMY
-
 # About Me
 
 ## Basic Information
