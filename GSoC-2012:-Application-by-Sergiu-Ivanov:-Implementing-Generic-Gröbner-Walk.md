@@ -1,1 +1,0 @@
-This will shortly contain the draft of my proposal.
