@@ -460,9 +460,9 @@ pp. 724--738. ta.twi.tudelft.nl/wst/users/aardal/mor\_corr.pdf
 [9] G. Czichowski, M. Thiede. Gröbner Bases, Standard Forms of
 Differential Equations and Symmetry Computation, Seminar Sophus Lie
 Darmstadt-Erlangen-Greifswald-Leipzig, 1992.
-www.heldermann-verlag.de/jlt/jlt02/CZICHLAT\_vol2.PDF
+www.heldermann-verlag.de/jlt/jlt02/CZICHLAT_vol2.PDF
 
 [10] 4ti2--A software package for algebraic, geometric and combinatorial problems on linear spaces. http://4ti2.de/
 
 [11] Groebner Fans - Sage Reference Manual
-v4.8. http://www.sagemath.org/doc/reference/sage/rings/polynomial/groebner\_fan.html
+v4.8. http://www.sagemath.org/doc/reference/sage/rings/polynomial/groebner_fan.html
