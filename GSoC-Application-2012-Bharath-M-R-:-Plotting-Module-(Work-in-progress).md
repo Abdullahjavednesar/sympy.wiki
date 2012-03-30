@@ -26,8 +26,9 @@ I will also implement a plotting module based on SVGFig and integrate it with li
 Schedule
 ---------
 **Community Bonding Period**
+
 * Explore the current source code and make a major contribution.
-* I would also try to fix the problems in Krastanov's pull request().
+* I would also try to fix the problems in Krastanov's pull request.
 * Read through Jeff Tupper's MSc thesis which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
