@@ -126,7 +126,9 @@ I am mostly a self taught coder. Though I use python regularly, my code is not a
 References
 -----------
 [1] Reliable Two-Dimensional Graphing Methods for Mathematical Formulae with Two Free Variables, Jeff Tupper, SIGGRAPH 2001
+
 [2] Adaptive polygonal approximation of parametric curves, Luiz Henrique de Figueiredo.
+
 [3] https://github.com/sympy/sympy/pull/673
 
 
