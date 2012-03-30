@@ -64,8 +64,8 @@ plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
 
 Support exponential plotting.
 ```python
->>> plot_implicit([-1,1],[-2,2],'x**(1/3'))
->>>plot_implicit([-1,1],[-2,2],'x**x')
+>>> plot_implicit([-1,1],[-2,2],'x**(1/3)')
+>>> plot_implicit([-1,1],[-2,2],'x**(2/5)')
 ```
 
 **Week 8**
