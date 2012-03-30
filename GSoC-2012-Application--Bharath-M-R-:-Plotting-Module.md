@@ -21,7 +21,7 @@ A plotting module is an essential part of any CAS. It helps to visualize functio
 
 The implementation of the plotting module will be largely based on the publication [1]. 
 
-I will also implement a plotting module based on [svgfig](http://code.google.com/p/svgfig/) and integrate it with [SymPy Live](live.sympy.org). This will allow us to plot functions on [SymPy Live](live.sympy.org). I will also be implementing a basic implementation of adaptive sampling based on [2].
+I will also implement a plotting backend for [svgfig](http://code.google.com/p/svgfig/) and integrate it with [SymPy Live](live.sympy.org). This will allow us to plot functions on [SymPy Live](live.sympy.org). I will also be implementing a basic implementation of adaptive sampling based on [2].
 
 Schedule
 ---------
@@ -55,7 +55,7 @@ Add functionality for domain tracking. Integrate it to the plotting module.
 Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for binary operators like min, max.
 #####Functionality
 ```python
->>> plot_implicit([-3.14,3.14],[-3.14,3.14],'min(cosx + sin y) > min (sinx + cosy)')
+>>> plot_implicit([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y, sin x + cos y) > Max()')
 >>> plot_implicit([-1,1],[-5,5],'y > 1/x')
 ```
 **Week 6**
@@ -69,7 +69,7 @@ Add branch cut tracking and improve the plotting module as given in Algorithm 3.
 
 Support exponential plotting.
 ```python
->>> plot_implicit([-1,1],[-2,2],'x**(1/3)')
+>>> plot_implicit([-1,1],[-2,2],'x**(1/4)')
 >>> plot_implicit([-1,1],[-2,2],'x**(2/5)')
 ```
 
