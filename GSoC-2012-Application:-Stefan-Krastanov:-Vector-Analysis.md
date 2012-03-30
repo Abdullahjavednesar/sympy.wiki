@@ -59,12 +59,11 @@ I have the necessary mathematical background for the subject and I would have a 
   - add the already written docstrings to the sphinx documentation
 - Week 12-13 (29th July - 11th august) (it is not listed in Features bellow as it is mainly research)
   - Not all of these will get to a useful state:
-
-    - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
-    - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners). It would be especially interesting to have assumption on those operators (unitary, orthogonal, symmetric, etc). 
-    - Check how plausible it is to use this module for infinite dimensional vector spaces.
-    - Simplification of nested nablas?
-    - The project is related to implementing abstract linear algebra (a project in which other students have interest). Check how well the two work together.
+     - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
+     - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners). It would be especially interesting to have assumption on those operators (unitary, orthogonal, symmetric, etc). 
+     - Check how plausible it is to use this module for infinite dimensional vector spaces.
+     - Simplification of nested nablas?
+     - The project is related to implementing abstract linear algebra (a project in which other students have interest). Check how well the two work together.
 
 # Features
 
