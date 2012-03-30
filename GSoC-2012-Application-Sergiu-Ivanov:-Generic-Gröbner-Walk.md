@@ -397,15 +397,14 @@ scale:
 * _July 2 - July 8_: measure the performance of my implementation of
   the Gröbner walk; carry out the optimisations (expected to be small);
 
-* _July 9 - July 15_: start merging the changes upstream; start
-  working on the documentation;
+* _July 9 - July 15_: produce the documentation;
 
 * _July 16 - July 22_: compare the times of directly computing a
   Gröbner basis with respect to the target monomial ordering and
   computing the Gröbner basis with respect to a different monomial
   ordering and then walking to the target monomial ordering; work on the heuristics of choosing between the two;
 
-* _July 23 - July 29_: continue merging the changes upstream; look for
+* _July 23 - July 29_: look for
   possibilities of extending the applications of Gröbner bases in
   SymPy;
 
@@ -417,6 +416,8 @@ scale:
 
 * _August 13 - August 19_: sort out the remaining issues; continue
   extending the applications of Gröbner bases in SymPy.
+
+Note that, while I do not explicitly remark this in the timeline, I expect to be pushing the changes upstream as soon as I have bits of functionality which I am confident in.  This will hopefully keep the burden of reviewing the changes low.
 
 After the end of GSoC-2012, I plan to finalise those of the actions listed
 in the third phase of the implementations which will not fit into the
