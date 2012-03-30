@@ -30,7 +30,7 @@ My semester exams end on May 4th. I plan to work according to this schedule thou
 **Community Bonding Period**
 
 * Explore the current code base for plotting. 
-* Try to fix the problems in Krastanov's pull request.
+* Try to fix the problems in Stefan Krastanov's pull request [3].
 * Read through Jeff Tupper's MSc thesis which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
