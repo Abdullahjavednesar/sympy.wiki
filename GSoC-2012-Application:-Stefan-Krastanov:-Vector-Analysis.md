@@ -49,7 +49,7 @@ I have the necessary mathematical background for the subject and I would have a 
 
 # Features
 
-An example with scalar fields over a trivial manifold:
+### An example with scalar fields over a trivial manifold:
 ```
 # There is some implicit manifold behind all this.
 # In the final code this will be explicit.
@@ -129,6 +129,43 @@ print R2.x(point2)
   - metrics
   - Hodge star operator
   - Other objects not directly related to vector calculus like Vector, Operator, VectorSpace, BilinearForm, Tensor, etc (*those are not fields, no calculus, just algebra*). Those may be implemented by other gsoc projects (there have been at least two propositions on the mailing list). If not, only skeleton implementation of those will be done, as discussed on the mailing list. This will permit work on base-independent linear algebra (not the same as coordinate-independent vector calculus). For example it will permit solving http://scicomp.stackexchange.com/questions/74/symbolic-software-packages-for-matrix-expressions. I add these objects in the notes here so it is clearer what will _not_ be part of the project (for example Gram–Schmidt_process on abstract vectors will not be in the project as it involves linear algebra and not vector calculus). Nonetheless, the basic objects and operations on them will be added to ensure that there will not be future conflicts.
+
+### More examples
+The examples are not written in OOP style in order to
+have the sequence of operations clearly shown.
+
+Transformations of coordinates.
+```
+# define coordinate systems
+R2 = RectangularCoordinateSystem(dim=2)
+P2 = PolarCoordinateSystem(dim=2)
+
+# or calculate it directly
+jacobian_matrix(R2, P2) # returns a function that takes two symbols (eg. rho and theta) and returns the matrix
+
+# get an explicit expression of x and y in terms of rho and theta
+x_and_y_in_terms_of_rho_and_theta = R2.to_coords(P2.to_point(Matrix([rho, theta])))
+```
+
+Get the differential equation in rectangular
+coordinates for the integral curve of a vector
+field defined in polar coordinates.
+```
+R2 = RectangularCoordinateSystem(dim=2)
+P2 = PolarCoordinateSystem(dim=2)
+A = VectorField(name='A', coord_system=P2, components=[sympy_function_of_rho_and_theta_returning_component_1,
+                                                       sympy_function_of_rho_and_theta_returning_component_2
+                                                       ])
+eq = integral_curve_equation(field=A, coord=R2, vars=[x,y])
+```
+
+Other example use cases without code:
+
+  - calculate the exterior derivative of div(A)dVolume and show that it is A*n*dSurface
+  - given a path and a vector, calculate the vector obtained by parallel transport of the original vector over the path
+  - given a velocity vector and a starting point get the geodesic path
+  - from a vector basis get a dual form basis and vice-versa
+  - given a metric construct metric-dual vector/form basis to a given form/vector basis 
 
 ### Implementation Style:
 Most of the objects will derive from `Symbol` or `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
