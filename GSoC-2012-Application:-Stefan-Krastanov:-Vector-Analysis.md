@@ -1,6 +1,7 @@
 # GSoC 2012 Application: Stefan Krastanov: Vector Analysis
 
 # Personal Background and Skills
+
 My name is Stefan Krastanov and I am currently a MSc Physics student at ENS Lyon, France. I can be found on the mailing list and on the google code page (krastanov.stefan@gmail.com), on GitHub (Krastanov) and occasionally on IRC.
 
 I have a decent knowledge of programing and I am comfortable in a number of high-level languages. Lisp and Python fascinate me most. I believe that I have an in-depth knowledge of the pythonic idioms. I am also able to work idiomatically in C, Fortran and C++.
@@ -8,6 +9,15 @@ I have a decent knowledge of programing and I am comfortable in a number of high
 In the last few years the only serious coding that I have done was in python. With the exception of my past contributions to sympy, it was generally related to laboratory work (data acquisition and processing, preparation of simulations, testing, etc).
 
 I work on a linux workstation, mainly in Vim, and I use Ipython for my python work. For version control of every personal project I use git. I have used this setup for a few years and I am proficient with it.
+
+# Past contributions to SymPy
+  - *Declined* My first pull request was awful as usual for first time contributors and did not get merged. It was about fixing problems with the printing in the quantum module: https://github.com/sympy/sympy/pull/186
+  - *Merged* I had problems with the old plotting module. The version of pyglet that was part of sympy was buggy. I removed it and fixed the code so the local version is imported: https://github.com/sympy/sympy/pull/406
+  - *Merged* I have implemented a small module for Gaussian optics in Sympy: https://github.com/sympy/sympy/pull/617
+  - *WIP* I have implemented symbolic nsolve expressions: https://github.com/sympy/sympy/pull/968
+  - *WIP* I have created completely new plotting module for sympy that can plot many expressions and types of plots that the old module was incapable of: https://github.com/sympy/sympy/pull/673
+  - Minor bug fixes: There are some other minor PR that can be seen here: https://github.com/sympy/sympy/pulls/Krastanov
+  - I have helped a bit with GCI, sympy-bot and sympy-live.
 
 # The Project
 
@@ -134,7 +144,7 @@ print R2.x(point2)
 The examples are not written in OOP style in order to
 have the sequence of operations clearly shown.
 
-Transformations of coordinates.
+Transformations of coordinates:
 ```
 # define coordinate systems
 R2 = RectangularCoordinateSystem(dim=2)
@@ -149,7 +159,7 @@ x_and_y_in_terms_of_rho_and_theta = R2.to_coords(P2.to_point(Matrix([rho, theta]
 
 Get the differential equation in rectangular
 coordinates for the integral curve of a vector
-field defined in polar coordinates.
+field defined in polar coordinates:
 ```
 R2 = RectangularCoordinateSystem(dim=2)
 P2 = PolarCoordinateSystem(dim=2)
@@ -159,13 +169,14 @@ A = VectorField(name='A', coord_system=P2, components=[sympy_function_of_rho_and
 eq = integral_curve_equation(field=A, coord=R2, vars=[x,y])
 ```
 
-Other example use cases without code:
+Other examples without code snippets:
 
   - calculate the exterior derivative of div(A)dVolume and show that it is A*n*dSurface
   - given a path and a vector, calculate the vector obtained by parallel transport of the original vector over the path
   - given a velocity vector and a starting point get the geodesic path
   - from a vector basis get a dual form basis and vice-versa
   - given a metric construct metric-dual vector/form basis to a given form/vector basis 
+  - calculate hodge duals of forms
 
 ### Implementation Style:
 Most of the objects will derive from `Symbol` or `Function`. The manifolds and spaces will derive from `Basic` or even `object`. Something should be done for vector valued functions. The derivatives, integrals, wedge products, etc. will have unevaluated representation, subclassing the appropriate operators in sympy (usually `Expr`).
