@@ -34,15 +34,19 @@ I illustrate these steps for a set of five types of definite integral:
 1. Integrals of trigonometric functions from 0 to 2π:
 I = integral((trigonometric function),(symbol,0,2pi)
 The obvious way to turn this into a contour integral is to choose the unit circle as
-the contour, in other words to write z = exp(iθ), and integrate with respect to θ. On the unit circle, both cos θ and sin θ can be written as simple algebraic functions of z: cos θ =(1/2)(z + 1/z) sinθ =(1/2i)(z − 1/z) and dθ=dz/iz and making this replacement turns the trigonometric function into an algebraic function of z whose poles can be easily found.
+the contour, in other words to write z = exp(iθ), and integrate with respect to θ. On the unit circle, both cos θ and sin θ can be written as simple algebraic functions of
+ z: cos θ =(1/2)(z + 1/z) sinθ =(1/2i)(z − 1/z) and dθ=dz/iz 
+and making this replacement turns the trigonometric function into an algebraic function of z whose poles can be easily found.
 
 2. Indefinite integrals
 I= integral(f(x),(x,-00,00)) and for even function I= integral(f(x),(x,0,00))
-It can be found quite easily, by inventing a closed contour in the complex plane which includes the required integral. The simplest choice is to close the contour by a very large semi-circle in the upper half-plane. Suppose we use the symbol “R” for the radius. The entire contour integral comprises the integral along the real axis from −R to +R together with the integral along the semicircular arc. In the limit as R→∞the contribution from the straight line part approaches the required integral I, while the curved section may in some cases vanish in the limit.
+It can be found quite easily, by inventing a closed contour in the complex plane which includes the required integral. The simplest choice is to close the contour by a very large semi-circle in the upper half-plane. Suppose we use the symbol “R” for the radius. The entire contour integral comprises the integral along the real axis from −R to +R together with the integral along the semicircular arc. In the limit as R→∞ the contribution from the straight line part approaches the required integral I, while the curved section may in some cases vanish in the limit.
 
 3. I = integral((trigonometric function /Polynomial function),(x,-00,00))
 In this case have to take special care over the choice of the complex function, in
-other words the continuation of the trigonometric function away from the real axis. The three functions cos z , (eiz) and (e−iz) all have the same real parts on the real axis, but are different elsewhere. In particular, when z = iR and R →∞ the first and last become infinite, while the second tends to zero. Consequently the methods described for Type 2 integrals will work only if we adopt the second continuation.
+other words the continuation of the trigonometric function away from the real axis. 
+The three functions cos z , exp(iz) and exp(−iz) all have the same real parts on the real axis, but are different elsewhere. In particular, when z = iR and R →∞ the first and last become infinite, while the second tends to zero. 
+Consequently the methods described for Type 2 integrals will work only if we adopt the second continuation.
 Jordan’s Lemma makes contour integration a useful method for a large class of integrals and it is very important case in this condition.
 
 4. Last type of integral will be those involving branch cuts. Far from being a
@@ -98,6 +102,7 @@ This is a rough schedule, it may be possible that some more ideas area added or 
 
 As stated above I will be in touch with my mentor on daily basis via mails, skype, irc.
 
-# **Reference:**
+ **Reference:**
 [1] Complex Variables and Applications 7ed_J.W. Brown, R.V. Churchill (McGraw-Hill 2004 467s)
+
 [2] Ahlfors Lars. Complex Analysis
