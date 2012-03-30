@@ -32,17 +32,22 @@ Many kinds of (real) definite integrals can be found using the results for conto
 I illustrate these steps for a set of five types of definite integral:
 
 1. Integrals of trigonometric functions from 0 to 2π:
+
 I = integral((trigonometric function),(symbol,0,2pi)
+
 The obvious way to turn this into a contour integral is to choose the unit circle as
 the contour, in other words to write z = exp(iθ), and integrate with respect to θ. On the unit circle, both cos θ and sin θ can be written as simple algebraic functions of
  z: cos θ =(1/2)(z + 1/z) sinθ =(1/2i)(z − 1/z) and dθ=dz/iz 
 and making this replacement turns the trigonometric function into an algebraic function of z whose poles can be easily found.
 
 2. Indefinite integrals
+
 I= integral(f(x),(x,-00,00)) and for even function I= integral(f(x),(x,0,00))
+
 It can be found quite easily, by inventing a closed contour in the complex plane which includes the required integral. The simplest choice is to close the contour by a very large semi-circle in the upper half-plane. Suppose we use the symbol “R” for the radius. The entire contour integral comprises the integral along the real axis from −R to +R together with the integral along the semicircular arc. In the limit as R→∞ the contribution from the straight line part approaches the required integral I, while the curved section may in some cases vanish in the limit.
 
 3. I = integral((trigonometric function /Polynomial function),(x,-00,00))
+
 In this case have to take special care over the choice of the complex function, in
 other words the continuation of the trigonometric function away from the real axis. 
 The three functions cos z , exp(iz) and exp(−iz) all have the same real parts on the real axis, but are different elsewhere. In particular, when z = iR and R →∞ the first and last become infinite, while the second tends to zero. 
@@ -51,12 +56,15 @@ Jordan’s Lemma makes contour integration a useful method for a large class of 
 
 4. Last type of integral will be those involving branch cuts. Far from being a
 problem, these can actually make some kinds of definite integral possible because we can make use of the discontinuity across the cut to construct the required integral.
+
 Example: 	 I=integral ((1+x**n),(x,-00,00))
+
 
 
 With the discussion in group and my experience with the topic I have break the project in chunks ,which we have to look one by one , which will add efficiency and take make Definite Integration more wide.
 
 1. Modify solve() function ,as it is inefficient in finding general solution of periodic functions. It works very well for polynomial functions indeed.
+
 
 2. Modify residue() function , as it was discussed on developers list it is very buggy .
 Issue 2555 is  related to this.
