@@ -9,3 +9,4 @@ Project Proposals:
 * [[GSoC-2012-Application:-Stefan-Krastanov:-Vector-Analysis]]
 
 * [GSOC-2012-Application ---Arpit Goyal ---Definite integration using residues](https://github.com/sympy/sympy/wiki/Arpit-Goyal-:-Definite-integration-using-residue)
+* [[GSoC-2012-Application--Bharath-M-R-:-Plotting-Module]] 
