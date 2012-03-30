@@ -21,7 +21,7 @@ A plotting module is an essential part of any CAS. It helps to visualize functio
 
 The implementation of the plotting module will be largely based on the publication [1]. 
 
-I will also implement a plotting module based on SVGFig and integrate it with live.sympy.org. This will allow us to plot functions on live.sympy.org. I will also be implementing a basic implementation of adaptive sampling based on [2].
+I will also implement a plotting module based on [svgfig](http://code.google.com/p/svgfig/) and integrate it with [SymPy Live](live.sympy.org). This will allow us to plot functions on [SymPy Live](live.sympy.org). I will also be implementing a basic implementation of adaptive sampling based on [2].
 
 Schedule
 ---------
@@ -62,7 +62,7 @@ Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add conti
 
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
 ```python
->>> plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
+>>> plot_implicit([-1,8],[-2,7],'Floor(x) < Floor(y)')
 ```
 
 **Week 7**
@@ -128,7 +128,6 @@ References
 [1] Reliable Two-Dimensional Graphing Methods for Mathematical Formulae with Two Free Variables, Jeff Tupper, SIGGRAPH 2001
 [2] Adaptive polygonal approximation of parametric curves, Luiz Henrique de Figueiredo.
 [3] https://github.com/sympy/sympy/pull/673
-
 
 
 
