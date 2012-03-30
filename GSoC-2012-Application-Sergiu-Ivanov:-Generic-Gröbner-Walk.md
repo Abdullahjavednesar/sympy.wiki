@@ -247,22 +247,22 @@ I will now provide a more detailed overview of the planned
 implementation, which is strongly based on the algorithm shown in [5]
 on pages 11-12.
 
-I will start by defining the function `nextPoint()` which corresponds
+I will start by defining the function `next_point()` which corresponds
 to `Compute_last_w` (this correspondence will be remarked in the
 docstrings for ease of maintenance).  I will construct all vectors in
 `V` and choose the minimal one according to the `FacetPreorder`
 generated from the target `GroupMonomialOrdering`.
 
-I will then define the function `lowerTerms()` which will return the
+I will then define the function `lower_terms()` which will return the
 list `S_g`.  Further, I will define the function `autoreduce()` which
 will reduce the given list of polynomials with respect to each other.
 This functionality is present in `sympy/polys/groebnertools.py`, in
 the function `buchberger()`, but is not factored out into a separate
 function.  I plan to take the functionality from there.
 
-The method `walk()` of `GroebnerBasis` will invoke `nextPoint()` and
+The method `walk()` of `GroebnerBasis` will invoke `next_point()` and
 then compute the generators of `in_w(G)`, making use of
-`lowerTerms()`.  It will then compute a new `GroebnerBasis` (by
+`lower_terms()`.  It will then compute a new `GroebnerBasis` (by
 creating a new instance of this class) of `in_w(G)` with respect to
 the target monomial ordering.  `walk()` will then construct `H'`,
 autoreduce it and restart from step (ii).
