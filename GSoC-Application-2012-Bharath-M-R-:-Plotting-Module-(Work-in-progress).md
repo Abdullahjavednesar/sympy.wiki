@@ -83,21 +83,22 @@ I will be extending the BaseSeries class of [3] and writing a seperate plot func
 ####Interval Arithmetic
  I will be extending the mpi class of mpmath for implementing domain and continuity tracking. Each function operating on the interval should update these boolean values.
 #####Domain Tracking
-We will have two boolean values `<<c,d>>` for each interval.
-* <c,d> = <T,T> if the evaluation is well defined throughout the interval.
-* <c,d> = <F,F> if the evaluation is not defined anywhere inside the interval.
-* <c,d> = <T,F> if the evaluation may or may not be defined in the interval.
+We will have two boolean values `<c,d>` for each interval which determines whether interval is completely defined.
+
+* `<c,d> = <T,T>` if the evaluation is well defined throughout the interval.
+* `<c,d> = <F,F>` if the evaluation is not defined anywhere inside the interval.
+* `<c,d> = <T,F>` if the evaluation may or may not be defined in the interval.
 
 #####Continuity Tracking
-We will have two boolean values <e,f> for each interval .
-1) <e,f> = <T,T> if the evaluation is continuous throughout the interval.
-2) <c,d> = <F,F> if the evaluation is not continuous anywhere inside the interval.
-3) <c,d> = <T,F> if the evaluation may or may not be continuous in the interval.
+We will have two boolean values `<e,f>` for each interval .
+1) `<e,f> = <T,T>` if the evaluation is continuous throughout the interval.
+2) `<c,d> = <F,F>` if the evaluation is not continuous anywhere inside the interval.
+3) `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
 
-SVGFig Backend
-THe SVGFig backend will be similar to [3] backend for matplotlib. The backend will follow the same class structure. As Google App Engine supports numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered as an div element.
+####SVGFig Backend
+The SVGFig backend will be similar to [3] backend for matplotlib. The backend will follow the same class structure. As Google App Engine supports numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
 
-Adaptive Sampling. 
+####Adaptive Sampling. 
 Adaptive Sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying the plot function of [3] to integrate the changes.
 
 
