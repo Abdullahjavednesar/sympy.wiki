@@ -36,26 +36,34 @@ Moreover, while not absolutely necessary for the creation of an abstract tensor 
 
 I have the necessary mathematical background for the subject and I would have a great use for a tool that automates most of the task related to vector analysis. Spending the required 40h per week on the project will not be a problem.
 
-# Schedule (preliminary)
+# Schedule (preliminary) (each bullet point is roughly a pull request)
 
 - Week 1 (13th May - 19th May)
   - manifolds and coordinate systems, scalar functions
 - Week 2 (20th May - 26nd May)
   - vector functions, partial derivatives, directional derivatives, nabla
 - Week 3-5 (27rd May - 16th June)
-  - integral curves, one forms, higher order forms, tensor and wedge products, exterior derivatives
-- Week 6-10 (17th June - 21st July)
-  - over-a-map operations, Lie derivatives, interior products, covariant derivatives, geodesic motion, connections, metrics, Hodge star
+  - integral curves
+  - one forms, higher order forms, tensor and wedge products
+  - exterior derivatives
+- Week 6-10 (17th June - 21st July) (13 July is the midterm evaluation)
+  - over-a-map operations
+  - Lie derivatives
+  - interior products
+  - **Midterm Evaluation**
+  - covariant derivatives, geodesic motion, connections
+  - metrics
+  - Hodge star
 - Week 11 (22nd July - 28th July)
   - writing trivial examples (tests already written during development) and notebooks with more involved examples showing real usage
   - add the already written docstrings to the sphinx documentation
-  - insist on a pull request review and a merge :)
 - Week 12-13 (29th July - 11th august) (it is not listed in Features bellow as it is mainly research)
-  - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
-  - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners). It would be especially interesting to have assumption on those operators (unitary, orthogonal, symmetric, etc). 
-  - Check how plausible it is to use this module for infinite dimensional vector spaces.
-  - Simplification of nested nablas?
-  - The project is related to implementing abstract linear algebra (a project in which other students have interest). Check how well the two work together.
+  - Not all of these will get to a useful state:
+    - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
+    - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners). It would be especially interesting to have assumption on those operators (unitary, orthogonal, symmetric, etc). 
+    - Check how plausible it is to use this module for infinite dimensional vector spaces.
+    - Simplification of nested nablas?
+    - The project is related to implementing abstract linear algebra (a project in which other students have interest). Check how well the two work together.
 
 # Features
 
