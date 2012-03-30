@@ -7,3 +7,4 @@ Project Proposals:
 * [[GSoC-2012-Application--Rishav-Binayak-Das--Mobile-Application-for-SymPy]]
 * [GSOC 2012 Application - Cylindrical Algebraic Decompostion](https://github.com/sympy/sympy/wiki/GSOC-2012-Application----Cylindrical-Algebraic-Decomposition)
 * [[GSoC-2012-Application:-Stefan-Krastanov:-Vector-Analysis]]
+*[Gsoc 2012 application ---Arpit Goyal ---Definite integration using residues](https://github.com/sympy/sympy/wiki/Arpit-Goyal-:-Definite-integration-using-residue)
