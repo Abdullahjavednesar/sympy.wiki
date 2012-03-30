@@ -24,7 +24,7 @@ About my computer programming Experience: I have once made a Web-Based applicati
 
 
 **Introduction to the group**
-***
+
 
 
 My introduction to the list is [here](https://groups.google.com/forum/?hl=en&fromgroups#!topic/sympy/8t8wmFRfA5I).
