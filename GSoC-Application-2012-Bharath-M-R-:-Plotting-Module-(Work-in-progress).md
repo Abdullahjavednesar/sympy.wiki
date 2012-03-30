@@ -61,7 +61,9 @@ Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add conti
 **Week 6**
 
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
-plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
+```python
+>>> plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
+```
 
 **Week 7**
 
