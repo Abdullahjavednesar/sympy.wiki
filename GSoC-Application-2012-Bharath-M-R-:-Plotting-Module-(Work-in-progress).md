@@ -17,7 +17,7 @@ I work on a Linux Mint Debian Edition machine and I am a ardent user of Vim. I s
 
 Project Synopsis.
 ----------------
-A plotting module is an essential part of any mathematical analysis tool. It helps to visualize functions and understand the intricacies which might not be possible with analytic results. SymPy already has an plotting module for plotting explicit functions. I would like to implement the plotting module for implicit funtions. The project will aim at implementing an extension to the existing plotting module which will be able to graph implicit functions and region plots.An interval arithmetic library for Numpy will also be implemented. 
+A plotting module is an essential part of any CAS. It helps to visualize functions and understand the intricacies which might not be possible with analytic results. SymPy already has an plotting module for plotting explicit functions. I would like to implement the plotting module for implicit funtions. The project will aim at implementing an extension to the existing plotting module which will be able to graph implicit functions and region plots.An interval arithmetic library for Numpy will also be implemented. 
 
 The implementation of the plotting module will be largely based on the publication [1]. 
 
@@ -25,10 +25,12 @@ I will also implement a plotting module based on SVGFig and integrate it with li
 
 Schedule
 ---------
+My semester exams end on May 4th. I plan to work according to this schedule though there might be some uncertainties.
+
 **Community Bonding Period**
 
-* Explore the current source code and make a major contribution.
-* I would also try to fix the problems in Krastanov's pull request.
+* Explore the current code base for plotting. 
+* Try to fix the problems in Krastanov's pull request.
 * Read through Jeff Tupper's MSc thesis which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
