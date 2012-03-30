@@ -112,6 +112,12 @@ The SVGFig backend will be similar to [3] backend for Matplotlib. The backend wi
 ####Adaptive Sampling. 
 Adaptive Sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying the plot function of [3] to integrate the changes.
 
+Logistics / Disclaimers
+------------------------
+I have no plans for summer and hence I can dedicate 40 hours a week till July 31st. My next semester starts on August 1st. I have only 2 courses in the next semester and hence I think I will be still able to work 40 hrs a week. 
+
+I am mostly a self taught coder. Though I use python regularly, my code is not always pythonic. Through this project, I would like to improve my knowledge of coding styles and practices. This will also be first big project in python, and I would be requiring some help in structuring my code. I think I will have a lot to learn from code reviews. 
+
 
 
 
