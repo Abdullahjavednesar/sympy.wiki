@@ -55,7 +55,7 @@ Add functionality for domain tracking. Integrate it to the plotting module.
 Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for binary operators like min, max.
 #####Functionality
 ```python
->>> plot_implicit([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y, sin x + cos y) > Max()')
+>>> plot_implicit([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y), sin(x) + cos(y)) > 0)
 >>> plot_implicit([-1,1],[-5,5],'y > 1/x')
 ```
 **Week 6**
