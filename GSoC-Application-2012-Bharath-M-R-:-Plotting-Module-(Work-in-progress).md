@@ -31,6 +31,7 @@ Schedule
 * Read through Jeff Tupper's MSc thesis which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
+
 Implement the basic plotting as mentioned in Procedure 1 in [1] with mpmath interval arithmetic. Modify experimental_lambdify to parse implicit functions.
 #####Functionality:
 ```python
@@ -38,6 +39,7 @@ Implement the basic plotting as mentioned in Procedure 1 in [1] with mpmath inte
 >>> plot_implicit([-1,1],[0,20],'y > x**2 - 1')
 ```
 **Week 3**
+
 Extend the mpmath library to implement functions which are not implemented in the main mpmath library line abs, Floor, acos etc. Try to get it merged into mpmath.
 Add functionality for domain tracking. Integrate it to the plotting module.
 #####Functionality provided
@@ -45,7 +47,8 @@ Add functionality for domain tracking. Integrate it to the plotting module.
 >>> plot_implicit([-1,1],[[-5,5],'y < sqrt(x)')
 >>> plot_implicit([-2,2],[-2,2],'abs(x) + abs(y) < 1')
 ```
-**Week 4 - 5 **
+**Week 4 - 5**
+
 Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for binary operators like min, max.
 #####Functionality
 ```python
@@ -57,6 +60,7 @@ Add branch cut tracking and improve the plotting module as given in Algorithm 3.
 plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
 
 **Week 7**
+
 Support exponential plotting.
 ```python
 >>> plot_implicit([-1,1],[-2,2],'x**(1/3'))
@@ -68,12 +72,15 @@ Support exponential plotting.
 Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy.
  
 **Week 9-10**
+
 Write an interval arithmetic module similar to the mpmath module. Extend the plotting module to use Numpy for evaluating functions. The plotting module swill be supporting both Numpy and mpmath.
 
 **Week 11** 
+
 Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. Add docstrings to Sphinx documentation. Get the code reviewed.
 
 **Week 12 -13**
+
 Work on the backend for SVGFig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
 
 Implementation details.
