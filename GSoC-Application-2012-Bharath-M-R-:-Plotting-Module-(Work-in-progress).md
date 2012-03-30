@@ -1,8 +1,11 @@
 Personal Details 
 ----------------
 **Name** : Bharath M R
+
 **Email**: catchmrbharath@gmail.com
+
 **IRC**: catchmrbharath on freenode
+
 **Github**: catchmrbharath
 
 Background and Skills
@@ -53,29 +56,39 @@ Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add conti
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
 plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
 
-Week 7
+**Week 7**
 Support exponential plotting.
+```python
 >>> plot_implicit([-1,1],[-2,2],'x**(1/3'))
 >>>plot_implicit([-1,1],[-2,2],'x**x')
-Week 8 
-Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy. 
-Week 9-10
+```
+
+**Week 8**
+ 
+Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy.
+ 
+**Week 9-10**
 Write an interval arithmetic module similar to the mpmath module. Extend the plotting module to use Numpy for evaluating functions. The plotting module swill be supporting both Numpy and mpmath.
-Week 11 
-Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy Cookbooks. Add docstrings to Sphinx documentation. Get the code reviewed.
-Week 12 -13
+
+**Week 11** 
+Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. Add docstrings to Sphinx documentation. Get the code reviewed.
+
+**Week 12 -13**
 Work on the backend for SVGFig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
 
 Implementation details.
+-----------------------
 I will be extending the BaseSeries class of [3] and writing a seperate plot function for implicit functions. I will be using/modifying experimental_lambdify of [3] for parsing my expressions and evaluating the expressions. 
-Interval Arithmetic : I will be extending the mpi class of mpmath for implementing domain and continuity tracking. Each function operating on the interval should update these boolean values.
-Domain Tracking:
-We will have two boolean values <c,d> for each interval.
-1) <c,d> = <T,T> if the evaluation is well defined throughout the interval.
-2) <c,d> = <F,F> if the evaluation is not defined anywhere inside the interval.
-3) <c,d> = <T,F> if the evaluation may or may not be defined in the interval.
-Continuity Tracking
 
+####Interval Arithmetic
+ I will be extending the mpi class of mpmath for implementing domain and continuity tracking. Each function operating on the interval should update these boolean values.
+#####Domain Tracking
+We will have two boolean values `<<c,d>>` for each interval.
+* <c,d> = <T,T> if the evaluation is well defined throughout the interval.
+* <c,d> = <F,F> if the evaluation is not defined anywhere inside the interval.
+* <c,d> = <T,F> if the evaluation may or may not be defined in the interval.
+
+#####Continuity Tracking
 We will have two boolean values <e,f> for each interval .
 1) <e,f> = <T,T> if the evaluation is continuous throughout the interval.
 2) <c,d> = <F,F> if the evaluation is not continuous anywhere inside the interval.
