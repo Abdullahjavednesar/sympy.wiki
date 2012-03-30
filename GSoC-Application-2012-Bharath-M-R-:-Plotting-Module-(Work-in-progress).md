@@ -87,7 +87,7 @@ Write a tutorial on how to use the implicit plotting module. This will be simila
 
 **Week 12 -13**
 
-Work on the backend for SVGFig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
+Work on the backend for svgfig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
 
 Implementation details.
 -----------------------
@@ -111,8 +111,8 @@ We will have two boolean values `<e,f>` for each interval .
 
 The interval Arithmetic module similar to the mpmath module will be implemented for Numpy evaluation.
 
-####SVGFig Backend
-The SVGFig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
+####svgfig Backend
+The svgfig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
 
 ####Adaptive Sampling. 
 Adaptive Sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying the plot function of [3] to integrate the changes.
