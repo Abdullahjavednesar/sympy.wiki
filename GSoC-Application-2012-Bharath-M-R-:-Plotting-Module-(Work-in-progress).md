@@ -56,6 +56,7 @@ Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add conti
 >>> plot_implicit([-1,1],[-5,5],'y > 1/x')
 ```
 **Week 6**
+
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
 plot_implicit([-1,8],[-2,7],'step(x) < step(y)')
 
@@ -68,7 +69,7 @@ Support exponential plotting.
 ```
 
 **Week 8**
- 
+
 Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy.
  
 **Week 9-10**
@@ -85,10 +86,11 @@ Work on the backend for SVGFig. Integrate it with live.sympy.org. Add an adaptiv
 
 Implementation details.
 -----------------------
-I will be extending the BaseSeries class of [3] and writing a seperate plot function for implicit functions. I will be using/modifying experimental_lambdify of [3] for parsing my expressions and evaluating the expressions. 
+I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. I will be using/modifying experimental_lambdify of [3] for parsing my expressions and evaluating the expressions. 
 
 ####Interval Arithmetic
  I will be extending the mpi class of mpmath for implementing domain and continuity tracking. Each function operating on the interval should update these boolean values.
+
 #####Domain Tracking
 We will have two boolean values `<c,d>` for each interval which determines whether interval is completely defined.
 
@@ -98,12 +100,14 @@ We will have two boolean values `<c,d>` for each interval which determines wheth
 
 #####Continuity Tracking
 We will have two boolean values `<e,f>` for each interval .
-1) `<e,f> = <T,T>` if the evaluation is continuous throughout the interval.
-2) `<c,d> = <F,F>` if the evaluation is not continuous anywhere inside the interval.
-3) `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
+* `<e,f> = <T,T>` if the evaluation is continuous throughout the interval.
+* `<c,d> = <F,F>` if the evaluation is not continuous anywhere inside the interval.
+* `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
+
+The interval Arithmetic module similar to the mpmath module will be implemented for Numpy evaluation.
 
 ####SVGFig Backend
-The SVGFig backend will be similar to [3] backend for matplotlib. The backend will follow the same class structure. As Google App Engine supports numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
+The SVGFig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
 
 ####Adaptive Sampling. 
 Adaptive Sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying the plot function of [3] to integrate the changes.
