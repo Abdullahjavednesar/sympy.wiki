@@ -57,36 +57,52 @@ and making this replacement turns the trigonometric function into an algebraic f
 
 *	Indefinite integrals
 
-I= integral(f(x),(x,-00,00)) and for even function I= integral(f(x),(x,0,00))
+I= integral(f(x),(x,-oo,oo)) and for even function I= integral(f(x),(x,0,oo))
 
 It can be found quite easily, by inventing a closed contour in the complex plane which includes the required integral. The simplest choice is to close the contour by a very large semi-circle in the upper half-plane. Suppose we use the symbol “R” for the radius. The entire contour integral comprises the integral along the real axis from −R to +R together with the integral along the semicircular arc. In the limit as R→∞the contribution from the straight line part approaches the required integral I, while the curved section may in some cases vanish in the limit.
 
-*	I = integral((trigonometric function /Polynomial function),(x,-00,00))
+*	I = integral((trigonometric function /Polynomial function),(x,-oo,oo))
 
 In this case have to take special care over the choice of the complex function, in
-other words the continuation of the trigonometric function away from the real axis. The three functions cos z , (eiz) and (e−iz) all have the same real parts on the real axis, but are different elsewhere. In particular, when z = iR and R →∞ the first and last become infinite, while the second tends to zero. Consequently the methods described for Type 2 integrals will work only if we adopt the second continuation.
+other words the continuation of the trigonometric function away from the real axis. The three functions cos z , e(iz) and e(−iz) all have the same real parts on the real axis, but are different elsewhere. In particular, when z = iR and R →∞ the first and last become infinite, while the second tends to zero. Consequently the methods described for Type 2 integrals will work only if we adopt the second continuation.
 
 Jordan’s Lemma makes contour integration a useful method for a large class of integrals and it is very important case in this condition.
 
 * 	Last type of integral will be those involving branch cuts. Far from being a
 problem, these can actually make some kinds of definite integral possible because we can make use of the discontinuity across the cut to construct the required integral.
 
-Example: 	 I=integral ((1+x**n),(x,-00,00))
+Example: 	 I=integral ((1+x**n),(x,-oo,oo))
 
 
 With the discussion in group and my experience with the topic I have break the project in chunks ,which we have to look one by one , which will add efficiency and take make Definite Integration more wide.
 
-1.	Modify solve() function ,as it is inefficient in finding general solution of periodic functions. It works very well for polynomial functions indeed.
+1.	Modify solve() function ,as it is inefficient in finding general solution of periodic functions. It works very well for polynomial functions indeed. 
+ * At present solve function is not giving the general solutions for periodic functions and for the integration i need to know all possible poles .so what i suggest is to work on the periodicity of the function as if i know the periodicity then it's trivial to get a general solutions.
 
-2.	Modify residue() function , as it was discussed on developers list it is very buggy .
+
+
+2.	Modify residue() function , as it was discussed on developers list it is very buggy . 
 Issue 2555 is  related to this.
+ *  Residue function at present is showing an error because of wrong series expansion , so my main aim would be to make sure that series expansion is right .
+3.	Given a concrete integral, transforming it into one in the complex plane ,so that we can use integration theorems.
 
-3.	Check the convergence of Integrand as it is very important step in calculating integrals using residues.
 
-4.	Given a concrete integral, transforming it into one in the complex plane ,so that we can use integration theorems.
+
+4.	Check the convergence of Integrand as it is very important step in calculating integrals using residues.
+
+    For this i have thought to check for different type of integrands possible:
+
+  *  f(x)= p(x)/q(x)  , check deg(q(x)) - deg(p(x))>=2 then we are confirm of the convergence of this function.
+
+  *   G(x)=f(x)(sin(ax) or cos(ax) ) , then for convergence we just need to make sure f(x)= p(x)/q(x) deg(q(x)) -                   deg(p(x))>=1 by Jordan's lemma convergence condition is satisfied.
+
+  *   General function other then this we need to find the maximum value of numerator and minimum value of the denominator , if it converges to zero then our function converges.
+
 
 5.	Categorizing the function into the category stated above.
+ * For this i just need to know what type of integrand i am dealing with. I have already stated the what type integrand of integrand i will be looking for. 
 6.	Choosing the contour with the position of the pole, For example, if you end up with a contour around the unit circle, and one of your poles is a*I, then answer will depend on |a| (whether it is < or > than 1).
+
 
 
 I have no significant plans for the summer, so GSOC will be my first priority. I will be in touch with my mentor on a regular basis.
@@ -143,5 +159,4 @@ As stated above I will be in touch with my mentor on daily basis via mails, skyp
 [2] Ahlfors Lars. Complex Analysis
 
 ***
-
 
