@@ -75,7 +75,7 @@ Extend the plotting module and the interval arithmetic class to use Numpy for ev
 
 **Week 10** 
 
-Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. It will be a showcase of all the things you can do with the plotting module. Add docstrings to Sphinx documentation. Make an atomic pull request
+Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. It will be a showcase of all the things you can do with the plotting module. Add docstrings to Sphinx documentation. Make an atomic pull request.
 
 **Week 11 -12**
 
@@ -101,7 +101,7 @@ If we have `<T,F>`, then the block has to be subdivided and probed.
 The recursion goes on till we reach to a block size of 1 pixel.
 
 ####Subpixel Computation.
-The general Pixel refining algorithm recursively checks whether an expression is valid  only up to a pixel level ie the maximum resolution of checking is the pixel. Sometimes we will have situations where it cannot be decided whether a particular pixel has to be included or not. Subpixel Computation probes into regions inside the pixel and decides whether the pixel has to be included.
+The general Pixel refining algorithm recursively checks whether an expression is valid  only up to a pixel level ie. the maximum resolution of checking is the pixel. Sometimes we will have situations where it cannot be decided whether a particular pixel has to be included or not. Subpixel Computation probes into regions inside the pixel and decides whether the pixel has to be included.
  
 
 ####Interval Arithmetic
