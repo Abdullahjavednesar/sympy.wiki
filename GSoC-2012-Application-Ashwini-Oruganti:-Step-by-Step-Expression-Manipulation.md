@@ -59,17 +59,17 @@ I'm dividing the complete framework into 2 parts:
 
 Here's a short description of how I plan to implement each of these:  
 
-1. We can design a data structure (say, DS1) that has two components:  
+1. We can design a data structure (say, OperationInfo) that has two components:  
    * a list of ways in which the operation under  can be performed, and   
    * the algorithm to compute a step in each of the ways listed (e.g., in case of differentiation, this will contain (or link to) the implementation of product rule, quotient rule, fdiff(), etc.)  
-2. The UI can implemented in the form of a few methods and a data structure (DS2) that contains (or links to) the printing mechanism for a given operation's step.  
+2. The UI can implemented in the form of a few methods and a data structure (GenerateStep) that contains (or links to) the printing mechanism for a given operation's step.  
 
 The design can work in the following manner:  
 
 1. Once an operation is performed, the UI asks the user if he wants the step-wise solution to be printed. If yes, go to Step 2, else exit the UI.  
-2. Determine the operation that is to be performed and map this through a method to the list in the DS1 that contains the possible ways to solve it. Return this list to the UI.  
-3. Ask the user which way he wants to follow to generate the step-wise solution. Store this in DS2.   
-4. DS2 uses this information and sends it to DS1 to generate each step (We can design another DS3 here that stores a step - for its usability) and send the step stored in DS3 to a printing mechanism. Return control to the UI.   
+2. Determine the operation that is to be performed and map this through a method to the list in the OperationInfo that contains the possible ways to solve it. Return this list to the UI.  
+3. Ask the user which way he wants to follow to generate the step-wise solution. Store this in GenerateStep.   
+4. GenerateStep uses this information and sends it to OperationInfo to generate each step (We can design another StoreStep here that stores a step - for its usability) and send the step stored in GenerateStep to a printing mechanism (PrintStep). Return control to the UI.   
 5. Ask the user if he wants to do any further operations on the current step. If yes, branch off, perform the necessary actions on the step, and return control to UI.  
 6. Ask the user if he wants to generate the next step. If yes, repeat Steps 4 and 5. If no, exit.  
 
