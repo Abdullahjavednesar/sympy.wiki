@@ -91,7 +91,7 @@ Start implementing. Design the data structures used to store the list of ways in
 
 #####June 11 - June 23 :
 
-Implement, code, get it reviewed by the mentor. Push. (For differentiation)
+Finish implementation, code, get it reviewed. (For differentiation)
 
 #####June 24 - June 30 :
 
