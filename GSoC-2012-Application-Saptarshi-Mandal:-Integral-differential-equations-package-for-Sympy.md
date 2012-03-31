@@ -31,20 +31,26 @@ If one of the limits of the integral is variable, then the equation is called a 
 2) The following techniques for solving integral differential equations:
    a) Approximate solution: Gives an approximate solution to an integral equation. We plugin the starting solution into the integral term and solve. This solution is then used for the next iteration.    It is expected that the integral equation is given in an explicit form, with the RHS having func. This approach works only for second kind integral equations
    
-   b) Adomian decomposition: The user needs to specify the number of terms upto which the series needs to be calculated. The non integral terms are isolated and these are then assigned to \[U_0(x) \]. The rest of the terms are calculated using the recursive relation \[U_n(x) = \int_0^x (K(x,t)*U_(n-1)(t) \mathrm{d}t \] where K(x,t) is a known function within the integral term. K is also known as the kernel of the equation .
+   b) Adomian decomposition: The user needs to specify the number of terms upto which the series needs to be calculated. The non integral terms are isolated and these are then assigned to \[U_0(x) \]. The rest of the terms are calculated using the recursive relation \[U_n(x) = \int_0^x (K(x,t)*U_{n-1}(t) \mathrm{d}t \] where K(x,t) is a known function within the integral term. K is also known as the kernel of the equation .
 
    c) Laplace method: This approach works for Volterra equations of the first and second kind whose Kernel satisfies a certain form. Specifically, the Kernel is a function of the difference of the arguments and has the form
+
       \[ \int_x^a \lambda K(x-t) \phi(t) \mathrm{d}t = f(x) + \phi(x) \]
+
 This approach works for both the first and the second kind.
 
    d) For solving certain Volterra equations, we can reduce them to ODEs by continuously differentiating them. If the ODE formed is a linear ODE, it can be easily solved to generate the solution we need. This usually only works if the kernel of the integral equation can be expressed in the form:
-      \[ 1-K(p) = \frac^{Q(p)}_{R(p)} \]
+      \[ 1-K(p) = Q(p)/R(p) \]
 where Q(p) and R(p) are polys of degree n.
 
-   e) Solution as a power series:  Consider the Fredholm equation 
+   e) Solution as a power series:  Consider the Fredholm equation: 
+ 
        \[ \int_b^a \lambda K(x,t) \phi(t) \mathrm{d}t = f(x) + \phi(x) \]
+
       The solution we seek is of the form
+
        \[ y(x) = f(x) + \sum_{n=1}^{\infty}\lambda^{n}\phi_{n}(x) \]
+
 We can apply the method of successive approximation as well for Fredholm equations.
 
    f) Reduction: It is possible to reduce equations of the second kind to that of the first in two possible ways. This is covered in [2]
