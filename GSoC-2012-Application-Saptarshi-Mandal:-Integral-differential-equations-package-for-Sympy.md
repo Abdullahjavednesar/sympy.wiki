@@ -93,4 +93,7 @@ The following weeks:
 
 ## Sources
 [1] Integral Equations and their Applications, M. Rahman
+
 [2] Handbook of Integral Equations, Andrei D. Polyanin and Alexander V. Manzhirov
+
+[3] https://github.com/sympy/sympy/pull/104/files
