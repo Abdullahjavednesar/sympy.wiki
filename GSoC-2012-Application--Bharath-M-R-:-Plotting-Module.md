@@ -47,22 +47,22 @@ Extend the mpmath library to implement functions which are not implemented in th
 Add functionality for domain tracking. Integrate it to the plotting module.
 #####Functionality provided
 ```python
->>> plot([y < sqrt(x), (x, -2 , 2), (y, 
->>> plot([-2,2],[-2,2],'abs(x) + abs(y) < 1')
+>>> plot(y < x**0.5, (x, -2 , 2), (y, -2, -2)) 
+>>> plot('abs(x) + abs(y) < 1', (x, -1, 1), (y, -1, 1))
 ```
 **Week 4 - 5**
 
 Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for operators like Min, Max.
 #####Functionality
 ```python
->>> plot([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y), sin(x) + cos(y)) > 0)
->>> plot([-1,1],[-5,5],'y > 1/x')
+>>> plot(Min(cos(x) + sin(y), sin(x) + cos(y)) < 0, (x, -3.14, 3.14), (y, -2, -2))
+>>> plot(y > 1/x, (x, -2, -2), (y, -5, 5))
 ```
 **Week 6**
 
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
 ```python
->>> plot([-1,8],[-2,7],'Floor(x) < Floor(y)')
+>>> plot(Floor(x) < Floor(y), (x, -3, 8), (y, -1, 5))
 ```
 
 **Week 7**
@@ -71,7 +71,7 @@ Write tests and documentation for the plotting module. Clean up the module based
  
 **Week 8-9**
 
-Write an interval arithmetic module similar to the mpmath module. Extend the plotting module to use Numpy for evaluating functions. The plotting module swill be supporting both Numpy and mpmath.
+Write an interval arithmetic module similar to the mpmath module. Extend the plotting module to use Numpy for evaluating functions. The plotting module will be supporting both Numpy and mpmath.
 
 **Week 10** 
 
@@ -79,7 +79,7 @@ Write a tutorial on how to use the implicit plotting module. This will be simila
 
 **Week 11 -12**
 
-Work on the backend for svgfig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
+Work on the back end for svgfig. Integrate it with live.sympy.org. Add an adaptive sampling method for Stefan Krastanov's plotting module based on [2].
 
 **Week 13**
 Add an adaptive sampling method for Krastanov's plotting module based on [2].
