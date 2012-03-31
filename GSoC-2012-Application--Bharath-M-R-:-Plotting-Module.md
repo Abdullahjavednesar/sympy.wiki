@@ -90,9 +90,11 @@ I will be extending the BaseSeries class of [3] and writing a separate plot func
 
 #### Overview of the plotting framework.
 We recursively subdivide the plotting region into smaller blocks and verify whether the expression is valid in the block. This will result in 3 results.
+
 * `<T,T>` if the expression is valid throughout the block.
 * `<F,F>` if the expression is not valid anywhere in the block.
 * `<T,F>` if the expression may or may not be valid in the block.
+
 If we have a `<T,T>`, then that block can be colored.
 If we have `<F,F>`, the block can be colored white.
 If we have `<T,F>`, then the block has to be subdivided and probed.
