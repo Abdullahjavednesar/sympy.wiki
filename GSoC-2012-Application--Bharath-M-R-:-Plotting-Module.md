@@ -38,8 +38,8 @@ My semester exams end on May 4th. I plan to work according to this schedule thou
 Implement the basic plotting as mentioned in Procedure 1 in [1] with mpmath interval arithmetic. Modify experimental_lambdify to parse implicit functions.
 #####Functionality:
 ```python
->>> plot_implicit([-1,1],[-3,3],'y < x + 1/3')
->>> plot_implicit([-1,1],[0,20],'y > x**2 - 1')
+>>> plot(y < x + 1/3,(x, -1, 1),(y, -3, 3))
+>>> plot([y < x**2 -1,(x, -2, 2),(y, -5 , 5))
 ```
 **Week 3**
 
@@ -47,22 +47,22 @@ Extend the mpmath library to implement functions which are not implemented in th
 Add functionality for domain tracking. Integrate it to the plotting module.
 #####Functionality provided
 ```python
->>> plot_implicit([-1,1],[[-5,5],'y < sqrt(x)')
->>> plot_implicit([-2,2],[-2,2],'abs(x) + abs(y) < 1')
+>>> plot([y < sqrt(x), (x, -2 , 2), (y, 
+>>> plot([-2,2],[-2,2],'abs(x) + abs(y) < 1')
 ```
 **Week 4 - 5**
 
-Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for binary operators like min, max.
+Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add continuity tracking and Interval Sets to interval arithmetic for the functions that SymPy will support. Add support for operators like Min, Max.
 #####Functionality
 ```python
->>> plot_implicit([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y), sin(x) + cos(y)) > 0)
->>> plot_implicit([-1,1],[-5,5],'y > 1/x')
+>>> plot([-3.14,3.14],[-3.14,3.14],'Min(Cos(x) + sin(y), sin(x) + cos(y)) > 0)
+>>> plot([-1,1],[-5,5],'y > 1/x')
 ```
 **Week 6**
 
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
 ```python
->>> plot_implicit([-1,8],[-2,7],'Floor(x) < Floor(y)')
+>>> plot([-1,8],[-2,7],'Floor(x) < Floor(y)')
 ```
 
 **Week 7**
