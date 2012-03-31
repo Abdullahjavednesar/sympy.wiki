@@ -45,6 +45,10 @@ The important thing is to enable easy addition of new rules to the framework for
 
 As this is a framework I have to start building from scratch, much of my time will be spent in fixing bugs. As I work and play more with the SymPy code, I will also be coming across a few SymPy features that do not act in the way I need them to or show unexpected behavior, and so I will be dedicating time fixing them and making them work. I will also be adding tests and documentation along the way as I proceed with my project.
 
+##Deliverables
+
+By the end of this project, I plan on getting a Step-by-Step Expression Manipulation framework designed and functioning. Since it is a heuristic, I will try to add this features to as many operations as possible, and make it flexible enough for future additions and modifications.
+
 ##Framework Design
 
 Please note that this is the initial design I am working on to implement the framework. It will be modified and changed as and when the need arises.
