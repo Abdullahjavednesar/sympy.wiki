@@ -1,19 +1,19 @@
 #GSoC 2012 Application: Ashwini Oruganti
 
-Title: SymPy: Step-by-step Expression Manipulation
+**Title:** SymPy: Step-by-step Expression Manipulation
  
-Student: Ashwini Oruganti 
+**Student:** Ashwini Oruganti 
 
-Abstract: My proposal concerns with adding a heuristic support for Step-by-Step Expression Manipulation in SymPy, a computer algebra system written and executed in Python. I plan to design and implement a framework for the system, such that the UI and the manipulations are fairly isolated and adding and removing rules from the system is simple, which will help apply the step-by-step manipulation support to more features of SymPy.
+**Abstract:** My proposal concerns with adding a heuristic support for Step-by-Step Expression Manipulation in SymPy, a computer algebra system written and executed in Python. I plan to design and implement a framework for the system, such that the UI and the manipulations are fairly isolated and adding and removing rules from the system is simple, which will help apply the step-by-step manipulation support to more features of SymPy.
 
 
 ##Name and Contact Info
-Ashwini Oruganti  
-Email: ashwini.oruganti@gmail.com  
-IRC: ashfall on freenode  
-Github username: ashfall  
-University: Manipal Institute of Technology, Manipal (India)  
-Course: Bachelor of Engineering (Computer Science and Engineering)  
+**Name:** Ashwini Oruganti  
+**Email:** ashwini.oruganti@gmail.com  
+**IRC:** ashfall on freenode  
+**Github username:** ashfall  
+**University:** Manipal Institute of Technology, Manipal (India)  
+**Course:** Bachelor of Engineering (Computer Science and Engineering)  
 
 ##Synopsis
 
@@ -56,19 +56,71 @@ I'm dividing the complete framework into 2 parts:
 Here's a short description of how I plan to implement each of these:  
 
 1. We can design a data structure (say, DS1) that has two components:  
-•	  a list of ways in which the operation under  can be performed, and   
-•	   the algorithm to compute a step in each of the ways listed (e.g., in case of differentiation, this will contain (or link to) the implementation of product rule, quotient rule, fdiff(), etc.)  
+   * a list of ways in which the operation under  can be performed, and   
+   * the algorithm to compute a step in each of the ways listed (e.g., in case of differentiation, this will contain (or link to) the implementation of product rule, quotient rule, fdiff(), etc.)  
 2. The UI can implemented in the form of a few methods and a data structure (DS2) that contains (or links to) the printing mechanism for a given operation's step.  
 
 The design can work in the following manner:  
-1.	Once an operation is performed, the UI asks the user if he wants the step-wise solution to be printed. If yes, go to Step 2, else exit the UI.  
-2.	Determine the operation that is to be performed and map this through a method to the list in the DS1 that contains the possible ways to solve it. Return this list to the UI.  
-3.	Ask the user which way he wants to follow to generate the step-wise solution. Store this in DS2.   
-4.	DS2 uses this information and sends it to DS1 to generate each step (We can design another DS3 here that stores a step - for its usability) and send the step stored in DS3 to a printing mechanism. Return control to the UI.   
-5.	Ask the user if he wants to do operation on the current step. If yes, branch off, perform the necessary actions on the step, and return control to UI.  
-6.	Ask the user if he wants to generate the next step. If yes, repeat Steps 4 and 5. If no, exit.  
+
+1. Once an operation is performed, the UI asks the user if he wants the step-wise solution to be printed. If yes, go to Step 2, else exit the UI.  
+2. Determine the operation that is to be performed and map this through a method to the list in the DS1 that contains the possible ways to solve it. Return this list to the UI.  
+3. Ask the user which way he wants to follow to generate the step-wise solution. Store this in DS2.   
+4. DS2 uses this information and sends it to DS1 to generate each step (We can design another DS3 here that stores a step - for its usability) and send the step stored in DS3 to a printing mechanism. Return control to the UI.   
+5. Ask the user if he wants to do any further operations on the current step. If yes, branch off, perform the necessary actions on the step, and return control to UI.  
+6. Ask the user if he wants to generate the next step. If yes, repeat Steps 4 and 5. If no, exit.  
 
 ##Timeline
+
+My End-Semester Examinations end on May 26 and I'll be travelling back home till May 28. Hence, I'm planning the work starting from May 29. Although I won't be able to work much till my classes end, throughout the project, I will be fully dedicated to the same and will be working 40 hours a week.
+
+I will be starting out by making this heuristic work for differentiation, and at the same time, make the framework general enough to add new rules.
+
+Below is a tentative schedule for the implementation of my project, though I stress on the "tentative" bit as I will be adjusting the same as per the demands of the modules during the coding phase.
+
+#####May 29 - June 3 :
+
+Explore and understand how WolframAlpha deals with step-wise manipulations. Look through TI 89'Symbolic Math Guide'[9], and discuss some design and implementation specific details with the mentor.
+
+#####June 4 - June 10 :
+
+Start implementing. Design the data structures used to store the list of ways in which an operation can be performed and work on the algorithm to compute steps in each of the listed ways. (for differentiation)
+
+#####June 11 - June 23 :
+
+Implement, code, get it reviewed by the mentor. Push. (For differentiation)
+
+#####June 24 - June 30 :
+
+Work on the UI design. Discuss with mentor.
+
+#####July 1 - July 9:
+
+Implement and code the main UI. Test and debug.
+
+#####July 13:
+
+**Midterm Evaluation**
+
+#####July 14 - July 21:
+
+Work on the printing mechanism. Discuss and implement code.
+
+#####July 22 - July 30:
+
+Link all the modules. Test and debug.
+
+#####July 31 - August 10:
+
+Test and debug. Generalize the code, add new rules, improve documentation.
+
+#####August 11 - August 19:
+
+Fix any remaining issues. Extend this functionality to more operations.
+
+I hope to continue working with SymPy after the Google Summer of Code 2012 program, and keep contributing and improving its features.
+
+I will be documenting and pushing the code upstream as I write it, regularly.
+
 
 ##Biographical Information  
 
@@ -86,7 +138,7 @@ My previous open source contributions include a few bugs and patches in Evolutio
 A program written in C++ that takes in a Sudoku puzzle as input from the user and prints its solution as the output.
 
 ##SymPy Contribution and Patch Requirement
-I tweaked examples/beginner to add description and improve code readability (Pull request 1165 [5]). Along the way, I found a bug in the way pprint behaves for Pow[6]. This led to some discussions[7] and now I am working on refactoring pprint_Pow[8].
+I tweaked examples/beginner to add description and improve code readability (Pull request 1165 [5]). Along the way, I found a bug in the way pprint behaves for Pow[6]. This led to some discussions[7] and I refactored _print_Pow (Pull request 1189 [8]) to add a helper function that takes in separated base and exponent arguments.
 
 ##References
 
@@ -96,5 +148,6 @@ I tweaked examples/beginner to add description and improve code readability (Pul
 [4] https://bugs.kde.org/show_bug.cgi?id=294051  
 [5] https://github.com/sympy/sympy/pull/1165  
 [6] http://code.google.com/p/sympy/issues/detail?id=3186  
-[7]https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
-[8]  https://github.com/ashfall/sympy/compare/Fix_pprint_for_Pow  
+[7] https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
+[8] https://github.com/sympy/sympy/pull/1189
+[9] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html
