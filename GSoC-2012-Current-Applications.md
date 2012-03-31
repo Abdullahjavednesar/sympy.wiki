@@ -4,6 +4,19 @@ List your GSoC2012 Project Proposal wiki page here.
 
 Project Proposals:
 
+
 * [[GSoC-2012-Application--Rishav-Binayak-Das--Mobile-Application-for-SymPy]]
 * [GSOC 2012 Application - Cylindrical Algebraic Decompostion](https://github.com/sympy/sympy/wiki/GSOC-2012-Application----Cylindrical-Algebraic-Decomposition)
 * [[GSoC-2012-Application:-Stefan-Krastanov:-Vector-Analysis]]
+
+* [GSOC-2012-Application ---Arpit Goyal ---Definite integration using residues](https://github.com/sympy/sympy/wiki/Arpit-Goyal-:-Definite-integration-using-residue)
+* [[GSoC-2012-Application--Bharath-M-R-:-Plotting-Module]] 
+
+* [GSoC 2012 Application Aleksandar Makelov: Group theory](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory)
+
+* [GSoC 2012 Application --- Ashwini Oruganti : Step-by-Step Expression Manipulation](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Ashwini-Oruganti%3A-Step-by-Step-Expression-Manipulation)
+
+* [GSoC 2012 Application --- Michael Mayorov : Improvement and bug fixing work for SymPy Bot](https://github.com/sympy/sympy/wiki/GSoC-2012:-Improvement-and-bug-fixing-work-for-SymPy-Bot)
+
+
+* [GSoC 2012 Application --- Tarun Gaba : improving Differential Equations(Ordinary and Partial) and Integrals](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Tarun-Gaba-Differential-Equations-(Ordinary-and-Partial))

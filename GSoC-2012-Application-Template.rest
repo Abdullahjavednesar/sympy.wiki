@@ -109,6 +109,13 @@ Answer the following questions in your proposal:
   the program.  Also understand that during the project you will issue
   weekly progress reports against that plan on your blog.
 
+* In planning your project, it is good to note where along the way you could
+  formulate a pull request. These would be points where you can have a self
+  contained and well documented and tested piece of functionality. Doing this
+  at several points during the summer helps to keep branch merges reasonable
+  and code reviews manageable. A big code dump at the end of the summer will
+  likely be hard to review and merge before the project deadline.
+
 You do not need to format your application as a question/answer format
 for the above questions, but we expect to see all of the above questions
 answered in your application somewhere.
