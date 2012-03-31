@@ -104,8 +104,7 @@ Issue 2555 is  related to this.
 6.	Choosing the contour with the position of the pole, For example, if you end up with a contour around the unit circle, and one of your poles is a*I, then answer will depend on |a| (whether it is < or > than 1).
 
 ***
-
-# **Lets look how will the algorithm work like:**
+###  **Lets look how will the algorithm work like:**
 
 In order to evaluate integral(1/(5+4sin(x),(x,0,2pi)) (which cannot be calculated by current system)
 
@@ -128,17 +127,10 @@ Ans: [-2I,-(1/2)*I]
 * Answer will be 2*pi*I*(1/3*I) = 2*pi/3
 
 ***
-
-
-I have no significant plans for the summer, so GSOC will be my first priority. I will be in touch with my mentor on a regular basis.
-***
-
-
-
 **Tentative Schedule**
 ***
 
-
+I have no significant plans for the summer, so GSOC will be my first priority. I will be in touch with my mentor on a regular basis.
 Project will start on May 21 and supposed to be completed on August 13. This gives 12 weeks. My college exams end on 8th august and this will give me a 13 day head start. For these 13 days I am not planning to start coding but reading related to the topic and developing a plan how to work for these 13 weeks .
 
 Week 1-2 (21st May- 4th June):
