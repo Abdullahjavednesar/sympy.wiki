@@ -1,6 +1,6 @@
 ## About Me
 
-My name is Saptarshi Mandal and I will begin my doctoral work at Technische Universitat Dortmund.
+My name is Saptarshi Mandal and I will continue my doctoral work at Technische Universitat Dortmund.
 
 email: sapta.iitkgp@gmail.com
 IRC: saptman (authenticated with freenode)
