@@ -48,7 +48,7 @@ Add functionality for domain tracking. Integrate it to the plotting module.
 
 ```python
 >>> plot(y < x**0.5, (x, -2 , 2), (y, -2, -2)) 
->>> plot('abs(x) + abs(y) < 1', (x, -1, 1), (y, -1, 1))
+>>> plot(Abs(x) + Abs(y) < 1', (x, -1, 1), (y, -1, 1))
 ```
 **Week 4 - 5**
 
@@ -123,7 +123,7 @@ We will have two Boolean values `<e,f>` for each interval.
 * `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
 
 ##### Interval Sets and Branch Cut tracking
-Some functions when evaluated over an interval can evaluate to two intervals. Consider `1/(x-1)(x-2)` evaluated over the interval `[0,5]`, then the result of the evaluation will be a interval set `{[0,1-eps], [1+eps, 2-eps], [2 + eps, 5]}`. If the same function is present on both sides of equality / inequality, then the each branching interval should be kept track of so that intervals belonging to the same branch are compared.
+Some functions when evaluated over an interval can evaluate to multiple intervals. Consider `1/(x-1)(x-2)` evaluated over the interval `[0,5]`, then the result of the evaluation will be the interval set `{[0,1-eps], [1+eps, 2-eps], [2 + eps, 5]}`. If the same function is present on both sides of equality / inequality, then the each branching interval should be kept track of, so that intervals belonging to the same branch are compared.
 
 The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions.
 
