@@ -43,6 +43,10 @@ that the text editor there is not the best for making things look nice
 formatting-wise.  We are more concerned with the content of your application,
 and that it is readable.
 
+You may be able to get equivalent formatting in Melange from the wiki by
+copying the webpage contents or messing with the html source, but you
+shouldn't worry about it too much.
+
 You should include the following information in your proposal:
 
 About You
