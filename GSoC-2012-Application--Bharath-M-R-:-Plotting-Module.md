@@ -138,7 +138,13 @@ Logistics / Disclaimers
 ------------------------
 I have no plans for summer and hence I can dedicate 40 hours a week till July 31st. My next semester starts on August 1st. I have only 2 courses in the next semester and hence I think I will be still able to work 40 hrs a week. 
 
-I am mostly a self taught coder. Though I use python regularly, my code is not always pythonic. Through this project, I would like to improve my knowledge of coding styles and practices. This will also be first big project in python, and I would be requiring some help in structuring my code. I think I will have a lot to learn from code reviews. 
+I am mostly a self taught coder. Though I use python regularly, my code is not always pythonic. Through this project, I would like to improve my knowledge of coding styles and practices. This will also be first big project in python, and I would be requiring some help in structuring my code. I think I will have a lot to learn from code reviews.
+
+Contributions to SymPy
+----------------------
+* https://github.com/sympy/sympy/pull/1102/
+* https://github.com/sympy/sympy/pull/1082, merged in  https://github.com/sympy/sympy/pull/1099
+* https://github.com/sympy/sympy/pull/1086 (Not exactly a patch, helped in removing redundant code).
 
 References
 -----------
@@ -147,7 +153,6 @@ References
 [2] Adaptive polygonal approximation of parametric curves, Luiz Henrique de Figueiredo.
 
 [3] https://github.com/sympy/sympy/pull/673
-
 
 
 
