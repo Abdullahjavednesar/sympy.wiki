@@ -16,7 +16,7 @@ GitHub Username :- tarzzz
 blog :- http://tarzzzsympy.wordpress.com
 
 ## About The Applicant :-
-I am currently pursuing undergraduate engineering course from Institute Of Technology, Banaras Hindu University, Varanasi in Metallurgical Engineering Department,Part II. Although from Metallurgical Engineering, I have sufficient experience in coding in C, java and Python to be able to bring out the deliverables mentioned below. I have two semesters worth knowledge of Advanced Engineering Mathematics.  
+I am currently pursuing undergraduate engineering course from Institute Of Technology, Banaras Hindu University, Varanasi in Metallurgical Engineering Department,Part II. Although from Metallurgical Engineering, I have sufficient experience in coding in C, java and Python to be able to bring out the deliverables mentioned below by the end of the summer-coding season. I have two semesters worth knowledge of Advanced Engineering Mathematics.  
 
 ## Introduction :-
 
