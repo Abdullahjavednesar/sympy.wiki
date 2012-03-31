@@ -132,7 +132,7 @@ I am a second year BE (Computer Science and Engineering) student at Manipal Inst
 
 I plan on devoting my entire summer to this project. I don’t have any other commitments during the summer, and will be able to work a standard 40 hour week for the coding period. I hope to continue contributing to SymPy even after completing Google Summer of Code 2012 program.
 
-I use Linux platform for all my development work and I have been programming since 4 years. Although most of the coding I have done in the past has been in C and C++, I am comfortable with Python and am confident that I’ll be able to work with it. I also know my way around git and am familiar with its various features. I push all of my SymPy work to a GitHub account at http://github.com/ashfall/sympy.  I am also available in the SymPy IRC channel (#sympy on freenode.net)
+I use Linux platform for all my development work and I have been programming since 4 years. Although most of the coding I have done in the past has been in C and C++, I am comfortable with Python and am confident that I’ll be able to work with it. I also know my way around git and am familiar with its various features. I push all of my SymPy work to a GitHub account at [11].  I am also available in the SymPy IRC channel (#sympy on freenode.net)
 
 I was a part on the On-Board Data Handling System of Parikshit[1], a student satellite research team of my University that is working on building a nano-satellite.
 My previous open source contributions include a few bugs and patches in Evolution[2] [3] [4] and yakuake [5].
@@ -156,4 +156,5 @@ I tweaked examples/beginner to add description and improve code readability (Pul
 [7] http://code.google.com/p/sympy/issues/detail?id=3186  
 [8] https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
 [9] https://github.com/sympy/sympy/pull/1189  
-[10] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html
+[10] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html  
+[11] http://github.com/ashfall/sympy
