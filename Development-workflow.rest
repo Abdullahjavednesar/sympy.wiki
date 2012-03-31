@@ -6,10 +6,37 @@ Development workflow
 
     -- Linus Torvalds [1]_
 
-.. contents:: Table of Contents
-
-
-
+.. contents::
+..
+    1  Introduction
+    2  How to send a patch
+    3  Coding conventions in Sympy
+      3.1  Standard Python coding conventions
+      3.2  Documentation strings
+    4  Workflow process
+      4.1  Create your environment
+        4.1.1  Install git
+        4.1.2  Basic git settings
+        4.1.3  Advanced tuning
+        4.1.4  Create GitHub account
+        4.1.5  Cloning SymPy
+        4.1.6  Set up SSH keys
+      4.2  Create separated branch
+      4.3  Code modification
+      4.4  Be sure that all tests of SymPy_ pass
+      4.5  Commit the changes
+      4.6  Create a patch file or pull request for GitHub
+      4.7  Updating your pull request
+      4.8  Synchronization with master `sympy/sympy`.
+        4.8.1  Rebasing
+        4.8.2  Changing of commit messages
+        4.8.3  Merging
+    5  Quick patch variant
+    6  Reviewing patches
+      6.1  Manual testing
+      6.2  Sympy-bot
+      6.3  Requirements for inclusion
+    7  References
 
 Introduction
 ============
@@ -59,7 +86,7 @@ License: `New BSD License`_ (see the `LICENSE`_ file for details) covers all fil
 
 There are a few ways to create and send a patch.
 
-The best way is to send a GitHub pull request against the `sympy/sympy`_ repository. We'll review it and push it in. 
+The best way is to send a GitHub pull request against the `sympy/sympy`_ repository. We'll review it and push it in.
 The GitHub pull request is the preferred method, because it makes it easy for us to review and push the code in.
 
 More quickly, but not convenient for reviewing and merging, is to create a patch-file using git alone.
@@ -81,7 +108,7 @@ The basic work-flow for both variants is a follows:
 
 All those are described in the details below `Workflow process`_, but before you read that, it would be useful to acquaint yourself with `Coding conventions in Sympy`_.
 
-If you have any questions you can ask them on the `mailinglist`_. 
+If you have any questions you can ask them on the `mailinglist`_.
 
 
 Coding conventions in Sympy
@@ -108,14 +135,14 @@ In particular,
       def set_some_value()
 
   instead of the CamelCase convention.
-  
+
 - Use CamelCase for class names and major functions that create
   objects, e.g.
-  
+
   ::
-  
+
       class PolynomialRing(object)
-  
+
 Note, however, that some functions do have uppercase letters where it makes sense. For example, for matrices they are LUdecomposition or T (transposition) methods.
 
 Documentation strings
@@ -123,7 +150,7 @@ Documentation strings
 
 ``prime``'s docstring is an example of a well formatted docstring::
 
-        """Return the nth prime. 
+        """Return the nth prime.
 
 	Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
 	approximately n*log(n) and can never be larger than 2**n.
@@ -164,7 +191,7 @@ To install `git` in Linux-like systems you can do it via your native package man
     $ yum install git
 
 or::
-    
+
     $ sudo apt-get install git
 
 In Windows systems, first of all, install Python from::
@@ -195,7 +222,7 @@ To set these, enter the code below, replacing the name and email with your own (
 
 The name should be your actual name, not your GitHub username.
 
-These global options (i.e. applying to all repositories) are placed in `~/.gitconfig`. 
+These global options (i.e. applying to all repositories) are placed in `~/.gitconfig`.
 You can edit this file to add setup colors and some handy shortcuts: ::
 
     [user]
@@ -253,15 +280,15 @@ As you are going to use `GitHub`_  you should have a GitHub account. If you have
 Then create your own *fork* of the SymPy project (if you have not yet). Go to the SymPy GitHub repository:
 
     - https://github.com/sympy/sympy
-    
+
 and click the “Fork” button.
 
     [[img/dev-guide-forking.png]]
 
 Now you have your own repository for the SymPy project. If your username in GitHub is `mynick` then the address of the forked project will look something like:
-    
+
     - https://github.com/mynick/sympy
-    
+
     [[img/dev-guide-forking-result.png]]
 
 Some tools connect to GitHub without SSH. To use these tools properly you need to find and configure your API Token.
@@ -320,7 +347,7 @@ and checkout (that is, make it the working branch) a new branch ::
 or in one command using ::
 
     $ git checkout -b 1234_sequences
-    
+
 To view all branches, with your current branch highlighted, type::
 
     $ git branch
@@ -359,7 +386,7 @@ Code quality (unwanted spaces and indents) are checked by *./bin/test* utilities
 If you have trailing whitespace it will show errors. This one will fix unwanted spaces.
 
     $ ./bin/strip_whitespace <file>
-    
+
 If you want to test only one set of tests try::
 
     $ ./bin/test sympy/concrete/tests/test_products.py
@@ -379,9 +406,9 @@ Add new files to the index if necessary::
     $ git add new_file.py
 
 Check total changes::
-    
+
     $ git diff
-    
+
 You are ready to commit changes locally. A commit also contains a `commit message` which describes it.
 
 It is best if your commit messages are wrapped so that no line is longer than 80 characters.
@@ -391,11 +418,11 @@ This makes the message work the best with the various things in git and GitHub t
 If your `commit message` is one line then you can use this command::
 
     $ git commit -m "1234: sequences base implementation."
-    
+
 or if you plan to enter a fuller description::
 
     $ git commit
-    
+
 An editor window will appear automatically in this case. In Linux, this is vim by default. You
 can change what editor pops up by changing the `$EDITOR` shell variable.
 
@@ -422,8 +449,8 @@ Be sure that you are in your own branch, and run::
 This will send your local changes to your fork of the SymPy repository.
 Then navigate to your repository with the changes you want someone else to pull:
 
-    https://github.com/mynick/sympy    
-    
+    https://github.com/mynick/sympy
+
 Select branch, and press the `Pull Request` button.
 
     [[img/dev-guide-pull-1-2.png]]
@@ -510,7 +537,7 @@ In the meantime the remote `sympy/sympy` master repository was updated too::
 There are basically two ways to get up to date with a changed master: rebasing and merging.
 Rebasing is recommended for smaller branches, and is also the way to edit/squash commits
 (so you might as well do it if you are doing those too).  For people who are new to git,
-we recommend rebasing for this reason.  
+we recommend rebasing for this reason.
 
 For larger branches (for example, 20 commits or more), there are some advantages to merging
 instead of rebasing.  Rebasing reapplies each commit iteratively over master, and if the
@@ -518,7 +545,7 @@ state of the files changed by that commit is different from when it was original
 commit will change.   This means what you can end up getting commits that are broken, or
 commits that do not do what they say they do (because the changes have been "rebased out").
 This can lead to confusion if someone in the future tries to test something by checking out
-commits from the history.  
+commits from the history.
 
 Merging keeps everything intact.  The commits you make are exactly the same, down to the SHA1
 hash, which means that if you checkout a commit from a merged branch, it is exactly the same
@@ -526,14 +553,14 @@ as checking it out from a non-merged branch.  What it does instead is create a s
 the merge commit, that makes it so that the history is both master and your branch.  This
 commit contains all merge conflict resolution information, which is another advantage over
 rebasing (all merge conflict resolutions when rebasing are "sifted" into the commits that
-caused them, making them invisible).  
+caused them, making them invisible).
 
 Since this guide is aimed at new git users, you should be learning how to rebase.  Also, git
 rebase has a very friendly interface (compared to git merge) that guides you through each
 action (editing commits, fixing merge conflicts, etc.).  And, while the merge conflict
 resolutions will be hidden in the final result, they are easier to apply with git rebase
 because you only have to apply the resolution for one commit at a time, instead of the
-whole branch at once.  
+whole branch at once.
 
 
 Rebasing
@@ -551,7 +578,7 @@ The way to do it is first of all to merge local repository with the remote `symp
     $ git pull
 
 So we obtain::
- 
+
     A---B---C---D       master
              \
               a---b     1234_sequences
@@ -569,9 +596,9 @@ Then be sure that all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
-    
+
 Then do::
-    
+
     $ git add sympy/matrices/your_conflict_file
     $ git rebase --continue
 
@@ -664,7 +691,7 @@ and commit::
 So the result will be like that (automatic merging `c`)::
 
     A---B---C-------D     master
-             \       \ 
+             \       \
               a---b---c   1234_sequences
 
 
@@ -688,7 +715,7 @@ Then create a patch-file::
 
     $ git format-patch master --stdout > 1234_sequences_base_implementation.patch
 
-And send us it. 
+And send us it.
 
 
 Reviewing patches
