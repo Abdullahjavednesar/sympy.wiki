@@ -19,4 +19,4 @@ Project Proposals:
 * [GSoC 2012 Application --- Michael Mayorov : Improvement and bug fixing work for SymPy Bot](https://github.com/sympy/sympy/wiki/GSoC-2012:-Improvement-and-bug-fixing-work-for-SymPy-Bot)
 
 
-* [GSoC 2012 Application --- Tarun Gaba : improving Differential Equations(Ordinary and Partial) and Integrals ](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Tarun-Gaba-Differential-Equations-(Ordinary-and-Partial))
+* [GSoC 2012 Application --- Tarun Gaba : improving Differential Equations(Ordinary and Partial) and Integrals](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Tarun-Gaba-Differential-Equations-(Ordinary-and-Partial))
