@@ -20,3 +20,5 @@ Project Proposals:
 
 
 * [GSoC 2012 Application --- Tarun Gaba : improving Differential Equations(Ordinary and Partial) and Integrals](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Tarun-Gaba-Differential-Equations-(Ordinary-and-Partial))
+
+* [GSoC 2012 Application - Saptarshi Mandal : Integral differential equations for Sympy] (https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Saptarshi-Mandal:-Integral-differential-equations-package-for-Sympy) 
