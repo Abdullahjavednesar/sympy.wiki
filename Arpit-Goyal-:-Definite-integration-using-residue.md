@@ -103,6 +103,31 @@ Issue 2555 is  related to this.
  * For this i just need to know what type of integrand i am dealing with. I have already stated the what type integrand of integrand i will be looking for. 
 6.	Choosing the contour with the position of the pole, For example, if you end up with a contour around the unit circle, and one of your poles is a*I, then answer will depend on |a| (whether it is < or > than 1).
 
+***
+
+# **Lets look how will the algorithm work like:**
+
+In order to evaluate integral(1/(5+4sin(x),(x,0,2pi)) (which cannot be calculated by current system)
+
+*  Transform it into one in the complex plane using 
+
+sin(x)= (1/2*I)(z+1/z) and dx=dz/I*z 
+
+it becomes integral(1/(2*z**2+5*I*z-2),(|z|=1)) 
+
+* Convegence is of type p(z)/q(z) and here deg(q(Z))-deg (p(z))=2 hance it is converging.
+
+* Uing solve(2*z**2+5*I*z-2,z)
+Ans: [-2I,-(1/2)*I]
+
+
+* As contour is |z|=1 so pole with |z|<1 is only accepted ,so (-1/2)*I is the required pole.
+
+* Using residue(2*z**2+5*I*z-2,z) gives 1/3*I ( which is an error in current system ,answer comes to be zero because of wrong series expansion)
+
+* Answer will be 2*pi*I*(1/3*I) = 2*pi/3
+
+***
 
 
 I have no significant plans for the summer, so GSOC will be my first priority. I will be in touch with my mentor on a regular basis.
@@ -159,4 +184,3 @@ As stated above I will be in touch with my mentor on daily basis via mails, skyp
 [2] Ahlfors Lars. Complex Analysis
 
 ***
-
