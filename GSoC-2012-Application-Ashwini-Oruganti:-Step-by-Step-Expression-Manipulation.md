@@ -83,7 +83,7 @@ Below is a tentative schedule for the implementation of my project, though I str
 
 #####May 29 - June 3 :
 
-Explore the SymPy code base and understand how WolframAlpha deals with step-wise manipulations. Look through TI 89'Symbolic Math Guide'[9], and discuss some design and implementation specific details with the mentor.
+Explore the SymPy code base and understand how WolframAlpha deals with step-wise manipulations. Look through TI 89'Symbolic Math Guide'[10], and discuss some design and implementation specific details with the mentor.
 
 #####June 4 - June 10 :
 
@@ -134,7 +134,8 @@ I plan on devoting my entire summer to this project. I don’t have any other co
 
 I use Linux platform for all my development work and I have been programming since 4 years. Although most of the coding I have done in the past has been in C and C++, I am comfortable with Python and am confident that I’ll be able to work with it. I also know my way around git and am familiar with its various features. I push all of my SymPy work to a GitHub account at http://github.com/ashfall/sympy.  I am also available in the SymPy IRC channel (#sympy on freenode.net)
 
-My previous open source contributions include a few bugs and patches in Evolution[1] [2] [3] and yakuake [4].
+I was a part on the On-Board Data Handling System of Parikshit[1], a student satellite research team of my University that is working on building a nano-satellite.
+My previous open source contributions include a few bugs and patches in Evolution[2] [3] [4] and yakuake [5].
 
 ##Relevant Projects
 
@@ -142,16 +143,17 @@ My previous open source contributions include a few bugs and patches in Evolutio
 A program written in C++ that takes in a Sudoku puzzle as input from the user and prints its solution as the output.
 
 ##SymPy Contribution and Patch Requirement
-I tweaked examples/beginner to add description and improve code readability (Pull request 1165 [5]). Along the way, I found a bug in the way pprint behaves for Pow[6]. This led to some discussions[7] and I refactored _print_Pow (Pull request 1189 [8]) to add a helper function that takes in separated base and exponent arguments.
+I tweaked examples/beginner to add description and improve code readability (Pull request 1165 [6]). Along the way, I found a bug in the way pprint behaves for Pow[7]. This led to some discussions[8] and I refactored _print_Pow (Pull request 1189 [9]) to add a helper function that takes in separated base and exponent arguments.
 
 ##References
 
-[1] https://bugzilla.gnome.org/show_bug.cgi?id=593449  
-[2] https://bugzilla.gnome.org/show_bug.cgi?id=593444  
-[3] https://bugzilla.gnome.org/show_bug.cgi?id=593450  
-[4] https://bugs.kde.org/show_bug.cgi?id=294051  
-[5] https://github.com/sympy/sympy/pull/1165  
-[6] http://code.google.com/p/sympy/issues/detail?id=3186  
-[7] https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
-[8] https://github.com/sympy/sympy/pull/1189  
-[9] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html
+[1] http://parikshit.mitsat.org/  
+[2] https://bugzilla.gnome.org/show_bug.cgi?id=593449  
+[3] https://bugzilla.gnome.org/show_bug.cgi?id=593444  
+[4] https://bugzilla.gnome.org/show_bug.cgi?id=593450  
+[5] https://bugs.kde.org/show_bug.cgi?id=294051  
+[6] https://github.com/sympy/sympy/pull/1165  
+[7] http://code.google.com/p/sympy/issues/detail?id=3186  
+[8] https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
+[9] https://github.com/sympy/sympy/pull/1189  
+[10] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html
