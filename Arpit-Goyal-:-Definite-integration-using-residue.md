@@ -127,6 +127,20 @@ Ans: [-2I,-(1/2)*I]
 
 * Answer will be 2*pi*I*(1/3*I) = 2*pi/3
 
+In one other example , integrate(x*sin(x)/(2+2*x+x**2),(x,0,oo)) which gives an error in current system ,
+
+* Transform it into one in the complex plane applying the rule 2 above:
+
+Im [integral(f(z)e(I*x))]  where f(z)=z/(z**2+2*z+2) 
+
+* Convergence condition shows that deg(z**2+2*z+2)-deg(z)=1 so by jordan's lemma [integral(f(z)e(I*x))] over Cirle is zero as r->oo.
+* Using solve (z**2+2*z+2,z)= [-1-I,-1+I] 
+	we have to take the pole which is inside the contour (im(z)>=0). so z=-1+I will lie in the contour.
+	
+* Finding residue(z*exp(I*z)/(z**2+2*z+2),z,-1+I)=  (1/2)exp(-1-I)(1+I) (this one is perfectly calculated by residue function)
+
+* Answer= im(2piI*((1/2)exp(-1-I)[1+I]))= (pi/exp)(sin(1)+cos(1))
+
 ***
 **Tentative Schedule**
 ***
