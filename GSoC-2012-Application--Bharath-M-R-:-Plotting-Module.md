@@ -31,7 +31,7 @@ My semester exams end on May 4th. I plan to work according to this schedule thou
 
 * Explore the current code base for plotting. 
 * Try to fix the problems in Stefan Krastanov's pull request [3].
-* Read through Jeff Tupper's MSc thesis which deals with Interval Arithmetic in detail.
+* Read through Jeff Tupper's MSc thesis [4] which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
 
@@ -44,11 +44,11 @@ Implement the basic plotting as mentioned in Procedure 1 in [1] with mpmath inte
 **Week 3**
 
 Extend the mpmath library to implement functions which are not implemented in the main mpmath library line, Floor, inverse trigonometric functions etc. These are not implemented for interval arithmetic in mpmath. Try to get it merged into mpmath.
-Add functionality for domain tracking. Integrate it to the plotting module.
+Add functionality for domain tracking. Integrate it to the plotting module. Make a pull request for merging.
 
 ```python
 >>> plot(y < x**0.5, (x, -2 , 2), (y, -2, -2)) 
->>> plot(Abs(x) + Abs(y) < 1', (x, -1, 1), (y, -1, 1))
+>>> plot(Abs(x) + Abs(y) < 1, (x, -1, 1), (y, -1, 1))
 ```
 **Week 4 - 5**
 
@@ -67,26 +67,26 @@ Add branch cut tracking and improve the plotting module as given in Algorithm 3.
 
 **Week 7**
 
-Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy.
+Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. Make a pull request and try getting the code merged.
  
-**Week 8-9**
+**Week 8-9** ( Midterm Evaluation)
 
 Extend the plotting module and the interval arithmetic class to use Numpy for evaluating functions. The plotting module will then support both Numpy and mpmath, the former for speeding the plot and the latter for graphs which require high precision numbers.
 
 **Week 10** 
 
-Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. It will be a showcase of all the things you can do with the plotting module. Add docstrings to Sphinx documentation.
+Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. It will be a showcase of all the things you can do with the plotting module. Add docstrings to Sphinx documentation. Make an atomic pull request
 
 **Week 11 -12**
 
-Work on the back end for svgfig. Integrate it with [SymPy Live](live.sympy.org).
+Work on the back end for svgfig. Integrate it with [SymPy Live](live.sympy.org). Make the pull request to get it merged.
 
 **Week 13**
 Add an adaptive sampling method for Stefan Krastanov's plotting module based on [2].
 
 Implementation details.
 -----------------------
-I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. I will be using/modifying experimental_lambdify `str2tree` for parsing the expression. During the initial stages, when I am not using my new extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will modify experimental_lambdify to act evaluate differently( call the functions in Interval Arithmetic class).
+I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. I will be using/modifying experimental_lambdify `str2tree` for parsing the expression. During the initial stages, when I am not using my extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will modify experimental_lambdify to evaluate functions differently( call the functions in Interval Arithmetic class).
 
 #### Overview of the plotting framework.
 We recursively subdivide the plotting region into smaller blocks and verify whether the expression is valid in the block. This will result in 3 results.
@@ -129,10 +129,10 @@ Some functions when evaluated over an interval can evaluate to multiple interval
 The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions. This would involve defining rules on how each function evaluates an interval. This has already been done for mpmath. Extending to Numpy will involve mimicking the rules implemented for mpmath. 
 
 ####svgfig Backend
-The svgfig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
+The svgfig backend will be similar to [3] back end for Matplotlib. The back end will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for [SymPy Live](live.sympy.org). The plot will be saved as a static file and rendered.
 
 ####Adaptive Sampling. 
-Adaptive Sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying the plot function of [3] to integrate the changes.
+The present plotting module [3] uses an samples points uniformly and renders a plots. I would like to sample the points adaptively using the idea that more points are required to plot a function if the change in slope is large while few points are required when the slope is not changing. The implementation of adaptive sampling will be based on the implementation given in [2]. This would involve calculating the angle between three points, and depending upon a threshold for the angle, decide whether the curve has to be sampled between those points. This will involve modifying how the points are sampled in the plotting module of [3]. This will be more like a patch for [3].
 
 Logistics / Disclaimers
 ------------------------
@@ -154,5 +154,6 @@ References
 
 [3] https://github.com/sympy/sympy/pull/673
 
+[4] [Jeff Tupper's MSc Thesis](http://www.dgp.utoronto.ca/people/mooncake/msc.html)
 
 
