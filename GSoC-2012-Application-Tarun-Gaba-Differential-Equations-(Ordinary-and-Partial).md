@@ -69,7 +69,10 @@ i will start the actual coding work by 21st of May and the summer programme (wee
 12) (6 - 13 August)  Wrapping up and checking for errors etc remaining (if any).
 
  
-## References And Sources :- I own copies of "ADVANCED ENGINEERING MATHEMATICS" by "Erwin Kreyszig" 
+## References And Sources :-
+
+ I own copies of "ADVANCED ENGINEERING MATHEMATICS" by "Erwin Kreyszig" 
 "Wolfram Mathematica 8" which will help me in establishing algorithms required for my project.
 
 I also have a blog on which i will keep updating my project progress and hints of algorithms being used for the same.
+   http://tarzzzsympy.wordpress.com
