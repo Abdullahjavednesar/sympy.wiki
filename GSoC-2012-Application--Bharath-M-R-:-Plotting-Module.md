@@ -43,7 +43,7 @@ Implement the basic plotting as mentioned in Procedure 1 in [1] with mpmath inte
 ```
 **Week 3**
 
-Extend the mpmath library to implement functions which are not implemented in the main mpmath library line abs, Floor, acos etc. Try to get it merged into mpmath.
+Extend the mpmath library to implement functions which are not implemented in the main mpmath library line, Floor, inverse trigonometric functions etc. These are not implemented for interval arithmetic in mpmath. Try to get it merged into mpmath.
 Add functionality for domain tracking. Integrate it to the plotting module.
 #####Functionality provided
 ```python
@@ -67,27 +67,22 @@ Add branch cut tracking and improve the plotting module as given in Algorithm 3.
 
 **Week 7**
 
-Support exponential plotting.
-```python
->>> plot_implicit([-1,1],[-2,2],'x**(1/4)')
->>> plot_implicit([-1,1],[-2,2],'x**(2/5)')
-```
-
-**Week 8**
-
 Write tests and documentation for the plotting module. Clean up the module based on the review. I should have a working plotting module based on mpmath interval arithmetic by the end of this week. This will allow us to plot almost any 2-D function in symPy.
  
-**Week 9-10**
+**Week 8-9**
 
 Write an interval arithmetic module similar to the mpmath module. Extend the plotting module to use Numpy for evaluating functions. The plotting module swill be supporting both Numpy and mpmath.
 
-**Week 11** 
+**Week 10** 
 
 Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. Add docstrings to Sphinx documentation. Get the code reviewed.
 
-**Week 12 -13**
+**Week 11 -12**
 
 Work on the backend for svgfig. Integrate it with live.sympy.org. Add an adaptive sampling method for Krastanov's plotting module based on [2].
+
+**Week 13**
+Add an adaptive sampling method for Krastanov's plotting module based on [2].
 
 Implementation details.
 -----------------------
@@ -110,6 +105,21 @@ We will have two boolean values `<e,f>` for each interval .
 * `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
 
 The interval Arithmetic module similar to the mpmath module will be implemented for Numpy evaluation.
+
+#### How will the basic plotting algorithm work?
+We recursively subdivide the plotting region into smaller blocks and verify whether the expression is valid in the block. This will result in 3 results.
+* `<T,T>` if the expression is valid throughout the block.
+* `<F,F>` if the expression is not valid anywhere in the block.
+* `<T,F>` if the expression may or may not be valid in the block.
+If we have a `<T,T>`, then that block can be colored.
+If we have `<F,F>`, the block can be colored white.
+If we have `<T,F>`, then the block has to be subdivided and probed.
+The recursion goes on till we reach to a block size of 1 pixel.
+
+####Subpixel Computation.
+The general Pixel refining algorithm recursively checks whether an expression is valid  only up to a pixel level ie the maximum resolution of checking is the pixel. Sometimes we will have situations where it cannot be decided whether a particular pixel has to be included or not. Subpixel Computation probes into regions inside the pixel and decides whether the pixel has to be included.
+ 
+
 
 ####svgfig Backend
 The svgfig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
