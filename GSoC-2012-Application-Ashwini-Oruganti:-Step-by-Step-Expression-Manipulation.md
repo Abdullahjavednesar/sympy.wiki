@@ -83,7 +83,7 @@ Below is a tentative schedule for the implementation of my project, though I str
 
 #####May 29 - June 3 :
 
-Explore and understand how WolframAlpha deals with step-wise manipulations. Look through TI 89'Symbolic Math Guide'[9], and discuss some design and implementation specific details with the mentor.
+Explore the SymPy code base and understand how WolframAlpha deals with step-wise manipulations. Look through TI 89'Symbolic Math Guide'[9], and discuss some design and implementation specific details with the mentor.
 
 #####June 4 - June 10 :
 
