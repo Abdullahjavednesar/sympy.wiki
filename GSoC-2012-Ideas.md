@@ -688,7 +688,6 @@ your link-id from http://www.google-melange.com.
 * Ondrej Certik (certik)
 * Ronan Lamy (rlamy)
 * Mateusz Paprocki (mattpap)
-* Saptarshi Mandal (saptman)
 * Christian Muise (haz)
 * Brian Granger (ellisonbg)
 * Vinzent Steinberg (vsteinberg)
