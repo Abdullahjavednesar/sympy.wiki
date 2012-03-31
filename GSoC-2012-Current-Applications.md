@@ -12,3 +12,5 @@ Project Proposals:
 * [[GSoC-2012-Application--Bharath-M-R-:-Plotting-Module]] 
 
 * [GSoC 2012 Application Aleksandar Makelov: Group theory](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory)
+
+* [GSoC 2012 Application --- Ashwini Oruganti : Step-by-Step Expression Manipulation](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Ashwini-Oruganti%3A-Step-by-Step-Expression-Manipulation)
