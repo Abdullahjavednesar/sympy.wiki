@@ -14,3 +14,5 @@ Project Proposals:
 * [GSoC 2012 Application Aleksandar Makelov: Group theory](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory)
 
 * [GSoC 2012 Application --- Ashwini Oruganti : Step-by-Step Expression Manipulation](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Ashwini-Oruganti%3A-Step-by-Step-Expression-Manipulation)
+
+* [GSoC 2012 Application --- Michael Mayorov : Improvement and bug fixing work for SymPy Bot](https://github.com/sympy/sympy/wiki/GSoC-2012:-Improvement-and-bug-fixing-work-for-SymPy-Bot)
