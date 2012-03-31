@@ -118,6 +118,7 @@ Domain tracking helps to avoid handling interval arithmetic for values where the
 
 #####Continuity Tracking
 We will have two Boolean values `<e,f>` for each interval.
+
 * `<e,f> = <T,T>` if the evaluation is continuous throughout the interval.
 * `<c,d> = <F,F>` if the evaluation is not continuous anywhere inside the interval.
 * `<c,d> = <T,F>` if the evaluation may or may not be continuous in the interval.
@@ -125,7 +126,7 @@ We will have two Boolean values `<e,f>` for each interval.
 ##### Interval Sets and Branch Cut tracking
 Some functions when evaluated over an interval can evaluate to multiple intervals. Consider `1/(x-1)(x-2)` evaluated over the interval `[0,5]`, then the result of the evaluation will be the interval set `{[0,1-eps], [1+eps, 2-eps], [2 + eps, 5]}`. If the same function is present on both sides of equality / inequality, then the each branching interval should be kept track of, so that intervals belonging to the same branch are compared.
 
-The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions.
+The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions. This would involve defining rules on how each function evaluates an interval. This has already been done for mpmath. Extending to Numpy will involve mimicking the rules implemented for mpmath. 
 
 ####svgfig Backend
 The svgfig backend will be similar to [3] backend for Matplotlib. The backend will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for live.sympy.org. The plot will be saved as a static file and rendered in an div element.
