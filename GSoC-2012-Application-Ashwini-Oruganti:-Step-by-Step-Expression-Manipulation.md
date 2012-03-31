@@ -153,5 +153,5 @@ I tweaked examples/beginner to add description and improve code readability (Pul
 [5] https://github.com/sympy/sympy/pull/1165  
 [6] http://code.google.com/p/sympy/issues/detail?id=3186  
 [7] https://groups.google.com/forum/?hl=en&fromgroups#!searchin/sympy/Fixing$20pprint$20for$20Pow/sympy/eID1Tisciq8/YXyS5iRmedsJ  
-[8] https://github.com/sympy/sympy/pull/1189
+[8] https://github.com/sympy/sympy/pull/1189  
 [9] http://education.ti.com/educationportal/sites/US/productDetail/us_symguide_89.html
