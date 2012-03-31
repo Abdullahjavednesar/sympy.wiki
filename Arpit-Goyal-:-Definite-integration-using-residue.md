@@ -98,6 +98,7 @@ Issue 2555 is  related to this.
 
   *   General function other then this we need to find the maximum value of numerator and minimum value of the denominator , if it converges to zero then our function converges.
 
+*  Note that we need not require convergence condition when integrating inside a contour as we will be knowing the function's behavior and bound inside the contour.
 
 5.	Categorizing the function into the category stated above.
  * For this i just need to know what type of integrand i am dealing with. I have already stated the what type integrand of integrand i will be looking for. 
@@ -114,9 +115,9 @@ sin(x)= (1/2*I)(z+1/z) and dx=dz/I*z
 
 it becomes integral(1/(2*z**2+5*I*z-2),(|z|=1)) 
 
-* Convegence is of type p(z)/q(z) and here deg(q(Z))-deg (p(z))=2 hance it is converging.
+* Convergence condition is nor required since here we have to integrated inside a compact contour and continuos on the contour.
 
-* Uing solve(2*z**2+5*I*z-2,z)
+* Using solve(2*z**2+5*I*z-2,z)
 Ans: [-2I,-(1/2)*I]
 
 
