@@ -40,7 +40,7 @@ I will finish my semester by around 8-10th of may and after that I would be tota
 
 I will exhaustively read the code of the currently implemented sympy solvers and integrals and interact with the mentors to find out the currently implemented 'strengths and weaknesses' of the solvers and integrals.
 
-## Description of the work (By Timeline)  :-
+## Coding Period  :-
 
 i will start the actual coding work by 21st of May and the summer programme (weekly) would be as follows :-
 
