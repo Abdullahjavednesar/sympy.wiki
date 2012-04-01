@@ -17,7 +17,7 @@ I work on a Linux Mint Debian Edition machine and I am a ardent user of Vim. I s
 
 Project Synopsis.
 ----------------
-A plotting module is an essential part of any CAS. It helps to visualize functions and understand the intricacies which might not be possible with analytic results. SymPy already has an plotting module for plotting explicit functions. I would like to implement the plotting module for implicit funtions. The project will aim at implementing an extension to the existing plotting module which will be able to graph implicit functions and region plots.An interval arithmetic library for Numpy will also be implemented. 
+A plotting module is an essential part of any CAS. It helps to visualize functions and understand the intricacies which might not be possible with analytic results. SymPy already has an plotting module for plotting explicit functions. I would like to implement the plotting module for implicit functions. The project will aim at implementing an extension to the existing plotting module which will be able to graph implicit functions and region plots.An interval arithmetic library for Numpy will also be implemented. 
 
 The implementation of the plotting module will be largely based on the publication [1]. 
 
