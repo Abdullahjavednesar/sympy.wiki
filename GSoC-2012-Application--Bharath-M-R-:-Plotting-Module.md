@@ -82,11 +82,12 @@ Write a tutorial on how to use the implicit plotting module. This will be simila
 Work on the back end for svgfig. Integrate it with [SymPy Live](live.sympy.org). Make the pull request to get it merged.
 
 **Week 13**
+
 Add an adaptive sampling method for Stefan Krastanov's plotting module based on [2].
 
 Implementation details.
 -----------------------
-I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. I will be using/modifying experimental_lambdify `str2tree` for parsing the expression. During the initial stages, when I am not using my extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will modify experimental_lambdify to evaluate functions differently( call the functions in Interval Arithmetic class).
+I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. I will be using/modifying experimental_lambdify `str2tree` for parsing the expression. During the initial stages, when I am not using my extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will modify experimental_lambdify to evaluate functions differently( call the functions with rules as in Interval Arithmetic class).
 
 #### Overview of the plotting framework.
 We recursively subdivide the plotting region into smaller blocks and verify whether the expression is valid in the block. This will result in 3 results.
@@ -126,7 +127,7 @@ We will have two Boolean values `<e,f>` for each interval.
 ##### Interval Sets and Branch Cut tracking
 Some functions when evaluated over an interval can evaluate to multiple intervals. Consider `1/(x-1)(x-2)` evaluated over the interval `[0,5]`, then the result of the evaluation will be the interval set `{[0,1-eps], [1+eps, 2-eps], [2 + eps, 5]}`. If the same function is present on both sides of equality / inequality, then the each branching interval should be kept track of, so that intervals belonging to the same branch are compared.
 
-The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions. This would involve defining rules on how each function evaluates an interval. This has already been done for mpmath. Extending to Numpy will involve mimicking the rules implemented for mpmath. 
+The extended Interval Arithmetic module can be modified to have the intervals evaluated using Numpy functions. This would involve adding an `to_ndarray()` function to the class and defining rules on how each function evaluates an interval. This has already been done for mpmath. Extending to Numpy will involve mimicking the rules implemented for mpmath. 
 
 ####svgfig Backend
 The svgfig backend will be similar to [3] back end for Matplotlib. The back end will follow the same class structure. As Google App Engine supports Numpy, I will use numpy for evaluations while using it as the plotting backend for [SymPy Live](live.sympy.org). The plot will be saved as a static file and rendered.
