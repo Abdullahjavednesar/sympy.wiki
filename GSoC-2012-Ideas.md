@@ -169,6 +169,9 @@ The second section contains more detailed projects that can be done.
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+ 
+  * Separation ansatz:
+      * "A simple method to find out when an ordinary differential equation is separable" by José ́Ángel Cid
 
   * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
       * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
