@@ -1,4 +1,4 @@
-**About Me**
+About Me
 
 Name: Rishav Binayak Das
 
@@ -6,21 +6,76 @@ University: Indian Institute of Technology, New Delhi
 
 Short Bio: I'm a student pursuing a B.Tech. Degree in Computer Science and Engineering. Currently, I'm in my second year. I've coded in multiple platforms as part of academic projects and have prior knowledge of working with the android platform.
 
-How to Contact Me : GMAIL: rishavdas7@gmail.com
-GITHUB Username: rishavbdas
+How to Contact Me : GMAIL: rishavdas7@gmail.com GITHUB Username: rishavbdas
 
-**My Coding Skills**
-I've worked with several programming languages such as Python, Java, C and C++ in addition to web development languages. I consider myself to have a certain level of proficiency in coding for Python since it was a basis for a large number of academic projects I undertook in my first year. I'm comfortable using both Git and SVN.
+My Coding Skills I've worked with several programming languages such as Python, Java, C and C++ in addition to web development languages. I consider myself to have a certain level of proficiency in coding for Python since it was a basis for a large number of academic projects I undertook in my first year. I have a great deal of experience in coding for the Android platform and have worked with the MIT Assisstive Technology group ( See this link for more details) in creating Android Applications for the specially-abled.
 
-**My Project**
-My project is to create a running application with a beautiful, intuitive User Interface on the Android and the IOS Platforms for SymPy. The reason I chose this idea is because of my prior experience with coding for both the platforms and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period. 
+I've undertaken and completed a great deal of high-level academic projects in the past. These include creating games on C and C++ including a 3-D Online Multiplayer Carrom with Artificial Intelligence, Tic Tac Toe, Sudoku and Hangman. I've created a simulation of a Computer Architecture Pipeline in Java and a fully functioning graphical multi-threaded online booking system in C.
 
-At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. I plan to use SL4A to create an android app.
+I'm comfortable using both Git and SVN and have experience in working with both in order to develop the aforementioned academic projects.
 
-My task for the first few weeks shall be to run basic functionality of SymPy on an Android App. This could be done by using the scripting layer for android Thereafter, I will come up with a intuitive keyboard User Interface and integrate the two to finish the app.
+My Android Coding Skills
 
-It seems to make more sense to run SymPy via the SL4A and later use this functionality to create an installable apk which may be installed on Android devices. This is what I'm working on currently - learning to create applications for Android using the SL4A and then I'll try to run SymPy on android.
+I've created several applications for the Android platform in the past. In developing these I've worked with both the native Eclipse-based Android SDK provided by Google as well as the non-native Adobe Flash Builder SDK. In addition, I've also been able to run Python and its libraries (including SymPy) on the Android platform via the Scripting Layer for Android (SL4A). I've used the following technologies and features of the Android platform:
 
-In order to meet the patch submission requirement, I've submitted the following pull request: 
+1. Graphical User Interface
+
+2. GPS and other location based services including the Google Maps API
+
+3. Database Management Systems in Android
+
+4. An Android image translation app using the Google translate API and Java Asprise OCR SDK.
+
+5. Home widgets and displaying custom information in the Notifications panel
+
+6. App wrappers around websites such as Facebook and Twitter using external Javascript and other Android GUI Elements.
+
+7. Custom Keyboards for my Applications
+
+ As mentioned above, I've also worked with the MIT Asssisstive Technology to create apps for the specially-abled. I'm also comfortable using the Scripting Layer for Android (SL4A) or more specifically, the Python for Android APIs and have used the same to run SymPy on the Android platform.
+
+My Experience with the SymPy Community
+
+I've spent the last month getting to know the SymPy community and coming in touch with my mentor. I've found the community to be an active, eager, enthusiastic and hard-working one. I've also acquainted myself with the source code and am still working with it.
+
+In order to meet the patch submission requirement, I've submitted the following pull request on GitHub:
 
 https://github.com/sympy/sympy/pull/1154
+
+ 
+
+Therefore, I consider myself more than qualified to work with the community in developing an Android application for SymPy and am looking forward to doing so over the summer.
+
+My Project My project is to create a running application with a beautiful, intuitive User Interface on the Android Platform for SymPy. The reason I chose this idea is because of my prior experience with coding for the platform and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period.
+
+At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to create a full-fledged downloadable and easily installable Android app with a beautiful, intuitive user interface and keyboard.
+
+My Plan
+
+April 6- April 23 (Pre-coding Phase)
+
+Research. Create the a very basic app wrapper around SymPy live via the WebView UI element. This will be the very first version of SymPy for Android!!
+
+April 23- May 21 (Community Bonding Period)
+
+Get in touch with my mentor. Discuss the idea further with the community, Make appropriate changes to my plan of action and develop a concrete strategy to finish the app. In addition, create the first designs of the keyboard that would be provided on the app.
+
+May 21- July 8 (Coding Period begins)
+
+Work on the User Interface Design (adjusting screen, removing unnecessary elements from the SymPy live display. optimizing display for mobile, making the UI more informative and simultaneously, more intuitive), Final Keyboard Design. Integrate keyboard with the app. Testing, Debugging. Release and Polish initial working version of the app.
+
+July 9 (Mid-Term evaluation)
+
+July 9 -August 12 (Final Polishing)
+
+Optimizing and testing data usage patterns, smoothening the UI through Async Calls and more animations, creating more animations for the non-native app keyboard and handling all kinds of bugs, requests and other complaints found after the release of the app.
+
+During this phase, all suggestions by the SymPy community and my mentor will be taken into serious consideration and any extra suggested features will be added to the existing app!
+
+August 13 - August 20 (Pencils Down period)
+
+Final phase to scrub code, improve documentation, testing, debugging and releasing the final version of the app
+
+August 20 - (Post GSoC period)
+
+Looking into and working on the following as add-ons to this project:Running the libraries natively on the Android platform to nullify data usage (may be released as the next major version of the app), making the UI smoother (something that can always be improved :) ), working with reported bugs, complaints and suggestions!
