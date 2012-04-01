@@ -32,7 +32,7 @@ I feel I have the mathematical background for the project - this year I'm taking
    * Get familiar with the book/software sources (e.g. GAP)
    * Find a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects.
 * Week 4 (May 14th - May 21st)
-   * Basic functionality: implementing the group object and the basic methods like handling different representations, and basic group properties like finite, finitely presented, Abelian, cyclic, simple, ...
+   * Basic functionality: implementing the group object and the basic methods like handling different representations, and placeholders for basic group properties like finite, finitely presented, Abelian, cyclic, simple, ... that will be used later.
    * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition.
 * Weeks 5 & 6 (May 21st - June 4th)
   * Orbits & Stabilizers - probably the most basic algorithms, but they are needed all the time in advanced computations
