@@ -1,7 +1,11 @@
 ___ BASIC INFORMATION ___
+
 Elliot Marshall
+
 University of California, Davis
+
 email: marshall2389@gmail.com
+
 username for all sites: marshall2389
 
 ___ SHORT BIO ___
