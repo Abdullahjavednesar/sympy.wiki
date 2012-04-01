@@ -204,6 +204,8 @@ With this phase I plan to achieve the following advantages:
 * readiness for the eventual implementation of more algebraic structures
   in SymPy (including rings).
 
+Note that the sole goal of this phase is to make this implementation of the Gröbner walk future proof.  I expect that, when ring theory will have been implemented in SymPy, it will be easy to substitute the classes I plan to create in this phase with the new, proper implementation of ring theory.
+
 ### Implementation of the Gröbner Walk
 
 This section is likely to be hard to comprehend without having looked
