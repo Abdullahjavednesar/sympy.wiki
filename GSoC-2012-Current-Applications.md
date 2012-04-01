@@ -22,3 +22,5 @@ Project Proposals:
 * [GSoC 2012 Application --- Tarun Gaba : improving integrals and Differential Equations --Ordinary and Partial](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Tarun-Gaba-Differential-Equations---Ordinary-and-Partial)
 
 * [GSoC 2012 Application - Saptarshi Mandal : Integral differential equations for Sympy] (https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Saptarshi-Mandal:-Integral-differential-equations-package-for-Sympy) 
+
+* [GSoC 2012 Application Elliot Marshall: Euler-Lagrange Method](https://github.com/sympy/sympy/wiki/GSoC-Application-Elliot-Marshall:-Euler-Lagrange-Method)
