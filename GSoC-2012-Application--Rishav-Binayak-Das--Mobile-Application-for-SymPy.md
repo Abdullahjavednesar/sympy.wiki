@@ -8,7 +8,7 @@ Short Bio: I'm a student pursuing a B.Tech. Degree in Computer Science and Engin
 
 How to Contact Me : GMAIL: rishavdas7@gmail.com GITHUB Username: rishavbdas
 
-My Coding Skills I've worked with several programming languages such as Python, Java, C and C++ in addition to web development languages. I consider myself to have a certain level of proficiency in coding for Python since it was a basis for a large number of academic projects I undertook in my first year. I have a great deal of experience in coding for the Android platform and have worked with the MIT Assisstive Technology group ( See this link for more details) in creating Android Applications for the specially-abled.
+My Coding Skills I've worked with several programming languages such as Python, Java, C and C++ in addition to web development languages. I consider myself to have a certain level of proficiency in coding for Python since it was a basis for a large number of academic projects I undertook in my first year. I have a great deal of experience in coding for the Android platform and have worked with the MIT Assisstive Technology group ( See  http://assistivetech.mit.edu/ for more details) in creating Android Applications for the specially-abled.
 
 I've undertaken and completed a great deal of high-level academic projects in the past. These include creating games on C and C++ including a 3-D Online Multiplayer Carrom with Artificial Intelligence, Tic Tac Toe, Sudoku and Hangman. I've created a simulation of a Computer Architecture Pipeline in Java and a fully functioning graphical multi-threaded online booking system in C.
 
