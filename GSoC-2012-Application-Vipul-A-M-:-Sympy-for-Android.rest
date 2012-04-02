@@ -16,20 +16,20 @@ IRC Nick : vipulnsward
 
 Coding Skills 
 ====
-	I am a polyglot programmer and have over 7 – 8 years of developement experience.  I have coded in C, C++, Java, Ruby, Python, Web 2.0 etc. I am seasoned J2EE/ Android Developer. 
-	I have been working on a linux box, since the beginning, and have been evagelizing the same.
-	I have used Python before for working on Web{Flask Framework} realated apps and Google App Engine Development.
-	My Final Year Project was in creating a torrent extension for jgit{Java Implementation of Git} and creating changes to internal workings of its pack-file representations. This was for  creating a sharing infrastructure, for sharing Blender realted movie production data, for Chamba Open Movie Project {chambaproject.in} So yes, I do know git. 
-	Apart from git, I had to reasearch cvs, svn, mercurial, bazaar, monotone, etc.
-	I have mostly worked on Java, on 20-25 odd projects.
+I am a polyglot programmer and have over 7 – 8 years of developement experience.  I have coded in C, C++, Java, Ruby, Python, Web 2.0 etc. I am seasoned J2EE/ Android Developer. 
+I have been working on a linux box, since the beginning, and have been evagelizing the same.
+I have used Python before for working on Web{Flask Framework} realated apps and Google App Engine Development.
+My Final Year Project was in creating a torrent extension for jgit{Java Implementation of Git} and creating changes to internal workings of its pack-file representations. This was for  creating a sharing infrastructure, for sharing Blender realted movie production data, for Chamba Open Movie Project {chambaproject.in} So yes, I do know git. 
+Apart from git, I had to reasearch cvs, svn, mercurial, bazaar, monotone, etc.
+I have mostly worked on Java, on 20-25 odd projects.
 
 Android Experience
-=====
+====
 	I have been an Android Developer and Tutor for the Last 2 years. I teach Android Basics and Advanced for {xpertechnologies.com} Xpertecnologies, Pune. I also develop App for the same. Last year I happen to have presented Demo at Droidcon{International Android Conference/ droidcon.in}, Bangalore, on Cloud to Device Messaging, which demostrated push notifications from GAE.
 	I specialize in “anything new” for Android and have created in core Bitmap Convolution Libraries, Iris recognition, Geo-Informatics potholes tracker{Research project at IIT, Bombay}, and other Research Applications. You can find more of my work over at Github.
 
 Sympy
-=====
+====
 I have been communicating with Sympy community and working accordingly based on the feedback for an Android Solution. I concentrated on the Android Solution using SL4A and provided a demo at 
 
 https://groups.google.com/d/msg/sympy/7oqm4LOX2m0/soRuJD0wkpsJ
