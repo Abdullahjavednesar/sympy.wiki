@@ -696,5 +696,6 @@ your link-id from http://www.google-melange.com.
 * Vinzent Steinberg (vsteinberg)
 * Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.
 * Gilbert Gede (gilbertgede)
+* Dale Lukas Peterson (luke)
 * Tom Bachmann (ness)
 * Jason Moore (moorepants) - sympy.physics.mechanics
