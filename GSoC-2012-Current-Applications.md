@@ -4,7 +4,7 @@ List your GSoC2012 Project Proposal wiki page here.
 
 Project Proposals:
 
-* [[GSoC-2012-Application--Saurabh-Jha--Implementing-Algorithm-For-Limits-Of-Series]]
+* [[GSoC-2012-Application--Saurabh-Jha--Implementing-Algorithm-For-Limits-Of-Series]]([[GSoC-2012-Application--Saurabh-Jha--Implementing-Algorithm-For-Limits-Of-Series]])
 * [[GSoC-2012-Application--Rishav-Binayak-Das--Mobile-Application-for-SymPy]]
 * [GSOC 2012 Application - Cylindrical Algebraic Decompostion](https://github.com/sympy/sympy/wiki/GSOC-2012-Application----Cylindrical-Algebraic-Decomposition)
 * [[GSoC-2012-Application:-Stefan-Krastanov:-Vector-Analysis]]
