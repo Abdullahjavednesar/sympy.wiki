@@ -52,31 +52,31 @@ Robert Colistete Jr, maintains library for running sympy on Android. This happen
 
 ##Timeline
 
-## April 6- April 23 (Pre-coding Phase)
+### April 6- April 23 (Pre-coding Phase)
 
 Demonstrate ease with SL4A by creating more demos, especially once surronding SymPy. Fix Up class of Functions to be provided with SymPy
 
-## April 23- May 21 (Community Bonding )
+### April 23- May 21 (Community Bonding )
 
 Fix up basic class of functions to be provider over Android.Research Output  rendering using MathML or counterpart to support SymPy. 
 Discuss and confirm the Class of Functions, to be provided for the Basic App.
 Finish a basic working set of functions of sympy using SL4A
 
-## May 21- July 8 (Coding Period )
+### May 21- July 8 (Coding Period )
 
 Work around the Input{Keyboard/MathML} solutions further. Provide SymPy Live subset natively.
 Finish working on basic class of functions. Re-Iterate to accomodate more functions, based on feedback from Community
 
-## July 9 (Mid-Term evaluation)
+### July 9 (Mid-Term evaluation)
 
-## July 9 -August 12 (Final Polishing)
+### July 9 -August 12 (Final Polishing)
 
 Finish Packaging the Solution. Fill in the wishlist based on Community Feedback. Write Tests for the App using Robotium. Accomodate Extra Features and make the App  Stable.
 
-## August 13 - August 20 (Pencils Down )
+### August 13 - August 20 (Pencils Down )
 
 Finish with writing Tests and working on manuals for the App. Tidy the Code and Create Documentation for the App.
 
-## August 20 - (Post GSoC period)
+### August 20 - (Post GSoC period)
 
 Continue integrating new set of functions. Simulate SymPy Live Conterpart and work on Plotting natively.
