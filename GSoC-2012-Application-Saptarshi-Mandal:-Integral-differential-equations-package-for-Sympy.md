@@ -36,12 +36,12 @@ If one of the limits of the integral is variable, then the equation is called a 
    c) Laplace method: This approach works for Volterra equations of the first and second kind whose Kernel satisfies a certain form. Specifically, the Kernel is a function of the difference of the arguments and has the form
 
       \[ \int_x^a \lambda K(x-t) \phi(t) \mathrm{d}t = f(x) + \phi(x) \]
-
-This approach works for both the first and the second kind.
+We can then apply the Laplace transform and solve for the unknown function. Taking the inverse Laplace of the unknown function then produces the answer that we need.
+This approach works for both the first and the second kind Volterra integral equation.
 
    d) For solving certain Volterra equations, we can reduce them to ODEs by continuously differentiating them. If the ODE formed is a linear ODE, it can be easily solved to generate the solution we need. This usually only works if the kernel of the integral equation can be expressed in the form:
       \[ 1-K(p) = Q(p)/R(p) \]
-where Q(p) and R(p) are polys of degree n.
+where Q(p) and R(p) are polys of degree n. The ODE we get is linear and is of order n. We can then use the standard solution techniques available in the ODE package to solve for it.
 
    e) Solution as a power series:  Consider the Fredholm equation: 
  
@@ -51,9 +51,9 @@ where Q(p) and R(p) are polys of degree n.
 
        \[ y(x) = f(x) + \sum_{n=1}^{\infty}\lambda^{n}\phi_{n}(x) \]
 
-We can apply the method of successive approximation as well for Fredholm equations.
+We can apply the method of successive approximation as well for Fredholm equations. The solution that we get will typically be a power series.
 
-   f) Reduction: It is possible to reduce equations of the second kind to that of the first in two possible ways. This is covered in [2]
+   f) Reduction: It is possible to reduce equations of the second kind to that of the first in two possible ways. This is covered in [2]. Once this reduction is done we can apply techniques pertaining to equations of the first kind to solve for the new equation.
 
    g) Solution of integral equation of first kind with a Cauchy kernel and Hilbert kernel.
 
@@ -79,11 +79,11 @@ Also, this time, I am hoping to get most of my work merged in as fast as possibl
 
 * Week 3-5: Implement all the solution techniques outlined for Volterra equations. Write a comprehensive test suite.
 
-* Week 6-9: Implement all the solution techniques outlined for Fredholm equations. Write a comprehensive test suite and get it merged in ASAP.
+* Week 6-8: Implement all the solution techniques outlined for Fredholm equations. Write a comprehensive test suite and get it merged in ASAP.
 
 The following weeks:
 
-* Week 10: Finish implementation of the system of ODEs solution pull request.
+* Week 9: Finish implementation of the system of ODEs solution pull request.
 
 * Read about non linear integral equations (we had not covered this in my undergraduate course)
 
