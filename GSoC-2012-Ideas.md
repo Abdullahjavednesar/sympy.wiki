@@ -697,3 +697,4 @@ your link-id from http://www.google-melange.com.
 * Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.
 * Gilbert Gede (gilbertgede)
 * Tom Bachmann (ness)
+* Jason Moore (moorepants) - sympy.physics.mechanics
