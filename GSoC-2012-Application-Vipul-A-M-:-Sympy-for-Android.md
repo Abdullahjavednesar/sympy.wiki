@@ -77,6 +77,6 @@ Finish Packaging the Solution. Fill in the wishlist based on Community Feedback.
 
 Finish with writing Tests and working on manuals for the App. Tidy the Code and Create Documentation for the App.
 
-### August 20 - (Post GSoC period)
+### August 20 - (Post GSoC )
 
 Continue integrating new set of functions. Simulate SymPy Live Conterpart and work on Plotting natively.
