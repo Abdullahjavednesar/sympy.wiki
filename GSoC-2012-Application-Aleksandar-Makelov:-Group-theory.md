@@ -29,14 +29,14 @@ I feel I have the mathematical background for the project - this year I'm taking
 ### (A possible) timeline
 
 * Weeks 1, 2 and 3 (April 23th - May 14th)
-   * Get familiar with the book/software sources (e.g. GAP)
-   * Find a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects.
-* Week 4 (May 14th - May 21st)
+   * Getting familiar with the book/software sources (e.g. GAP)
+   * Finding a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects.
+* Week 4 (May 14th - May 21st): Start of coding
    * Basic functionality: implementing the group object and the basic methods like handling different representations, and placeholders for basic group properties like finite, finitely presented, Abelian, cyclic, simple, ... that will be used later.
    * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition.
 * Weeks 5 & 6 (May 21st - June 4th)
   * Orbits & Stabilizers - probably the most basic algorithms, but they are needed all the time in advanced computations
-  * Schreier vectors, base & strong generating sets for a group of permutations - most group-theoretical algorithms rely heavily on first getting such a set for the group at hand.
+  * Schreier vectors and the Schreier-Sims algorithm, base & strong generating sets for a group of permutations - most group-theoretical algorithms rely heavily on first getting such a set for the group at hand.
 * Weeks 7 & 8 (June 4th - June 18th)
   * Coset enumeration by the Todd-Coxeter algorithm, and consequences: presentations of subgroups H < G of finite index in terms of the presentation of G.
 
