@@ -28,4 +28,4 @@ Project Proposals:
 
 * [GSOC 2012 Application Vipul A M: Sympy for Android](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Vipul-A-M-:-Sympy-for-Android)
 
-* [[GSoC 2012 Application Angadh Nanjangud: sympy.physics.mechanics]](https://github.com/sympy/sympy/wiki/GSoC-2012-Application----Angadh-Nanjangud----sympy.physics.mechanics)
+* [GSoC 2012 Application Angadh Nanjangud: sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application----Angadh-Nanjangud----sympy.physics.mechanics)
