@@ -24,3 +24,5 @@ Project Proposals:
 * [GSoC 2012 Application - Saptarshi Mandal : Integral differential equations for Sympy] (https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Saptarshi-Mandal:-Integral-differential-equations-package-for-Sympy) 
 
 * [GSoC 2012 Application Elliot Marshall: Euler-Lagrange Method](https://github.com/sympy/sympy/wiki/GSoC-Application-Elliot-Marshall:-Euler-Lagrange-Method)
+
+[GSOC 2012 Application Vipul A M: Sympy for Android](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Vipul-A-M-:-Sympy-for-Android)
