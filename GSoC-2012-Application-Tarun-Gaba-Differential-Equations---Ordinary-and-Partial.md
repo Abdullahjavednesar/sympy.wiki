@@ -36,14 +36,18 @@ My proposal consists of following contributions :-
 
 ## Implementation :-
 
-I would like to give a brief description on the algorithms to be utilised for the above mentioned deliverables.
+I would like to give a brief description on the algorithms to be utilised for the above mentioned deliverables. As a little extension i will try to post all the required algorithms (in pseudo code) alongwith the methods used on my blog.   http://tarzzzsympy.wordpress.com
 
 1) For extension of integrals I would be using substitution methods to simplify the integrals and then push it through Risch or corrseponding function to integrate it
 
-2) For solving Bessel's equation (a type of ordinary differential equation) i am going to use a power series method called Frobenius method and also include it as a hint to the "dsolve" function.
-(http://en.wikipedia.org/wiki/Frobenius_method)  
+2) For solving Bessel's equation (a type of ordinary differential equation) i am going to use a power series method called Frobenius method (http://en.wikipedia.org/wiki/Frobenius_method). 
+  and also include it as a hint to the "dsolve" function. 
+
 
 3) For solving Initial Value Problems in differential Equations a new set of arguments will be introduced to "dsolve" function which will involve taking initial values((f(x0)) as input and giving the particular solution of the equation.
+
+4) For solving a Linear system of Differential Equations (y' = Ay + g in matrix notation) method will include solving for the eigen-values and eigen-vector for "A" and then finding out the solution.
+ 
 
 ## Description of the work (By Timeline) :-
 
