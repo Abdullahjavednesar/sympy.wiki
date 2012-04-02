@@ -45,3 +45,38 @@ I have provided above my experience of working on  Android as a Developer. This 
 Having demonstrated use of Sympy and WebView for SL4A  by the demo app, and considering my past development experience makes me best suited to create the solution.
 
 I have been working and learing SL4A for the past month, and interacting with the Sympy Community. I finish my semesters in a Month, and will be able to devote the required time for working on Sympy during and after GSoC. Being an Android Developer and passing out soon, will help me concentrate even after the GSoC period ends.
+
+## Project Plan
+
+Robert Colistete Jr, maintains library for running sympy on Android. This happens to work perfectly well on SL4A. My Project mainly will deal will using this, to create an SL4A packaged solution. For this I intend to make use of WebView from SL4A, to create a counterpart of sympy live on Android, making it run natively.
+
+##Timeline
+
+## April 6- April 23 (Pre-coding Phase)
+
+Demonstrate ease with SL4A by creating more demos, especially once surronding SymPy. Fix Up class of Functions to be provided with SymPy
+
+## April 23- May 21 (Community Bonding )
+
+Fix up basic class of functions to be provider over Android.Research Output  rendering using MathML or counterpart to support SymPy. 
+Discuss and confirm the Class of Functions, to be provided for the Basic App.
+Finish a basic working set of functions of sympy using SL4A
+
+## May 21- July 8 (Coding Period )
+
+Work around the Input{Keyboard/MathML} solutions further. Provide SymPy Live subset natively.
+Finish working on basic class of functions. Re-Iterate to accomodate more functions, based on feedback from Community
+
+## July 9 (Mid-Term evaluation)
+
+## July 9 -August 12 (Final Polishing)
+
+Finish Packaging the Solution. Fill in the wishlist based on Community Feedback. Write Tests for the App using Robotium. Accomodate Extra Features and make the App  Stable.
+
+## August 13 - August 20 (Pencils Down )
+
+Finish with writing Tests and working on manuals for the App. Tidy the Code and Create Documentation for the App.
+
+## August 20 - (Post GSoC period)
+
+Continue integrating new set of functions. Simulate SymPy Live Conterpart and work on Plotting natively.
