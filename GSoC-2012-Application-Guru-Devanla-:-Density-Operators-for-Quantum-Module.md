@@ -27,6 +27,15 @@ Right now, another pull request [https://github.com/sympy/sympy/pull/1159] is cu
 ###Introduction to mailing list
 I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
 
+## Objectives of the project : What I would like to achieved ( requirements here )
+## Motivation : 
+## How my background fits:
+## Timeline ( based on 40 hour work week)
+## Some Implementation Details
+## Plan for weekly progress report ( via blog posts )
+
+
+
 
 
 
