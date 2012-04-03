@@ -31,3 +31,6 @@ Project Proposals:
 * [GSoC 2012 Application Angadh Nanjangud: sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application----Angadh-Nanjangud----sympy.physics.mechanics)
 
 * [GSoC-2012-Application:Sachin Irukula:Implementation of Quantifiers and Cylindrical algebraic decomposition algorithm](https://github.com/sympy/sympy/wiki/GSoC-2012-Application:Sachin-Irukula-:-Implementation-of-Quantifiers-and-Cylindrical-algebraic-decomposition-algorithm)
+
+* [GSoC 2012 Application Guru Devanla : Density Operators for Quantum Module]
+https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Guru-Devanla-:-Density-Operators-for-Quantum-Module
