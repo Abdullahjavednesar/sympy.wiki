@@ -16,3 +16,17 @@ My current setup is an Ubuntu system. I have been programming in Python for thre
 
 I am comfortable with GIT and my GitHub profile can be found at (https://github.com/gdevanla).
 
+
+## Getting to know the community/codebase
+
+###Patch requirement:
+I forked the git repository and began to tackle this issue: [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial pull request [ https://github.com/sympy/sympy/pull/1137 ], and it was concluded this needs more review and time. But, during this process I started familiarizing myself with the sympy.physics.quantum module. 
+
+Right now, another pull request [https://github.com/sympy/sympy/pull/1159] is currently being reviewed and certain requirements are still being decided.
+
+###Introduction to mailing list
+I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
+
+
+
+
