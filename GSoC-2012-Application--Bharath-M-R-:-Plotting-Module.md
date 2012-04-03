@@ -79,7 +79,7 @@ Write a tutorial on how to use the implicit plotting module. This will be simila
 
 **Week 11 -12**
 
-I will be done with the implicit plotting module. I would like to work on the back end for svgfig and integrate it with [SymPy Live](live.sympy.org).  Make the pull request to get it merged.
+I will be done with the implicit plotting module. I would like to work on the back end for svgfig and integrate it with [SymPy Live](live.sympy.org). This will provide us way to plot on [SymPy Live](live.sympy.org).  Make the pull request to get it merged.
 
 **Week 13**
 
