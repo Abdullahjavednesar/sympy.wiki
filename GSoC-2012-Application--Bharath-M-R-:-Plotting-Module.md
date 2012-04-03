@@ -102,7 +102,8 @@ If we have `<T,F>`, then the block has to be subdivided and probed.
 The recursion goes on till we reach to a block size of 1 pixel.
 
 ####Subpixel Computation.
-The general Pixel refining algorithm recursively checks whether an expression is valid  only up to a pixel level ie. the maximum resolution of checking is the pixel. Sometimes we will have situations where it cannot be decided whether a particular pixel has to be included or not. Subpixel Computation probes into regions inside the pixel and decides whether the pixel has to be included.
+The general Pixel refining algorithm recursively checks whether an expression is valid  only up to a pixel level ie. the maximum resolution of checking is the pixel. Sometimes we will have situations where it cannot be decided whether a particular pixel has to be included or not. Subpixel Computation probes into regions inside the pixel and decides whether the pixel has to be included. Though it may seem that subpixel computation is unnecessary when using matplotlib, it will be necessary when plotting implicit equations with
+equality like `e**y = x`.
  
 
 ####Interval Arithmetic
@@ -153,7 +154,7 @@ References
 
 [2] Adaptive polygonal approximation of parametric curves, Luiz Henrique de Figueiredo.
 
-[3] https://github.com/sympy/sympy/pull/673
+[3] [Stefan's pull request](https://github.com/sympy/sympy/pull/673)
 
 [4] [Jeff Tupper's MSc Thesis](http://www.dgp.utoronto.ca/people/mooncake/msc.html)
 
