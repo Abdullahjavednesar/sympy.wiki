@@ -74,7 +74,7 @@ Regarding Partial Trace operations, it will be decided if these operations need 
 Also, qapply.py will have to be modified to enable the density operators to be manipulated such that the final results involving density op are retained with muls are performed on density ops as input.
 
 Also, more detailed and recent discussions on the issue this project is attempting to solve can be found at
-(http://code.google.com/p/sympy/issues/detail?id=3199)
+(http://code.google.com/p/sympy/issues/detail?id=3199). The comments provide some more nitty-gritty details this section may not have.
 
 
 ## Plan for weekly progress report ( via blog posts )
