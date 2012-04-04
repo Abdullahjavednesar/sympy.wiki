@@ -27,8 +27,13 @@ Right now, another pull request [https://github.com/sympy/sympy/pull/1159] is cu
 ###Introduction to mailing list and mentor
 I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
 
-## Objectives of the project : What I would like to achieved ( requirements here )
-## Motivation : 
+## My Project
+
+### Goal The goal of this project is to add an implementation of density matrix and related functionality to the sympy.physics.quantum module. The density matrix implementation would include functionality to represent density matrices in different bases, make them work with states and tensor products of states. We will also implement a specialized density operator to deal with n-bit qubits. The density operator will also include methods to measure expectations, entropy/entanglements and also perform partial trace operations on  of tensors states or just qubits.
+
+### Motivation 
+
+
 ## How my background fits:
 ## Timeline ( based on 40 hour work week)
 
