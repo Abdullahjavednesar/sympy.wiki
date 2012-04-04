@@ -106,7 +106,7 @@ _To be continued!_
 ## Patch Requirement & work not yet merged
 
 Here's a link to my first pull request that got merged to sympy: 
-https://github.com/sympy/sympy/pull/1146#issuecomment-4600000
+https://github.com/sympy/sympy/pull/1146#
 
 Currently I'm working on a small module for manual manipulation of character tables (entering characters, taking direct sums, tensor products and duals of representations, decomposing representations into irreducible ones,...) which was motivated by a math course I'm taking this spring. Also, I have to brush up an even smaller module for determination of the Galois group of polynomials with rational coefficients of degrees up to 4.
 
