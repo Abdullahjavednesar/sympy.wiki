@@ -79,4 +79,6 @@ Also, more detailed and recent discussions on the issue this project is attempti
 
 ## Plan for weekly progress report ( via blog posts )
 
-I plan to start a blog to post my progress on a weekly basis. I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code and keep me under "control"!
+I plan to post my progress on a weekly basis to this following wiki:(Density Matrix implementation in sympy.physics.quantum module) 
+
+I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code and keep me under "control"!
