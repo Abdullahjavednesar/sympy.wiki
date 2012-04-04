@@ -70,7 +70,7 @@ These will be exclusively presentation dependent, since different things can be 
 * Finding the normal closure of a subgroup (done in [1], optimized for groups of large index by adjoining random conjugates; membership testing necessary)
 * Commutator subgroups & derived series
 * Quotients: for permutation groups this can be done rather easily (and is done, in [1] for example); for finitely presented groups, this is more complicated (but also done in [1])
-* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized algorithms for abelian groups. Presently the problem with this is that my references don't have a lot to say about Abelian groups specifically. Though in [1] there is a broad section for algorithms optimized for polycyclic groups, of which Abelian groups form a subclass.
+* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized algorithms for abelian groups. Presently the problem with this is that my references don't have a lot to say about Abelian groups specifically, so I might need other sources (or, in the worst case, come up with some naive algorithm (or, in the best case, come up with some efficient algorithm)). Though in [1] there is a broad section for algorithms optimized for polycyclic groups, of which Abelian groups form a subclass.
 
 **Other data structures**
 
@@ -82,13 +82,17 @@ Yet another helpful structure will be the coset table used during the coset enum
 
 All these can be effectively implemented using python lists.
 
+**Interface**
+
+TODO
+
 **General goals**
 
 I feel there is a lot more computational group theory that can go into sympy in the future, and so it is vital that these first steps establish considerably optimized versions of the fundamental algorithms discussed, and indeed of the entire infrastructure. The books [1],[2] offer powerful randomized versions which definitely should be used. Some work has already been done on permutations by Saptarshi Mandal, and it needs a bit of revision to make it more efficient (for example, improving the presentation of permutations in cycle notation). Also, Saptarshi has a pull request involving an implementation of permutation groups that can be used as a basis for subsequent work. 
 
 On the whole, in the end I want to have a project that is as extensible and efficient as possible given the time I have.
 
-### (A pessimistic) timeline: more permutation groups, less finitely presented groups, no matrix groups
+## (A pessimistic) timeline: more permutation groups, less finitely presented groups, no matrix groups
 
 * Pre-coding (until May 21st)
    * Getting familiar with the books/software resources (e.g. GAP, [1], [2]) and doing more research on the subject
@@ -104,12 +108,16 @@ On the whole, in the end I want to have a project that is as extensible and effi
 * Weeks 6 & 7 (June 25th - July 9th)
  * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup, presentations of subgroups H < G of finite index in terms of the presentation of G & pull request
 * Weeks 8 & 9 (July 9th - July 23rd)
- * More on permutation groups, and more consequences of the Schreier-Sims algorithm: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties, Sylow subgroups, the center, pointwise stabilizers; change of base & pull request
+ * More on permutation groups, and more consequences of the Schreier-Sims algorithm: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties, outputting all elements of a group, Sylow subgroups, the center, pointwise stabilizers, change of base,... & pull request
 * Week 10 (July 23rd - July 30th)
  * More on (finite) finitely presented groups: computing quotients; switching from a permutation presentation to generators & relations & pull request
 * Week 11 (July 30th - Aug 6th)
  * More on permutation groups: the p-core and the solvable radical
-* Week 12 (July 6th - Aug 13th): Last week of coding
+* Week 12 (July 6th - Aug 13th): Last week of actual coding
+ * Integrating some sort of database of known groups, like the ones used in GAP
+
+In an optimistic timeline, I'd also include the following:
+TODO
 
 ## Patch Requirement & work not yet merged
 
