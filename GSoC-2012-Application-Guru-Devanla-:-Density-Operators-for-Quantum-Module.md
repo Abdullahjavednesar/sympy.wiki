@@ -1,6 +1,5 @@
 ## THIS PROPOSAL IS WORK IN PROGRESS 
 
-
 ## My information
 
 * Name: Guru Devanla
@@ -31,7 +30,7 @@ I introduced myself to the list and also started having some conversation with B
 
 ### Goal 
 
-The goal of this project is to add an implementation of density matrix and related functionality to the sympy.physics.quantum module.  This functionality should extend the quantum module to support density operators for arbitrary quantum systems and for qubit related operations. The density matrix implementation would include functionality to represent density matrices in different bases, make them work with states and tensor products of states. We will also implement a specialized density operator to deal with n-bit qubits. The density operator will also include methods to measure expectations, entropy/entanglements and also perform partial trace operations on  of tensors states or just qubits.
+The goal of this project is to add an implementation of density matrix and related functionality to the sympy.physics.quantum module.  This functionality should extend the quantum module to support density operators for arbitrary quantum systems and for qubit related operations. The density matrix implementation would include functionality to represent density matrices in different bases, make them work with states and tensor products of states. We will also implement a specialized density operator to deal with n-bit qubits. The density operator will also include methods to measure expectations, entropy/entanglements and also perform partial trace operations on  of tensors states or just qubits. One other side effect of this goal would be to implement a generic Trace expression.
 
 ### Motivation 
 
@@ -54,5 +53,18 @@ On the personal side, working on this would expose me to a lot more algebra invo
 * **Weeks 9, 10**: If everything ok so far, start working on Time evolution. 
 * **Weeks 11, 12**: Buffer period.
 
-## Some Implementation Details
+## High-Level Implementation Details
+
+An implementation of density operators has been started by Brian Granger at (https://github.com/ellisonbg/sympy/tree/densityop). My plan is to start working of this branch.
+
+My first steps is to sync up the changes on this branch with the latest master. Then, as listed in the timeline section, I plan to structure the generic density operator as a class and possibly create a class for qubit related density operator that inherits from this. These classes will support states as tensor products. The qubit specific density operator will also support tensort products of multilple-qubits. These classes will also have _represent_<bases> methods to represent them in different bases.
+
+Before, building in full blown functionality into these classes, I plan to implement a generic Tr Expr. This expression should be able to take in single matrix or tensor products and evaluate the expression. 
+
+Regarding Partial Trace operations, it will be decided if these operations need to be part of the DensityOp classes or if they can be expressions by themselves. These partial trace operations will be fully capable of working with tensor products, sequence of states and and also on multi-qubit tensor products.
+
+Also, qapply.py will have to be modified to enable the density operators to be manipulated such that the final results involving density op are retained with muls are performed on density ops as input.
+
 ## Plan for weekly progress report ( via blog posts )
+
+I plan to start a blog to post my progress on a weekly basis. I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion.
