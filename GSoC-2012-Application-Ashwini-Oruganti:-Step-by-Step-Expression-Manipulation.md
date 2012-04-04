@@ -59,7 +59,7 @@ I'm dividing the complete framework into 2 parts:
 
 Here's a short description of how I plan to implement each of these:  
 
-1. We can design a data structure (say, OperationInfo) that has two components:  
+1. We can design a data structure (say, OperationStore) that has two components:  
    * a list of ways in which the operation under  can be performed, and   
    * the algorithm to compute a step in each of the ways listed (e.g., in case of differentiation, this will contain (or link to) the implementation of product rule, quotient rule, fdiff(), etc.)  
 2. The UI can implemented in the form of a few methods and a data structure (GenerateStep) that contains (or links to) the printing mechanism for a given operation's step.  
