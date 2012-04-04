@@ -45,12 +45,20 @@ On the personal side, working on this would expose me to a lot more algebra invo
 
 * **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community.
 * **Weeks 1, 2**  : DensityOp code restructure, represent, density op with tensors, 1 qubit, multi-qubit. 
-* **Week 3**      :  Generic Trace op.
-* **Weeks 4 ,5**  :  qapply for density op L and R operations
-* **Weeks 6 ,7**  :  Trace operation / partial trace operation general
-* **Weeks 7, 8**  :  Trace operation / partial trace operation qubits, n-qubits, tensor products w qubits
+* **Week 3**      : Generic Trace op.
+* **Weeks 4 ,5**  : qapply for density op L and R operations
+* **Weeks 6 ,7**  : Trace operation / partial trace operation general
+* **Weeks 7, 8**  : Trace operation / partial trace operation qubits, n-qubits, tensor products w qubits
 * **Weeks 9, 10** : If everything ok so far, start working on Time evolution. 
 * **Weeks 11, 12**: Buffer period.
+
+**Git Updates: 
+
+I plan to push regularly on a daily basis to my branch on github to help my mentor provide me regular feedback. That way I provide ample time for my mentor to review code before the scheduled pull request. 
+
+The plan is to submit a pull request at the end of every time period of the line item listed below. For example, there will be an pull request at the end of Week 2 and on at and of Week 3.
+
+Some of the time periods listed above may have an overlap, since all effort does not fit exactly into those slots, but for most part I plan to stick to it.
 
 ## High-Level Implementation Details
 
@@ -70,4 +78,4 @@ Also, more detailed and recent discussions on the issue this project is attempti
 
 ## Plan for weekly progress report ( via blog posts )
 
-I plan to start a blog to post my progress on a weekly basis. I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion.
+I plan to start a blog to post my progress on a weekly basis. I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code and keep me under "control"!
