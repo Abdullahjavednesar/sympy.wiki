@@ -5,7 +5,7 @@ If you want to just have the latest development version of SymPy, which is recom
 
 **Guide**
 
-This guide is specifically for Linux and Mac OS X.  On Windows, you can do the same thing using msysgit.
+This guide is specifically for Linux and Mac OS X.  On Windows, you can do the same thing using msysgit: [[Windows development using git]].
 
 Basically, if you have never used git before, you need to just install it either from your operating system's package manager (for Mac OS X, fink is recommended), or from http://git-scm.com/ and run::
 
