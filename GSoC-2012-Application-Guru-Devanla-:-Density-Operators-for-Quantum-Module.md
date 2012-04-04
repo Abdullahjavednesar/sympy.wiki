@@ -71,7 +71,7 @@ Before, building in full blown functionality into these classes, I plan to imple
 
 Regarding Partial Trace operations, it will be decided if these operations need to be part of the DensityOp classes or if they can be expressions by themselves. These partial trace operations will be fully capable of working with tensor products, sequence of states and and also on multi-qubit tensor products.
 
-Also, qapply.py will have to be modified to enable the density operators to be manipulated such that the final results involving density op are retained with muls are performed on density ops as input.
+Also, qapply.py will have to be modified to enable the density operators to be manipulated correctly. The final results involving density op must be retained when muls are performed on density ops as input.
 
 Also, more detailed and recent discussions on the issue this project is attempting to solve can be found at
 (http://code.google.com/p/sympy/issues/detail?id=3199). The comments provide some more nitty-gritty details this section may not have.
