@@ -108,7 +108,7 @@ print R2.x(point2)
 
 ### List of Features (i.e. rules to implement) and tentative class structure:
   - defining a manifold with arbitrary (in form and number) coordinates systems
-    - `Manifold(Basic)` (it is Basic so it can be used in expressions like tensor products of manifolds)
+    - `Manifold(Basic)` (it is Basic so it can be used in expressions like cartesian products of manifolds)
     - `CoordinateSystem(Basic)`
        - a number of common ones already implemented (eg `Cartesian2D` or `Polar`)
        - having `PointToCoordinates` and `CoordinatesToPoint` methods that are sympy functions
