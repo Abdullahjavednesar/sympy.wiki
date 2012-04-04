@@ -154,6 +154,7 @@ The examples are not written in OOP style in order to
 have the sequence of operations clearly shown.
 
 Transformations of coordinates:
+
 ```
 # define coordinate systems
 R2 = RectangularCoordinateSystem(dim=2)
@@ -169,6 +170,7 @@ x_and_y_in_terms_of_rho_and_theta = R2.to_coords(P2.to_point(Matrix([rho, theta]
 Get the differential equation in rectangular
 coordinates for the integral curve of a vector
 field defined in polar coordinates:
+
 ```
 R2 = RectangularCoordinateSystem(dim=2)
 P2 = PolarCoordinateSystem(dim=2)
@@ -181,6 +183,7 @@ eq = integral_curve_equation(field=A, coord=R2, vars=[x,y])
 Common manifolds will be already implemented in the
 code, but the user will be able to define new ones.
 Here is a very rough example of how this will be done:
+
 ```
 my_manifold = Manifold('R3')
 my_manifold.add_coord_system('cart')
@@ -195,6 +198,7 @@ my_manifold.status()
 ```
 
 It should also be possible to define cartesian products of manifolds (eg a torus):
+
 ```
 my_torus = circle_manifold*circle_manifold
 my_torus.coord_systems
