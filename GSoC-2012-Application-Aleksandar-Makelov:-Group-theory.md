@@ -38,11 +38,14 @@ Secondly, if the field is finite, the group is guaranteed to be finite as well -
 * (optional) if given a list of generators and relations between them, e.g. [(a,b),(a^5,b^2,baba^-1)] meaning generators a,b such that a^5,b^2 and baba^-1 are the identity element, the group object returned will be the corresponding group. This enters the realm of finitely presented groups which are not necessarily finite. Again, I was advised that this can be a bit too much for one summer, but if I find the time to do something in that direction I'll try to.
 
 Important information about the group will be stored in it once computed, to avoid computing it again. This includes:
-* basic true/false properties: Abelian, (finite), symmetric, alternating, dihedral, cyclic, simple
+
+* basic boolean properties: Abelian, (finite), symmetric, alternating, dihedral, cyclic, simple
 * size of the group
-* a generating set for the group, in particular one that has nice properties, such as the one produced from the Schreier-Sims algorithm.
+* a generating set for the group, in particular one that has nice properties, such as the one produced from the Schreier-Sims algorithm (as a list)
+* a base for the group, corresponding to the strong generating set from the previous point
 * references to group objects representing subgroups already computed.
 
+Storing the group as the set of all its elements will be avoided at all costs, as it is not necessary for successful computing and it is highly inefficient for large groups (and impossible for sufficiently large groups). The strong generating set from the Schreier-Sims algorithm has the advantage that group elements can be expressed as reasonably short words in this set [1]. 
 
 ### (A possible) timeline
 
