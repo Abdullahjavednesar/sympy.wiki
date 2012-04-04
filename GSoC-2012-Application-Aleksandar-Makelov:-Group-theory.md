@@ -90,15 +90,18 @@ On the whole, in the end I want to have a project that is as extensible and effi
 ### (A possible) timeline
 
 * Weeks 1, 2 and 3 (April 23th - May 14th)
-   * Getting familiar with the book/software sources (e.g. GAP)
-   * Finding a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects.
-* Week 4 (May 14th - May 21st): Start of coding
-   * Basic functionality: implementing the group object and the basic methods like handling different representations, and placeholders for basic group properties like finite, finitely presented, Abelian, cyclic, simple, ... that will be used later.
-   * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition.
+   * Getting familiar with the books/software resources (e.g. GAP, [1], [2])
+   * Finding a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects - along the lines discussed above
+* Week 4 (May 14th - May 21st): Beginning of coding
+   * Basic functionality: implementing the group object and the basic methods like handling different representations, and placeholders for the basic group properties like (finite), finitely presented, Abelian, ... that will be used later. & pull request
+   * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition; redesigning the perm_group class in the pull request by Saptarshi to serve the new, more general infrastructure & pull request
 * Weeks 5 & 6 (May 21st - June 4th)
-  * Orbits & Stabilizers - probably the most basic algorithms, but they are needed all the time in advanced computations
-  * Schreier vectors and the Schreier-Sims algorithm, base & strong generating sets for a group of permutations - most group-theoretical algorithms rely heavily on first getting such a set for the group at hand.
+  * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
+  * Schreier vectors and the (randomized) Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
 * Weeks 7 & 8 (June 4th - June 18th)
+ * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing, quotient groups by the transversal of a subgroup, 
+
+
   * Coset enumeration by the Todd-Coxeter algorithm, and consequences: presentations of subgroups H < G of finite index in terms of the presentation of G.
 
 _To be continued!_
@@ -116,6 +119,3 @@ References:
 [1] Derek F. Holt, Bettina Eick, Bettina, Eamonn A. O'Brien, "Handbook of computational group theory", Discrete Mathematics and its Applications (Boca Raton). Chapman & Hall/CRC, Boca Raton, FL, 2005. ISBN 1-58488-372-3
 
 [2] Permutation Group Algorithms, Ákos Seress, Cambridge University Press
-
-[3] The Implementation of Various. Algorithms for Permutation Groups. in the Computer Algebra System: AXIOM. N.J.Doye. 
-
