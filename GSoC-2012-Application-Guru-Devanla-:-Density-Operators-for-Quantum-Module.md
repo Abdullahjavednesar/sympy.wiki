@@ -32,7 +32,7 @@ I introduced myself to the list and also started having some conversation with B
 ## How my background fits:
 ## Timeline ( based on 40 hour work week)
 
-### Timeline
+?? Pull request timeline ??
 
 * **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community.
 * **Weeks 1, 2 & 3** (May 21-June 3th): DensityOp code restructure, represent, density op with tensors, 1 qubit, multi-qubit , Generic Trace op.
