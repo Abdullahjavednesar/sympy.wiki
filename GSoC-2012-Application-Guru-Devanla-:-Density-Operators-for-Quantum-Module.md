@@ -57,7 +57,7 @@ I plan to push regularly on a daily basis to my branch on github to help my ment
 
 The plan is to submit a pull request at the end of every time period of the line item listed below. For example, there will be an pull request at the end of Week 2 and on at and of Week 3.
 
-Some of the time periods listed above may have an overlap, since all effort does not fit exactly into those slots, but for most part I plan to stick to it.
+Some of the time periods listed above may have an overlap(Weeks 7), since all effort does not fit exactly into those slots.
 
 ## High-Level Implementation Details
 
