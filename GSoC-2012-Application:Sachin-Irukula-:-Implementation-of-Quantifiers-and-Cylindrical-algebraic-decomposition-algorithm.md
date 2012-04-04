@@ -84,12 +84,11 @@ https://github.com/sympy/sympy/pull/1156
 https://github.com/sympy/sympy/pull/1179  
 
 # **References:**
-[1] http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html  
+[1] http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.html  
 [2] http://reference.wolfram.com/mathematica/tutorial/RealPolynomialSystems.html  
 [3] Cylindrical Algebraic Decomposition I: The Basic Algorithm" by Dennis S. Arnon, George E.Collins, Scot McCallum.  
 [4] Quantifier elimination and cylindrical algebraic decomposition Bob F. Caviness, Jeremy R. Johnson  
-
-
+[5] http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html  
 
 
 
