@@ -46,7 +46,7 @@ _Properties_
 
 Important information about the group will be stored in it once computed, to avoid computing it again. This includes:
 
-* basic boolean properties: Abelian, (finite), symmetric, alternating, dihedral, cyclic, simple; also, the type of presentation - permutation, generators&relations, matrix
+* basic boolean properties: Abelian, (finite), symmetric, alternating, dihedral, cyclic, polycyclic; also, the type of presentation - permutation, generators&relations, matrix
 * size of the group
 * a generating set for the group, in particular one that has nice properties, such as the one produced from the Schreier-Sims algorithm (as a list) - when the group is presented by permutations
 * a base for the group, corresponding to the strong generating set from the previous point
@@ -69,7 +69,8 @@ These will be exclusively presentation dependent, since different things can be 
 * Finding the normal closure of a subgroup (done in [1], optimized for groups of large index by adjoining random conjugates; membership testing necessary)
 * Commutator subgroups & derived series
 * Quotients: for permutation groups this can be done rather easily (and is done, in [1] for example); for finitely presented groups, this is more complicated (but also done in [1])
-* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized the problem with this presently
+* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized algorithms for abelian groups. Presently the problem with this is that my references don't have a lot to say about Abelian groups specifically. Though in [1] there is a broad section for algorithms optimized for polycyclic groups, of which Abelian groups form a subclass.
+
 **Other data structures**
 
 Apart from that, the concept of a Schreier vector will be helpful. It encodes information about the orbit of an element in {1,2,...,n} under the action of a permutation group on that set, and in logical terms is nothing more than an indexed list.
@@ -79,6 +80,12 @@ Another important object is the so-called permutation word. When we have a permu
 Yet another helpful structure will be the coset table used during the coset enumeration in the Todd-Coxeter algorithm; it holds information about the cosets found so far.
 
 All these can be effectively implemented using python lists.
+
+**General goals**
+
+I feel there is a lot more computational group theory that can go into sympy in the future, and so it is vital that these first steps establish considerably optimized versions of the fundamental algorithms discussed, and indeed of the entire infrastructure. The books [1],[2] offer powerful randomized versions which definitely should be used. Some work has already been done on permutations by Saptarshi Mandal, and it needs a bit of revision to make it more efficient (for example, improving the presentation of permutations in cycle notation). Also, Saptarshi has a pull request involving an implementation of permutation groups that can be used as a basis for subsequent work. 
+
+On the whole, in the end I want to have a project that is as extensible and efficient as possible given the time I have.
 
 ### (A possible) timeline
 
@@ -108,8 +115,7 @@ References:
 
 [1] Derek F. Holt, Bettina Eick, Bettina, Eamonn A. O'Brien, "Handbook of computational group theory", Discrete Mathematics and its Applications (Boca Raton). Chapman & Hall/CRC, Boca Raton, FL, 2005. ISBN 1-58488-372-3
 
-[2] The Implementation of Various. Algorithms for Permutation Groups. in the Computer Algebra System: AXIOM. N.J.Doye. 
+[2] Permutation Group Algorithms, Ákos Seress, Cambridge University Press
 
-[3] Fundamental Permutation Group Algorithms for
-Symmetry Computation
+[3] The Implementation of Various. Algorithms for Permutation Groups. in the Computer Algebra System: AXIOM. N.J.Doye. 
 
