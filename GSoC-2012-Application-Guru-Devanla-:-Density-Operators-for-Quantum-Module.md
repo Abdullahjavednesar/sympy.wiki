@@ -44,7 +44,8 @@ Additionally, my current research experience in quantum computing puts me at a u
 
 ## Timeline ( based on 40 hour work week)
 
-* **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community.
+* **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community. Other modules that I plan to get familiar with during this time 
+
 * **Weeks 1, 2**  : density.py and qubitdensity.py code restructure, add represent, density op with tensors,  and multi-qubit tensors. 
 * **Week 3**      : Generic Trace op and operations related to Tr(matrix), Tr(tensor products)
 * **Weeks 4 ,5**  : qapply for density op L and R operations. Change and test for both generic and qubit          related density op.
