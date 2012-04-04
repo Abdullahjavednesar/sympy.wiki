@@ -38,9 +38,8 @@ The density matrix is an important representation/tool in quantum mechanics and 
 
 On the personal side, working on this would expose me to a lot more algebra involved in using density operators, which I could use in my current research. I have been using libquantum implementation for my simulations, but even libqauntum does not provide the functionality we plan to build as part of this module.
 
-
-
 ## How my background fits:
+
 ## Timeline ( based on 40 hour work week)
 
 * **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community.
@@ -52,7 +51,7 @@ On the personal side, working on this would expose me to a lot more algebra invo
 * **Weeks 9, 10** : If everything ok so far, start working on Time evolution. 
 * **Weeks 11, 12**: Buffer period.
 
-**Git Updates: 
+###Git Updates: 
 
 I plan to push regularly on a daily basis to my branch on github to help my mentor provide me regular feedback. That way I provide ample time for my mentor to review code before the scheduled pull request. 
 
