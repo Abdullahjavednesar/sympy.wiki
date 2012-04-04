@@ -24,7 +24,7 @@ I forked the git repository and began to tackle this issue: [http://code.google.
 
 Right now, another pull request [https://github.com/sympy/sympy/pull/1159] is currently being reviewed and certain requirements are still being decided.
 
-###Introduction to mailing list
+###Introduction to mailing list and mentor
 I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
 
 ## Objectives of the project : What I would like to achieved ( requirements here )
