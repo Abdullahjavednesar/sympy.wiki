@@ -36,20 +36,24 @@ The goal of this project is to add an implementation of density matrix and relat
 
 The density matrix is an important representation/tool in quantum mechanics and quantum computing. It is used to measure and perform calculations on mixed states of quantum systems. Providing this functionality to the current quantum module will greatly extend the use the quantum modules by both researchers and student looking to work on quantum mechanics and more importantly quantum computing. For a computer science research student like me, having such tools would help tremendously is quickly prototyping and running some simulations involving density operators. Dealing with bipartite systems is easier, but once we need to perform measurements on arbitrary sized  systems having such operations would be very helpful.
 
-On the personal side, working on this would expose me to a lot more algebra involved in using density operators, which I could use in my current research. I have been using libquantum implementation for my simulations, but even libqauntum does not provide the functionality we plan to build as part of this module.
+On the personal side, working on this would expose me to a lot more algebra involved in using density operators, which I could use in my current research. I have been using libquantum.c implementation for my simulations, but even libqauntum library does not provide the functionality we plan to build as part of this module. I hope to continue contributing to Sympy community past summer as I continue working in this exciting area.
 
 ## How my background fits:
+
+As stated in the background section I am a polyglot and also experienced in using Python for large scale live projects. This is in addition to the years of experience I have developing software for time-critical functions like the trading/analytic application.
+
+Additionally, my current research experience in quantum computing puts me at a unique position to apply my programming skills and my knowledge in this very specialized area. I hope this "_mixed state_" will be an asset while I spend my summer contributing to Sympy. I am also inspired by the fact that I can continue using Sympy (including my contribution) for my ongoing research past summer. 
 
 ## Timeline ( based on 40 hour work week)
 
 * **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community.
-* **Weeks 1, 2**  : DensityOp code restructure, represent, density op with tensors, 1 qubit, multi-qubit. 
-* **Week 3**      : Generic Trace op.
-* **Weeks 4 ,5**  : qapply for density op L and R operations
-* **Weeks 6 ,7**  : Trace operation / partial trace operation general
+* **Weeks 1, 2**  : density.py and qubitdensity.py code restructure, add represent, density op with tensors,  and multi-qubit tensors. 
+* **Week 3**      : Generic Trace op and operations related to Tr(matrix), Tr(tensor products)
+* **Weeks 4 ,5**  : qapply for density op L and R operations. Change and test for both generic and qubit          related density op.
+* **Weeks 6 ,7**  : Trace operation / partial trace operation for general density op
 * **Weeks 7, 8**  : Trace operation / partial trace operation qubits, n-qubits, tensor products w qubits
-* **Weeks 9, 10** : If everything ok so far, start working on Time evolution. 
-* **Weeks 11, 12**: Buffer period.
+* **Weeks 9, 10** : If everything okay so far, start working on Time evolution. 
+* **Weeks 11, 12**: Buffer period. Clean up code, review documentation and complete pending tasks based on agreements with the mentor.
 
 ###Git Updates: 
 
