@@ -29,9 +29,16 @@ I introduced myself to the list and also started having some conversation with B
 
 ## My Project
 
-### Goal The goal of this project is to add an implementation of density matrix and related functionality to the sympy.physics.quantum module. The density matrix implementation would include functionality to represent density matrices in different bases, make them work with states and tensor products of states. We will also implement a specialized density operator to deal with n-bit qubits. The density operator will also include methods to measure expectations, entropy/entanglements and also perform partial trace operations on  of tensors states or just qubits.
+### Goal 
+
+The goal of this project is to add an implementation of density matrix and related functionality to the sympy.physics.quantum module.  This functionality should extend the quantum module to support density operators for arbitrary quantum systems and for qubit related operations. The density matrix implementation would include functionality to represent density matrices in different bases, make them work with states and tensor products of states. We will also implement a specialized density operator to deal with n-bit qubits. The density operator will also include methods to measure expectations, entropy/entanglements and also perform partial trace operations on  of tensors states or just qubits.
 
 ### Motivation 
+
+The density matrix is an important representation/tool in quantum mechanics and quantum computing. It is used to measure and perform calculations on mixed states of quantum systems. Providing this functionality to the current quantum module will greatly extend the use the quantum modules by both researchers and student looking to work on quantum mechanics and more importantly quantum computing. For a computer science research student like me, having such tools would help tremendously is quickly prototyping and running some simulations involving density operators. Dealing with bipartite systems is easier, but once we need to perform measurements on arbitrary sized  systems having such operations would be very helpful.
+
+On the personal side, working on this would expose me to a lot more algebra involved in using density operators, which I could use in my current research. I have been using libquantum implementation for my simulations, but even libqauntum does not provide the functionality we plan to build as part of this module.
+
 
 
 ## How my background fits:
