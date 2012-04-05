@@ -44,15 +44,18 @@ Additionally, my current research experience in quantum computing puts me at a u
 
 ## Timeline ( based on 40 hour work week)
 
-* **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community. Other modules that I plan to get familiar with during this time 
+* **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community. In addition, I plan to read up and get comfortable with continuous Hilbert spaces to help in the implementation of position and momentum density matrices and also on Time evolution. Overall, I plan to use this period to read up on existing code and quantum mechanics pieces I am not familiar with.
 
-* **Weeks 1, 2**  : density.py and qubitdensity.py code restructure, add represent, density op with tensors,  and multi-qubit tensors. 
-* **Week 3**      : Generic Trace op and operations related to Tr(matrix), Tr(tensor products)
-* **Weeks 4 ,5**  : qapply for density op L and R operations. Change and test for both generic and qubit          related density op.
-* **Weeks 6 ,7**  : Trace operation / partial trace operation for general density op
-* **Weeks 7, 8**  : Trace operation / partial trace operation qubits, n-qubits, tensor products w qubits
-* **Weeks 9, 10** : If everything okay so far, start working on Time evolution. 
-* **Weeks 11, 12**: Buffer period. Clean up code, review documentation and complete pending tasks based on agreements with the mentor.
+* **Weeks 1,2 ** : density.py code restructure  based on what is needed for to (a) implement represent, (b) position momentum density matrices. TensorProduct.py also will be updated to handle Tensor Products of mixed spaces/discrete systems correctly. Implement density matrices for position and momentum.
+
+* **Week 3,4**    :  Qubit density matrices, qubit density matrices with tensor products. 
+* **Weeks 5,6**  : qapply for density op L and R operations. Change and test for both generic and qubit          related density op., density op with tensors,  and multi-qubit tensors.
+
+By end of 6th week, most of the infrastructure to use density matrices should be available. From here on we build the other operations related to density matrices.
+
+* **Weeks 7 ,8**  : Generic Trace op and operations related to Tr(matrix), Tr(tensor products),  Partial Trace operations :general density op, n-qubits , tensor products of n-qubits
+* **Weeks 9, 10** : Start work on Time evolution. 
+* **Weeks 11,12 **: Buffer period. Clean up code, review documentation and complete pending tasks based on agreements with the mentor.
 
 ###Git Updates: 
 
