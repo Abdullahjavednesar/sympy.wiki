@@ -71,12 +71,11 @@ My first steps is to sync up the changes on this branch with the latest master. 
 Before, building in full blown functionality into these classes, I plan to implement a generic Tr Expr. This expression should be able to take in single matrix or tensor products and evaluate the expression. Examples: Tr(matrix), Tr(TensorProducts).
 
 Regarding Partial Trace operations, it will be decided if these operations need to be part of the DensityOp classes or if they can be expressions by themselves. These partial trace operations will be fully capable of working with tensor products, sequence of states and and also on multi-qubit tensor products.
+
 Examples:
-TrPartial( density( a_1 \otimes b_1, a_2 \otimes b_2, ..), 0)  to trace B
-TrPartial( density( a_1 \otimes b_1 \otimes c_1, a_2 \otimes b_2 \otimes c_2, ..), 1,2)  to trace BC
-
-where a_i \in A, b_i  in \B , c_i  in C
-
+Given  a_i \in A, b_i  in \B , c_i  in C:
+* TrPartial( density( a_1 \otimes b_1, a_2 \otimes b_2, ..), 0)  to trace B 
+* TrPartial( density( a_1 \otimes b_1 \otimes c_1, a_2 \otimes b_2 \otimes c_2, ..), 1,2)  to trace BC
 
 Also, qapply.py will have to be modified to enable the density operators to be manipulated correctly. The final results involving density op must be retained when muls are performed on density ops as input.
 
