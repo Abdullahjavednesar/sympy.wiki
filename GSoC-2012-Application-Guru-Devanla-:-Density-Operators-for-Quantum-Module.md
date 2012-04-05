@@ -46,12 +46,12 @@ Additionally, my current research experience in quantum computing puts me at a u
 
 * **Startup period** (April 24-May 21): Become more familiar with the quantum code base; sketch out a more detailed design of the modules which will implement the proposed functionality and discuss with the sympy community. In addition, I plan to read up and get comfortable with continuous Hilbert spaces to help in the implementation of position and momentum density matrices and also on Time evolution. Overall, I plan to use this period to read up on existing code and quantum mechanics pieces I am not familiar with.
 
-* **Weeks 1,2 ** : density.py code restructure  based on what is needed for to (a) implement represent, (b) position momentum density matrices. TensorProduct.py also will be updated to handle Tensor Products of mixed spaces/discrete systems correctly. Implement density matrices for position and momentum.
+* **Weeks 1,2** : density.py code restructure  based on what is needed for to (a) implement represent, (b) position momentum density matrices. TensorProduct.py also will be updated to handle Tensor Products of mixed spaces/discrete systems correctly. Implement density matrices for position and momentum.
 
 * **Week 3,4**    :  Qubit density matrices, qubit density matrices with tensor products. 
 * **Weeks 5,6**  : qapply for density op L and R operations. Change and test for both generic and qubit          related density op., density op with tensors,  and multi-qubit tensors.
 
-By end of 6th week, most of the infrastructure to use density matrices should be available. From here on we build the other operations related to density matrices.
+By end of 6th week, most of the infrastructure to use density matrices should be available. From here on we build the other operations related to density matrices.This will be a good point to review overall implementation before moving forward.
 
 * **Weeks 7 ,8**  : Generic Trace op and operations related to Tr(matrix), Tr(tensor products),  Partial Trace operations :general density op, n-qubits , tensor products of n-qubits
 * **Weeks 9, 10** : Start work on Time evolution. 
