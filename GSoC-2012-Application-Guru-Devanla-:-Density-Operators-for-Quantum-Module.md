@@ -10,14 +10,14 @@
 
 ## My coding platform
 
-My current setup is an 32-bit Ubuntu system. I have been programming in Python for three years now for my research projects including live projects at National Center For Data Mining at UIC for 2 years. Prior to that. I have worked on both Java and C# based projects.
+My current setup is a 32-bit Ubuntu system. I have been programming in Python for three years now for my research projects including live projects at National Center For Data Mining at UIC for 2 years. Prior to that, I have worked on both Java and C# based projects.
 
-I am comfortable with GIT and my GitHub profile can be found at (https://github.com/gdevanla). I have experience working with remote teams ( with team members I have never met and only communicated through phone and email).
+I am comfortable with GIT and my GitHub profile can be found at (https://github.com/gdevanla). I have experience working with remote teams (with team members I have never met and only communicated through phone and email).
 
 ## Getting to know the community/codebase
 
 ###Patch requirement:
-I forked the git repository and began work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial pull request [ https://github.com/sympy/sympy/pull/1137 ], and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
+I forked the git repository and began to work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial pull request [ https://github.com/sympy/sympy/pull/1137 ], and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
 
 Currently, another pull request [https://github.com/sympy/sympy/pull/1159] is currently being reviewed and certain requirements are still being decided as part of the comments thread.
 
