@@ -74,6 +74,7 @@ Regarding Partial Trace operations, it will be decided if these operations need 
 
 Examples:
 Given  a_i \in A, b_i  in \B , c_i  in C:
+
 * TrPartial( density( a_1 \otimes b_1, a_2 \otimes b_2, ..), 0)  to trace B 
 * TrPartial( density( a_1 \otimes b_1 \otimes c_1, a_2 \otimes b_2 \otimes c_2, ..), 1,2)  to trace BC
 
