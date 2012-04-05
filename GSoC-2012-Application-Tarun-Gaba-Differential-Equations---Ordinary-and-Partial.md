@@ -34,7 +34,7 @@ My proposal consists of following contributions :-
 
 4)  To extend the Symbolic Integrator to include certain specific 'Types' of integrals which have currently not been implemented like trigonometric integrals of type 'sin*tan', 'sin*sec' etc and polynomials of these functions.
 
-## Implementation :-
+## Implementation :- 
 
 I would like to give a brief description on the algorithms to be utilised for the above mentioned deliverables. As a little extension i will try to post all the required algorithms (in pseudo code) alongwith the methods used on my blog.   http://tarzzzsympy.wordpress.com
 
@@ -46,7 +46,24 @@ I would like to give a brief description on the algorithms to be utilised for th
 
 3) For solving Initial Value Problems in differential Equations a new set of arguments will be introduced to "dsolve" function which will involve taking initial values((f(x0)) as input and giving the particular solution of the equation.
 
-4) For solving a Linear system of Differential Equations (y' = Ay + g in matrix notation) method will include solving for the eigen-values and eigen-vector for "A" and then finding out the solution.
+4) For solving a Linear system of Differential Equations (y' = Ay + g in matrix notation) method will include solving for the eigen-values and eigen-vector or "A" and then finding out the solution. The user inteferace will be similar as that for system of linear equations.
+
+5) for solving pde's i will write a very brief algorithm here. The user inteferace will be similar as that of ordinary differential equations using the "hint"
+   and "best_hint" concepts and taking boundary values in the form of arguments.
+
+i) 1-D wave equation / heat equation :- the equation types are different but their solving methodology is somewhat similar which consists of
+                        a) Applying method of separation of variables (product method) to obtain two ode's.
+                        b) determining solution which which satisfies the boundary conditions and getting eigen-functions for corresponding eigen-values.
+                        c) building up the final solution for the wave / heat equation.
+
+ii) 2-D wave equation (rectangular membrane problem) :- a) separation of variables to get three ordinary differential equations.
+                                                        b) applying boundary values which would be taken as arguments.		
+                                                        c) building up the final solution. 
+
+iii) Laplace's Equation (2-D/3-D) :- Only "First Boundary Value Problem / Dirichlet's Problem" will be taken. 													
+                                     a) Converting the problem into spherical coordinates.
+									 b) Using separation of variables changing it into an ordinary differential equation.
+									 c) building the solution in rectangular/cartesian coordinates.
  
 
 ## Description of the work (By Timeline) :-
