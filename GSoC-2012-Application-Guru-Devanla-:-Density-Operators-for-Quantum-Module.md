@@ -85,7 +85,7 @@ Given  a_i \in A, b_i  in \B , c_i  in C:
 Also, qapply.py will have to be modified to enable the density operators to be manipulated correctly. The final results involving density op must be retained when muls are performed on density ops as input.
 
 Also, more detailed and recent discussions on the issue this project is attempting to solve can be found at
-(http://code.google.com/p/sympy/issues/detail?id=3199). The comments provide some more nitty-gritty details this section may not have.
+[Issue 3199](http://code.google.com/p/sympy/issues/detail?id=3199). The comments provide some more nitty-gritty details this section may not have.
 
 
 ## Plan for weekly progress report ( via blog posts )
