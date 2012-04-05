@@ -17,7 +17,7 @@ I am comfortable with GIT and my GitHub profile can be found at (https://github.
 ## Getting to know the community/codebase
 
 ###Patch requirement:
-I forked the git repository and began to work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial [Pull request 1137][(https://github.com/sympy/sympy/pull/1137), and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
+I forked the git repository and began to work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial [Pull request 1137](https://github.com/sympy/sympy/pull/1137), and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
 
 Currently, another pull request [Pull request 1159] (https://github.com/sympy/sympy/pull/1159) is currently being reviewed and certain requirements are still being decided as part of the comments thread.
 
