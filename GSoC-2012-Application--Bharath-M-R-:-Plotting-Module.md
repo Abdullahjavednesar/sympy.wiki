@@ -87,7 +87,7 @@ Add an adaptive sampling method for Stefan Krastanov's plotting module based on 
 
 Implementation details.
 -----------------------
-I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. During the initial stages, when I am not using my extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will call the `eval` function with the expression in  Interval Arithmetic class for a given interval. I will reusing expression parsing from lambdify and the evaluation will happen according to a set of rules for each function. 
+I will be extending the BaseSeries class of [3] and writing a separate plot function for implicit functions. During the initial stages, when I am not using my extended interval arithmetic library, I will be using lambdify for my evaluations. When I start using my extended interval arithmetic library I will call the `eval` function with the expression in  Interval Arithmetic class for a given interval. I will reusing expression parsing from lambdify and the evaluation will happen according to a set of rules for each function. Once  the expression is satisfied by the interval, we use the matplotlib's `fill_between` to fill the interval region. I am also looking also at the polygon class to see whether it is possible to use it and fill rectangular regions.
 
 #### Overview of the plotting algorithm.
 We recursively subdivide the plotting region into smaller blocks and verify whether the expression is valid in the block. This will result in 3 results.
