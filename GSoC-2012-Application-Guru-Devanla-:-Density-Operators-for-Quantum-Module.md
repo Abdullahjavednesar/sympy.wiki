@@ -68,7 +68,7 @@ The plan is to submit a pull request at the end of every time period of the line
 An implementation of density operators has been started by Brian Granger at (https://github.com/ellisonbg/sympy/tree/densityop). My plan is to start working of this branch.
 
 My first steps is to sync up the changes on this branch with the latest master. Then, as listed in the timeline section, I plan to structure the generic density operator as a class. Following this I plan to implement density matrices for position and momentum operators. The tensorproducts.py will be updated to support these changes. The changes on tensorproduct.py will include changes to representing mixed spaces.
-These classes will also have _represent_<bases> methods to represent them in different bases.
+These classes will also have \_represent\_<bases> methods to represent them in different bases.
 
 Following the generic density matrix implementation, I plan to extend this to qubit related denisty matrices. These classes will support states as tensor products. The qubit specific density operator will also support tensort products of multilple-qubits. 
 
