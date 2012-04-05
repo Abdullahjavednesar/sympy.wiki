@@ -75,7 +75,7 @@ We can solve this for as many values of n as we desire.
    h) Solution of Fredholm equation of the second kind using Resolvent kernel
 A solution using the reolvent kernel is given as
 
-        \[ \int_b^a R(x,t;\lambda) \f(t) \mathrm{d}t = f(x) + \phi(x) \]
+        \[ \int_b^a R(x,t;\lambda) f(t) \mathrm{d}t = f(x) + \phi(x) \]
 
 where the function f is known.
 The resolvent kernel R is expressed as a function of the Fredholm determinant and the Fredholm minor.
