@@ -17,12 +17,12 @@ I am comfortable with GIT and my GitHub profile can be found at (https://github.
 ## Getting to know the community/codebase
 
 ###Patch requirement:
-I forked the git repository and began to work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial pull request [ https://github.com/sympy/sympy/pull/1137 ], and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
+I forked the git repository and began to work on [http://code.google.com/p/sympy/issues/detail?id=3169]. This issue was created after my initial pull request [Patch Requirement] (https://github.com/sympy/sympy/pull/1137), and it was concluded this needs more review and time. But, during this process I got to work on the sympy.physics.quantum module which helped me quickly ramp up and understand what features were lacking in the module.
 
-Currently, another pull request [https://github.com/sympy/sympy/pull/1159] is currently being reviewed and certain requirements are still being decided as part of the comments thread.
+Currently, another pull request [Patch Requirement] (https://github.com/sympy/sympy/pull/1159) is currently being reviewed and certain requirements are still being decided as part of the comments thread.
 
 ###Introduction to mailing list and mentor
-I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
+I introduced myself to the list and also started having some conversation with Brian Granger who has been involved with the quantum module. Some of the discussions I had with him can be found on the issue pages [Issue 3199] (http://code.google.com/p/sympy/issues/detail?id=3199) and also in the mailing list. 
 
 ## My Project
 
