@@ -55,21 +55,22 @@ By end of 6th week, most of the infrastructure to use density matrices should be
 
 * **Weeks 7 ,8**  : Generic Trace op and operations related to Tr(matrix), Tr(tensor products),  Partial Trace operations :general density op, n-qubits , tensor products of n-qubits
 * **Weeks 9, 10** : Start work on Time evolution. 
-* **Weeks 11,12 **: Buffer period. Clean up code, review documentation and complete pending tasks based on agreements with the mentor.
+* **Weeks 11,12**: Buffer period. Clean up code, review documentation and complete pending tasks based on agreements with the mentor.
 
 ###Git Updates: 
 
 I plan to push regularly on a daily basis to my branch on github to help my mentor provide me regular feedback. That way I provide ample time for my mentor to review code before the scheduled pull request. 
 
-The plan is to submit a pull request at the end of every time period of the line item listed below. For example, there will be an pull request at the end of Week 2 and on at and of Week 3.
-
-Some of the time periods listed above may have an overlap(Weeks 7), since all effort does not fit exactly into those slots.
+The plan is to submit a pull request at the end of every time period of the line item listed below. For example at end of week 2, 4, 6 etc.
 
 ## High-Level Implementation Details
 
 An implementation of density operators has been started by Brian Granger at (https://github.com/ellisonbg/sympy/tree/densityop). My plan is to start working of this branch.
 
-My first steps is to sync up the changes on this branch with the latest master. Then, as listed in the timeline section, I plan to structure the generic density operator as a class and possibly create a class for qubit related density operator that inherits from this. These classes will support states as tensor products. The qubit specific density operator will also support tensort products of multilple-qubits. These classes will also have _represent_<bases> methods to represent them in different bases.
+My first steps is to sync up the changes on this branch with the latest master. Then, as listed in the timeline section, I plan to structure the generic density operator as a class. Following this I plan to implement density matrices for position and momentum operators. The tensorproducts.py will be updated to support these changes. The changes on tensorproduct.py will include changes to representing mixed spaces.
+These classes will also have _represent_<bases> methods to represent them in different bases.
+
+Following the generic density matrix implementation, I plan to extend this to qubit related denisty matrices. These classes will support states as tensor products. The qubit specific density operator will also support tensort products of multilple-qubits. 
 
 Before, building in full blown functionality into these classes, I plan to implement a generic Tr Expr. This expression should be able to take in single matrix or tensor products and evaluate the expression. Examples: Tr(matrix), Tr(TensorProducts).
 
