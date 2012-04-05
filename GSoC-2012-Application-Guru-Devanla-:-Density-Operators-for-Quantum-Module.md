@@ -30,13 +30,13 @@ The goal of this project is to add an implementation of density matrix and relat
 
 ### Motivation 
 
-The density matrix is an important representation/tool in quantum mechanics and quantum computing. It is used to measure and perform calculations on mixed states of quantum systems. Providing this functionality to the current quantum module will greatly extend the use the quantum modules by both researchers and student looking to work on quantum mechanics and more importantly quantum computing. For a computer science research student like me, having such tools would help tremendously is quickly prototyping and running some simulations involving density operators. Dealing with bipartite systems is easier, but once we need to perform measurements on arbitrary sized  systems having such operations would be very helpful.
+The density matrix is an important representation/tool in quantum mechanics and quantum computing. It is used to measure and perform calculations on mixed states of quantum systems. Providing this functionality to the current quantum module will greatly extend the use of the quantum modules by both researchers and students' looking to work on quantum mechanics and more importantly quantum computing. For a computer science research student like me, having such tools would help tremendously in quickly prototyping and running some simulations involving density operators. Dealing with bipartite systems is easier, but once we need to perform measurements on arbitrary sized  systems having such operations would be very helpful.
 
 On the personal side, working on this would expose me to a lot more algebra involved in using density operators, which I could use in my current research. I have been using libquantum.c implementation for my simulations, but even libqauntum library does not provide the functionality we plan to build as part of this module. I hope to continue contributing to Sympy community past summer as I continue working in this exciting area.
 
 ## How my background fits:
 
-As stated in the background section I am a polyglot and also experienced in using Python for large scale live projects. This is in addition to the years of experience I have developing software for time-critical functions like the trading/analytic application.
+As stated in the background section I am a polyglot and also experienced in using Python for large scale live projects. This is in addition to the years of experience I have in developing software for time-critical functions like the trading/analytic application.
 
 Additionally, my current research experience in quantum computing puts me at a unique position to apply my programming skills and my knowledge in this very specialized area. I hope this "_mixed state_" will be an asset while I spend my summer contributing to Sympy. I am also inspired by the fact that I can continue using Sympy (including my contribution) for my ongoing research past summer. 
 
@@ -63,7 +63,7 @@ The plan is to submit a pull request at the end of every time period of the line
 
 ## High-Level Implementation Details
 
-An implementation of density operators has been started by Brian Granger at (https://github.com/ellisonbg/sympy/tree/densityop). My plan is to start working of this branch.
+An implementation of density operators has been started by Brian Granger at (https://github.com/ellisonbg/sympy/tree/densityop). My plan is to start working off this branch.
 
 My first steps is to sync up the changes on this branch with the latest master. Then, as listed in the timeline section, I plan to structure the generic density operator as a class. Following this I plan to implement density matrices for position and momentum operators. The tensorproducts.py will be updated to support these changes. The changes on tensorproduct.py will include changes to representing mixed spaces.
 These classes will also have \_represent\_<bases> methods to represent them in different bases.
@@ -90,4 +90,4 @@ Also, more detailed and recent discussions on the issue this project is attempti
 
 I plan to post my progress on a weekly basis to [GSoc 2012 wiki](https://github.com/gdevanla/sympy/wiki/GSoc-2012---Density-Matrix-implementation-in-sympy.physics.quantum-module). By using the github wiki for the project provides another form of documentation that gets carried forward with the code base.
 
-I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code and keep me under "control"!
+I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code based on the time lines provided that ensure the delivery time lines are met smoothly.
