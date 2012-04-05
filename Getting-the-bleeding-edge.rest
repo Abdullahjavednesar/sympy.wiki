@@ -24,7 +24,7 @@ Installing is not recommended for non-release versions, because the development 
 
 However, there is a way to install globally that will automatically update when you update from git.  Use::
 
-    ./setup.py develop
+    ./setupegg.py develop
 
 This will set the global SymPy to point to the git directory.  Now, any time you change the git directory (i.e., by doing a `git pull`), the global version will automatically be updated to that.
 
