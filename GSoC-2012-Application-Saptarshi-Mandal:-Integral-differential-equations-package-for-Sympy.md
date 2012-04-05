@@ -37,7 +37,17 @@ If one of the limits of the integral is variable, then the equation is called a 
 
       \[ \int_x^a \lambda K(x-t) \phi(t) \mathrm{d}t = f(x) + \phi(x) \]
 We can then apply the Laplace transform and solve for the unknown function. Taking the inverse Laplace of the unknown function then produces the answer that we need.
-This approach works for both the first and the second kind Volterra integral equation.
+This approach works for both the first and the second kind Volterra integral equation. Unfortunately, it does not work when one of the integration limits is infinity. In this case we proceed as follows:
+
+Consider the auxiliary equation
+
+       \[ \int_x^\infty \lambda K(x-t) \phi(t) \mathrm{d}t = \exp{px} \]
+
+The above has the closed form solution
+
+        \[ Y(x,p) = \exp(px) / L(K(-p)) \]
+
+Using this formula, it is easy to derive a solution for an arbitrary right hand side function, provided its Laplace transform exists.
 
    d) For solving certain Volterra equations, we can reduce them to ODEs by continuously differentiating them. If the ODE formed is a linear ODE, it can be easily solved to generate the solution we need. This usually only works if the kernel of the integral equation can be expressed in the form:
       \[ 1-K(p) = Q(p)/R(p) \]
@@ -51,11 +61,31 @@ where Q(p) and R(p) are polys of degree n. The ODE we get is linear and is of or
 
        \[ y(x) = f(x) + \sum_{n=1}^{\infty}\lambda^{n}\phi_{n}(x) \]
 
-We can apply the method of successive approximation as well for Fredholm equations. The solution that we get will typically be a power series.
+We can apply the method of successive approximation as well for Fredholm equations. The solution that we get will typically be a power series. To solve this, we substitute the second equation into the first and obtain a recurrent system of equations for \[ \phi \]
+
+
+      \[ \int_b^a K(x,t) \phi_{n-1}(t) \mathrm{d}t = \phi_{n}(x) \]
+
+We can solve this for as many values of n as we desire.
 
    f) Reduction: It is possible to reduce equations of the second kind to that of the first in two possible ways. This is covered in [2]. Once this reduction is done we can apply techniques pertaining to equations of the first kind to solve for the new equation.
 
    g) Solution of integral equation of first kind with a Cauchy kernel and Hilbert kernel.
+
+   h) Solution of Fredholm equation of the second kind using Resolvent kernel
+A solution using the reolvent kernel is given as
+
+        \[ \int_b^a R(x,t;\lambda) \f(t) \mathrm{d}t = f(x) + \phi(x) \]
+
+where the function f is known.
+The resolvent kernel R is expressed as a function of the Fredholm determinant and the Fredholm minor.
+The determinant and the minor are expressed as analytic power series which can be easily derived given a particular integral equation.
+
+   i) Quadrature method for arbitrary linear/non-linear Volterra equations
+For solving integral equations, reduction to the solution of systems of algebraic equations
+obtained by replacing the integrals with finite sums is crude but effective. This method
+of quadratures is related to the approximation techniques. It is fairly widespread in practice because it is rather universal with respect to the principle of constructing algorithms for solving both linear and nonlinear equations.
+
 
 I have no significant plans for the summer, except maybe a 3-4 day vacation in between, so I will be able to work on the soc project full time. I will keep in touch with my mentor(s) in any way they prefer.
 
@@ -66,16 +96,16 @@ Solving an integral equation required the following steps:
 2. Determining the type of kernel.
 3. Applying the appropriate method.
 
-It will be the case that for most cases, determining 2 will not be possible because those cases will not have been implemented. In this case, the user can specify herself what method she wants used. For example, the approximate solution usually gives a power series that is generally quite usable. Another factor to consider is that many complicated integral equations will not be solvable. This is because the integrator is right now incomplete. I believe that as the integrator improves, solving capability of the IDE module will improve as well.
+It will be the case that for most cases, determining 2 will not be possible because those cases will not have been implemented. In this case, the user can specify herself what method she wants used. For example, the approximate solution usually gives a power series that is generally quite usable. Another factor to consider is that many complicated integral equations will not be solvable. This is because the integrator is right now incomplete. I believe that as the integrator improves, solving capability of the IDE module will improve as well. For now, I believe that many solutions will contain unsolved integrals.
 
 ## Schedule
 As usual, nothing can be set in stone. I will however try to work as fast as I can and stay in touch with my mentor as much as possible. Weekly blogposts is a given.
 
 Also, this time, I am hoping to get most of my work merged in as fast as possible. This means a rapid cycle of development, review, making changes, repeat..till we finally reach a state that we can merge it in.
 
-* Week 1: Setup the infrastructure to correctly identify type of integral equation. Write several test cases.
+* Week 1: Setup the infrastructure to correctly identify type of integral equation. Write several test cases. This routine will classify an integral equation as a Fredholm/Volterra, first/second kind and homogeneous/non-homogeneous.
 
-* Week 2: Write the code to identify different types of Kernels. This will be needed later for mapping the integral equation to the correct solver.
+* Week 2: Write the code to identify different types of Kernels. This will be needed later for mapping the integral equation to the correct solver. Specifically, it will be able to identify a difference kernel, a symmetric kernel and a degenerate kernel. More cases can be added if there is time.
 
 * Week 3-5: Implement all the solution techniques outlined for Volterra equations. Write a comprehensive test suite.
 
@@ -84,12 +114,13 @@ Also, this time, I am hoping to get most of my work merged in as fast as possibl
 The following weeks:
 
 * Week 9: Finish implementation of the system of ODEs solution pull request.
+Read about non linear integral equations (we had not covered this in my undergraduate course)
 
-* Read about non linear integral equations (we had not covered this in my undergraduate course)
+* Week 10/11: Implement any of the following: Method of integral transforms for volterra integral equation with quadratic nonlinearity. Method of successive approximation technique for equations in the Ursoyhn form, newton kantorovich method.
 
-* Implement any of the following: Method of integral transforms for volterra integral equation with quadratic nonlinearity. Method of successive approximation technique for equations in the Ursoyhn form, newton kantorovich method.
+* Week 12: Polish code, fix bugs, write more test cases.
 
-* Polish code, fix bugs, write more test cases.
+## Extra
 
 ## Sources
 [1] Integral Equations and their Applications, M. Rahman
