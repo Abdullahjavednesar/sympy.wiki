@@ -88,6 +88,6 @@ Also, more detailed and recent discussions on the issue this project is attempti
 
 ## Plan for weekly progress report ( via blog posts )
 
-I plan to post my progress on a weekly basis to [GSoc 2012 wiki](https://github.com/gdevanla/sympy/wiki/GSoc-2012---Density-Matrix-implementation-in-sympy.physics.quantum-module). By using the github wiki for the project provides another form of documentation that gets carried forward with the code base.
+I plan to post my progress on a weekly basis to my blog [rhoforsympy](http://rhoforsympy.wordpress.com/). By using the github wiki for the project provides another form of documentation that gets carried forward with the code base.
 
 I plan to submit pull requests during the end of every time interval listed in the timeline. The timeline is split such that the development is iterative and we could quickly go back and change things before problems get blown out of proportion. Even the mentor has good time to review my code based on the time lines provided that ensure the delivery time lines are met smoothly.
