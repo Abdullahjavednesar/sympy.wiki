@@ -49,7 +49,7 @@ The goal is to publish this SymPy frontend .APK package on the Android Market/Pl
 
 Before the Google Summer of Code starts I can spend less than 20 hours per week on the project, but when it begins I can code for 40 hours per week. The progress of the project will be updated weekly on my blog, and pull requests will be made on github every time I finish coding a part of the application suitable to be reviewed by the SymPy community.
 
- - April 6th to April 23rd (Pre-coding period):
+- April 6th to April 23rd (Pre-coding period):
 Study, research and test parsing and interface designing in some demonstration software.
 
 - April 24th to May 20th (Community bonding period):
@@ -71,27 +71,31 @@ First alpha version of SymPy frontend with complete parser and a simple GUI impl
 Testing implementation of the file format, see if it can read and save large files, test its speed, etc. 
 Testing the .APK packaging with the demonstration software. 
 
- - July 9th to July 13th (Midterm evaluation):
+- July 9th to July 13th (Midterm evaluation):
 Debugging and testing of the alpha version of SymPy frontend to submit it for evaluation.
 
- - July 16th to July 29th:
+- July 16th to July 29th:
 Keep developing the interface with more features in the beta version of SymPy frontend.
 Implement the reference manual, help and object information in the SymPy frontend.
 Final testing and debugging of the file format.
 Testing the .APK packaging for the SymPy frontend and the SymPy module.
 
- - July 30th to August 13th:
+- July 30th to August 13th:
 Implementing the final and most complex features of the GUI.
 Final .APK packaging of the beta SymPy frontend also installing the SymPy module and Python SL4A runtime.
- - August 20th to 24th (Final evaluation):
+- August 20th to 24th (Final evaluation):
 Debugging and testing of the beta version of SymPy frontend, including all SymPy community feedback, to submit it for the final evaluation.
 Submit the beta SymPy frontend to Android Market / Play Store.
 
 - August 24th onwards (post GSoC):
 Further development of the SymPy frontend now as a SymPy community project with frequent releases to Android Market / Play Store.
 
+**Patch Requirement:**
+
+To be done soon.
 
 **References**
+ 
  - [1] SL4A Scripting Layer for Android, http://code.google.com/p/android-scripting/
  
  - [2] Obliq for Symbian, http://py-obliq.blogspot.com.br/2012/02/about-obliq.html
