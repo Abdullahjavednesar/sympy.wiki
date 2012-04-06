@@ -48,7 +48,7 @@ A slightly more interesting example:
         >>> M.syzygy_module()
         <y, -x>
 
-It may not (immediately) obvious how to (it is not to me), but using syzygies and groebner basis one can solve an extension of the submodule membership problem: express an element of a submodule in terms of specific generators. For example:
+It may not be (immediately) obvious how to (it is not to me), but using syzygies and groebner basis one can solve an extension of the submodule membership problem: express an element of a submodule in terms of specific generators. For example:
 
     >>> R = QQ[x, y, z]
     >>> I = R.ideal(x+y+z, x*y + x*z + y*z, x*y*z)
