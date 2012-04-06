@@ -10,21 +10,25 @@ Personal Details
 
 About Me
 --------------------
-        I am a 3rd year Undergraduate student pursuing my Btech in Mining Engineering at IIT Kharagpur, India.During my 
+        
+     I am a 3rd year Undergraduate student pursuing my Btech in Mining Engineering at IIT Kharagpur, India.During my 
 second year i have done many web related projects in php and django.In my third year 1st semister i have developed a nude
  image detector using the A14 algorithm in MATLAB.This semister i have developed a GUI for reading and writing GIS 
 shapefiles in python using shapefile.py(GSoc 2011 project) and wxpython.I am comfortable with Git and subversions too.Recently 3 of my patches got merged into sympy.I am a Windows user but comfortable with linux also.
 
 My Contribution to Sympy
 --------------------------
-        I have written numerical evaluation of weierstrass elliptic,zeta,sigma funcitons,neville theta, inverse jacobian functions.Can we put them in mpmath ??
+        
+          I have written numerical evaluation of weierstrass elliptic,zeta,sigma funcitons,neville theta, inverse jacobian functions.Can we put them in mpmath ??
         After going through the sympy code base i have improved the gamma function so if gamma(improper fraction) is called a*gamma(properfraction) be returned. A sort of simplification. https://github.com/sympy/sympy/pull/1132
         Improved rewriting function for sin cos tan etc. https://github.com/sympy/sympy/pull/1152
         Added some identities in trigsimp() . https://github.com/sympy/sympy/pull/1202
 
 Project Idea
 --------------------
-         I would like to work on improving the simplification ,term rewriting algorithms and pattern matching skills as listed in GSoc ideas page.
+        
+       I would like to work on improving the simplification ,term rewriting algorithms and pattern matching skills as  
+listed in GSoc ideas page.
 
 Tentative Schedule
 --------------------
