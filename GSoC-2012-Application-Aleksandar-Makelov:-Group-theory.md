@@ -175,13 +175,39 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     
 and so on...
 
-**General goals**
+**General focus**
 
 I feel there is a lot more computational group theory that can go into sympy in the future, and so it is vital that these first steps establish considerably optimized versions of the fundamental algorithms discussed, and indeed of the entire infrastructure. The books [1],[2] offer powerful randomized versions which definitely should be used. Some work has already been done on permutations by Saptarshi Mandal, and it needs a bit of revision to make it more efficient (for example, improving the presentation of permutations in cycle notation). Also, Saptarshi has a pull request involving an implementation of permutation groups that can be used as a basis for subsequent work. 
 
 On the whole, in the end I want to have a project that is as extensible and efficient as possible given the time I have.
 
-## (A pessimistic) timeline: more permutation groups, less finitely presented groups, no matrix groups
+
+## (A pessimistic) timeline:  more permutation groups, less finitely presented groups, no matrix groups
+
+* Pre-coding (until May 21st)
+   * Getting familiar with the books/software resources (e.g. GAP, [1], [2]) and doing more research on the subject
+   * Finding a way to represent groups in sympy that would facilitate eventual extensions of the functionality and the incorporation of groups into a more abstract classification of algebraic objects - along the lines discussed above
+* Week 1 (May 21st - May 28th): Beginning of coding
+   * Basic functionality: implementing the group object and the basic methods like handling different representations, and placeholders for the basic group properties like Abelian, cyclic... that will be used later & pull request
+   * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition; redesigning the perm_group class in the pull request by Saptarshi to serve the new, more general infrastructure & pull request
+* Weeks 2 & 3 (May 28th - June 11th)
+  * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
+  * Schreier vectors and the (randomized) Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
+* Weeks 4 & 5 (June 11th - June 25th)
+ * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
+* Weeks 6 & 7 (June 25th - July 9th)
+ * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup & pull request
+* Weeks 8 & 9 (July 9th - July 23rd)
+ * More on permutation groups, and more consequences of the Schreier-Sims algorithm: outputting all elements of a group, Sylow subgroups, the center, pointwise stabilizers & pull request
+* Week 10 (July 23rd - July 30th)
+ * More on (finite) finitely presented groups: computing quotients & pull request
+* Week 11 (July 30th - Aug 6th)
+ * More on permutation groups: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties
+* Week 12 (July 6th - Aug 13th): Last week of actual coding
+ * Integrating some sort of database of known groups, like the ones used in GAP
+
+
+## (An optimistic) timeline: even more permutation groups, a bit more finitely presented groups, no matrix groups
 
 * Pre-coding (until May 21st)
    * Getting familiar with the books/software resources (e.g. GAP, [1], [2]) and doing more research on the subject
@@ -191,7 +217,7 @@ On the whole, in the end I want to have a project that is as extensible and effi
    * Redesigning the permutation class for better performance - for example, excluding singleton cycles from the cycle decomposition; redesigning the perm_group class in the pull request by Saptarshi to serve the new, more general infrastructure & pull request
 * Weeks 2 & 3 (May 28th - June 11th)
   * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
-  * Schreier vectors and the (randomized) Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
+  * Schreier vectors and the randomized Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
 * Weeks 4 & 5 (June 11th - June 25th)
  * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup and quotient groups, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
 * Weeks 6 & 7 (June 25th - July 9th)
@@ -205,8 +231,15 @@ On the whole, in the end I want to have a project that is as extensible and effi
 * Week 12 (July 6th - Aug 13th): Last week of actual coding
  * Integrating some sort of database of known groups, like the ones used in GAP
 
-In an optimistic timeline, I'd also include the following:
-TODO
+
+## (A maybe too optimistic) timeline: like the optimistic one, but
+
+* Sometime
+ * (Efficient? We'd be toast without efficiency) Finite field arithmetic in sympy & pull request
+* Some other time after that time
+ * Matrix groups and some basic methods for them, for example reducing them to permutation groups by left
+action on the group itself -- terribly inefficient. Hopefully implement some algorithm for finding 
+permutation representations of reasonable size for matrix groups.
 
 ## Patch Requirement & work not yet merged
 
