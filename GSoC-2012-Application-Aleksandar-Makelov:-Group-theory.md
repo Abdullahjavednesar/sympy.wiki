@@ -102,30 +102,41 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     # Define the alternating group A_4 using a generating set of permutations 
     >>> S4 = Group((1,2,3),(2,3,4)) 
     Group((1,2,3),(2,3,4))
+
     # Or define the same (well-known) group by name 
     >>> A4 = Group(A,4)
     Group(A,4)
+
     # Get the order of the group 
     >>> A4.order
     12
+
     # Determine if the group is Abelian
     >>> A4.isAbelian 
     False
+
     # Membership testing
     >>> A4.member((1,2,3,4)) # not an even permutation
     False
+
     # Full list of elements of a group
+    # GAP output currently; hopefully sympy output will look as simple as that
     >>> A4.list
     [ (), (2,3,4), (2,4,3), (1,2)(3,4), (1,2,3), (1,2,4), (1,3,2), (1,3,4), 
-    (1,3)(2,4), (1,4,2), (1,4,3), (1,4)(2,3) ] # GAP output
+    (1,3)(2,4), (1,4,2), (1,4,3), (1,4)(2,3) ] 
+
     # Define another group, the symmetric group S4
     >>> S4 = Group((1,2,3,4),(1,2))
     Group((1,2,3,4),(1,2))
+
     # Subgroup & Normality testing
     >>> S4.subgroup(A4)
     True
+
     >>> S4.normalSubgroup(A4)
     True
+
+
     # And now for something completely different: finitely presented groups.
     # This creates the Dihedral group D6 of order 6 (pretend we don't know it's D6)
     >>> Spam = Group(a**3,b**2,b*a*b*~a)
@@ -134,6 +145,9 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     # The index of Eggs in Spam (Todd-Coxeter):
     >>> Spam.index(Eggs)
     2
+
+    
+    # Character tables
     # Create a character table for the group S4 with conjugacy classes ordered as
     # (), (12), (123), (1234), (12)(34) with respective sizes 1, 6, 8, 6, 3
     >>> TS4 = CharacterTable([1,6,8,6,3])
