@@ -37,9 +37,43 @@ I have no problem to work for work for atleast 40 hrs. per week(as I spend more 
 ## Implementation details
 
 
-### Week 1 (Issues on limits and series expansions):
-Currently many issues on issue tracker, are due to a minor error in implementing Gruntz Algorithm in gruntz.py .I gave a look at gruntz.py and will fall on it deeply to know where the implementation has gone wrong.
+### Week 1 and Week 2 (Issues on limits and series expansions):
+Currently many issues on issue tracker, are due to a minor error in implementing Gruntz Algorithm in gruntz.py and series.py .I gave a look at gruntz.py and will fall on it deeply to know where the implementation has gone wrong.
 
-### Week 2 and Week 3 (Implementing Manuel Kauers Algorithm):
+### Week 3 (Problems on Wiki Page):
 
-The main idea of the algorithm, is to compute the summation of the expression both in numerator and denominator . and get it to most 
+Clear problems on series at the wiki page [https://github.com/sympy/sympy/wiki/UD-series](https://github.com/sympy/sympy/wiki/UD-series) .and also go through the current situation.
+
+### Week 4 and Week 5 (Implementing Manuel Kauers Algorithm):
+
+The main idea of the algorithm is to bring the sequence in both numerator and denominator to most simplified polynomial form so that, one can conclude the results as follows:
+
+If p1 is numerator and p2 is denominator, then implementation of algorithm helps is comparing both p1 and p2, so that, it gives the respective results as, p1 < p2, p1 > p2, p1 ~ p2 . If p1 < p2, then obviously limit tends to zero and for p1 > p2 the limit tends to +/-oo and if p1 ~ p2, this becomes most complicated case and the algorithm is intended to follow the rules as demonstrated by following examples:
+
+    >>> kauer((7*x**5+3*x**3+2)/(8*x**5+2*x+1), x, oo)
+    8
+
+Suppose 'Sum' be the function to compute sum symbolically.Then According to Kauer's algorithm implementation, the outputs of following results would be:
+
+    >>> kauer(Sum(k**2*(Sum(Pow(2,i)/i, (i,1,k)), (k,1,n))/(n*2**n) , n , oo)
+    4
+
+    >>> kauer(n**3*((Sum(Pow(2,k)/k**2)**2)/(2**n*(Sum(Pow(2,k)/k), (k,1,n)) , n , oo)
+    2
+
+MID_TERM EVALUATION:
+
+### Week 6 and week 7 (Formal Power Series) :
+
+Since the concept of formal power series is not so easy, I must get more familiar with formal power series by gathering more references from my mentor, to implement it in sympy, as per instructions given by him and I'm sure I will be able to do this in 2-3 days.
+
+Later, apply the concept of formal power series in combinatorics, to provide representations of numerical sequences and of multisets, and method of generating functions (for giving concise expressions for recursively defined sequences regardless of whether the recursion can be explicitly solved).
+
+
+### Week 8 , week 9 and week 10 (New Algorithm Computing for Asymptotic Series) :
+
+Work on "Implementation of New Algorithm Computing for Asymptotic Series by Dominik Gruntz". As stated earlier that I would read the pdf I have queries I'll browse over internet or ask my mentor to get them cleared to most extent. Later, I start to code on this for atleast two weeks.
+
+### Week 11 and Week 12 (code refining/fake-grace period) :
+
+Go through my code and find if there any bugs in my implementation and also keep this time as a fake-grace period (I mean in case if I was not able to do my things in time by 10 weeks, I'll sure be able to complete them by this time).
