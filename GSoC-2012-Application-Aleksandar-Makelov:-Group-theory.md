@@ -22,9 +22,9 @@ My intention is to create a module for computation with (exclusively finite and 
 
 http://groups.google.com/group/sympy/browse_thread/thread/999f0ad35dd85994?tvc=2
 
-This idea was not originally on the list, but there is some work already done in this direction in sympy (the combinatorics module). I chose the subject because I enjoy abstract algebra and combinatorics and I'm interested in learning more about these subjects and the efficient ways they can be handled by a computer. Also, this academic year I convinced myself that computations, even in rather "small" groups, can become impossible for a human to carry out manually. That's why I'd be extremely happy to have a software for this purpose that I completely understand and I can change as I find appropriate. 
+This idea was not originally on the list, but there is some work already done in this direction in sympy (the combinatorics module). I chose the subject because I enjoy abstract algebra and combinatorics and I'm interested in learning more about these subjects and the efficient ways they can be handled by a computer. Also, this academic year I convinced myself that computations, even in rather "small" groups, can become impossible for a human to carry out manually. That's why I'd be extremely happy to develop a software for this purpose that I completely understand and I can change as I find appropriate. 
 
-I feel I have the mathematical background for the project - this year I'm taking rigorous high-level treatments of Abstract algebra covering Galois theory and Representation theory (see http://www.registrar.fas.harvard.edu/Courses/Mathematics.html : Mathematics 55 and Mathematics 123), and I acquired a solid understanding of many combinatorial concepts through my participation in math Olympiads. Thus I think what makes me a suited candidate is my strong mathematical and not as strong but present CS background and my motivation for the subject at hand. 
+I feel I have the mathematical background for the project - this year I'm taking rigorous high-level treatments of Abstract algebra covering Galois theory and Representation theory (see http://www.registrar.fas.harvard.edu/Courses/Mathematics.html : Mathematics 55 and Mathematics 123), and I acquired a solid understanding of many combinatorial concepts through my participation in math Olympiads. Thus I think what makes me a suited candidate is my strong mathematical and not as strong but still present CS background and my motivation for the subject at hand. 
 
 ### Implementation details
 
@@ -89,6 +89,8 @@ Yet another helpful structure will be the coset table used during the coset enum
 
 All these can be effectively implemented using python lists.
 
+_Representation theory and character tables_
+
 On a separate note, I'd like to implement character tables and have at least 'manual' functionality for computing with them. By manual I mean being able to manually (or by reading from a file, if the table is large) input sizes of conjugacy classes and characters of representations and do various things with them (tensoring, direct-summing and decomposing representations into irreducible ones, for starters). I have already implemented this to some extent.
 Of course, having the group structure somehow embedded in the table will be great, as it will make it possible to automate, for example, the computation of the characters of symmetric powers of a representation (or indeed anything involving the various dependencies between conjugacy classes).
 
@@ -112,6 +114,10 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     # Membership testing
     >>> A4.member((1,2,3,4)) # not an even permutation
     False
+    # Full list of elements of a group
+    >>> A4.list
+    [ (), (2,3,4), (2,4,3), (1,2)(3,4), (1,2,3), (1,2,4), (1,3,2), (1,3,4), 
+    (1,3)(2,4), (1,4,2), (1,4,3), (1,4)(2,3) ] # GAP output
     # Define another group, the symmetric group S4
     >>> S4 = Group((1,2,3,4),(1,2))
     Group((1,2,3,4),(1,2))
@@ -128,9 +134,28 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     # The index of Eggs in Spam (Todd-Coxeter):
     >>> Spam.index(Eggs)
     2
+    # Create a character table for the group S4 with conjugacy classes ordered as
+    # (), (12), (123), (1234), (12)(34) with respective sizes 1, 6, 8, 6, 3
+    >>> TS4 = CharacterTable([1,6,8,6,3])
+    # Add some representations
+    >>> u = Representation([1,1,1,1,1], 'Trivial')
+    >>> uprime = Representation([1,-1,1,-1,1], 'Alternating')
+    >>> v = Representation([3,1,0,-1,-1], 'Standard')
+    # Append them to the table
+    >>> TS4.append(u,uprime,v)
+    # Tensor representations, test for irreducibility & append to table
+    >>> vprime = v*uprime
+    >>> vprime.name = 'Another'
+    >>> v.isIrreducible
+    True
+    >>> TS4.append(v)
+    # Decompose according to table so far (it is still missing one representation
+    # For example, take the canonical representation on the edges of a cube
+    >>> e = Representation([12,2,0,0,0])
+    >>> TS4.decompose(e)
+    [('Trivial', 1), ('Alternating', 0), ('Standard', 2), ('Another', 1)]
     
-
-
+and so on...
 
 **General goals**
 
