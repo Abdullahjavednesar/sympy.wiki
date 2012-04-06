@@ -372,13 +372,13 @@ time (7 hours every day) working on the project.
 The following is an approximate timeline of my activities at a week
 scale:
 
-* _June 1 - June 3_: start creating `Operation`, `Ring`, `RingIdeal`,
+* _June 1 - June 3_: write some tests for and start creating `Operation`, `Ring`, `RingIdeal`,
   `PolynomialRing`, `PolynomialRingIdeal`;
 
-* _June 4 - June 10_: finalise the classes started the previous week and set up some basic tests for them;
+* _June 4 - June 10_: finalise the classes started the previous week test them;
 
 * _June 11 - June 17_: implement and test `GroupMonomialOrdering`,
-  `FacetPreorder`; start implementing the Gröbner walk;
+  `FacetPreorder`; start implementing the Gröbner walk; start writing the tests;
 
 * _June 18 - June 24_: implement the Gröbner walk;
 
