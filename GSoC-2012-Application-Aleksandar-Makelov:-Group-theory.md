@@ -225,7 +225,7 @@ Or otherwise, if everything is OK,
 * Weeks 6 & 7 (June 25th - July 9th)
  * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup, presentations of subgroups H < G of finite index in terms of the presentation of G & pull request
 * Weeks 8 & 9 (July 9th - July 23rd)
- * More on permutation groups, and more consequences of the Schreier-Sims algorithm: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties, outputting all elements of a group, Sylow subgroups, the center, pointwise stabilizers, change of base,... & pull request
+ * More on permutation groups, and more consequences of the Schreier-Sims algorithm: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties, outputting all elements of a group, Sylow subgroups, the center, pointwise stabilizers, change of base, product groups... & pull request
 * Week 10 (July 23rd - July 30th)
  * More on (finite) finitely presented groups: computing quotients; switching from a permutation presentation to generators & relations & pull request
 * Week 11 (July 30th - Aug 6th)
