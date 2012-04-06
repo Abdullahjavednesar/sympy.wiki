@@ -26,6 +26,8 @@ The most basic question in computational commutative algebra is submodule member
 
 The more general question if any power of \(x\) is contained in \(I\) and can be answered by ideal saturation (not yet implemented).
 
+---
+
 Another example is homological algebra: using groebner bases, free resoltions of constructed modules can be computed to any desired length. This in turn allows computation of left derived functors, like Ext and Tor. Also the free resolutions contain much information in themselves, and can be inspected in detail using `pager_print`.
 
 The starting point of homologyical algebra is presenting modules via generators and relations.
@@ -37,16 +39,18 @@ The syzygy module is defined to be the kernel of \(\phi\).
 The syzygy module is zero iff the generators generate freely a free
 submodule:
 
-        >>> from sympy.abc import x
-        >>> from sympy import QQ
-        >>> QQ[x].free_module(2).submodule([1, 0], [1, 1]).syzygy_module().is_zero()
-        True
+    >>> from sympy.abc import x
+    >>> from sympy import QQ
+    >>> QQ[x].free_module(2).submodule([1, 0], [1, 1]).syzygy_module().is_zero()
+    True
 
 A slightly more interesting example:
 
-        >>> M = QQ[x, y].free_module(2).submodule([x, 2*], [y, 2*y])
-        >>> M.syzygy_module()
-        <y, -x>
+    >>> M = QQ[x, y].free_module(2).submodule([x, 2*], [y, 2*y])
+    >>> M.syzygy_module()
+    <y, -x>
+
+---
 
 It may not be (immediately) obvious how to (it is not to me), but using syzygies and groebner basis one can solve an extension of the submodule membership problem: express an element of a submodule in terms of specific generators. For example:
 
@@ -61,6 +65,46 @@ And indeed:
 
     >>> expand(sum(a*b for a, b in zip([x**2 - x*y - x*z - y*z, y+z, 1], [x+y+z, x*y+x*z+y*z, x*y*z])))
     x**3
+
+---
+
+A common construction in commutative algebra is to take **quotients**. Currently, quotient rings of polynomial rings are implemented. For example, the field obtained by adjoining a square root of minus one to \(\mathbb{Q}\) is
+\(\mathbb{Q}(i) \approx \mathbb{Q}[x]/(x^2 + 1)\). We can directly compute in this ring:
+
+    >>> Qi = QQ[x]/[x**2 + 1]
+    >>> i = Qi.convert(x)
+    >>> i
+    x + <x**2 + 1>
+
+Note the convenience notation for quotient rings: `QQ[x]/[x**2 + 1]` is sugar for `QQ[x].quotient_ring(QQ[x].ideal(x**2+1))`.
+
+In this ring, computations can be carried out like in the rest of sympy:
+
+    >>> i**4
+    1 + <x**2 + 1>
+    >>> 1/(1 + i)
+    -x/2 + 1/2 + <x**2 + 1>
+    >>> 1/(1 + i**2)
+    NotReversible: 0 + <x**2 + 1> not a unit in QQ[x]/<x**2 + 1>
+
+
+As you see, most of the time objects are automatically converted to the ring. One notable exception is equality comparison. Here the object has to be converted by hand, there are a couple of ways of doing this:
+
+    >>> i**2 == -1             # This does not work
+    False
+    >>> i**2 == i - 1 - i      # Sneaky!
+    True
+    >>> i**2 == Qi(-1)         # Works only for ints
+    True
+    >>> i**2 == Qi.convert(-1) # Works in general
+    True
+    >>> I = Qi.ideal
+    >>> i**2 == -1 + I         # "mathematical" notation
+    True
+
+Of course, all this works over general base fields and in arbitrarily many variables.
+
+---
 
 To be continued.
 
