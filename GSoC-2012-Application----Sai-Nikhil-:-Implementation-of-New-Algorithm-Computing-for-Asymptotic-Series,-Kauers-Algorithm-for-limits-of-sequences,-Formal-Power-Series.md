@@ -1,3 +1,5 @@
+#GSoC 2012 Application    Sai Nikhil : Implementation of New Algorithm Computing for Asymptotic Series, Kauers Algorithm for limits of sequences, Formal Power Series
+
 # About Me
 
 Hi, my Name is Sai Nikhil.I'm a third year(junior) undergraduate student(currently pursuing my B.Tech) @ Indian Institute of Technology - Kharagpur. My major is Civil Engineering, yet my major areas of interest are mainly in maths, physics and computing. I probe to work on different concepts in mathematics. I'm very much interested in Calculus part and completed both Differential and Integral Calculus(including Transform Calculus) courses at engineering level.
@@ -10,7 +12,7 @@ Hi, my Name is Sai Nikhil.I'm a third year(junior) undergraduate student(current
 # My Coding Skills
 
 * I work for most of my time on Linux(Ubuntu-32 bit). I even have windows7(32 bit) installed on my computer.
-* I've been using python since 6 months, and would like to accept myself as an amateur. I also have an experience in other programming languages(C, Java, PHP) for around 3 years.Also, I have made several web-apps, of which one is at my personal website[1] , and other one for Yahoo! HACKU Contest @ my campus[2]. has experience with various search engine API's and also know the technique of parsing XML with Python, PHP, Java and Javascript.
+* I've been using python since 6 months, and would like to accept myself as an amateur. I also have an experience in other programming languages(C, Java, PHP) for around 3 years.Also, I have made several web-apps, of which one is at my personal website[1] , and other one for Yahoo! HACKU Contest @ my campus[2](whose references are at the bottom of this page). has experience with various search engine API's and also know the technique of parsing XML with Python, PHP, Java and Javascript.
 * I'm quite comfortable with git now(after I started contributing to sympy and discussions with admins over IRC).
 
 # My Project
