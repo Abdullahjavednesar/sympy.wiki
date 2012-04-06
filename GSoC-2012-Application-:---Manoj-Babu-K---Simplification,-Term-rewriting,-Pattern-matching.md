@@ -18,7 +18,8 @@ This semister i have developed a GUI for reading and writing GIS shapefiles in p
 My Contribution to Sympy
 --------------------------
         
-* I have written numerical evaluation of weierstrass elliptic,zeta,sigma funcitons,neville theta, inverse jacobian functions.Can we put them in mpmath ??
+* I have written numerical evaluation of weierstrass elliptic,zeta,sigma funcitons,neville theta, inverse jacobian functions.
+
 
 * After going through the sympy code base i have improved the gamma function so if gamma(improper fraction) is called a*gamma(properfraction) be returned. A sort of simplification.[Pull 1132](https://github.com/sympy/sympy/pull/1132)
 
@@ -37,10 +38,7 @@ Till March 21st I will go through the Code base.
 
 **Week 1- Week 2:**
 
-Improving the Wild and match functions such that they match is meaningful..
-like if suppose user needs to match 2*cos(2*x) the match(a*cos(2*b)) function retruns b = x/2 which user does not need.
-Infact it checks b.is_Symbol() and if its true returns the value else no match is found.May be a new function is req-
-uired to implement this.This is required for my further work.
+Improving the Wild and match functions.And expanding their capabilities
 
 **Week 3 :**
 
@@ -53,8 +51,6 @@ i have improved may come handy.I am presently stuck with implementing Rulelist2.
 Formatting the rewrite function such that e.rewrite(func, arg) makes a little more meaning or a multiple or power of the
 function i.e if user wants the expr rewritten as sin(x)**2 or e**2*x.If there is a double arg func of which user needs
 only terms involving one arg should be rewritten?
-Will also use an external Prolog database so that anytime developers can dump the expression and rewrite() can easily 
-grab the right ones and return. 
 Add verbatim and semi-verbatim modes to rewrite()
 
 **Week 6 :**
