@@ -78,3 +78,8 @@ Work on "Implementation of New Algorithm Computing for Asymptotic Series by Domi
 ### Week 11 and Week 12 (code refining/fake-grace period) :
 
 Go through my code and find if there any bugs in my implementation and also keep this time as a fake-grace period (I mean in case if I was not able to do my things in time by 10 weeks, I'll sure be able to complete them by this time).
+
+
+# Sympy Contribution and Patch Requirement
+
+I've gone through the issue tracker and submitted pull requests for two issues
