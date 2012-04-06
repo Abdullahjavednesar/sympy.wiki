@@ -37,3 +37,5 @@ Project Proposals:
 (https://github.com/sympy/sympy/wiki/GSoC-2012-Application-:---Manoj-Babu-K---Simplification,-Term-rewriting,-Pattern-matching)
 
 * [GSoC 2012 Application -- Sai Nikhil : Work on series expansions to improve Series Module of sympy](https://github.com/sympy/sympy/wiki/GSoC-2012-Application------Sai-Nikhil-:-Implementation-of-New-Algorithm-Computing-for-Asymptotic-Series,-Kauers-Algorithm-for-limits-of-sequences,-Formal-Power-Series)
+
+* [GSoC 2012 Application Alexandr Popov: Quantum Mechanics (Abstract Dirac Notation Analytical Sol. )](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Alexandr-Popov%3A-Quantum-Mechanics-%28Abstract-Dirac-Notation---Analytical-Sol.-%29)
