@@ -123,6 +123,13 @@ Read about non linear integral equations (we had not covered this in my undergra
 * Week 12: Polish code, fix bugs, write more test cases.
 
 ## Extra
+If some time remains, I plan on implementing some remaining integral transforms wherever feasible such as
+
+* Hartley Transform
+* Hankel Transform
+* Kantorovich-Lebedev Transform
+* Meler Fock Transform
+* Hilbert transform
 
 ## Sources
 [1] Integral Equations and their Applications, M. Rahman
