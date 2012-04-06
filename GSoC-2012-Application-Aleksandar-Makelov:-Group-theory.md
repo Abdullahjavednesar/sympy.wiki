@@ -151,19 +151,23 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     # Create a character table for the group S4 with conjugacy classes ordered as
     # (), (12), (123), (1234), (12)(34) with respective sizes 1, 6, 8, 6, 3
     >>> TS4 = CharacterTable([1,6,8,6,3])
+
     # Add some representations
     >>> u = Representation([1,1,1,1,1], 'Trivial')
     >>> uprime = Representation([1,-1,1,-1,1], 'Alternating')
     >>> v = Representation([3,1,0,-1,-1], 'Standard')
+
     # Append them to the table
     >>> TS4.append(u,uprime,v)
+
     # Tensor representations, test for irreducibility & append to table
     >>> vprime = v*uprime
     >>> vprime.name = 'Another'
     >>> v.isIrreducible
     True
     >>> TS4.append(v)
-    # Decompose according to table so far (it is still missing one representation
+
+    # Decompose according to table so far (it is still missing one irreducible representation)
     # For example, take the canonical representation on the edges of a cube
     >>> e = Representation([12,2,0,0,0])
     >>> TS4.decompose(e)
