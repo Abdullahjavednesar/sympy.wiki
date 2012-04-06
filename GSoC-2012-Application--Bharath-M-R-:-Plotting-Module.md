@@ -30,7 +30,7 @@ My semester exams end on May 4th. I plan to work according to this schedule thou
 **Community Bonding Period**
 
 * Explore the current code base for plotting. 
-* Try to fix the problems in Stefan Krastanov's pull request [3].
+* Try to add adaptive sampling for Stefan's request.
 * Read through Jeff Tupper's MSc thesis [4] which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
@@ -77,13 +77,9 @@ Extend the plotting module and the interval arithmetic class to use Numpy for ev
 
 Write a tutorial on how to use the implicit plotting module. This will be similar to Scipy cookbooks. It will be a showcase of all the things you can do with the plotting module. Add docstrings to Sphinx documentation. Make an atomic pull request.
 
-**Week 11 -12**
+**Week 11 -13**
 
-I will be done with the implicit plotting module. I would like to work on the back end for svgfig and integrate it with [SymPy Live](live.sympy.org). This will provide us way to plot on [SymPy Live](live.sympy.org).  Make the pull request to get it merged.
-
-**Week 13**
-
-Add an adaptive sampling method for Stefan Krastanov's plotting module based on [2].
+I will be done with the implicit plotting module. I would like to work on the back end for svgfig and integrate it with [SymPy Live](live.sympy.org). This will provide us way to plot on [SymPy Live](live.sympy.org).  Make the pull request to get it merged. Send a mail to the group, on what other functions other than the basic ones has to be supported, and try writing rules for their evaluation.
 
 Implementation details.
 -----------------------
