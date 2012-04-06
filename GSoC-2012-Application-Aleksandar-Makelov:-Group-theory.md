@@ -237,7 +237,7 @@ Or otherwise, if everything is OK,
 ## (A maybe too optimistic) timeline: like the optimistic one, but
 
 * Sometime
- * (Efficient? We'd be toast without efficiency) Finite field arithmetic in sympy & pull request
+ * (Efficient? We'd be toast without efficiency) finite field arithmetic in sympy & pull request
 * Some other time after that time
  * Matrix groups and some basic methods for them, for example reducing them to permutation groups by left
 action on the group itself -- terribly inefficient. Hopefully implement some algorithm for finding 
