@@ -44,9 +44,8 @@ The pulls to the project can be done every week (or periods mentioned above).Nam
 
 ### PATCH requirement
 Addition to sympy.physics.gaussopt module
-Pull request:  [link](https://github.com/sympy/sympy/pull/673)
+Pull request:  [link](https://github.com/sympy/sympy/pull/1219)
 
 Reported success on the SymPy mail-list : [link](https://groups.google.com/forum/?fromgroups#!topic/sympy/IyPkxOIa4PE)
 
 ( Added the beam_plot and beam_plot2 utilities (one of TODO tasks) for plotting gaussian beam propagation (waist parameter). They are helpful in understanding of beam parameters and its behaviour in space.The first utility uses pyglet, the second uses matplotlib. )
-
