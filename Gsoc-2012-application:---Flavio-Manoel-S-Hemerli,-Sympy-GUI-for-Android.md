@@ -92,7 +92,7 @@ Further development of the SymPy frontend now as a SymPy community project with 
 
 **Patch Requirement:**
 
-To be done soon.
+[https://github.com/sympy/sympy/pull/1214](https://github.com/sympy/sympy/pull/1214)
 
 **References**
  
