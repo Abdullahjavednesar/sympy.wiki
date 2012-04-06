@@ -34,4 +34,4 @@ Project Proposals:
 (https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Guru-Devanla-:-Density-Operators-for-Quantum-Module)
 
 * [GSoC 2012 Application Manoj Babu K : Improving simplification,term rewriting and Pattern matching]
-(https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Guru-Devanla-:-Density-Operators-for-Quantum-Module)
+(https://github.com/sympy/sympy/wiki/GSoC-2012-Application-:---Manoj-Babu-K---Simplification,-Term-rewriting,-Pattern-matching)
