@@ -10,10 +10,12 @@ Personal Details
 
 About Me
 --------------------
-        
-     I am a 3rd year Undergraduate student pursuing my Btech in Mining Engineering at IIT Kharagpur, India.During my
- second year i have done many web related projects in php and django.In my third year 1st semister i have developed a nude image detector using the A14 algorithm in MATLAB.This semister i have developed a GUI for reading and writing GIS 
-shapefiles in python using shapefile.py(GSoc 2011 project) and wxpython.I am comfortable with Git and subversions too.Recently 3 of my patches got merged into sympy.I am a Windows user but comfortable with linux also.
+     I am a 3rd year Undergraduate student pursuing my Btech in Mining Engineering at IIT Kharagpur, India.
+During my second year i have done many web related projects in php and django.In my third year 1st semister
+i have developed a nude image detector using the A14 algorithm in MATLAB.This semister i have developed a  
+GUI for reading and writing GIS shapefiles in python using shapefile.py(GSoc 2011 project) and wxpython. 
+I am comfortable with Git and subversions too.Recently 3 of my patches got merged into sympy.
+I am a Windows user but comfortable with linux also.
 
 My Contribution to Sympy
 --------------------------
