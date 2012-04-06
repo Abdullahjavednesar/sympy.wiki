@@ -188,8 +188,10 @@ fundamental points to this matter, as I see it:
   heterogeneous algebraic structures (like the fact that a module has
   the underlying abelian group).
 
-* _Priority_.  SymPy will become the _first_ widely available general
+* _Priority_.  SymPy may become the _first_ widely available general
   purpose CAS offering category theoretic tools.
+
+* _Automatic drawing of commutative diagrams_.  People will be able to have diagrams typeset for them automatically, which is going to be very useful for authors of articles on category theory.
 
 Please note that, while dealing with commutative diagrams involves
 working with graphs, commutative diagrams are a very special kind of
