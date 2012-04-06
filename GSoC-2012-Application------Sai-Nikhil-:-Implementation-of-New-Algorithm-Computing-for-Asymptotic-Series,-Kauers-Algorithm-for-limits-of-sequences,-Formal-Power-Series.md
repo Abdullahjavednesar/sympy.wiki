@@ -21,6 +21,7 @@ As I already mentioned above, that my main areas of interest in Mathematics are 
 
 I completed both Differential and Integral Calculus(courses) at engineering level and I'm familiar with symbolic computation of limits using gruntz algorithm and limits of sequences using Kauers Algorithm.
 The references we used to follow here are:
+
 * Differential Calculus and Integral Calculus by Shanti Narayan ,
 * Differential Calculus and Integral Calculus by N Piskunov ,
 * Advanced Engineering Mathematics By Kreyszig (for Numerical Methods and their analysis),
