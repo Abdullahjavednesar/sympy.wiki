@@ -131,9 +131,13 @@ If some time remains, I plan on implementing some remaining integral transforms 
 * Meler Fock Transform
 * Hilbert transform
 
+If even more time remains, I will probably try my hand at implementing Lie symmetry solution techniques for first order ODEs [4].
+
 ## Sources
 [1] Integral Equations and their Applications, M. Rahman
 
 [2] Handbook of Integral Equations, Andrei D. Polyanin and Alexander V. Manzhirov
 
 [3] https://github.com/sympy/sympy/pull/104/files
+
+[4] Symmetry methods for Differential equations: A beginner's guide, Peter Hydon
