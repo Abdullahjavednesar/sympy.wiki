@@ -11,7 +11,9 @@ GitHub username: alxspopov
 blogspot account: alxspopov.blogspot.com 
 
 **Coding Skills**:
-Platform: Scientific Linux 6.2 (carbon) 
+
+Platform: Scientific Linux 6.2 (carbon) // Python 3(2)
+
 I'm using C/C++ and Python for about 2 years in my scientific projects and study. I've written simple interface improvements for Wien2k package (parsing formated files, calculating equilibrium volume of crystal, etc.) as a part o my bachelor project. Now I'm working on optical wave propagation problem (numerical solution of parabolic equation) and laser beam analysis/profiling (image processing). 
 
 ## My project
