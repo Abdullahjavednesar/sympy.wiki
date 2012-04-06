@@ -22,13 +22,13 @@ My intention is to create a module for computation with (exclusively finite and 
 
 http://groups.google.com/group/sympy/browse_thread/thread/999f0ad35dd85994?tvc=2
 
-This idea was not originally on the list, but there is some work already done in this direction in sympy (the combinatorics module). I chose the subject because I enjoy abstract algebra and combinatorics and I'm interested in learning more about these subjects and the efficient ways they can be handled by a computer. Also, this academic year I convinced myself that computations, even in rather "small" groups, can become impossible for a human to carry out manually. That's why I'd be extremely happy to develop a software for this purpose that I completely understand and I can change as I find appropriate. 
+This idea was not originally on the list, but there is some work already done in this direction in sympy (the combinatorics module). I chose the subject because I enjoy abstract algebra and combinatorics and I'm interested in learning more about these subjects and the efficient ways they can be handled by a computer. Also, this academic year I convinced myself that computations, even in rather "small" groups, can become impossible for a human to carry out manually. That's why I'd be extremely happy to develop a software for this purpose that I completely understand and I can change as I find appropriate. The foremost open-source project for computations with groups, GAP, is written in C so I think that a group-theoretical module would be a valuable addition to sympy (and to all the python code in the world :) ).
 
 I feel I have the mathematical background for the project - this year I'm taking rigorous high-level treatments of Abstract algebra covering Galois theory and Representation theory (see http://www.registrar.fas.harvard.edu/Courses/Mathematics.html : Mathematics 55 and Mathematics 123), and I acquired a solid understanding of many combinatorial concepts through my participation in math Olympiads. Thus I think what makes me a suited candidate is my strong mathematical and not as strong but still present CS background and my motivation for the subject at hand. 
 
 ### Implementation details
 
-At first, the group-theoretical framework will be developed by itself (i.e., without relation to other more general abstract-algebraic objects like semigroups or even magmas as is done in GAP), because groups are fairly general and appear in practice more frequently; if there is need to generalize the notion at a later stage this won't be too hard to do.
+The group-theoretical framework will be developed by itself (i.e., without relation to other more general abstract-algebraic objects like semigroups or even magmas as is done in GAP), because groups are fairly general and appear in practice more frequently; if there is need to generalize the notion at a later stage this won't be too hard to do.
 
 **The group class**
 
@@ -175,6 +175,11 @@ I'd like to have an interface that is as simple and concise as possible. For exa
     
 and so on...
 
+**Testing**
+
+The GAP software provides powerful tools for analyzing groups, so it won't be very hard to verify the correctness
+of the code with some fairly sophisticated examples.
+
 **General focus**
 
 I feel there is a lot more computational group theory that can go into sympy in the future, and so it is vital that these first steps establish considerably optimized versions of the fundamental algorithms discussed, and indeed of the entire infrastructure. The books [1],[2] offer powerful randomized versions which definitely should be used. Some work has already been done on permutations by Saptarshi Mandal, and it needs a bit of revision to make it more efficient (for example, improving the presentation of permutations in cycle notation). Also, Saptarshi has a pull request involving an implementation of permutation groups that can be used as a basis for subsequent work. 
@@ -203,11 +208,14 @@ On the whole, in the end I want to have a project that is as extensible and effi
  * More on (finite) finitely presented groups: computing quotients & pull request
 * Week 11 (July 30th - Aug 6th)
  * More on permutation groups: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties
-* Week 12 (July 6th - Aug 13th): Last week of actual coding
+* Week 12 (July 6th - Aug 13th): (suggested) Last week of actual coding
  * Catching up with any potentially unfinished work
 Or otherwise, if everything is OK, 
  * Integrating some sort of database of known groups, like the ones used in GAP & pull request
-
+* Week 13 (Aug 13th - Aug 20th): 
+ * Look back at the entire code and make improvements & stylistic changes if necessary; more sophisticated testing, benchmarks (if not done already); add details to documentation
+* Week 14 (Aug 20th - Aug 27th):
+  * Final evaluations
 
 ## (An optimistic) timeline: even more permutation groups, a bit more finitely presented groups, no matrix groups
 
@@ -230,9 +238,12 @@ Or otherwise, if everything is OK,
  * More on (finite) finitely presented groups: computing quotients; switching from a permutation presentation to generators & relations & pull request
 * Week 11 (July 30th - Aug 6th)
  * More on permutation groups: the p-core and the solvable radical
-* Week 12 (July 6th - Aug 13th): Last week of actual coding
+* Week 12 (July 6th - Aug 13th): (suggested) Last week of actual coding
  * Integrating some sort of database of known groups, like the ones used in GAP
-
+* Week 13 (Aug 13th - Aug 20th): 
+ * Look back at the entire code and make improvements & stylistic changes if necessary; more sophisticated testing, benchmarks (if not done already); add details to documentation
+* Week 14 (Aug 20th - Aug 27th):
+  * Final evaluations
 
 ## (A maybe too optimistic) timeline: like the optimistic one, but
 
