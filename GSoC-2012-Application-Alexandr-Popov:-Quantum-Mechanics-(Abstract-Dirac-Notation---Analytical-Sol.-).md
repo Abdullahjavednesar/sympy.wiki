@@ -4,8 +4,10 @@
 
 **Short bio**: I am a 5th year student of applied physics department, and quantum mechanics is certainly a part of my education, as well as scientific work (bachelor and master projects carrying out in the Institute of Physics NASU). As physics, and quantum mechanics (QM) in particular, are the things I'm really interested in, I would like to implement some ideas into SymPy. As a part of my study and scientific work, I used extensively C/C++ and Python languages. SymPy is a convenient and useful tool so improving it will be a remarkable experience. 
 
-Email: alexandr.s.popov@gmail.com 
+Email: alexandr.s.popov@gmail.com
+ 
 GitHub username: alxspopov 
+
 blogspot account: alxspopov.blogspot.com 
 
 **Coding Skills**:
