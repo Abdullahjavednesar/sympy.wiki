@@ -143,12 +143,14 @@ embeddings of diagrams from `D` which are sufficiently "well-placed".
 
 ## Current Situation
 
-I have not found _any_ software implementation of anything closely
-related to category theory.  While tools for manipulating concrete
+No software implementation of anything closely
+related to category theory currently shows up in searches.  While tools for manipulating concrete
 algebraic structures abound, it seems that it is impossible to even
 represent category theoretical reasoning in any of the modern CAS.
 While not being a formally concrete source, [4] illustrates the
 situation rather vividly.
+
+There have been some indications that people are working on having such things implemented, namely that a group of people on the `sage-combinat` mailing list are creating a class structure similar to what I suggest.  I will contact them to compare the scopes of our projects and see how we could do each other benefit.
 
 ## Goal
 
