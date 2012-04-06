@@ -194,17 +194,19 @@ On the whole, in the end I want to have a project that is as extensible and effi
   * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
   * Schreier vectors and the (randomized) Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
 * Weeks 4 & 5 (June 11th - June 25th)
- * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
+ * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
 * Weeks 6 & 7 (June 25th - July 9th)
  * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup & pull request
 * Weeks 8 & 9 (July 9th - July 23rd)
- * More on permutation groups, and more consequences of the Schreier-Sims algorithm: outputting all elements of a group, Sylow subgroups, the center, pointwise stabilizers & pull request
+ * More on permutation groups, and more consequences of the Schreier-Sims algorithm: outputting all elements of a group, the center, pointwise stabilizers & pull request
 * Week 10 (July 23rd - July 30th)
  * More on (finite) finitely presented groups: computing quotients & pull request
 * Week 11 (July 30th - Aug 6th)
  * More on permutation groups: Primitivity of a transitive action & finding block systems for a group action; backtrack searches for elements satisfying certain properties
 * Week 12 (July 6th - Aug 13th): Last week of actual coding
- * Integrating some sort of database of known groups, like the ones used in GAP
+ * Catching up with any potentially unfinished work
+Or otherwise, if everything is OK, 
+ * Integrating some sort of database of known groups, like the ones used in GAP & pull request
 
 
 ## (An optimistic) timeline: even more permutation groups, a bit more finitely presented groups, no matrix groups
@@ -219,7 +221,7 @@ On the whole, in the end I want to have a project that is as extensible and effi
   * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
   * Schreier vectors and the randomized Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
 * Weeks 4 & 5 (June 11th - June 25th)
- * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup and quotient groups, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
+ * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup, transversals and quotient groups, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
 * Weeks 6 & 7 (June 25th - July 9th)
  * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup, presentations of subgroups H < G of finite index in terms of the presentation of G & pull request
 * Weeks 8 & 9 (July 9th - July 23rd)
