@@ -12,7 +12,7 @@ Hi, my Name is Sai Nikhil.I'm a third year(junior) undergraduate student(current
 # My Coding Skills
 
 * I work for most of my time on Linux(Ubuntu-32 bit). I even have windows7(32 bit) installed on my computer.
-* I've been using python since 6 months, and would like to accept myself as an amateur. I also have an experience in other programming languages(C, Java, PHP) for around 3 years.Also, I have made several web-apps, of which one is at my personal website[1] , and other one for Yahoo! HACKU Contest @ my campus[2](whose references are at the bottom of this page). has experience with various search engine API's and also know the technique of parsing XML with Python, PHP, Java and Javascript.
+* I've been using python since 6 months, and would like to accept myself as an amateur. I also have an experience in other programming languages(C, Java, PHP) for around 3 years.Also, I have made several web-apps, of which one is at my personal website[1] , and other one for Yahoo! HACKU Contest @ my campus[2] (whose references are mentioned below). has experience with various search engine API's and also know the technique of parsing XML with Python, PHP, Java and Javascript.
 * I'm quite comfortable with git now(after I started contributing to sympy and discussions with admins over IRC).
 
 # My Project
@@ -79,7 +79,7 @@ Work on "Implementation of New Algorithm Computing for Asymptotic Series by Domi
 
 ### Week 11 and Week 12 (code refining/fake-grace period) :
 
-Go through my code and find if there any bugs in my implementation and also keep this time as a fake-grace period (I mean in case if I was not able to do my things in time by 10 weeks, I'll sure be able to complete them by this time).
+Go through my code and find if there any bugs in my implementation and also keep this time as a fake-grace period (I mean in case if I was not able to do my things in time by 10 weeks, I'll sure be able to complete them by this time).I would also like to state one more thing, that if at all I'm fast enough that I completed my project within time, I promise to go through asymptotic series and implement symbolic asymptotics also, but I cannot guarantee, I can do this.All I can assure is that my submissions will be made within the deadline mentioned above.
 
 
 # Sympy Contribution and Patch Requirement
