@@ -69,8 +69,15 @@ These will be exclusively presentation dependent, since different things can be 
 * Testing for normal subgroups (using normal closure)
 * Finding the normal closure of a subgroup (done in [1], optimized for groups of large index by adjoining random conjugates; membership testing necessary)
 * Commutator subgroups & derived series
-* Quotients: for permutation groups this can be done rather easily (and is done, in [1] for example); for finitely presented groups, this is more complicated (but also done in [1])
-* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized algorithms for abelian groups. Presently the problem with this is that my references don't have a lot to say about Abelian groups specifically, so I might need other sources (or, in the worst case, come up with some naive algorithm (or, in the best case, come up with some efficient algorithm)). Though in [1] there is a broad section for algorithms optimized for polycyclic groups, of which Abelian groups form a subclass.
+* Cosets and transversals for subgroups (done in [1])
+* Quotients: for permutation groups this can be done by considering the quotient as a permutation group acting on the set of cosets; for finitely presented groups, this is more complicated (but done in [1])
+* Algorithms specific for Abelian groups: decomposition according to the structure theorem, optimized algorithms for Abelian groups. Presently the problem with this is that my references don't have a lot to say about Abelian groups specifically, so I might need other sources (or, in the worst case, come up with some naive algorithm (or, in the best case, come up with some efficient algorithm)). Though in [1] there is a broad section for algorithms optimized for polycyclic groups, of which Abelian groups form a subclass.
+
+_External methods_ 
+
+Some operations treat several groups in a symmetric fashion and thus it doesn't make much sense for them to be associated with one group object. 
+
+* Direct product of several groups: this can be implemented for permutation groups, but the references don't address this operation explicitly. I came up with one possible way of doing it, but it may not be the most efficient one. Further inquiry is needed here.
 
 **Other data structures**
 
@@ -82,9 +89,48 @@ Yet another helpful structure will be the coset table used during the coset enum
 
 All these can be effectively implemented using python lists.
 
+On a separate note, I'd like to implement character tables and have at least 'manual' functionality for computing with them. By manual I mean being able to manually (or by reading from a file, if the table is large) input sizes of conjugacy classes and characters of representations and do various things with them (tensoring, direct-summing and decomposing representations into irreducible ones, for starters). I have already implemented this to some extent.
+Of course, having the group structure somehow embedded in the table will be great, as it will make it possible to automate, for example, the computation of the characters of symmetric powers of a representation (or indeed anything involving the various dependencies between conjugacy classes).
+
 **Interface**
 
-TODO
+I'd like to have an interface that is as simple and concise as possible. For example,
+
+
+    # Define the alternating group A_4 using a generating set of permutations 
+    >>> S4 = Group((1,2,3),(2,3,4)) 
+    Group((1,2,3),(2,3,4))
+    # Or define the same (well-known) group by name 
+    >>> A4 = Group(A,4)
+    Group(A,4)
+    # Get the order of the group 
+    >>> A4.order
+    12
+    # Determine if the group is Abelian
+    >>> A4.isAbelian 
+    False
+    # Membership testing
+    >>> A4.member((1,2,3,4)) # not an even permutation
+    False
+    # Define another group, the symmetric group S4
+    >>> S4 = Group((1,2,3,4),(1,2))
+    Group((1,2,3,4),(1,2))
+    # Subgroup & Normality testing
+    >>> S4.subgroup(A4)
+    True
+    >>> S4.normalSubgroup(A4)
+    True
+    # And now for something completely different: finitely presented groups.
+    # This creates the Dihedral group D6 of order 6 (pretend we don't know it's D6)
+    >>> Spam = Group(a**3,b**2,b*a*b*~a)
+    # This creates the Subgroup of rotations
+    >>> Eggs = Group(a**3)
+    # The index of Eggs in Spam (Todd-Coxeter):
+    >>> Spam.index(Eggs)
+    2
+    
+
+
 
 **General goals**
 
@@ -104,7 +150,7 @@ On the whole, in the end I want to have a project that is as extensible and effi
   * Powers and orders of elements, orbits and stabilizers of the action on {1,2,...,n} - probably the most basic algorithms, but they are needed all the time in advanced computations & pull request
   * Schreier vectors and the (randomized) Schreier-Sims algorithm, base & strong generating sets for a group of permutations & pull request
 * Weeks 4 & 5 (June 11th - June 25th)
- * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing, action on the cosets of a subgroup and quotient groups, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
+ * Consequences of the Schreier-Sims algorithm for permutation groups: membership testing and the "rewriting" algorithm (used to provide a canonical expression for a group element in terms of a strong generating set), action on the cosets of a subgroup and quotient groups, order of a group, optimized order of an element (the advantage of knowning the order of the group reduces the possibilities), subgroup testing,... & pull request
 * Weeks 6 & 7 (June 25th - July 9th)
  * Coset enumeration by the Todd-Coxeter algorithm, and consequences: index of a subgroup of a (finite) finitely presented subgroup, presentations of subgroups H < G of finite index in terms of the presentation of G & pull request
 * Weeks 8 & 9 (July 9th - July 23rd)
