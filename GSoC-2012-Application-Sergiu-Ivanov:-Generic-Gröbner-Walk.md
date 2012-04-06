@@ -318,8 +318,6 @@ the order of priority:
 The following list summarises the results I plan on obtaining by the
 end of the summer:
 
-* restructured `sympy/polys/groebnertools.py`,
-
 * a working and tested Gröbner walk implementation,
 
 * "not so technical" documentation for `sympy/polys/groebnertools.py`
