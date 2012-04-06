@@ -99,8 +99,8 @@ Of course, having the group structure somehow embedded in the table will be grea
 I'd like to have an interface that is as simple and concise as possible. For example,
 
 
-    # Define the alternating group A_4 using a generating set of permutations 
-    >>> S4 = Group((1,2,3),(2,3,4)) 
+    # Define the alternating group A4 using a generating set of permutations 
+    >>> A4 = Group((1,2,3),(2,3,4)) 
     Group((1,2,3),(2,3,4))
 
     # Or define the same (well-known) group by name 
