@@ -30,7 +30,7 @@ My semester exams end on May 4th. I plan to work according to this schedule thou
 **Community Bonding Period**
 
 * Explore the current code base for plotting. 
-* Try to add adaptive sampling for Stefan's request.
+* Try to add adaptive sampling for Stefan's request [2].
 * Read through Jeff Tupper's MSc thesis [4] which deals with Interval Arithmetic in detail.
 
 **Week 1 -2** 
@@ -61,9 +61,9 @@ Implement sub -pixel computation as mentioned in Algorithm 2 [1]. Also add conti
 **Week 6**
 
 Add branch cut tracking and improve the plotting module as given in Algorithm 3.2 [1].
+
 ```python
 >>> plot(Floor(x) < Floor(y), (x, -3, 8), (y, -1, 5))
-
 ```
 
 **Week 7**
