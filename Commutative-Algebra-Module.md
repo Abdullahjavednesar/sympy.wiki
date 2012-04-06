@@ -48,6 +48,20 @@ A slightly more interesting example:
         >>> M.syzygy_module()
         <y, -x>
 
+It may not (immediately) obvious how to (it is not to me), but using syzygies and groebner basis one can solve an extension of the submodule membership problem: express an element of a submodule in terms of specific generators. For example:
+
+    >>> R = QQ[x, y, z]
+    >>> I = R.ideal(x+y+z, x*y + x*z + y*z, x*y*z)
+    >>> I.contains(x**3)
+    True
+    >>> I.in_terms_of_generators(x**3)
+\(\left[ x^{2} - x y - x z - y z,  y + z,  1\right]\)
+
+And indeed:
+
+    >>> expand(sum(a*b for a, b in zip([x**2 - x*y - x*z - y*z, y+z, 1], [x+y+z, x*y+x*z+y*z, x*y*z])))
+    x**3
+
 To be continued.
 
 # What now?
