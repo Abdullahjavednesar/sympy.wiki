@@ -657,6 +657,8 @@ implemented are the following (in no particular order):
   commutativity of the diagram directly, by symbolically computing the
   mappings of elements along paths in the diagram.
 
+* _Diagram chasing_.  Directly verifying the commutativity of a diagram as described in the previous item is only possible when all the morphisms in the diagram are exactly known.  This only covers a rather small subset of situations, which is why it would be very useful to eventually implement diagram chasing.  [16] may be helpful in achieving this goal.
+
 # References
 
 [0] http://en.wikipedia.org/wiki/Category_theory
@@ -696,3 +698,5 @@ implemented are the following (in no particular order):
      (2011).
 
 [15] http://networkx.lanl.gov/reference/drawing.html#module-networkx.drawing.nx_pylab
+
+[16] http://www.springerlink.com/content/f118u0u0338470u5/
