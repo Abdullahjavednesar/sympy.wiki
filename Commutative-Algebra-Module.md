@@ -110,3 +110,5 @@ To be continued.
 
 # What now?
 The real aim of all of this is to be able to do computational algebraic geometry. However, this is still a long way away.
+
+Another interesting direction is to extend the code to work over ground PIDs, not fields. This is a part of groebner basis theory which is less well known, but also quite interesting because of its applications to algebraic number theory / arithmetic scheme theory.
