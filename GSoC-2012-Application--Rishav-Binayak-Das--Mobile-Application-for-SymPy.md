@@ -56,6 +56,23 @@ At the moment, SymPy has been demonstrated to work on the Android Platform via t
 
 In other words, I will be providing a native front-end to the already existing SymPy live feature. This will be created with the help of Android GUI and database elements. Connection to the SymPy live server will be handled through HttpClients provided by the Android SDK (based on Java). Therefore, throughout the project, my focus will be on User Interface and User Experience. Additional features provided in the app would be a math-input conducive keyboard, ability to open/save/run Python files (handled again by Text File Managers provided by Java), autocomplete and autocorrect, user history, etc. As a post-GSoC task, once the interface and server-based functionality is ready, I can work on running the code natively so that no data usage is incurred in running the app.
 
+**Implementation Details**
+
+My first job will be to create a user input-output front-end. This will be created with the Android GUI elements supported natively such as TextEdits, WebViews, Buttons and appropriate EventListeners. The area of focus here will be to create a front-end for SymPy live but one that has been optimized for Mobile Display and for usage by a mobile user. Therefore, unnecessary blank spaces and options will be removed from the display to make it simple and intuitive. This can be done in two ways :
+a) In places where the elements provided on the website seem good enough, I'll use the WebView feature of Android, load the appropriate URL and then apply external JavaScript.
+b) In other places, I can start from scratch and create a Graphical User Interface with Android UI elements and then use HttpConnect and associated 'POST' and 'GET' methods to interact with the SymPy live server in the background, i.e. to fetch and send data.
+
+The next important task, once the above is set up and functioning, is to work on the Keyboard. As discussed on the ideas wiki page, we could encourage contributors to submit ideas for the same. The design inspiration will be Wolfram Alpha's mobile apps as well as apps available on the market such as Calculators. The Keyboard will be designed on the SDK through standard Android buttons and Action Listeners. With the help of simple animations, I'll implement submenus and sub-sections that would be visible on long press. A good keyboard would help users save a lot of time that would otherwise be wasted on finding letters and checking for spelling errors. Once the keyboard is designed, it'll be integrated with the app. This step is pretty trivial as it merely involves the use of certain Action Listeners to replace the native keyboard with our own custom soft keyboard.
+
+In addition to all of this, I wish to provide some more features to the user. These are:
+a) The ability to save a python file for future reference in the SD card or internal memory
+b) The ability to load a python (or text) file from the SD Card or internal memory
+c) The ability to view User History on the app (which would be stored in the app's cache) or delete it as the user deems appropriate
+d) A set of instructions for those new to SymPy and/or Python in general
+Implementing these additional features would primarily consist of file read/write operations and Database management. Thankfully, these are all inbuilt in the Android SDK and would merely require a series of function calls.
+
+As mentioned below, I would also make an effort to incorporate any ideas and suggestions provided by the community at any stage and resolve any reported bugs/complaints.
+
 **My Plan**
 
 April 6- April 23 (Pre-coding Phase)
