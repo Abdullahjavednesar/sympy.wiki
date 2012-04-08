@@ -38,11 +38,13 @@ My Experience with the SymPy Community
 
 I've spent the last month getting to know the SymPy community and coming in touch with my mentor. I've found the community to be an active, eager, enthusiastic and hard-working one. I've also acquainted myself with the source code and am still working with it.
 
-In order to meet the patch submission requirement, I've submitted the following pull request on GitHub:
+In order to meet the patch submission requirement, I've submitted the following pull requests on GitHub:
 
-https://github.com/sympy/sympy/pull/1154
+[1] https://github.com/sympy/sympy/pull/1154
 
- 
+[2] https://github.com/sympy/sympy/pull/1207
+
+These requests are mostly trivial and intended to make only minor improvements. The purpose of this was merely to fulfill the patch submission requirements and not to demonstrate my knowledge of the Android platform, which my project would be based on! 
 
 Therefore, I consider myself more than qualified to work with the community in developing an Android application for SymPy and am looking forward to doing so over the summer.
 
