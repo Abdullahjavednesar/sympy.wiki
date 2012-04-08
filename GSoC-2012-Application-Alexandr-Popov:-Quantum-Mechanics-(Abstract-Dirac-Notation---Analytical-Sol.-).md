@@ -18,7 +18,10 @@ I'm using C/C++ and Python for about 2 years in my scientific projects and study
 
 ## My project
 The project concerns Symbolic quantum mechanics (sympy.physics.quantum), particularly Implementing Analytical Solutions, and Abstract Dirac Notation (in terms of perturbation theory, variational Ritz method and quantum tunneling effect). Implementing my project will give me the experience in open source coding and the improvement of my knowledge in quantum mechanics and python; improving of SymPy lib. 
-I have chosen this project from Ideas page because I'm really confident in my solid knowledge of QM and this is the field I'm interested in. The specific ideas of Implementing Analytical Solutions and Abstract Dirac Notation were chosen because the implementation of the first one will be the basis of further improvement of sympy.physics.quantum module, as using and testing of known analytical solutions and physical systems in subsequent QM modules is relevant. Besides, optimization of already implemented wavefunctions (in sympy.physics.hydrogen and sympy.physics.quantum.piab), as well as finishing the implementation of basic position/momentum bases in SymPy is needed. The next step will be the integration of all known analytical solutions into sympy, as well as systems whose energies can be obtained with a simple numerical procedure, and whose solution is given as a series e.g. The other part of the project (and the following step), perturbation theory and variational Ritz method, can provide relevant improvement into the quantum sympy module, as they are useful and powerful instruments with wide range of applications. 
+I have chosen this project from Ideas page because I'm really confident in my solid knowledge of QM and this is the field I'm interested in. The specific ideas of Implementing Analytical Solutions and Abstract Dirac Notation were chosen because the implementation of the first one will be the basis of further improvement of sympy.physics.quantum module, as using and testing of known analytical solutions and physical systems in subsequent QM modules is relevant. Besides, optimization of already implemented wavefunctions (in sympy.physics.hydrogen and sympy.physics.quantum.piab), as well as finishing the implementation of basic position/momentum bases in SymPy is needed. The next step will be the integration of all known analytical solutions into sympy, as well as systems whose energies can be obtained with a simple numerical procedure, and whose solution is given as a series e.g. The other part of the project (and the following step), perturbation theory and variational Ritz method, can provide relevant improvement into the quantum sympy 
+module, as they are useful and powerful instruments with wide range of applications.
+
+For this proposal two particular parts of ideas from the Ideas page were taken. But they are interconnected and can be a part of one project. Perturbation and scattering theory (as well as tunneling effect) are not really Abstract Dirac Notation implementation. However, ADN will be used there for writing simplicity. They are just the features (methods) of quantum mechanics really important to realize. And they are connected with analytical solutions (for example, when it comes to using and testing them, knowledge about analytical solutions is needed). So, the base of the project is Applying of analytical solutions, with further implementation of perturbation theory etc.
 
 **My qualifications to cope with this project**: 
 I have already taken upper division quantum mechanics and nuclear physics courses. QM is also a part of my scientific work (nonlinear optics, solid state physics). In my programs I've often used NumPy, SciPy, SymPy libraries for calculation, and Matplotlib/Mayavi for visualization results. These skills can help me to deal and have a success in this project. 
@@ -30,19 +33,19 @@ relevant portions of time to provide further improvement of ideas and correlatin
 
 ## Preliminary plan (will be adjusted after discussion):
 
-**Week 1-3** of coding part of GSoC: Optimization and refactoring of wavefunctions, already implemented in  sympy.physics.hydrogen and sympy.physics.quantum.piab, as well as finishing the implementation of basic position/momentum bases.
+The revised timeline with account of remarks and corrections.
 
-**Week 4-6**: Implementation of all analytical QM solutions into sympy (as submodule in the quantum). The solutions can be not only the ones mentioned in the Ideas page, but also the solutions and energy states provided with special potentials (for example, Morze potential) leading to Hyper-geometric functions e.g., or with the usage of quasiclassical approximation.  
-
-**Week 7-9**: Testing, optimization and finalizing of current issues, implemented during weeks 1-6 to provide successful mid-term evaluation. Above this, if the time left, the realization of solutions for unsymmetrical quantum wells, using of quasiclassical approximation and quantum tunneling effect (calculation of tunneling coefficient) should be done.
-
-**Week 10**: Preparation and submitting of mid-term evaluation.
-
-**Week 11-13**: Realization of perturbation theory (dealing with both generate and nongenerate unperturbed states of the system) and variational Ritz method. Besides, some important examples of their usage can be added (coupled oscillators e.g.).
-
-**Week 14-15**: If thing go well, the basics of elastic scattering theory can be implemented here. 
-
-**Week 16**:  “Pencils down” date, scrubbing code, writing tests, improving documentation, etc.
+**Week 1-2** of coding part of GSoC: Optimization and refactoring of wavefunctions, already implemented in sympy.physics.hydrogen and sympy.physics.quantum.piab, as well as finishing the implementation of basic position/momentum bases.
+ 
+**Week 3-4**: Implementation of all analytical QM solutions into SymPy (as submodule in the quantum). The solutions can be not only the ones mentioned in the Ideas page, but also the solutions and energy states provided with special potentials (for example, Morze potential) leading to Hyper-geometric functions e.g., or with the usage of quasiclassical approximation.  
+ 
+**Week 5-6**: Testing, optimization and finalizing of current issues, implemented during weeks 1-4. Finalizing to provide successful perturbation theory background. Above this, if the time left, the realization of solutions for unsymmetrical quantum wells, using of quasiclassical approximation and quantum tunneling effect (calculation of tunneling coefficient) should be done.
+ 
+**Week 7-8**: Realization of perturbation theory (dealing with both generate and nongenerate unperturbed states of the system) and variational Ritz method. Besides, some important examples of their usage can be added (coupled oscillators e.g.).
+ 
+**Week 9-10**: If thing go well, the basics of elastic scattering theory can be implemented here. Otherwise, finishing of perturbation theory etc. will be done.
+ 
+**Week 11-12**:  “Pencils down” date, scrubbing code, writing tests, improving documentation, etc.
 
 The pulls to the project can be done every week (or periods mentioned above).Name : Alexandr Popov 
 
