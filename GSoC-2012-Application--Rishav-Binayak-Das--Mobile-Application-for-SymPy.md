@@ -60,13 +60,13 @@ April 23- May 21 (Community Bonding Period)
 
 Get in touch with my mentor. Discuss the idea further with the community, Make appropriate changes to my plan of action and develop a concrete strategy to finish the app. In addition, create the first designs of the keyboard that would be provided on the app.
 
-_Features provided at this period: _ Simple app wrapper around sympy live. For now, no external keyboard and no additional features (to be worked on during the next phase). Initial keyboard designs available but not yet integrated.
+**Features provided at this period:** Simple app wrapper around sympy live. For now, no external keyboard and no additional features (to be worked on during the next phase). Initial keyboard designs available but not yet integrated.
 
 May 21- July 8 (Coding Period begins)
 
 Work on the User Interface Design (adjusting screen, removing unnecessary elements from the SymPy live display. optimizing display for mobile, making the UI more informative and simultaneously, more intuitive), Final Keyboard Design. Integrate keyboard with the app. Testing, Debugging. Release and Polish initial working version of the app. (Packaging solution and releasing **first .apk version**.) For now, the app will simply provide the SymPy live on a mobile interface with a custom keyboard (inspired by the keyboard in the Wolfram alpha android app).
 
-_Additional features provided at this time: _caching of data for future reference, opening and saving Python files to run on SymPy live (this will include the option of opening/saving from both the SD card as well as the cell's in-built memory), 'help' feature for users new to the app, 'history' (based on cached information) to display the user's previous activity (and the option of clearing it too), copy/paste ability as already provided natively, 'autocomplete' feature based on user history.
+**Additional features provided at this time:** caching of data for future reference, opening and saving Python files to run on SymPy live (this will include the option of opening/saving from both the SD card as well as the cell's in-built memory), 'help' feature for users new to the app, 'history' (based on cached information) to display the user's previous activity (and the option of clearing it too), copy/paste ability as already provided natively, 'autocomplete' feature based on user history.
 
 July 9 (Mid-Term evaluation)
 
