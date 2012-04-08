@@ -48,9 +48,13 @@ These requests are mostly trivial and intended to make only minor improvements. 
 
 Therefore, I consider myself more than qualified to work with the community in developing an Android application for SymPy and am looking forward to doing so over the summer.
 
-My Project My project is to create a running application with a beautiful, intuitive User Interface on the Android Platform for SymPy. The reason I chose this idea is because of my prior experience with coding for the platform and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period.
+**My Project **
+
+My project is to create a running application with a beautiful, intuitive User Interface on the Android Platform for SymPy. The reason I chose this idea is because of my prior experience with coding for the platform and because of the evident number of functionalities a SymPy app would provide to a mobile user. I consider myself qualified for this because I've worked on the Android platform before and developed short specific apps dealing with User Interfaces, GPS, Text-To-Speech, Database Management and Optical Character Recognition. Since I'll have ample time during the summer, I'm willing to put in the required 40 hours/week during the GSoC period.
 
 At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to create a full-fledged downloadable and easily installable Android app with a beautiful, intuitive user interface and a soft keyboard conducive to Math Input (similar to what WolframAlpha has for their mobile apps). The app will be basically a mobile-optimized interface to SymPy live with additional features.
+
+In other words, I will be providing a native front-end to the already existing SymPy live feature. This will be created with the help of Android GUI and database elements. Connection to the SymPy live server will be handled through HttpClients provided by the Android SDK (based on Java). Therefore, throughout the project, my focus will be on User Interface and User Experience. Additional features provided in the app would be a math-input conducive keyboard, ability to open/save/run Python files (handled again by Text File Managers provided by Java), autocomplete and autocorrect, user history, etc. As a post-GSoC task, once the interface and server-based functionality is ready, I can work on running the code natively so that no data usage is incurred in running the app.
 
 **My Plan**
 
