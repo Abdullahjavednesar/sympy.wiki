@@ -1,4 +1,4 @@
-About Me
+**About Me**
 
 Name: Rishav Binayak Das
 
@@ -52,7 +52,7 @@ My Project My project is to create a running application with a beautiful, intu
 
 At the moment, SymPy has been demonstrated to work on the Android Platform via the SL4A (Scripting Layer for Android) application. However, I plan to create a full-fledged downloadable and easily installable Android app with a beautiful, intuitive user interface and a soft keyboard conducive to Math Input (similar to what WolframAlpha has for their mobile apps). The app will be basically a mobile-optimized interface to SymPy live with additional features.
 
-My Plan
+**My Plan**
 
 April 6- April 23 (Pre-coding Phase)
 
