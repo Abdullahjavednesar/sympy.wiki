@@ -3,7 +3,6 @@
 I have made this interface for the abelian group of U9   """
 
 >>>G.Group([1,2,4,5,7,8],'%9')
-
 #here 1st parameter is the group and 2nd is the operation of the group
 
 >>>G.is_abelian()
