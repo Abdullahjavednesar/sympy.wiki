@@ -470,7 +470,7 @@ questions about the physics related topics.
     [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in sympy. There is still a ton of work let to do on that, so this project may be premature.**
 * **Idea**: Implement all known analytical formulas for energies and
     wavefunctions for all QM systems that can be solved analytically (there
-    are not that many). In particular, 1d: finite/infinite well, oscillator,
+    are not that many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
     Coulombic field, 1d radial equation: Coulombic field, oscillator,
     finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
     oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
