@@ -1,6 +1,6 @@
-=====================
-Development workflow
-=====================
+======================
+ Development workflow
+======================
 
 .. epigraph:: Talk is cheap. Show me the code.
 
