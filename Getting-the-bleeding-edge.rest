@@ -1,11 +1,11 @@
 **Introduction**
 
-If you want to just have the latest development version of SymPy, which is recommended to try if you are having problems with the latest released version, or if you just want to be on the bleeding edge, then you don't need to learn a lot of how to use git, as opposed to if you want to contribute, which requires learning a little bit more (see the GitTutorials page).
+If you want to just have the latest development version of SymPy, which is recommended to try if you are having problems with the latest released version, or if you just want to be on the bleeding edge, then you don't need to learn a lot of how to use git, as opposed to if you want to contribute, which requires learning a little bit more (see the [[Development workflow]] page).
 
 
 **Guide**
 
-This guide is specifically for Linux and Mac OS X.  On Windows, you can do the same thing using msysgit.
+This guide is specifically for Linux and Mac OS X.  On Windows, you can do the same thing using msysgit: [[Windows development using git]].
 
 Basically, if you have never used git before, you need to just install it either from your operating system's package manager (for Mac OS X, fink is recommended), or from http://git-scm.com/ and run::
 
@@ -24,7 +24,7 @@ Installing is not recommended for non-release versions, because the development 
 
 However, there is a way to install globally that will automatically update when you update from git.  Use::
 
-    ./setup.py develop
+    ./setupegg.py develop
 
 This will set the global SymPy to point to the git directory.  Now, any time you change the git directory (i.e., by doing a `git pull`), the global version will automatically be updated to that.
 

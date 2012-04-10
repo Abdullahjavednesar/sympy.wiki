@@ -169,6 +169,9 @@ The second section contains more detailed projects that can be done.
   no support currently for solving systems of ODEs.  You also might want to
   look at
   [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+ 
+  * Separation ansatz:
+      * "A simple method to find out when an ordinary differential equation is separable" by José ́Ángel Cid
 
   * "Solving Differential Equations in Terms of Bessel Functions" by Ruben Debeerst.
       * Webpage: http://www.mathematik.uni-kassel.de/~debeerst/master/
@@ -467,7 +470,7 @@ questions about the physics related topics.
     [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in sympy. There is still a ton of work let to do on that, so this project may be premature.**
 * **Idea**: Implement all known analytical formulas for energies and
     wavefunctions for all QM systems that can be solved analytically (there
-    are not that many). In particular, 1d: finite/infinite well, oscillator,
+    are not that many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
     Coulombic field, 1d radial equation: Coulombic field, oscillator,
     finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
     oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
@@ -688,10 +691,11 @@ your link-id from http://www.google-melange.com.
 * Ondrej Certik (certik)
 * Ronan Lamy (rlamy)
 * Mateusz Paprocki (mattpap)
-* Saptarshi Mandal (saptman)
 * Christian Muise (haz)
 * Brian Granger (ellisonbg)
 * Vinzent Steinberg (vsteinberg)
 * Alexey Gudchenko (proga_goodok_ru), about "Series expansions", only if no one other willing with it.
 * Gilbert Gede (gilbertgede)
+* Dale Lukas Peterson (luke)
 * Tom Bachmann (ness)
+* Jason Moore (moorepants) - sympy.physics.mechanics

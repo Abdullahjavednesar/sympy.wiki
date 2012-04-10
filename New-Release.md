@@ -1,6 +1,6 @@
 This is a step by step guide on how to make a new release of SymPy.  If you are following it to make a new release, please update it with any corrections or problems that you come across.  This guide was written with 0.7.0 as the sample release.  Replace "0.7.0" in the commands with the version that you are releasing, and "0.6.7" with the previous version.
 
-# How to make a new release 
+# How to Make a New Release 
 
 Proposed workflow (for the 0.7.0 release, for example)
 
@@ -14,14 +14,14 @@ Proposed workflow (for the 0.7.0 release, for example)
 
 Note that some of the stuff below tests things in master (like the test_pure* scripts). If you choose this route, you may need to modify them to test the 0.7.0 branch). 
 
-## Are all tests included?
+## Are All Tests Included?
 
 As directed in `setup.py`, check the tests list using the command:
 ```bash
 $ python bin/generate_test_list.py
 ```
 
-# Are all modules included?
+# Are All Modules Included?
 
 As directed in `setup.py`, check the module list using the command:
 
@@ -29,11 +29,11 @@ As directed in `setup.py`, check the module list using the command:
 $ for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" `; do echo "'${i//\//.}',"; done | sort
 ```
 
-## Does it depend on Python 2.5-2.7 only?
+## Does It Depend on Python 2.5-2.7 only?
 
 Run the tests sandboxed using tox.  See [[Using-Tox]] and the tox.ini.sample file in the git repo.
 
-## speed of import
+## Speed of Import
 
 After several runs, this should be around:
 
@@ -60,7 +60,7 @@ Run this in the last release and see it the tolerance intervals overlap. If they
 
 You should not compare them with the timings pasted here, as they were probably run on a different machine, and are thus not comparable to yours. 
 
-## Do all tests run in the isolated environment?
+## Do All Tests Run in the Isolated Environment?
 
 Do this on the git version:
 
@@ -73,7 +73,7 @@ $ /tmp/test_sympy.sh |less
 
 And check manually, that no py.test run generated a stack trace. (search for "COMMIT" in the `less` environment, when all tests have finished)
 
-## Do the slow tests pass?
+## Do the Slow Tests Pass?
 
 Run the slow tests with 
 
@@ -83,7 +83,7 @@ $ ./bin/test --slow
 
 Note that these will take a really long time to finish.  This should be tested in all relevant configurations.
 
-## Do all examples work?
+## Do all Examples Work?
 
 ```bash
 $ examples/all.py -w
@@ -99,7 +99,7 @@ Note that the `-w` will make it also run windowed examples, which will require t
 
 Also, make sure that all the examples are included in `all.py` by comparing the included modules with the output of `ls -R examples`.
 
-## Does pyglet work?
+## Does pyglet Work?
 
 Create a file `plotting.py` with
 
@@ -147,11 +147,11 @@ Note, because of the `pythonw` calls, the above tox call does not actually run f
 
 In Linux, it might work without the `pythonw`.  So if it says it can't find `pythonw`, try changing it to just `python`.
  
-## check all tests in sympy/external
+## Check All Tests in sympy/external
 
 Currently numpy, scipy, sage, and some fortran compilers.  Open the test files to see what libraries you need to install for them to run.  To run the sage tests, you have to run `sage -python bin/test sympy/external/tests/test_sage.py` (see the docstring of the `sympy/external/tests/test_sage.py` file).
 
-## check docs
+## Check Docs
 
 ```bash
 $ cd doc
@@ -177,14 +177,14 @@ $ git shortlog -n sympy-0.6.7..
 
 See also the bit about .mailmap below for another useful git command to use here.
 
-## does the tarball contain all the needed files?
+## Does the Tarball Contain all the Needed Files?
 
 The previous paragraph tests, that all tests pass in the tarball,
 but still check by inspection, that the tarball includes all necessary files. Files in the bin directory are potentially installed to /usr/bin, so be careful.
 
 You may have a look an at MANIFEST.in which defines the files to be included in the tarball.
 
-## Do the actual release
+## Do the Actual Release
 
 Change version in `sympy/__init__.py` and `doc/src/conf.py`, e.g.
 
@@ -243,7 +243,7 @@ Don't forget to finally push you changes back to the main repository:
 git push git@github.com:sympy/sympy.git master
 ```
 
-## Get list of authors who contributed to the release
+## Get List of Authors who Contributed to the Release
 Use `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u` to get the list of contributors (see [this page](http://stackoverflow.com/questions/6482436/list-of-authors-in-git-since-a-given-commit)). 
 
 This is a good time to update the `.mailmap` file, so that there are no duplicates.  You may need to email the people in question concerning the preferred spelling of their names/preferred email addresses, though you should generally prefer real email address to auto-generated addresses (like `devnull@localhost` or `john@example.(None)`), and names with accents to names without accents.  This should also be in sync with the AUTHORS file.  If you can't contact someone about the preferred email or name spelling, just use the version in the AUTHORS file. Note that when you update the `.mailmap` file, you should use the command `git log --format="%aN <%aE>" | sort -u`, which will show the whole log and include email addresses. 
@@ -254,13 +254,13 @@ Sort the authors everywhere by last name.  Note that we decided to do this, inst
 
 This list should be included at the bottom of the release notes.  Mark anyone who contributed for the first time for this release with a `*` (you can get this list by running `git diff sympy-0.6.7..sympy-0.7.0 -- AUTHORS`).
 
-## Building a Mac OS X Installer package
+## Building a Mac OS X Installer Package
 
 _Note, this relies on https://github.com/sympy/sympy/pull/748_
 
 A Mac OS X PackageMaker project file can be found under the `data/OS X Package` directory. It references the isympy shell, its man page, and the `sympy` subdirectory. To build a new Installer package, open the project file and hit 'Build'. The resulting file can be distributed for Macs running OS X version 10.5 "Leopard" and above.
 
-## Building package for MacPorts
+## Building Package for MacPorts
 
 _Note, this relies on https://github.com/sympy/sympy/pull/830_
 
@@ -270,7 +270,7 @@ _Note, this relies on https://github.com/sympy/sympy/pull/830_
 2. Provide correct checksums of .tar.gz file (md5, sha1, rmd160). You can check them by running `md5 sympy-x.x.x.tar.gz`, `openssl sha1 sympy-x.x.x.tar.gz`, `openssl sympy-x.x.x3.tar.gz`
 3. Submit ticket to https://trac.macports.org/newticket
 
-##How to make new 64-bit release of SymPy for Windows 
+##How to Make New 64-bit Release of SymPy for Windows 
 
 The Windows SymPy binary("sympy-0.7.1.win32.exe") doesn't work, when the user using 64-bit Python release.
 
@@ -289,7 +289,7 @@ and
 
 So the user need to install "sympy-0.7.1.win-amd64.exe" witch is the 64-bit version of SymPy
 
-###To make new 64-bit installer of SymPy we need to have Windows machine and then:
+###To Make New 64-bit Installer of SymPy We Need to Have Windows Machine and Then:
 ```bash
 cd /path/to/SymPy
 python setup.py build --plat-name=win-amd64 bdist_wininst
@@ -302,7 +302,7 @@ More information:
 
 http://docs.python.org/distutils/builtdist.html#cross-compiling-on-windows
 
-## Sites to update
+## Sites to Update
 
 If you don't have privileges to write to any of these, ask Aaron, and he will either give you write access or do it himself.
 
@@ -331,7 +331,7 @@ same md5sum as the one on googlecode.  See also http://guide.python-distribute.o
 
 Make sure it is installable using easy_install and pip.  For the documentation to upload for http://packages.python.org/sympy, the zip file you created above won't work, because it is a zip of the directory, and it wants an index.html at the root level.  I was able to fix it by selecting everything in the `sympy-0.7.0-docs-html` directory in the Finder in Mac OS X and right clicking and choosing "Compress", and uploading the `Archive.zip` file that created.  No doubt this could also be done with the command line (if you know how, please update the zip command above to do it).
 
-## Release notes
+## Release Notes
 
 If you haven't done it already, write up the release notes at [[Release-Notes-for-0.7.0]], replacing "0.7.0" with this version.  Use the notes from pervious versions as a guide.  Go through the git log and include all important changes from the user perspective (there's no need to document changes that only affect internals).  There's no need to be exhaustive against every single change, as there always exists the git log.
 
@@ -339,7 +339,7 @@ It's generally a good idea to enlist the people who made the various changes to 
 
 But the most important changes up front (at the top).  This includes major new functionality and any backwards compatibility breaks.
 
-## Other things
+## Other Things
 
   * Merge the 0.7.0 branch back with master.
   * Delete the 0.7.0 branch.

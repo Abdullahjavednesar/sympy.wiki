@@ -59,6 +59,7 @@ I have the necessary mathematical background for the subject and I would have a 
   - add the already written docstrings to the sphinx documentation
 - Week 12-13 (29th July - 11th august) (it is not listed in Features bellow as it is mainly research)
   - Not all of these will get to a useful state:
+     - Much of the code will depend on `solve()` in order to calculate inverse transformations. Where `solve` fails the user will be able to input the transformations explicitly, but it would be better if he does not need to. Hence, I will try to document all the cases that fail in order to have a guide to what future improvements of `solve` should be done. I may start to work on some of those improvements.
      - Create the basis for the tensor algebra framework (or just study it if it is already done by another GSoC project) and couple it with the vector analysis framework. In my project tensor products of forms or vectors would have been already implemented, but abstract index operation (i.e. like in xAct) is another thing. This is completely different formalism, however it is important to be able to switch between it and what would be implemented in my project.
      - Research a nice way to add operator fields (it would be already possible to build it from forms, however this is not the easiest way for beginners). It would be especially interesting to have assumption on those operators (unitary, orthogonal, symmetric, etc). 
      - Check how plausible it is to use this module for infinite dimensional vector spaces.
@@ -107,7 +108,7 @@ print R2.x(point2)
 
 ### List of Features (i.e. rules to implement) and tentative class structure:
   - defining a manifold with arbitrary (in form and number) coordinates systems
-    - `Manifold(Basic)` (it is Basic so it can be used in expressions like tensor products of manifolds)
+    - `Manifold(Basic)` (it is Basic so it can be used in expressions like cartesian products of manifolds)
     - `CoordinateSystem(Basic)`
        - a number of common ones already implemented (eg `Cartesian2D` or `Polar`)
        - having `PointToCoordinates` and `CoordinatesToPoint` methods that are sympy functions
@@ -153,6 +154,7 @@ The examples are not written in OOP style in order to
 have the sequence of operations clearly shown.
 
 Transformations of coordinates:
+
 ```
 # define coordinate systems
 R2 = RectangularCoordinateSystem(dim=2)
@@ -168,6 +170,7 @@ x_and_y_in_terms_of_rho_and_theta = R2.to_coords(P2.to_point(Matrix([rho, theta]
 Get the differential equation in rectangular
 coordinates for the integral curve of a vector
 field defined in polar coordinates:
+
 ```
 R2 = RectangularCoordinateSystem(dim=2)
 P2 = PolarCoordinateSystem(dim=2)
@@ -175,6 +178,31 @@ A = VectorField(name='A', coord_system=P2, components=[sympy_function_of_rho_and
                                                        sympy_function_of_rho_and_theta_returning_component_2
                                                        ])
 eq = integral_curve_equation(field=A, coord=R2, vars=[x,y])
+```
+
+Common manifolds will be already implemented in the
+code, but the user will be able to define new ones.
+Here is a very rough example of how this will be done:
+
+```
+my_manifold = Manifold('R3')
+my_manifold.add_coord_system('cart')
+my_manifold.add_coord_system('spherical')
+
+my_manifold.status()
+> cart and spherical are unrepresentable
+
+my_manifold.connect('cart', 'spherical', [r(x,y,z), theta(x,y,z), phi(x,y,z)])
+my_manifold.status()
+> `solve()` was unable to create spherical->cart transformation, specify one explicitly if you need it
+```
+
+It should also be possible to define cartesian products of manifolds (eg a torus):
+
+```
+my_torus = circle_manifold*circle_manifold
+my_torus.coord_systems
+> [ list of all possible products of coordinate charts ]
 ```
 
 Other examples without code snippets:

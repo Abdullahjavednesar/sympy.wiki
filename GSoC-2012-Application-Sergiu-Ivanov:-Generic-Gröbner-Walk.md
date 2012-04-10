@@ -91,9 +91,7 @@ Buchberger algorithm [6] and Faugére 5B algorithm [7].  Both methods
 can be invoked via `sdp_groebner()` by specifying the corresponding
 value as the keyword argument `method`.  SymPy also contains the
 function `matrix_fglm()` which implements the FGLM [2] conversion
-between reduced Gröbner bases of a zero-dimensional ideal.  The
-mentioned utilities represent a collection of functions in
-`sympy/polys/groebnertools.py`.
+between reduced Gröbner bases of a zero-dimensional ideal.
 
 ## Goal
 
@@ -189,13 +187,8 @@ Note that, so far, the classes I have enumerated should be very easy
 to implement, because they will include almost no actual functionality
 at all.
 
-Next I plan to define `GroebnerBasis` which will store a reference to
-the ideal, the Gröbner basis itself, and an instance of
-`MonomialOrder` (defined in `sympy/polys/monomialtools.py`).  An
-instance of `GroebnerBasis` will be constructed from a
-`PolynomialRingIdeal` and a `MonomialOrder`.  This constructor will
-essentially wrap the function `sdp_groebner()`, which computes Gröbner
-bases.
+Next I plan to modify `GroebnerBasis` (`sympy/polys/polytools.py`) to store a reference to
+an instance of `PolynomialIdeal`.
 
 The changes in this phase will mostly deal with rearranging the code.
 With this phase I plan to achieve the following advantages:
@@ -210,6 +203,8 @@ With this phase I plan to achieve the following advantages:
 
 * readiness for the eventual implementation of more algebraic structures
   in SymPy (including rings).
+
+Note that the sole goal of this phase is to make this implementation of the Gröbner walk future proof.  I expect that, when ring theory will have been implemented in SymPy, it will be easy to substitute the classes I plan to create in this phase with the new, proper implementation of ring theory.
 
 ### Implementation of the Gröbner Walk
 
@@ -323,8 +318,6 @@ the order of priority:
 The following list summarises the results I plan on obtaining by the
 end of the summer:
 
-* restructured `sympy/polys/groebnertools.py`,
-
 * a working and tested Gröbner walk implementation,
 
 * "not so technical" documentation for `sympy/polys/groebnertools.py`
@@ -379,15 +372,13 @@ time (7 hours every day) working on the project.
 The following is an approximate timeline of my activities at a week
 scale:
 
-* _June 1 - June 3_: create `Operation`, `Ring`, `RingIdeal`,
+* _June 1 - June 3_: write some tests for and start creating `Operation`, `Ring`, `RingIdeal`,
   `PolynomialRing`, `PolynomialRingIdeal`;
 
-* _June 4 - June 10_: set up some basic tests for the classes
-  implemented the previous week; create `GroebnerBasis` and modify the
-  tests;
+* _June 4 - June 10_: finalise the classes started the previous week test them;
 
 * _June 11 - June 17_: implement and test `GroupMonomialOrdering`,
-  `FacetPreorder`; start implementing the Gröbner walk;
+  `FacetPreorder`; start implementing the Gröbner walk; start writing the tests;
 
 * _June 18 - June 24_: implement the Gröbner walk;
 
