@@ -7,7 +7,7 @@ Project Proposals:
 * [[GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
 * [[GSoC-2012-Application-Alexandr-Popov:-Quantum-Mechanics-(Abstract-Dirac-Notation---Analytical-Sol.-)]]
 * [[GSoC-2012-Application-Angadh-Nanjangud:-sympy.physics.mechanics]]
-* [[GSoC-2012-Application-Arpit-Goyal:-Definite-integration-using-residue.md]]
+* [[GSoC-2012-Application-Arpit-Goyal:-Definite-integration-using-residue]]
 * [[GSoC-2012-Application-Ashwini-Oruganti:-Step-by-Step-Expression-Manipulation]]
 * [[GSoC-2012-Application-Bharath-M-R:-Plotting-Module]]
 * [[GSoC-2012-Application-Flavio-Manoel-S-Hemerli:-Sympy-GUI-for-Android]]
