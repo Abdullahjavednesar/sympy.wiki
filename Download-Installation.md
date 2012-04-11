@@ -163,6 +163,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 # Testing
 
 Test that SymPy works:
+
 ```
 >>> from sympy import Symbol, cos
 >>> x = Symbol('x')
@@ -172,6 +173,6 @@ Test that SymPy works:
 ```
 
 To run the full SymPy test suite, run `./setup.py test` in the `sympy`
-directory. Note: you only need the standard Python 2.4 (or newer) to run all
+directory. Note: you only need the standard Python 2.5 (or newer) to run all
 tests. If it fails work, please report the problem to the [[issue
 tracker|http://code.google.com/p/sympy/issues/list]].
