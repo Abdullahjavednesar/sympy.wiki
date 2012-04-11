@@ -1,4 +1,4 @@
-#                                **GOOGLE SUMMER OF CODE APPLICATION**
+# GSoC 2012 Application Tarun Gaba: Differential Equations Ordinary and Partial
 
 ## TITLE :- 
 To extend the SymPy module to handle Systems of Differential Equations,Initial Value Problems in Ordinary Differential Equations and Partial Differential Equations.
