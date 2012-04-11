@@ -61,6 +61,19 @@ also be found in the following:
 * [[Cookbook]] -- Various recipes
 * [[Presentations]] -- Slides, tutorials and posters from conferences
 
+Comparison to other popular CAS's
+=================================
+
+* [[SymPy vs. Axiom]]
+* [[SymPy vs. Magma v1]]
+* [[SymPy vs. Magma v2]]
+* [[SymPy vs. Maple]]
+* [[SymPy vs. Mathematica]]
+* [[SymPy vs. Matlab]]
+* [[SymPy vs. Maxima]]
+* [[SymPy vs. Sage]]
+* [[SymPy vs. Yacas]]
+
 Projects / Ideas
 ================
 
