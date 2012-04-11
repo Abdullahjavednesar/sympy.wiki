@@ -1,30 +1,30 @@
-# old wiki Changes﻿
+# Changes
 
 # Introduction
 
-This page documents the major changes made to !SymPy in each release and git (small bugfixes are not included here).
+This page documents the major changes made to SymPy in each release and git (small bugfixes are not included here).
 
-<wiki:comment>
+<!--
 We try to mimic http://kernelnewbies.org/LinuxChanges
-</wiki:comment>
+-->
 
 ## git
 
 You can see all changes in the git repository here:
 
-http://git.sympy.org/?p=sympy.git;a=summary
+https://github.com/sympy/sympy/commits/master
 
-Find the latest release tag and see what is new since then.
+Preliminary release notes for 0.7.2 are at [[Release-Notes-for-0.7.2]].
 
 ## 0.7.1
 date: 29 July 2011
 
-You can see the release notes for this release at https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.1.
+You can see the release notes for this release at [[Release-Notes-for-0.7.1]].
 
 ## 0.7.0
 date: 28 June 2011
 
-You can see the release notes for this release at https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.0.
+You can see the release notes for this release at [[Release-Notes-for-0.7.0]].
 
 ## 0.6.7
 
