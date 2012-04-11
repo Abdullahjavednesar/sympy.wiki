@@ -67,7 +67,7 @@ Projects / Ideas
 * [[Roadmap]] -- Our roadmap to SymPy 1.0
 * [[Ideas]] -- Random ideas, not necessarily related to SymPy, but that could be useful for SymPy in the future
 * [[Generic interface]] -- SymPy/SymPyCore design notes
-* [[References]] -- Related mathematical literature and websites
+* [[Technical References]] -- Related mathematical literature and websites
 
 Google Summer of Code
 =====================
@@ -114,9 +114,9 @@ Development
 * [[git hg rosetta stone]] -- direct translation of hg commands to git
 * [[Pushing patches]] -- Guide for people who get push access to the official git repo
 * [[SymPy in the news]] -- SymPy in the News and Blogs
-* [[Contributors]] -- list of all contributors and sponsors of SymPy
+* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
 * [[Related software]] -- projects related to SymPy
-* [[symbench]] -- Symbolic benchmarks
+* [[Sage Symbench]] -- Symbolic benchmarks
 * [[buildbot]] -- SymPy buildbot
 * [[Windows development using git]] -- SymPy on Windows
 * [[Debugging]] -- useful when debugging more complex parts of SymPy
