@@ -1,4 +1,4 @@
-# Changes
+# Change log
 
 # Introduction
 
@@ -10,9 +10,7 @@ We try to mimic http://kernelnewbies.org/LinuxChanges
 
 ## git
 
-You can see all changes in the git repository here:
-
-https://github.com/sympy/sympy/commits/master
+You can see all changes in the [git repository](https://github.com/sympy/sympy/commits/master).
 
 Preliminary release notes for 0.7.2 are at [[Release-Notes-for-0.7.2]].
 
