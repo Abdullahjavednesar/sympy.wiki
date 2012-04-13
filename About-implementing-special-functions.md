@@ -149,6 +149,8 @@ example, `f(2 + I).conjugate()` would fully evaluate to `f(2 - I)`.
 
 ## `evalf` to a floating point representation
 
+If you named your function after the mpmath counterpart, then evaluation should work automatically. This should be the case for the vast majority of functions implemented in sympy. If your function is essentially equivalent to an mpmath function but has a different name (hopefully for a good reason!), then you can add a translation in `sympy/utilities/lambdify.py`. This is the case for example the trigonometric integrals like `Shi(x)`. Finally, if your function has no mpmath counterpart, you can implement an `_eval_evalf(self, prec)` method. Here `prec` is binary precision (that is, the requested number of significant binary digits). This is done for example for the `RootOf` class in `sympy/polys/rootoftools.py`.
+
 # Differentiation
 
 ## Multiple arguments
