@@ -98,6 +98,7 @@ http://code.google.com/p/sympy/wiki/Motivation
 ## How do I clear the cache?
 
 You can see/clear the cache content as follows:
+
 ```py
     >>> from sympy.core.cache import *
     >>> print_cache()               #doctest: +SKIP
