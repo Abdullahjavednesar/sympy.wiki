@@ -19,9 +19,9 @@ TODO: finish the table
 | 2D line plot of a list of points | `plot(list_x, list_y)` | | [Mathematica's `ListPlot`](http://reference.wolfram.com/mathematica/ref/ListPlot.html) |
 | 2D line plot of an expression    | `plot(expr, (var, from, to))` | | [Mathematica's `Plot`](http://reference.wolfram.com/mathematica/ref/Plot.html) |
 | 2D parametric line plot          | `plot(expr_x, expr_y, (param, from, to))` | | [Mathematica's `ParamatricPlot`](http://reference.wolfram.com/mathematica/ref/ParametricPlot.html)
-| 3D parametric line plot          | yes
-| 3D surface plot of an expression | yes
-| 3D parametric surface plot       | yes
+| 3D parametric line plot          | `plot(expr_x, expr_y, expr_z, (param, from, to))` | | [Mathematica's `ParametricPlot3D`](http://reference.wolfram.com/mathematica/ref/ParametricPlot3D.html)
+| 3D surface plot of an expression | `plot(expr, (var_x, from_x, to_x), (var_y, from_y, to_y))` | | [Matrmatica's `Plot3D`](http://reference.wolfram.com/mathematica/ref/Plot3D.html)
+| 3D parametric surface plot       | `plot(expr_x, expr_y, expr_z, (param1, from1, to1), (param2, from2, to2))` | | [Mathematica's `ParametricPlot3D`](http://reference.wolfram.com/mathematica/ref/ParametricPlot3D.html)
 | 2D contour plot                  | yes
 | 3D contour plot                  | needs better 3D backend
 | 2D Density plot                  | easy to add
