@@ -166,6 +166,14 @@ else
 match WhitespaceEOL /\s\+\%#\@<!$/
 ```
 
+* For [[emacs|http://www.gnu.org/software/emacs/]], add the following to your `.emacs` file:
+
+```lisp
+(setq-default highlight-trailing-whitespace)
+```
+
+Alternately, use `M-x customize-variable show-trailing-whitespace`.
+
 ## How to connect to our IRC channel?
 
 We are at #sympy at FreeNode ([irc://irc.freenode.net/sympy](irc://irc.freenode.net/sympy)).
