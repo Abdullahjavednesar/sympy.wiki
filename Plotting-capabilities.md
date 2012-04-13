@@ -6,8 +6,11 @@ All the syntax examples will be from the highest level convenience functions. No
 
 Remark about the `Plot` class: The low-level way to create a plot is to create instances of `BaseSeries` and append them to a `Plot` instance. However, for convenience, `Plot` also supports creating these `BaseSeries` instances itself for a small subset of all `BaseSeries` subclasses. Check the factory class `Series` for details.
 
-<table>
-    <tr>
-        <td>Foo *foo*</td>
-    </tr>
-</table>
+| Left align | Right align | Center align |
+|:-----------|------------:|:------------:|
+| This       |        This |     This     |
+| column     |      column |    column    |
+| will       |        will |     will     |
+| *be*         |          be |      be      |
+| left       |       right |    center    |
+| aligned    |     aligned |   aligned    |
