@@ -145,66 +145,7 @@ eventually brings us to the Gröbner basis of `I` with respect to
 
 ## Implementation Idea
 
-I see the implementation split into two mandatory major phases and one
-optional, which I am going to undertake during the Summer of Code if I
-finish the mandatory phases sufficiently early.  If the third phase
-does not fit within a summer, I will continue working on it
-afterwards.
-
-### Infrastructure Setup
-
-As I have already mentioned, currently the code related to Gröbner
-bases lives in `sympy/polys/groebnertools.py` and represents a
-collection of functions, some of which are meant for public use and
-some of which are not.  While it is possible to implement Gröbner walk
-by further adding functions to `groebnertools.py`, I believe that this
-approach will eventually make a mess out of the code related to
-Gröbner bases.
-
-As a way to better structure the code, I propose a (partial)
-transition to object-oriented design.  I suggest defining a very basic
-class `Operation` which will initially contain one method with two
-arguments, which will perform the operation itself.  I think this
-class is necessary for defining algebraic structures in general
-(including groups) and I believe one cannot get away with representing
-operations as functions, because an `Operation` should also contain
-some metadata.
-
-Then I propose introducing a class `Ring` which will contain two
-instances of `Operation` and will have only the basic functions, such
-as storing a set of generators.  From the class `Ring` I plan to
-derive the class `RingIdeal`, because an ideal is essentially a subring
-with certain properties.  I do not plan to include any additional
-functionality in `RingIdeal` beyond a reference to the including
-`Ring` and what is going to be inherited from `Ring`.
-
-Next comes the class `PolynomialRing` which will derive from `Ring`
-and will store a reference to the field over which the ring is
-considered.  From `RingIdeal` I plan to derive `PolynomialRingIdeal`,
-which will store a reference to the underlying field.
-
-Note that, so far, the classes I have enumerated should be very easy
-to implement, because they will include almost no actual functionality
-at all.
-
-Next I plan to modify `GroebnerBasis` (`sympy/polys/polytools.py`) to store a reference to
-an instance of `PolynomialIdeal`.
-
-The changes in this phase will mostly deal with rearranging the code.
-With this phase I plan to achieve the following advantages:
-
-* better mapping of mathematical concepts to code,
-
-* logical grouping of functionality (I mainly refer to the
-  functionality I am myself going to implement),
-
-* better usability because of transition to a more object-oriented
-  approach,
-
-* readiness for the eventual implementation of more algebraic structures
-  in SymPy (including rings).
-
-Note that the sole goal of this phase is to make this implementation of the Gröbner walk future proof.  I expect that, when ring theory will have been implemented in SymPy, it will be easy to substitute the classes I plan to create in this phase with the new, proper implementation of ring theory.
+I see the implementation split into two mandatory major phases, the content of which will be exposed below.
 
 ### Implementation of the Gröbner Walk
 
@@ -271,7 +212,7 @@ regard.
 
 ### Improving Gröbner Bases and Extending Their Applications
 
-The third phase of the implementation is the phase in which I will
+The second phase of the implementation is the phase in which I will
 work on improving the existing code related to Gröbner bases,
 including the (already implemented) Gröbner walk.  There is a number
 of important directions to work on, some of which are listed below, in
@@ -372,28 +313,28 @@ time (7 hours every day) working on the project.
 The following is an approximate timeline of my activities at a week
 scale:
 
-* _June 1 - June 3_: write some tests for and start creating `Operation`, `Ring`, `RingIdeal`,
-  `PolynomialRing`, `PolynomialRingIdeal`;
+* _June 1 - June 3_: start implementing `GroupMonomialOrdering` and
+  `FacetPreorder`; write the corresponding tests;
 
-* _June 4 - June 10_: finalise the classes started the previous week test them;
+* _June 4 - June 10_: implement `GroupMonomialOrdering`,
+  `FacetPreorder`; start implementing the Gröbner walk;
 
-* _June 11 - June 17_: implement and test `GroupMonomialOrdering`,
-  `FacetPreorder`; start implementing the Gröbner walk; start writing the tests;
+* _June 11 - June 17_: implement the Gröbner walk; 
 
-* _June 18 - June 24_: implement the Gröbner walk;
-
-* _June 25 - July 1_: finish and test the Gröbner walk (add the
+* _June 18 - June 24_: finish and test the Gröbner walk (add the
   corresponding unit tests);
 
-* _July 2 - July 8_: measure the performance of my implementation of
-  the Gröbner walk; carry out the optimisations (expected to be small);
+* _June 25 - July 1_: measure the performance of my implementation of
+  the Gröbner walk; carry out the optimisations;
 
-* _July 9 - July 15_: produce the documentation;
+* _July 2 - July 8_: produce the documentation;
 
-* _July 16 - July 22_: compare the times of directly computing a
+* _July 9 - July 15_: compare the times of directly computing a
   Gröbner basis with respect to the target monomial ordering and
   computing the Gröbner basis with respect to a different monomial
   ordering and then walking to the target monomial ordering; work on the heuristics of choosing between the two;
+
+* _July 16 - July 22_: decide on and implement the heuristics for choosing between directly computing a Gröbner base with respect to the target monomial ordering or computing the base with respect to an "easier" ordering and the walking to the target ordering;
 
 * _July 23 - July 29_: look for
   possibilities of extending the applications of Gröbner bases in
