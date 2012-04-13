@@ -53,3 +53,15 @@ TODO
 # Plotting multiple graphs
 
 TODO
+
+# Discontinuity/Asymptote detection
+
+There is none. Compare to what [Maple has](http://www.maplesoft.com/support/help/Maple/view.aspx?path=plot%2fdiscont).
+
+# Plot to infinity
+
+Not implemented. Check out what [Maple does](http://www.maplesoft.com/support/help/Maple/view.aspx?path=plot/infinity).
+
+# Adaptive resolution
+
+At the moment the number of samples is fixed (it can be changed by the user), which causes problems with oscillating functions.
