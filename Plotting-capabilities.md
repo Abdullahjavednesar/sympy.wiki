@@ -36,6 +36,9 @@ TODO: finish the table
 | Implicit 2D inequalities         | maybe a GSoC project for an efficient version, not too hard to add inefficient version using sampling
 | Implicit 3D equations            | not too hard to add inefficient version using scipy optimisation routines and/or sampling
 | Implicit 3D inequalities         | not too hard to add inefficient version using sampling, need better 3D backend
+| Maps of the complex plane        | easy to add |
+| 2D linear maps (matrix multiplications)| easy to add |
+| Integral curves                  | just an alias for stream plots
  
 *Remark about "needs better 3D backend"*: Matplotlib does not work well with volumes (as opposed to surfaces). The alternative is [Mayavi](http://code.enthought.com/projects/mayavi/).
 
