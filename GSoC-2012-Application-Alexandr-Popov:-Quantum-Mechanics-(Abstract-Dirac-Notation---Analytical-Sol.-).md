@@ -51,8 +51,19 @@ The pulls to the project can be done every week (or periods mentioned above).Nam
 
 ### PATCH requirement
 Addition to sympy.physics.gaussopt module
-Pull request:  [link](https://github.com/sympy/sympy/pull/1219)
+_Pull request:  [link](https://github.com/sympy/sympy/pull/1219)_
 
 Reported success on the SymPy mail-list : [link](https://groups.google.com/forum/?fromgroups#!topic/sympy/IyPkxOIa4PE)
 
-( Added the beam_plot and beam_plot2 utilities (one of TODO tasks) for plotting gaussian beam propagation (waist parameter). They are helpful in understanding of beam parameters and its behaviour in space.The first utility uses pyglet, the second uses matplotlib. )
+_( Added the beam_plot and beam_plot2 utilities (one of TODO tasks) for plotting gaussian beam propagation (waist parameter). They are helpful in understanding of beam parameters and its behaviour in space.The first utility uses pyglet, the second uses matplotlib. )_
+
+**The patch was revised.** 
+
+The discussion on "gaussopt module patch" is opened in new pull request [link](https://github.com/sympy/sympy/pull/1226)
+
+Implemented new class ThinPrism which describes single angle thin
+prism that can be used for deviation of geometrical and gaussian (not impl.)
+beam propagation.
+
+Also new ray transfer matrix formalism was implemented, in which all
+ray transfer matrices are unimodular (see link listed below for [detailed description](https://docs.google.com/open?id=0B5z0ARaY9TcdVi03YlFHNzBIREE))

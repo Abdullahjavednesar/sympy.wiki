@@ -2,92 +2,119 @@
 Wiki
 ====
 
-Welcome to the `SymPy <http://code.google.com/p/sympy/>`_ wiki!
+Welcome to the [[SymPy|http://sympy.org]] wiki!
 
-We encourage everyone to participate in this wiki. To edit it, you need to create an account (top right corner). Just fill in your name and password and that's it (no email confirmation, or other annoying things). Feel free to play/test something in the [[Sandbox]].
+We encourage everyone to participate in this wiki. To edit it, you need to
+create an account (top right corner). Just fill in your name and password and
+that's it (no email confirmation, or other annoying things). Feel free to
+play/test something in the [[Sandbox]].
 
-Note, there are a *bunch* of pages in this wiki that are not linked to from here.  Go to [[_pages]] to see them all.
+Note, there are a *bunch* of pages in this wiki that are not linked to from
+here.  Go to [[_pages]] to see them all.
 
 Links
 =====
 
-`Project Main Page <http://sympy.org/>`_ |
-`Planet SymPy (blogs) <http://planet.sympy.org>`_ |
-`Mailing list <http://groups.google.com/group/sympy>`_ |
-`Download current version <http://sympy.org/download.html>`_ |
-`Documentation <http://docs.sympy.org/dev/index.html>`_ |
-`Issues tracker <http://code.google.com/p/sympy/issues/list>`_
+[[Project Main Page|http://sympy.org/]] |
+[[Planet SymPy (blogs)|http://planet.sympy.org]] |
+[[Mailing list|http://groups.google.com/group/sympy]] |
+[[Download current version|http://sympy.org/download.html]] |
+[[Documentation|http://docs.sympy.org/dev/index.html]] |
+[[Issues tracker|http://code.google.com/p/sympy/issues/list]]
 
 
 What is SymPy?
 ==============
 
-SymPy is a computer algebra system (CAS) written in the `Python
-<http://python.org>`_ programming language. SymPy is easy to use and install (see the
-`download instructions
-<http://code.google.com/p/sympy/wiki/DownloadInstallation?tm=2>`_ and
+SymPy is a computer algebra system (CAS) written in the
+[[Python|http://python.org]] programming language. SymPy is easy to use and
+install (see the [[download instructions|Download Installation]] and
 [[tutorial]] for more information), and works everywhere where Python 2.5 or
 newer is installed (Linux, Windows, Mac OS X, ...). SymPy's features include:
 
-* Arbitrary precision integers, rationals and floats, as well as symbolic expressions
-* Simplification (e.g. \( abb + 2bab \) → \(3ab^2\)), expansion (e.g. \((a+b)^2\) → \(a^2 + 2ab + b^2\)), and other methods of rewriting expressions
+* Arbitrary precision integers, rationals and floats, as well as symbolic
+  expressions
+* Simplification (e.g. \( abb + 2bab \) → \(3ab^2\)), expansion (e.g.
+  \((a+b)^2\) → \(a^2 + 2ab + b^2\)), and other methods of rewriting
+  expressions
 * Functions (exp, log, sin, ...)
-* Complex numbers (like ``exp(I*x).expand(complex=True)`` → ``cos(x)+I*sin(x)``)
+* Complex numbers (like ``exp(I*x).expand(complex=True)`` →
+  ``cos(x)+I*sin(x)``)
 * Taylor (Laurent) series and limits
 * Differentiation and integration
 
 Documentation
 ============
 
-The main SymPy documentation is maintained at [[http://docs.sympy.org]] (where you can see both the [[development|http://docs.sympy.org/dev/index.html]] and the [[latest stable|http://docs.sympy.org/0.6.7/index.html]] versions docs).
+The main SymPy documentation is maintained at [[http://docs.sympy.org]] (where
+you can see both the [[development|http://docs.sympy.org/dev/index.html]] and
+the [[latest stable|http://docs.sympy.org/]] versions docs).  The full change
+log can be viewed [[here|Change Log]].
 
 The issue tracker is located at [[http://code.google.com/p/sympy/issues/list]].
 
-The best place to begin is the [[Tutorial]]. A lot of useful information can also be found in the following:
+The best place to begin is the [[Tutorial]]. A lot of useful information can
+also be found in the following:
 
 * [[FAQ]] -- Frequently Asked Questions about SymPy
 * [[Quick examples]] -- This page shows example commands for doing common calculations in SymPy
-* [[Cookbook]] - Various recipes
-* [[Presentations]] - Slides, tutorials and posters from conferences
+* [[Cookbook]] -- Various recipes
+* [[Presentations]] -- Slides, tutorials and posters from conferences
+
+Comparison to other popular CAS's
+=================================
+
+* [[SymPy vs. Axiom]]
+* [[SymPy vs. Magma v1]]
+* [[SymPy vs. Magma v2]]
+* [[SymPy vs. Maple]]
+* [[SymPy vs. Mathematica]]
+* [[SymPy vs. Matlab]]
+* [[SymPy vs. Maxima]]
+* [[SymPy vs. Sage]]
+* [[SymPy vs. Yacas]]
 
 Projects / Ideas
 ================
 
-* [[Roadmap]] -- our roadmap to SymPy 1.0
+* [[Roadmap]] -- Our roadmap to SymPy 1.0
 * [[Ideas]] -- Random ideas, not necessarily related to SymPy, but that could be useful for SymPy in the future
 * [[Generic interface]] -- SymPy/SymPyCore design notes
-* [[References]] -- Related mathematical literature and websites
+* [[Technical References]] -- Related mathematical literature and websites
 
 Google Summer of Code
 =====================
+
 GSoC 2012
 ---------
-* [[GSoC-2012-Ideas]] -- Ideas for Google Summer of Code projects
-* [[GSoC-2012-Organization-Application]] -- Our application to be an organization for Google Summer of Code 2012
-* [[GSoC-2012-Application-Template]] -- The template for student applications for Google Summer of Code.
-* [[GSoC-2012-Current-Applications]] -- A list of active proposals. Link your GSoC2012 Project Proposal here.
+* [[GSoC 2012 Ideas]] -- Ideas for Google Summer of Code projects
+* [[GSoC 2012 Organization Application]] -- Our application to be an organization for Google Summer of Code 2012
+* [[GSoC 2012 Application Template]] -- The template for student applications for Google Summer of Code
+* [[GSoC 2012 Current Applications]] -- A list of active proposals. Link your GSoC 2012 Project Proposal here
+
 GSoC 2011
 ---------
-* [[GSoC-2011-Ideas]] -- Ideas for Google Summer of Code projects
-* [[GSoC-2011-Organization-Application]] -- Our application to be an organization for Google Summer of Code 2011
-* [[GSoC-2011-Application-Template]] -- The template for student applications for Google Summer of Code.
-* [[GSoC-2011-Current-Applications]] -- A list of active proposals. Link your GSoC2011 Project Proposal here.  
-* [[GSoC-2011-Report]] -- Report for the GSoC 2011
+* [[GSoC 2011 Ideas]] -- Ideas for Google Summer of Code projects
+* [[GSoC 2011 Organization Application]] -- Our application to be an organization for Google Summer of Code 2011
+* [[GSoC 2011 Application Template]] -- The template for student applications for Google Summer of Code
+* [[GSoC 2011 Current Applications]] -- A list of active proposals. Link your GSoC 2011 Project Proposal here
+* [[GSoC 2011 Report]] -- Report for the GSoC 2011
+
 Old GSoC Reports
 ----------------
-* [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer of Code applications from 2009 and 2010.
-* [[GSoC-2010-Report]] -- Report for the GSoC 2010.
-* [[GSoC-2009-Report]] -- Report for the GSoC 2009.
-* [[GSoC-2008-Report]] -- Report for the GSoC 2008.
-* [[GSoC-2007-Report]] -- Report for the GSoC 2007.
+* [[GSoC Previous Applications]] -- Some examples of successful Google Summer of Code applications from 2009 and 2010
+* [[GSoC 2010 Report]] -- Report for the GSoC 2010
+* [[GSoC 2009 Report]] -- Report for the GSoC 2009
+* [[GSoC 2008 Report]] -- Report for the GSoC 2008
+* [[GSoC 2007 Report]] -- Report for the GSoC 2007
 
 Google Code In
 ==============
 * [[GCI 2011 Landing]] -- Landing page for students wishing to participated in Google Code-In 2011 with SymPy
 * [[GCI 2011 Mentors]] -- Mentors for the Google Code In 2011
 * [[GCI 2011 Organization Application]] -- Our application to be an organization for Google Code In 2011
-* `CGI 2011 Task list (spreadsheet) <https://docs.google.com/spreadsheet/ccc?key=0AiMKW-ZM-_fedFpSWm51VFBFZkdTRnh3WkhYRndSVXc>`_ -- Our task list for Google Code In 2011
-* `GCI 2011 Task list (wiki) <https://github.com/sympy/sympy/wiki/GCI-2011-Task-list>`_
+* [[CGI 2011 Task list (spreadsheet)|https://docs.google.com/spreadsheet/ccc?key=0AiMKW-ZM-_fedFpSWm51VFBFZkdTRnh3WkhYRndSVXc]] -- Our task list for Google Code In 2011
+* [[GCI 2011 Task list (wiki)|GCI 2011 Task list]]
 
 
 Development
@@ -100,9 +127,9 @@ Development
 * [[git hg rosetta stone]] -- direct translation of hg commands to git
 * [[Pushing patches]] -- Guide for people who get push access to the official git repo
 * [[SymPy in the news]] -- SymPy in the News and Blogs
-* [[Contributors]] -- list of all contributors and sponsors of SymPy
+* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
 * [[Related software]] -- projects related to SymPy
-* [[symbench]] -- Symbolic benchmarks
+* [[Sage Symbench]] -- Symbolic benchmarks
 * [[buildbot]] -- SymPy buildbot
 * [[Windows development using git]] -- SymPy on Windows
 * [[Debugging]] -- useful when debugging more complex parts of SymPy
@@ -111,17 +138,21 @@ Development
 Moving from google wiki
 =======================
 
-If you want to move some page from http://code.google.com/p/sympy/w/list, just find it's source
-code in: http://sympy.googlecode.com/svn/wiki/ and copy it here (and adapt it).
+There are many pages copied here from the old Google code wiki. These should be
+updated and reformatted for github. They can be found by going to [[_pages]]
+and looking for the pages starting with "old wiki". When these are updated, the
+header should be changed and the file moved to remove the "old wiki"
+designation.
 
 License
 =======
 
 Unless stated otherwise, everything on this wiki is licensed under the same
-terms as SymPy, i.e. `modified BSD
-<http://www.opensource.org/licenses/bsd-license.php>`_
-license. This is so that we can take anything from here and add
-it to the SymPy tarball as a documentation. See [[License choice]] for the motivation and discussion behind that choice.
+terms as SymPy, i.e. [[modified
+BSD|http://www.opensource.org/licenses/bsd-license.php]] license. This is so
+that we can take anything from here and add it to the SymPy tarball as a
+documentation. See [[License choice]] for the motivation and discussion behind
+that choice.
 
-If you have some interesting material, that you don't want to (or cannot) make BSD licensed, please put
-there a notice, that it has some other license.
+If you have some interesting material, that you don't want to (or cannot) make
+BSD licensed, please put there a notice, that it has some other license.
