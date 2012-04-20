@@ -79,3 +79,16 @@ Added documentation and examples on using round brackets when calculating produc
 As merging of gaussopt module patch is delayed due to implementing both unimodular and non-unimodular ray tranfer matrices formalisms side-by-side, this new patch was realized to satisfy GSoC requirements.
 
   
+**First steps ideas added**
+
+To start with current solutions implementation, I'd prefer to improve:
+
+1. Documentation. Some portion of information should be added to hydrogen atom, particle in a box and harmonic oscillator etc. to provide clear understanding of some functions. 
+
+2. First of all, the major purpose for me of implementing and improving analytic solutions is their usage in perturbation theory, as non-perturbed wavefunctions and energy states  are needed. I started to get acquainted with current implementation and code recently. At this point I have some ideas:
+   
+i) Free particle wave function, particle in 2D/3D boxes.
+
+ii) Hooke's (Helium like) atom
+
+iii) As for another example for functionality needed, the matrix elements of harmonic oscillator coordinate should provide the possibility to use and test the perturbation theory with this physical system. E.g., 1D harmonic oscillator in weak electric field has addition to its normal potential V(x)~-E*x, therefore we need matrix elements for x coordinate. 
