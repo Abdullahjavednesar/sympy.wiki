@@ -68,6 +68,18 @@ beam propagation.
 Also new ray transfer matrix formalism was implemented, in which all
 ray transfer matrices are unimodular (see link listed below for [detailed description](https://docs.google.com/open?id=0B5z0ARaY9TcdVi03YlFHNzBIREE))
 
+To give some background for description of diffraction of Gaussian beams, working on Fresnel integrals started.
+
+Link to Fresnel  pull request:  [link](https://github.com/sympy/sympy/pull/1252)
+
+Fresnel sine and cosine integrals were added (FresnelS and FresnelC). 
+The asymptotic evaluation, generalised expansion, numerical evaluation and
+error function representation was implemented for these classes.
+
+Both with Fresnel cosine integral C(x), Fresnel integrals used in optics,
+arise in the description of near field Fresnel diffraction phenomena.
+Parametric plot of S(t) against C(t) forms Euler (Cornu) spiral.
+
 **New pull request opened on physics/paulialgebra fix**
 
 Link to pull request:  [link](https://github.com/sympy/sympy/pull/1250)
@@ -77,8 +89,7 @@ Added eval_sigma function to evaluate the product of Pauli matrices and other sy
 Added documentation and examples on using round brackets when calculating product of Pauli matrices and symbols (or numbers), or evaluating the obtained expression in terms of sigma matrices.
 
 As merging of gaussopt module patch is delayed due to implementing both unimodular and non-unimodular ray tranfer matrices formalisms side-by-side, this new patch was realized to satisfy GSoC requirements.
-
-  
+ 
 **First steps ideas added**
 
 To start with current solutions implementation, I'd prefer to improve:
