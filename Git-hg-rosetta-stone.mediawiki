@@ -50,7 +50,7 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | git ls-tree -r --name-only --full-tree HEAD
 |-
 | hg parents
-| git log   # you can read all the information you need from there (as long as you already know the answer to the question you're asking)
+| git show --pretty=format:'%P' -s
 |-
 | hg commit
 | git commit -a
