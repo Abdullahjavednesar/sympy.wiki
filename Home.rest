@@ -81,6 +81,7 @@ Projects / Ideas
 * [[Ideas]] -- Random ideas, not necessarily related to SymPy, but that could be useful for SymPy in the future
 * [[Generic interface]] -- SymPy/SymPyCore design notes
 * [[Technical References]] -- Related mathematical literature and websites
+* [[Test automation]] -- Wishlist scratchpad for streamlining the test suite
 
 Google Summer of Code
 =====================
