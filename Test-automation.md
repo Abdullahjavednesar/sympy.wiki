@@ -26,10 +26,10 @@ Each change should have a clear implementation path. (toolforger)
 
 # Environmental variations that tests could/should run under
 
-Python version: all versions that SymPy advertizes as supported, i.e. 2.5 to
+Python version: all versions that SymPy advertises as supported, i.e. 2.5 to
 3.2 (?). (toolforger)
 
-Ground types: Python, numpy, maybe others. (toolforger)
+Ground types: Python, NumPy, maybe others. (toolforger)
 
 Operating systems: Windows, Linux, Mac OSX(?). This is mostly to avoid
 imposing OS constraints on contributors, though plotting may need to be tested
@@ -55,7 +55,7 @@ this can't be done. (toolforger)
 
 Background testing for contributors while they prepare to upload to a pull
 request: Provide a script that clones the workdir, runs a full test
-suite. Reports back in case of failures, pushes to the pull request on github
+suite. Reports back in case of failures, pushes to the pull request on GitHub
 in case of success. (toolforger)
 
 Full testing for reviewers: Provide a script that runs a full test suite on
@@ -65,7 +65,7 @@ request. (toolforger)
 Full testing for project admins: Provide a script that merges a pull request
 to sympy/sympy, runs the full test suite, and either reports failures as
 comments on the pull request or commits the merge and pushes it back to
-sympy/sympy on github. (toolforger)
+sympy/sympy on GitHub. (toolforger)
 
 Modes of operation that do something in case of success should be restrictable
 to doing nothing but reporting success to the person that started the test
@@ -92,5 +92,8 @@ doctest or not. (toolforger)
 # Mechanisms
 
 The test suite should have a mode in which is simply enumerates all tests. An
-outer layer can then schedule and priorize individual tests according to
+outer layer can then schedule and prioritize individual tests according to
 various criteria. (toolforger)
+
+<!--  LocalWords:  toolforger
+ -->
