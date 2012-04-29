@@ -81,6 +81,13 @@ combinations (unless we have the manpower to do it).  It should be good enough
 to test pure Python (no dependencies installed), and all dependencies
 installed.  (asmeurer)
 
+Run the tests with the cache off.  Note that this takes significantly longer
+than running the tests normally, so it would have to fall into any "slow
+tests" category.  (asmeurer)
+
+Run the tests in alternate Python implementations, such as PyPy, Jython, and
+IronPython. (asmeurer)
+
 Take a look at [[New-Release]] for some additional things that need to be
 tested at least before a release is made. (asmeurer)
 
