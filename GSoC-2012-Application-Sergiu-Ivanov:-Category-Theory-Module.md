@@ -615,7 +615,7 @@ scale:
 * _July 6 - August 12_: integrate the (already done) implementation of
   group theory with the category theoretic classes;
 
-* _July 13 - August 19_: sort out the remaining issues; start working
+* _August 13 - August 19_: sort out the remaining issues; start working
   on a direction enumerated in the next section.
 
 Note that, while I do not explicitly remark this in the timeline, I expect to be pushing the changes upstream as soon as I have bits of functionality which I am confident in.  This will hopefully keep the burden of reviewing the changes low.
