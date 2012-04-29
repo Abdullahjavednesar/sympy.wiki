@@ -31,6 +31,10 @@ time. (asmeurer)
 But stress testing is also important, so there should be a (non-default)
 option to run slower tests, which will take longer.  (asmeurer)
 
+In most situations, we only need to run the tests in one or two environments,
+unless we specifically expect a failure in one.  Only when we release do we
+need to make sure that everything works **everywhere**.  (asmeurer)
+
 # Desired properties of changes
 
 Each change should have concrete advantages. (toolforger)
