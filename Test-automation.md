@@ -88,9 +88,6 @@ tests" category.  _(asmeurer)_
 Run the tests in alternate Python implementations, such as PyPy, Jython, and
 IronPython. _(asmeurer)_
 
-Take a look at [[New-Release]] for some additional things that need to be
-tested at least before a release is made. _(asmeurer)_
-
 # Proposed modes of operation
 
 Background testing for contributors while they are working on a branch:
@@ -112,6 +109,9 @@ Full testing for project admins: Provide a script that merges a pull request
 to sympy/sympy, runs the full test suite, and either reports failures as
 comments on the pull request or commits the merge and pushes it back to
 sympy/sympy on GitHub. _(toolforger)_ I don't see the difference between this and the previous point.  _(asmeurer)_ Automated pushing to master in case the tests succeed. You can run the thing overnight then. _(toolforger)_
+
+Pre-release testing. _(toolforger)_ Take a look at [[New-Release]] for some additional things that need to be
+tested at least before a release is made. _(asmeurer)_
 
 Modes of operation that do something in case of success should be restrictable
 to doing nothing but reporting success to the person that started the test
