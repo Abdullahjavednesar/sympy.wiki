@@ -35,6 +35,8 @@ In most situations, we only need to run the tests in one or two environments,
 unless we specifically expect a failure in one.  Only when we release do we
 need to make sure that everything works **everywhere**.  _(asmeurer)_
 
+`master` should be tested all the time on all supported configurations (that's what "continuous integration" means, doesn't it?). Otherwise, many of them are broken and releasing becomes such a chore that we never do it. _(rlamy)_
+
 # Desired properties of changes to the testing infrastructure
 
 Each change should have concrete advantages. _(toolforger)_
