@@ -1,6 +1,6 @@
 This is a step by step guide on how to make a new release of SymPy.  If you are following it to make a new release, please update it with any corrections or problems that you come across.  This guide was written with 0.7.0 as the sample release.  Replace "0.7.0" in the commands with the version that you are releasing, and "0.6.7" with the previous version.
 
-# How to Make a New Release 
+# How to Make a New Release
 
 Proposed workflow (for the 0.7.0 release, for example)
 
@@ -12,7 +12,7 @@ Proposed workflow (for the 0.7.0 release, for example)
 6. Merge 0.7.0 with master, delete the branch.
 7. If more fixes are needed, simply fork from the latest 0.7.0 tag, and push more fixes, release and merge.
 
-Note that some of the stuff below tests things in master (like the test_pure* scripts). If you choose this route, you may need to modify them to test the 0.7.0 branch). 
+Note that some of the stuff below tests things in master (like the test_pure* scripts). If you choose this route, you may need to modify them to test the 0.7.0 branch).
 
 ## Are All Tests Included?
 
@@ -38,7 +38,7 @@ Run the tests sandboxed using tox.  See [[Using-Tox]] and the tox.ini.sample fil
 After several runs, this should be around:
 
 ``` python
-$ ipython 
+$ ipython
 
 In [1]: time import sympy
 CPU times: user 0.08 s, sys: 0.00 s, total: 0.09 s
@@ -48,7 +48,7 @@ Wall time: 0.09
 You can also use the `test_import` utility like this:
 
 ``` bash
-$ bin/test_import 
+$ bin/test_import
 Note: the first run (warm up) was not included in the average + std dev
 All runs (including warm up):
 [0.112630844116, 0.112730026245, 0.13080096244799999, 0.11622381210299999, 0.113546848297, 0.13612699508699999, 0.115744113922, 0.112670898438, 0.11331987381, 0.13219594955399999, 0.113155126572]
@@ -58,14 +58,14 @@ The speed of "import sympy" is: 0.119651 +- 0.008924
 
 Run this in the last release and see it the tolerance intervals overlap. If they do, there is no statistically significant change in the import time.  If they do not, and the new time is slower, you should investigate.
 
-You should not compare them with the timings pasted here, as they were probably run on a different machine, and are thus not comparable to yours. 
+You should not compare them with the timings pasted here, as they were probably run on a different machine, and are thus not comparable to yours.
 
 ## Do All Tests Run in the Isolated Environment?
 
 Do this on the git version:
 
 ``` bash
-$ bin/test_isolated 
+$ bin/test_isolated
 Generating py.test isolated testsuite...
 Done. Run '/tmp/test_sympy.sh'.
 $ /tmp/test_sympy.sh |less
@@ -75,7 +75,7 @@ And check manually, that no py.test run generated a stack trace. (search for "CO
 
 ## Do the Slow Tests Pass?
 
-Run the slow tests with 
+Run the slow tests with
 
 ```bash
 $ ./bin/test --slow
@@ -95,7 +95,7 @@ Make sure no traceback is generated and this is printed at the end:
 NO FAILED EXAMPLES
 ```
 
-Note that the `-w` will make it also run windowed examples, which will require things like pyglet and matplotlib to be installed to work.  
+Note that the `-w` will make it also run windowed examples, which will require things like pyglet and matplotlib to be installed to work.
 
 Also, make sure that all the examples are included in `all.py` by comparing the included modules with the output of `ls -R examples`.
 
@@ -118,7 +118,7 @@ envlist = py25,py26,py27
 
 [testenv:py25]
 basepython = /Library/Frameworks/Python.framework/Versions/2.5/bin/python2.5
-deps=ctypes 
+deps=ctypes
     pyglet
 commands = pythonw plotting.py
 
@@ -138,7 +138,7 @@ commands = pythonw plotting.py
 Then, run
 
 ```bash
-$tox -c tox.ini.plotting 
+$tox -c tox.ini.plotting
 ```
 
 And verify that the plots open correctly all three times.
@@ -146,7 +146,7 @@ And verify that the plots open correctly all three times.
 Note, because of the `pythonw` calls, the above tox call does not actually run from the virtualenv.  Therefore, you will have to have Pyglet installed in each version of Python. You can get it at http://www.pyglet.org/.  We should support whatever the latest version is.
 
 In Linux, it might work without the `pythonw`.  So if it says it can't find `pythonw`, try changing it to just `python`.
- 
+
 ## Check All Tests in sympy/external
 
 Currently numpy, scipy, sage, and some fortran compilers.  Open the test files to see what libraries you need to install for them to run.  To run the sage tests, you have to run `sage -python bin/test sympy/external/tests/test_sage.py` (see the docstring of the `sympy/external/tests/test_sage.py` file).
@@ -165,11 +165,11 @@ Note that Sphinx shouldn't output any errors when building the docs (many errors
 
 Update the version in `src/conf.py`, update the list of contributors both in docs and in AUTHORS, using (for example, for the 0.7.0 release):
 
-```bash 
+```bash
 $ git shortlog -ns sympy-0.6.7..
 ```
 
-(use the tag of the latest release) and then update the information what each contributor changed using 
+(use the tag of the latest release) and then update the information what each contributor changed using
 
 ``` bash
 $ git shortlog -n sympy-0.6.7..
@@ -206,7 +206,7 @@ git tag sympy-0.7.0
 
 Prepare the release tarball and win32 installer (should work ok even on Linux)
 
-```bash 
+```bash
 ./setup.py clean
 ./setup.py sdist
 ./setup.py bdist_wininst
@@ -244,11 +244,11 @@ git push git@github.com:sympy/sympy.git master
 ```
 
 ## Get List of Authors who Contributed to the Release
-Use `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u` to get the list of contributors (see [this page](http://stackoverflow.com/questions/6482436/list-of-authors-in-git-since-a-given-commit)). 
+Use `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u` to get the list of contributors (see [this page](http://stackoverflow.com/questions/6482436/list-of-authors-in-git-since-a-given-commit)).
 
-This is a good time to update the `.mailmap` file, so that there are no duplicates.  You may need to email the people in question concerning the preferred spelling of their names/preferred email addresses, though you should generally prefer real email address to auto-generated addresses (like `devnull@localhost` or `john@example.(None)`), and names with accents to names without accents.  This should also be in sync with the AUTHORS file.  If you can't contact someone about the preferred email or name spelling, just use the version in the AUTHORS file. Note that when you update the `.mailmap` file, you should use the command `git log --format="%aN <%aE>" | sort -u`, which will show the whole log and include email addresses. 
+This is a good time to update the `.mailmap` file, so that there are no duplicates.  You may need to email the people in question concerning the preferred spelling of their names/preferred email addresses, though you should generally prefer real email address to auto-generated addresses (like `devnull@localhost` or `john@example.(None)`), and names with accents to names without accents.  This should also be in sync with the AUTHORS file.  If you can't contact someone about the preferred email or name spelling, just use the version in the AUTHORS file. Note that when you update the `.mailmap` file, you should use the command `git log --format="%aN <%aE>" | sort -u`, which will show the whole log and include email addresses.
 
-Make .mailmap completely up-to-date, and then it will be easy to find if there are any people missing from AUTHORS/aboutus.txt.  There are five people in AUTHORS who are not in the git history (they are marked with a *), and one person in the git history who is not in AUTHORS (by request). Therefore, the number of people in AUTHORS should be exactly four more than from `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u | wc -l`.  Otherwise, people are missing, and they should be added before the release. Missing people in AUTHORS/aboutus should be added in the order of the first contribution.  The easiest way to determine this for a missing person is to find the first commit that of that person (or technically, the first merge commit that put it in master), check that commit out, and look at the state of AUTHORS from that point in history.  
+Make .mailmap completely up-to-date, and then it will be easy to find if there are any people missing from AUTHORS/aboutus.txt.  There are five people in AUTHORS who are not in the git history (they are marked with a *), and one person in the git history who is not in AUTHORS (by request). Therefore, the number of people in AUTHORS should be exactly four more than from `git log sympy-0.6.7.. --format="%aN" --reverse | sort -u | wc -l`.  Otherwise, people are missing, and they should be added before the release. Missing people in AUTHORS/aboutus should be added in the order of the first contribution.  The easiest way to determine this for a missing person is to find the first commit that of that person (or technically, the first merge commit that put it in master), check that commit out, and look at the state of AUTHORS from that point in history.
 
 Sort the authors everywhere by last name.  Note that we decided to do this, instead of sorting by number commits or number of lines changed for fairness purposes (for example, if someone updates mpmath, they will unfairly have a larger count of line's changed; this can also happen, e.g., if someone moves some files around).  You can change the above bash command to use `sort -u +1 -2` which sorts on the second "field" in the list, which should be the last name.
 
@@ -270,7 +270,7 @@ _Note, this relies on https://github.com/sympy/sympy/pull/830_
 2. Provide correct checksums of .tar.gz file (md5, sha1, rmd160). You can check them by running `md5 sympy-x.x.x.tar.gz`, `openssl sha1 sympy-x.x.x.tar.gz`, `openssl sympy-x.x.x3.tar.gz`
 3. Submit ticket to https://trac.macports.org/newticket
 
-##How to Make New 64-bit Release of SymPy for Windows 
+##How to Make New 64-bit Release of SymPy for Windows
 
 The Windows SymPy binary("sympy-0.7.1.win32.exe") doesn't work, when the user using 64-bit Python release.
 
@@ -337,7 +337,7 @@ If you haven't done it already, write up the release notes at [[Release-Notes-fo
 
 It's generally a good idea to enlist the people who made the various changes to write that section of the release notes, especially if you aren't familiar with that code or change.
 
-But the most important changes up front (at the top).  This includes major new functionality and any backwards compatibility breaks.
+Put the most important changes up front (at the top).  This includes major new functionality and any backwards compatibility breaks.
 
 ## Other Things
 
@@ -352,7 +352,7 @@ But the most important changes up front (at the top).  This includes major new f
 ## GCI Task :: Package the latest version of SymPy for the major distribution : OpenSUSE
 
 What have I done:
- 
+
  * I used SUSE Studio (because using it will become very easy)
  * I used SymPy 0.7.1 (and add the installer for linux at /sympy-installer directory
  * I've included Python there, so you just need to install the SymPy
