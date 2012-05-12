@@ -1,10 +1,10 @@
-# old wiki Hg Workflow﻿
+# Hg Workflow
 
---- Most of this page is now *obsoleted* by [http://docs.sympy.org/sympy-patches-tutorial.html SymPy Patches Tutorial] ---
+This page is *very obsolete*. The most recent workflow on github is given in the [Development workflow]].
 
 -------
 
-This serves as a quick cookbook. For detailed tutorial about Hg and !SymPy, see the [http://code.google.com/p/sympy/wiki/Mercurial Mercurial] wiki.
+This serves as a quick cookbook. For detailed tutorial about Hg and SymPy, see the [[Mercurial]] wiki.
 
 
 # Download Hg

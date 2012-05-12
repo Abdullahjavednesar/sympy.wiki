@@ -1,6 +1,8 @@
-# old wiki Mercurial
+# Mercurial
 
-old wiki
+This document is very old, SymPy development is currently done with git. For
+Mercurial users looking for help with git, see [[Git hg rosetta stone]] and the
+[[Development workflow]].
 
 # Why Mercurial?
 
@@ -8,7 +10,7 @@ Mercurial is much better than Subversion. With svn, one has to implement a new f
 
 Another advantage is that all Mercurial repositories are equal and thus have all history and one can work offline as long as one wishes. 
 
-I (Ondrej) am quite hesitant to try new things when the old ones work and work well (Subversion works very well), but Mercurial is really superior to Subversion. It's like a working [http://en.wikipedia.org/wiki/%C5%A0koda_105/120/125 Škoda 120] and working [http://en.wikipedia.org/wiki/BMW_E91 BMW].
+I (Ondrej) am quite hesitant to try new things when the old ones work and work well (Subversion works very well), but Mercurial is really superior to Subversion. It's like a working [[Škoda 120|http://en.wikipedia.org/wiki/%C5%A0koda_120] and working [[BMW|http://en.wikipedia.org/wiki/BMW_E91]].
 
 Read hgbook:
 
@@ -61,8 +63,6 @@ $
 
 The difference is that all of this happens locally and thus you can work offline (in the underground, in the plane, airport, bus, forrest, anywhere).
 
---- Most of the following is now *obsoleted* by [http://docs.sympy.org/sympy-patches-tutorial.html SymPy Patches Tutorial] ---
-
 -------
 
 ## how to commit the svn way
@@ -89,7 +89,7 @@ $ hg bundle /tmp/mysuper.patch
 ```
 and send it to Issues, or the mailinglist. We'll review it and either apply or help you improve it. You can also use the `hg email` when you configure it (see `hg help email`).
 
-Some long time active !SymPy developers have a write access using ssh, change "http://" to "ssh://hg@" like this:
+Some long time active SymPy developers have a write access using ssh, change "http://" to "ssh://hg@" like this:
 ```
 $ hg out ssh://hg@hg.sympy.org/sympy/
 comparing with ssh://hg@hg.sympy.org/sympy/
@@ -121,8 +121,7 @@ default = ssh://hg@hg.sympy.org/sympy/
 
 ## Useful info
 
- * [http://hgbook.red-bean.com/hgbookch12.html Mercurial Queues] extension can be of great  help while working on your patches.
+ * [[Mercurial Queues|http://hgbook.red-bean.com/hgbookch12.html]] extension can be of great  help while working on your patches.
  * when using ssh:// transport, it is convenient to use ssh-agent.
  * "ssh -A" can be helpful if you want to reach the repository from a not-so-trusted host.
- * [http://wiki.pylonshq.com/display/pylonscookbook/Mercurial+for+Subversion+Users  Mercurial for Subversion Users] Howto.
- * See also HgWorkflow.
+ * [[Mercurial for Subversion Users|http://wiki.pylonshq.com/display/pylonscookbook/Mercurial+for+Subversion+Users]] Howto.

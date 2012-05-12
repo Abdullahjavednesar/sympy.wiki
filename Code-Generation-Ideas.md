@@ -1,12 +1,18 @@
-# old wiki Code Generation Ideas
+# Code Generation Ideas
 
 # Introduction
 
-This page is intended for sketches and design ideas related to the code generation features of Sympy which I (Øyvind) will improve during the GSOC 2010 project http://socghop.appspot.com/gsoc/student_project/show/google/gsoc2010/python/t127230762991 .  
+This page is intended for sketches and design ideas related to the code generation features of Sympy which I (Øyvind) will improve during the GSOC 2010 project.
 
 Everyone should feel free to add comments, suggestions and corrections.
 
-I am thinking aloud here, so don't expect everything to be 100% clever.  On the contrary, expect that anything I write on this page can be substantially revised in the future, as my understanding evolves.  I will use this page as a working document and try to keep it up to date both with my current understanding of the issues and the actual implementation, so that in the end of the summer I can convert this page into documentation of the implemented code.  
+I am thinking aloud here, so do not expect everything to be 100% clever.  On
+the contrary, expect that anything I write on this page can be substantially
+revised in the future, as my understanding evolves.  I will use this page as a
+working document and try to keep it up to date both with my current
+understanding of the issues and the actual implementation, so that in the end
+of the summer I can convert this page into documentation of the implemented
+code.
 
 # Details
 
