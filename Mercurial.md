@@ -10,7 +10,7 @@ Mercurial is much better than Subversion. With svn, one has to implement a new f
 
 Another advantage is that all Mercurial repositories are equal and thus have all history and one can work offline as long as one wishes. 
 
-I (Ondrej) am quite hesitant to try new things when the old ones work and work well (Subversion works very well), but Mercurial is really superior to Subversion. It's like a working [[Škoda 120|http://en.wikipedia.org/wiki/%C5%A0koda_120] and working [[BMW|http://en.wikipedia.org/wiki/BMW_E91]].
+I (Ondrej) am quite hesitant to try new things when the old ones work and work well (Subversion works very well), but Mercurial is really superior to Subversion. It's like a working [[Škoda 120|http://en.wikipedia.org/wiki/%C5%A0koda_120]] and working [[BMW|http://en.wikipedia.org/wiki/BMW_E91]].
 
 Read hgbook:
 
