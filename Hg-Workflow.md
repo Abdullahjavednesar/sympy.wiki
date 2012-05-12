@@ -1,6 +1,6 @@
 # Hg Workflow
 
-This page is *very obsolete*. The most recent workflow on github is given in the [Development workflow]].
+This page is *very obsolete*. The most recent workflow on github is given in the [[Development workflow]].
 
 -------
 
