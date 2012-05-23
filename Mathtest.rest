@@ -8,6 +8,8 @@
 
 \(\frac{1 + \sum_{n=1}^{\infty}{\frac{1}{n^2}}}{x^2 + 2 x + 1}\)
 
+\(\sum_{n=1}^{\infty}{\frac{1}{n^2}}\)
+
 # Equation mode math
 
 \[\int x^2\, dx\]
