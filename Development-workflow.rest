@@ -600,6 +600,7 @@ Then be sure that all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
+    $ ./bin/test --slow
 
 Then do::
 
@@ -687,6 +688,7 @@ Then be sure that all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
+    $ ./bin/test --slow
 
 and commit::
 
@@ -760,6 +762,7 @@ execute::
 
     $ ./bin/test
     $ ./bin/doctest
+    $ ./bin/test --slow
 
 If there are any problems, notify the author in the pull request by commenting.
 
