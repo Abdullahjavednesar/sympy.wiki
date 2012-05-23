@@ -375,9 +375,13 @@ To ensure everything stays in shape, let’s see if all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
+    $ ./bin/test --slow
 
+Each command will show a *DO NOT COMMIT* message if any of the tests it runs does not pass.
 
-If they don't all pass, then the warning *DO NOT COMMIT* will appear.
+bin/test and bin/doctest do fast tests (those that take seconds). You'll want to run them whenever your code is supposed to work and not break anything.
+
+bin/test --slow does the slow tests (those that may take minutes). You'll want to run them whenever your work is supposed to be ready for merge into SymPy.
 
 Code quality (unwanted spaces and indents) are checked by *./bin/test* utilities too. But you can separately run this test with the help of this command::
 
