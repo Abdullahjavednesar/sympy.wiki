@@ -60,19 +60,11 @@ also be found in the following:
 * [[Quick examples]] -- This page shows example commands for doing common calculations in SymPy
 * [[Cookbook]] -- Various recipes
 * [[Presentations]] -- Slides, tutorials and posters from conferences
-
-Comparison to other popular CAS's
-=================================
-
-* [[SymPy vs. Axiom]]
-* [[SymPy vs. Magma v1]]
-* [[SymPy vs. Magma v2]]
-* [[SymPy vs. Maple]]
-* [[SymPy vs. Mathematica]]
-* [[SymPy vs. Matlab]]
-* [[SymPy vs. Maxima]]
-* [[SymPy vs. Sage]]
-* [[SymPy vs. Yacas]]
+* Comparison to popular CAS's -- [[Axiom|SymPy vs. Axiom]],
+  [[Magma|SymPy vs. Magma]], [[Maple|SymPy vs. Maple]],
+  [[Mathematica|SymPy vs. Mathematica]], [[Matlab|SymPy vs. Matlab]],
+  [[Maxima|SymPy vs. Maxima]], [[Sage|SymPy vs. Sage]],
+  [[Yacas|SymPy vs. Yacas]]
 
 Projects / Ideas
 ================
