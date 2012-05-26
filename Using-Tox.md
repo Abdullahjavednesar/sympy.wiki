@@ -1,10 +1,18 @@
-Tox as is a generic virtualenv management and test command line tool, see the [web page](http://tox.testrun.org/en/0.9/index.html) or [this PyCon 2011 talk](http://python.mirocommunity.org/video/4240/pycon-2011-supporting-all-vers) for more information. The idea is to set it up and run tests locally in different environments (different Python versions, different ground types etc). 
+Tox is a generic virtualenv management and test command line tool, see the [web page](http://tox.testrun.org/latest/) or [this PyCon 2011 talk](http://python.mirocommunity.org/video/4240/pycon-2011-supporting-all-vers) for more information. The idea is to set it up and run tests locally in different environments (different Python versions, different ground types etc). 
 
 The first step is installing it:
 
     pip install tox
 
-Then, create a tox.ini file in the root directory (where setup.py is located). (perhaps there should be a "canonical" tox.ini file that will be tracked by git; for now, just create it) The following is an example:
+Then, create a tox.ini file in the root directory (where setup.py is located) by copying [`tox.ini.sample`](https://github.com/sympy/sympy/blob/master/tox.ini.sample):
+
+    cp tox.ini.sample tox.ini
+
+ and adapt it to your environment by following the instructions inside the file. 
+
+## Tox primer
+
+Here's a simple yet fully functional example of tox.ini file:
 
     [tox]
     envlist = py25, py26, py27, docs
@@ -13,7 +21,7 @@ Then, create a tox.ini file in the root directory (where setup.py is located). (
     [testenv:docs]
     commands=python bin/doctest [] 
 
-The first specifies the environments to be tested; py24-py32 are builtin environments (as are jython and pypy) while docs is a (simple) custom one defined later. Following [testenv] we have some basic commands to be executed (in our case, we simply call our test script, but it can be anything). The last part defines a custom "environment", which is just a way of running doctests separately. The brackets [] allow us to pass arguments to the script we are calling (see next part).
+The first section specifies the environments to be tested; py24-py32 are builtin environments (as are jython and pypy) while docs is a (simple) custom one defined later. Following [testenv] we have some basic commands to be executed (in our case, we simply call our test script, but it can be anything). The last part defines a custom "environment", which is just a way of running doctests separately. The brackets [] allow us to pass arguments to the script we are calling (see next part).
 
 NOTE: The appropriate Python interpreters have to be installed for tox to work.
 
@@ -23,7 +31,7 @@ Finally, run tox with:
 
 or
 
-    tox -e py25  (builds just the given environments, can be a comma-seprated list (no spaces!))
+    tox -e py25  (builds just the given environments, can be a comma-separated list (no spaces!))
 
 Tox will automatically create the necessary virtualenv, reusing them if they already exist (in case of some errors, you can force a rebuild with "tox --recreate") Everything else functions the same like normally.
 
