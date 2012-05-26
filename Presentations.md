@@ -2,7 +2,7 @@ On this page you can find presentations about SymPy that were given at conferenc
 
 | **Date** | **Author** | **Venue** | **Slides** | **Video** |
 |:---------|:-----------|:----------|:-----------|:----------|
-| 2011-23-05 | Guru Devanla | Google Chicago GSoC Meet-Up | [Slides](https://github.com/gdevanla/stash/blob/master/gsoc/talks/past_talks/gsoc_gtalk.pdf)||
+| 2011-23-05 | Guru Devanla | Google Chicago GSoC Meet-Up | [Slides](https://raw.github.com/gdevanla/stash/master/gsoc/talks/past_talks/gsoc_gtalk.pdf)||
 | 2011-12-07 | Mateusz Paprocki | [SciPy.In 2011](http://www.scipy.in/scipyin/2011) Conference, Mumbai, India | [Tutorial](http://mattpap.github.com/scipy-2011-tutorial/html/index.html) | |
 | 2011-08-27 | Mateusz Paprocki | [EuroSciPy 2011](http://www.euroscipy.org) Conference, Paris, France | [Poster](http://sympy.googlecode.com/svn/materials/presentations/euroscipy2011.pdf) | |
 | 2011-07-14 | Mateusz Paprocki | [SciPy 2011](http://conference.scipy.org/scipy2011/) Conference, Austin, TX, USA | | [SciPy 2011 Lightning Talks](http://www.archive.org/details/Thursday-204-12-LightningTalks) |
