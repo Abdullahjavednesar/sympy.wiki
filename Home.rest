@@ -74,6 +74,7 @@ Projects / Ideas
 * [[Generic interface]] -- SymPy/SymPyCore design notes
 * [[Technical References]] -- Related mathematical literature and websites
 * [[Test automation]] -- Wishlist scratchpad for streamlining the test suite
+* [[Unit systems]] -- Some ideas to improve unit systems.
 
 Google Summer of Code
 =====================
