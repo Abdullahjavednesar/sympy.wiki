@@ -20,6 +20,7 @@ Here follow several proposition to improve the unit module.
 ## Unit system
 
 * After an operation, search if the resulting units is the power or the multiple of an unit of the current system.
+* Extend to time system? (like hour/minutes/seconds) calendars?
 
 ## Misc
 
