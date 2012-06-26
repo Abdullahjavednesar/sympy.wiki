@@ -7,10 +7,8 @@
 **Abstract:** My proposal concerns with adding a heuristic support for Step-by-Step Expression Manipulation in SymPy, a computer algebra system written and executed in Python. I plan to design and implement a framework for the system, such that the UI and the manipulations are fairly isolated and adding and removing rules from the system is simple, which will help apply the step-by-step manipulation support to more features of SymPy.
 
 
-##Name and Contact Info
-**Name:** Ashwini Oruganti  
-**Email:** ashwini.oruganti@gmail.com  
-**IRC:** ashfall on freenode  
+##Contact Info
+**IRC:** ashfall on freenode   
 **Github username:** ashfall  
 **University:** Manipal Institute of Technology, Manipal (India)  
 **Course:** Bachelor of Engineering (Computer Science and Engineering)  
