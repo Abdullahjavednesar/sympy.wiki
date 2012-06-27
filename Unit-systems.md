@@ -9,6 +9,7 @@ Here follow several proposition to improve the unit module.
 
 ## Dimensional analysis
 
+* Implement Buckingham Π theorem: find all adimensional quantities with n quantities and N base units.
 
 ## Units
 
@@ -21,6 +22,11 @@ Here follow several proposition to improve the unit module.
 
 * After an operation, search if the resulting units is the power or the multiple of an unit of the current system.
 * Extend to time system? (like hour/minutes/seconds) calendars?
+* Add prefixed units in two ways: either give a list of prefixes and all units of the system will have these prefixes, or give a dict as (unit): (list of prefixes) to associates only some prefixes.
+
+## Quantities
+
+* When a quantity can be expressed in a simpler way with a "bigger" unit, do conversion; e.g 1200 m → 1.2 km. Add a global option to disable this automatic conversion (and other conversion).
 
 ## Misc
 
