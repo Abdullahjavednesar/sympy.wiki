@@ -1,6 +1,7 @@
 Here is an incomplete list of papers and presentations that mention SymPy.  If you know of one that is not here, please add it.  See also [Google Scholar](http://scholar.google.com/scholar?q=sympy&hl=en&btnG=Search&as_sdt=1%2C32&as_sdtp=on).  There is a relevant [issue](http://code.google.com/p/sympy/issues/detail?id=2800) in the issue tracker.  There are some TODOs for this page there.
 
 **Papers which use SymPy:**
+- 2012, [Symbolic Statistics with SymPy](http://www.computer.org/portal/web/csdl/doi/10.1109/MCSE.2012.56) - Matthew Rocklin, Andy Terrel
 
 - 2011, [Symbolic Quantum Circuit Simplication in SymPy](http://digitalcommons.calpoly.edu/physsp/39/) - Matthew Curry
 
