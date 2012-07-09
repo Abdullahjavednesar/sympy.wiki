@@ -38,6 +38,9 @@ empty, all tests are run). For example, ``sympy.test('func')`` will run all
 tests of the ``functions`` module, as well as some other tests, whose name
 includes pattern *func* (e.g. ``sympy/core/tests/test_functions.py``).
 
+The return value is True if all tests succeeded (no failures and no errors) or
+False otherwise.
+
 Basic examples (for more information look at the docstring):
 
 ```python
