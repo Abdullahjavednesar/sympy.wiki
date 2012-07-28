@@ -20,8 +20,14 @@ These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on Decembe
 
 
 ## Major Changes
+
 ### Python 3 support
-SymPy now supports Python 3. The officially supported version is 3.2, but 3.1 should also work in a pinch. The Python 3-compatible tarballs will be provided separately, but it's also possible to download Python 2 code and convert it manually, via the bin/use2to3 utility. See the README for more information.
+
+SymPy now supports Python 3. The officially supported versions are 3.2 and
+3.3, but 3.1 should also work in a pinch. The Python 3-compatible tarballs
+will be provided separately, but it's also possible to download Python 2 code
+and convert it manually, via the bin/use2to3 utility. See the README for more
+information.
 
 <!-- ### PyPy support -->
 <!-- SymPy also supports the latest version of PyPy (1.6). However, NumPy is disabled completely when running with PyPy, as it only has partial support for it. -->
