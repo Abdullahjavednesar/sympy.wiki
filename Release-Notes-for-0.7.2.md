@@ -41,6 +41,14 @@ New classes were added to represent the following special functions: classical a
 **TODO** is this too minor?: The algorithm for simplifying gamma functions using combsimp() was vastly improved.
 
 In addition to the more noticeable changes listed above, there have been numerous other smaller additions, improvements and bug fixes in the **TODO** commits in this release. See the git log for a full list of all changes. The command `git log sympy-0.7.1..sympy-0.7.2` will show all commits made between this release and the last. You can also see the issues closed since the last release [here](). (**TODO**: update this if release date changes)
+
+The expand API has been updated.  `expand()` now officially supports arbitrary
+`_eval_expand_hint()` methods on custom objects.  `_eval_expand_hint()`
+methods are now only responsible for expanding the top-level expression.  All
+`deep=True` related logic happens in `expand()` itself.  See the
+[docstring of `expand()`](http://docs.sympy.org/0.7.2/modules/core.html#sympy.core.function.expand)
+for more information and an example.
+
 ## Authors
 
 The following people contributed at least one patch to this release (names are given in alphabetical order by last name). A total of 35 people contributed to this release. People with a * by their names contributed a patch for the first time for this release. Six people contributed for the first time for this release. **TODO**: This was written on Nov 15th, we should check if something changed right before the actual release (i.e., new GCI contributors).
