@@ -12,6 +12,9 @@ Projects related to SymPy:
 ; [[NumPy]] (http://scipy.org/)
 : fast numeric arrays for Python
 
+; [[Reinteract]] (http://reinteract.org)
+: interactive, graphical python notebook. Support for [http://jbaayen.blogspot.de/2009/10/sympy-reinteract-lasem.html sympy visualization] [http://bugzilla.gnome.org/show_bug.cgi?id=628491 available].
+
 ; [[SciPy]] (http://scipy.org/)
 : open-source software for mathematics, science, and engineering in Python
 
