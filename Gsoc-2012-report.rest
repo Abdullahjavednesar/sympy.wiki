@@ -31,7 +31,7 @@ Accepted Students
    * - Enhancements to sympy.physics.mechanics
      - Angadh Nanjangud
      - `angadhn <https://github.com/angadhn>`_
-     - 
+     - Gilbert Gede
      - 
      - http://angadhsympy.wordpress.com/
      - 
