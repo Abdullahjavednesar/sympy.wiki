@@ -52,7 +52,7 @@ Accepted Students
    * - Vector Analysis
      - Stefan Krastanov
      - `Krastanov <https://github.com/Krastanov>`_
-     - 
+     - Matthew Rocklin
      - 
      - http://krastanov.wordpress.com/
      - 
