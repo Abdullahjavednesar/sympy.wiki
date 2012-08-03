@@ -40,7 +40,7 @@ Accepted Students
      -
      - 
      - 
-     - 
+     - http://rhoforsympy.wordpress.com/
      - 
    * - Category Theory Module
      - Sergiu Ivanov
