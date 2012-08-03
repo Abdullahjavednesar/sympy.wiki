@@ -17,7 +17,7 @@ Accepted Students
    * - Group Theory
      - Aleksandar Makelov
      - `amakelov <https://github.com/amakelov>`_
-     - 
+     - David Joyner
      - 
      - http://amakelov.wordpress.com/
      - 
