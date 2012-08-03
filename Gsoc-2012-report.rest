@@ -9,24 +9,35 @@ Accepted Students
 
    * - Proposal
      - Student
+     - GitHub login
      - Mentor
      - Application
      - Blog
      - Report
    * - Group Theory
      - Aleksandar Makelov
+     -
      - 
      - 
      - 
      - 
    * - Implicit Plotting Module
      - Bharath M R
+     -
      - 
      - 
      - 
      - 
    * - Enhancements to sympy.physics.mechanics
      - gadha007
+     -
+     - 
+     - 
+     - 
+     - 
+   * - Density Operators for Quantum Module in sympy.physics.quantum
+     - Guru Devanla
+     -
      - 
      - 
      - 
