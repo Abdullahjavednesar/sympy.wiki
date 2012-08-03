@@ -16,7 +16,7 @@ Accepted Students
      - Report
    * - Group Theory
      - Aleksandar Makelov
-     -
+     - `amakelov <https://github.com/amakelov>`_
      - 
      - 
      - http://amakelov.wordpress.com/
