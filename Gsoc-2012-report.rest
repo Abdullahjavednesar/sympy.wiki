@@ -45,7 +45,7 @@ Accepted Students
    * - Category Theory Module
      - Sergiu Ivanov
      - `scolobb <https://github.com/scolobb>`_
-     - 
+     - Tom Bachmann
      - 
      - http://scolobb.wordpress.com/
      - 
