@@ -47,7 +47,7 @@ Accepted Students
      - `scolobb <https://github.com/scolobb>`_
      - 
      - 
-     - 
+     - http://scolobb.wordpress.com/
      - 
    * - Vector Analysis
      - Stefan Krastanov
