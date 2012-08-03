@@ -37,7 +37,7 @@ Accepted Students
      - 
    * - Density Operators for Quantum Module in sympy.physics.quantum
      - Guru Devanla
-     -
+     - `gdevanla <https://github.com/gdevanla>`_
      - 
      - 
      - http://rhoforsympy.wordpress.com/
