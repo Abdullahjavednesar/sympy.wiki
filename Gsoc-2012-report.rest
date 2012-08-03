@@ -24,7 +24,7 @@ Accepted Students
    * - Implicit Plotting Module
      - Bharath M R
      - `catchmrbharath <https://github.com/catchmrbharath>`_
-     - 
+     - Aaron Meurer
      - 
      - 
      - 
