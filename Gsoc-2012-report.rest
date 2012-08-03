@@ -32,7 +32,7 @@ Accepted Students
      - Angadh Nanjangud
      - `angadhn <https://github.com/angadhn>`_
      - Gilbert Gede
-     - 
+     - [[GSoC-2012-Application-Angadh-Nanjangud: sympy.physics.mechanics]]
      - http://angadhsympy.wordpress.com/
      - 
    * - Density Operators for Quantum Module in sympy.physics.quantum
