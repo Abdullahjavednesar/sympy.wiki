@@ -19,7 +19,7 @@ Accepted Students
      -
      - 
      - 
-     - 
+     - http://amakelov.wordpress.com/
      - 
    * - Implicit Plotting Module
      - Bharath M R
