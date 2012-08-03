@@ -1,0 +1,33 @@
+GSoC 2012 Report
+================
+
+Accepted Students
+-----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Proposal
+     - Student
+     - Mentor
+     - Application
+     - Blog
+     - Report
+   * - Group Theory
+     - Aleksandar Makelov
+     - 
+     - 
+     - 
+     - 
+   * - Implicit Plotting Module
+     - Bharath M R
+     - 
+     - 
+     - 
+     - 
+   * - Enhancements to sympy.physics.mechanics
+     - gadha007
+     - 
+     - 
+     - 
+     - 
