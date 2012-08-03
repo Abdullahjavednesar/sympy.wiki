@@ -42,3 +42,10 @@ Accepted Students
      - 
      - 
      - 
+   * - Category Theory Module
+     - Sergiu Ivanov
+     - `scolobb <https://github.com/scolobb>`_
+     - 
+     - 
+     - 
+     - 
