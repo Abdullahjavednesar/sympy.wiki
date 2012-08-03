@@ -29,11 +29,11 @@ Accepted Students
      - 
      - 
    * - Enhancements to sympy.physics.mechanics
-     - gadha007
-     -
+     - Angadh Nanjangud
+     - `angadhn <https://github.com/angadhn>`_
      - 
      - 
-     - 
+     - http://angadhsympy.wordpress.com/
      - 
    * - Density Operators for Quantum Module in sympy.physics.quantum
      - Guru Devanla
