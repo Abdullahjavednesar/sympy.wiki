@@ -49,3 +49,10 @@ Accepted Students
      - 
      - 
      - 
+   * - Vector Analysis
+     - Stefan Krastanov
+     - `Krastanov <https://github.com/Krastanov>`_
+     - 
+     - 
+     - 
+     - 
