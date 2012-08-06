@@ -111,3 +111,7 @@ So, yes, Python won't enforce it, but if you don't follow the rule
 that `hash(object)` remains the same for the lifetime of object and that 
 `a == b` implies `hash(a) == hash(b)`, then you will run into very subtle 
 issues, because very basic Python operations expect these invariants. 
+
+If you want to be able to mutate an object's properties, you have two options.  First, make the object unhashable (make `__hash__` raise TypeError).  You won't be able to use it in sets or as keys to a dictionary, but you will be free to change the object in place however you want.  
+
+A second option is to make all mutable properties non-dependent on hashing or equality testing. This option works well if you just want to cache some internal state that doesn't inherently change the object.  Both `__eq__` and `__hash__` should remain unchanged by changes to this state.  You may also want to make sure you use proper getters and setters to prevent modification of internal state that equality testing and hashing does depend on.
