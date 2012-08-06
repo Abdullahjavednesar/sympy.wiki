@@ -74,7 +74,7 @@ Here we see that finding the key in a dictionary still works:
 but it no longer keeps the invariant that sets (and dicts) keep unique 
 objects (keys): 
 
-```
+```py
 >>> a = Bad2(1) 
 >>> b = Bad2(2) 
 >>> hash(a) 
@@ -93,7 +93,7 @@ set([<__main__.Bad2 object at ...>, <__main__.Bad2 object at ...>])
 and this can lead to very subtle issues.  For example, look what 
 happens when I don't compute the hash before changing the object: 
 
-```
+```py
 >>> a = Bad2(1) 
 >>> b = Bad2(2) 
 >>> b.arg = 1 
