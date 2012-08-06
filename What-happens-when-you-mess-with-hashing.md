@@ -100,7 +100,7 @@ happens when I don't compute the hash before changing the object:
 >>> a == b 
 True 
 >>> hash(a) == hash(b) 
->>> True 
+True 
 >>> set([a, b]) 
 set([<__main__.Bad2 object at ...>]) 
 ```
