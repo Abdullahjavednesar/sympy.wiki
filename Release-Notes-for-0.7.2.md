@@ -55,6 +55,14 @@ methods are now only responsible for expanding the top-level expression.  All
 [docstring of `expand()`](http://docs.sympy.org/0.7.2/modules/core.html#sympy.core.function.expand)
 for more information and an example.
 
+Two options were added to `isympy` to aid in interactive usage.  `isympy -a`
+automatically creates symbols, so that typing something like `a` will give
+`Symbol('a')`, even if you never typed `a = Symbol('a')` or `var('a')`.
+`isympy -i` automatically wraps integer literals with Integer, so that `1/2`
+will give `Rational(1, 2)` instead of `0.5`.  `isympy -I` is the same as
+`isympy -a -i`.  `isympy -I` makes isympy act much more like a traditional
+interactive computer algebra system.  These both require IPython.
+
 ## Authors
 
 The following people contributed at least one patch to this release (names are given in alphabetical order by last name). A total of 35 people contributed to this release. People with a * by their names contributed a patch for the first time for this release. Six people contributed for the first time for this release. **TODO**: This was written on Nov 15th, we should check if something changed right before the actual release (i.e., new GCI contributors).
