@@ -63,6 +63,10 @@ will give `Rational(1, 2)` instead of `0.5`.  `isympy -I` is the same as
 `isympy -a -i`.  `isympy -I` makes isympy act much more like a traditional
 interactive computer algebra system.  These both require IPython.
 
+The official documentation at http://docs.sympy.org now includes an extension
+that automatically hooks the documentation examples in to
+[SymPy Live](http://live.sympy.org).
+
 ## Authors
 
 The following people contributed at least one patch to this release (names are given in alphabetical order by last name). A total of 35 people contributed to this release. People with a * by their names contributed a patch for the first time for this release. Six people contributed for the first time for this release. **TODO**: This was written on Nov 15th, we should check if something changed right before the actual release (i.e., new GCI contributors).
