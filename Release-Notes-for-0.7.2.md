@@ -40,6 +40,15 @@ A new module called Combinatorics was added which is the result of a successful 
 ### Definite Integration
 A new module called meijerint was added, which is also the result of a successful GSoC project. It implements a heuristic algorithm for (mainly) definite integration, similar to the one used in Mathematica. The code is automatically called by the standard integrate() function. This new algorithm allows computation of important integral transforms in many interesting cases, so helper functions for Laplace, Fourier and Mellin transforms were added as well.
 
+### Random Variables
+A new module called stats was added. This introduces a RandomSymbol type which can be used to model uncertainty in expressions. 
+
+### Matrix Expressions
+A new matrix expressions module was added. This introduces a MatrixSymbol type which can be used to describe a matrix without explicitly stating its entries. A new family of expressions types Transpose, Inverse, Trace, BlockMatrix were also added. ImmutableMatrix was added so that explicitly defined matrices could interact with other SymPy expressions. 
+
+### Sets
+A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets. 
+
 ## Other Changes
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
