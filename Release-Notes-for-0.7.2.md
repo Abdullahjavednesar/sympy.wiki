@@ -1,7 +1,9 @@
 # Release Notes for SymPy 0.7.2
+
 These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on December 1, 2011. (**TODO**)
 
 ## Backwards compatibility breaks
+
 -KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
 
 -Merged the KroneckerDelta class in sympy/physics/secondquant.py with the class above.
