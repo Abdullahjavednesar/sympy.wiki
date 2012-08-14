@@ -14,6 +14,8 @@ These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on Decembe
 
 -The `solve()` function returns empty lists instead of `None` objects if no solutions were found. Idiomatic code of the form `sol = solve(...); if sol:...` will not be affected by this change.
 
+-Piecewise no longer accepts a Set or Interval as a condition. One should explicitly specify a variable using Set().contains(x) to obtain a valid conditional.
+
 -sympy/galgebra/GA.py:
 
 * set_main() is no longer needed
