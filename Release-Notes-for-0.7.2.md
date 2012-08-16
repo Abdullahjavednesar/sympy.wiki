@@ -2,30 +2,6 @@
 
 These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on December 1, 2011. (**TODO**)
 
-## Backwards compatibility breaks
-
--KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
-
--Merged the KroneckerDelta class in sympy/physics/secondquant.py with the class above.
-
--Dij class in sympy/functions/special/tensor_functions.py is replaced with KroneckerDelta.
-
--The errors raised for invalid `float` calls on SymPy objects were changed in order to emulate more closely the errors raised by the standard library. The `__float__` and `__complex__` methods of `Expr` are concerned with that change.
-
--The `solve()` function returns empty lists instead of `None` objects if no solutions were found. Idiomatic code of the form `sol = solve(...); if sol:...` will not be affected by this change.
-
--Piecewise no longer accepts a Set or Interval as a condition. One should explicitly specify a variable using Set().contains(x) to obtain a valid conditional.
-
--sympy/galgebra/GA.py:
-
-* set_main() is no longer needed
-* make_symbols() is deprecated (use sympy.symbols() instead)
-* the symbols used in this package are no longer broadcast to the main program
-
-- The classes for Infinity, NegativeInfinity, and NaN no longer subclass from
-  Rational.  Creating a Rational with 0 in the denominator will still return
-  one of these classes, though.
-
 ## Major Changes
 
 ### Python 3 support
@@ -56,6 +32,30 @@ A number of new sets were added including atomic sets like FiniteSet, Reals, Nat
 
 ### Classical Mechanics
 A physics submodule was added which assists in formation of equations of motion for constrained multibody systems. It is the result of 3 GSoC projects. Some nontrivial systems has been solved, and examples are provided.
+
+## Backwards compatibility breaks
+
+-KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
+
+-Merged the KroneckerDelta class in sympy/physics/secondquant.py with the class above.
+
+-Dij class in sympy/functions/special/tensor_functions.py is replaced with KroneckerDelta.
+
+-The errors raised for invalid `float` calls on SymPy objects were changed in order to emulate more closely the errors raised by the standard library. The `__float__` and `__complex__` methods of `Expr` are concerned with that change.
+
+-The `solve()` function returns empty lists instead of `None` objects if no solutions were found. Idiomatic code of the form `sol = solve(...); if sol:...` will not be affected by this change.
+
+-Piecewise no longer accepts a Set or Interval as a condition. One should explicitly specify a variable using Set().contains(x) to obtain a valid conditional.
+
+-sympy/galgebra/GA.py:
+
+* set_main() is no longer needed
+* make_symbols() is deprecated (use sympy.symbols() instead)
+* the symbols used in this package are no longer broadcast to the main program
+
+- The classes for Infinity, NegativeInfinity, and NaN no longer subclass from
+  Rational.  Creating a Rational with 0 in the denominator will still return
+  one of these classes, though.
 
 ## Other Changes
 
