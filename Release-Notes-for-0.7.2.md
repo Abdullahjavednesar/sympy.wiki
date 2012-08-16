@@ -51,6 +51,9 @@ A new matrix expressions module was added. This introduces a MatrixSymbol type w
 ### Sets
 A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets. 
 
+### Classical Mechanics
+A physics submodule was added which assists in formation of equations of motion for constrained multibody systems. It is the result of 3 GSoC projects. Some nontrivial systems has been solved, and examples are provided.
+
 ## Other Changes
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
