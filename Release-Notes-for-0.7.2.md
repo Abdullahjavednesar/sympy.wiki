@@ -22,6 +22,9 @@ These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on Decembe
 * make_symbols() is deprecated (use sympy.symbols() instead)
 * the symbols used in this package are no longer broadcast to the main program
 
+- The classes for Infinity, NegativeInfinity, and NaN no longer subclass from
+  Rational.  Creating a Rational with 0 in the denominator will still return
+  one of these classes, though.
 
 ## Major Changes
 
@@ -43,13 +46,13 @@ A new module called Combinatorics was added which is the result of a successful 
 A new module called meijerint was added, which is also the result of a successful GSoC project. It implements a heuristic algorithm for (mainly) definite integration, similar to the one used in Mathematica. The code is automatically called by the standard integrate() function. This new algorithm allows computation of important integral transforms in many interesting cases, so helper functions for Laplace, Fourier and Mellin transforms were added as well.
 
 ### Random Variables
-A new module called stats was added. This introduces a RandomSymbol type which can be used to model uncertainty in expressions. 
+A new module called stats was added. This introduces a RandomSymbol type which can be used to model uncertainty in expressions.
 
 ### Matrix Expressions
-A new matrix expressions module was added. This introduces a MatrixSymbol type which can be used to describe a matrix without explicitly stating its entries. A new family of expressions types Transpose, Inverse, Trace, BlockMatrix were also added. ImmutableMatrix was added so that explicitly defined matrices could interact with other SymPy expressions. 
+A new matrix expressions module was added. This introduces a MatrixSymbol type which can be used to describe a matrix without explicitly stating its entries. A new family of expressions types Transpose, Inverse, Trace, BlockMatrix were also added. ImmutableMatrix was added so that explicitly defined matrices could interact with other SymPy expressions.
 
 ### Sets
-A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets. 
+A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets.
 
 ## Other Changes
 
