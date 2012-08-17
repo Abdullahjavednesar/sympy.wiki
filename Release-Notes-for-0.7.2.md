@@ -8,7 +8,7 @@ These are the release notes for SymPy 0.7.2. SymPy 0.7.2 was released on Decembe
 
 SymPy now supports Python 3. The officially supported versions are 3.2 and
 3.3, but 3.1 should also work in a pinch. The Python 3-compatible tarballs
-will be provided separately, but it's also possible to download Python 2 code
+will be provided separately, but it is also possible to download Python 2 code
 and convert it manually, via the bin/use2to3 utility. See the README for more
 information.
 
@@ -31,9 +31,21 @@ A new matrix expressions module was added. This introduces a MatrixSymbol type w
 A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets.
 
 ### Classical Mechanics
+
 A physics submodule was added which assists in formation of equations of
 motion for constrained multibody systems. It is the result of 3 GSoC
 projects. Some nontrivial systems can be solved, and examples are provided.
+
+### Quantum Mechanics
+
+<-- Density/Trace -->
+
+Expanded angular momentum to include coupled basis states and product basis
+states. Operators can also be treated as acting on the coupled basis (default
+behavior) or on one component of the tensor product states. The methods for
+coupling and uncoupling these states can work on an arbitrary number of states.
+Representing, rewriting and applying states and operators between bases has
+been improved.
 
 ## Backwards compatibility breaks
 
