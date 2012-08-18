@@ -26,7 +26,7 @@ Accepted Students
      - `catchmrbharath <https://github.com/catchmrbharath>`_
      - Aaron Meurer
      - 
-     - 
+     - http://catchmrbharath.github.com
      - 
    * - Enhancements to sympy.physics.mechanics
      - Angadh Nanjangud
