@@ -47,6 +47,10 @@ coupling and uncoupling these states can work on an arbitrary number of states.
 Representing, rewriting and applying states and operators between bases has
 been improved.
 
+### Commutative Algebra
+
+A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing groebner bases of modules over a (generalised) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g. computing intersections of submodules, equality tests in quotient rings, etc.
+
 ## Backwards compatibility breaks
 
 -KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
