@@ -38,7 +38,17 @@ projects. Some nontrivial systems can be solved, and examples are provided.
 
 ### Quantum Mechanics
 
-<-- Density/Trace -->
+Density operator module has been added. The operataor can be initialized with
+generic Kets or Qubits are arguments. The Density operator can also work with 
+TensorProducts as arguments. Global methods are also added that compute entropy 
+and fidelity of states. Trace and partial trace operations can also be performed 
+on these density operators.
+
+To enable partial trace operations a Tr module has been added to core library. 
+While the functionality should remain same, this module is likely to be relocated 
+to alternative folder in the future. One can currently also use sympy.core.Tr to work 
+on general trace operations, but this module is what is needed to work on trace and partial_trace
+operations on any sympy.physics.quantum objects.
 
 Expanded angular momentum to include coupled basis states and product basis
 states. Operators can also be treated as acting on the coupled basis (default
