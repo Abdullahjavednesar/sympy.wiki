@@ -65,6 +65,16 @@ been improved.
 
 A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing groebner bases of modules over a (generalised) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g. computing intersections of submodules, equality tests in quotient rings, etc.
 
+### Plotting Module
+
+A new plotting module has been added which uses Matplotlib as its backend. The plotting module has functions to plot the following:
+* 2D line plots
+* 2D parametric plots.
+* 2D implicit and region plots.
+* 3D surface plots.
+* 3D parametric surface plots.
+* 3D parametric line plots.
+
 ## Backwards compatibility breaks
 
 -KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
