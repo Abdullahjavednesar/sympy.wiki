@@ -39,7 +39,7 @@ Accepted Students
      - Guru Devanla
      - `gdevanla <https://github.com/gdevanla>`_
      - Brian Granger, Sean Vig
-     - 
+     - [[GSoC 2012 Application Guru Devanla: Density Operators for Quantum Module]]
      - http://rhoforsympy.wordpress.com/
      - 
    * - Category Theory Module
