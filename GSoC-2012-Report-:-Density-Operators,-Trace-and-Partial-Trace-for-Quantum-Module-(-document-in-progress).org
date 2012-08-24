@@ -84,7 +84,7 @@ So, with modular approach to the development process and weekly merge requests w
 this together to meet the objective of the initial proposal. We have added
 more discussion on this approach in the following sections.
 
-** Test, Test, Test..
+** Test, Test and Test....
 
 One other common theme over the summer was to write down the test cases before
 I start a task. As I stated earlier, the first important challenge was to plan
@@ -93,6 +93,11 @@ out my tasks, I made it a point to write down as many test cases I could think
 that was related to the task at hand for the week. This helped me with two
 things (a) understand the scope of activity I had decide to tackle for the
 week (b) write better code.
+
+Also, during weeks when I had to extend the first iteration to add more functionality, I used 
+my unit tests to understand and review the implementation. There were instances of complex scenarios the code handled and I could have easily overlooked if not for the representative unit tests.
+
+
 
 ** Notebook examples
 
@@ -126,7 +131,7 @@ As of this report, I was happy to say all my merge requests were merged and I
 was happy to work on additional items(Shor's algorithm) that were of interest to me.
 
 
-* Looking forward from here..
+* Looking forward from here...
 
 My implementation just adds a little more to the quantum computation module of
 sympy. I believe there is a lot more that can be and should be done to the
