@@ -3,7 +3,7 @@
 (This document is work in progress)
 
 ** About Me
-I am (as of this writing) a PhD Student at Univ. of Illinois at Chicago
+I am (as of this writing) a PhD Candidate at Univ. of Illinois at Chicago
 working on research related to  Quantum Computing and Algorithms. My research
 area, my passion to code and interest in contributing to open source let me to
 participate in the GSoC 2012 project.
@@ -29,14 +29,14 @@ use of Density matrices. This would include operations on Density matrices
 like Trace, Partial Trace, computing entropy, fidelity and related operations.
 
 Overall, the goals outlined in the proposal was achieved during the summer
-though more useful computations could be added in the future.
+though other useful computations could be added in the future.
 
 ** Where I started from
 
-Before starting the implementation of the project there were parts of density
-matrix implementation that was implemented by Brian Granger(and this
-students). I started looking at the implementation and decide to start working
-of the existing code base. The code base was layed out and implmented in such
+Before starting the implementation of the project there were parts of Density
+matrix implementation that was implemented by Brian Granger(and his
+students). I started looking at the implementation and decided to start working
+off the existing code base. The code base was setup and implemented in such
 a way that I did not have to spend time coming up with the design from
 scratch. I was easily able to adapt the code base to what I had in mind.
 
@@ -44,20 +44,19 @@ scratch. I was easily able to adapt the code base to what I had in mind.
 
 Density matrices, also referred to as Density operators provide a nice
 construct for analysis in quantum mechanics especially in quantum
-computing. We started building the basis class for Density matrices by using
-other modules such as the current implmentation of TensorProducts and Qubit
-classes. Once the basic class was ready, then computations like entropy
+computing. We started building the basic class for Density matrices by using
+other modules such as the current implementation of TensorProducts and Qubit
+classes as a reference. Once the basic class was ready, then computations like entropy
 calculations were included.
 
-During the implemenation of this module, the way we build support was to first
+During the implementation of this module, the way we build support was to first
 make sure this class could be instantiated for general Kets. Then as we
-progress functionality and required changes were added so that class supported
-qubits and tensor products ( of Kets) as arguments.
-
+progressed, functionality and required changes were added so that the class supported
+qubits and tensor products(of Kets) as arguments.
 
 ** Trace and Partial Trace operations
 
-The next main task of the project was to implement Trace and Partial trace
+The next core task of the project was to implement Trace and Partial trace
 operations especially to work on these Density matrices. The Tr class
 implemented is a generic Tr class. The Partial trace operation is implicit in
 the arguments that are used to create the Tr class.
@@ -66,9 +65,9 @@ During the implementation and completion of this class, there has been some
 ongoing discussion on the location and responsibility of this class, as this
 class has overlapping functionality and inconsistency with some modules under
 sympy.matrices. The resolution of the discussion was still pending and is
-likely to take some more time before this issues are resolved.
+likely to take some more time before this issues are resolved. Discussions on this can be found on the mailing list.
 
-The other core functionality of this class in the partial trace
+The other core functionality of this class is the partial trace
 computation. The Qubit class needs its own local implementation of how the
 partial trace is  computed.
 
@@ -77,14 +76,13 @@ enable specific calculation.
 
 ** Qubits and Tensor Products
 
-The changes to  these modules was mainly to accomodate their use as arguments
+The changes to  these modules was mainly to accommodate their use as arguments
 to Density class and also to compute the partial traces.
 
 ** Putting them altogether
 
-So, with modular approach to the development process and weekly merge requests we were able to put all
-this together to meet the objective of the initial proposal. We have added
-more discussion on this approach in the following sections.
+With a modular approach to the development process and weekly merge requests we were able to put all
+this together to meet the objective of the initial proposal. I have added more discussion on this approach in the following sections.
 
 ** Test, Test and Test....
 
@@ -98,8 +96,6 @@ week (b) write better code.
 
 Also, during weeks when I had to extend the first iteration to add more functionality, I used
 my unit tests to understand and review the implementation. There were instances of complex scenarios the code handled and I could have easily overlooked if not for the representative unit tests.
-
-
 
 ** Notebook examples
 
@@ -130,15 +126,14 @@ address code review comments and get the code to state that was ready to
 merge.
 
 As of this report, I was happy to say all my merge requests were merged and I
-was happy to work on additional items(Shor's algorithm) that were of interest to me.
-
+was happy to work on additional items(Shor's algorithm).
 
 * Looking forward from here...
 
-My implementation adds a little more to the quantum computation module of
+My implementation adds a "little" more to the quantum computation module of
 Sympy. I believe there is a lot more that can be and should be done to the
 quantum module to make it truly powerful and useful to anyone who would like
-to use quantum module for their work. For now, I have already started using parts of it for my research work and some practice exercises.
+to use quantum module for their work. For now, I have already started using parts of it for my research work and some toy projects.
 
 As for my plan, I am chugging ahead and working on getting some merge requests
 submitted as part of implementing the Shor's algorithm. I am again working off
@@ -147,6 +142,8 @@ done over next few weeks.
 
 As part of future work, I am hoping to continue working on some projects
 related to quantum circuits to make them fast and efficient!
+
+* Conclusion
 
 I would like to thank my mentors for making this summer such an rewarding
 experience. I believe communication was key and they were always upto date
