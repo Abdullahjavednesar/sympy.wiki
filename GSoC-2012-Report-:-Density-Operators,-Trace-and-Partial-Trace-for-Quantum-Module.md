@@ -1,14 +1,14 @@
-# Introduction
+## Introduction
 
-# GSoC Project
+## GSoC Project
 
-## Where I started
+### Where I started
 
-## Density operators
+### Density operators
 
-## Trace and Partial Trace operations
+### Trace and Partial Trace operations
 
-##  Qubits and Tensor Products
+###  Qubits and Tensor Products
 
 ## Some things to look back
 
