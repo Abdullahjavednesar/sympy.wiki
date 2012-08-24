@@ -3,7 +3,7 @@
 (This document is work in progress)
 
 ** About Me
-I am (as of this writing) a PhD Candidate at Univ. of Illinois at Chicago
+My name is Guru Devanla [[https://github.com/gdevanla][(github)]]. I am (as of this writing) a PhD Candidate at Univ. of Illinois at Chicago
 working on research related to  Quantum Computing and Algorithms. My research
 area, my passion to code and interest in contributing to open source let me to
 participate in the GSoC 2012 project.
