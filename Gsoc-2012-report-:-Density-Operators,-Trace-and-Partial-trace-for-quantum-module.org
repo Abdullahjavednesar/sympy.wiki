@@ -135,22 +135,24 @@ was happy to work on additional items(Shor's algorithm) that were of interest to
 
 * Looking forward from here...
 
-My implementation just adds a little more to the quantum computation module of
-sympy. I believe there is a lot more that can be and should be done to the
+My implementation adds a little more to the quantum computation module of
+Sympy. I believe there is a lot more that can be and should be done to the
 quantum module to make it truly powerful and useful to anyone who would like
-to use quantum module for their work.
+to use quantum module for their work. For now, I have already started using parts of it for my research work and some practice exercises.
 
 As for my plan, I am chugging ahead and working on getting some merge requests
 submitted as part of implementing the Shor's algorithm. I am again working off
-some earlier implementation of code that is incomplete. I hope to get this
+an earlier implementation of code that is incomplete. I hope to get this
 done over next few weeks.
 
 As part of future work, I am hoping to continue working on some projects
-related to quantum circuits and make them fast and efficient!
+related to quantum circuits to make them fast and efficient!
 
 I would like to thank my mentors for making this summer such an rewarding
-experience. I believe communication was key and there were always upto date
-with what I was doing and their responses to my questions were prompt and
+experience. I believe communication was key and they were always upto date
+with what I was doing. Their responses to my questions were prompt and
 helpful. For future students, reading this report I would suggest having a
 regular and honest conversation with your mentors regarding your questions and
-constraints you might face during the project. Also [[https://github.com/asmeurer][Aaron Meurer]] and members on the mailing list very extremely prompt answering and responding to all students on the GSoC project. This just showed how much they valued the GSoC participation and their willingness to get new members on board.
+constraints you might face during the project. 
+
+Also [[https://github.com/asmeurer][Aaron Meurer]] and members on the mailing list were extremely prompt answering and responding to all students on the GSoC project. This just showed how much they valued the GSoC participation and their willingness to get new members on board.
