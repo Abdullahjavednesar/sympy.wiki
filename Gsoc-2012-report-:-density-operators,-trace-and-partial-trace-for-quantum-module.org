@@ -1,6 +1,7 @@
-( document : work in progress)
 
-* Introduction
+* Introduction 
+
+(This document is work in progress)
 
 ** About Me
 I am (as of this writing) a PhD Student at Univ. of Illinois at Chicago
