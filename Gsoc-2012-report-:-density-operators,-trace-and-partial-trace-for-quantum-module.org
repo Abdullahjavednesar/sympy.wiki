@@ -1,4 +1,3 @@
-
 * Introduction 
 
 (This document is work in progress)
@@ -109,7 +108,7 @@ team was to provide Notebook examples for code implemented during any given
 week. The blog has some descriptions on the Notebook examples that were added
 as part of most of the merge requests.
 
-* Looking Back
+* ...Looking Back
 
 My typical workflow during each week of GSoC project was to start on a short
 task that could be completed within a week. This took some planning initially
