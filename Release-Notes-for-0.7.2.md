@@ -38,7 +38,21 @@ projects. Some nontrivial systems can be solved, and examples are provided.
 
 ### Quantum Mechanics
 
-<-- Density/Trace -->
+
+Density operator module has been added. The operataor can be initialized with
+generic Kets or Qubits are arguments. The Density operator can also work with 
+TensorProducts as arguments. Global methods are also added that compute entropy 
+and fidelity of states. Trace and partial trace operations can also be performed 
+on these density operators.
+
+To enable partial trace operations a Tr module has been added to core library. 
+While the functionality should remain same, this module is likely to be relocated 
+to alternative folder in the future. One can currently also use sympy.core.Tr to work 
+on general trace operations, but this module is what is needed to work on trace and partial_trace
+operations on any sympy.physics.quantum objects.
+
+The Density operators, Tr and Partial trace functionality was implemented as part of student
+participation in GSoC 2012
 
 Expanded angular momentum to include coupled basis states and product basis
 states. Operators can also be treated as acting on the coupled basis (default
@@ -50,6 +64,16 @@ been improved.
 ### Commutative Algebra
 
 A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing groebner bases of modules over a (generalised) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g. computing intersections of submodules, equality tests in quotient rings, etc.
+
+### Plotting Module
+
+A new plotting module has been added which uses Matplotlib as its backend. The plotting module has functions to plot the following:
+* 2D line plots
+* 2D parametric plots.
+* 2D implicit and region plots.
+* 3D surface plots.
+* 3D parametric surface plots.
+* 3D parametric line plots.
 
 ## Backwards compatibility breaks
 
