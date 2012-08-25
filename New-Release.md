@@ -29,7 +29,7 @@ As directed in `setup.py`, check the module list using the command:
 $ for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" `; do echo "'${i//\//.}',"; done | sort
 ```
 
-## Does It Depend on Python 2.5-2.7 only?
+## Does It Depend on Python 2.5-2.7, 3.2-3.3 only?
 
 Run the tests sandboxed using tox.  See [[Using-Tox]] and the tox.ini.sample file in the git repo.
 
