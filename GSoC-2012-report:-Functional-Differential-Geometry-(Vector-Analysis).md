@@ -4,16 +4,16 @@
 
 ## About Me
 
-My name is Stefan Krastanov [[https://github.com/Krastanov][(github)]]. At the moment I am starting my final year as an undergraduate (integrated BSc and MSc in Physics) at ENS Lyon, France. Before GSoC I have already contributed to SymPy in some minor ways and liked the possibility to work more extensively on a tool that I enjoy using.
+My name is Stefan Krastanov [(github)](https://github.com/Krastanov). At the moment I am starting my final year as an undergraduate (integrated BSc and MSc in Physics) at ENS Lyon, France. Before GSoC I have already contributed to SymPy in some minor ways and liked the possibility to work more extensively on a tool that I enjoy using.
 
 ## About this report
 
 This is a brief report outlining the project and the functionality that was
 implemented as part of my GSoC 2012 work.
 
-For more details about the project check the [[https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Stefan-Krastanov:-Vector-Analysis][initial proposal page]]. Documentation of my progress and details about the implemented functionality can be found on the dedicated [[https://krastanov.wordpress.com/diff-geometry-in-python/][blog page]].
+For more details about the project check the [initial proposal page](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Stefan-Krastanov:-Vector-Analysis). Documentation of my progress and details about the implemented functionality can be found on the dedicated [blog page](https://krastanov.wordpress.com/diff-geometry-in-python/).
 
-My mentor for the project was [[https://github.com/mrocklin][Matthew Rocklin]]. The whole community helped extensively especially in the issues more detached from the module itself like changes to the SymPy core, ode solvers and matrices module. Prof. [[https://github.com/comer][Comer Duncan]] helped by keeping me in touch with what actual researchers would like from the module.
+My mentor for the project was [Matthew Rocklin](https://github.com/mrocklin). The whole community helped extensively especially in the issues more detached from the module itself like changes to the SymPy core, ode solvers and matrices module. Prof. [Comer Duncan](https://github.com/comer) helped by keeping me in touch with what actual researchers would like from the module.
 
 # The GSoC Project
 
