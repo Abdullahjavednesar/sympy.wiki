@@ -1,5 +1,3 @@
-# Introduction 
-
 (This document is work in progress)
 
 ## About Me
