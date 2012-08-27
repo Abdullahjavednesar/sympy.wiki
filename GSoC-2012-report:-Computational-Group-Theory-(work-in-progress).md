@@ -2,7 +2,7 @@ Hi, I'm Aleksandar Makelov, and this page is a report on my work for sympy under
 
 # About me
 
-I'm a student at Harvard College; I'm primarily interested in mathematics, computer science and physics, and will probably concentrate in mathematics with a secondary in CS. Here's my [blog](amakelov.wordpress.com) that I started because of GSoC but plan to 
+I'm a student at Harvard College; I'm primarily interested in mathematics, computer science and physics, and will probably concentrate in mathematics with a secondary in CS. Here's my [blog](amakelov.wordpress.com) that I started because of GSoC but plan to expand with other topics. 
 
 # Before GSoC
 
@@ -34,3 +34,7 @@ There is still much to be done in the combinatorics module. As during the progra
 * Integrate the incremental Schreier-Sims algorithm with the fields of the PermutationGroup class in sympy/combinatorics/perm_groups.py so that it is the default version used (since it is currently faster than the one being used), OR
 * Improve/reimplement the Schreier-Sims algorithm using Jerrum's filter and make it the default version being used for finding a base and strong generating set from scratch.
 * Remove singleton cycles from the cyclic from in sympy/combinatorics/permutations.py. I was working on this during the last couple of days of my GSoC, but now there are other changes to how permutations work that are being discussed, so I'm waiting to see where this goes.
+
+# Conclusion
+
+I'd say I did about 75% of the work I had promised to do in my proposal. It's not a disaster, but it's not very nice too, and I hope to get back to this at some point in the future (probably not during term time since I tend to be very busy with courses and stuff). I greatly appreciate the help of my mentor, [David Joyner](https://github.com/wdjoyner) who's an expert in the field of group theory, my comentor [Aaron Meurer](https://github.com/asmeurer), the current project leader for sympy, and the entire sympy community for helping me out and reviewing my work! 
