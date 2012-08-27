@@ -23,6 +23,14 @@ The second bullet point was delayed for a while since there was a working implem
 
 The heart of the third bullet point was the function subgroup_search(). It is the most complicated single thing that I have written for the GSoC (it's about 200 lines of code) and I spent a long time debugging it, but it now seems to give the right results. On the other hand, it is the most interesting single thing I have written for the GSoC since it can do many different things - just look it up in the docs! It can be used to write algorithms that find centralizers (this was implemented), normalizers, coset representatives, ...; moreover, backtracking is the fastest known (currently) method for carrying out these computations!
 
-For the fourth bullet point, I could find enough time. Nothing on finitely presented groups was implemented.
+For the fourth bullet point, I couldn't find enough time. Nothing on finitely presented groups was implemented.
 
 For the fifth bullet point, I wrote functions that produce (the usual) permutation representations for the symmetric, alternating, dihedral and cyclic groups, and a function to construct a permutation representation of an abelian group with a given cyclic decomposition. No database of groups was added to sympy, unfortunately.
+
+# After GSoC
+
+There is still much to be done in the combinatorics module. As during the program my efforts were directed mainly towards getting the fundamental algorithms of computational group theory in, the overall structure of the module hasn't received much attention. The algorithms are in, but sympy/combinatorics/perm_groups.py is a bit of a mess. There are a lot of new files though, and the code organization is not terrible, I think. Some suggestions (both for me and anyone else interested) for future work are:
+* Add more information for symmetric/dihedral/alternating/cyclic groups in sympy/combinatorics/named_groups.py - details such as primitivity, solvability, nilpotency, and precomputed bases/strong generating sets
+* Integrate the incremental Schreier-Sims algorithm with the fields of the PermutationGroup class in sympy/combinatorics/perm_groups.py so that it is the default version used (since it is currently faster than the one being used), OR
+* Improve/reimplement the Schreier-Sims algorithm using Jerrum's filter and make it the default version being used for finding a base and strong generating set from scratch.
+* Remove singleton cycles from the cyclic from in sympy/combinatorics/permutations.py. I was working on this during the last couple of days of my GSoC, but now there are other changes to how permutations work that are being discussed, so I'm waiting to see where this goes.
