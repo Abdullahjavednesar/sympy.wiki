@@ -9,7 +9,13 @@ The first part of my project was to implement the implicit plotting module. The 
 
 One of the improvements to the existing plotting module was adaptive sampling. This allowed the plotting module to plot functions which varied heavily, by checking the whether three points were almost collinear, and recursively sampling more, if the points are not almost collinear. This allows the plotting of $sin(10x)$ accurately, which otherwise would represent a different sine wave, due to aliasing.
 
-I spent some of my time trying to get the plotting module working with svgfig. The output from svgfig wa shighly inconsistent sometimes, and it was also not in active development, hence the idea of adding plotting for the SymPy Live was dropped. 
+I spent some of my time trying to get the plotting module working with svgfig. The output from svgfig was highly inconsistent sometimes, and it was also not in active development, hence the idea of adding plotting for the SymPy Live was dropped.
+
+The last few weeks were spent on improving the plotting module, creating specific functions for plotting, and adding documentation to it. 
+
+
+
+
 
   
 
