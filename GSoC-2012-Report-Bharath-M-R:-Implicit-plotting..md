@@ -11,7 +11,15 @@ One of the improvements to the existing plotting module was adaptive sampling. T
 
 I spent some of my time trying to get the plotting module working with svgfig. The output from svgfig was highly inconsistent sometimes, and it was also not in active development, hence the idea of adding plotting for the SymPy Live was dropped.
 
-The last few weeks were spent on improving the plotting module, creating specific functions for plotting, and adding documentation to it. 
+The last few weeks were spent on improving the plotting module, creating specific functions for plotting, and adding more documentation.
+
+Future Work
+===========
+
+* Vector plots, ability to plot the geometry objects in SymPy.
+* A Mayavi backend for 3D plots, the 3D plots look way nicer compared to Matplotlib.
+* Adaptive sampling for 3D surfaces and plots.
+* Matplotlib has a HTML canvas backend. This can be integrated with SymPy Live, if we get Matplotlib support on the Google App Engine.
 
 
 
