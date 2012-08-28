@@ -25,9 +25,9 @@ Accepted Students
      - Bharath M R
      - `catchmrbharath <https://github.com/catchmrbharath>`_
      - Aaron Meurer
-     - 
+     - [[GSoC 2012 Application Bharath M R: Plotting Module]]
      - http://catchmrbharath.github.com
-     - 
+     - [[GSoC 2012 Report Bharath M R: Implicit plotting.]]
    * - Enhancements to sympy.physics.mechanics
      - Angadh Nanjangud
      - `angadhn <https://github.com/angadhn>`_
