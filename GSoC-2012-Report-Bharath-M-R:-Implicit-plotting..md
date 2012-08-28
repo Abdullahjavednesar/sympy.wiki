@@ -21,6 +21,11 @@ Future Work
 * Adaptive sampling for 3D surfaces and plots.
 * Matplotlib has a HTML canvas backend. This can be integrated with SymPy Live, if we get Matplotlib support on the Google App Engine.
 
+Looking Back
+============
+The GSoC period was one of the most fun project that I have worked on. I am really grateful to Aaron Meurer, my mentor, for providing me with a lot of independence and allowing me to experiment with a lot of things. One of the major things that I learnt was to structure my code, and refractor my code as much as possible. The discussions on the mailing list are really interesting, and I spent a lot of time reading about the things that were discussed.
+
+One of the biggest things I would like to suggest to future GSoC students, is not to hesitate to ask questions. I was hesitant on asking questions on ipython dev list, for a long time and spent a lot of time trying to figure out things on my own. Also, you don't need to know a lot of math, to contribute to SymPy. There are a lot of things in SymPy, where heavy math knowledge is not necessary and small things that you learnt in your discipline can help you contribute to SymPy. 
 
 
 
