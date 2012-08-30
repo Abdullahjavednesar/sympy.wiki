@@ -20,7 +20,7 @@ Accepted Students
      - David Joyner
      - [[GSoC 2012 Application Aleksandar Makelov: Group theory]]
      - http://amakelov.wordpress.com/
-     - 
+     - [[GSoC 2012 report: Computational Group Theory]]
    * - Implicit Plotting Module
      - Bharath M R
      - `catchmrbharath <https://github.com/catchmrbharath>`_
