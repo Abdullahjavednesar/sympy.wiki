@@ -18,7 +18,7 @@ Accepted Students
      - Aleksandar Makelov
      - `amakelov <https://github.com/amakelov>`_
      - David Joyner
-     - 
+     - https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory
      - http://amakelov.wordpress.com/
      - 
    * - Implicit Plotting Module
