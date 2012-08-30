@@ -12,6 +12,7 @@ I was introduced to the GSoC program and to sympy by a friend, Stefan Krastanov 
 * Some applications of bases and strong generating sets - mainly backtrack searching for finding subgroups with given properties.
 * The Todd-Coxeter algorithm for coset enumeration, used to find the index of a subgroup of a finitely presented group.
 * Facilities for generating some well-known (families of) groups easily.
+* Handling character tables and group representations.
 
 # During GSoC
 
@@ -26,6 +27,8 @@ Things somewhat deviated from the proposal I had set for myself. To start with, 
 * For the fourth bullet point, I couldn't find enough time. Nothing on finitely presented groups was implemented.
 
 * For the fifth bullet point, I wrote functions that produce (the usual) permutation representations for the symmetric, alternating, dihedral and cyclic groups, and a function to construct a permutation representation of an abelian group with a given cyclic decomposition. No database of groups was added to sympy, unfortunately.
+
+* For the sixth bullet point, nothing was done - there's no algorithm implemented to find the conjugacy classes of a permutation group currently; without this, the manipulation of character tables becomes tedious.
 
 # After GSoC
 
