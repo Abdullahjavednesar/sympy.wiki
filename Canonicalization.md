@@ -63,6 +63,10 @@ just use it exclusively here.
   `sympy/solvers/tests/test_constantsimp.py`.  This is very similar to how
   `O()` works.
 
+- A **ComplexNumber** type, which would act just like `Number + Number*I`
+  except `ComplexNumber*ComplexNumber` would automatically expand and give
+  another `ComplexNumber`.
+
 - **MatrixExpr**:  A `MatrixExpr` should be only able to multiply another
     `MatrixExpr` if their inner shapes match.  They should only be able to add
     if their shapes match.  Matrix multiplication is non-commutative.  Any regular `Expr` (or at least a commutative one)
@@ -122,7 +126,7 @@ for each operation one can write rules executed by the same algorithm.
 
 ### Graph Optimizers - Theano's solution
 
-Theano is an open source project that serves as a bridge between symbolic and numeric computation. Like us, they build up an symbolic expression and simplify it. Unlike us they have clearly separated these two processes. They have a nice way of specifying individual simplification rules and applying them sequentially. Looking into their system may provide us with some ideas. 
+Theano is an open source project that serves as a bridge between symbolic and numeric computation. Like us, they build up an symbolic expression and simplify it. Unlike us they have clearly separated these two processes. They have a nice way of specifying individual simplification rules and applying them sequentially. Looking into their system may provide us with some ideas.
 
 Some links: [Theano main page](http://deeplearning.net/software/theano/), [optimizers](http://deeplearning.net/software/theano/optimizations.html#optimizations), [graph optimization](http://deeplearning.net/software/theano/extending/optimization.html#optimization).
 
