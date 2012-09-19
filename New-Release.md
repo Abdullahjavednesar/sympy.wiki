@@ -32,7 +32,7 @@ $ python bin/generate_test_list.py
 As directed in `setup.py`, check the module list using the command:
 
 ```bash
-$ for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" `; do echo "'${i//\//.}',"; done | sort
+for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" | egrep -v "tests$" `; do echo "'${i//\//.}',"; done | sort
 ```
 
 ## Does It Depend on Python 2.5-2.7, 3.2-3.3 only?
