@@ -79,6 +79,8 @@ just use it exclusively here.
 
 - **Quantum Stuff**:
 
+- **Units** and **quantities**:
+
 ### Problems
 
 - Commutativity means that we have to consider how an object combines with
