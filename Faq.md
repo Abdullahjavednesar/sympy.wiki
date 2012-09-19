@@ -64,8 +64,8 @@ This problem is probably due to erroneous caching of assumptions. Please report 
 The most convenient way to create symbols when using SymPy interactively is via `var`. For example:
 
 ```py
->>> from sympy import symbols
->>> x, y = symbols('x y')
+>>> from sympy import var
+>>> x, y = var('x,y')
 >>> x + y
 x + y
 ```
