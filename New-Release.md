@@ -5,12 +5,18 @@ This is a step by step guide on how to make a new release of SymPy.  If you are 
 Proposed workflow (for the 0.7.0 release, for example)
 
 1. Fix all blockers (i.e., issues marked with the label Milestone-Release0.7.0), or postpone them if they aren't too important and will take too much work to fix.  While you're doing this, it's a good idea to start writing the release notes.  See "Release notes" below.
-2. Create a new branch 0.7.0, do the release patches in it.
-3. Continue in master just like if nothing was happening.
-4. Create rc1 from the 0.7.0 branch, test it, push fixes to 0.7.0. do rc2 etc. do final release.
-5. Wait for some time and see if all is ok, possibly do some release fixes (like wait for one week).
-6. Merge 0.7.0 with master, delete the branch.
-7. If more fixes are needed, simply fork from the latest 0.7.0 tag, and push more fixes, release and merge.
+2. Create a new branch 0.7.0, in the sympy repo (the official one) and do the release patches in it.
+3. Create a pull request for the sympy branch to master.  Do not merge this
+until after you have released.  Note that GitHub won't let you create a pull
+request until made at least one commit on the branch.  People can then run
+sympy-bot on the branch with `sympy-bot review <PR number> -m HEAD`.
+4. Continue in master just like if nothing was happening.  Go ahead and change
+the version number in master (e.g., to 0.7.0-git).  Note that because of this,
+you'll have to do the final merge manually.
+5. Create rc1 from the 0.7.0 branch, test it, push fixes to 0.7.0. do rc2 etc. do final release.
+6. Wait for some time and see if all is ok, possibly do some release fixes (like wait for one week).
+7. Merge 0.7.0 with master, delete the branch.
+8. If more fixes are needed, simply fork from the latest 0.7.0 tag, and push more fixes, release and merge.
 
 Note that some of the stuff below tests things in master (like the test_pure* scripts). If you choose this route, you may need to modify them to test the 0.7.0 branch).
 
