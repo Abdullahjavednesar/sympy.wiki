@@ -103,7 +103,15 @@ NO FAILED EXAMPLES
 
 Note that the `-w` will make it also run windowed examples, which will require things like pyglet and matplotlib to be installed to work.
 
-Also, make sure that all the examples are included in `all.py` by comparing the included modules with the output of `ls -R examples`.
+Also, make sure that all the examples are included in `all.py` by comparing
+the included modules with the output of `ls -R examples`.
+
+You also should check that all the notebooks are OK.  For now, this means
+opening all the notebooks in the latest version of IPython and making sure
+that everything renders OK and that if you re-execute all the cells, that
+nothing changes.  Also, make sure that the cell numbering is 1, 2, 3... (you
+can get this by restarting the IPython kernel and re-executing all cells. In the
+future, we will hopefully automate this process.
 
 ## Does pyglet Work?
 
