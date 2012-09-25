@@ -65,7 +65,7 @@ The most convenient way to create symbols when using SymPy interactively is via 
 
 ```py
 >>> from sympy import var
->>> x, y = var('x,y')
+>>> var('x,y')
 >>> x + y
 x + y
 ```
@@ -241,7 +241,7 @@ Even though you are working with sympy objects, not everything you type is a sym
     >>> from __future__ import division
     >>> 1/a
     0.25
-    
+
     >>> del division
 ```
 
@@ -250,7 +250,7 @@ This could be the source of the difference that you see when you copy and paste 
 ```py
     >>> from sympy import solve, sympify
     >>> a,b = symbols('a b')
-    
+
     >>> solve((2*a-b)*a-3, a)               #doctest: +RELEASE_ONLY
     [b/4 - (b**2 + 24)**(1/2)/4, b/4 + (b**2 + 24)**(1/2)/4]
     >>> solve((2*a-b)*a-3, a)               #doctest: +FUTURE_ONLY
