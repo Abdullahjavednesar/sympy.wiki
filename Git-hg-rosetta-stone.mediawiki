@@ -109,8 +109,14 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | [http://mercurial.selenic.com/wiki/Strip hg strip 2fccd4c]
 | git reset --hard 2fccd4c^
 |-
-| hg import some.patch
+| hg export 
+| git format-patch
+|-
+| hg import --no-commit some.patch
 | git apply some.patch
+|-
+| hg import some.patch
+| git am some.patch
 |-
 | hg out
 | git fetch ; git log FETCH_HEAD..master
