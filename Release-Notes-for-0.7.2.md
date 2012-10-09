@@ -104,9 +104,29 @@ A new plotting module has been added which uses Matplotlib as its back-end. The 
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
 
-New classes were added to represent the following special functions: classical and generalized exponential integrals (Ei, expint), triginometric (Si, Ci) and hyperbolic integrals (Shi, Chi), the polylogarithm (polylog) and the lerch transcendent (lerchphi). In addition to providing all the standard sympy functionality (differentiation, numerical evaluation, rewriting ...), they are supported by both the new meijerint module and the existing hypergeometric function simplification module.
+New classes were added to represent the following special functions: classical and generalized exponential integrals (Ei, expint), trigonometric (Si, Ci) and hyperbolic integrals (Shi, Chi), the polylogarithm (polylog) and the Lerch transcendent (lerchphi). In addition to providing all the standard sympy functionality (differentiation, numerical evaluation, rewriting ...), they are supported by both the new meijerint module and the existing hypergeometric function simplification module.
 
-**TODO** is this too minor?: The algorithm for simplifying gamma functions using combsimp() was vastly improved.
+**TODO** are these too minor?
+
+A new function in geometry.util named `centroid` was added which will calculate the centroid of a collection of geometric entities. And the polygon module now allows triangles to be instantiated from combinations of side lengths and angles (using keywords sss, asa, sas) and defines utility functions to convert between degrees and radians.
+
+In ntheory.modular there is a function (`solve_congruence`) to solve congruences such as "What number is 2 mod 3, 3 mod 5 and 2 mod 7?"
+
+A utility function named `find_unit` has been added to physcis.units that allows one to find units that match a given pattern or contain a given unit.
+
+There have been some additions and modifications to Expr's methods:
+
+* Although the problem of proving that two expressions are equal is in general a difficult one (since whatever algorithm is used, there will always be an expression that will slip through the algorithm) the new method of Expr named `equals` will do its best to answer whether A equals B: A.equals(B) might given True, False or None.
+
+* coeff now supports a third argument `n` (which comes 2nd now, instead of `right`). This `n` is used to indicate the exponent on x which one seeks: (x**2 + 3*x + 4).coeff(x, 1) -> 3
+
+* The method `round` has been added to round a SymPy expression to a given number of decimal places (to the left or right of the decimal point).
+
+divmod is now supported for all SymPy numbers.
+
+In the simplify module, the algorithms for denesting of radicals (sqrtdenest) and simplifying gamma functions (in combsimp) has been significantly improved.
+
+The mathematica-similar `TableForm` function has been added to the printing.tableform module so one can easily generate tables with headings.
 
 In addition to the more noticeable changes listed above, there have been numerous smaller additions, improvements and bug fixes in the **TODO** commits in this release. See the git log for a full list of all changes. The command `git log sympy-0.7.1..sympy-0.7.2` will show all commits made between this release and the last. You can also see the issues closed since the last release [here](). (**TODO**: update this if release date changes)
 
