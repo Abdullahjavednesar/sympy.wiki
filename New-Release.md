@@ -179,7 +179,8 @@ $ # open _build/html/index.html in your preferred web browser
 
 Note that Sphinx shouldn't output any errors when building the docs (many errors result in parts of the documentation not being included, so this is important).
 
-Also check that the pdf docs work.  This require LaTeX, XeTeX, and Inkscape.
+Also check that the pdf docs work.  This require LaTeX, XeTeX, DejaVu Sans
+Mono, and Inkscape.
 
 ```bash
 $ make clean
