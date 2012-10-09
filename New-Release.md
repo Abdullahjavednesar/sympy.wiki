@@ -253,6 +253,7 @@ Prepare the release tarball and win32 installer (should work ok even on Linux)
 Then run
 
 ```
+rm -rf py3ksympy
 ./bin/use2to3
 cd py3ksympy
 ```
