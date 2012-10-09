@@ -174,10 +174,24 @@ $ cd doc
 $ make clean
 $ make html
 $ make htmli18n
-$ epiphany _build/html/index.html # Or your preferred web browser
+$ # open _build/html/index.html in your preferred web browser
 ```
 
 Note that Sphinx shouldn't output any errors when building the docs (many errors result in parts of the documentation not being included, so this is important).
+
+Also check that the pdf docs work.  This require LaTeX, XeTeX, and Inkscape.
+
+```bash
+$ make latex
+$ cd _build/latex
+$ make
+```
+
+There will be a bunch of warnings in the LaTeX, but if it finishes building,
+it will be OK.  Open the built pdf (it will be called `sympy-0.7.0-git.pdf`,
+or something like that), and make sure it looks OK.
+
+# Update versions and authors
 
 Update the version in `src/conf.py`, update the list of contributors both in docs and in AUTHORS, using (for example, for the 0.7.0 release):
 
