@@ -191,6 +191,10 @@ There will be a bunch of warnings in the LaTeX, but if it finishes building,
 it will be OK.  Open the built pdf (it will be called `sympy-0.7.0-git.pdf`,
 or something like that), and make sure it looks OK.
 
+Finally, do `make clean`.  You will want to rebuild the docs again *after* you
+change the version number, so that it is correct in the docs (or just do that
+part first :)
+
 # Update versions and authors
 
 Update the version in `src/conf.py`, update the list of contributors both in docs and in AUTHORS, using (for example, for the 0.7.0 release):
