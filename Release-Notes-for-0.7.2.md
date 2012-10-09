@@ -100,6 +100,8 @@ A new plotting module has been added which uses Matplotlib as its back-end. The 
   Rational.  Creating a Rational with 0 in the denominator will still return
   one of these classes, though.
 
+- The statistics module has been deprecated in favor of the new stats module.
+
 ## Other Changes
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
