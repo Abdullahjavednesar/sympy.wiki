@@ -184,7 +184,7 @@ Also check that the pdf docs work.  This require LaTeX, XeTeX, and Inkscape.
 ```bash
 $ make latex
 $ cd _build/latex
-$ make
+$ make all
 ```
 
 There will be a bunch of warnings in the LaTeX, but if it finishes building,
