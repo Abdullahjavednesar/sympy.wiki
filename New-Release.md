@@ -128,23 +128,23 @@ print Plot(cos(x)*sin(y), sin(x)*sin(y), cos(y)+log(tan(y/2))+0.2*x, [x, -0.00,
 
 Then I create a file `tox.ini.plotting` with
 
-```
+```ini
 [tox]
 envlist = py25,py26,py27
 
 [testenv:py25]
 basepython = /Library/Frameworks/Python.framework/Versions/2.5/bin/python2.5
 deps=ctypes
-    pyglet
+    http://pyglet.googlecode.com/files/pyglet-1.1.4.tar.gz
 commands = pythonw plotting.py
 
 [testenv:py26]
-deps=pyglet
+deps=http://pyglet.googlecode.com/files/pyglet-1.1.4.tar.gz
 basepython = /Library/Frameworks/Python.framework/Versions/2.6/bin/python2.6
 commands = pythonw plotting.py
 
 [testenv:py27]
-deps=pyglet
+deps=http://pyglet.googlecode.com/files/pyglet-1.1.4.tar.gz
 basepython = /Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7
 commands = pythonw plotting.py
 ```
