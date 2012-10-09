@@ -182,6 +182,7 @@ Note that Sphinx shouldn't output any errors when building the docs (many errors
 Also check that the pdf docs work.  This require LaTeX, XeTeX, and Inkscape.
 
 ```bash
+$ make clean
 $ make latex
 $ cd _build/latex
 $ make all
@@ -194,6 +195,9 @@ or something like that), and make sure it looks OK.
 Finally, do `make clean`.  You will want to rebuild the docs again *after* you
 change the version number, so that it is correct in the docs (or just do that
 part first :)
+
+Note that due to quirkinesses of Sphinx, you will want to run `make clean`
+between each doc build, just to be sure that everything come out right.
 
 # Update versions and authors
 
