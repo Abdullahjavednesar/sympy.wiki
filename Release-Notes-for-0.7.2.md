@@ -16,7 +16,7 @@ information.
 <!-- SymPy also supports the latest version of PyPy (1.6). However, NumPy is disabled completely when running with PyPy, as it only has partial support for it. -->
 
 ### Combinatorics
-A new module called Combinatorics was added which is the result of a successful GSoC project. It attempts to replicate the functionality of Combinatorica and currently has full featured support for Permutations, Subsets, Gray codes and Prufer Codes.
+A new module called Combinatorics was added which is the result of a successful GSoC project. It attempts to replicate the functionality of Combinatorica and currently has full featured support for Permutations, Subsets, Gray codes and Prufer codes.
 
 In another GSoC project, facilities from computational group theory were added to the combinatorics module, mainly following the book "Handbook of computational group theory". Currently only permutation groups are supported. The main functionalities are: basic properties (orbits, stabilizers, random elements...), the Schreier-Sims algorithm (three implementations, in increasing speed: with Jerrum's filter, incremental, and randomized (Monte Carlo)), backtrack searching for subgroups with certain properties.
 
@@ -27,36 +27,35 @@ A new module called meijerint was added, which is also the result of a successfu
 A new module called stats was added. This introduces a RandomSymbol type which can be used to model uncertainty in expressions.
 
 ### Matrix Expressions
-A new matrix expressions module was added. This introduces a MatrixSymbol type which can be used to describe a matrix without explicitly stating its entries. A new family of expressions types Transpose, Inverse, Trace, BlockMatrix were also added. ImmutableMatrix was added so that explicitly defined matrices could interact with other SymPy expressions.
+A new matrix submodule named expressions was added. This introduces a MatrixSymbol type which can be used to describe a matrix without explicitly stating its entries. A new family of expression types were also added: Transpose, Inverse, Trace, and BlockMatrix. ImmutableMatrix was added so that explicitly defined matrices could interact with other SymPy expressions.
 
 ### Sets
 A number of new sets were added including atomic sets like FiniteSet, Reals, Naturals, Integers, UniversalSet as well as compound sets like ProductSet and TransformationSet. Using these building blocks it is possible to build up a great variety of interesting sets.
 
 ### Classical Mechanics
 
-A physics submodule was added which assists in formation of equations of
+A physics submodule named machanics was added which assists in formation of equations of
 motion for constrained multi-body systems. It is the result of 3 GSoC
 projects. Some nontrivial systems can be solved, and examples are provided.
 
 ### Quantum Mechanics
 
-
 Density operator module has been added. The operator can be initialized with
-generic Kets or Qubits are arguments. The Density operator can also work with 
+generic Kets or Qubits. The Density operator can also work with 
 TensorProducts as arguments. Global methods are also added that compute entropy 
-and fidelity of states. Trace and partial trace operations can also be performed 
+and fidelity of states. Trace and partial-trace operations can also be performed 
 on these density operators.
 
-To enable partial trace operations a Tr module has been added to core library. 
+To enable partial trace operations a Tr module has been added to the core library. 
 While the functionality should remain same, this module is likely to be relocated 
-to alternative folder in the future. One can currently also use sympy.core.Tr to work 
-on general trace operations, but this module is what is needed to work on trace and partial_trace
+to an alternate folder in the future. One can currently also use sympy.core.Tr to work 
+on general trace operations, but this module is what is needed to work on trace and partial-trace
 operations on any sympy.physics.quantum objects.
 
 The Density operators, Tr and Partial trace functionality was implemented as part of student
 participation in GSoC 2012
 
-Expanded angular momentum to include coupled basis states and product basis
+Expanded angular momentum to include coupled-basis states and product-basis
 states. Operators can also be treated as acting on the coupled basis (default
 behavior) or on one component of the tensor product states. The methods for
 coupling and uncoupling these states can work on an arbitrary number of states.
@@ -65,7 +64,7 @@ been improved.
 
 ### Commutative Algebra
 
-A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing Groebner bases of modules over a (generalized) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g., computing intersections of submodules, equality tests in quotient rings, etc.
+A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing Groebner bases of modules over a (generalized) polynomial ring over a field. Based on this, there are algorithms for various standard problems in commutative algebra, e.g., computing intersections of submodules, equality tests in quotient rings, etc....
 
 ### Plotting Module
 
@@ -109,7 +108,7 @@ New classes were added to represent the following special functions: classical a
 
 **TODO** is this too minor?: The algorithm for simplifying gamma functions using combsimp() was vastly improved.
 
-In addition to the more noticeable changes listed above, there have been numerous other smaller additions, improvements and bug fixes in the **TODO** commits in this release. See the git log for a full list of all changes. The command `git log sympy-0.7.1..sympy-0.7.2` will show all commits made between this release and the last. You can also see the issues closed since the last release [here](). (**TODO**: update this if release date changes)
+In addition to the more noticeable changes listed above, there have been numerous smaller additions, improvements and bug fixes in the **TODO** commits in this release. See the git log for a full list of all changes. The command `git log sympy-0.7.1..sympy-0.7.2` will show all commits made between this release and the last. You can also see the issues closed since the last release [here](). (**TODO**: update this if release date changes)
 
 The expand API has been updated.  `expand()` now officially supports arbitrary
 `_eval_expand_hint()` methods on custom objects.  `_eval_expand_hint()`
@@ -152,7 +151,6 @@ Thanks to everyone who contributed to this release!
 * Tim Lahey
 * Ronan Lamy
 * Tomo Lazovich
-* Dale Lukas Peterson
 * Sam Magura
 * Saptarshi Mandal
 * Miha Marolt*
@@ -161,11 +159,12 @@ Thanks to everyone who contributed to this release!
 * Mateusz Paprocki
 * Vladimir Perić
 * Mario Pernici
+* Dale Lukas Peterson
 * Nicolas Pourcelot
 * Julien Rioux*
 * Matthew Rocklin
 * Nikhil Sarda
-* Chris Smith
+* Christopher Smith
 * Prafullkumar P. Tale (Hector)
 * Alexey U. Gudchenko
 * Srinivas Vasudevan
