@@ -35,13 +35,13 @@ A number of new sets were added including atomic sets like FiniteSet, Reals, Nat
 ### Classical Mechanics
 
 A physics submodule was added which assists in formation of equations of
-motion for constrained multibody systems. It is the result of 3 GSoC
+motion for constrained multi-body systems. It is the result of 3 GSoC
 projects. Some nontrivial systems can be solved, and examples are provided.
 
 ### Quantum Mechanics
 
 
-Density operator module has been added. The operataor can be initialized with
+Density operator module has been added. The operator can be initialized with
 generic Kets or Qubits are arguments. The Density operator can also work with 
 TensorProducts as arguments. Global methods are also added that compute entropy 
 and fidelity of states. Trace and partial trace operations can also be performed 
@@ -65,11 +65,11 @@ been improved.
 
 ### Commutative Algebra
 
-A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing groebner bases of modules over a (generalised) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g. computing intersections of submodules, equality tests in quotient rings, etc.
+A new module `agca` was started which seeks to support computations in commutative algebra (and eventually algebraic geometry) in the style of Macaulay2 and Singular. Currently there is support for computing Groebner bases of modules over a (generalized) polynomial ring over a field. Basing on this, there are algorithms for various standard problems in commutative algebra, e.g., computing intersections of submodules, equality tests in quotient rings, etc.
 
 ### Plotting Module
 
-A new plotting module has been added which uses Matplotlib as its backend. The plotting module has functions to plot the following:
+A new plotting module has been added which uses Matplotlib as its back-end. The plotting module has functions to plot the following:
 * 2D line plots
 * 2D parametric plots.
 * 2D implicit and region plots.
@@ -105,7 +105,7 @@ A new plotting module has been added which uses Matplotlib as its backend. The p
 
 A new module `gaussopt` was added supporting the most basic constructions from Gaussian optics (ray tracing matrices, geometric rays and Gaussian beams).
 
-New classes were added to represent the following special functions: classical and generalised exponential integrals (Ei, expint), triginometric (Si, Ci) and hyperbolic integrals (Shi, Chi), the polylogarithm (polylog) and the lerch transcendent (lerchphi). In addition to providing all the standard sympy functionality (differentiation, numerical evaluation, rewriting ...), they are supported by both the new meijerint module and the existing hypergeometric function simplification module.
+New classes were added to represent the following special functions: classical and generalized exponential integrals (Ei, expint), triginometric (Si, Ci) and hyperbolic integrals (Shi, Chi), the polylogarithm (polylog) and the lerch transcendent (lerchphi). In addition to providing all the standard sympy functionality (differentiation, numerical evaluation, rewriting ...), they are supported by both the new meijerint module and the existing hypergeometric function simplification module.
 
 **TODO** is this too minor?: The algorithm for simplifying gamma functions using combsimp() was vastly improved.
 
