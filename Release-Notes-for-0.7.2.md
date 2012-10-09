@@ -90,6 +90,8 @@ A new plotting module has been added which uses Matplotlib as its back-end. The 
 
 -Piecewise no longer accepts a Set or Interval as a condition. One should explicitly specify a variable using Set().contains(x) to obtain a valid conditional.
 
+-The statistics module has been deprecated in favor of the new stats module.
+
 -sympy/galgebra/GA.py:
 
 * set_main() is no longer needed
@@ -100,7 +102,7 @@ A new plotting module has been added which uses Matplotlib as its back-end. The 
   Rational.  Creating a Rational with 0 in the denominator will still return
   one of these classes, though.
 
-- The statistics module has been deprecated in favor of the new stats module.
+
 
 ## Other Changes
 
