@@ -76,6 +76,10 @@ A new plotting module has been added which uses Matplotlib as its back-end. The 
 * 3D parametric surface plots.
 * 3D parametric line plots.
 
+### Differential Geometry
+
+Thanks to a GSoC project the beginning of a new module covering the theory of differential geometry was started. It can be imported with `sympy.diffgeom`. It is based on "Functional Differential Geometry" by Sussman and Wisdom. Currently implemented are scalar, vector and form fields over manifolds as well as covariant and other derivatives.
+
 ## Backwards compatibility breaks
 
 -KroneckerDelta class is moved from sympy/physics/quantum/kronecker.py to sympy/functions/special/tensor_functions.py.
