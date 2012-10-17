@@ -312,7 +312,11 @@ AUTHORS from that point in history.
 
 See also the comments at the top of the AUTHORS and .mailmap.
 
-Sort the authors everywhere by last name.  Note that we decided to do this, instead of sorting by number commits or number of lines changed for fairness purposes (for example, if someone updates mpmath, they will unfairly have a larger count of line's changed; this can also happen, e.g., if someone moves some files around).  You can change the above bash command to use `sort -u +1 -2` which sorts on the second "field" in the list, which should be the last name.
+Sort the authors everywhere by last name.  Note that we decided to do this,
+instead of sorting by number commits or number of lines changed for fairness
+purposes (for example, if someone updates mpmath, they will unfairly have a
+larger count of line's changed; this can also happen, e.g., if someone moves
+some files around).  You can change the above bash command to use `sort -u -k 2` which sorts on the second "field" in the list, which should be the last name.
 
 This list should be included at the bottom of the release notes.  Mark anyone who contributed for the first time for this release with a `*` (you can get this list by running `git diff sympy-0.6.7..sympy-0.7.0 -- AUTHORS`).
 
