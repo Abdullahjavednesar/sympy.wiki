@@ -130,28 +130,28 @@ manifolds as well as covariant and other derivatives.
 -The KroneckerDelta class was moved from sympy/physics/quantum/kronecker.py to
  sympy/functions/special/tensor_functions.py.
 
--Merged the KroneckerDelta class in sympy/physics/secondquant.py with the
- class above.
+- Merged the KroneckerDelta class in sympy/physics/secondquant.py with the
+  class above.
 
--The Dij class in sympy/functions/special/tensor_functions.py was replaced
- with KroneckerDelta.
+- The Dij class in sympy/functions/special/tensor_functions.py was replaced
+  with KroneckerDelta.
 
--The errors raised for invalid `float` calls on SymPy objects were changed in
- order to emulate more closely the errors raised by the standard library. The
- `__float__` and `__complex__` methods of `Expr` are concerned with that
- change.
+- The errors raised for invalid `float` calls on SymPy objects were changed in
+  order to emulate more closely the errors raised by the standard library. The
+  `__float__` and `__complex__` methods of `Expr` are concerned with that
+  change.
 
--The `solve()` function returns empty lists instead of `None` objects if no
- solutions were found. Idiomatic code of the form `sol = solve(...); if
- sol:...` will not be affected by this change.
+- The `solve()` function returns empty lists instead of `None` objects if no
+  solutions were found. Idiomatic code of the form `sol = solve(...); if
+  sol:...` will not be affected by this change.
 
--Piecewise no longer accepts a Set or Interval as a condition. One should
- explicitly specify a variable using Set().contains(x) to obtain a valid
- conditional.
+- Piecewise no longer accepts a Set or Interval as a condition. One should
+  explicitly specify a variable using Set().contains(x) to obtain a valid
+  conditional.
 
--The statistics module has been deprecated in favor of the new stats module.
+- The statistics module has been deprecated in favor of the new stats module.
 
--sympy/galgebra/GA.py:
+- sympy/galgebra/GA.py:
 
 * set_main() is no longer needed
 * make_symbols() is deprecated (use sympy.symbols() instead)
