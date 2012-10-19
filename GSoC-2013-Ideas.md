@@ -229,6 +229,12 @@ The second section contains more detailed projects that can be done.
     Note: Please discuss this idea with us if you are interested, as as it currently presented,
     it is somewhat vague.
 
+* Control theory. systems for Maple and Mathematica might provide insight
+  here. http://www.mcs.anl.gov/~wozniak/papers/wozniak_mmath.pdf might be useful.
+
+* Diophantine Equations: SymPy doesn't have any support for solving these, so
+  there is a lot of work to do.
+
 ## Some Detailed Ideas (Projects)
 
 ### SymPy Live and SymPy Gamma
