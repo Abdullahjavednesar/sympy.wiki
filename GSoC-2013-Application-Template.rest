@@ -1,4 +1,4 @@
-GSoC 2012 Application Template
+GSoC 2013 Application Template
 ==============================
 
 Things to do

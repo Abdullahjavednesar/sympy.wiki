@@ -79,6 +79,12 @@ Projects / Ideas
 Google Summer of Code
 =====================
 
+GSoC 2013
+---------
+* [[GSoC 2013 Ideas]] -- Ideas for Google Summer of Code projects
+* [[GSoC 2013 Organization Application]] -- Our application to be an organization for Google Summer of Code 2013
+* [[GSoC 2013 Application Template]] -- The template for student applications for Google Summer of Code
+
 GSoC 2012
 ---------
 * [[GSoC 2012 Ideas]] -- Ideas for Google Summer of Code projects
@@ -105,6 +111,12 @@ Old GSoC Reports
 
 Google Code In
 ==============
+
+GCI 2012
+--------
+
+GCI 2011
+--------
 * [[GCI 2011 Landing]] -- Landing page for students wishing to participated in Google Code-In 2011 with SymPy
 * [[GCI 2011 Mentors]] -- Mentors for the Google Code In 2011
 * [[GCI 2011 Organization Application]] -- Our application to be an organization for Google Code In 2011
