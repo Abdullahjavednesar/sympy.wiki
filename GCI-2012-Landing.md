@@ -1,6 +1,6 @@
-# GCI 2011 Landing
+# GCI 2012 Landing
 
-This is our landing page for students wishing to participate in Google Code-In 2011 with SymPy.
+This is our landing page for students wishing to participate in Google Code-In 2012 with SymPy.
 
 ## SymPy
 
@@ -186,21 +186,21 @@ In addition to tests, examples for the main functionality of classes and functio
 ```
 def prime(n):
     """
-    Return the nth prime. 
-    
+    Return the nth prime.
+
     Primes are indexed as prime(1) = 2, prime(2) = 3, etc.... The nth prime is
     approximately n*log(n) and can never be larger than 2**n.
-    
+
     See Also
     ========
 
     sympy.ntheory.primetest.isprime, primerange, primepi
-    
+
     References
     ==========
 
     .. [1] http://primes.utm.edu/glossary/xpage/BertrandsPostulate.html
-    
+
     Examples
     ========
 
@@ -209,7 +209,7 @@ def prime(n):
     29
     >>> prime(1)
     2
-    
+
     """
 ```
 
