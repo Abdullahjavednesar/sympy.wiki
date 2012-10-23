@@ -114,6 +114,8 @@ Google Code In
 
 GCI 2012
 --------
+* [[GCI 2012 Landing]] -- Landing page for students wishing to participated in Google Code-In 2012 with SymPy
+* [[GCI 2012 Organization Application]] -- Our application to be an organization for Google Code-In 2012
 
 GCI 2011
 --------
