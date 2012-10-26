@@ -42,15 +42,9 @@ lots of patches from a lot of people, but every such opportunity is great to
 streamline our review/merge process even more and force us to think how we can
 lower the entry barrier for new contributors.
 
-## What years has your organization participated in Google Summer of Code? If
-## you have participated in Google Code-in or GHOP please also indicate those
-## years.
+## What years has your organization participated in Google Summer of Code? If you have participated in Google Code-in or GHOP please also indicate those years.
 
-## Please provide a link to your tasks page. This is one of the most important
-## parts of your application as it lets us see what type of work you plan to
-## have the students work on for Google Code-in. Please be sure to include at
-## least 5 tasks from each of the 5 categories. This is similar to the Google
-## Summer of Code Ideas page.
+## Please provide a link to your tasks page. This is one of the most important parts of your application as it lets us see what type of work you plan to have the students work on for Google Code-in. Please be sure to include at least 5 tasks from each of the 5 categories. This is similar to the Google Summer of Code Ideas page.
 
 ## What programming languages does your organization use?*
 
@@ -139,9 +133,7 @@ students to the respective issue in the issue tracker, where there may already
 be some discussion about how to fix the issue.
 
 
-## Please provide a link to your task ideas page. This is much like the ideas
-page for Google Summer of Code but must include at least 5 tasks in all of the
-8 categories sorted by difficulty level.*
+## Please provide a link to your task ideas page. This is much like the ideas page for Google Summer of Code but must include at least 5 tasks in all of the 8 categories sorted by difficulty level.*
 
 
 ## Links:
