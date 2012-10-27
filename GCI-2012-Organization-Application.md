@@ -5,10 +5,12 @@
 SymPy is a Python library for symbolic mathematics. It aims to become a
 full-featured computer algebra system (CAS) while keeping the code as simple as
 possible in order to be comprehensible and easily extensible. SymPy is written
-entirely in Python and does not require any external libraries, which makes it
-available everywhere Python can be used. It also has a liberal BSD license
-allowing other open source projects and commercial companies to make use of
-SymPy in their own projects.
+entirely in Python and does not require any external libraries, so it can be
+used on any platform that can run Python.  At the same time, SymPy can utilize
+other Python libraries if they are installed, including matplotlib, gmpy, and
+Numpy. In addition, SymPy employs a liberal BSD license, allowing other open
+source projects and commercial companies to make use of SymPy in their own
+projects.
 
 SymPy has a vast array of potential applications, from theoretical physics
 (atomic physics, quantum field theory, general relativity, classical mechanics,
@@ -17,30 +19,37 @@ equations, ...), teaching (calculus, integrals, derivatives, limits, ...), web
 (it runs on the Google App Engine), and it can also be included as a library in
 any scientific code.
 
-SymPy has a large, active development team that has increased non-stop since
-2007 (ref: [[http://www.ohloh.net/p/sympy]]) thanks to an extensible
-architecture that enables features to be added easily and in a modular way.
+SymPy has a large, active development team that has increased consistently
+since 2007 (ref: [[http://www.ohloh.net/p/sympy]]). This is thanks largely to
+an extensible, modular architecture that enables features to be easily added
+and changed.
 
 It is built and tested regularly on all major platforms and all major
-architectures to ensure that it can reach the widest possible audience.
+architectures to ensure that it can reach the widest possible audience.  This
+testing is performed both by a testing tool developed by SymPy, sympy-bot
+(https://github.com/sympy/sympy-bot), and using Travis CI continuous
+integration service.
 
 ## Why would your organization like to participate in Google Code-in 2012?
 
-We believe that Google Code-in is a great opportunity to get some fresh blood
-into our project, from students who would not otherwise participate or even
-find SymPy. We think that we can get some good contributions this way and some
-students might even stick around (that would be the ideal situation). Every
-outreach that we do with SymPy, be it GSoC, or conferences and other talks or
-getting mentioned on the Google Open Source blog, usually brings us some new
-users, and generally brings new developers, even if it's just someone who
-submits a patch every once in a while.
+We believe that Google Code-in is a great opportunity to grow our development
+base, drawing in students who would not otherwise participate or even know
+about SymPy. With the changes this year to the winner selection process, we
+think that we can get quality contributors this way and some students might
+even stick around, possibly to participate in the Summer of Code program with
+SymPy some time in the future. Every outreach that we do with SymPy, be it
+GSoC, presenting at conferences and other talks, or being mentioned on the
+Google Open Source blog, usually brings us some new users, and generally brings
+new developers, even if it is just someone who submits a patch every once in a
+while, and we hope Google Code-in will do the same.
 
-Another reason is that it allows us to collaborate more with other SymPy
-mentors and recruit new ones, and so the participation in Google Code-in helps
-the whole SymPy community.  We have usually been quite efficient in accepting
-lots of patches from a lot of people, but every such opportunity is great to
-streamline our review/merge process even more and force us to think how we can
-lower the entry barrier for new contributors.
+Another reason we would like to participate in Google Code-in is it allows us
+to foster current SymPy developers, giving opportunities for mentors to
+collaborate in addition to recruiting new mentors, so the participation in
+Google Code-in helps the whole SymPy community.  We have usually been quite
+efficient in accepting lots of patches from a lot of people, but every such
+opportunity is great to streamline our review/merge process even more and force
+us to think how we can lower the barrier of entry for new contributors.
 
 ## What years has your organization participated in Google Summer of Code? If you have participated in Google Code-in or GHOP please also indicate those years.
 
@@ -84,7 +93,7 @@ Google Code-In students).
 
 Admins: Aaron
 
-Mentors:
+Mentors: Sean
 
 These are the people who have committed so far, but it is likely that others
 will help out too.  For example, we had nine Google Summer of Code students,
