@@ -93,7 +93,7 @@ Google Code-In students).
 
 Admins: Aaron
 
-Mentors: Sean, Matthew Rocklin, Bharath M R, Sergiu Ivanov
+Mentors: Sean, Matthew Rocklin, Bharath M R, Vishesh Kumar
 
 These are the people who have committed so far, but it is likely that others
 will help out too.  For example, we had nine Google Summer of Code students,
