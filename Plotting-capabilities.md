@@ -40,6 +40,7 @@ TODO: finish the table
 | 2D linear maps (matrix multiplications)| easy to add |
 | Integral curves                  | just an alias for stream plots
 | Geometry entities                | ?
+| Plots over -oo, +oo              | not implemented | | [Maple's implementation](http://www.maplesoft.com/support/help/Maple/view.aspx?path=plot/infinity)
  
 *Remark about "needs better 3D backend"*: Matplotlib does not work well with volumes (as opposed to surfaces). The alternative is [Mayavi](http://code.enthought.com/projects/mayavi/).
 
@@ -58,10 +59,6 @@ TODO
 # Discontinuity/Asymptote detection
 
 There is none. Compare to what [Maple has](http://www.maplesoft.com/support/help/Maple/view.aspx?path=plot%2fdiscont).
-
-# Plot to infinity
-
-Not implemented. Check out what [Maple does](http://www.maplesoft.com/support/help/Maple/view.aspx?path=plot/infinity).
 
 # Adaptive resolution
 
