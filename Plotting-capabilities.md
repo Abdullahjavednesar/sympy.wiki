@@ -1,4 +1,4 @@
-All this is about the in-development plotting module.
+All this is about the new plotting module and mostly covers the matplotlib backend.
 
 Many examples of the plotting module capabilities are given in the docstrings and the IPython notebooks that are part of the module. However, there are many other types of plots that can be implemented and those are not listed anywhere. Hence this page on which the capabilities of other software packages will be compared to the current plotting module.
 
