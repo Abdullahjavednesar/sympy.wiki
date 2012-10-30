@@ -28,7 +28,7 @@ It is built and tested regularly on all major platforms and all major
 architectures to ensure that it can reach the widest possible audience.  This
 testing is performed both by a testing tool developed by SymPy, sympy-bot
 (https://github.com/sympy/sympy-bot), and using Travis CI continuous
-integration service.
+integration service (https://travis-ci.org/sympy/sympy).
 
 ## Why would your organization like to participate in Google Code-in 2012?
 
