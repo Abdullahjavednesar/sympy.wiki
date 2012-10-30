@@ -53,12 +53,12 @@ us to think how we can lower the barrier of entry for new contributors.
 
 ## What years has your organization participated in Google Summer of Code? If you have participated in Google Code-in or GHOP please also indicate those years.
 
-2012 - 6 students
-2011 - 9 students
-2010 - 5 students under PSU, PSF umbrella orgs
-2009 - 5 students under PSU, PSF umbrella orgs
-2008 - 1 student under PSF umbrella org
-2007 - 5 students under PSU, PSF, STScI umbrella orgs
+- 2012 - 6 students
+- 2011 - 9 students
+- 2010 - 5 students under PSU, PSF umbrella orgs
+- 2009 - 5 students under PSU, PSF umbrella orgs
+- 2008 - 1 student under PSF umbrella org
+- 2007 - 5 students under PSU, PSF, STScI umbrella orgs
 
 Google Code-in: 2011
 
