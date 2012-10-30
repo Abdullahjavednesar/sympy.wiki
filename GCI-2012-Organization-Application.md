@@ -53,13 +53,33 @@ us to think how we can lower the barrier of entry for new contributors.
 
 ## What years has your organization participated in Google Summer of Code? If you have participated in Google Code-in or GHOP please also indicate those years.
 
+2012 - 6 students
+2011 - 9 students
+2010 - 5 students under PSU, PSF umbrella orgs
+2009 - 5 students under PSU, PSF umbrella orgs
+2008 - 1 student under PSF umbrella org
+2007 - 5 students under PSU, PSF, STScI umbrella orgs
+
+Google Code-in: 2011
+
+Google Highly Open Participation Contest: 2007
+
 ## Please provide a link to your tasks page. This is one of the most important parts of your application as it lets us see what type of work you plan to have the students work on for Google Code-in. Please be sure to include at least 5 tasks from each of the 5 categories. This is similar to the Google Summer of Code Ideas page.
 
-## What programming languages does your organization use?*
+## What programming languages does your organization use?
+
+The main SymPy library, in addition to the SymPy bot test runner, is written
+entirely in Python. The SymPy Live and SymPy Gamma tools running on the Google
+App Engine are written in JavaScript and Python.
 
 ## What is the main development mailing list for your organization? This question will be shown to students who would like to get more information about applying to your organization for Google Code-in 2012. If your organization uses more than one list, please make sure to include a description of the list so students know which to use.
 
-Our main development list is sympy@googlegroups.com.  You can subscribe at http://groups.google.com/group/sympy.  All of our main communication goes through this list.  If you have any questions, or just want to introduce yourself, the list is the place to go.  We are very friendly and helpful on it, so don't be afraid to post. The list is relatively low-traffic, though that is expected to spike during the Code-In period.
+Our main development list is sympy@googlegroups.com.  You can subscribe at
+http://groups.google.com/group/sympy.  All of our main communication goes
+through this list.  If you have any questions, or just want to introduce
+yourself, the list is the place to go.  We are very friendly and helpful on it,
+so don't be afraid to post. The list is relatively low-traffic, though that is
+expected to spike during the Code-In period.
 
 We also have an IRC channel at irc://irc.freenode.net/sympy.  You may be able
 to find help there.  If no one on the IRC channel can help you, try asking on
