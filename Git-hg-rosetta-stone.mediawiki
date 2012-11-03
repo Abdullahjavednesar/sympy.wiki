@@ -76,7 +76,7 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg paths
 | git remote -v
 |-
-| # editing paths in .hg/hgrc
+| editing paths in .hg/hgrc
 | git remote add name url   # see "git help remote" for more info how to edit paths; alternatively, you can edit them by hand in .git/config too
 |-
 | .hgignore
@@ -147,6 +147,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 |-
 | hg resolve -a -m
 | git add -u
+|-
+| hg glog
+| git log --graph --all --decorate # or: git log --graph --all
 |}
 
 == Setup ==
