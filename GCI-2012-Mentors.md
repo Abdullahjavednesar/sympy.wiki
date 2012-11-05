@@ -30,7 +30,7 @@ Here is a list of some of the mentors for Google Code-In.  The preferred communi
 
 **Email**: krastanov.stefan@gmail.com
 
-**Bio**: Stefan is a MSc physics student at École Normale Supérieure de Lyon. He has some minor contributions to the codebase concerning the physics module and plotting, but he is still new to the project. He will be mentoring mainly the translations to Bulgarian (if any), documentation tasks and maybe translations to French.
+**Bio**: Stefan is a MSc physics student at École Normale Supérieure de Lyon currently on exchange at ETH Zurich. He has contributions to the physics module and plotting. During GSoC 2012 he worked as a student on the differential geometry module. He will be mentoring mainly the plotting related tasks.
 
 # Vladimir Perić
 
