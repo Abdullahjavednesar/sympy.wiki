@@ -87,7 +87,7 @@ Google Highly Open Participation Contest: 2007
 
 ## Please provide a link to your tasks page. This is one of the most important parts of your application as it lets us see what type of work you plan to have the students work on for Google Code-in. Please be sure to include at least 5 tasks from each of the 5 categories. This is similar to the Google Summer of Code Ideas page.
 
-https://docs.google.com/spreadsheet/ccc?key=0Allq_N-5TER9dHhDRVJxSTU4SEZ5X3FRZ1hhM3FIN3c.
+https://docs.google.com/spreadsheet/ccc?key=0Allq_N-5TER9dHhDRVJxSTU4SEZ5X3FRZ1hhM3FIN3c
 
 ## What programming languages does your organization use?
 
@@ -138,7 +138,7 @@ https://github.com/sympy/sympy/wiki/gci-2012-landing.
 
 These people have committed so far:
 
-Admins: Aaron Meurer
+Admins: Aaron Meurer, Ondřej Čertík
 
 Mentors: Aaron Meurer, Sean Vig, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan
 Krastanov, Sergiu Ivanov, Vladimir Perić, Ondřej Čertík, Chris Smith
