@@ -128,7 +128,7 @@ https://github.com/sympy/sympy/wiki/gci-2012-landing.
 
 ## What is the main IRC channel for your organization?
 
-#sympy on freenode.
+\#sympy on freenode.
 
 ## Please tell us about how your organization has prepared for Google Code-in, including what (and how many) mentors and organization administrators have agreed to help, what your schedule and response time will be during the holidays (and otherwise during the contest period) and how you plan to deal with unresponsive mentors.
 
