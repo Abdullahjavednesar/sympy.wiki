@@ -137,7 +137,7 @@ These people have committed so far:
 Admins: Aaron Meurer
 
 Mentors: Aaron Meurer, Sean Vig, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan
-Krastanov, Sergiu Ivanov, Vladimir Perić, Ondřej Čertík
+Krastanov, Sergiu Ivanov, Vladimir Perić, Ondřej Čertík, Chris Smith
 
 It is likely that others will help out too.  For example, we had six Google
 Summer of Code students this year, and only two have committed to helping out
