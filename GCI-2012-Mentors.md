@@ -62,6 +62,16 @@ Here is a list of some of the mentors for Google Code-In.  The preferred communi
 
 **Bio**: Chris is interested in solving and simplifying equations but has been involved with many of SymPy's modules.
 
+# Sean Vig
+
+**GitHub account**: https://github.com/flacjacket
+
+**Email**: sean.v.775@gmail.com
+
+**IRC Nick**: svig
+
+**Bio**: Sean is a physics PhD student at the University of Illinois at Urbana-Champaign. He began working with SymPy as a part of Google Summer of Code 2011, implementing symbolic angular momentum algebra. His primary contributions continues to be in the physics module.
+
 ## Links:
 - [[GCI-2012 Landing]]
 - [CGI-2012 Task list (spreadsheet)](https://docs.google.com/spreadsheet/ccc?key=0Allq_N-5TER9dHhDRVJxSTU4SEZ5X3FRZ1hhM3FIN3c)
