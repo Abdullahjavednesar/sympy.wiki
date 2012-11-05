@@ -208,9 +208,6 @@ source, and to hopefully convince them to stick around after the program.  And
 hopefully, they will also learn some interesting math along the way.
 
 
-## Please provide a link to your task ideas page. This is much like the ideas page for Google Summer of Code but must include at least 5 tasks in all of the 8 categories sorted by difficulty level.*
-
-
 ## Links:
 - [[GCI-2012 Landing]]
 - [[GCI-2012 Mentors]]
