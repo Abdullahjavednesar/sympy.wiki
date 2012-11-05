@@ -44,6 +44,20 @@ Google Open Source blog, usually brings us some new users, and generally brings
 new developers, even if it is just someone who submits a patch every once in a
 while, and we hope Google Code-in will do the same.
 
+Our experience with the program last year was very positive.  It resulted in
+bug fixes and improvements to both the SymPy core code base as well as
+projects like SymPy Live.  Many of these were in areas that would likely not
+have happened without the program, either because they involved things that
+SymPy developers are generally not good with, such as web development, or
+because most SymPy developers would consider them too tedious or
+uninteresting.
+
+Last year, a handful of students did contribute outside the program, and at
+least one student made a significant contribution, extending his work on SymPy
+Live to an extension that runs it on top of our documentation (see
+http://docs.sympy.org/, click "Run code block in SymPy Live" on one of the
+code examples).
+
 Another reason we would like to participate in Google Code-in is it allows us
 to foster current SymPy developers, giving opportunities for mentors to
 collaborate in addition to recruiting new mentors, so the participation in
@@ -53,6 +67,8 @@ opportunity is great to streamline our review/merge process even more and force
 us to think how we can lower the barrier of entry for new contributors.
 
 ## What years has your organization participated in Google Summer of Code? If you have participated in Google Code-in or GHOP please also indicate those years.
+
+GSoC:
 
 - 2012 - 6 students
 - 2011 - 9 students
@@ -66,6 +82,8 @@ Google Code-in: 2011
 Google Highly Open Participation Contest: 2007
 
 ## Please provide a link to your tasks page. This is one of the most important parts of your application as it lets us see what type of work you plan to have the students work on for Google Code-in. Please be sure to include at least 5 tasks from each of the 5 categories. This is similar to the Google Summer of Code Ideas page.
+
+https://docs.google.com/spreadsheet/ccc?key=0Allq_N-5TER9dHhDRVJxSTU4SEZ5X3FRZ1hhM3FIN3c.
 
 ## What programming languages does your organization use?
 
@@ -84,84 +102,106 @@ expected to spike during the Code-In period.
 
 We also have an IRC channel at irc://irc.freenode.net/sympy.  You may be able
 to find help there.  If no one on the IRC channel can help you, try asking on
-the mailing list. Note that IRC is not exactly like real-time chat, so consider
-that it might take a couple of hours to get an answer to your question (as the
-other developers might be busy and just leave their IRC clients on in the
-background). However, once people actually start talking about an issue, it
-allows for very rapid communication and is more practical for small questions
-than the mailing list.
+the mailing list.  Note that IRC is not exactly like real-time chat, so
+consider that it might take a couple of hours to get an answer to your
+question (as the other developers might be busy and just leave their IRC
+clients on in the background).  However, once people actually start talking
+about an issue, it allows for very rapid communication and is more practical
+for small questions than the mailing list.
 
 The main people who will be helping out with Google Code-In are at
 https://github.com/sympy/sympy/wiki/gci-2012-mentors.  Note that it is
 preferable to contact the mailing list than a specific mentor, as a specific
-mentor may not be able to help you with your specific problem, or at that given
-time.
+mentor may not be able to help you with your specific problem, or at that
+given time.
 
 Our issue tracker is at http://code.google.com/p/sympy/issues/list.  All of our
-Google Code-In tasks are issues in the issue tracker, and are clearly marked
-with their Code-In category and difficulty.
+Google Code-In tasks are issues in either issue tracker or the SymPy Bot
+tracker at http://github.com/sympy/sympy-bot/issues, and are clearly marked
+with their Code-In category via labels.
 
 All patches to SymPy should be submitted as a pull request to our GitHub
 organization at https://github.com/sympy/ (except for those where this is not
-relevant, such as improvements to the wiki).  We have an extensive guide on how
-to do this at https://github.com/sympy/sympy/wiki/Development-workflow. (Note
-to Google: we will probably convert this into a more friendly page for the
-Google Code-In students).
+relevant, such as improvements to the wiki).  We have an extensive guide
+targeted directly to Code-In students on how to do this at
+https://github.com/sympy/sympy/wiki/gci-2012-landing.
 
 ## What is the main IRC channel for your organization?
 
+#sympy on freenode.
+
 ## Please tell us about how your organization has prepared for Google Code-in, including what (and how many) mentors and organization administrators have agreed to help, what your schedule and response time will be during the holidays (and otherwise during the contest period) and how you plan to deal with unresponsive mentors.
+
+These people have committed so far:
 
 Admins: Aaron Meurer
 
-Mentors: Sean Vig, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan
-Krastanov, Sergiu Ivanov, Vladimir Peric, Ondřej Čertík
+Mentors: Aaron Meurer, Sean Vig, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan
+Krastanov, Sergiu Ivanov, Vladimir Perić, Ondřej Čertík
 
-These are the people who have committed so far, but it is likely that others
-will help out too.  For example, we had nine Google Summer of Code students,
-and only two have committed to helping out so far (Matthew and Vladimir). Also,
-two or three core developers have not responded yet, but they will no doubt
-help out here and there with reviewing stuff. There was a surge of new
-contributors during the GSoC application period (as each applicant needed to
-submit one patch to SymPy) and it was handled fine.  See the "More
-Stuff/Traffic" section of https://github.com/sympy/sympy/wiki/gsoc-2011-report.
-And now we have an even large community because many of our Google Summer of
-Code students have stuck around.
+It is likely that others will help out too.  For example, we had six Google
+Summer of Code students this year, and only two have committed to helping out
+so far (Matthew and Vladimir). Also, two or three core developers have not
+responded yet, but they will no doubt help out here and there with reviewing
+stuff. There was a surge of new contributors during the GSoC application
+periods for the last two years (as each applicant needed to submit one patch
+to SymPy) and it was handled fine.  See for example the "More Stuff/Traffic"
+section of https://github.com/sympy/sympy/wiki/gsoc-2011-report.  And now we
+have an even large community because many of our Google Summer of Code
+students from the past two years have stuck around.  We were able to handle
+Google Code-In last year just fine, and this year we have more core developers
+again because of Google Summer of Code students who have stayed with the
+community.  We also believe that the new Code-In rules this year will lead to
+fewer students, and those who do participate will be easier to deal with,
+because they will stick with SymPy throughout the program, and so we will not
+have to constantly teach them the basics.
 
-Here is a schedule of some of the core mentors (who have told us when they can
-help): till December 16 (Ondřej +Aaron full, Mateusz might skip a few days here
-and there), after December 16 (Aaron+Mateusz full time, Ondřej might skip a few
-days here and there).  Vladimir can help on US and Catholic religious holidays.
-As our mentors are from all around the world, someone will be around for all
-holidays.
+As our mentors are from all around the world and are of varying religious
+persuasions, someone will be around for all holidays during the program.
 
 Here is a detailed page with photos and short bios:
 https://github.com/sympy/sympy/wiki/GCI-2012-Mentors
-
 
 SymPy doesn't have any mentor specific areas, so all mentors will have access
 to Melange to approve a task, and any trustworthy mentor will have push access
 to SymPy. As such, if some mentor becomes unresponsive, others can step in. So
 far, we never had any problem with disappearing mentors in GSoC. We have also
-participated in GHOP previously, without any problems.
+participated in GHOP previously, without any problems.  Or only issue with GCI
+last year was with translation tasks, because only specific mentors could
+grade those tasks, but because those are gone this year, we do not expect to
+have any issues.
 
 We will require all students to submit patches through GitHub's pull request
 system (except for those for which this is not relevant, such as the tasks to
-improve the wiki). We have been using GitHub's pull request system since it's
+improve the wiki). We have been using GitHub's pull request system since its
 inception last August, and it has greatly increased our productivity with
 respect to reviewing patches and pushing them in.  Because of the high
-efficiency of this system, combined with a test running bot that we have been
-developing to run the unit tests on pull requests, we believe that we can
-handle the increase in pull requests that Google Code-In would produce.  Also,
-all of our core developers would put priority on reviewing Google Code-In pull
-requests.
+efficiency of this system, combined with a Travis CI and test running bot that
+we have been developing to run the unit tests on pull requests, we believe
+that we can handle the increase in pull requests that Google Code-In would
+produce.  Also, all of our core developers would put priority on reviewing
+Google Code-In pull requests.  As mentioned before, we handled this just fine
+last year, and this year we have even more core developers thanks to the 2012
+GSoC students who have stuck around. Also new this year is that we have full
+automated and instant testing on every pull request update thanks to Travis
+CI, so the students will be able to see instantly if their work needs to
+be improved, even before a mentor has a chance to look at it.
 
-We have already created over 130 tasks for Code-In (see the link to the Google
-Docs spreadsheet).  We have used our already existing issue tracker at Google
-Code (http://code.google.com/p/sympy/issues/list), creating labels for the
-various Code-In categories and difficulties. For our tasks, we will direct the
-students to the respective issue in the issue tracker, where there may already
-be some discussion about how to fix the issue.
+We have already created over 100 tasks for Code-In (see the link to the Google
+Docs spreadsheet), and many more exist in our issue tracker and just need to
+be properly tagged and added to that spreadsheet.  We have used our already
+existing issue tracker at Google Code
+(http://code.google.com/p/sympy/issues/list), as well as
+https://github.com/sympy/sympy-bot/issues for SymPy Bot, creating labels for
+the various Code-In categories. For our tasks, we will direct the students to
+the respective issue in the issue tracker, where there may already be some
+discussion about how to fix the issue.  The new rule this year that allows
+mentoring organizations to add new tasks at any time during the program will
+allow us to add new tasks throughout the program based on what we see that can
+be done well by our students, including things that may extend work that they
+have already done.  Our goal is to teach these students about coding and open
+source, and to hopefully convince them to stick around after the program.  And
+hopefully, they will also learn some interesting math along the way.
 
 
 ## Please provide a link to your task ideas page. This is much like the ideas page for Google Summer of Code but must include at least 5 tasks in all of the 8 categories sorted by difficulty level.*
