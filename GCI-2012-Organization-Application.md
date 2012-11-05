@@ -50,7 +50,10 @@ projects like SymPy Live.  Many of these were in areas that would likely not
 have happened without the program, either because they involved things that
 SymPy developers are generally not good with, such as web development, or
 because most SymPy developers would consider them too tedious or
-uninteresting.
+uninteresting.  For example, here is what SymPy Live looked like before GCI
+last year (http://1.sympy-live.appspot.com/) and here is what it looks like
+now (http://live.sympy.org/).  Virtually all of these changes were made by GCI
+students (a couple by students after the program).
 
 Last year, a handful of students did contribute outside the program, and at
 least one student made a significant contribution, extending his work on SymPy
