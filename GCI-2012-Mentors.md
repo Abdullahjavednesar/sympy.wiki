@@ -63,7 +63,7 @@ Here is a list of some of the mentors for Google Code-In.  The preferred communi
 **Bio**: Chris is interested in solving and simplifying equations but has been involved with many of SymPy's modules.
 
 ## Links:
-- [[GCI-2011 Landing]]
-- [CGI-2011 Task list (spreadsheet)](https://docs.google.com/spreadsheet/ccc?key=0AiMKW-ZM-_fedFpSWm51VFBFZkdTRnh3WkhYRndSVXc)
-- [GCI-2011 Task list (wiki)](https://github.com/sympy/sympy/wiki/GCI-2011-Task-list)
-- [[GCI-2011 Organization Application]]
+- [[GCI-2012 Landing]]
+- [CGI-2012 Task list (spreadsheet)](https://docs.google.com/spreadsheet/ccc?key=0Allq_N-5TER9dHhDRVJxSTU4SEZ5X3FRZ1hhM3FIN3c)
+- [GCI-2012 Task list (wiki)](https://github.com/sympy/sympy/wiki/GCI-2012-Task-list)
+- [[GCI-2012 Organization Application]]
