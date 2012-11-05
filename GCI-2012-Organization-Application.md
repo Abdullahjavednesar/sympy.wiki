@@ -59,7 +59,8 @@ Last year, a handful of students did contribute outside the program, and at
 least one student made a significant contribution, extending his work on SymPy
 Live to an extension that runs it on top of our documentation (see
 http://docs.sympy.org/, click "Run code block in SymPy Live" on one of the
-code examples).
+code examples).  He also rewrote SymPy Gamma (http://gamma.sympy.org/), for
+which we plan to include several tasks this year.
 
 Another reason we would like to participate in Google Code-in is it allows us
 to foster current SymPy developers, giving opportunities for mentors to
