@@ -138,7 +138,7 @@ Here is a detailed page with photos and short bios:
 https://github.com/sympy/sympy/wiki/GCI-2012-Mentors
 
 
-SymPy doesn’t have any mentor specific areas, so all mentors will have access
+SymPy doesn't have any mentor specific areas, so all mentors will have access
 to Melange to approve a task, and any trustworthy mentor will have push access
 to SymPy. As such, if some mentor becomes unresponsive, others can step in. So
 far, we never had any problem with disappearing mentors in GSoC. We have also
@@ -173,3 +173,10 @@ be some discussion about how to fix the issue.
   (spreadsheet)
 - [GCI-2012 Task list
   (wiki)](https://github.com/sympy/sympy/wiki/GCI-2012-Task-list)
+
+<!--  LocalWords:  GCI CAS matplotlib gmpy Numpy GSoC GHOP PSU PSF orgs STScI
+ -->
+<!--  LocalWords:  IRC Vig Rocklin Bharath Vishesh Kumar Krastanov Sergiu
+ -->
+<!--  LocalWords:  Ivanov Peric GitHub's
+ -->
