@@ -111,9 +111,10 @@ Google Code-In students).
 
 ## Please tell us about how your organization has prepared for Google Code-in, including what (and how many) mentors and organization administrators have agreed to help, what your schedule and response time will be during the holidays (and otherwise during the contest period) and how you plan to deal with unresponsive mentors.
 
-Admins: Aaron
+Admins: Aaron Meurer
 
-Mentors: Sean, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan Krastanov
+Mentors: Sean Vig, Matthew Rocklin, Bharath M R, Vishesh Kumar, Stefan
+Krastanov, Sergiu Ivanov, Vladimir Peric, Ondřej Čertík
 
 These are the people who have committed so far, but it is likely that others
 will help out too.  For example, we had nine Google Summer of Code students,
