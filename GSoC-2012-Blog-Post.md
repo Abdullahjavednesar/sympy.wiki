@@ -8,14 +8,15 @@ We required that the students write weekly blog posts during the course of their
 
 In the following paragraphs we will list the GSoC-2012 students in no particular order, linking their names to their blogs and referencing their final reports, as well providing a short overview of their contribution.  The applications submitted by these students can be found on [SymPy wiki](https://github.com/sympy/sympy/wiki).
 
-[Aleksandar Makelov](http://amakelov.wordpress.com/) - [Computational Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Computational-Group-Theory)
+[Aleksandar Makelov](http://amakelov.wordpress.com/) - [Computational Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Computational-Group-Theory), mentored by David Joyner.
 
-[Bharath M R](http://www.catchmrbharath.in/) - [Implicit Plotting](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Bharath-M-R:-Implicit-plotting.)
+[Bharath M R](http://www.catchmrbharath.in/) - [Implicit Plotting](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Bharath-M-R:-Implicit-plotting.), mentored by Aaron Meurer.
 
-[Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics) (**COULD NOT FIND REPORT**)
+[Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics), mentored by Gilbert Gede.
+(**COULD NOT FIND REPORT**)
 
-[Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module)
+[Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module), mentored by Brian Granger and Sean Vig.
 
-[Sergiu Ivanov](http://scolobb.wordpress.com/) - [Category Theory Module](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Sergiu-Ivanov:-Category-Theory-Module)
+[Sergiu Ivanov](http://scolobb.wordpress.com/) - [Category Theory Module](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Sergiu-Ivanov:-Category-Theory-Module), mentored by Tom Bachmann.
 
-[Stefan Krastanov](http://blog.krastanov.org/) - [Functional Differential Geometry](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Functional-Differential-Geometry-%28Vector-Analysis%29)
+[Stefan Krastanov](http://blog.krastanov.org/) - [Functional Differential Geometry](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Functional-Differential-Geometry-%28Vector-Analysis%29), mentored by Matthew Rocklin.
