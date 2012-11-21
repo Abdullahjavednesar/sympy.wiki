@@ -31,7 +31,7 @@ within the scope of our project.
 
 Even if you want to do an idea listed here, you should still contact us on our
 mailing list and discuss it with us.  Also take a look at our
-[[application template|gsoc-2012-application-template]].
+[[application template|gsoc-2013-application-template]].
 
 The ideas are in no particular order.  Checkout the current source or ask on
 the mailing list to see where things presently stand.
