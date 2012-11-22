@@ -66,7 +66,13 @@ I had a hell of a time getting the qtconsole for the new [IPython 0.11](http://i
 
     To build pyzmq, do `sudo python setup.py install --zmq="/usr/local"`.  
 
-9. If you did this all right, you should now be able to use the qtconsole.  Try
+9. Now you need Pygments. Otherwise you will get "ImportError: No module named pygments.lexers" when invoking "ipython qtconsole". This can be done simply by pip:
+
+    ```bash
+    $ pip install pygments
+    ```
+
+10. If you did this all right, you should now be able to use the qtconsole.  Try
 
     ```bash
     $ ipython qtconsole
