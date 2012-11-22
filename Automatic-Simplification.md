@@ -50,6 +50,9 @@ However this approach has a clear and obvious disadvantage. Many 'simple' change
 most users probably want and which some algorithms might even need to work correctly) have
 to be done manually. Who really wants `sin(0)` to stay so and not be changed to `0`?
 
+* We shouldn't let the interface dictate the implementation. An end-user will never want to 
+see `sin(0)`, but a tool writer might need it. `sin(x)` should return something like `Apply(SinFunction, x)`. That way, `sin(0)` can return `0` and those who need it can use `Apply(SinFunction, 0)` (which should obviously not auto-evaluate in any way). --Ronan
+
 **Canonicalization**
 
 Canonicalization can be understood as a kind of transformation for objects 
