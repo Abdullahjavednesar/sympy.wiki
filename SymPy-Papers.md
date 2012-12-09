@@ -1,6 +1,6 @@
 Here is an incomplete list of papers and presentations that mention SymPy.  If you know of one that is not here, please add it.  See also [Google Scholar](http://scholar.google.com/scholar?q=sympy&hl=en&btnG=Search&as_sdt=1%2C32&as_sdtp=on).  There is a relevant [issue](http://code.google.com/p/sympy/issues/detail?id=2800) in the issue tracker.  There are some TODOs for this page there.
 
-**Papers which use SymPy:**
+**Papers using SymPy:**
 - 2012, [Symbolic Statistics with SymPy](http://www.computer.org/portal/web/csdl/doi/10.1109/MCSE.2012.56) - Matthew Rocklin, Andy Terrel
 - 2011, [Symbolic Quantum Circuit Simplication in SymPy](http://digitalcommons.calpoly.edu/physsp/39/) - Matthew Curry
 - 2011, [Quantum Mechanics, Quantum Computation, and the Density Operator in SymPy](http://digitalcommons.calpoly.edu/physsp/38/) - Addison Cugini
@@ -10,7 +10,7 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 - 2010, [General Symbolic Quantum Mechanics for SymPy](http://meetings.aps.org/Meeting/CAL10/Event/135895) - Matt Curry, Addison Cugini, and Brian Granger
 - 2010, [Design and Implementation Issues of a Computer Algebra System in an Interpreted, Dynamically Typed Programming Language](http://mattpap.github.com/masters-thesis/html/index.html) - Mateusz Paprocki
 
-**Papers which mention SymPy:**
+**Papers mentioning SymPy:**
 
 - 2011, [Python for Scientists and Engineers](http://www.computer.org/csdl/mags/cs/2011/02/mcs2011020009.html) - K. Millman and Michael Aivazis
 - 2011, [Symbolic and Numerical Calculus Using Sage](http://sage.math.washington.edu/tmp/stein-cise-comments-may22.pdf#page=29) - Ondřej Certík, Fredrik Johansson, William Stein and Burcin Erocal
@@ -21,7 +21,11 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 - 2009, [Multiprocess System for Virtual Instruments in Python](http://conference.scipy.org/proceedings/SciPy2009/paper_12/full_text.pdf) - Brian D'Urso
 - 2008, [Can We Create an Open-Source CAS?](http://wstein.org/talks/2008-issac/abstract/ist08-stein.pdf) - Willian Stein
 
-**Below is a list of presentations about SymPy that were given at conferences:**
+**Software using SymPy**
+
+- [Continuity](http://continuity.ucsd.edu/Continuity), "a problem-solving environment for multi-scale modeling in bioengineering and physiology".
+
+**Presentations about SymPy**
 
 - 8/27/2011 - Mateusz Paprocki - Given at EuroSciPy 2011 Conference, Paris, France - ["Review of Python-based Symbolic Mathematics Systems and Libraries"](http://sympy.googlecode.com/svn/materials/presentations/euroscipy2011.pdf)
 - 7/12/2011 - Mateusz Paprocki, Aaron Meurer - Given at SciPy 2011 Conference, Austin, TX, USA - [Tutorial](http://mattpap.github.com/scipy-2011-tutorial/html/index.html)
