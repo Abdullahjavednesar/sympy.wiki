@@ -19,4 +19,6 @@ In the following paragraphs we will list the GSoC-2012 students in no particular
 
 [Sergiu Ivanov](http://scolobb.wordpress.com/) - [Category Theory Module](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Sergiu-Ivanov:-Category-Theory-Module), mentored by Tom Bachmann.
 
+Sergiu has laid the basis for a category theory module in SymPy.  In the summer he mainly focused on automated plotting of commutative diagrams and producing LaTeX compatible [Xy-pic](https://www.tug.org/applications/Xy-pic/) output.  Towards the end of the Summer of Code, Sergiu started working on automatic derivation of the property of a diagram to be commutative, basing on the knowledge that certain other diagrams are commutative.  However, due to the restricted timeframe of GSoC, this effort has not yet resulted in functional code.  Sergiu will continue the work on the automatic derivation of commutativity in his spare time.
+
 [Stefan Krastanov](http://blog.krastanov.org/) - [Functional Differential Geometry](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Functional-Differential-Geometry-%28Vector-Analysis%29), mentored by Matthew Rocklin.
