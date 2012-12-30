@@ -10,6 +10,8 @@ In the following paragraphs we will list the GSoC-2012 students in no particular
 
 [Aleksandar Makelov](http://amakelov.wordpress.com/) - [Computational Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Computational-Group-Theory), mentored by David Joyner.
 
+Aleksandar greatly improved the group-theory-related facilities of SymPy, including the tools to deal with permutation groups.  Besides contributing the code for calculating the basic characteristics of a group and its elements, like orbits or stabilizers, he added a special version of the Schreier-Sims algorithm, which is the standard algorithm for finding the strong generating set of a permutation group.  Aleksandar also contributed a function to find the subgroup of all elements satisfying a certain property.  This function allows finding centralizers, normalizers, coset representatives, etc., and is thus a very powerful instrument in analysing the structure of groups.  
+
 [Bharath M R](http://www.catchmrbharath.in/) - [Implicit Plotting](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Bharath-M-R:-Implicit-plotting.), mentored by Aaron Meurer.
 
 [Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics), mentored by Gilbert Gede.
