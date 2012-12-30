@@ -17,7 +17,9 @@ Aleksandar greatly improved the group-theory-related facilities of SymPy, includ
 Bharath implemented the implicit plotting module which allows plotting implicitly defined functions.  This feature is extremely useful for graphical analysis of equations and having it implemented pushes SymPy forward greatly.  Moreover, support for boolean combinations of functions is provided, which is a very convenient addition.  The implicit plotting module is based on interval arithmetic, which was contributed by Bharath as well, at the beginning of the Summer of Code period.  Bharath also worked on improving the existing plotting functionality and implemented adaptive sampling, which makes graphical representations of functions much more precise by dynamically choosing the sampling rate, basing on the behaviour of the function.
 
 [Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics), mentored by Gilbert Gede.
-(**COULD NOT FIND REPORT**)
+(**COULD NOT FIND REPORT**) (**CHECK THIS**)
+
+Angadh greatly pushed forward the part of SymPy codebase which deals with dynamics.  He started by defining a way to represent systems of solid bodies and particle systems in SymPy and then added the tools for determining the total linear and angular momenta of a system or of certain parts thereof.  Angadh also added the possibility to compute the kinetic and potential energies of the system, or of a part of it, as a function of time, thus providing a powerful instrument of analysis of such systems.  Towards the end of the Summer of Code period, Angadh implemented Lagrange's method, which is a standard method of analysis in Lagrangian mechanics.  The implementation of this method offers yet another useful set of capabilities to dynamicists using SymPy.
 
 [Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module), mentored by Brian Granger and Sean Vig.
 
