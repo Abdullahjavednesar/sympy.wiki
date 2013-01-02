@@ -1,6 +1,16 @@
 GSoC 2012 Report
 ================
 
+This is our SymPy GSoC 2012 report. This was our second year as an official mentoring organization for the program. In previous years, students worked for SymPy under the umbrella of other organizations. See http://www.google-melange.com/ for more information about Google Summer of Code.
+
+This year we accepted six students, listed below. All six students were successful in the program.
+
+The application is a draft of the application for each student that they posted on the wiki. It may or may not be exactly the same as the final application that was submitted.
+
+The students updated their blogs weekly throughout the summer with their progress, and may continue to write posts beyond the program.
+
+Each student has written a detailed report on his project, which is linked to under the Report column in the table below.
+
 Accepted Students
 -----------------
 
@@ -46,13 +56,13 @@ Accepted Students
      - Sergiu Ivanov
      - `scolobb <https://github.com/scolobb>`_
      - Tom Bachmann
-     - 
+     - [[GSoC 2012 Application Sergiu Ivanov: Category Theory Module]]
      - http://scolobb.wordpress.com/
-     - 
+     - [[GSoC 2012 Report Sergiu Ivanov: Category Theory Module]]
    * - Vector Analysis
      - Stefan Krastanov
      - `Krastanov <https://github.com/Krastanov>`_
      - Matthew Rocklin
-     - 
+     - [[GSoC 2012 Application: Stefan Krastanov: Vector Analysis]]
      - http://krastanov.wordpress.com/
-     - 
+     - [[GSoC 2012 report: Functional Differential Geometry (Vector Analysis)]]
