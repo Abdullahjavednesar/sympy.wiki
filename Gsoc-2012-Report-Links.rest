@@ -63,6 +63,6 @@ Accepted Students
      - Stefan Krastanov
      - `Krastanov <https://github.com/Krastanov>`_
      - Matthew Rocklin
-     - [GSoC 2012 Application: Stefan Krastanov: Vector Analysis](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Stefan-Krastanov:-Vector-Analysis)
+     - [[GSoC 2012 Application Stefan Krastanov: Vector Analysis]]
      - http://krastanov.wordpress.com/
      - [[GSoC 2012 report: Functional Differential Geometry (Vector Analysis)]]
