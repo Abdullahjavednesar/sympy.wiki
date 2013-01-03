@@ -1,29 +1,61 @@
-SymPy is a computer algebra system (CAS) written in pure Python. The core allows basic manipulation of expressions (like differentiation or expansion) and it contains many modules for common tasks (limits, integrals, differential equations, series, matrices, quantum physics, geometry, plotting, and code generation).
+SymPy is a computer algebra system (CAS) written in pure Python. The core
+allows basic manipulation of expressions, like differentiation or
+simplification, and it contains many modules for common mathematical tasks,
+such as limits, integrals, differential equations, series, matrices, quantum
+physics, geometry, plotting, and code generation.
 
-SymPy has participated in the Google Summer of Code program in previous years under the umbrellas of Python Software Foundation, Portland State University, and the Space Telescope Science Institute, where we were very successful. In fact, several of our core developers, including four of the mentors from this year, started working with SymPy as Google Summer of Code students. We participated in Google Summer of Code 2011 as a standalone organization for the first time. We had excellent contributions and yet more people joined the community. The 2011 report is [here](http://google-opensource.blogspot.fr/2011/12/students-add-to-sympy.html). We were accepted to Google Summer of Code 2012 as a standalone organization again and we would like to share this year's experience in this blog post.
+SymPy has participated in the Google Summer of Code program in previous years under the umbrellas of Python Software Foundation, Portland State University, and the Space Telescope Science Institute, where we were very successful. In fact, several of our core developers, including five of the mentors from this year, started working with SymPy as Google Summer of Code students. We participated in Google Summer of Code 2011 as a standalone organization for the first time. We had excellent contributions as yet more people joined the community. The 2011 report is [here](http://google-opensource.blogspot.fr/2011/12/students-add-to-sympy.html). We were accepted to Google Summer of Code 2012 as a standalone organization again, and we would like to share this year's experience in this blog post.
 
-As part of the application process we required each student to submit a patch (as a GitHub pull request) that had to be reviewed and accepted. This allowed us to see that each applicant knew how to use git as well as communicate effectively during the review process.This also encouraged only serious applicants to apply. We had over 10 (**CHECK THIS**) mentors available and we ended up with 6 students, all of whom were successful at final evaluations.
+As part of the application process we required each student to submit a patch
+(as a GitHub pull request) that had to be reviewed and accepted. This allowed
+us to see that each applicant knew how to use Python as well as communicate
+effectively during the review process. This also encouraged only serious
+applicants to apply. We had over 15 mentors available and we ended up with 6
+students, all of whom were successful at final evaluations.
 
-We required that the students write weekly blog posts during the course of their development activity, reporting their progress and presenting their further plans. Besides helping the mentors to assess the status of their students, weekly blog reports also set weak intermediate milestones that facilitated more detailed planning.  The blog posts were also required to not be overloaded with technical details, which made them suitable to use as an informal documentation of the submitted work.  All blogs were synchronized at planet.sympy.org.
+We required that the students write weekly blog posts during the course of
+their development activity, reporting their progress and presenting their
+further plans. Besides helping the mentors to assess the status of their
+students, weekly blog reports also set weak intermediate milestones that
+facilitated more detailed planning. All blogs were synchronized at
+[Planet SymPy](http://planet.sympy.org/).
 
-In the following paragraphs we will list the GSoC-2012 students in no particular order, linking their names to their blogs and referencing their final reports, as well providing a short overview of their contribution.  The applications submitted by these students can be found on [SymPy wiki](https://github.com/sympy/sympy/wiki).
+The [2012 GSoC students](https://code.google.com/p/sympy/downloads/list) for SymPy were
 
 [Aleksandar Makelov](http://amakelov.wordpress.com/) - [Computational Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2012-report:-Computational-Group-Theory), mentored by David Joyner.
 
-Aleksandar greatly improved the group-theory-related facilities of SymPy, including the tools to deal with permutation groups.  Besides contributing the code for calculating the basic characteristics of a group and its elements, like orbits or stabilizers, he added a special version of the Schreier-Sims algorithm, which is the standard algorithm for finding the strong generating set of a permutation group.  Aleksandar also contributed a function to find the subgroup of all elements satisfying a certain property.  This function allows finding centralizers, normalizers, coset representatives, etc., and is thus a very powerful instrument in analysing the structure of groups.  
+Aleksandar improved the group-theory-related facilities of SymPy, including the tools to deal with permutation groups.  Besides contributing the code for calculating the basic characteristics of a group and its elements, like orbits or stabilizers, he added a special version of the Schreier-Sims algorithm, which is the standard algorithm for finding the strong generating set of a permutation group.  Aleksandar also contributed a function to find the subgroup of all elements satisfying a certain property.  This function allows finding centralizers, normalizers, coset representatives, etc., and is thus a very powerful instrument in analysing the structure of groups.
 
 [Bharath M R](http://www.catchmrbharath.in/) - [Implicit Plotting](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Bharath-M-R:-Implicit-plotting.), mentored by Aaron Meurer.
 
-Bharath implemented the implicit plotting module which allows plotting implicitly defined functions.  This feature is extremely useful for graphical analysis of equations and having it implemented pushes SymPy forward greatly.  Moreover, support for boolean combinations of functions is provided, which is a very convenient addition.  The implicit plotting module is based on interval arithmetic, which was contributed by Bharath as well, at the beginning of the Summer of Code period.  Bharath also worked on improving the existing plotting functionality and implemented adaptive sampling, which makes graphical representations of functions much more precise by dynamically choosing the sampling rate, basing on the behaviour of the function.
+Bharath implemented the implicit plotting module which allows plotting
+implicitly defined functions.  This feature is extremely useful for graphical
+analysis of equations and having it implemented pushes SymPy forward greatly.
+The library supports boolean combinations of functions, as well as
+inequalities (e.g., `plot_implicit(And(x**2 < y, x < cos(y)))`).  The implicit
+plotting module is based on a paper by
+[Jeff Tupper](http://www.dgp.toronto.edu/papers/jtupper_SIGGRAPH2001.pdf) that
+uses interval arithmetic, which was also contributed by Bharath at the
+beginning of the Summer of Code period.  Bharath also worked on improving
+other areas of the plotting module, such as helping build a new API.
 
 [Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics), mentored by Gilbert Gede.
 (**COULD NOT FIND REPORT**) (**CHECK THIS**)
 
-Angadh greatly pushed forward the part of SymPy codebase which deals with dynamics.  He started by defining a way to represent systems of solid bodies and particle systems in SymPy and then added the tools for determining the total linear and angular momenta of a system or of certain parts thereof.  Angadh also added the possibility to compute the kinetic and potential energies of the system, or of a part of it, as a function of time, thus providing a powerful instrument of analysis of such systems.  Towards the end of the Summer of Code period, Angadh implemented Lagrange's method, which is a standard method of analysis in Lagrangian mechanics.  The implementation of this method offers yet another useful set of capabilities to dynamicists using SymPy.
+Angadh worked on the dynamics.  He started by defining a way to represent
+systems of solid bodies and particle systems in SymPy and then added the tools
+for determining the total linear and angular momenta of a system or of certain
+parts thereof.  Angadh also added the possibility to compute the kinetic and
+potential energies of the system, or of a part of it, as a function of time,
+thus providing a powerful instrument of analysis of such systems.  Towards the
+end of the Summer of Code period, Angadh implemented Lagrange's method, which
+is a standard method of analysis in Lagrangian mechanics.  The implementation
+of this method offers yet another useful set of capabilities to dynamicists
+using SymPy.
 
 [Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module), mentored by Brian Granger and Sean Vig.
 
-Guru worked on adding support for density matrices to the quantum-mechanics-related SymPy modules.  Density matrices, also referred to as density operators, are a powerful analysis tool which is particularly useful in quantum computing.  Guru also implemented several operations on density matrices, like trace and partial trace, computing entropy, fidelity, etc.  These additions give SymPy the power to better serve researchers working with quantum mechanics, and, in particular, those who explore the domains of quantum computer science.  During the Summer of Code, Guru also provided examples of using the code he contributed in the form of IPython Notebooks, which essentially represent an intuitive mix of rich text and Python code.
+Guru worked on adding support for density matrices to the quantum-mechanics-related SymPy modules.  Density matrices, also referred to as density operators, are a powerful analysis tool which is particularly useful in quantum computing.  Guru also implemented several operations on density matrices, like trace and partial trace, computing entropy, fidelity, etc.  These additions give SymPy the power to better serve researchers working with quantum mechanics, and, in particular, those who explore the domains of quantum computer science.  During the Summer of Code, Guru also provided examples of using the code he contributed in the form of IPython Notebooks.
 
 [Sergiu Ivanov](http://scolobb.wordpress.com/) - [Category Theory Module](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Sergiu-Ivanov:-Category-Theory-Module), mentored by Tom Bachmann.
 
@@ -33,6 +65,9 @@ Sergiu laid the basis for a category theory module in SymPy.  In the summer he m
 
 Stefan added the differential geometry module which boosts the ease with which the researchers exploring this domain can apply SymPy in their work.  Stefan started by implementing the classes necessary to represent coordinate systems and fields, as well as some basic tools for dealing with integral curves.  He then worked on adding tensors, tensor fields, tensor products, wedge products, curvature tensors, etc. to SymPy.  Stefan also provided a detailed explanation of how the new module can be used to derive one of the simplest solutions to the Einstein equation in free space (the Schwarzschild solution).  During the Summer of Code period Stefan has also contributed significant improvements to the ODE module of SymPy, which include Jordan forms of matrices and generalized eigenvectors.
 
-The full report can be found [here](https://github.com/sympy/sympy/wiki/Gsoc-2012-Report-Links), with links to the page each student wrote about their experience during the summer, as well as to their blogs and applications.
-
-In previous years, there was usually one student from each summer who became a regular contributor and also a mentor for the next year. This is one of the central reasons why Google Summer of Code is always a rewarding experience for the whole SymPy community.
+The code for all these projects is included in the latest release of SymPy,
+[0.7.2](https://code.google.com/p/sympy/downloads/list), which was released at
+the end of the summer.  We'd like to thank all the students and mentors this
+year for their excellent work, and we'd especially like to thank Google for
+once again for this program, without which none of this great work would
+exist.
