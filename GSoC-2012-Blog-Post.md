@@ -71,3 +71,5 @@ the end of the summer.  We'd like to thank all the students and mentors this
 year for their excellent work, and we'd especially like to thank Google for
 once again for this program, without which none of this great work would
 exist.
+
+Aaron Meurer and the SymPy Community
