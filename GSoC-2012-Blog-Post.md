@@ -55,7 +55,16 @@ using SymPy.
 
 [Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module), mentored by Brian Granger and Sean Vig.
 
-Guru worked on adding support for density matrices to the quantum-mechanics-related SymPy modules.  Density matrices, also referred to as density operators, are a powerful analysis tool which is particularly useful in quantum computing.  Guru also implemented several operations on density matrices, like trace and partial trace, computing entropy, fidelity, etc.  These additions give SymPy the power to better serve researchers working with quantum mechanics, and, in particular, those who explore the domains of quantum computer science.  During the Summer of Code, Guru also provided examples of using the code he contributed in the form of IPython Notebooks.
+Guru worked on adding support for density matrices to the SymPy quantum
+mechanics module.  Density matrices, also referred to as density operators,
+provide powerful analysis tools which are particularly useful in quantum
+computing.  Guru also implemented several operations to leverage the power of
+density matrices, like trace and partial trace, computing entropy, fidelity,
+etc.  These additions complement the powerful quantum computation algorithms in
+SymPy.  The new operators and methods implemented by Guru provide new symbolic
+tools for researchers studying quantum computing.  During the Summer of Code,
+Guru also provided examples of using the code he contributed in the form of
+IPython Notebooks.
 
 [Sergiu Ivanov](http://scolobb.wordpress.com/) - [Category Theory Module](https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Sergiu-Ivanov:-Category-Theory-Module), mentored by Tom Bachmann.
 
