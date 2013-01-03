@@ -40,18 +40,9 @@ beginning of the Summer of Code period.  Bharath also worked on improving
 other areas of the plotting module, such as helping build a new API.
 
 [Angadh Nanjangud](http://angadhsympy.wordpress.com/) - [Enhancements to sympy.physics.mechanics](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud%3A-sympy.physics.mechanics), mentored by Gilbert Gede.
-(**COULD NOT FIND REPORT**) (**CHECK THIS**)
 
-Angadh worked on the dynamics.  He started by defining a way to represent
-systems of solid bodies and particle systems in SymPy and then added the tools
-for determining the total linear and angular momenta of a system or of certain
-parts thereof.  Angadh also added the possibility to compute the kinetic and
-potential energies of the system, or of a part of it, as a function of time,
-thus providing a powerful instrument of analysis of such systems.  Towards the
-end of the Summer of Code period, Angadh implemented Lagrange's method, which
-is a standard method of analysis in Lagrangian mechanics.  The implementation
-of this method offers yet another useful set of capabilities to dynamicists
-using SymPy.
+Angadh worked on the extending the work on `physics.mechanics`. The main goal of his project was to add another method (Lagrange's method) of deriving the equations of motion of mechanical systems idealized by rigid bodies and/or particles. To do so, Angadh added the functionality to compute the kinetic energy and
+specify the potential energy of a system(s), or of a part of it. Then he added the functionality to develop the Lagrangian of said system(s). He then proceeded to add other functionality, also relevant to `KanesMethod` in `physics.mechanics`, and then wrote a class to compute equations of motion employing Lagrange's Equations. The class, `LagrangesMethod`, can be used to derive the symbolic equations of motion of both holonomic and non-holonomic systems. Apart from this, he also created helper functions to determine the different momenta of a system comprised of rigid bodies and/or particles. This lays the foundations for possibly implementing the Newton-Euler approach to derive the equations of motion of mechanical systems. The work done by Angadh over the summer offers yet another useful set of capabilities to dynamicists using SymPy.
 
 [Guru Devanla](http://rhoforsympy.wordpress.com/) - [Density Operators, Trace and Partial Trace for Quantum Module](https://github.com/sympy/sympy/wiki/GSoC-2012-report-:-Density-Operators,-Trace-and-Partial-trace-for-quantum-module), mentored by Brian Granger and Sean Vig.
 
