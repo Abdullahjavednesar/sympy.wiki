@@ -95,7 +95,7 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | git fetch
 |-
 | hg pull -u
-| git pull --rebase  # or: git fetch ; git rebase origin
+| git pull
 |-
 | hg addremove
 | XXX | git add -A (or: git add .; git ls-files --deleted | xargs git rm)
