@@ -32,6 +32,8 @@ I had a hell of a time getting the qtconsole for the new [IPython 0.11](http://i
 
 6. Now, install pyqt by running `brew install pyqt`.  Make sure you extend your `PATH` as it tells you, or else Python won't be able to find it.
 
+Yfreund@ucsd.edu: I am stuck at this stage. I did not see where brew told me how to extend the path and, indeed, it seems like python is not funding qtconsole. Can you tell me how to get the required change to the PATH now that pyqt is already installed?
+
     Test that you have done this right so far by running
 
     ```bash
