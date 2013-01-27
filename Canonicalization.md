@@ -81,6 +81,8 @@ just use it exclusively here.
 
 - **Units** and **quantities**:
 
+- **Differential Operators**: Using multiplicative notation. For example, `p = DerivativeOperator(x)`, `p*sin(x) => cos(x)`.
+
 ### Problems
 
 - Commutativity means that we have to consider how an object combines with
