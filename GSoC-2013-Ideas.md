@@ -694,3 +694,4 @@ If you are willing to mentor, please add yourself here.  In parentheses, put
 your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
+* Stefan Krastanov (Krastanov) - was a student in GSoC 2012
