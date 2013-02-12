@@ -42,16 +42,9 @@ The second section contains more detailed projects that can be done.
   * Rewrite the Matrices module to be more like the polys module, i.e., allow
     Matrix to use the polys ground types, and separate the internal data
     (sparse vs. dense) from the Matrix interface.  The goal is to make the
-    matrices in SymPy much faster and more modular than they are now. _Note:
-    this project has been partially completed by a past GSoC student_
-  * Implement a sparse matrix representation for Matrix, so we can efficiently
-    manipulate large sparse matrices.** This is also related to the previous
-    bullet point. _Note: this project has been partially completed by a past
-    GSoC student_
-  * There are some wacky grand ideas about the linear algebra module
-    [[here|Linear-Algebra-Vision]]
-* improve the integration algorithm, so that SymPy can integrate anything that
-  can be integrated.
+    matrices in SymPy much faster and more modular than they are now. 
+  * Refactor the matrices module to have a cleaner orthogonal organization
+* improve the integration algorithm
   * integration of functions on domains of maximum extent, etc.
   * Interesting idea: "SYMBOLIC COMPUTATION OF INTEGRALS BY RECURRENCE" by
     MICHAEL P. BARNETT
@@ -209,14 +202,11 @@ The second section contains more detailed projects that can be done.
   PDE module should be structured similarly to the ODE module (see the source
   code of sympy/solvers/ode.py).
 
-* increase image processing of PIL+SymPy functionality to match that of octave
-  or matlab _Is this within the scope of our project? -Aaron_
-
-* improve SymPy's interoperatibility with other CAS software
-  * implement general code parsing (Mathematica, Maxima, Axiom etc.) using
+* Parsing
+  * improve SymPy's interoperatibility with other CAS software (Mathematica, Maxima, Axiom etc.) using
     e.g. pyparsing
-  * implement Python + SymPy (structure + semantics) translation to your
-    favorite CAS (other than SymPy :)
+  * parse C/Fortran/Java code to enable the search for mathematical optimizations
+
 * **Symbolic quantum mechanics in SymPy.** See below for details on projects
     related to this.
 
