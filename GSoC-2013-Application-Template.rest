@@ -5,10 +5,9 @@ Things to do
 ------------
 
 * Join the `SymPy mailing list
-  <https://groups.google.com/forum/?fromgroups#!forum/sympy>`_ and introduce
-  yourself.  Not only do we get to know you, but you can use the mailing list
-  to get feedback on project ideas and get help as you start working with the
-  codebase.
+  <https://groups.google.com/group/sympy>`_ and introduce yourself.  Not only
+  do we get to know you, but you can use the mailing list to get feedback on
+  project ideas and get help as you start working with the codebase.
 
 * Write and submit a proposal to the Google Summer of Code  website
   (http://www.google-melange.com). If you want to, you can draft your project
@@ -19,6 +18,13 @@ Things to do
   to pages containing old applications can be found on the wiki main page.
 
 * You will need to create an account on GitHub and send a patch.  See below.
+
+* If you need help with anything, ask on the `sympy list
+  <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
+  Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
+  know git for example. We'll teach you everything that is needed, the only
+  required thing from you is enthusiasm and willingness to learn new things)
+
 
 Writing your proposal
 ---------------------
@@ -143,7 +149,7 @@ patch and get it pushed into our current master. To do this:
   [[Development-workflow]] will walk you through setting up git and lays out
   our preferred way of development.
 
-* Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy)
+* Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy).
 
 * Find something in SymPy that doesn't work or needs improvement and send us a
   git patch fixing it (if you need inspiration, feel free to fix any issue
@@ -155,25 +161,21 @@ patch and get it pushed into our current master. To do this:
   and find something that needs fixing or that could be implemented, and do
   it.
 
-* If your project will use a language other than Python (e.g., JavaScript),
-  you should submit patches that use that language as well, so that we know
-  that you know you are proficient in that language.
+* Your patch must be code-related, not documentation. If your project will use
+  a language other than Python (e.g., JavaScript), you should submit patches
+  that use that language as well, so that we know that you know you are
+  proficient in that language.
 
 * Report success on the SymPy list
 
 * Publish your patch for peer review by creating a pull request on GitHub.
   You must submit a patch that is successfully reviewed and pushed in to be
-  accepted. We do not consider applications without patches. This shows us
-  that you know Python and that you are able to interact with the
-  community. Furthermore, your patch must go through a GitHub pull request (as
-  opposed to a patch file on an issue, for example), as this is the easiest
-  way for us to review your code.
-
-* If you need help with anything, ask on the `sympy list
-  <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
-  Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
-  know git for example. We'll teach you everything that is needed, the only
-  required thing from you is enthusiasm and willingness to learn new things)
+  accepted. We do not consider applications without patches. This shows us that
+  you know Python and that you are able to interact with the community.
+  Furthermore, your patch must go through a GitHub pull request (as opposed to
+  a patch file on an issue, for example), as this is not only the easiest way
+  for us to review your code, but is also what we expect from a student working
+  on a GSoC project.
 
 * **In your application, please provide a brief summary of your contributions to
   SymPy so far, including unmerged work. At at least one link to a merged pull
