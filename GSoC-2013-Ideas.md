@@ -361,12 +361,11 @@ Also take a look at the Permutation class already implemented in SymPy.
 ### Assumptions
 
 The project is to completely remove our old assumptions system, replacing it
-with the new one.  Once you complete this, you will try to improve the
-assumptions system however you can, for example, by adding new handlers and
-rules, or by extending the places the use the system (for example, solve()).
+with the new one.  See the issues blocking https://code.google.com/p/sympy/issues/detail?id=3631
 
-Note, you absolutely MUST discuss this one with us, as we need to agree on
-your plans.  Some things were already discussed at [[Assumptions]].
+If you complete these, you will try to improve the assumptions system however you can, for example, by adding new handlers and rules, or by extending sympy functionality that uses the system (for example, solve()).
+
+This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance. 
 
 ### Risch algorithm for symbolic integration
 
