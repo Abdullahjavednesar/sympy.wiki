@@ -49,8 +49,8 @@ shouldn't worry about it too much.
 
 You should include the following information in your proposal:
 
-About You
-^^^^^^^^^
+You the person
+^^^^^^^^^^^^^^
 
 Please put this information at the top of your proposal.
 
@@ -64,39 +64,44 @@ Please put this information at the top of your proposal.
   username, etc.)?  This information will help us associate all of your
   various usernames with you.
 
-Your Coding Skills
+You the programmer 
 ^^^^^^^^^^^^^^^^^^
 
-In your project proposal let us know
+In your project proposal let us know about your programming experience.  Don't
+worry if you don't know SymPy or git.  Many of our students start fresh.
+We will teach you what you need to know.  
 
-* What platform do you use to code?
+* What platform do you use to code?  What editor do you prefer and why?
 
-* How long have you been using Python?  What would you consider your level of
-  expertise in Python to be?  Don't worry if you are not an expert.  Python is
-  an easy programming language to learn, so you can get up-to-speed very
-  quickly.
+* What is your experience programming?  Tell us about something you have 
+  created. 
 
-* Have you ever used git or another version control system?  Don't worry if
-  you haven't--we will teach you everything--we simply want to know about it
-  if you have.
+* What is your experience with Python?  What python packages do you most
+  commoonly import?  In your opinion what are the two most undervalued packages
+  in Python?
 
-Your Project
-^^^^^^^^^^^^
+* What is your favorite feature of SymPy?  Demonstrate it here with a cool
+example.
+
+* Have you ever used git or another version control system?  
+
+
+You and your project
+^^^^^^^^^^^^^^^^^^^^
 
 Answer the following questions in your proposal:
 
 * What do you want to achieve?
 
-* If you have chosen an idea from our list, why did you choose this specific
-  idea?
+* What excites you about this project?  Why did you choose it?
 
-* If you are proposing a project of your own, what is unique about it?
-
-* What qualifications do you have to implement your idea.  For example, if you
+* What qualifications do you have to implement your idea?  For example, if you
   are implementing solvers for partial differential equations, what courses
-  have you taken or books have you read on PDEs?
+  have you taken or books have you read on PDEs?  Why are you suited to work on
+  this project?
 
-* What makes you suited to do the project?
+* What have other people done on this idea?  Has it been implemented before?
+  (hint it probably has)  Are there any papers or blogposts about it? 
 
 * How much time do you plan to invest in the project before, during, and after
   the Summer of Code? (we expect full time 40h/week during GSoC, but better
