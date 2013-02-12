@@ -86,8 +86,7 @@ We will teach you what you need to know.
   commoonly import?  In your opinion what are the two most undervalued packages
   in Python?
 
-* What is your favorite feature of SymPy?  Demonstrate it here with a cool
-example.
+* What is your favorite feature of SymPy?  Demonstrate it here with a cool example.
 
 * Have you ever used git or another version control system?  
 
@@ -107,7 +106,7 @@ Answer the following questions in your proposal:
   this project?
 
 * What have other people done on this idea?  Has it been implemented before?
-  (hint it probably has)  Are there any papers or blogposts about it? 
+  (hint: it probably has)  Are there any papers or blogposts about it? 
 
 * How much time do you plan to invest in the project before, during, and after
   the Summer of Code? (we expect full time 40h/week during GSoC, but better
