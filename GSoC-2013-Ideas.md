@@ -697,3 +697,4 @@ your link-id from http://www.google-melange.com.
 * Stefan Krastanov (Krastanov) - was a student in GSoC 2012
 * Ondřej Čertík (certik)
 * Sean Vig (seanv775)
+* david joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
