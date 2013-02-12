@@ -695,3 +695,4 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Stefan Krastanov (Krastanov) - was a student in GSoC 2012
+* Ondřej Čertík (certik)
