@@ -7,7 +7,7 @@ Things to do
 * Join the `SymPy mailing list
   <https://groups.google.com/group/sympy>`_ and introduce yourself.  Not only
   do we get to know you, but you can use the mailing list to get feedback on
-  project ideas and get help as you start working with the codebase.
+  project ideas and get help as you start working with the code base.
 
 * Write and submit a proposal to the Google Summer of Code  website
   (http://www.google-melange.com). If you want to, you can draft your project
@@ -19,7 +19,7 @@ Things to do
 
 * You will need to create an account on GitHub and send a patch.  See below.
 
-* If you need help with anything, ask on the `sympy list
+* If you need help with anything, ask on the `SymPy list
   <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
   Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
   know git for example. We'll teach you everything that is needed, the only
@@ -50,7 +50,7 @@ formatting-wise.  We are more concerned with the content of your application,
 and that it is readable.
 
 You may be able to get equivalent formatting in Melange from the wiki by
-copying the webpage contents or messing with the html source, but you
+copying the webpage contents or messing with the HTML source, but you
 shouldn't worry about it too much.
 
 You should include the following information in your proposal:
@@ -70,25 +70,26 @@ Please put this information at the top of your proposal.
   username, etc.)?  This information will help us associate all of your
   various usernames with you.
 
-You the programmer 
+You the programmer
 ^^^^^^^^^^^^^^^^^^
 
 In your project proposal let us know about your programming experience.  Don't
 worry if you don't know SymPy or git.  Many of our students start fresh.
-We will teach you what you need to know.  
+We will teach you what you need to know.
 
 * What platform do you use to code?  What editor do you prefer and why?
 
-* What is your experience programming?  Tell us about something you have 
-  created. 
+* What is your experience programming?  Tell us about something you have
+  created.
 
-* What is your experience with Python?  What python packages do you most
-  commoonly import?  In your opinion what are the two most undervalued packages
-  in Python?
+* What is your experience with Python?  What are your favorite features of
+  Python that are lacking in most other common programming languages?  What,
+  in your opinion, is the most advanced Python language feature or standard
+  library functionality that you have used?
 
 * What is your favorite feature of SymPy?  Demonstrate it here with a cool example.
 
-* Have you ever used git or another version control system?  
+* Have you ever used git or another version control system?
 
 
 You and your project
@@ -106,7 +107,7 @@ Answer the following questions in your proposal:
   this project?
 
 * What have other people done on this idea?  Has it been implemented before?
-  (hint: it probably has)  Are there any papers or blogposts about it? 
+  (hint: it probably has)  Are there any papers or blog posts about it?
 
 * How much time do you plan to invest in the project before, during, and after
   the Summer of Code? (we expect full time 40h/week during GSoC, but better
