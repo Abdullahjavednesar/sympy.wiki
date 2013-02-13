@@ -234,7 +234,7 @@ In [4]: %timeit risch_integrate(x**20*exp(x), x)
 10 loops, best of 3: 98 ms per loop
 ```
 
-This is a graph of the time to compute `integrate(x**n*exp(x), x)` in blue and
+Below is a graph of the time to compute `integrate(x**n*exp(x), x)` in blue and
 `risch_integrate(x**n*exp(x), x)` in green, for various `n`.  Note that
 although the graph does not show it, the `risch_integrate` times appear to be
 roughly quadratic and the `integrate` times appear to be roughly cubic.  In
