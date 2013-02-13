@@ -7,7 +7,7 @@ These are the release notes for SymPy 0.7.3, which hasn't been released yet.
 ## Integration
 
 This release includes Risch integration algorithm from
-[[GSoC-2010-Risch-Integration-Report Aaron Meurer's 2010 Google Summer of Code project]].
+[Aaron Meurer's 2010 Google Summer of Code project](https://github.com/sympy/sympy/wiki/GSoC-2010-Risch-Integration-Report).
 This makes `integrate` much more powerful and much faster for the supported
 functions.  The algorithm is called automatically from integrate().  For now,
 only transcendental elementary functions containing `exp` or `log` are
