@@ -338,7 +338,7 @@ with the new one.  See the issues blocking https://code.google.com/p/sympy/issue
 
 If you complete these, you will try to improve the assumptions system however you can, for example, by adding new handlers and rules, or by extending sympy functionality that uses the system (for example, solve()).
 
-This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance. 
+This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.
 
 ### Risch algorithm for symbolic integration
 
@@ -649,6 +649,18 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
     See the other parsing ideas on this page, as well as [[Parsing]].
 
 * **Rating**: 3 (moderate)
+
+## Automating our release process
+
+See http://code.google.com/p/sympy/issues/detail?id=3445, and
+[this discussion](https://groups.google.com/forum/#!topic/sympy/UfNhyFv-oMg/discussion)
+on the mailing list.  Currently, our release process consists of everything at
+[[New-Release]].  This needs to be reduced to a single step, so that we can
+literally do a full release in a single day.
+
+Note that as this currently stands, this is not enough work for a full GSoC
+project.  Talk with us about things that could be added to it to fill up a
+summer's work.
 
 ## Potential Mentors
 
