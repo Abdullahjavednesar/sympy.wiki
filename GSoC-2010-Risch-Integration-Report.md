@@ -241,4 +241,4 @@ roughly quadratic and the `integrate` times appear to be roughly cubic.  In
 other words, not only is `risch_integrate` an order of magnitude faster than
 `integrate`, it is asymptotically faster as well.
 
-![Risch graph](img/risch_plot.pdf)
+[[img/risch_plot.pdf]]
