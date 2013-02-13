@@ -42,7 +42,7 @@ The second section contains more detailed projects that can be done.
   * Rewrite the Matrices module to be more like the polys module, i.e., allow
     Matrix to use the polys ground types, and separate the internal data
     (sparse vs. dense) from the Matrix interface.  The goal is to make the
-    matrices in SymPy much faster and more modular than they are now. 
+    matrices in SymPy much faster and more modular than they are now.
   * Refactor the matrices module to have a cleaner orthogonal organization
 * improve the integration algorithm
   * integration of functions on domains of maximum extent, etc.
@@ -312,33 +312,6 @@ and make things extensible?
 Note, not all of these questions are unanswered.  It's probably a good idea to
 discuss this with us (as always) if you are interested, as we will probably
 have some ideas ourselves on how to answer these questions.
-
-### Improve Documentation
-
-Your task will be to improve our documentation.  For example, this project
-might involve doing these things:
-
-- Improve docstring/doctest coverage to 100%.
-- Importe all docs into Sphinx.
-- Improving coverage_doctest.py to properly test the above, and run it with
-  sympy-bot (setup.py test)
-  (http://code.google.com/p/sympy/issues/detail?id=2896)
-- Fix up the SymPy Live extension for Sphinx, so that we can have interactive
-  docs (http://code.google.com/p/sympy/issues/detail?id=2871).
-- Allow to run the docs interactively in an IPython notebook as an alternative
-  to using the SymPy Live extension (or somehow merge the two).
-- Write further documentation (examples, tutorials, writeups for modules,
-  etc.)
-- Let us use IPython notebooks for our examples.  See
-  http://code.google.com/p/sympy/issues/detail?id=2940.
-
-Note that some of these things may require you to contribute some code to the
-IPython project.  So if you are interested, you should also discuss things
-with them as well, and make sure that they are on board with things.
-
-Also note that according to the official GSoC FAQ, pure documentation projects
-are not allowed.  So this project *must* include a significant portion that
-involves coding.
 
 ### Group theory
 
