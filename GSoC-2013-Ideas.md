@@ -439,10 +439,10 @@ questions about the physics related topics.
     nonrelativistic wavefunctions implemented in
     [sympy.physics.hydrogen](https://github.com/sympy/sympy/blob/master/sympy/physics/hydrogen.py)
     and 1-dimensional infinite square well wavefunctions in
-    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in sympy. There is still a ton of work let to do on that, so this project may be premature.**
+    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in SymPy (see [pull 573](https://github.com/sympy/sympy/pull/573)). There is still a ton of work left to do on that, so this project may be premature.**
 * **Idea**: Implement all known analytical formulas for energies and
     wavefunctions for all QM systems that can be solved analytically (there
-    are not that many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
+    are not too many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
     Coulombic field, 1d radial equation: Coulombic field, oscillator,
     finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
     oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
@@ -452,10 +452,10 @@ questions about the physics related topics.
     using physical parameters (e.g. (Z, n) for Hydrogen states, (n1, n2, n3)
     for 3D oscillator, and so on). When this is done, more things can be added
     --- there are many systems, whose energies can be obtained with a simple
-    numerical procedure (like zeros of bessel functions), and systems whose
+    numerical procedure (like zeros of Bessel functions), and systems whose
     solution is given as a series.  The devil is in little details, and there
-    is high value in having all these systems implemented and tested, that
-    they are correct. Usage of this is for testing numerical codes, that they
+    is high value in having all these systems implemented and tested to ensure
+    correctness. Usage of this is for testing numerical codes, that they
     can reproduce analytical results, as well as when playing with and
     learning about QM. This project should be quite easy in terms of
     Python/SymPy programming, but it requires knowledge about QM.
@@ -466,7 +466,7 @@ questions about the physics related topics.
 * **Status**: Spin is a critical part of quantum mechanics.  The spin algebra
     in quantum mechanics is rich and complex, even for spin 1/2. We would like
     to have a complete implementation of various spin states and operators for
-    arbitrary spin s. Last summer, we had a project add in symbolic
+    arbitrary spin s. In 2011, we had a project add in symbolic
     Clebsch-Gordan/Wigner-3nj coefficients and coupling/uncoupling algebra,
     but there is still more that can be done.
 * **Idea**:  Continue work on sympy.physics.quantum.spin. This would include
@@ -484,9 +484,11 @@ questions about the physics related topics.
     integrable. In spite of this, these representations are immensely useful
     and are introduced to students early on.  We would like to be able to
     handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
-    and 3D. **NOTE: This was the topic of a GSoC project last
-    year, and this description has not been updated to reflect the work that
-    has been done and what could still be implemented.**  Anyone intersted in this topic should consult the list.
+    and 3D. **NOTE: This was the topic of a GSoC project in 2012,
+    and this description has not been updated to reflect the work that
+    has been done and what could still be implemented.** There is a pull open
+    from this work [here](https://github.com/sympy/sympy/pull/573). Anyone
+    interested in this topic should consult the list.
 * **Idea**:  Implement full machinery for position and momentum wavefunctions,
     including modified Hilbert spaces, various coordinate systems, Dirac delta
     functions, basis transformations in 1D, 2D and 3D. This should use the
@@ -504,7 +506,7 @@ questions about the physics related topics.
 operators, time-evolution and measurement to perform non-trivial
 computations. Sympy already has a quite sophisticated symbolic quantum
 computing library and work continues on this.
-* **Idea**:  Quantum error correction, density matrices, Solovay-Kitaev
+* **Idea**:  Quantum error correction, Solovay-Kitaev
 algorithm, gate+circuit simplification using genetic algorithms, etc.
 * **Rating**: 3-5 (hard)
 
