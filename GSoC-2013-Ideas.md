@@ -244,6 +244,7 @@ with an IPython notebook.  SymPy Live could use a lot of the same features.
 
 Many of these things should be implemented in SymPy and simply called from the
 web applications, for example, improved parsing for SymPy Gamma.
+Look at Mathics (http://www.mathics.org/) for inspiration.
 
 ### Mobile app for iOS and/or Andriod
 
