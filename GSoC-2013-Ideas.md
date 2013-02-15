@@ -121,7 +121,7 @@ The second section contains more detailed projects that can be done.
     (matplotlib provides widgets)) (IPython's notebook?)
   * medium: Animations (in matplotlib and IPython's notebook)
   * easy-medium: Write/fix/extend/port backends: matplotlib, google chart API
-    link, pyglet, asciart, d3.
+    link, pyglet, asciart, d3.js
   * easy: The old pyglet module does not work with the new module. Simplify
     the old module and write a backend for it.
   * medium-hard: Write an openGL backend for matplotlib (that should be
