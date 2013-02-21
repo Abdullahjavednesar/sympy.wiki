@@ -303,6 +303,7 @@ Enter the code below, replacing the `mynick` and `012-api-token` with your own::
     $ git config --global github.token 012-api-token
 
 *Note*: if you ever change your GitHub password, a new token will be created and will need to be updated.
+
 *Note*: GitHub no longer uses API tokens. You can skip this step.
 
 Cloning SymPy
