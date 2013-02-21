@@ -672,3 +672,4 @@ your link-id from http://www.google-melange.com.
 * Ondřej Čertík (certik)
 * Sean Vig (seanv775)
 * David Joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
+* Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
