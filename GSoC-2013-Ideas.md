@@ -683,3 +683,4 @@ your link-id from http://www.google-melange.com.
 * David Joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
 * Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
 * Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
+* Jason K. Moore - projects relating to sympy.physics.mechanics (e.g. code generation and symbolic dynamics)
