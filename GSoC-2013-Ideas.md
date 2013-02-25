@@ -682,4 +682,4 @@ your link-id from http://www.google-melange.com.
 * Sean Vig (seanv775)
 * David Joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
 * Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
-* Dale Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
+* Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
