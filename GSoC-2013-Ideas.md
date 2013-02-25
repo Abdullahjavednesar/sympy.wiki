@@ -222,6 +222,9 @@ The second section contains more detailed projects that can be done.
 * Diophantine Equations: SymPy doesn't have any support for solving these, so
   there is a lot of work to do.
 
+* **Symbolic classical mechanics in SymPy.** See below for details on projects
+    related to this.
+
 ## Some Detailed Ideas (Projects)
 
 ### SymPy Live and SymPy Gamma
@@ -662,6 +665,12 @@ Note that as this currently stands, this is not enough work for a full GSoC
 project.  Talk with us about things that could be added to it to fill up a
 summer's work.
 
+## Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
+*  Develop code output classes to interface with KanesMethod and LagrangesMethod classes.  Generated code should be able to directly be run/compiled and perform a numerical integration of the equations of motion and produce time history of states.
+*  Common subexpression elimination (cse) takes a long time (>1 hour) to run on systems of equations that are derived in a very short period of time (< 1 minute).  This needs to be improved.  See item regarding common subexpression elimination above.
+*  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
+
+
 ## Potential Mentors
 
 If you are willing to mentor, please add yourself here.  In parentheses, put
@@ -673,3 +682,4 @@ your link-id from http://www.google-melange.com.
 * Sean Vig (seanv775)
 * David Joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
 * Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
+* Dale Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
