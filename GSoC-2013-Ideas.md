@@ -684,3 +684,4 @@ your link-id from http://www.google-melange.com.
 * Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
 * Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
 * Jason K. Moore (moorepants) - projects relating to sympy.physics.mechanics (e.g. code generation, tensor core, and symbolic dynamics)
+* Gilbert Gede (gilbertgede) - sympy.physics
