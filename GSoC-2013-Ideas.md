@@ -669,6 +669,8 @@ summer's work.
 *  Develop code output classes to interface with KanesMethod and LagrangesMethod classes.  Generated code should be able to directly be run/compiled and perform a numerical integration of the equations of motion and produce time history of states.
 *  Common subexpression elimination (cse) takes a long time (>1 hour) to run on systems of equations that are derived in a very short period of time (< 1 minute).  This needs to be improved.  See item regarding common subexpression elimination above.
 *  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
+*  IPython extensions to use mprint or mlatex printing by default.
+*  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
 
 
 ## Potential Mentors
