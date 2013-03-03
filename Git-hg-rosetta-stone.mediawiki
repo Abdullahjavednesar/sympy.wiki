@@ -180,10 +180,10 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
      st = status
 
      # aliases that match the hg in / out commands
-     out      = !git fetch && git log FETCH_HEAD..master
-     outgoing = !git fetch && git log FETCH_HEAD..master
-     in       = !git fetch && git log master..FETCH_HEAD
-     incoming = !git fetch && git log master..FETCH_HEAD
+     out      = !git fetch && git log FETCH_HEAD..
+     outgoing = !git fetch && git log FETCH_HEAD..
+     in       = !git fetch && git log ..FETCH_HEAD
+     incoming = !git fetch && git log ..FETCH_HEAD
 
 </pre>
 
