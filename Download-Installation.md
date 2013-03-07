@@ -1,30 +1,17 @@
 # Download and Installation
 
-[[All downloads|http://code.google.com/p/sympy/downloads/list]]
+## [[All downloads|http://code.google.com/p/sympy/downloads/list]]
+## sadf
 
-# Download
+## ## Latest release
+## 
+## Download the latest tar.gz from the [[featured
+## downloads|http://code.google.com/p/sympy/downloads/list?q=label:Featured]].
 
-SymPy is packaged for the following systems below, so if you use one of them,
-simply follow the instructions. Otherwise (or if you prefer), you can install
-the sources directly.
+## Extract the archive, on unix systems (Linux, BSD, Mac OS X, Cygwin, etc.) this
+## can be done with the command:
 
-# Sources
-
-The only prerequisite is python 2.5 or newer. SymPy can utilize some other
-modules or packages, but they are optional (see [[Dependencies]]). If you have
-problems using it on a pure Python installation, please report the problems to
-the [[issue tracker|http://code.google.com/p/sympy/issues]] and we will fix
-that.
-
-## Latest release
-
-Download the latest tar.gz from the [[featured
-downloads|http://code.google.com/p/sympy/downloads/list?q=label:Featured]].
-
-Extract the archive, on unix systems (Linux, BSD, Mac OS X, Cygwin, etc.) this
-can be done with the command:
-
-```
+## ```
 tar xzf sympy-*.tar.gz
 ```
 
