@@ -26,9 +26,14 @@ what exactly has to be done.**
 The list is organized as follows:
 
  1. "High Priority" - projects that are considered important in our roadmap.
- 2. "Detailed Projects" - well developed ideas of interest for us, however they
- do not block the release of the next major version of SymPy.
- 3. "Ideas" - list in a "brainstorming" style that has _many_ nice project
+ 2. "Detailed Projects: Mathematics" - well developed ideas of interest for us, however they
+ do not block the release of the next major version of SymPy. These require deep understanding
+ of the mathematics in question.
+ 3. "Detailed Projects: Physics" - well developed ideas of interest for us, however they
+ do not block the release of the next major version of SymPy. A number of well developed modules dealing with classical and quantum physics are being developed as part of sympy.
+ 4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" - well developed ideas of interest for us, however they
+ do not block the release of the next major version of SymPy. These projects do not necessitate deep understanding of math. Nonetheless they are just as challenging.
+ 5. "Ideas" - list in a "brainstorming" style that has _many_ nice project
  ideas. Each "Detailed Projects" entry was born in this list. Read it carefully
  as the most interesting projects may come from there.
 
@@ -50,7 +55,7 @@ This project is challenging.  It requires deep understanding of the core of SymP
 
 Numerous related tasks are mentioned in the "Ideas" section.
 
-## Mathematics
+## Detailed Projects: Mathematics
 
 ### Step-by-step Expression Manipulation
 
@@ -285,9 +290,8 @@ This includes numerous smaller subprojects.
     and do all this in multivariate case.
 * **Rating**: (quite hard)
 
-### Concrete module
+### Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
 
-#### Implement Karr algorithm, a decision procedure for symbolic summation
 * **Status**:  SymPy currently features Gosper algorithm and some heuristics
     for computing sums of expressions. Special preference is for summations of
     hypergeometric type. It would be very convenient to support more classes
@@ -312,9 +316,7 @@ This includes numerous smaller subprojects.
   * "Algorithmen für mehrfache Summen", by Torsten Sprenger
 
 
-### Linear Algebra
-
-#### Tensor core
+### Linear Algebra: Tensor core
 
 * **Status**: SymPy has a number of disconnected projects related to
  Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix
@@ -323,7 +325,7 @@ This includes numerous smaller subprojects.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
-## SymPy subprojects in Physics
+## Detailed subprojects in Physics
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
@@ -428,7 +430,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 *  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
 
 
-## Computer Science, Infrastructure, GUIs and Graphics
+## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
 ### SymPy subprojects related to GUIs and user interaction
 
