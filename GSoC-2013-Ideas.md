@@ -45,36 +45,36 @@ not listed here.
 ## Table of Content
 
 - High Priority
--- Assumptions
+ -- Assumptions
 - Detailed Projects: Mathematics
--- Step-by-step Expression Manipulation
--- Group theory
--- Risch algorithm for symbolic integration
--- Ordinary Differential Equations
--- Series expansions
--- Cylindrical algebraic decomposition
--- Polynomials module
---- Efficient Groebner bases and their applications
---- Multivariate polynomials and factorization
---- Univariate polynomials over algebraic domains
--- Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
--- Linear Algebra: Tensor core
+ -- Step-by-step Expression Manipulation
+ -- Group theory
+ -- Risch algorithm for symbolic integration
+ -- Ordinary Differential Equations
+ -- Series expansions
+ -- Cylindrical algebraic decomposition
+ -- Polynomials module
+  --- Efficient Groebner bases and their applications
+  --- Multivariate polynomials and factorization
+  --- Univariate polynomials over algebraic domains
+ -- Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
+ -- Linear Algebra: Tensor core
 - Detailed subprojects in Physics
--- Symbolic quantum mechanics (sympy.physics.quantum)
---- Abstract Dirac notation
---- Implement All Known Analytical Solutions to Quantum Mechanical Systems
---- Position and momentum basis functions
---- Symbolic quantum computing
---- Second quantization capabilities
--- Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
+ -- Symbolic quantum mechanics (sympy.physics.quantum)
+  --- Abstract Dirac notation
+  --- Implement All Known Analytical Solutions to Quantum Mechanical Systems
+  --- Position and momentum basis functions
+  --- Symbolic quantum computing
+  --- Second quantization capabilities
+ -- Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
 - Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
--- SymPy subprojects related to GUIs and user interaction
---- SymPy Live and SymPy Gamma (on Google App Engine)
---- Mobile app for iOS and/or Andriod
---- Equation editor
--- Parsing
--- Automating our release process
--- Improve the plotting module
+ -- SymPy subprojects related to GUIs and user interaction
+  --- SymPy Live and SymPy Gamma (on Google App Engine)
+  --- Mobile app for iOS and/or Andriod
+  --- Equation editor
+ -- Parsing
+ -- Automating our release process
+ -- Improve the plotting module
 - Ideas
 
 
