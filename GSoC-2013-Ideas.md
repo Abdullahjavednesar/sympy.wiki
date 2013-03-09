@@ -50,67 +50,7 @@ This project is challenging.  It requires deep understanding of the core of SymP
 
 Numerous related tasks are mentioned in the "Ideas" section.
 
-## Detailed Projects
-
-### SymPy subprojects related to GUIs and user interaction
-
-#### SymPy Live and SymPy Gamma (on Google App Engine)
-
-WolframAlpha recently released a big update.  You can now pay them and get a
-bunch of features.  They also do things like save your search history.
-
-Right now, our competition to WolframAlpha is SymPy Live
-(http://live.sympy.org/), but this works a little differently.  SymPy Live is
-an exact duplicate of the console version of SymPy, running on the App Engine,
-but WolframAlpha tries to be smart about what the user wants.  A while back,
-Ondřej whipped up a thing called SymPy Gamma (http://gamma.sympy.org/), which
-is a little closer to WolframAlpha.
-
-The GSoC project would be to improve one or both of these projects.  SymPy Gamma
-could be improved a lot, by making it more intelligent about what output it
-produces for different inputs, making it parse expressions that aren't given
-in exact SymPy syntax, making it produce plots, perhaps replacing the notebook
-with an IPython notebook.  SymPy Live could use a lot of the same features.
-
-Many of these things should be implemented in SymPy and simply called from the
-web applications, for example, improved parsing for SymPy Gamma.
-Look at Mathics (http://www.mathics.org/) for inspiration.
-
-#### Mobile app for iOS and/or Andriod
-
-Write a mobile app for Android and/or iOS.  Other app developers have already
-demonstrated that it's possible to run SymPy natively on both of these
-operating systems.  The project would be to write an app that gives a nice
-interface to it.  One thing that could be done would be to make a soft
-keyboard that is conducive to math input (similar to what WolframAlpha has for
-their mobile apps).  If there are issues with running SymPy on the device
-itself, we could make the app to just be a nice interface to SymPy
-Live/Gamma.  Perhaps it would be best to start doing this, and then once you
-have a nice interface, to work on running SymPy itself.
-
-An idea relating to soft keyboards: let people design their own keyboards,
-with each key showing some unicode text, and running Python code on the input.
-Then, create some site (on the App Engine for example) where we can let people
-submit their keyboards and review them, and download other people's keyboards.
-
-**NOTE: If you want to do this project, you MUST discuss it with us first, so
-  that we can be sure that we have a mentor.**
-
-#### Equation editor
-
-Some kind of equation editor.  It could be considered part of a mobile app
-interface, part of a potential desktop app interface, or even a terminal
-curses interface. More users would be attracted to SymPy if it had some kind
-of 2d equation editing capabilities.
-
-For example, a curses interface could be built on top of our current
-pretty-printing system.  You would need to extend the printer to hold the
-printing information in such a way that it can be accessed by parts, then
-write a curses interface over it so that a user can select different parts of
-an equation and manipulate them.
-
-**Note: Please discuss this idea with us if you are interested, as as it
-  currently presented, it is somewhat vague.**
+## Mathematics
 
 ### Step-by-step Expression Manipulation
 
@@ -274,101 +214,6 @@ This includes numerous smaller subprojects.
   * "Improved Projection for Cylindrical Algebraic Decomposition" by Christopher W. Brown
 
 
-### Symbolic quantum mechanics (sympy.physics.quantum)
-
-Please contact the sympy list (or Brian E. Granger, Ondřej Čertík) for
-questions about the physics related topics.
-
-#### Abstract Dirac notation
-
-* **Status**: In sympy.physics.quantum we have code for symbolic Dirac notation. There is a lot there, but much more could be done on this.
-* **Idea**: Continue to improve this code by adding any number of
-    features. The sky is the limit on this one. You could basically pick
-    anything from quantum mechanics and implement it (a physical system,
-    scattering theory, perturbation theory, etc.).  A student interested in
-    working on this should minimally have already taken an upper division
-    (undergrad) quantum course and have a solid understanding of quantum
-    mechanics. You would need to dig into the code and figure out what the next steps are.
-
-#### Implement All Known Analytical Solutions to Quantum Mechanical Systems
-
-* **Status**: Currently, we have Hydrogen Schroedinger/Dirac energies and
-    nonrelativistic wavefunctions implemented in
-    [sympy.physics.hydrogen](https://github.com/sympy/sympy/blob/master/sympy/physics/hydrogen.py)
-    and 1-dimensional infinite square well wavefunctions in
-    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in SymPy (see [pull 573](https://github.com/sympy/sympy/pull/573)). There is still a ton of work left to do on that, so this project may be premature.**
-* **Idea**: Implement all known analytical formulas for energies and
-    wavefunctions for all QM systems that can be solved analytically (there
-    are not too many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
-    Coulombic field, 1d radial equation: Coulombic field, oscillator,
-    finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
-    oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
-    systems in cylindrical coordinates and other things. There will be a
-    submodule in the quantum, that would contain as much analytical knowledge
-    about these systems as possible, and one would retrieve the knowledge
-    using physical parameters (e.g. (Z, n) for Hydrogen states, (n1, n2, n3)
-    for 3D oscillator, and so on). When this is done, more things can be added
-    --- there are many systems, whose energies can be obtained with a simple
-    numerical procedure (like zeros of Bessel functions), and systems whose
-    solution is given as a series.  The devil is in little details, and there
-    is high value in having all these systems implemented and tested to ensure
-    correctness. Usage of this is for testing numerical codes, that they
-    can reproduce analytical results, as well as when playing with and
-    learning about QM. This project should be quite easy in terms of
-    Python/SymPy programming, but it requires knowledge about QM.
-
-#### Position and momentum basis functions
-
-* **Status**:  The position and momentum basis functions in quantum mechanics
-    are somewhat pathological because the basis functions are not square
-    integrable. In spite of this, these representations are immensely useful
-    and are introduced to students early on.  We would like to be able to
-    handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
-    and 3D. **NOTE: This was the topic of a GSoC project in 2012,
-    and this description has not been updated to reflect the work that
-    has been done and what could still be implemented.** There is a pull open
-    from this work [here](https://github.com/sympy/sympy/pull/573). Anyone
-    interested in this topic should consult the list.
-* **Idea**:  Implement full machinery for position and momentum wavefunctions,
-    including modified Hilbert spaces, various coordinate systems, Dirac delta
-    functions, basis transformations in 1D, 2D and 3D. This should use the
-    base layer of quantum states and operators in sympy.physics.quantum.  The
-    test suite/code should include classic examples from quantum mechanics,
-    such as particle in box, H atom, simple harmonic oscillator, scattering,
-    etc. There are some real subtle issues in this work in how operators,
-    states and general quantum expressions are represented in the position and
-    momentum bases.
-* **Rating**: (moderate-hard)
-
-#### Symbolic quantum computing
-
-* **Status**:  Quantum computing refers to the usage of quantum states,
-operators, time-evolution and measurement to perform non-trivial
-computations. Sympy already has a quite sophisticated symbolic quantum
-computing library and work continues on this.
-* **Idea**:  Quantum error correction, Solovay-Kitaev
-algorithm, gate+circuit simplification using genetic algorithms, etc.
-* **Rating**: (hard)
-
-#### Second quantization capabilities
-
-* **Status**: SymPy currently a solid module for second quantization
-    implemented, but it needs to be updated to take advantage of the new stuff
-    in sympy.physics.quantum. Interesting, but challenging work.
-* **Idea**:  Work on sympy.physics.secondquant in the following areas:
-    1. Refactor to use the new assumptions system.
-    2. Refactor to use the stuff in sympy.physics.quantum.
-    3. Implement Wick's theorem for Bosons, including the macroscopic
-       population of the ground states.
-    4. Density matrices.
-    5. Time evolution.
-    6. Various approximations, such as perturbation theory, Hartree-Fock,
-       time-dependent Hartree-Fock, Hartree-Fock-Bogoliubov, etc.
-    7. Implement new functions for simplifying products of second quantized
-       operators in different ways (such as moving an annihilation operator
-       R).
-* **Rating**: (hard)
-
 ### Polynomials module
 
 #### Efficient Groebner bases and their applications
@@ -478,6 +323,172 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
+## SymPy subprojects in Physics
+
+### Symbolic quantum mechanics (sympy.physics.quantum)
+
+Please contact the sympy list (or Brian E. Granger, Ondřej Čertík) for
+questions about the physics related topics.
+
+#### Abstract Dirac notation
+
+* **Status**: In sympy.physics.quantum we have code for symbolic Dirac notation. There is a lot there, but much more could be done on this.
+* **Idea**: Continue to improve this code by adding any number of
+    features. The sky is the limit on this one. You could basically pick
+    anything from quantum mechanics and implement it (a physical system,
+    scattering theory, perturbation theory, etc.).  A student interested in
+    working on this should minimally have already taken an upper division
+    (undergrad) quantum course and have a solid understanding of quantum
+    mechanics. You would need to dig into the code and figure out what the next steps are.
+
+#### Implement All Known Analytical Solutions to Quantum Mechanical Systems
+
+* **Status**: Currently, we have Hydrogen Schroedinger/Dirac energies and
+    nonrelativistic wavefunctions implemented in
+    [sympy.physics.hydrogen](https://github.com/sympy/sympy/blob/master/sympy/physics/hydrogen.py)
+    and 1-dimensional infinite square well wavefunctions in
+    [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in SymPy (see [pull 573](https://github.com/sympy/sympy/pull/573)). There is still a ton of work left to do on that, so this project may be premature.**
+* **Idea**: Implement all known analytical formulas for energies and
+    wavefunctions for all QM systems that can be solved analytically (there
+    are not too many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
+    Coulombic field, 1d radial equation: Coulombic field, oscillator,
+    finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
+    oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
+    systems in cylindrical coordinates and other things. There will be a
+    submodule in the quantum, that would contain as much analytical knowledge
+    about these systems as possible, and one would retrieve the knowledge
+    using physical parameters (e.g. (Z, n) for Hydrogen states, (n1, n2, n3)
+    for 3D oscillator, and so on). When this is done, more things can be added
+    --- there are many systems, whose energies can be obtained with a simple
+    numerical procedure (like zeros of Bessel functions), and systems whose
+    solution is given as a series.  The devil is in little details, and there
+    is high value in having all these systems implemented and tested to ensure
+    correctness. Usage of this is for testing numerical codes, that they
+    can reproduce analytical results, as well as when playing with and
+    learning about QM. This project should be quite easy in terms of
+    Python/SymPy programming, but it requires knowledge about QM.
+
+#### Position and momentum basis functions
+
+* **Status**:  The position and momentum basis functions in quantum mechanics
+    are somewhat pathological because the basis functions are not square
+    integrable. In spite of this, these representations are immensely useful
+    and are introduced to students early on.  We would like to be able to
+    handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
+    and 3D. **NOTE: This was the topic of a GSoC project in 2012,
+    and this description has not been updated to reflect the work that
+    has been done and what could still be implemented.** There is a pull open
+    from this work [here](https://github.com/sympy/sympy/pull/573). Anyone
+    interested in this topic should consult the list.
+* **Idea**:  Implement full machinery for position and momentum wavefunctions,
+    including modified Hilbert spaces, various coordinate systems, Dirac delta
+    functions, basis transformations in 1D, 2D and 3D. This should use the
+    base layer of quantum states and operators in sympy.physics.quantum.  The
+    test suite/code should include classic examples from quantum mechanics,
+    such as particle in box, H atom, simple harmonic oscillator, scattering,
+    etc. There are some real subtle issues in this work in how operators,
+    states and general quantum expressions are represented in the position and
+    momentum bases.
+* **Rating**: (moderate-hard)
+
+#### Symbolic quantum computing
+
+* **Status**:  Quantum computing refers to the usage of quantum states,
+operators, time-evolution and measurement to perform non-trivial
+computations. Sympy already has a quite sophisticated symbolic quantum
+computing library and work continues on this.
+* **Idea**:  Quantum error correction, Solovay-Kitaev
+algorithm, gate+circuit simplification using genetic algorithms, etc.
+* **Rating**: (hard)
+
+#### Second quantization capabilities
+
+* **Status**: SymPy currently a solid module for second quantization
+    implemented, but it needs to be updated to take advantage of the new stuff
+    in sympy.physics.quantum. Interesting, but challenging work.
+* **Idea**:  Work on sympy.physics.secondquant in the following areas:
+    1. Refactor to use the new assumptions system.
+    2. Refactor to use the stuff in sympy.physics.quantum.
+    3. Implement Wick's theorem for Bosons, including the macroscopic
+       population of the ground states.
+    4. Density matrices.
+    5. Time evolution.
+    6. Various approximations, such as perturbation theory, Hartree-Fock,
+       time-dependent Hartree-Fock, Hartree-Fock-Bogoliubov, etc.
+    7. Implement new functions for simplifying products of second quantized
+       operators in different ways (such as moving an annihilation operator
+       R).
+* **Rating**: (hard)
+
+### Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
+*  Develop code output classes to interface with KanesMethod and LagrangesMethod classes.  Generated code should be able to directly be run/compiled and perform a numerical integration of the equations of motion and produce time history of states.
+*  Common subexpression elimination (cse) takes a long time (>1 hour) to run on systems of equations that are derived in a very short period of time (< 1 minute).  This needs to be improved.  See item regarding common subexpression elimination above.
+*  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
+*  IPython extensions to use mprint or mlatex printing by default.
+*  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
+
+
+## Computer Science, Infrastructure, GUIs and Graphics
+
+### SymPy subprojects related to GUIs and user interaction
+
+#### SymPy Live and SymPy Gamma (on Google App Engine)
+
+WolframAlpha recently released a big update.  You can now pay them and get a
+bunch of features.  They also do things like save your search history.
+
+Right now, our competition to WolframAlpha is SymPy Live
+(http://live.sympy.org/), but this works a little differently.  SymPy Live is
+an exact duplicate of the console version of SymPy, running on the App Engine,
+but WolframAlpha tries to be smart about what the user wants.  A while back,
+Ondřej whipped up a thing called SymPy Gamma (http://gamma.sympy.org/), which
+is a little closer to WolframAlpha.
+
+The GSoC project would be to improve one or both of these projects.  SymPy Gamma
+could be improved a lot, by making it more intelligent about what output it
+produces for different inputs, making it parse expressions that aren't given
+in exact SymPy syntax, making it produce plots, perhaps replacing the notebook
+with an IPython notebook.  SymPy Live could use a lot of the same features.
+
+Many of these things should be implemented in SymPy and simply called from the
+web applications, for example, improved parsing for SymPy Gamma.
+Look at Mathics (http://www.mathics.org/) for inspiration.
+
+#### Mobile app for iOS and/or Andriod
+
+Write a mobile app for Android and/or iOS.  Other app developers have already
+demonstrated that it's possible to run SymPy natively on both of these
+operating systems.  The project would be to write an app that gives a nice
+interface to it.  One thing that could be done would be to make a soft
+keyboard that is conducive to math input (similar to what WolframAlpha has for
+their mobile apps).  If there are issues with running SymPy on the device
+itself, we could make the app to just be a nice interface to SymPy
+Live/Gamma.  Perhaps it would be best to start doing this, and then once you
+have a nice interface, to work on running SymPy itself.
+
+An idea relating to soft keyboards: let people design their own keyboards,
+with each key showing some unicode text, and running Python code on the input.
+Then, create some site (on the App Engine for example) where we can let people
+submit their keyboards and review them, and download other people's keyboards.
+
+**NOTE: If you want to do this project, you MUST discuss it with us first, so
+  that we can be sure that we have a mentor.**
+
+#### Equation editor
+
+Some kind of equation editor.  It could be considered part of a mobile app
+interface, part of a potential desktop app interface, or even a terminal
+curses interface. More users would be attracted to SymPy if it had some kind
+of 2d equation editing capabilities.
+
+For example, a curses interface could be built on top of our current
+pretty-printing system.  You would need to extend the printer to hold the
+printing information in such a way that it can be accessed by parts, then
+write a curses interface over it so that a user can select different parts of
+an equation and manipulate them.
+
+**Note: Please discuss this idea with us if you are interested, as as it
+  currently presented, it is somewhat vague.**
 
 ### Parsing
 
@@ -504,13 +515,6 @@ literally do a full release in a single day.
 Note that as this currently stands, this is not enough work for a full GSoC
 project.  Talk with us about things that could be added to it to fill up a
 summer's work.
-
-### Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
-*  Develop code output classes to interface with KanesMethod and LagrangesMethod classes.  Generated code should be able to directly be run/compiled and perform a numerical integration of the equations of motion and produce time history of states.
-*  Common subexpression elimination (cse) takes a long time (>1 hour) to run on systems of equations that are derived in a very short period of time (< 1 minute).  This needs to be improved.  See item regarding common subexpression elimination above.
-*  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
-*  IPython extensions to use mprint or mlatex printing by default.
-*  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
 
 ### Improve the plotting module
 
@@ -544,6 +548,7 @@ A very approximate difficulty guesstimate is given.
     (http://reference.wolfram.com/mathematica/ref/Plot.html)
   * Improve textplot so that it can support all kinds of plots using
     ascii/unicode characters right in the terminal (with no dependencies).
+
 
 
 ## Ideas
@@ -620,20 +625,15 @@ A very approximate difficulty guesstimate is given.
   * This task is heavily tied to the assumptions system.
 * implement symbolic global optimization (value, argument) with/without
   constraints, use assumptions
-
 * continue work on objects with indices (tensors)
   * include the index simplification algorithms used in
     [xAct](http://www.xact.es/) and [cadabra](http://cadabra.phi-sci.com/).
-
 * generalized functions -- Dirac delta, P(1/x), etc... Convolution, Fourier
   and Laplace transforms
   * Fourier and Laplace transforms are implemented but we can not do many
     cases involving distributions _Is this enough alone for a project though? -Aaron_
-
 * vector calculus, differential fields, maybe Lie algebras & groups
-
 * parametric integrals asymptotic expansion (integral series)
-
 * Integral equations.  See for example the work started at
   http://code.google.com/p/sympy/issues/detail?id=2344.  This could be part of
   a project on ODEs, for example.
