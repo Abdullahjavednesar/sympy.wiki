@@ -197,17 +197,12 @@ This includes numerous smaller subprojects.
 
   * improve series expansions
     * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
-
   * formal power series
-
   * improve limits - make sure all basic limits work
     * limit of series
-
   * asymptotic series
-
   * Better support for Order term arithmetic (for example, expression of the
     order term of the series around a point that is not 0, like O((x - a)**3)).
-
   * All other problems, which are described in wiki page about [series](UD-series) and
     [current situation](UD-series-situation)
 
