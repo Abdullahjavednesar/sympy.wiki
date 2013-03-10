@@ -83,11 +83,11 @@ not listed here.
 ### Assumptions
 
 The project is to completely remove our old assumptions system, replacing it
-with the new one.  See the issues blocking https://code.google.com/p/sympy/issues/detail?id=3631
+with the new one. 
 
-If you complete these, you will try to improve the assumptions system however you can, for example, by adding new handlers and rules, or by extending SymPy functionality that uses the system (for example, solve()).
+The difference between the two systems is outlined in the first two sections of [this blog post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).  A list of detailed issues can be found at [this issue](https://code.google.com/p/sympy/issues/detail?id=3631) .
 
-This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.
+This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.  It is also very important and of high value to the SymPy community.
 
 Numerous related tasks are mentioned in the "Ideas" section.
 
