@@ -42,12 +42,11 @@ accepted. All of them are equally good and your chances depend on the quality
 of your application. As already said, you can very well submit your own idea
 not listed here.
 
-## Table of Content
+## Table of Contents
 
 * High Priority
     * Assumptions
 * Detailed Projects: Mathematics
-    * Step*by*step Expression Manipulation
     * Group theory
     * Risch algorithm for symbolic integration
     * Ordinary Differential Equations
@@ -59,6 +58,7 @@ not listed here.
         * Univariate polynomials over algebraic domains
     * Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
     * Linear Algebra: Tensor core
+    * Step*by*step Expression Manipulation
 * Detailed subprojects in Physics
     * Symbolic quantum mechanics (sympy.physics.quantum)
         * Abstract Dirac notation
@@ -92,37 +92,6 @@ This project is challenging.  It requires deep understanding of the core of SymP
 Numerous related tasks are mentioned in the "Ideas" section.
 
 ## Detailed Projects: Mathematics
-
-### Step-by-step Expression Manipulation
-
-Many times, people ask how they can tell what some functions are doing.  For
-example, they want to know step by step how something like `diff(x*sin(x**2),
-x)` or `integrate(x*sin(x**2), x)` works.  For the former, the best you can do
-is to follow the code; for the latter, the algorithm doesn't work at all like
-you would do it by hand, so there's really no way.
-
-The idea is to implement a way to do this.  It would be along the lines of
-WolframAlpha, where if you do certain operations (including the above two),
-there is a button "Show steps," which shows everything step by step.
-
-Some questions:
-* What would be a good interface for this?  For the most part, it would
-probably mean reimplementing the basic "by hand" algorithms, so that you can
-determine exactly what steps are used. Check out the "rewrite rules and
-strategies" submodule in sympy.
-
-* What should the output look like, so that it is both readable and usable
-(e.g., maybe some kind of annotated objects representing operations that you
-can literally apply to an expression to do those things)?
-
-* For those operations where what SymPy does is pretty close to what you'd do
-by hand (e.g., differentiation), what is a good way to avoid code duplication
-and make things extensible?
-
-
-Note, not all of these questions are unanswered.  It's probably a good idea to
-discuss this with us (as always) if you are interested, as we will probably
-have some ideas ourselves on how to answer these questions.
 
 ### Group theory
 
@@ -360,6 +329,37 @@ This includes numerous smaller subprojects.
  Geometry, Tensor Canonicalization (currently a pull request), and various projects in Physics.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
+
+### Step-by-step Expression Manipulation
+
+Many times, people ask how they can tell what some functions are doing.  For
+example, they want to know step by step how something like `diff(x*sin(x**2),
+x)` or `integrate(x*sin(x**2), x)` works.  For the former, the best you can do
+is to follow the code; for the latter, the algorithm doesn't work at all like
+you would do it by hand, so there's really no way.
+
+The idea is to implement a way to do this.  It would be along the lines of
+WolframAlpha, where if you do certain operations (including the above two),
+there is a button "Show steps," which shows everything step by step.
+
+Some questions:
+* What would be a good interface for this?  For the most part, it would
+probably mean reimplementing the basic "by hand" algorithms, so that you can
+determine exactly what steps are used. Check out the "rewrite rules and
+strategies" submodule in sympy.
+
+* What should the output look like, so that it is both readable and usable
+(e.g., maybe some kind of annotated objects representing operations that you
+can literally apply to an expression to do those things)?
+
+* For those operations where what SymPy does is pretty close to what you'd do
+by hand (e.g., differentiation), what is a good way to avoid code duplication
+and make things extensible?
+
+
+Note, not all of these questions are unanswered.  It's probably a good idea to
+discuss this with us (as always) if you are interested, as we will probably
+have some ideas ourselves on how to answer these questions.
 
 ## Detailed subprojects in Physics
 
