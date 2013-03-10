@@ -30,7 +30,7 @@ The list is organized as follows:
  do not block the release of the next major version of SymPy. These require deep understanding
  of the mathematics in question.
  3. "Detailed Projects: Physics" - well developed ideas of interest for us, however they
- do not block the release of the next major version of SymPy. A number of well developed modules dealing with classical and quantum physics are being developed as part of sympy.
+ do not block the release of the next major version of SymPy. A number of well developed modules dealing with classical and quantum physics are being developed as part of SymPy.
  4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" - well developed ideas of interest for us, however they
  do not block the release of the next major version of SymPy. These projects do not necessitate deep understanding of math. Nonetheless they are just as challenging.
  5. "Ideas" - list in a "brainstorming" style that has _many_ nice project
@@ -85,7 +85,7 @@ not listed here.
 The project is to completely remove our old assumptions system, replacing it
 with the new one.  See the issues blocking https://code.google.com/p/sympy/issues/detail?id=3631
 
-If you complete these, you will try to improve the assumptions system however you can, for example, by adding new handlers and rules, or by extending sympy functionality that uses the system (for example, solve()).
+If you complete these, you will try to improve the assumptions system however you can, for example, by adding new handlers and rules, or by extending SymPy functionality that uses the system (for example, solve()).
 
 This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.
 
@@ -117,7 +117,7 @@ that can be done both for discrete groups and for Lie groups.
 ### Risch algorithm for symbolic integration
 
   * The project is to continue where Aaron Meurer left off in his 2010 GSoC
-    project, implementing the algorithm from Maunel Bronstein's book,
+    project, implementing the algorithm from Manuel Bronstein's book,
     _Symbolic Integration I:  Transcendental Functions_.  If you want to do
     this project, be sure to ask on the mailing list or our IRC channel to get
     the status of the current project.
@@ -177,7 +177,7 @@ look at
 
    * Solutions in terms of Series
       * "An algorithmic approach to exact power series solutions of second order linear homogeneous differential equations with polynomial coefficients" by Onur Kiymaz, Seref Mirasyedioglu
-      * Google for "seriessolve axiom" ...
+      * Google for "series solve axiom" ...
 
 
 ### Series expansions
@@ -215,7 +215,7 @@ This includes numerous smaller subprojects.
     [[http://mathworld.wolfram.com/CylindricalAlgebraicDecomposition.html]]
   * "Algorithms in Real Algebraic Geometry"
     [[http://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted1.html]]
-    (usefull background ressource, but contains much more information)
+    (useful background resource, but contains much more information)
   * "Cylindrical Algebraic Decomposition I: The Basic Algorithm" by Dennis
     S. Arnon, George E. Collins, Scot McCallum
   * "Computing Cylindrical Algebraic Decomposition via Triangular
@@ -233,7 +233,7 @@ This includes numerous smaller subprojects.
     polynomial LCM and GCD, solving systems of polynomial equations, symbolic
     integration, simplification of rational expressions, etc. Currently there
     is an efficient version of Buchberger algorithm implemented and of the
-    F5B algorithm, along with naive multivariate polynomial arithmetics
+    F5B algorithm, along with naive multivariate polynomial arithmetic
     in monomial form.
     There is also the FGLM algorithm converting reduced Groebner bases of
     zero-dimensional ideals from one ordering to another.
@@ -263,7 +263,7 @@ This includes numerous smaller subprojects.
     there is implementation of Wang's algorithm, the most widely used method
     for the task.
 * **Idea**:  Start with implementing efficient multivariate polynomial
-    arithmetics and GCD algorithm. You do this by improving existing code,
+    arithmetic and GCD algorithm. You do this by improving existing code,
     which is based on recursive dense representation or implement new methods
     based on your research in the field. There are many interesting methods,
     like Yan's geobuckets or heap based algorithms (Monagan & Pearce). Having
@@ -280,16 +280,16 @@ This includes numerous smaller subprojects.
 #### Univariate polynomials over algebraic domains
 
 * **Status**:  Currently SymPy features efficient univariate polynomial
-    arithmetics, GCD and factorization over Galois fields and integers
+    arithmetic, GCD and factorization over Galois fields and integers
     (rationals). This is, however, insufficient in solving real life problems,
     and has limited use for symbolic integration and simplification
     algorithms.
 * **Idea**:  Choose a univariate polynomial representation in which elements
     of algebraic domains will be efficiently encoded. By algebraic domains we
     mean algebraic numbers and algebraic function fields. Having a good
-    representation, implement efficient arithmetics and GCD algorithm. You
+    representation, implement efficient arithmetic and GCD algorithm. You
     should refer to work due to Monagan, Pearce, van Hoeij et. al. Having
-    this, implement your favourite algorithm for factorization over discussed
+    this, implement your favorite algorithm for factorization over discussed
     domains. This will require algorithms for computing minimal polynomials
     (this can be done by using LLL or Groebner bases). You can also go ahead
     and do all this in multivariate case.
@@ -328,7 +328,7 @@ This includes numerous smaller subprojects.
  Expressions, Indexed (for code generation), Geometric Algebra, Differential
  Geometry, Tensor Canonicalization (currently a pull request), and various projects in Physics.
 
-* **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, numpy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
+* **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, NumPy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
 ### Step-by-step Expression Manipulation
 
@@ -346,7 +346,7 @@ Some questions:
 * What would be a good interface for this?  For the most part, it would
 probably mean reimplementing the basic "by hand" algorithms, so that you can
 determine exactly what steps are used. Check out the "rewrite rules and
-strategies" submodule in sympy.
+strategies" submodule in SymPy.
 
 * What should the output look like, so that it is both readable and usable
 (e.g., maybe some kind of annotated objects representing operations that you
@@ -365,7 +365,7 @@ have some ideas ourselves on how to answer these questions.
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
 
-Please contact the sympy list (or Brian E. Granger, Ondřej Čertík) for
+Please contact the SymPy list (or Brian E. Granger, Ondřej Čertík) for
 questions about the physics related topics.
 
 #### Abstract Dirac notation
@@ -382,15 +382,15 @@ questions about the physics related topics.
 #### Implement All Known Analytical Solutions to Quantum Mechanical Systems
 
 * **Status**: Currently, we have Hydrogen Schroedinger/Dirac energies and
-    nonrelativistic wavefunctions implemented in
+    nonrelativistic wave functions implemented in
     [sympy.physics.hydrogen](https://github.com/sympy/sympy/blob/master/sympy/physics/hydrogen.py)
-    and 1-dimensional infinite square well wavefunctions in
+    and 1-dimensional infinite square well wave functions in
     [sympy.physics.quantum.piab](https://github.com/sympy/sympy/blob/master/sympy/physics/quantum/piab.py). **Before this can be done, we have to finish implementing basic position/momentum bases in SymPy (see [pull 573](https://github.com/sympy/sympy/pull/573)). There is still a ton of work left to do on that, so this project may be premature.**
 * **Idea**: Implement all known analytical formulas for energies and
-    wavefunctions for all QM systems that can be solved analytically (there
+    wave functions for all QM systems that can be solved analytically (there
     are not too many, see http://en.wikipedia.org/wiki/List_of_quantum-mechanical_systems_with_analytical_solutions). In particular, 1d: finite/infinite well, oscillator,
     Coulombic field, 1d radial equation: Coulombic field, oscillator,
-    finite/infinite well, Dirac wavefunctions, 2d: Coulombic field,
+    finite/infinite well, Dirac wave functions, 2d: Coulombic field,
     oscillator, finite/infinite well, 3D: finite/infinite well. Then there are
     systems in cylindrical coordinates and other things. There will be a
     submodule in the quantum, that would contain as much analytical knowledge
@@ -412,13 +412,13 @@ questions about the physics related topics.
     are somewhat pathological because the basis functions are not square
     integrable. In spite of this, these representations are immensely useful
     and are introduced to students early on.  We would like to be able to
-    handle position and momentum wavefunctions on arbitrary domains in 1D, 2D
+    handle position and momentum wave functions on arbitrary domains in 1D, 2D
     and 3D. **NOTE: This was the topic of a GSoC project in 2012,
     and this description has not been updated to reflect the work that
     has been done and what could still be implemented.** There is a pull open
     from this work [here](https://github.com/sympy/sympy/pull/573). Anyone
     interested in this topic should consult the list.
-* **Idea**:  Implement full machinery for position and momentum wavefunctions,
+* **Idea**:  Implement full machinery for position and momentum wave functions,
     including modified Hilbert spaces, various coordinate systems, Dirac delta
     functions, basis transformations in 1D, 2D and 3D. This should use the
     base layer of quantum states and operators in sympy.physics.quantum.  The
@@ -433,7 +433,7 @@ questions about the physics related topics.
 
 * **Status**:  Quantum computing refers to the usage of quantum states,
 operators, time-evolution and measurement to perform non-trivial
-computations. Sympy already has a quite sophisticated symbolic quantum
+computations. SymPy already has a quite sophisticated symbolic quantum
 computing library and work continues on this.
 * **Idea**:  Quantum error correction, Solovay-Kitaev
 algorithm, gate+circuit simplification using genetic algorithms, etc.
@@ -505,7 +505,7 @@ Live/Gamma.  Perhaps it would be best to start doing this, and then once you
 have a nice interface, to work on running SymPy itself.
 
 An idea relating to soft keyboards: let people design their own keyboards,
-with each key showing some unicode text, and running Python code on the input.
+with each key showing some Unicode text, and running Python code on the input.
 Then, create some site (on the App Engine for example) where we can let people
 submit their keyboards and review them, and download other people's keyboards.
 
@@ -561,7 +561,7 @@ A very approximate difficulty guesstimate is given.
   * medium-hard: Manipulate parameters in graphs (needs some kind of GUI
     (matplotlib provides widgets)) (IPython's notebook?)
   * medium: Animations (in matplotlib and IPython's notebook)
-  * easy-medium: Write/fix/extend/port backends: matplotlib, google chart API
+  * easy-medium: Write/fix/extend/port backends: matplotlib, Google Chart API
     link, pyglet, asciart, d3.js
   * easy: The old pyglet module does not work with the new module. Simplify
     the old module and write a backend for it.
@@ -585,7 +585,7 @@ A very approximate difficulty guesstimate is given.
   * Implement high level features, so that it works akin to Mathematica
     (http://reference.wolfram.com/mathematica/ref/Plot.html)
   * Improve textplot so that it can support all kinds of plots using
-    ascii/unicode characters right in the terminal (with no dependencies).
+    ASCII/Unicode characters right in the terminal (with no dependencies).
 
 
 
@@ -617,13 +617,13 @@ A very approximate difficulty guesstimate is given.
     in SymPy_
 * improve polynomial algorithms (gcd, factorization) by allowing coefficients
   in algebraic extensions of the ground domain
-* implement efficient multivariate polynomials (arithmetics, gcd,
+* implement efficient multivariate polynomials (arithmetic, gcd,
   factorization)
   * Implement a sparse representation for polynomials (see the dummy files in
     sympy/polys/ starting with "sparse" in the SymPy source code for a start
     to this project).
   * Figure out which representations to use where (sparse vs. dense).
-  * implement efficient arithmetics (e.g. using geobuckets (Yan) or heaps
+  * implement efficient arithmetic (e.g. using geobuckets (Yan) or heaps
     (Monagan & Pearce))
 * improve SymPy's pattern matching abilities (efficiency and generality)
   * implement similarity measure between expression trees
@@ -653,10 +653,10 @@ A very approximate difficulty guesstimate is given.
       * what is simpler: chebyshevt(1, x) or x ?
       * what is simpler: chebyshevt(1000, x) or (...) ?
   * improve trigonometric simplification. See for example the paper by fu et. al.
-* implement symbolic (formal) logics and set theory
+* implement symbolic (formal) logic and set theory
   * implement predicate (e.g. first-order), modal, temporal, description
-    logics
-  * implement multivalued logics; fuzzy and uncertain logics and variables
+    logic
+  * implement multivalued logic; fuzzy and uncertain logic and variables
   * implement rewriting, minimization, normalization (e.g. Skolem) of
     expressions
   * implement set theory, cardinal numbers, relations etc.
@@ -706,3 +706,34 @@ your link-id from http://www.google-melange.com.
 * Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
 * Jason K. Moore (moorepants) - projects relating to sympy.physics.mechanics (e.g. code generation, tensor core, and symbolic dynamics)
 * Gilbert Gede (gilbertgede) - sympy.physics
+
+<!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
+ -->
+<!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
+ -->
+<!--  LocalWords:  Mirasyedioglu Gruntz Koepf Kauers Savly Shackell Arnon Xia
+ -->
+<!--  LocalWords:  McCallum Maza Changbo Bican GCD Buchberger FGLM Faugere et
+ -->
+<!--  LocalWords:  Fukuda al Yan's geobuckets Monagan Pearce Zippel's SPMOD
+ -->
+<!--  LocalWords:  Musser's EZ EEZ Gao's Hoeij LLL Gosper Marko Petkovsek für
+ -->
+<!--  LocalWords:  Wilf Doron Zeilberger Carsten Karr's Algorithmen mehrfache
+ -->
+<!--  LocalWords:  Summen Torsten Sprenger Granger Schroedinger Coulombic cse
+ -->
+<!--  LocalWords:  Solovay Kitaev Bosons Hartree Fock Bogoliubov KanesMethod
+ -->
+<!--  LocalWords:  LagrangesMethod pyglet PyOpenGL vtk mayavi mprint mlatex
+ -->
+<!--  LocalWords:  NDSovle InterpolatingFunction Mathics autowrap matplotlib
+ -->
+<!--  LocalWords:  asciart js openGL textplot Buchberger's gcd Yan prolog fu
+ -->
+<!--  LocalWords:  Kolmogorov's chebyshevt Skolem xAct cadabra asmeurer Vig
+ -->
+<!--  LocalWords:  Krastanov certik seanv wdjoyner Mateusz Paprocki mattpap
+ -->
+<!--  LocalWords:  Lukas hazelnusse moorepants Gede gilbertgede
+ -->
