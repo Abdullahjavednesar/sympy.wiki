@@ -46,4 +46,4 @@ Tangential issues:
    has fewer options than `lambdify` and is ugly as well.
 
 One point of view is:
-> My stance is that if the user (and we) should not expect magic (i.e. __fast__ evaluation of __all possible__ expressions). We have different tools for "all possible expression" and "fast evaluation". We will work to bridge the gap but given that we already cover the extremes I am rather happy.
+> My stance is that the user (and we) should not expect magic (i.e. __fast__ evaluation of __all possible__ expressions). We have different tools for "all possible expression" and "fast evaluation". We will work to bridge the gap but given that we already cover the extremes I am rather happy.
