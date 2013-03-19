@@ -83,7 +83,7 @@ not listed here.
 ### Assumptions
 
 The project is to completely remove our old assumptions system, replacing it
-with the new one. 
+with the new one.
 
 The difference between the two systems is outlined in the first two sections of [this blog post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).  A list of detailed issues can be found at [this issue](https://code.google.com/p/sympy/issues/detail?id=3631) .
 
@@ -691,6 +691,18 @@ A very approximate difficulty guesstimate is given.
 * Diophantine Equations: SymPy doesn't have any support for solving these, so
   there is a lot of work to do.
 
+## Non-Ideas
+
+Every year, people ask about implementing various things that we have already
+decided do not belong in SymPy.  Among these are:
+
+- Graph theory. The [NetworkX](http://networkx.github.com/) package already
+  does a great job of graph theory in Python. If you are interested in working
+  in graph theory, you should contact them.
+- Numerical solvers. SymPy is a symbolic library, so the code should focus on
+  solving things symbolically. There are already many libraries for solving
+  problems numerically ([NumPy](http://www.numpy.org/),
+  [SciPy](http://www.scipy.org/), ...).
 
 ## Potential Mentors
 
@@ -701,7 +713,7 @@ your link-id from http://www.google-melange.com.
 * Stefan Krastanov (Krastanov)
 * Ondřej Čertík (certik)
 * Sean Vig (seanv775)
-* David Joyner (wdjoyner) - error-correcting codes, groups, cryptography, graph theory
+* David Joyner (wdjoyner) - error-correcting codes, groups, cryptography
 * Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
 * Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
 * Jason K. Moore (moorepants) - projects relating to sympy.physics.mechanics (e.g. code generation, tensor core, and symbolic dynamics)
