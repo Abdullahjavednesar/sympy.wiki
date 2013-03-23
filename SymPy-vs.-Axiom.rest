@@ -23,7 +23,7 @@ SymPy
 **Sympy** is a Python library for symbolic computation that aims to become a full-featured computer algebra system and to keep the code simple to promote extensibility and comprehensibility.
 
 SymPy was started by Ondřej Čertík in 2005 and he wrote some code in 2006 as well. In 11 March 2007, SymPy was realeased to the public.
-The latest stable release of SymPy is 0.7.1 (29 July 2011). As of beginning of December 2001 there have been over 150 people who contributed at least one commit to SymPy.
+The latest stable release of SymPy is 0.7.2 (16 October 2012). As of beginning of December 2001 there have been over 150 people who contributed at least one commit to SymPy.
 
 SymPy can be used:
 
@@ -49,7 +49,7 @@ Axiom
 
 Axiom has been in development since 1971, originally as Scratchpad by researchers at IBM under the direction of Richard Dimick Jenks. Other key early developers were Barry Trager, Stephen Watt, James Davenport, Robert Sutor, and Scott Morrison.
 In the 1990s it was sold to NAG and given its current name. In 2001 it was withdrawn from the market and re-released under the Modified BSD License. Since then, the project lead developer has been Tim Daly.
-In 2007, Axiom was forked into two different open-source projects: OpenAxiom, and FriCAS.Last stable release was in November 2001.
+In 2007, Axiom was forked into two different open-source projects: OpenAxiom, and FriCAS. Last stable release was in May 2012.
 
 - Axiom is a literate program. 
 - The source code is becoming available in a set of volumes which are available on the `Axiom Developer`_ website. 
@@ -58,7 +58,7 @@ These volumes contain the actual source code of the system.
 .. _`Axiom Developer`:https://axiom-developer.org/
 
 ++++++++++++++++++++++++++++++++++++
-Difference between Sympy and Axiom
+Differences between Sympy and Axiom
 ++++++++++++++++++++++++++++++++++++
 
 -------------------------
@@ -79,7 +79,7 @@ Download & Installation
 
 Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
 
-Axiom can be downloaded and installed from the `Axiom Developer`_ website.
+Axiom can be downloaded and installed from the `Axiom Developer`_ website, also available on Github.
 
 .. _`Axiom Developer`:https://axiom-developer.org/  
 
@@ -117,7 +117,8 @@ One very important aspect of Axiom is that it uses types extensively. Everything
 
 Type Declaration
 ::
-   ->c:PositiiveInteger :=3                       Type:PositiveInteger
+   -> c:PositiiveInteger :=3
+       3                       Type:PositiveInteger
 
 In SymPy, to raise something to a power, you must use **, not ^. However, in Axiom, both ^ and ** mean exponentiation.
 
@@ -157,32 +158,35 @@ Integrating Error Functions
 Integration is performed with the integrate command. Sometimes Axiom gets worried that an integrand may have a pole in the region of integration, in which case the addition of the string "noPole" will alleviate its fears:
 Here is an example of integration : 
 :: 
-  integrate((x**2+2*x+1)/((x+1)**6+1),x)
-  arctan(x^3+3x^2+3x+1)/3     
-                                                                     Type - Union(Expression Integer,...)
+   -> integrate((x**2+2*x+1)/((x+1)**6+1),x)
+       arctan(x^3+3x^2+3x+1)/3     
+                                     Type - Union(Expression Integer,...)
 
 Another Example
 ::
-   ->integrate((sinh(1+sqrt(x+b))+2*sqrt(x+b)) / (sqrt(x+b) * (x + cosh(1+sqrt(x
-    + b)))), x)
-    2log(-2cosh(x+b+1)-2xsinh(x+b+1)-cosh(x+b+1))-2x+b
-                 Type: Union(Expression Integer,...)
+    -> integrate((sinh(1+sqrt(x+b))+2*sqrt(x+b)) / (sqrt(x+b) * (x + cosh(1+sqrt(x
+       + b)))), x)
+        2log(-2cosh(x+b+1)-2xsinh(x+b+1)-cosh(x+b+1))-2x+b
+                                     Type: Union(Expression Integer,...)
 
 Another Example
 
 **A strong structure-checking algorithm, Risch Algorithm in Axiom finds hidden algebraic relationships between functions whereas SymPy is unable to integrate it.**
 
-Risch, is an algorithm for the calculus operation of indefinite integration. The algorithm transforms the problem of integration into a problem in algebra. The general case has been solved and implemented in Axiom. This is one of the strongest feature of Axiom.
+Risch, is an algorithm for the calculus operation of indefinite integration. The algorithm transforms the problem of integration into a problem in algebra. The general case has been solved and implemented in Axiom. This is one of the strongest features of Axiom.
 ::
-   ->integrate(tan(atan(x)/3),x)
-     (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
-                      Type: Union(Expression Integer,...)
+    -> integrate(tan(atan(x)/3),x)
+        (8log(3tan(arctan(x)3)2-1)-3tan(arctan(x)3)2+18xtan(arctan(x)3))18
+                                    Type: Union(Expression Integer,...)
 Integrating Error Functions
 ::
-     ->integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
+      integrate(exp(-x**2) * erf(x) / (erf(x)**3 - erf(x)**2 - erf(x) + 1),x)
       (erf(x)-1)πlog(erf(x)-1erf(x)+1)-2π8erf(x)-8
-                           Type: Union(Expression Integer,...)
+                                    Type: Union(Expression Integer,...)
 
+However, Sympy can compute a very very difficult integration well Axiom fails:
+::
+    >>> integrate((x**2+2*x+1+(3*x+1)*sqrt(x+log(x)))/(x*sqrt(x+log(x))*(x+sqrt(x+log(x)))), x)
 
 ''''''''''
  MATRIX
@@ -222,14 +226,14 @@ Transpose of a matrix
 
 Defining a matrix
 ::
-   T:Matrix(Integer):=[[2,-1,0],[-1,2,-1],[0,-1,2]]
+   T:= matrix [[2,-1,0],[-1,2,-1],[0,-1,2]]
 
         + 2   - 1   0 +
         |             |
         |- 1   2   - 1|
         |             |
         + 0   - 1   2 +
-               Type: Matrix Integer
+                                  Type: Matrix Integer
 
 The inverse of Matrix
 
@@ -242,13 +246,13 @@ If we look at the inverse of the T matrix we see:
         |2  2  1|
         |       |
         +1  1  1+
-               Type: Matrix Fraction Integer
+                                   Type: Matrix Fraction Integer
 
         
 Determinant of a Matrix
 ::
    1
-               Type: Fraction Integer
+                                   Type: Fraction Integer
 
 
 '''''''''''''''''''''''
@@ -260,17 +264,17 @@ Determinant of a Matrix
 An Example
 ::
    Let y be the unknown function in terms of x.
-   ->y := operator 'y
+   -> y := operator 'y
              y
-             Type: BasicOperator
-   ->deq := x**3 * D(y x, x, 3) + x**2 * D(y x, x, 2) - 2 * x * D(y x, x) + 2 * y x = 
+                                 Type: BasicOperator
+   -> deq := x**3 * D(y x, x, 3) + x**2 * D(y x, x, 2) - 2 * x * D(y x, x) + 2 * y x = 
 
     2 * x**4
     x3y′′′(x)+x2y′′(x)-2xy′(x)+2y(x)=2x4
-                      Type: Equation Expression Integer
+                                 Type: Equation Expression Integer
 
-     ->solve(deq, y, x)
-    [particular=x5-10x3+20x2+415x,basis=[2x3-3x2+1x,x3-1x,x3-3x2-1x]]
+     -> solve(deq, y, x)
+         [particular=x5-10x3+20x2+415x,basis=[2x3-3x2+1x,x3-1x,x3-3x2-1x]]
 
     Type: Union(Record(particular: Expression Integer,basis: List Expression 
 
@@ -291,7 +295,7 @@ Differentiation
 
 **Axiom**
 
-Use the Axiom function 'differentiate'to differentiate an expression.
+Use the Axiom function 'differentiate' to differentiate an expression.
 The differentiate function takes three arguments:
 (1) the function to differentiate.
 (2) the list of variables for differentiation.
@@ -299,12 +303,12 @@ The differentiate function takes three arguments:
 
 Examples
 ::
-   ->differentiate(cos(x),x,3)
-   -3*X**2*sin(X**3)
-            Type :Expression Integer
-   ->differentiate(tan(x),x,1)
+   -> differentiate(cos(x),x,3)
+       -3*X**2*sin(X**3)
+                                   Type :Expression Integer
+   -> differentiate(tan(x),x,1)
 
-            Type :Expression Integer
+                                   Type :Expression Integer
 
 **SymPy**
 
