@@ -43,35 +43,46 @@ At present, second order differential equations having constant coefficients and
 
 ## Inspiration
 
-My project proposal idea, is partly inspired by a course that I had taken last semester which involved differential equations, and I discovered that I had liked it very much and also partly by the fact that all my work in sympy has been in the differential equation field.
+My project proposal idea, is partly inspired by a course that I had taken last semester which involved differential equations, and also partly by the fact that all my work in sympy has been in the differential equation field.
 
-The di
+These are the discussions in the mailing list, that led to finalising my GSoC project idea:
+* [https://groups.google.com/forum/?fromgroups=#!topic/sympy/C4btttnGJss](https://groups.google.com/forum/?fromgroups=#!topic/sympy/C4btttnGJss)
+* [https://groups.google.com/forum/?fromgroups=#!topic/sympy/LN4CM8BjUUE](https://groups.google.com/forum/?fromgroups=#!topic/sympy/LN4CM8BjUUE)
+
+## Theory 
+
+**Lie group methods for first order ODEs**
+
+Take the case of the simplest first order differential equation `dy / dx = f(x)` . The solution would be independent of `y` because as one moves along the y-axis, one solution would merge into another. The key would be to find such co-ordinates which are called canonical and convert every first order differential equation to the canonical system such that the solution is independent of `x` or `y` in that particular system.
+
+Considering the most general first order differential equation of the form `dy / dx = h(x, y)` The algorithm for finding the corresponding canonical co-ordinates is as follows:
+
+* Finding the infinitesimals, which help in constructing the canonical co-ordinates. This is done by solving the Partial Differential Equation.
+`ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` , where ξ, η are the infinitesimals.
+ 
+* Using the infinitesimals, to calculate the respective canonical co-ordinates by solving the Partial Differential Equations 
+ `rx*ξ + ry*η = 0` and `sx*ξ + sy*η = 1`
+
+`r` can be found by, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
+`s` can be found by,  `dx/ξ = s`
+
+* Reconstructing the differential equation in the canonical co-ordinate system. This is done by,
+`ds/dr = (sx + h*sy)/(rx + h*ry)`
+This would reduce it to the separable form `ds/dr = f(r)' , which can be solved using the existing hint, separable
+
+* Resubstituting `r(x,y)` and `s(x,y)` in terms of x and y to get the solution in the original co-ordinate system.
+
+**Series Solutions for second order ODE's**
+ 
+ 
+
+
+ 
 
 
 
+   
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
+ 
 
  
