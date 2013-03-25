@@ -113,7 +113,7 @@ As mentioned in the theory the first and most difficult step would be solving th
 
 * The fourth set assumes one of the infinitesimals to be a function of `x` and the other to be a function of `y`. Let us assume 'η' is a function of `y` and `ξ` is a function of `x` ,the PDE `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` reduces to `(ηy − ξx )*h − (ξ*hx + η*hy) = 0`. Subexpressions are built individually for `η` and `ξ` and solved, which implies trying to solve `ηy*h − η*hy = 0` and `−ξx*h − ξ*hx= 0` . Since they are ODE's there are many possible solutions for both, however Maple restricts itself to two solutions for each ODE, leaving to four possible solution pairs which are tried for.
 
-The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0' after solving for X , `η` and `ξ` can be set accordingly.
+The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly.
 
 * The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation.
  
