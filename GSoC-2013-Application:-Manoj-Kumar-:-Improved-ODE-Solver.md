@@ -146,8 +146,7 @@ The user interface should gel with the present dsolve module.
     >>> dsolve(x*f(x).diff(x) - f(x)*(x*log(x**2/y)) + 2) , hint = 'lie_groups' , infinitesimals = [0, exp(-x)*f(x)])
     Output : f(x) == x**2*exp(-C1*exp(-x))
 
-    
-
+    # Series Methods Examples
     >>> 
 
     
