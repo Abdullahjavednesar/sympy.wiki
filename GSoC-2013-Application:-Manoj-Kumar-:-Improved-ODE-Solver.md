@@ -74,11 +74,6 @@ This would reduce it to the separable form `ds/dr = f(r)` , which can be solved 
 
 **Series Solutions for second order ODE's**
  
- 
-
-
- 
-
 
 
    
