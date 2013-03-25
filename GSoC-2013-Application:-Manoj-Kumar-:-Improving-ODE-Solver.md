@@ -63,14 +63,14 @@ Considering the most general first order differential equation of the form `dy /
 * Using the infinitesimals, to calculate the respective canonical co-ordinates by solving the Partial Differential Equations 
  `rx*ξ + ry*η = 0` and `sx*ξ + sy*η = 1`
 
-`r` can be found by, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
-`s` can be found by,  `dx/ξ = s`
+ `r` can be found by, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
+ `s` can be found by,  `dx/ξ = s`
 
 * Reconstructing the differential equation in the canonical co-ordinate system. This is done by,
 `ds/dr = (sx + h*sy)/(rx + h*ry)`
-This would reduce it to the separable form `ds/dr = f(r)' , which can be solved using the existing hint, separable
+This would reduce it to the separable form `ds/dr = f(r)` , which can be solved using the existing hint, separable
 
-* Resubstituting `r(x,y)` and `s(x,y)` in terms of x and y to get the solution in the original co-ordinate system.
+* Re-substituting `r(x,y)` and `s(x,y)` in terms of x and y to get the solution in the original co-ordinate system.
 
 **Series Solutions for second order ODE's**
  
