@@ -128,7 +128,7 @@ Once after finding the infinitesimals, which I believe should constitute a major
 
 * If it is regular, then generate the recursion formula. The best way to do this would be to substitute `y = sigma(an*x^n)` in the relation and equate the `an`th coefficient. Pass this recursion formula to rsolve. If rsolve cannot output the necessary expansion, then generate the series expansion to a default number of terms, that can also be changed by the user.
 
-* If it is regular singular, then expand `P(x)` and `Q(x)` and find the respective coefficients of `P(x)` and `Q(x)` in the series expansions. Find the roots of the indicial equation, and use the recurrence relation `An*f(m + n) + A0*(m*pn + qn) + .... + An-1*((m + n -1)*p1 + q1)` to find the necessary coefficients.
+* If it is regular singular, then expand `P(x)` and `Q(x)` using the function series and find the respective coefficients of `P(x)` and `Q(x)` in the series expansions. Find the roots of the indicial equation, and use the recurrence relation `An*f(m + n) + A0*(m*pn + qn) + .... + An-1*((m + n -1)*p1 + q1)` to find the necessary coefficients.
 
 * If it is irregular singular, then raise NotImplementedError.
 
@@ -147,7 +147,22 @@ The user interface should gel with the present dsolve module.
     Output : f(x) == x**2*exp(-C1*exp(-x))
 
     # Series Methods Examples
-    >>> 
+    >>> eq = (1 - x**2)*f(x).diff(x,2) - 2*x*f(x).diff(x) + 2*f(x)
+    # Regular point.Default taken as zero  
+    >>> dsolve(eq, hint = 'series') # Legendres Equation where p = 1, raises NonImplementedError now.
+    Output : f(x) == C1*(1 - x**2 - (1/3)x**4) + C2*(x)
+    >>> dsolve(eq, hint = 'series', terms = 1)
+    Output : f(x) == C1(1) + C2*(x)
+    >>> recursion(eq) # Additional function that would output the recurrence relation
+    Output: A(n + 2)*(n + 1)*(n + 2) + A(n)*(n - 1)*(n + 2)
+
+    # Regular singular point
+    >>> eq = x**2*f(x).diff(x,2) + x*f(x).diff(x) + (x**2 - 1)*f(x) #Bessels equation where p = 1
+    >>> dsolve(eq, hint = 'series')
+    Output: f(x) == x*(C1(1 - 1/8*x**2 + 1/192*x**4 + ..))
+    >>> recursion(eq) #This would be effective if function series is able to return the nth term of a series
+    
+    # Irregular singular point
 
     
 
