@@ -215,7 +215,9 @@ The user interface should gel with the present dsolve module.
 
   **mid July - August 1** - Summer break. It is because of this reason, I have focussed on the most challenging part of my project during this period of time.
 
-  **August 1 - GSoC end** - I would be in my junior year, but again I can comfortably manage 40 hours a week.
+  **August 1 - GSoC end** - I would be starting my junior year, but again I believe I can comfortably manage 40 hours a week.
+
+  Throughout this entire period GSoC would be my first priority, as I have no other "big' project.
 
 # References
 
@@ -228,32 +230,3 @@ The user interface should gel with the present dsolve module.
 4. Differential Equations with Applications and Hiistorical Notes - George E. Simmons
 
 5. [http://en.wikipedia.org/wiki/Lie_group](http://en.wikipedia.org/wiki/Lie_group)
-
-
-
- 
- 
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
