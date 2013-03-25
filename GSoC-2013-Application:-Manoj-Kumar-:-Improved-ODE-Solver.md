@@ -37,7 +37,7 @@ The current ODE solver in sympy was the work started by Aaron Meurer as his GSoC
 
 The ode module has support for solving first order differential equations that can be classified as separable, linear, Bernoulli, Ricatti, exact, homogeneous, almost-linear(added by me), separable-reduced(added by me), and linear coefficients(will be added by me soon). By the end of my project, the ode solver would be able to solve first order differential equations, which cannot be classified into any of the above mentioned categories.
 
-* **Series Solutions to Second Order Differential Equations**
+* **Series Solutions to Second Order Homogeneous Differential Equations**
 
 At present, second order differential equations having constant coefficients and Liouville ODE's can be solved. One of the most powerful methods that can be used to solve other second order ODE's would be the power series method where the solution is expressed in the form of a power series.
 
@@ -55,7 +55,7 @@ These are the discussions in the mailing list, that led to finalising my GSoC pr
 
 Take the case of the simplest first order differential equation `dy / dx = f(x)` . The solution would be independent of `y` because as one moves along the y-axis, one solution would merge into another. The key would be to find such co-ordinates which are called canonical and convert every first order differential equation to the canonical system such that the solution is independent of `x` or `y` in that particular system.
 
-Considering the most general first order differential equation of the form `dy / dx = h(x, y)` The algorithm for finding the corresponding canonical co-ordinates is as follows:
+Considering the most general first order differential equation of the form `dy / dx = h(x, y)` The algorithm for finding the solution using Lie Groups is as follows:
 
 * Finding the infinitesimals, which help in constructing the canonical co-ordinates. This is done by solving the Partial Differential Equation.
 `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` , where ξ, η are the infinitesimals.
@@ -72,7 +72,12 @@ This would reduce it to the separable form `ds/dr = f(r)` , which can be solved 
 
 * Re-substituting `r(x,y)` and `s(x,y)` in terms of x and y to get the solution in the original co-ordinate system.
 
-**Series Solutions for second order ODE's**
+**Series Solutions for second order homogeneous ODE's**
+ 
+Any homogeneous second order differential equation can be represented in the general form `y'' + P(x)y' + Q(x)y = 0`. A powerful way to find the solution of the equation would be to represent it as a series solution about any specified point. The power series solution, can be subdivided into various categories depending upon the behavior of `P(x)` and `Q(x)` at the specified points. These categories would be
+
+* **When ``
+
  
 
 
