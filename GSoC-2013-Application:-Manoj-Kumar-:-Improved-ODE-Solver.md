@@ -124,4 +124,29 @@ Apart from these algorithms, the user should also be given the option to set his
 Once after finding the infinitesimals, which I believe should constitute a major portion of the project, the next three steps are comparitively trivial. However in the second step it should be made sure that the infinitesimals can be factorised easily, so that the equation for finding `r` isn't more complicated than the original ODE.
 
 **Series Solutions for second order homogeneous ODE's**
+* The first step would be to identify the singularity of `P(x)` and `Q(x)` at the given point. Observe the limits of `P(x), x*P(x), Q(x), x^2*Q(x)` at the given point.
+
+* If it is regular, then generate the recursion formula. The best way to do this would be to substitute `y = sigma(an*x^n)` in the relation and equate the `an`th coefficient. Pass this recursion formula to rsolve. If rsolve cannot output the necessary expansion, then generate the series expansion to a default number of terms, that can also be changed by the user.
+
+* If it is regular singular, then expand `P(x)` and `Q(x)` and find the respective coefficients of `P(x)` and `Q(x)` in the series expansions. Find the roots of the indicial equation, and use the recurrence relation `An*f(m + n) + A0*(m*pn + qn) + .... + An-1*((m + n -1)*p1 + q1)` to find the necessary coefficients.
+
+* If it is irregular singular, then raise NotImplementedError.
+
+# Examples(Prototype)
+
+The user interface should gel with the present dsolve module.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
