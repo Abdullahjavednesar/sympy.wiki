@@ -136,17 +136,19 @@ Once after finding the infinitesimals, which I believe should constitute a major
 
 The user interface should gel with the present dsolve module.
 
+    >>> from sympy import *
+    >>> from sympy.abc import x
+    >>> f = Function('f')
+    >>> dsolve(f(x).diff(x) - f(x) - f(x)/exp(x), hint = 'lie_groups')
+    Output : f(x) ==  [sqrt(C1*exp(2x) − 2*exp(x)) , -sqrt(C1*exp(2x) − 2*exp(x))]
+    >>> infinitesimals(f(x).diff(x) - ((f(x) - x*log(x))**2)/x**2) + log(x))
+    Output : [x, x + f(x)]
+    >>> dsolve(x*f(x).diff(x) - f(x)*(x*log(x**2/y)) + 2) , hint = 'lie_groups' , infinitesimals = [0, exp(-x)*f(x)])
+    Output : f(x) == x**2*exp(-C1*exp(-x))
 
+    
 
+    >>> 
 
-
-
-
-
-
-
-
-
-
-
+    
 
