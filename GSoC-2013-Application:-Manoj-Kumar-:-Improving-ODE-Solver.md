@@ -21,9 +21,12 @@ A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](htt
 # Contributions to sympy
 I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions.
 
-## Enhancements/upgrades
-* Enhancement to solving exact differential equations - [https://github.com/sympy/sympy/pull/1823](https://github.com/sympy/sympy/pull/1823)
-* Solving differential equations that can be reduced to separable form - [https://github.com/sympy/sympy/pull/1883](https://github.com/sympy/sympy/pull/1883)
+* Enhancement to solving exact differential equations - [Pull1823](https://github.com/sympy/sympy/pull/1823)
+* Solving differential equations that can be reduced to separable form - [Pull1883](https://github.com/sympy/sympy/pull/1883)
+* Almost linear differential equations - [Pull1864](https://github.com/sympy/sympy/pull/1864)
+* Direct Derivatives[WIP] - [Pull1814](https://github.com/sympy/sympy/pull/1814)
+* Bug fixes include [Pull1878](https://github.com/sympy/sympy/pull/1878) , [Pull1803](https://github.com/sympy/sympy/pull/1803) (My first PR), [Pull1835](https://github.com/sympy/sympy/pull/1835).
+
 
 
 
