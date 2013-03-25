@@ -63,8 +63,9 @@ Considering the most general first order differential equation of the form `dy /
 * Using the infinitesimals, to calculate the respective canonical co-ordinates by solving the Partial Differential Equations 
  `rx*ξ + ry*η = 0` and `sx*ξ + sy*η = 1`
 
- `r` can be found by, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
- `s` can be found by,  `dx/ξ = s`
+ `r` can be found by the differential equation, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
+
+ `s` can be found by the differential equation,  `dx/ξ = s`
 
 * Reconstructing the differential equation in the canonical co-ordinate system. This is done by,
 `ds/dr = (sx + h*sy)/(rx + h*ry)`
@@ -76,8 +77,35 @@ This would reduce it to the separable form `ds/dr = f(r)` , which can be solved 
  
 Any homogeneous second order differential equation can be represented in the general form `y'' + P(x)y' + Q(x)y = 0`. A powerful way to find the solution of the equation would be to represent it as a series solution about any specified point, `x0` . The power series solution, can be subdivided into various categories depending upon the behavior of `P(x)` and `Q(x)` at `x0`. These categories would be
 
-* When `P(x)` and `Q(x)` are  analytic at `x0`
-This being the most simplest case substituting, `y = sigma(an*x^n)' , would give a recurrence relation for the `n`th coefficient, which can be used to generate as many terms needed.
+* When `P(x)` and `Q(x)` are  analytic at `x0`:
+
+  This being the most simplest case substituting, `y = sigma(An*(x - x0)^n)` , would give a recurrence relation for the `n`th coefficient, which can be used to generate as many terms needed.
+
+* When `P(x)` and `Q(x)` are regular singular at `x0`:
+
+  A regular singular point is one in which the given functions `P(x)` and `Q(x)` themselves are not analytic, but `(x - x0)*P(x)` and `(x - x0)^2*Q(x)` are analytic. In these cases the power series solution for `y` is in the form of `y = (x - x0)^m*sigma(An*(x - x0)^n)` , where `m` can have two values. Substituting the power series solution in the differential equation would lead to the recurrence relation,
+``An*f(m + n) + A0*(m*pn + qn) + ....  + An-1*((m + n -1)*p1 + q1)`` , from which the corresponding terms can be generated.
+
+   The two values being the roots of the **indicial equation** (which corresponds to the function in the  recurrence relation) `m(m-1) + m*p0 + q0 = 0`. 
+  `p0` is the constant term in the expansion of `P(x)` in terms of `sigma(Pn*(x - x0)^n)`
+   and `q0` the constant term in the expansion of `Q(x)`. 
+
+  * If `m1` = `m2` , there cannot exist a second series solution.
+  * If `m1 - m2` is not an integer, then there are two possible series solutions
+  * However if `m1 - m2` is an integer, a series solution would exist for the larger root. For the smaller root, observing the recurrence relation when `n` is the difference between the larger root and smaller root, would give us insight on the presence of a second series solution.
+Putting `n` in the recurrence relation, the term `An*f(m + n)` would vanish. The sum of the other terms in the recurrence relation, is calculated. If they are found to be equal to be zero then `An` can be assumed to be zero and another series solution exists. 
+
+* When `P(x)` and `Q(x)` are irregular singular at `x0`:
+
+  This means `(x - x0)*P(x)` and `(x - x0)^2*Q(x)` are singular points, then the power series solutions cannot be found.
+
+# Implementation
+
+**Lie group methods for first order ODEs**
+
+As mentioned in the theory the first and most difficult step would be solving the PDE ,`ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` to find the infinitesimals which would be tougher than solving the differential equation itself. Interestingly, Maple has a set of six robust algorithms, which consists of heuristics or guessing solutions for `η` and `ξ` , so what I would be writing is essentially a clone of that in sympy. The six algorithms as described by Maple are
+
+*  
 
 
 
