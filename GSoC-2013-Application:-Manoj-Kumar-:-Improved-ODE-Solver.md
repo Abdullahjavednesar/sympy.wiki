@@ -74,15 +74,15 @@ This would reduce it to the separable form `ds/dr = f(r)` , which can be solved 
 
 **Series Solutions for second order homogeneous ODE's**
  
-Any homogeneous second order differential equation can be represented in the general form `y'' + P(x)y' + Q(x)y = 0`. A powerful way to find the solution of the equation would be to represent it as a series solution about any specified point. The power series solution, can be subdivided into various categories depending upon the behavior of `P(x)` and `Q(x)` at the specified points. These categories would be
+Any homogeneous second order differential equation can be represented in the general form `y'' + P(x)y' + Q(x)y = 0`. A powerful way to find the solution of the equation would be to represent it as a series solution about any specified point, `x0` . The power series solution, can be subdivided into various categories depending upon the behavior of `P(x)` and `Q(x)` at `x0`. These categories would be
 
-* **When ``
+* When `P(x)` and `Q(x)` are  analytic at `x0`
+This being the most simplest case substituting, `y = sigma(an*x^n)' , would give a recurrence relation for the `n`th coefficient, which can be used to generate as many terms needed.
 
- 
 
 
-   
 
- 
 
- 
+
+
+
