@@ -63,7 +63,7 @@ Considering the most general first order differential equation of the form `dy /
 * Using the infinitesimals, to calculate the respective canonical co-ordinates by solving the Partial Differential Equations 
  `rx*ξ + ry*η = 0` and `sx*ξ + sy*η = 1`
 
- `r` can be found by the differential equation, `dx/ξ = dy/ξ` where r would be the solution of the equation. 
+ `r` can be found by the differential equation, `dx/ξ = dy/η` where r would be the solution of the equation. 
 
  `s` can be found by the differential equation,  `dx/ξ = s`
 
@@ -119,4 +119,9 @@ The last two algorithms use a different approach for calculating the infinitesim
  
 * The sixth would be to build all possible polynomials of factor 2 using all the possible functions and derivatives of the ODE and finding out the form of X.
 
-Apart from these possible algorithms, the user should also be given the option to set his own heuristics for the infinitesimals.
+Apart from these algorithms, the user should also be given the option to set his own heuristics for the infinitesimals.
+
+Once after finding the infinitesimals, which I believe should constitute a major portion of the project, the next three steps are comparitively trivial. However in the second step it should be made sure that the infinitesimals can be factorised easily, so that the equation for finding `r` isn't more complicated than the original ODE.
+
+**Series Solutions for second order homogeneous ODE's**
+
