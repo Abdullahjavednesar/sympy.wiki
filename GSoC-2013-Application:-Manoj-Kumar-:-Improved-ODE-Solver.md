@@ -163,6 +163,97 @@ The user interface should gel with the present dsolve module.
     >>> recursion(eq) #This would be effective if function series is able to return the nth term of a series
     
     # Irregular singular point
+    >>> eq = (2*x**3)*f(x).diff(x,2) + x*(2*x + 1)*diff(x) - f(x)
+    Output: ValueError: Point is irregular singular, power series solution cannot be found.
 
-    
+# Timeline
+
+## Community bonding period
+* The principal focus in this period would be studying in detail ,the implementation of the six algorithms and ask guidance from my mentor, because I feel that would be the most challenging part of my project.
+ 
+* I would also brush up, the various concepts related to solving power series solution method of differential equations.
+
+* If possible, I would also start coding in this phase only, so that I get a head-start
+
+## Schedule
+
+**Week 1 - Week 4 (June 17 - July 15)** - Code the first four heuristics which have been mentioned in the Implementation Section. Each algorithm would correspond to a pull request
+
+**Week 5 and Week 6 (July 16 - July 29)** - Code the remaining two algorithms. Each algorithm would correspond to a pull request
+
+**Week 7 (July 30 - August 5)** -  
+
+  * Construct the canonical coordinate system using the infinitesimals 
+  
+  **Midterm Evaluation**
+  * Convert the solution in terms of `x` and `y` from canonical coordinates.
+
+**Week 8 and Week 9 (August 5 - August 19)** - 
+
+  * Start up with series solutions, implement conditions to classify the singularity of `P(x)` and `Q(x)`
+  * Implement methods to solve differential equations where `P(x)` and `Q(x)` are regular
+
+**Week 10 - Week 12 (August 19 - September 9)** - 
+
+  * Implement methods to solve differential equations where `P(x)` and `Q(x)` are regular singular, that have been discussed in the Implementation section.
+
+**Week 13 (September 9 - September 16)**
+
+  * Write improved tests, documentation and fix bugs that may arise
+
+**Future Work** - The hint lie-groups would be structure in such a way that if anyone wants to add support for second order differential equations, it could be done quite easily
+ 
+# Disclaimers
+
+* I am a self taught python programmer and I believe this project would teach me the best or most pythonic way of doing things.
+
+* This would be academic calendar during GSoC if I get selected.
+
+  **May 27** - GSoC Results
+
+  **May 21 - mid July** - Compulsory industrial training as part of my coursework (around 6 hours a day). Inspite of that I believe I would be able to manage 40 hours a week.
+
+  **mid July - August 1** - Summer break. It is because of this reason, I have focussed on the most challenging part of my project during this period of time.
+
+  **August 1 - GSoC end** - I would be in my junior year, but again I can comfortably manage 40 hours a week.
+
+# References
+
+1. Symmetries and Differential Equations - George W.Bluman and Sukeyuki Kumei
+
+2. Solving Differential Equations by Symmetry Groups - John Starrett
+
+3. Computer Algebra Solving of first order ODE's using Symmetry Methods - E.S Cheb-Terrab, L.G.S Duarte, L.A.C.P da Mota
+
+4. Differential Equations with Applications and Hiistorical Notes - George E. Simmons
+
+5. [http://en.wikipedia.org/wiki/Lie_group](http://en.wikipedia.org/wiki/Lie_group)
+
+
+
+ 
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
