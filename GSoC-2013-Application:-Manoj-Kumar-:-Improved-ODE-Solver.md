@@ -103,14 +103,20 @@ Putting `n` in the recurrence relation, the term `An*f(m + n)` would vanish. The
 
 **Lie group methods for first order ODEs**
 
-As mentioned in the theory the first and most difficult step would be solving the PDE ,`ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` to find the infinitesimals which would be tougher than solving the differential equation itself. Interestingly, Maple has a set of six robust algorithms, which consists of heuristics or guessing solutions for `η` and `ξ` , so what I would be writing is essentially a clone of that in sympy. The six algorithms as described by Maple are
+As mentioned in the theory the first and most difficult step would be solving the PDE ,`ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` to find the infinitesimals which would be tougher than solving the differential equation itself. Interestingly, Maple has a set of six robust algorithms, which consists of heuristics or guessing solutions for `η` and `ξ` , so what I would be trying to write is essentially a clone of that in sympy. The six algorithms as described by Maple are
 
-*  
+*  The first set of algorithms, deals with one of `η` and `ξ` , to be zero and the other to be a function of `x` or `y` . This will reduce the partial differential equation `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` to a simpler ODE. Let us assume the case in which `ξ` is zero and 'η' is a function of x, then the PDE reduces to the form `dη/dx - η*hy = 0` . If `hy` is a function that can be factorized easily into `x` and `y` terms , then this is the principal heuristic.
 
+* The second set would be assuming one of the infinitesimals to be zero and the other to be a function `f(x)*g(y)`. `f(x)` is unknown while `g(x)` would be determined by extracting factors from the numerator  and the denominator.
 
+* The third set of algorithms would be to assume bivariate polynomials for the infinitesimals, whose maximum degree can be determined by observing the differential equation.
 
+* The fourth set assumes one of the infinitesimals to be a function of `x` and the other to be a function of `y`. Let us assume 'η' is a function of `y` and `ξ` is a function of `x` ,the PDE `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` reduces to `(ηy − ξx )*h − (ξ*hx + η*hy) = 0`. Subexpressions are built individually for `η` and `ξ` and solved, which implies trying to solve `ηy*h − η*hy = 0` and `−ξx*h − ξ*hx= 0` . Since they are ODE's there are many possible solutions for both, however Maple restricts itself to two solutions for each ODE, leaving to four possible solution pairs which are tried for.
 
+The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0' after solving for X , `η` and `ξ` can be set accordingly.
 
+* The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation.
+ 
+* The sixth would be to build all possible polynomials of factor 2 using all the possible functions and derivatives of the ODE and finding out the form of X.
 
-
-
+Apart from these possible algorithms, the user should also be given the option to set his own heuristics for the infinitesimals.
