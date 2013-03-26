@@ -250,7 +250,7 @@ Python Software Foundation, to get an outside opinion.  If there are any
 doubts, we will also use the main GSoC list for mentors.  This is so that we
 can make sure that the student was not treated/failed unfairly.
 
-From the 24 students that SymPy had so far, one project had to be ended at
+From the 30 students that SymPy had so far, one project had to be ended at
 midterm, and we followed the above procedure in that case.
 
 # What is your plan for dealing with disappearing mentors?
@@ -264,8 +264,9 @@ Furthermore, we encourage students to interact with the whole community, and
 ask the whole community for help (i.e., on the IRC channel or on the mailing
 list) if they have a problem, rather than asking just one person.  This will
 help them to become better members of the community and will also make it
-easier for the whole community to monitor their progress.  Hopefully, in the
-unlikely case that a mentor disappears or even if he has to become less
+easier for the whole community to monitor their progress, as well as increase
+the chance of the students to stick around after the GSoC is over.  Hopefully,
+in the unlikely case that a mentor disappears or even if he has to become less
 available for a little while, it will not be a huge issue for this reason.
 Additionally, in the past, exceptional GSoC students have helped each other
 out, though obviously we will not rely on this happening.
@@ -274,7 +275,7 @@ If, given the above, there is still some problem, both of the admins, Aaron
 Meurer (the current project leader) and Ondřej Čertík (the former project
 leader) are ready to step up and become a mentor for any project if needed.
 
-As shown by the five years of our experience with GSoC, this model seems to
+As shown by the past six years of our experience with GSoC, this model seems to
 work very well for us.
 
 # What steps will you take to encourage students to interact with your project's community before and during the program?
