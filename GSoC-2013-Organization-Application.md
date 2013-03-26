@@ -8,8 +8,6 @@ TODO:
 
 * why in 2013 --- update our experience from last year.
 
-* check the push access --- update the number
-
 
 # Organization id
 
