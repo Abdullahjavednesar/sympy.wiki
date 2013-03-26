@@ -4,6 +4,13 @@ for SymPy to be an organization.
 
 I have updated this with this year's questions. Please edit the answers.
 
+TODO:
+
+* why in 2013 --- update our experience from last year.
+
+* check the push access --- update the number
+
+
 # Organization id
 
 sympy
