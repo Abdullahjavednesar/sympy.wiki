@@ -288,20 +288,20 @@ tracker:
 
 [[http://code.google.com/p/sympy/issues/list?q=label:EasyToFix]]
 
-This is so that we can make sure that they can submit a patch (if they can't
-we teach them at this stage) and also so that we have some experience with how
-they interact over email.  We will communicate with them very frequently
-before they are accepted, and try to get them involved in our community.  As
-was discussed in the previous questions, if we find that a student cannot
-do these fundamental things, then he or she will not be accepted to the
-program.
+This is so that we can make sure that they can submit a patch and use git (if
+they can't we teach them at this stage) and also so that we have some
+experience with how they interact over email.  We will communicate with them
+very frequently before they are accepted, and try to get them involved in our
+community.  As was discussed in the previous questions, if we find that a
+student cannot do these fundamental things, then he or she will not be accepted
+to the program.
 
 During the program, they need to blog once a week about their progress and are
 encouraged to become active members of our community.  The mentors will also
 have a meeting with the students regularly (once a week) to monitor their
 progress.  We will leave this up to the mentor and the student to schedule,
 because they may have problematic schedules to synchronize, but we will
-encourage them to do any meeting on publicly, such as on our logged public IRC
+encourage them to do any meeting publicly, such as on our logged public IRC
 channel, so that it is public to the entire community.  If it is more
 accessible to the mentor and student to meet in over some other medium (e.g.,
 over phone or in person), we will ask them to provide minutes of the meeting
