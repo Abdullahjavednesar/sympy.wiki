@@ -205,7 +205,7 @@ project.
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
 
-In particular, fifteen people have push access to the main SymPy repository at
+In particular, fourteen people have push access to the main SymPy repository at
 the time of writing this text. Those are people that have already proven to be
 part of the SymPy community and proven that they can be trusted. This is an
 obvious pool of people to choose from. However, in the past, we also had
