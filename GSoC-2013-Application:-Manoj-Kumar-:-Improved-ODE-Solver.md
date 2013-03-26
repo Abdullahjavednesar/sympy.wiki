@@ -168,40 +168,61 @@ The user interface should gel with the present dsolve module.
 
 # Timeline
 
-## Community bonding period
+**Community bonding period(May 27 - June 17)**
+
+**Goal** : Community bonding
+  
 * The principal focus in this period would be studying in detail ,the implementation of the six algorithms and ask guidance from my mentor, because I feel that would be the most challenging part of my project.
  
 * I would also brush up, the various concepts related to solving power series solution method of differential equations.
 
 * If possible, I would also start coding in this phase only, so that I get a head-start
 
-## Schedule
+**Week 1 - Week 4 (June 17 - July 15)** -
+ 
+**Goal**: Implement first four algorithms 
 
-**Week 1 - Week 4 (June 17 - July 15)** - Code the first four heuristics which have been mentioned in the Implementation Section. Each algorithm would correspond to a pull request
+* Code the first four heuristics which have been mentioned in the Implementation Section. 
 
-**Week 5 and Week 6 (July 16 - July 29)** - Code the remaining two algorithms. Each algorithm would correspond to a pull request
+* Each algorithm would correspond to a pull request
 
-**Week 7 (July 30 - August 5)** -  
+**Week 5 - Week 7 (July 16 - August 5)**
 
-  * Construct the canonical coordinate system using the infinitesimals 
+**Goal**: Finish coding a non-classifiable first order differential equation engine 
+
+* Code the remaining two algorithms.
+
+* Each algorithm would correspond to a pull request
+
+* Construct the canonical coordinate system using the infinitesimals 
   
-  **Midterm Evaluation**
-  * Convert the solution in terms of `x` and `y` from canonical coordinates.
+**Midterm Evaluation**
 
-**Week 8 and Week 9 (August 5 - August 19)** - 
+* Convert the solution in terms of `x` and `y` from canonical coordinates.
 
-  * Start up with series solutions, implement conditions to classify the singularity of `P(x)` and `Q(x)`
-  * Implement methods to solve differential equations where `P(x)` and `Q(x)` are regular
+* Fix bugs if any
+
+**Week 8 - Week 9 (August 5 - August 19)** - 
+
+**Goals** - Start coding the series engine
+
+* Implement conditions to classify the singularity of `P(x)` and `Q(x)`
+
+* Implement methods to find power series solutions where `P(x)` and `Q(x)` are regular
 
 **Week 10 - Week 12 (August 19 - September 9)** - 
 
-  * Implement methods to solve differential equations where `P(x)` and `Q(x)` are regular singular, that have been discussed in the Implementation section.
+**Goals** - Finish coding a series solver engine for homogeneous second order differential equations
+
+* Implement methods to find power series solutions where `P(x)` and `Q(x)` are regular singular, that have been discussed in the Implementation section.
 
 **Week 13 (September 9 - September 16)**
 
-  * Write improved tests, documentation and fix bugs that may arise
+**Goals** - Final Evaluation
 
-**Future Work** - The hint lie-groups would be structure in such a way that if anyone wants to add support for second order differential equations, it could be done quite easily 
+* Write improved tests, documentation and fix bugs that may arise
+
+**Future Work** - The hint lie-groups would be structured in such a way that if anyone wants to add support for second order differential equations and partial differential equations it can be done quite easily.
 
 # References
 
