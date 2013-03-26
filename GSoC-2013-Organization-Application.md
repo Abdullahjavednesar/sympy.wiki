@@ -4,11 +4,6 @@ for SymPy to be an organization.
 
 I have updated this with this year's questions. Please edit the answers.
 
-TODO:
-
-* why in 2013 --- update our experience from last year.
-
-
 # Organization id
 
 sympy
@@ -133,7 +128,8 @@ a huge boost to the project, and it will be beneficial for the students, who
 will get the chance to write code for an open source project (and get paid for
 it).
 
-Our participation last year as an official mentoring organization for the
+Our participation from two years ago as an official mentoring organization for
+the
 first time was very successful.  A full report is available at
 [[https://github.com/sympy/sympy/wiki/gsoc-2011-report]].  See also the
 summary on the Google Open Source Blog
@@ -144,19 +140,22 @@ these projects would have never happened without GSoC, as our active community
 members would not have the time to do this work nor, in many cases, the
 background knowledge required for the implementation.
 
-This also boosted our community, as many of the students are still active.
-Indeed, at the time of this writing, almost half of the core developers with
-push access to the main development repo originated as GSoC students.  Without
-this program, it is unlikely that any of them would have ever joined the
-project.
+This also boosted our community, as 5 of the 9 students are still active till
+today.  Indeed, at the time of this writing, almost half of the core developers
+with push access to the main development repo originated as GSoC students.
+Without this program, it is unlikely that any of them would have ever joined
+the project.
 
-We have also participated in the Google Code-in.  See the summary at
+We have also participated in the Google Code-in in 2011.  See the summary at
 [[http://google-opensource.blogspot.com/2012/02/google-code-in-students-simply-best.html]].
 Thanks to that, many little things all over SymPy got fixed that otherwise
 wouldn't (SymPy Live improvements, mobile version of the site, translations of
 the site, our Sphinx documentation, doctests, docstrings and many other).
 
-Before last year, SymPy had participated in GSoC under the umbrella of the
+Last year we had 6 students, and the overall boost to SymPy has been enormous
+as well.
+
+Before 2011, SymPy had participated in GSoC under the umbrella of the
 Python Software Foundation, the Space Telescope Science Institute, and
 Portland State University.  However, there is more competition for students
 applying under an umbrella organization, meaning that SymPy might not get as
