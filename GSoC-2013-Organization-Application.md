@@ -4,6 +4,13 @@ for SymPy to be an organization.
 
 I have updated this with this year's questions. Please edit the answers.
 
+TODO:
+
+* why in 2013 --- update our experience from last year.
+
+* check the push access --- update the number
+
+
 # Organization id
 
 sympy
@@ -162,7 +169,7 @@ instead of directly to SymPy.
 
 # What is the URL for your Ideas page?
 
-[[https://github.com/sympy/sympy/wiki/GSoC-2012-Ideas]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2013-Ideas]]
 
 # What is the main development mailing list for your organization?
 
@@ -179,7 +186,7 @@ N/A
 # Does your organization have an application template you would like to see students use? If so, please provide it now.
 
 Please see
-[[https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Template]].
+[[https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Template]].
 
 # What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
@@ -191,8 +198,9 @@ mentors who are familiar with the concepts that the student will be
 implementing.  In SymPy, these are often mathematically complicated, so it is
 useful to have a mentor who understands them well.  And of course, if someone
 whom we feel meets the above qualifications wants to mentor a particular
-student, we will let him, because that person is the most likely to be the
-best person to stick with that student and help him to complete his project.
+student, we will let him/her, because that person is the most likely to be the
+best person to stick with that student and help him or her to complete his
+project.
 
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
@@ -240,17 +248,17 @@ reduced amount of work than to do nothing at all.  If nothing works, we may be
 forced to fail the student in his midterm or final evaluation, but this will
 be a last resort, because it will be to everyone's benefit if the student can
 be brought back on track.  If the student stops being responsive, we will
-require him to report daily on what work he did.
+require him/her to report daily on what work he or she did.
 
-If that doesn't help, then before failing him, we will raise the issue among
-all the mentors.  In the past it was discussed with the Python Software
+If that doesn't help, then before failing him or her, we will raise the issue
+among all the mentors.  In the past it was discussed with the Python Software
 Foundation, who was the umbrella organization.  As a standalone organization,
 we will try to discuss this (privately) with similar organizations, like the
 Python Software Foundation, to get an outside opinion.  If there are any
 doubts, we will also use the main GSoC list for mentors.  This is so that we
 can make sure that the student was not treated/failed unfairly.
 
-From the 24 students that SymPy had so far, one project had to be ended at
+From the 30 students that SymPy had so far, one project had to be ended at
 midterm, and we followed the above procedure in that case.
 
 # What is your plan for dealing with disappearing mentors?
@@ -264,17 +272,18 @@ Furthermore, we encourage students to interact with the whole community, and
 ask the whole community for help (i.e., on the IRC channel or on the mailing
 list) if they have a problem, rather than asking just one person.  This will
 help them to become better members of the community and will also make it
-easier for the whole community to monitor their progress.  Hopefully, in the
-unlikely case that a mentor disappears or even if he has to become less
-available for a little while, it will not be a huge issue for this reason.
-Additionally, in the past, exceptional GSoC students have helped each other
-out, though obviously we will not rely on this happening.
+easier for the whole community to monitor their progress, as well as increase
+the chance of the students to stick around after the GSoC is over.  Hopefully,
+in the unlikely case that a mentor disappears or even if he or she has to
+become less available for a little while, it will not be a huge issue for this
+reason.  Additionally, in the past, exceptional GSoC students have helped each
+other out, though obviously we will not rely on this happening.
 
 If, given the above, there is still some problem, both of the admins, Aaron
 Meurer (the current project leader) and Ondřej Čertík (the former project
 leader) are ready to step up and become a mentor for any project if needed.
 
-As shown by the five years of our experience with GSoC, this model seems to
+As shown by the past six years of our experience with GSoC, this model seems to
 work very well for us.
 
 # What steps will you take to encourage students to interact with your project's community before and during the program?
@@ -286,20 +295,20 @@ tracker:
 
 [[http://code.google.com/p/sympy/issues/list?q=label:EasyToFix]]
 
-This is so that we can make sure that they can submit a patch (if they can't
-we teach them at this stage) and also so that we have some experience with how
-they interact over email.  We will communicate with them very frequently
-before they are accepted, and try to get them involved in our community.  As
-was discussed in the previous questions, if we find that a student cannot
-do these fundamental things, then he or she will not be accepted to the
-program.
+This is so that we can make sure that they can submit a patch and use git (if
+they can't we teach them at this stage) and also so that we have some
+experience with how they interact over email.  We will communicate with them
+very frequently before they are accepted, and try to get them involved in our
+community.  As was discussed in the previous questions, if we find that a
+student cannot do these fundamental things, then he or she will not be accepted
+to the program.
 
 During the program, they need to blog once a week about their progress and are
 encouraged to become active members of our community.  The mentors will also
 have a meeting with the students regularly (once a week) to monitor their
 progress.  We will leave this up to the mentor and the student to schedule,
 because they may have problematic schedules to synchronize, but we will
-encourage them to do any meeting on publicly, such as on our logged public IRC
+encourage them to do any meeting publicly, such as on our logged public IRC
 channel, so that it is public to the entire community.  If it is more
 accessible to the mentor and student to meet in over some other medium (e.g.,
 over phone or in person), we will ask them to provide minutes of the meeting
@@ -314,6 +323,18 @@ interaction in open source.  In the past, we have found that it is those
 students who have these good habits who tend to stick around.
 
 # What will you do to encourage that your accepted students stick with the project after Google Summer of Code concludes?
+
+Making sure that the accepted students stick around has been the most important
+thing for us (besides actually finishing their projects), because that is the
+only way to grow our community. We do not view GSoC as a two months program,
+but rather as a great opportunity to get more people involved with the project
+on the long term.
+
+We have found that the most effective way to get students hooked in is to
+directly encourage them to post and discuss issue on our public mailinglist and
+to publicly help other people (not just other GSoC students but anybody who
+needs help). And not be afraid to spent at least 10% of their time doing just
+that.
 
 After the program is over, the students already have their blogs, which are
 synchronized with [[http://planet.sympy.org/]], and usually if they blogged
