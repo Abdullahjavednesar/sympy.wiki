@@ -82,12 +82,18 @@ successful in their projects.  The details are here:
 [[https://github.com/sympy/sympy/wiki/GSoC-2010-Report]]
 
 In 2011, we participated as an official mentoring organization for the first
-time.  We mentored nine students, all of whom were successful in their projects.  The details
-are here:
+time. We mentored nine students, all of whom were successful in their
+projects. The details are here:
 
 [[https://github.com/sympy/sympy/wiki/GSoC-2011-Report]]
 
-A total of 24 out of 25 GSoC projects (23 out of 24 students) were successful,
+In 2012, we participated as an official mentoring organization for the second
+time. We mentored six students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2012-Report-Links]]
+
+A total of 30 out of 31 GSoC projects (29 out of 30 students) were successful,
 and they incredibly boosted SymPy's development. Some of the students who did
 this program have continued developing for SymPy after the program ended,
 again helping to boost the program.  Not only are these students sticking around and writing code, but many
