@@ -191,8 +191,9 @@ mentors who are familiar with the concepts that the student will be
 implementing.  In SymPy, these are often mathematically complicated, so it is
 useful to have a mentor who understands them well.  And of course, if someone
 whom we feel meets the above qualifications wants to mentor a particular
-student, we will let him, because that person is the most likely to be the
-best person to stick with that student and help him to complete his project.
+student, we will let him/her, because that person is the most likely to be the
+best person to stick with that student and help him or her to complete his
+project.
 
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
@@ -240,10 +241,10 @@ reduced amount of work than to do nothing at all.  If nothing works, we may be
 forced to fail the student in his midterm or final evaluation, but this will
 be a last resort, because it will be to everyone's benefit if the student can
 be brought back on track.  If the student stops being responsive, we will
-require him to report daily on what work he did.
+require him/her to report daily on what work he or she did.
 
-If that doesn't help, then before failing him, we will raise the issue among
-all the mentors.  In the past it was discussed with the Python Software
+If that doesn't help, then before failing him or her, we will raise the issue
+among all the mentors.  In the past it was discussed with the Python Software
 Foundation, who was the umbrella organization.  As a standalone organization,
 we will try to discuss this (privately) with similar organizations, like the
 Python Software Foundation, to get an outside opinion.  If there are any
@@ -266,10 +267,10 @@ list) if they have a problem, rather than asking just one person.  This will
 help them to become better members of the community and will also make it
 easier for the whole community to monitor their progress, as well as increase
 the chance of the students to stick around after the GSoC is over.  Hopefully,
-in the unlikely case that a mentor disappears or even if he has to become less
-available for a little while, it will not be a huge issue for this reason.
-Additionally, in the past, exceptional GSoC students have helped each other
-out, though obviously we will not rely on this happening.
+in the unlikely case that a mentor disappears or even if he or she has to
+become less available for a little while, it will not be a huge issue for this
+reason.  Additionally, in the past, exceptional GSoC students have helped each
+other out, though obviously we will not rely on this happening.
 
 If, given the above, there is still some problem, both of the admins, Aaron
 Meurer (the current project leader) and Ondřej Čertík (the former project
