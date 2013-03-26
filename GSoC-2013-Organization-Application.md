@@ -162,7 +162,7 @@ instead of directly to SymPy.
 
 # What is the URL for your Ideas page?
 
-[[https://github.com/sympy/sympy/wiki/GSoC-2012-Ideas]]
+[[https://github.com/sympy/sympy/wiki/GSoC-2013-Ideas]]
 
 # What is the main development mailing list for your organization?
 
