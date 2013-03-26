@@ -201,23 +201,7 @@ The user interface should gel with the present dsolve module.
 
   * Write improved tests, documentation and fix bugs that may arise
 
-**Future Work** - The hint lie-groups would be structure in such a way that if anyone wants to add support for second order differential equations, it could be done quite easily
- 
-# Disclaimers
-
-* I am a self taught python programmer and I believe this project would teach me the best or most pythonic way of doing things.
-
-* This would be academic calendar during GSoC if I get selected.
-
-  **May 27** - GSoC Results
-
-  **May 21 - mid July** - Compulsory industrial training as part of my coursework (around 6 hours a day). Inspite of that I believe I would be able to manage 40 hours a week.
-
-  **mid July - August 1** - Summer break. It is because of this reason, I have focussed on the most challenging part of my project during this period of time.
-
-  **August 1 - GSoC end** - I would be starting my junior year, but again I believe I can comfortably manage 40 hours a week.
-
-  Throughout this entire period GSoC would be my first priority, as I have no other "big' project.
+**Future Work** - The hint lie-groups would be structure in such a way that if anyone wants to add support for second order differential equations, it could be done quite easily 
 
 # References
 
