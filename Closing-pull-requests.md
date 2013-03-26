@@ -20,6 +20,11 @@ sending a pull request to the original submitter's branch. If the submitter
 does not respond, close the original pull request and open a new one against
 SymPy with the fixes.
 
+Finally, if the code in the pull request is fine as it is, but is just waiting
+on more features, we should just merge the pull request.  It is better to put
+work in progress code in master than to have it sit around getting stale in a
+pull request.
+
 When a pull request is closed we will do the following:
 
 * Post a github message to the pull request to confirm that everyone is fine
