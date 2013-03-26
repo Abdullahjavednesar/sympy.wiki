@@ -326,7 +326,7 @@ This includes numerous smaller subprojects.
 * **Status**: SymPy has a number of disconnected projects related to
  Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix
  Expressions, Indexed (for code generation), Geometric Algebra, Differential
- Geometry, Tensor Canonicalization (currently a pull request), and various projects in Physics.
+ Geometry, Tensor Canonicalization, and various projects in Physics.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, NumPy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
