@@ -330,8 +330,9 @@ on the long term.
 We have found that the most effective way to get students hooked in is to
 directly encourage them to post and discuss issue on our public mailinglist and
 to publicly help other people (not just other GSoC students but anybody who
-needs help). And not be afraid to spent at least 10% of their time doing just
-that.
+needs help). As well as reviewing pull requests at github of other people ---
+that is maybe the best way to get students integrated in our community. And not
+be afraid to spent 10% (or even 20%) of their time doing just that.
 
 After the program is over, the students already have their blogs, which are
 synchronized with [[http://planet.sympy.org/]], and usually if they blogged
