@@ -1,4 +1,4 @@
-IPython has the following policy on closing pull requests.  The goal of this policy is to keep our pull request queue small and allow us to focus on code that is being actively developed and has a strong chance of being merged in master soon.
+SymPy has the following policy on closing pull requests.  The goal of this policy is to keep our pull request queue small and allow us to focus on code that is being actively developed and has a strong chance of being merged in master soon.
 
 A pull request will be closed when:
 
@@ -30,6 +30,6 @@ continue to work on this. Please contact us if you have any questions.
 
 Thanks for contributing.
 
-see https://github.com/ipython/ipython/wiki/Dev%3A-Closing-pull-requests/ for 
+see https://github.com/sympy/sympy/wiki/Dev:-Closing-pull-requests for 
 our policies on closing pull request.
 ```
