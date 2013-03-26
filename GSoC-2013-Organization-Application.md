@@ -317,6 +317,18 @@ students who have these good habits who tend to stick around.
 
 # What will you do to encourage that your accepted students stick with the project after Google Summer of Code concludes?
 
+Making sure that the accepted students stick around has been the most important
+thing for us (besides actually finishing their projects), because that is the
+only way to grow our community. We do not view GSoC as a two months program,
+but rather as a great opportunity to get more people involved with the project
+on the long term.
+
+We have found that the most effective way to get students hooked in is to
+directly encourage them to post and discuss issue on our public mailinglist and
+to publicly help other people (not just other GSoC students but anybody who
+needs help). And not be afraid to spent at least 10% of their time doing just
+that.
+
 After the program is over, the students already have their blogs, which are
 synchronized with [[http://planet.sympy.org/]], and usually if they blogged
 interesting things, they already built a nice community around their blogs,
