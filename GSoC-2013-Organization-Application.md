@@ -22,15 +22,15 @@ makes it available everywhere Python can be used. It also has a liberal BSD
 license allowing other open source projects and commercial companies to make
 use of SymPy in their own projects.
 
-SymPy has a vast array of potential applications, from theoretical physics
-(atomic physics, quantum field theory, general relativity, classical mechanics
-and dynamics, quantum computing and information...), applied math (solving
-algebraic and differential equations, automatic code generation for finite
-element and other solvers, ...), teaching (calculus, integrals, derivatives,
-limits, polynomial algorithms, ...), web (it runs on the Google App Engine),
-and it can also be included as a library in any scientific code.  There are
-also several commercial applications in Google Play that use SymPy as the
-symbolic engine.
+SymPy has a vast array of potential applications, from physics (atomic physics,
+quantum field theory, general relativity, classical mechanics and dynamics,
+quantum computing and information...), math (solving algebraic and differential
+equations, automatic code generation for finite element and other solvers,
+number theory, group theory, ...), teaching (calculus, integrals, derivatives,
+limits, polynomial algorithms, ...), web (e.g., it runs on the Google App
+Engine), and it can also be included as a library in any scientific code.
+There are also several commercial applications in Google Play that use SymPy as
+the symbolic engine.
 
 SymPy has a large, active development team that has increased non-stop since
 2007 (ref: [[http://www.ohloh.net/p/sympy]]) thanks to an extensible
