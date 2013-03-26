@@ -179,7 +179,7 @@ N/A
 # Does your organization have an application template you would like to see students use? If so, please provide it now.
 
 Please see
-[[https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Template]].
+[[https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Template]].
 
 # What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
