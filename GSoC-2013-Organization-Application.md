@@ -315,10 +315,10 @@ to work very well for us.
 
 We require all applicants to submit a patch to the project that gets reviewed
 and pushed in (see
-[[https://google-melange.appspot.com/gsoc/profile/org_admin/google/gsoc2013]]
-for a full list of our requirements).  We do not require that this be a
-particularly complicated patch.  In fact, we will reference to them the easy
-to fix issues in our tracker:
+[[https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Template]] for a
+full list of our requirements).  We do not require that this be a particularly
+complicated patch.  In fact, we will reference to them the easy to fix issues
+in our tracker:
 
 [[http://code.google.com/p/sympy/issues/list?q=label:EasyToFix]]
 
