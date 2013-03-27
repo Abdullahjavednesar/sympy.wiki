@@ -180,15 +180,6 @@ http://groups.google.com/group/sympy
 
 \#sympy on Freenode
 
-# If your organization has not previously participated in Google Summer of Code, have you applied in the past? If so, for what year(s)?
-
-N/A
-
-# Does your organization have an application template you would like to see students use? If so, please provide it now.
-
-Please see
-[[https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Template]].
-
 # What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
 
 Our mentors will be chosen from members of the community who have shown
