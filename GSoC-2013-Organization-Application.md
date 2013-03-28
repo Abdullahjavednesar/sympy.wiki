@@ -29,9 +29,10 @@ differential equations, automatic code generation for finite element and other
 solvers, number theory, group theory, ...), teaching (calculus, integrals,
 derivatives, limits, polynomial algorithms, ...), web (e.g., it runs on the
 Google App Engine, see http://live.sympy.org and http://gamma.sympy.org), and
-it can also be included as a library in any scientific code.  There are
+it can also be included as a library in any scientific code. There are
 several commercial applications that use SymPy as the symbolic engine,
-including some in Google Play and the App Store.
+including some in Google Play and the App Store. SymPy also acts as a core 
+component for other open source projects such as the PyDy project (http://pydy.org).
 
 SymPy has a large, active development team that has increased non-stop since
 2007 (ref: [[http://www.ohloh.net/p/sympy]]) thanks to an extensible
