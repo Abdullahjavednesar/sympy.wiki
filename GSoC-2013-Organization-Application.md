@@ -4,6 +4,10 @@ for SymPy to be an organization.
 
 I have updated this with this year's questions. Please edit the answers.
 
+The deadline for the application has passed. Please don't edit this page
+anymore. If you want to make an edit, please edit
+[next year's application](GSoC-2014-Organization-Application).
+
 # Organization id
 
 sympy
@@ -31,7 +35,7 @@ derivatives, limits, polynomial algorithms, ...), web (e.g., it runs on the
 Google App Engine, see http://live.sympy.org and http://gamma.sympy.org), and
 it can also be included as a library in any scientific code. There are
 several commercial applications that use SymPy as the symbolic engine,
-including some in Google Play and the App Store. SymPy also acts as a core 
+including some in Google Play and the App Store. SymPy also acts as a core
 component for other open source projects such as the PyDy project (http://pydy.org).
 
 SymPy has a large, active development team that has increased non-stop since
