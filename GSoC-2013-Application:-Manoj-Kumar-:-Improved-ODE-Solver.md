@@ -37,7 +37,7 @@ The current ODE solver in sympy was the work started by Aaron Meurer as his GSoC
 
 * **Solving non classifiable first order ODE using Lie Groups**
 
-The ode module has support for solving first order differential equations that can be classified as separable, linear, Bernoulli, Ricatti, exact, homogeneous, almost-linear(added by me), separable-reduced(added by me), and linear coefficients(will be added by me soon). By the end of my project, the ode solver would be able to solve first order differential equations, which cannot be classified into any of the above mentioned categories.
+The ode module has support for solving first order differential equations that can be classified as separable, linear, Bernoulli, Ricatti, exact, homogeneous, almost-linear, separable-reduced, and linear coefficients(added by me). By the end of my project, the ode solver would be able to solve first order differential equations, which cannot be classified into any of the above mentioned categories.
 
 * **Series Solutions to Second Order Homogeneous Differential Equations**
 
@@ -45,7 +45,7 @@ At present, second order differential equations having constant coefficients and
 
 ## Inspiration
 
-My project proposal idea, is partly inspired by a course that I had taken last semester which involved differential equations, and also partly by the fact that all my work in sympy has been in the differential equation field.
+My project proposal idea, is partly inspired by a course that I had taken last semester which involved differential equations, and also partly by the fact that almost all my work in sympy has been in the differential equation field.
 
 These are the discussions in the mailing list, that led to finalising my GSoC project idea:
 * [https://groups.google.com/forum/?fromgroups=#!topic/sympy/C4btttnGJss](https://groups.google.com/forum/?fromgroups=#!topic/sympy/C4btttnGJss)
