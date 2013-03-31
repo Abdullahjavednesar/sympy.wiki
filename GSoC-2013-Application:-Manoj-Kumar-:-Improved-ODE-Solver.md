@@ -25,7 +25,9 @@ I have been working with the ode solver of sympy for quite some time now, and I'
 * Solving differential equations that can be reduced to separable form - [Pull1883](https://github.com/sympy/sympy/pull/1883)
 * Almost linear differential equations - [Pull1864](https://github.com/sympy/sympy/pull/1864)
 * Direct Derivatives[WIP] - [Pull1814](https://github.com/sympy/sympy/pull/1814)
+* Differential equations with linear coefficients - [Pull1940](https://github.com/sympy/sympy/pull/1940)
 * Bug fixes include [Pull1878](https://github.com/sympy/sympy/pull/1878) , [Pull1803](https://github.com/sympy/sympy/pull/1803) (My first PR), [Pull1835](https://github.com/sympy/sympy/pull/1835).
+* I've also helped in the following PR's [Pull 1928](https://github.com/sympy/sympy/pull/1928) and [Pull1833]https://github.com/sympy/sympy/pull/1833
 
 # Project Idea
 
