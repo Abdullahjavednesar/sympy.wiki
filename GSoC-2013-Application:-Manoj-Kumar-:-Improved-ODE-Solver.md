@@ -109,17 +109,25 @@ As mentioned in the theory the first and most difficult step would be solving th
 
 *  The first set of algorithms, deals with one of `η` and `ξ` , to be zero and the other to be a function of `x` or `y` . This will reduce the partial differential equation `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` to a simpler ODE. Let us assume the case in which `ξ` is zero and 'η' is a function of x, then the PDE reduces to the form `dη/dx - η*hy = 0` . If `hy` is a function that can be factorized easily into `x` and `y` terms , then this is the principal heuristic.
 
-* The second set would be assuming one of the infinitesimals to be zero and the other to be a function `f(x)*g(y)`. `f(x)` is unknown while `g(x)` would be determined by extracting factors from the numerator  and the denominator.
+A simple example of this would be the differential equation mentioned in [2] `y' = y/x + x` . Here it can be seen that on substituting, `ξ = 0` and `η` as a function of `x`, it reduces to a simple differential equation in `η`. One approach might be to notice when `ξ = 0`, the PDE reduces to `ηx + ηy*h − η*hy = 0.`.
+If `h/hy` is found to be algebraically simpler than `h` itself, `η` can be assumed to be a function of y. The same condition holds good for `ξ` also.
 
-* The third set of algorithms would be to assume bivariate polynomials for the infinitesimals, whose maximum degree can be determined by observing the differential equation.
+* The second set would be assuming one of the infinitesimals to be zero and the other to be a function `f(x)*g(y)`. One function is unknown while the other would be determined by extracting factors from the numerator and the denominator.
+
+Let us take an example given in [3], which is `x*(dy/dx) - y*(ln(x^2/y) + 2) = 0`. Putting 'ξ = 0' , and 'η = f(x)*y' since the factors containing `y` that can be extracted from `h(x,y)` are `y` and `1 / y` , the differential equation reduces to `df/dx = -f(x)` which gives the value of `f(x) = e^(-x).`
+  
+* The third set of algorithms would be to assume bivariate polynomials and rational ansatze for the infinitesimals, whose maximum degree can be determined by observing the differential equation.
+
+
+The rational ansatze as described by Maple, according to the example given in [3] that is `(dy/dx) = (y**2 + 2*y + 2*x) / (x*(y + 4))` seems to be by assuming infinitesimals as factors in the denominator and numerator. However this shall be a thought to ponder and shall be clearly discussed with the mentor during the community bonding period and when I come to this part. 
 
 * The fourth set assumes one of the infinitesimals to be a function of `x` and the other to be a function of `y`. Let us assume 'η' is a function of `y` and `ξ` is a function of `x` ,the PDE `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` reduces to `(ηy − ξx )*h − (ξ*hx + η*hy) = 0`. Subexpressions are built individually for `η` and `ξ` and solved, which implies trying to solve `ηy*h − η*hy = 0` and `−ξx*h − ξ*hx= 0` . Since they are ODE's there are many possible solutions for both, however Maple restricts itself to two solutions for each ODE, leaving to four possible solution pairs which are tried for.
 
-The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly.
+The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly. These two algorithms use ansatze and would be throughly discussed with my mentor during the community bonding period. 
 
-* The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation.
+* The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation. 
  
-* The sixth would be to build all possible polynomials of factor 2 using all the possible functions and derivatives of the ODE and finding out the form of X.
+* The sixth algorithm would be to build a polynomial of degree 2 using all possible algebraic objects from the differential equation and undetermined coefficients, which would be determined from the differential equation itself. Maple doesn't clearly explain how this polynomial is to be built, and I would try to figure it out with the help of my mentor when I reach this stage.
 
 Apart from these algorithms, the user should also be given the option to set his own heuristics for the infinitesimals.
 
