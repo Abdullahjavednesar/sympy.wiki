@@ -59,7 +59,7 @@ However, there is a way to install globally that will automatically update when 
 
 This will set the global SymPy to point to the git directory.  Now, any time you change the git directory (i.e., by doing a `git pull`), the global version will automatically be updated to that.
 
-If you decide to install SymPy, you should be aware that this will install the development version at whatever point in time you do the installation. SymPy is usually stable (if this image is green, it is currently OK: ![Travis](https://secure.travis-ci.org/sympy/sympy.png?branch=master)), but occasionally bugs slip in. So you should update the git repo on a regular basis, either by using `setupegg.py develop` as described below, and synchronizing git in the GitHub application, or by re-running `pip` with the `--upgrade` flag.
+If you decide to install SymPy, you should be aware that this will install the development version at whatever point in time you do the installation. SymPy is usually stable (if this image is green, it is currently OK: ![Travis](https://secure.travis-ci.org/sympy/sympy.png?branch=master)), but occasionally bugs slip in. So you should update the git repo on a regular basis, either by doing `git pull` if you used `setupegg.py develop` as described above (or synchronizing git in the GitHub application), or by re-running `pip` with the `--upgrade` flag if you used `pip`.
 
 If you just use SymPy as a calculator, it is recommended to just keep the local git clone without ever installing globally. 
 
