@@ -59,6 +59,8 @@ However, there is a way to install globally that will automatically update when 
 
 This will set the global SymPy to point to the git directory.  Now, any time you change the git directory (i.e., by doing a `git pull`), the global version will automatically be updated to that.
 
+## Some more about git
+
 If you want to contribute to SymPy, which you are always welcome to do so, there are more things about git to learn -- see the [[Development workflow]] page, but if you just want to pull down the bleeding edge, that is it.  The command
 
 ```bash
