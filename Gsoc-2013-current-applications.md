@@ -1,0 +1,1 @@
+Applications for sympy-GSOC 2013 are to be posted here.
