@@ -1,1 +1,3 @@
-Applications for sympy-GSOC 2013 are to be posted here.
+List your GSoC-2013 Project Proposal wiki page here.
+
+Project Proposals:
