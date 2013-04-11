@@ -1,4 +1,4 @@
-I had a hell of a time getting the qtconsole for the new [IPython 0.11](http://ipython.org/) to work in Mac OS X, so I'm noting everything I did here.  I did this all in Lion, but it should also work in Snow Leopard.
+Installing qtconsole for the new [IPython 0.11](http://ipython.org/) to work in Mac OS X is quite cumbersome. The following guide will help you in installing qtconsole for [IPython 0.11] on Mac OS X Lion. It should also work in the newer Mountain Lion.
 
 1. First, make sure that you do everything with the latest version of the system Python.  This should be `/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7`.  
 
@@ -122,4 +122,4 @@ If this works, you should see something like
 
 \[\int \sin\left(\frac{1}{x}\right)\,dx\]
 
-(only it will look kind of crappy because matplotlib LaTeX rendering sucks).
+(only it will look bad because matplotlib LaTeX rendering isn't good).
