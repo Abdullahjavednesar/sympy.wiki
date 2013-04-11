@@ -156,13 +156,13 @@ API-
 
 `mfield.induced_electric_field(j)` where j is the current density, would produce return the `ElectricField` induced by the `MagneticField` mfield.
 
-4.	Addition of auxiliary functions like-
+* Addition of auxiliary functions like-
 
-* `total_Electric_Field_at(Point, *factors)` -based on principle of superposition
+1. `total_Electric_Field_at(Point, *factors)` -based on principle of superposition
 
-* `total_Magnetic_Field_at(Point, *factors)`
+2. `total_Magnetic_Field_at(Point, *factors)`
 
-* `EMF_induced(curve, *magneticfields)`
+3. `EMF_induced(curve, *magneticfields)`
 
 ### Week 6
 
