@@ -24,14 +24,35 @@ In 2011, I participated in GSOC for sympy for the first time. My [[proposal|GSoC
 
 In 2012, I participated again in GSOC, this time as a mentor for the [[category theory module|GSoC 2012 Report Sergiu Ivanov: Category Theory Module]]. In parallel to that, I did a three month internship at Google Switzerland, working on google calendar (I was doing backend work, mostly in java).
 
-Naturally, I have quite a lot of experience with both python and git. I do my coding on my x86-64 laptop, running debian (testing). My editor of choice is vim (several years ago I decided to learn either vim or emacs, for some reason I tried vim, and stuck with it). One thing I like about python is that it allows a programmer to turn ideas into code rather directly, as in for example statements like `if all(x > 4 for x in L if x.is_Integer)`. The most advanced python language/library feature I remember using (off the top of my head) are custom decorators.
+Naturally, I have quite a lot of experience with both python and git. (I am also experienced in C and C++, java, and x86-64 assembler.) I do my coding on my x86-64 laptop, running debian (testing). My editor of choice is vim (several years ago I decided to learn either vim or emacs, for some reason I tried vim, and stuck with it). One thing I like about python is that it allows a programmer to turn ideas into code rather directly, as in for example statements like `if all(x > 4 for x in L if x.is_Integer)`. The most advanced python language/library feature I remember using (off the top of my head) are custom decorators.
+
+### Patch requirement
+
+Large bodies of my code are in master, so I obviously have a lot of merged pull requests. See [[here|https://github.com/sympy/sympy/pulls/ness01?direction=desc&page=1&sort=created&state=closed]].
 
 # Project
 
 # Deliverables
 
+The main aim of this project is deceptively modest: replace the usage of the old assumptions sytem by the new system, remove the old system, and do not negatively impact performance or functionality in doing so. (Of course, as discussed above, this will also have a large *positive* impact.)
+
+As discussed below, this is actually a highly nontrivial task, whose solution will require improvenents throughout sympy. These include:
+
+- a redesigned caching system
+- optimization of new assumptions code to remove linear complexity
+- new features for the new assumptions code, to achieve backwards compatibility
+- stop the new assumptions from deriving contradictory conclusions
+
+There is a second core part to this project, which is to very carefully document the new assumptions system.
+
+## Stretch goals
+
+Hopefully it should be possible to make progress on at least one of these points:
+
+### dynamically defined assumptions
+### transforming the current autosimplification system of sympy into autorefinement
+### improving refine() using logpy
+
 # Discussion and plan
 
 # Tentative schedule
-
-# Sources
