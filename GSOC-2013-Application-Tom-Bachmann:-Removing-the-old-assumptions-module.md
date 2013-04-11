@@ -22,7 +22,9 @@ I am about to finish my four year masters course at cambridge. My main interests
 
 In 2011, I participated in GSOC for sympy for the first time. My [[proposal|GSoC 2011 Application Tom Bachmann: Definite Integration]] to implement an integration algorithm using Meijer G-functions was accepted and successful. Here is my [[report|GSoC 2011 Report Tom Bachmann: Definite Integration]]. All code is currently in master and working.
 
-In 2012, I participated again in GSOC, this time as a mentor for the [[category theory module|GSoC 2012 Report Sergiu Ivanov: Category Theory Module]]. In parallel to that, I did a three month internship at Google Switzerland, working on google calendar (I was doing backend work, mostly in java).
+In early 2012, I started the "agca" ("algebraic geometry and commutative algebra") module for sympy. It aims to leverage the low-level groebner basis algorithms and package them into nice first-class objects, so as to create a system for computations in commutative algebra, similar to singular or macaulay.
+
+In summer 2012, I participated again in GSOC, this time as a mentor for the [[category theory module|GSoC 2012 Report Sergiu Ivanov: Category Theory Module]]. In parallel to that, I did a three month internship at Google Switzerland, working on google calendar (I was doing backend work, mostly in java).
 
 Naturally, I have quite a lot of experience with both python and git. (I am also experienced in C and C++, java, and x86-64 assembler.) I do my coding on my x86-64 laptop, running debian (testing). My editor of choice is vim (several years ago I decided to learn either vim or emacs, for some reason I tried vim, and stuck with it). One thing I like about python is that it allows a programmer to turn ideas into code rather directly, as in for example statements like `if all(x > 4 for x in L if x.is_Integer)`. The most advanced python language/library feature I remember using (off the top of my head) are custom decorators.
 
@@ -32,9 +34,9 @@ Large bodies of my code are in master, so I obviously have a lot of merged pull 
 
 # Project
 
-A core part of any CAS is the *assumptions system*. This is the subsystem used to record and infer properties of expressions. For example, the expression \(abs(x)\) can be simplified to \(x\), provided \(x\) is known to be non-negative real number. As another example, the equation \(ax + b = 4\) has precisely one solution, *provided \(a\) is a non-zero element of a field*. This is the "recording" of assumptions part of any assumptions system. The other is *inference*. For example, if \(x\) is a real number, then \(x**2 + 1\) is always a positive number. If the user has specified the first property ("\(x\) is real), then the CAS should be able to figure out the second property ("\(x**2 + 1\) is positive) on its own.
+A core part of any CAS is the *assumptions system*. This is the subsystem used to record and infer properties of expressions. For example, the expression \(abs(x)\) can be simplified to \(x\), provided \(x\) is known to be non-negative real number. As another example, the equation \(ax + b = 4\) has precisely one solution, *provided \(a\) is a non-zero element of a field*. This is the "recording" of assumptions part of any assumptions system. The other is *inference*. For example, if \(x\) is a real number, then \(x**2 + 1\) is always a positive number. If the user has specified the first property ("\(x\) is real"), then the CAS should be able to figure out the second property ("\(x**2 + 1\) is positive") on its own.
 
-These examples make it clear that the assumptions system is an incredibly central part of the CAS indeed, since virtually any algorithm will only work under some restrictions. It follows that significant changes to the assumptions system are, in all likelyhood, very very hard to implement. Sympy indeed has an assumptions system, in fact two. There is the "old" assumptions system, and a "new" assumptions system. The aim of this project is to remove the old one.
+These examples make it clear that the assumptions system is an incredibly central part of the CAS, since virtually any algorithm will only work under some restrictions. It follows that significant changes to the assumptions system are, in all likelyhood, very very hard to implement. Sympy indeed has an assumptions system, in fact two. There is the "old" assumptions system, and a "new" assumptions system. The aim of this project is to remove the old one.
 
 Since it was claimed above that significant changes to the assumptions system are very difficult to do, and replacing the entire system certainly counts as a significant change, we should naturally question the necessity of it. The main issues with the current assumptions system can be summarized as follows:
 
@@ -44,7 +46,7 @@ Since it was claimed above that significant changes to the assumptions system ar
 4. it is *very* tightly coupled to the core
 5. it incurs significant performance overhead
 
-These issues are interrelated, and I will explain them to some extent. It is important to recall the history of the current assumptions system: sympy has naturally *always* needed such a system, and basically the current system is the organic outgrowth of years of development (as far as I know). This explains the first four points. I have only cursory knowledge of the last issue mentioned above (performance impact). As far as I know, the story goes roughly like this: since the assumptions system is so tightly coupled to the core, (1) radical restructurings of the core for performance improvement are essentially impossible, and (2) in the bulk creation of "dumb" objects, setup of the assumptions becomes the dominant source of delay.
+These issues are interrelated, and I will explain them to some extent. It is important to recall the history of the current assumptions system: sympy has naturally *always* needed such a system, and basically the current system is the organic outgrowth of years of development (as far as I know). This explains the first four points. I have only cursory knowledge of the last issue mentioned above (performance impact). As far as I know, the story goes roughly like this: since the assumptions system is so tightly coupled to the core, (a) radical restructurings of the core for performance improvement are essentially impossible, and (b) in the bulk creation of "dumb" objects, setup of the assumptions becomes the dominant source of delay.
 
 It is also important to keep in mind the strong suits of the old system: the current system is well-tested, easy to use, and highly optimized. It is also very resilient: the inference engine works in such a way that inference rules can be scattered all throughout sympy (typically near the types of objects they are about), can call each other recursively in any desired way, and still there will never be an infinite loop, and the derived conclusions are always consistent.
 
@@ -56,7 +58,7 @@ The same is true for me, and I want to remedy the problem. I am in the fairly un
 
 # Deliverables
 
-The main aim of this project is deceptively modest: replace the usage of the old assumptions sytem by the new system, remove the old system, and do not negatively impact performance or functionality in doing so. (Of course, as discussed above, this will also have a large *positive* impact.)
+The main aim of this project is deceptively modest: replace the usage of the old assumptions sytem by the new system, remove the old system, and do not negatively impact performance or functionality in doing so. (Of course, as discussed above, this will also have a large *positive* impact throughout sympy.)
 
 As discussed below, this is actually a highly nontrivial task, whose solution will require improvenents throughout sympy. These include:
 
