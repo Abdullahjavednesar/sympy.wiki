@@ -2,7 +2,7 @@
 
 Name: Sachin Joglekar
 
-Email: srjoglekar246@gmail.com
+Email and Google Code username: srjoglekar246@gmail.com
 
 IRC: srjoglekar246 (occasionally online)
 
@@ -157,8 +157,11 @@ API-
 `mfield.induced_electric_field(j)` where j is the current density, would produce return the `ElectricField` induced by the `MagneticField` mfield.
 
 4.	Addition of auxiliary functions like-
+
 * `total_Electric_Field_at(Point, *factors)` -based on principle of superposition
+
 * `total_Magnetic_Field_at(Point, *factors)`
+
 * `EMF_induced(curve, *magneticfields)`
 
 ### Week 6
