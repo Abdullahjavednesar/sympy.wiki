@@ -1,4 +1,4 @@
-Installing qtconsole for the new [IPython 0.11](http://ipython.org/) to work in Mac OS X is quite cumbersome. The following guide will help you in installing qtconsole for [IPython 0.11] on Mac OS X Lion. It should also work in the newer Mountain Lion.
+Installing qtconsole for the new [IPython 0.11](http://ipython.org/) to work in Mac OS X is quite cumbersome. The following guide will help you in installing qtconsole for IPython on Mac OS X Lion. It will also work for newer versions of IPython.
 
 1. First, make sure that you do everything with the latest version of the system Python.  This should be `/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7`.  
 
