@@ -79,4 +79,22 @@ Hopefully it should be possible to make progress on at least one of these points
 
 # Discussion and plan
 
+The new assumptions system differs from the old one quite drastically. In particular:
+
+- assumptions are stored differently
+- assumptions are represented differently
+- relations are represented differently
+- they use completely different inference methods.
+
+Most of these differences are by design, and are what makes the new system more powerful.
+
+The new assumptions system has the following conceptual and practical shortcomings over the old system:
+
+- consistency of inferred facts is not ensured
+- relies global state, so is not side-effect free
+- cannot express \(symbol('x', positive=True)\) without appending to global state
+- scales linearly with global state
+
+To understand the first point, one has to observe that the new system uses two quite different ways of resolving queries: TODO
+
 # Tentative schedule
