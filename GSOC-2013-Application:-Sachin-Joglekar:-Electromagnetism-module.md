@@ -176,9 +176,7 @@ The last phase would be modification of `ParticleCharge` to accomodate and expre
 
 Also included in this phase would be the creation of auxiliary functions to study ParticleCharge distributions in presence or absence of an `ElectricField` and/or `MagneticField`, energy of assembly of charge distributions, etc.
 
-## Theory
-
-Some of the concepts worth elaborating upon -
+## Important formulae and concepts
 
 ### Principle of Charge Conservation –
 
