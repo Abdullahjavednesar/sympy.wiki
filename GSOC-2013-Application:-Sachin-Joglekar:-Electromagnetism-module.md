@@ -54,11 +54,133 @@ https://github.com/sympy/sympy/pull/1695
 
 For my GSoC project, I plan to build the basic infrastructure needed to handle electric and magnetic fields, their relationships with each other and their interactions with particle charges. Not only will this help a user in the study of electromagnetic fields, but also in the symbolic calculations pertaining to mechanics of charges under their influence. Considering the potential of the sympy.physics library, I think addition of electromagnetism features would be an important plus for SymPy.
 
-Moreover, my work could be the foundation for further effort in this direction, helping build a stable and powerful electromagnetism module for SymPy. I also hope this module would be integrated with sympy.physics.mechanics in the future, aiding the study of physical bodies in an electro-magnetic environment.
+Moreover, my work could be the foundation for further effort in this direction, helping build a stable and powerful electromagnetism module for SymPy. I also hope this module would be integrated with sympy.physics.mechanics in the future, aiding the study of physical bodies in an electro-magnetic environment. It could thus also serve as an extension to PyDy, helping create something like 'PyPhysics'.
 
-As a part of my first year undergraduate curriculum, I have completed a course on Electrical Sciences and am currently reading up relevant texts on electromagnetism. This knowledge, along with my grasp over the object oriented paradigm will ensure that I am able to build the required class structure and helper methods for the proposed module.
+As a part of my first year undergraduate curriculum, I have completed a course on Electrical Sciences and am currently reading up relevant texts on electromagnetism. Because of my preparation for various competitive exams, I have a good experience with solving problems based on electromagnetic concepts with pen and paper. This knowledge, along with my grasp over the object oriented paradigm will ensure that I am able to build the required class structure and helper methods for the proposed module.
 
-## Implementation and timeline
+## Implementation and theory
+
+This is a rough sketch of how I would implement my proposed module.
+
+### ScalarField
+
+`ScalarField` class would denote scalar fields in space. They would essentially help in calculation of corresponding `ElectricField`s and to get the `ScalarField` produced by an `ElectricField`.
+
+API-
+
+a. sfield.electric_field()
+
+### ElectricField
+
+`ElectricField` class would have the methods and attributes for implementation of following features-
+
+* Check whether `ElectricField` is conservative (is_conservative = True) or not.
+
+* Vectorial value and magnitude.
+
+API –
+
+ `efield.value()` would return symbolic vectorial value of the field in space,
+while `efield.value(p, origin)` where p is a Point would return the calculated value of the field at that Point in space. p’s coordinates would be calculated with respect to the specified Point origin.
+ 
+* Corresponding `ScalarPotentials` (and potential difference between two Points).
+ Also helpful would be option of an arbitrary datum (may be defined at oo) in calculation of absolute potential at any given Point.
+
+API – 
+
+a.	`efield.scalar_potential(c)` would return `ScalarPotential` with added constant ‘c’.
+
+b.	`efield.potential_difference(Point1, Point2)`
+
+c.	`efield.scalar_potential(p, datumpoint, valueatdatum)` would return value of scalar potential at Point p with respect to specified datum, which may be infinity as remarked earlier.
+
+* Field energy density at a Point, Field energy in a given volume
+
+API – 
+
+`efield.energy_density()` would give value of energy density in terms of coordinate variables, while `efield.energy_density(p)` would give value of the energy density at Point p.
+
+* Flux of the `ElectricField` through a given area
+
+### VectorField
+
+The class `VectorField` would be implemented in analogy to `ScalarField`, to help calculate `MagneticField`s and `Electricfield`s.
+
+### ChargeDensity and CurrentDensity
+
+For the time being, I plan to handle all the usual, ‘simple to handle’ charge densities like spherically symmetrical, constant etc. Some functions on the rest would return ‘NotImplementedError’. Also included will be mechanisms to implement Principle of Charge Conservation.
+
+Charge conservation is a physical law that states that the change in the amount of electric charge in any volume of space is exactly equal to the amount of charge flowing into the volume minus the amount of charge flowing out of the volume.
+
+### MagneticField
+
+MagneticField would have methods and attributes to implement the following features - 
+
+* Vectorial value and magnitude.
+
+API would be similar to that of `ElectricField`.
+
+* Corresponding `VectorPotentials`.
+
+* Field energy density at a Point, Field energy in a volume.
+
+API of the above would be similar to that of `ElectricField`.
+
+* Induced `ElectricField` based on Faradays Law/ Amperes Law. The condition assumed would be that of free space, unless the user specifies a `CurrentDensity`.
+
+API-
+
+`mfield.induced_electric_field(j)` where j is the `CurrentDensity`, would produce return the `ElectricField` induced by the `MagneticField` mfield.
+
+### Changes to the classes of fields
+
+Once `MagneticField` is implemented, the focus would shift to `ElectricField`. The changes would be - 
+
+* Adding methods to `ElectricField` to generate `MagneticField` based on its time-varying nature and `CurrentDensity` of environment, using Ampere’s Law.
+
+* Overloading  of the constructor for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`. Constructor for `MagneticField` would also be 
+overloaded in a similar fashion.
+
+I also plan to implement certain auxiliary methods like -
+
+1. `total_Electric_Field_at(Point, *factors)` -based on principle of superposition
+
+2. `total_Magnetic_Field_at(Point, *factors)`
+
+3. `EMF_induced(curve, *magneticfields)`
+
+### ParticleCharge
+
+`ParticleCharge` will be extended as a subclass of the current Particle class from sympy.physics.mechanics. This class would have methods to simulate its interactions with `ElectricField` and `MagneticField`, such as-
+
+* `set_motion(*factors, time = 0)`
+
+This method would just set the `ParticleCharge`’s velocities and accelerations according to fields provided, if no time is specified. If time is positive, would also set Point of `ParticleCharge` with respect to its earlier position.
+
+This part would take some time, especially considering handling of different ReferenceFrames and complexity of operations. 
+
+* `lorentz_force(*fields)`
+
+* `electric_field_at()`
+
+Would return `ElectricField` produced by the `ParticleCharge` itself.
+
+* `magnetic_field_at()`
+
+Would return the `MagneticField` produced by `ParticleCharge` as per Biot-Savart law.
+
+* `potential_energy()`
+
+potential_energy of the `ParticleCharge` would be set to zero by default, or set by user.
+It would change with calls to ‘set_motion’.
+
+The last phase would be modification of `ParticleCharge` to accomodate and express its interactions with other instances of `ParticleCharge`, especially the changes to `potential_energy()` and `set_motion()` where the field of one `ParticleCharge` would affect the other.
+
+Also included in this phase would be the creation of auxiliary functions to study ParticleCharge distributions in presence or absence of an `ElectricField` and/or `MagneticField`, energy of assembly of charge distributions, etc.
+
+
+
+## Tentative timeline
 
 This is a tentative schedule that I intend to follow during the summer. I have kept the expected timeline a little pessimistic to accommodate uncertainties. Each of the components (except the Community Bonding Period) would roughly correspond to one pull request from my side. I will have no problem in dedicating the required 40 hours per week to this project.
 
@@ -99,35 +221,9 @@ In the worst case, I will implement all the special cases like spheres and circl
 
 Objectives-
 
-1.	Implementation of `ScalarPotential` class, to generate corresponding `ElectricFields` and to study the scalar potential fields produced by an existing `ElectricField`.
+1.	Implementation of `ScalarPotential` class.
 
-2.	Implementation of features of conservative `ElectricField`(is_conservative = True), including-
-
-* Vectorial value and magnitude.
-
-API –
-
- `efield.value()` would return symbolic vectorial value of the field in space,
-while `efield.value(p, origin)` where p is a Point would return the calculated value of the field at that Point in space. p’s coordinates would be calculated with respect to the specified Point origin.
- 
-* Corresponding `ScalarPotentials` (and potential difference between two Points).
- Also helpful would be option of an arbitrary datum (may be defined at oo) in calculation of absolute potential at any given Point.
-
-API – 
-
-a.	`efield.scalar_potential(c)` would return `ScalarPotential` with added constant ‘c’.
-
-b.	`efield.potential_difference(Point1, Point2)`
-
-c.	`efield.scalar_potential(p, datumpoint, valueatdatum)` would return value of scalar potential at Point p with respect to specified datum, which may be infinity as remarked earlier.
-
-* Field energy density at a Point, Field energy in a given volume
-
-API – 
-
-`efield.energy_density()` would give value of energy density in terms of coordinate variables, while `efield.energy_density(p)` would give value of the energy density at Point p.
-
-* Flux of the `ElectricField` through a given area
+2.	Implementation of features of conservative `ElectricField`.
 
 ### Week 4-5
 
@@ -136,43 +232,20 @@ _Objectives_-
 1.	Implementation of a `VectorPotential` class in analogy with `ScalarPotential`.
 
 2.	Implementation of classes to represent `CurrentDensity`(j) of magnetization and `ChargeDensity`(rho).
-For the time being, I plan to handle all the usual, ‘simple to handle’ charge densities like spherically symmetrical, constant etc. Some functions on the rest would return ‘NotImplementedError’. Also included will be mechanisms to implement Principle of Charge Conservation.
 
-3.	Implementation of features of `MagneticField` class, including-
+3.	Implementation of features of `MagneticField` class.
 
-* Vectorial value and magnitude.
-
-API would be similar to that of `ElectricField`.
-
-* Corresponding `VectorPotentials`.
-
-* Field energy density at a Point, Field energy in a volume.
-
-API of the above would be similar to that of `ElectricField`.
-
-* Induced `ElectricField` based on Faradays Law/ Amperes Law. The condition assumed would be that of free space, unless the user specifies a current density.
-
-API-
-
-`mfield.induced_electric_field(j)` where j is the current density, would produce return the `ElectricField` induced by the `MagneticField` mfield.
-
-* Addition of auxiliary functions like-
-
-1. `total_Electric_Field_at(Point, *factors)` -based on principle of superposition
-
-2. `total_Magnetic_Field_at(Point, *factors)`
-
-3. `EMF_induced(curve, *magneticfields)`
+4. Addition of auxiliary functions for `MagneticField` and `ElectricField`, as specified in Implementaion section.
 
 ### Week 6
 
 _Objectives_-
 
-* Adding methods to `ElectricField` to generate `MagneticField` based on its time-varying nature and current density of environment, using Ampere’s Law.
+* Overloading constructors for `ElectricField` and `MagneticField`.
 
-* Overloading  of the constructor for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`.
+* Improving `ElectricField` class to accomodate generation of non-conservative `ElectricField`.
 
-* Overloading of constructor for `MagneticField` in a similar way.
+(For details, please refer to Implementation section)
 
 * Ensuring complete consistency of infrastructure created till this week.
 
@@ -194,30 +267,7 @@ _Objectives_-
 
 _Objectives_-
 
-1.	Implementation of `ParticleCharge` as a class, extending Particle from sympy.physics.mechanics.
-This class would have methods to simulate its interactions with `ElectricField` and `MagneticField`, such as-
-
-* `set_motion(*factors, time = 0)`
-
-This method would just set the `ParticleCharge`’s velocities and accelerations according to fields provided, if no time is specified. If time is positive, would also set Point of `ParticleCharge` with respect to its earlier position.
-
-This part would take some time, especially considering handling of different ReferenceFrames and complexity of operations. 
-
-* `lorentz_force(*fields)`
-
-* `electric_field_at()`
-
-Would return `ElectricField` produced by the `ParticleCharge` itself.
-
-* `magnetic_field_at()`
-
-Would return the `MagneticField` produced by `ParticleCharge` as per Biot-Savart law.
-
-* `potential_energy()`
-
-potential_energy of the `ParticleCharge` would be set to zero by default, or set by user.
-It would change with calls to ‘set_motion’.
-
+1.	Implementation of `ParticleCharge` as a class.
 
 ### Week 11
 
