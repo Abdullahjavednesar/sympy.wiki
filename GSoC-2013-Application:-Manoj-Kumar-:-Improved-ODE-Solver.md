@@ -21,14 +21,30 @@ A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](htt
 # Contributions to sympy
 I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions. All mentioned PR's are merged unless otherwise specified.
 
-* Enhancement to solving exact differential equations - [Pull1823](https://github.com/sympy/sympy/pull/1823)
-* Solving differential equations that can be reduced to separable form - [Pull1883](https://github.com/sympy/sympy/pull/1883)
-* Almost linear differential equations - [Pull1864](https://github.com/sympy/sympy/pull/1864)
-* Direct Derivatives[WIP] - [Pull1814](https://github.com/sympy/sympy/pull/1814)
+**Added support to solving the following differential equations**
+
+* Enhancement to solving exact differential equations - [https://github.com/sympy/sympy/pull/1823](https://github.com/sympy/sympy/pull/1823)
+
+* Differential equations that can be reduced to separable form - [https://github.com/sympy/sympy/pull/1883](https://github.com/sympy/sympy/pull/1883)
+
+* Differential equations that can be reduced to the linear form - [https://github.com/sympy/sympy/pull/1864](https://github.com/sympy/sympy/pull/1864)
+
+* Direct Derivatives[WIP] - [Pull1814](https://github.com/sympy/sympy/pull/1814) . I temporarily closed this since I was facing some git problems.
+
 * Differential equations with linear coefficients - [Pull1940](https://github.com/sympy/sympy/pull/1940)
-* Bug fixes include [Pull1878](https://github.com/sympy/sympy/pull/1878) , [Pull1803](https://github.com/sympy/sympy/pull/1803) (My first PR), [Pull1835](https://github.com/sympy/sympy/pull/1835), [Pull1955](https://github.com/sympy/sympy/pull/1955).
+**Bug fixes**
+
+* Classifying order of nested functions - [https://github.com/sympy/sympy/pull/1878](https://github.com/sympy/sympy/pull/1878) , 
+
+* Correcting incorrect exceptions in dsolve [https://github.com/sympy/sympy/pull/1803](https://github.com/sympy/sympy/pull/1803) (My first PR)
+
+* Removing prep from classify_ode() [https://github.com/sympy/sympy/pull/1835](https://github.com/sympy/sympy/pull/1835)
+
+* Changed the method of solving exact equations [https://github.com/sympy/sympy/pull/1955](https://github.com/sympy/sympy/pull/1955)
+
 * I've also helped in the following PR's [Pull 1928](https://github.com/sympy/sympy/pull/1928) and [Pull1833](https://github.com/sympy/sympy/pull/1833)
-* One of my most important PR's include building infrastructure for PDE's [Pull 1970](https://github.com/sympy/sympy/pull/1970) similar to the ODE module. Hopefully it should be merged before Google Summer of Code.
+
+* One of my most important PR's includes building basic infrastructure for PDE's [https://github.com/sympy/sympy/pull/1970](https://github.com/sympy/sympy/pull/1970) similar to the ODE module. Hopefully it should be merged before Google Summer of Code.
 
 # Project Idea
 
