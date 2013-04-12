@@ -19,7 +19,7 @@ I am Manoj Kumar, a Mechanical sophomore enrolled in Birla Institute of Technolo
 A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](https://github.com/Manoj-Kumar-S) and my blog [http://manojbits.wordpress.com/](http://manojbits.wordpress.com/) where I put up posts on them regularly. I work on a Ubuntu 12.04 machine using gedit / geany as my principal text editor. I've also been using git seriously for around a year right now, and I believe I have mastered the basics.
 
 # Contributions to sympy
-I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions.
+I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions. All mentioned PR's are merged unless otherwise specified.
 
 * Enhancement to solving exact differential equations - [Pull1823](https://github.com/sympy/sympy/pull/1823)
 * Solving differential equations that can be reduced to separable form - [Pull1883](https://github.com/sympy/sympy/pull/1883)
@@ -28,6 +28,7 @@ I have been working with the ode solver of sympy for quite some time now, and I'
 * Differential equations with linear coefficients - [Pull1940](https://github.com/sympy/sympy/pull/1940)
 * Bug fixes include [Pull1878](https://github.com/sympy/sympy/pull/1878) , [Pull1803](https://github.com/sympy/sympy/pull/1803) (My first PR), [Pull1835](https://github.com/sympy/sympy/pull/1835), [Pull1955](https://github.com/sympy/sympy/pull/1955).
 * I've also helped in the following PR's [Pull 1928](https://github.com/sympy/sympy/pull/1928) and [Pull1833](https://github.com/sympy/sympy/pull/1833)
+* One of my most important PR's include building infrastructure for [Pull 1970](https://github.com/sympy/sympy/pull/1970) similar to the ODE module. Hopefully it should be merged before Google Summer of Code.
 
 # Project Idea
 
@@ -233,6 +234,11 @@ The user interface should gel with the present dsolve module.
 * Write improved tests, documentation and fix bugs that may arise
 
 **Future Work** - The hint lie-groups would be structured in such a way that if anyone wants to add support for second order differential equations and partial differential equations it can be done quite easily.
+
+**Notes** - 
+I have been working on extending the capabilities of the PDE solver which can be seen in this [Pull](https://github.com/sympy/sympy/pull/1970) so that hints can be added easily during my GSoC project, instead of building the infrastructure then. 
+Also, my timeline is realistic, If I do get stuck somewhere, my first priority would be finishing up the lie group solver and then would be to work on the series methods.
+
 
 # References
 
