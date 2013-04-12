@@ -464,6 +464,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 *  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
 *  IPython extensions to use mprint or mlatex printing by default.
 *  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
+* Also see https://pydy.org/google_summer_of_code
 
 
 ## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
