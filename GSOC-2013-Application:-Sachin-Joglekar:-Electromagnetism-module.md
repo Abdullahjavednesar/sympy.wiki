@@ -178,7 +178,7 @@ Also included in this phase would be the creation of auxiliary functions to stud
 
 ## Important formulae and concepts
 
-### Principle of Charge Conservation –
+### Principle of Charge Conservation
 
 Charge conservation is a physical law that states that the change in the amount of electric charge in any volume of space is exactly equal to the amount of charge flowing into the volume minus the amount of charge flowing out of the volume.
 
