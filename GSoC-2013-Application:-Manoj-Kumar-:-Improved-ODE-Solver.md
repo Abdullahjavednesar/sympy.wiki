@@ -21,7 +21,7 @@ A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](htt
 # Contributions to sympy
 I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions. All mentioned PR's are merged unless otherwise specified.
 
-**Added support to solving the following differential equations**
+**Added support for the following differential equations**
 
 * Enhancement to solving exact differential equations - [https://github.com/sympy/sympy/pull/1823](https://github.com/sympy/sympy/pull/1823)
 
