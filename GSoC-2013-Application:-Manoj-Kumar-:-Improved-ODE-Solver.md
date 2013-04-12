@@ -29,9 +29,10 @@ I have been working with the ode solver of sympy for quite some time now, and I'
 
 * Differential equations that can be reduced to the linear form - [https://github.com/sympy/sympy/pull/1864](https://github.com/sympy/sympy/pull/1864)
 
-* Direct Derivatives[WIP] - [Pull1814](https://github.com/sympy/sympy/pull/1814) . I temporarily closed this since I was facing some git problems.
+* Direct Derivatives[WIP] - [https://github.com/sympy/sympy/pull/1814](https://github.com/sympy/sympy/pull/1814) . I temporarily closed this since I was facing some git problems.
 
-* Differential equations with linear coefficients - [Pull1940](https://github.com/sympy/sympy/pull/1940)
+* Differential equations with linear coefficients - [https://github.com/sympy/sympy/pull/1940](https://github.com/sympy/sympy/pull/1940)
+
 **Bug fixes**
 
 * Classifying order of nested functions - [https://github.com/sympy/sympy/pull/1878](https://github.com/sympy/sympy/pull/1878) , 
