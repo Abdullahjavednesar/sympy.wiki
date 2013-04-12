@@ -77,7 +77,7 @@ Hopefully it should be possible to make progress on at least one of these points
 ### transforming the current autosimplification system of sympy into autorefinement
 ### improving refine() using logpy
 
-# Discussion and plan
+# Discussion
 
 The new assumptions system differs from the old one quite drastically. In particular:
 
@@ -97,4 +97,52 @@ The new assumptions system has the following conceptual and practical shortcomin
 
 To understand the first point, one has to observe that the new system uses two quite different ways of resolving queries: TODO
 
+The second issue is almost by design: we want to disentangle assumptions from the core. But they still have to be stored *somewhere*. Always passing around all assumptions explicitly is quite cumbersome, and in any case would require drastic changes all throughout sympy. Hence the new system provides a list of *global assumptions*, which are always implicitly relied on. But this makes it essentially impossible to write sideeffect-free functions involving sympy objects (one is never allowed to use the assumptions system, or call any function using the assumptions system). Since caching is used heavily throughout sympy, this is actually a really big issue.
+
+Naively one might consider just flushing the cache upon any global assumptions change. It seems initially plausible that this should be a rare occurrence. But that is not so: currently, the only way to implement \(Symbol('x', positive=True)\) using the new assumptions is to alter global state, so *any* creation of new symbols with assumptions on them would cause cache flushing. This is very undesirable, since it makes the performance of an algorithm which relies on caching sensitive to changes in almost completely unrelated parts of sympy.
+
+The problems caused by the \(Symbol('x', positive=True)\) pattern are exacerbated by the last issue mentioned above: if it is imlemented naively (as described), then the global_assumptions will grow whenever such symbols are created (and not shrink again, at least naively), so because of linear scaling characteristics of the current implementation of \(ask()\), sympy will become unacceptably slow in situations the old system could handle just fine.
+
+It seems that solving the last three issues requires a set of interrelated measures. First of all, the pervasiveness of caching in sympy has to be reduced. Specifically, we should remove the global, "always-on" cache and replace it by smaller, algorithm-specific caches, which are cleared upon completion of the algorithm. The algorithm then has to be written in such a way that the assumptions related to objects are irrelevant for caching. For example TODO gruntz, expand.
+
+Secondly, the \(Symbol('x', positive=True)\) pattern cannot be implemented naively (i.e. by appending the assumption to the global list). The reason is that if we do this, existing client code which repeatedly creates and destroys many small objects with assumptions on them will swamp the global assumptions list. Even if \(ask()\) is improved to depend logarithmically on the number of global assumptions, this would likely not yield acceptable performance. One might additionally store only weak references in the assumptions list (so as to allow it to shrink again), but since there are no guarantees on garbage collection in python, one should not rely on it for performance. Instead, it seems sensible to store the \(positive\) assumption on the symbol itself, at least for an interim period while we still allow this pattern. This simply seems to yield the best and most stable performance.
+
+So there would be several ways to associate facts to expressions:
+
+1. pass them directly to \(ask()\)
+2. store them in the global assumptions
+3. store them on the symbol
+
+Traditionally, the only possibility was (3), so this is the only case where we have to deal with legacy clients. So for (1) and (2), we can impose any reasonable performance characteristics. In particular it is clear that method (1) cannot be used for bulk assumptions (i.e. assumptions passed to \(ask()\) directly can in principle be completely fresh, and must all be analyzed), and this should be documented. A sufficiently refined implementation of \(ask()\) (which indexes global assumptions by the symbols involved in them) can be logarithmic in the number of global assumptions + symbols they involve (for bounded size of the expression being asked about, and assuming good behaviour of the SAT solver). Hence (2) is OK to use with bulk assumptions *as long as they are cleared consistently*. But the new \(assuming\) context manager does precisely that, so we should make it clear that this is the correct way for client code to introduce assumptions (and in principle as many as they like).
+
+# Plan
+
+The above discussion makes it clear that this GSOC project will naturally consist of three phases:
+
+1. preparation: bring the new assumptions up to speed
+2. switchover: remove the old assumptions
+3. stretch goals
+
+In phase (1), the old assumptions are still in place, and the improvements to the new system discussed above are implemented. That is:
+
+- make sure new assumptions are consistent
+- implement new assumptions on symbols
+- improve the handling of global assumptions in \(ask\) to scale logarithmically
+- replace the global cache by local caches
+- TODO probably something to make the swith possible, see below
+
+None of these tasks is easy, but thankfully they are all isolated (the last one not quite as much as the others).
+
+Likely the most demanding part of this project is phase (2). There have been numerous attempts at doing this (TODO links). These have made it clear that the new and old assumptions are subtly incompatible, and that such a switchover is bound to touch virtually all of sympy. In particular, it seems very unreasonable to expect to be able to do the entire switchover in one, reasonably-sized branch. Instead, it seems advisable to expend some effort into being able to use the new and old assumptions system alternately, controlled by a simple switch in the code. TODO investigate how feasible this is. Then, all the modules of sympy can be updated one after another, in such a way that they work with *both* the new and the old system. Eventually, all tests will pass with both the new and the old system, and the old one can be retired. The point of having such a switch is is that it allows code fixing problems for the new system to be merged into master, without requiring it to fix *all* problems with the new system at once.
+
+It should be made clear that this switch inside the code to use either the old or new system should exist for as short a period of time as possible, and never be exposed to users. It is *purely* a development tool.
+
+Phase (3) will start reaping in benefits of the new system. TODO more detail?
+
 # Tentative schedule
+
+TODO (subset):
+
+- re-read summary issue
+- re-read emails
+- finish writeup
