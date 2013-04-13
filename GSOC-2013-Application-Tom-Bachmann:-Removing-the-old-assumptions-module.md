@@ -14,7 +14,7 @@ github: ness01
 
 I am currently studying for my final exams. These will finish at the beginning of June. Until then, the amount of time I am able to invest is very limited. This is also why I am almost never online in IRC (but I am virtually always reachable by email). This will change once my exams are over.
 
-Of course, if my proposal is accepted, I will be working full time (i.e. 40h/week) on the project.
+Of course, if my proposal is accepted, I will be working full time (i.e. 40h/week) on the project. I do not plan on taking any vacations. (I will be traveling occassionally for short times, which might impact my connectivity for a few days, but not my productivity.)
 
 ### Personal background
 
@@ -65,7 +65,7 @@ As discussed below, this is actually a highly nontrivial task, whose solution wi
 - a redesigned caching system
 - optimization of new assumptions code to remove linear complexity
 - new features for the new assumptions code, to achieve backwards compatibility
-- stop the new assumptions from deriving contradictory conclusions
+- robustness improvements for the new assumptions
 
 There is a second core part to this project, which is to very carefully document the new assumptions system.
 
@@ -76,6 +76,8 @@ Hopefully it should be possible to make progress on at least one of these points
 ### dynamically defined assumptions
 ### transforming the current autosimplification system of sympy into autorefinement
 ### improving refine() using logpy
+### reorganize the handlers code
+### better interaction of inference engine and handlers
 
 # Discussion
 
@@ -97,7 +99,7 @@ Most of these differences are by design, and are what makes the new system more 
 - a system for coupling together these operations to answer questions: the current implementation of \(ask\)
 - a system for coupling together the operations to simplify expressions: the current implementation of \(refine\)
 
-What is important here is that this system is *modular*. The first four parts are (essentially) independent from the others. It should be understood that neither of these parts is "perfect" in its current form, and probably not even better than the old system (this is certainly true for the last three points). Discussions as in pull request [[#1907|https://github.com/sympy/sympy/pull/1907]] make this clear.
+What is important here is that this system is *modular*. The first four parts are (essentially) independent from the others. It should be understood that neither of these parts is "perfect" in its current form, and probably not even better than the old system (this is certainly true for the last three points). Discussions as in pull request [[#1907|https://github.com/sympy/sympy/pull/1907]] and issue [[ 3687|https://code.google.com/p/sympy/issues/detail?id=3687]] (which does not work with the current implementation of the new system, but is no problem with the old one) make this clear.
 
 The main aim of this project is *not* to implement the fancy new ideas we have for the new assumptions system. Instead I want to improve it to such an extent that it can replace the old sytem, **and then get rid of the old system**. Once the new system is in common use, I am confident it will be extended rapidly, thanks to its modular design.
 
@@ -105,12 +107,16 @@ The main aim of this project is *not* to implement the fancy new ideas we have f
 
 The new assumptions system has the following conceptual and practical shortcomings over the old system:
 
-- consistency of inferred facts is not ensured
-- relies global state, so is not side-effect free
-- cannot express \(symbol('x', positive=True)\) without appending to global state
-- scales linearly with global state
+1. less robust than the existing system
+2. relies global state, so is not side-effect free
+3. cannot express \(symbol('x', positive=True)\) without appending to global state
+4. scales linearly with global state
 
-To understand the first point, one has to observe that the new system uses two quite different ways of resolving queries: TODO
+The first point is only to be expected when comparing a new, essentially unused system to an old and evolved one. The old system uses to following measures to improve robustness: (a) inconsistency detection via aggressive forward-chaining, (b) recursion detection via caching.
+
+(a) means the following: whenever a new fact about some expression becomes known, all facts about the expression which can no be proven are deduced on the spot. For example, suppose there is a special infinity object, and in its class definition we write \(is_positive = True; is_real = False\). As soon as this object is instantiated, the assumptions system tries to deduce all facts, and finds a contradiction. The new system does not forward-chain aggressively, leading to issues such as [[2877|https://code.google.com/p/sympy/issues/detail?id=2877]]. In general, there is really no way around this. Even in the old system, if we replace the \(is_positive\) and \(is_real\) *variables* by methods \(_eval_is_positive\) and \(_eval_is_real\), then whichever is asked first will take precedence (compare the discussion in the issue referenced). The underlying problem is that there is no (efficient) way to ensure that the specialised logic rules ("handlers") conform to our theory ("relations"). This does not mean that we should not make an effort; any way to detect such bugs without hurting the cost is desirable. One strategy to catch most of the problems the old system does would be to exhaustively test all handlers without additional assumptions (i.e. given any kind of sympy object \(e\), for each predicate \(Q.p\), run \(ask(Q.p(e))\); thus build a table of e's static properties ("default assumptions") and check that it is consistent with the theory).
+
+To understand (b), observe that the old system stores (caches) any facts it ever proves. (This is ok since assumptions never change.) This then allows employing a neat trick for recursion detection: at the beginning of an inference, store "None" into the cache of the fact on the object. If the handlers check circular properties (e.g. the \(positive\) handler might check \(is_negative\) and vice versa), there still will be no infinite loop, since the second time we ask about any property the answer will just be None (i.e. "I don't know"). This technique should be employed by the new system as well. Instead of caching inferred facts forever, we can memoize them over the course of one ask invocation; this will both improve speed and avoid infinite loops. (See below for more details on caching.)
 
 The second issue is almost by design: we want to disentangle assumptions from the core. But they still have to be stored *somewhere*. Always passing around all assumptions explicitly is quite cumbersome, and in any case would require drastic changes all throughout sympy. Hence the new system provides a list of *global assumptions*, which are always implicitly relied on. But this makes it essentially impossible to write sideeffect-free functions involving sympy objects (one is never allowed to use the assumptions system, or call any function using the assumptions system). Since caching is used heavily throughout sympy, this is actually a really big issue.
 
@@ -140,15 +146,14 @@ The above discussion makes it clear that this GSOC project will naturally consis
 
 In phase (1), the old assumptions are still in place, and the improvements to the new system discussed above are implemented. That is:
 
-- make sure new assumptions are consistent
+- improve robustness of the new system
 - implement new assumptions on symbols
 - improve the handling of global assumptions in \(ask\) to scale logarithmically
 - replace the global cache by local caches
-- TODO probably something to make the swith possible, see below
 
 None of these tasks is easy, but thankfully they are all isolated (the last one not quite as much as the others).
 
-Likely the most demanding part of this project is phase (2). There have been numerous attempts at doing this (TODO links). These have made it clear that the new and old assumptions are subtly incompatible, and that such a switchover is bound to touch virtually all of sympy. In particular, it seems very unreasonable to expect to be able to do the entire switchover in one, reasonably-sized branch. Instead, it seems advisable to expend some effort into being able to use the new and old assumptions system alternately, controlled by a simple switch in the code. TODO investigate how feasible this is. Then, all the modules of sympy can be updated one after another, in such a way that they work with *both* the new and the old system. Eventually, all tests will pass with both the new and the old system, and the old one can be retired. The point of having such a switch is is that it allows code fixing problems for the new system to be merged into master, without requiring it to fix *all* problems with the new system at once.
+Likely the most demanding part of this project is phase (2). There have been numerous attempts at doing this (TODO links). These have made it clear that the new and old assumptions are subtly incompatible, and that such a switchover is bound to touch virtually all of sympy. In particular, it seems very unreasonable to expect to be able to do the entire switchover in one, reasonably-sized branch. Instead, it seems advisable to expend some effort into being able to use the new and old assumptions system alternately, controlled by a simple switch in the code. Since by default, objects will not be carrying any assumptions, this should not be difficult to implement (i.e. the assumptions system uses the Basic class, but Basic objects will be instantiated without needed to refer to the assumptions system). Then, all the modules of sympy can be updated one after another, in such a way that they work with *both* the new and the old system. Eventually, all tests will pass with both the new and the old system, and the old one can be retired. The point of having such a switch is is that it allows code fixing problems for the new system to be merged into master, without requiring it to fix *all* problems with the new system at once.
 
 It should be made clear that this switch inside the code to use either the old or new system should exist for as short a period of time as possible, and never be exposed to users. It is *purely* a development tool.
 
@@ -156,8 +161,15 @@ Phase (3) will start reaping in benefits of the new system. TODO more detail?
 
 # Tentative schedule
 
-TODO (subset):
+In my experience, estimating a schedule for software projects is next to impossible. So the following is *very* tentative.
 
-- re-read summary issue
-- re-read emails
-- finish writeup
+- **week 1** implement local caching (memoization) system, use it in ask (2 PRs)
+- **week 2** use the new caching system in gruntz, expand (2 PRs)
+- **week 3** remove linear scaling from ask (about 2 PRs)
+- **week 4** add new assumptions to symbols (and have ask retrieve them), implement static consistency checking for handlers (2 PRs)
+- **week 5** implement "the switch" (including disabling non-memoization caching) and start fixing issues (2 PRs?)
+- **weeks 6 - ?** fix issues, performance problems; remove old assumptions
+- **week ?+1** write detailed documentation of the new assumptions system (1 PR)
+- **weeks ?+2 - end** stretch goals
+
+I realise this covers only half of the GSOC period, but I believe being more specific, or planning further ahead, would be delusional.
