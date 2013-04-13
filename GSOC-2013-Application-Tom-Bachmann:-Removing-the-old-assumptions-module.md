@@ -79,6 +79,8 @@ Hopefully it should be possible to make progress on at least one of these points
 
 # Discussion
 
+### Advantages of the new system
+
 The new assumptions system differs from the old one quite drastically. In particular:
 
 - assumptions are stored differently
@@ -86,7 +88,20 @@ The new assumptions system differs from the old one quite drastically. In partic
 - relations are represented differently
 - they use completely different inference methods.
 
-Most of these differences are by design, and are what makes the new system more powerful.
+Most of these differences are by design, and are what makes the new system more powerful. But the most important property of the new system is its **easy extensibility**. The old sytem is very hard to understand, and seemingly tiny changes tend to have enormously counterintuitive consequences. This is why the new system attempts to separate as cleanly as possible the various operations it provides:
+
+- a syntax for posing questions and specfying assumptions: \(ask(question, assumptions)\) and \(Q.foobar(expr)\); also the logic connectives \(&, Equivalent\) etc
+- a logical inference engine (this is basically the SAT solver in the logic module)
+- a collection of relations, such as \(Q.positive(x) => Q.nonzero(x)\)
+- a collection of specialised logic rules, e.g. for determining positivity of some expression numerically
+- a system for coupling together these operations to answer questions: the current implementation of \(ask\)
+- a system for coupling together the operations to simplify expressions: the current implementation of \(refine\)
+
+What is important here is that this system is *modular*. The first four parts are (essentially) independent from the others. It should be understood that neither of these parts is "perfect" in its current form, and probably not even better than the old system (this is certainly true for the last three points). Discussions as in pull request [[#1907|https://github.com/sympy/sympy/pull/1907]] make this clear.
+
+The main aim of this project is *not* to implement the fancy new ideas we have for the new assumptions system. Instead I want to improve it to such an extent that it can replace the old sytem, **and then get rid of the old system**. Once the new system is in common use, I am confident it will be extended rapidly, thanks to its modular design.
+
+### Current shortcomings of the new system
 
 The new assumptions system has the following conceptual and practical shortcomings over the old system:
 
