@@ -11,3 +11,5 @@ Project Proposals:
 [GSoC 2013 Application: Manoj Kumar : Improved ODE Solver](https://github.com/sympy/sympy/wiki/GSoC-2013-Application:-Manoj-Kumar-:-Improved-ODE-Solver)
 
 [GSoC 2013 Application Prasoon Shukla: Vector Calculus Module](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Prasoon-Shukla:-Vector-Calculus-Module)
+
+[GSoC 2013 Application: Tarang Patel: Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2013-Application:--Tarang-Patel:--Group-Theory)
