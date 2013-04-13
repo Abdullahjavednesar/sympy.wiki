@@ -92,7 +92,7 @@ Most of these differences are by design, and are what makes the new system more 
 
 - a syntax for posing questions and specfying assumptions: \(ask(question, assumptions)\) and \(Q.foobar(expr)\); also the logic connectives \(And, Equivalent\) etc
 - a logical inference engine (this is basically the SAT solver in the logic module)
-- a collection of relations, such as \(Q.positive(x) => Q.nonzero(x)\)
+- a collection of relations, such as \(Implies(Q.positive, Q.nonzero)\)
 - a collection of specialised logic rules, e.g. for determining positivity of some expression numerically
 - a system for coupling together these operations to answer questions: the current implementation of \(ask\)
 - a system for coupling together the operations to simplify expressions: the current implementation of \(refine\)
