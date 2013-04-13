@@ -90,7 +90,7 @@ The new assumptions system differs from the old one quite drastically. In partic
 
 Most of these differences are by design, and are what makes the new system more powerful. But the most important property of the new system is its **easy extensibility**. The old sytem is very hard to understand, and seemingly tiny changes tend to have enormously counterintuitive consequences. This is why the new system attempts to separate as cleanly as possible the various operations it provides:
 
-- a syntax for posing questions and specfying assumptions: \(ask(question, assumptions)\) and \(Q.foobar(expr)\); also the logic connectives \(&, Equivalent\) etc
+- a syntax for posing questions and specfying assumptions: \(ask(question, assumptions)\) and \(Q.foobar(expr)\); also the logic connectives \(And, Equivalent\) etc
 - a logical inference engine (this is basically the SAT solver in the logic module)
 - a collection of relations, such as \(Q.positive(x) => Q.nonzero(x)\)
 - a collection of specialised logic rules, e.g. for determining positivity of some expression numerically
