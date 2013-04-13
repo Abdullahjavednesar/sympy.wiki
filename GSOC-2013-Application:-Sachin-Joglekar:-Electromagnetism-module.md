@@ -54,9 +54,15 @@ https://github.com/sympy/sympy/pull/1695
 
 For my GSoC project, I plan to build the basic infrastructure needed to handle electric and magnetic fields, their relationships with each other and their interactions with particle charges. Not only will this help a user in the study of electromagnetic fields, but also in the symbolic calculations pertaining to mechanics of charges under their influence. Considering the potential of the sympy.physics library, I think addition of electromagnetism features would be an important plus for SymPy.
 
-Moreover, my work could be the foundation for further effort in this direction, helping build a stable and powerful electromagnetism module for SymPy. I also hope this module would be integrated with sympy.physics.mechanics in the future, aiding the study of physical bodies in an electro-magnetic environment. It could thus also serve as an extension to PyDy, helping create something like 'PyPhysics'.
-
 As a part of my first year undergraduate curriculum, I have completed a course on Electrical Sciences and am currently reading up relevant texts on electromagnetism. Because of my preparation for various competitive exams, I have a good experience with solving problems based on electromagnetic concepts with pen and paper. This knowledge, along with my grasp over the object oriented paradigm will ensure that I am able to build the required class structure and helper methods for the proposed module.
+
+### Why this project?
+
+Electric and magnetic fields, even in their classic, non-relativistic forms are used extensively in problems of physics, with and without presence of physical bodies in space. Combined with the mechanics package of SymPy, my proposed module would also enable users to easily and effortlessly apply these concepts to study the mechanics of particles (and in the future, complex bodies) in an electromagnetic environment.
+
+As far as my GSoC code is considered, it would be more of an extension to sympy.physics.mechanics. This is because after the application of certain key concepts and formulae, my work would essentially boil down to handling Vectors (interactions of fields as vectors) and mechanics (of ParticleCharges). Considering the complexity of the motion of ParticleCharges in presence of E-M fields, dynamics of particles would play a major role in my project.
+
+My GSoC work would also serve as a foundation for further efforts in the direction of electromagnetic 'worlds', such as implementation of relativistic fields and mechanics of complex bodies under the influence of E-M fields. I plan to work on this in my leisure time after GSoC gets over. 'sympy.physics.electromagnetism' (tentative name) could thus also serve as an extension to PyDy, helping create something like 'PyPhysics'.
 
 ## Implementation
 
