@@ -33,15 +33,27 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
 
 # Implementation details
 
-* Since at present there is no method for finding quotient group, I would like to implement the method for           quotient group in `perm_groups.py`. The necessary help to implement it is provided in [1]. Hence, It would be something like this :
+* Since at present there is no method for finding quotient group, I would like to implement the method for           quotient group in `perm_groups.py`. If G be the permutation group with H is its normal subgroup (gH = Hg) then the set G/H of cosets of H in G is the factor group or quotient group of H in G. The order of the quotient group is |G|/|H|. Hence, if we find the permutation group isomorphic to the quotient group, we can represent the quotient group in terms of its isomorphic permutation group. The necessary help to implement it is provided in [1]. Hence, It would be something like this :
 
 ``````
     # Quotient of permutation group G by permutation group H 
-    >>> G = PermutationGroup([Permutation(1,2,3)(1,2)])
-    >>> H = PermutationGroup([Permutation(1,2,3)])
-    >>> G.quotient(H)
-    # Output the Quotient group of G by H.
-    >>> Permutation(1,2)
+    >>> G = PermutationGroup(Permutation(1,2,3),Permutation(2,3))
+    >>> G.order()
+    >>> 6
+    
+    # H should be the normal subgroup in G.
+    >>> H = PermutationGroup(Permutation(1,2,3))
+    >>> H.order()
+    >>> 3
+    >>> H.is_normal(G)
+    >>> True
+    >>> Q = G.quotient(H)
+    # Output the permutation group which is isomorphic to quotient group G/H.
+    >>> Q
+    >>> PermutationGroup([Permutation(1,2)])
+    >>> Q.order()
+    # Order of factor groups Q is equal to |G|/|H|
+    >>> 2
 ``````
 
 * I would also like to implement some methods of Young Tableaux. Young Tableaux would be useful for calulating the dimension of irreducible representations of corresponding Sn Symmetric group. It can be calculated by hook's rule as done in [2] and [3]. I think of implementing following things in Young Tableaux.
@@ -91,21 +103,25 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
          [1,  1]
 ``````
 
-* Representations of conjugacy classes are also needed to be implemented in sympy. There is no support for it at present. I think of implementing it as it is given in [1]. The interface for the same can be as follows as it is done in sage and GAP :
+* Representations of conjugacy classes are also needed to be implemented in sympy. There is no support for it at present. I think of implementing it as it is given in [1]. If G is a permutation Group then `G.conjugacy_classes_representatives()` yields the list of representatives of each conjugacy classes of elements of G i.e the elements that are conjugate to the elements of G. The size of the each conjugacy class is equal to order of the group divided by the order of the centralizer of an element of the class.The interface for the same can be as follows as it is done in sage and GAP :
 
 `````` 
-     >>> G = PermutationGroup([Permutation(1,2)(3,4), Permutation(1,2,3,4)])
-     >>> G.conjugacy_classes()
+     >>> G = PermutationGroup(Permutation(1,2)(3,4), Permutation(1,2,3,4))
+     >>> G.order()
+     >>> 8
+     >>> C = G.conjugacy_classes_representatives()
      
-     # Yields the conjugacy classes of given permutation group G.
-     
+     # Yields the list of conjugacy classes representatives of each conjugacy classes of G.
+     >>> C
      >>> [(), (2,4), (1,2)(3,4), (1,2,3,4), (1,3)(2,4)]
-     >>> H = SymmetricGroup(5)
-     >>> H.conjugacy_classes()
-     
-     # Yields the conjugacy classes of given Symmetric group H.
-     
-     >>> [(), (1,2), (1,2)(3,4), (1,2,3), (1,2,3)(4,5), (1,2,3,4), (1,2,3,4,5)]
+     >>> size=[]
+     # Calculate the size of each conjugacy class of G. 
+     >>> for i in C:
+               size.append(G.order()/G.centralizer(i).order())
+     >>> size
+     >>> [1,2,2,2,1]  # Sizes of each conjugacy class of elements of G.
+     >>> sum(size)   
+     >>> 8            # Sum of sizes of each conjugacy class of G is always equal to the order of G.
 
 ``````
 
@@ -119,7 +135,7 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      >>> Permutation(1,2)(1,2,3,4)
      >>> H = SymmetricGroup(5)
      >>> H.solvable_radical() 
-     >>> Permutation()
+     >>> PermutationGroup(Permutation())
 ``````
 
 * I also want to implement the cohomology and homology of groups for permutation group. But I am not clear about how I will represent and implement it. I need some guidance here as how I approach to implement the cohomology and homology of permutation groups. I will be referring [5] for its implementation. 
@@ -134,9 +150,9 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      
      # Compute the sylow subgroup (2 is the given prime no.)
      
-     >>> Permutation(2,3)
+     >>> PermutationGroup(Permutation(2,3))
      >>> G.sylow_subgroup(5)
-     >>> Permutation()
+     >>> PermutationGroup(Permutation())
 ``````
 
 Timeline
