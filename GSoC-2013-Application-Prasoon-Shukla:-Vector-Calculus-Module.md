@@ -126,6 +126,8 @@ b) The coord_type will just store a string that will be used as a check, wheneve
 
 c) Whenever the user provides a basis, we check if it's valid (Like checking for linear dependence, zero entries etc)
 
+Also, as suggested on the mailing list, the symbols being generated in the class will be non-commutataive. This will not be done by the user; the user only has to provide the name (s)he wants for the basis. This is done to facilitate vector operations using substitutions on pre-defined dictionaries. More mention about this method is in the Vector class' description.
+ 
 ### Methods
   
 The CoordSystem object will mainly consist of helper methods methods to support some operations with vectors. Specifically, these methods will support conversions between coordinates systems. For example, we will have a helper method, 
@@ -361,7 +363,6 @@ Here's how a user will proceed:
     # x, y, z are variables to use in vector field
     
     >>> c = CoordSystem(name='c', basis_var='e', dim=3, coord_type='rect')
-    c
     # Now we have a coordinate system in cartesian coordinates to represent our vectors in
     
     >>> c.basis_list
@@ -379,8 +380,6 @@ Here's how a user will proceed:
     # Now, let's do some basic operations
     
     >>> w = 5*v
-    w
-    
     # Now, w is a new vector created from v. Same coord_sys used.
     
     >>> w.coords
@@ -397,7 +396,6 @@ Here's how a user will proceed:
     
     # Now, let us define a spherical polar coordinate system
     >>> c_sph = CoordSystem(name='c_sph', basis_var='e', coord_type='sphr')
-    c_sph
 
     # Here we don't need to define dimension - spherical coordinates have dim
     # as 3 by default.
