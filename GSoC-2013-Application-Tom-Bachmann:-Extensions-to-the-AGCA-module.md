@@ -166,8 +166,7 @@ Note that this is not aiming to supplant the category theory module. The languag
 
 In my experience, estimating a schedule for software projects is next to impossible. So the following is *very* tentative.
 
-- **week 1** basic operations on vector spaces (2 PRs)
-- **week 2** smith normal form algorithm, euclidean domain implementations (2 PRs)
+- **weeks 1 and 2** basic operations on vector spaces, smith normal form algorithm, euclidean domain implementations (4 PRs)
 - **week 3** basic operations over PIDs (2 PRs)
 - **week 4** finite algebras, group algebras (2 PRs)
 - **week 5** basic operations over finite algebras (2 PRs)
