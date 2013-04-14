@@ -103,7 +103,7 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
          [1,  1]
 ``````
 
-* Representations of conjugacy classes are also needed to be implemented in sympy. There is no support for it at present. I think of implementing it as it is given in [1]. If G is a permutation Group then `G.conjugacy_classes_representatives()` yields the list of representatives of each conjugacy classes of elements of G i.e the elements that are conjugate to the elements of G. The size of the each conjugacy class is equal to order of the group divided by the order of the centralizer of an element of the class.The interface for the same can be as follows as it is done in sage and GAP :
+* Representations of conjugacy classes representatives are also needed to be implemented in sympy. There is no support for it at present. I think of implementing it as it is given in [1]. If G is a permutation Group then `G.conjugacy_classes_representatives()` yields the list of representatives of each conjugacy classes of elements of G i.e the elements that are conjugate to the elements of G. The size of the each conjugacy class is equal to order of the group divided by the order of the centralizer of an element of the class.The interface for the same can be as follows as it is done in sage and GAP :
 
 `````` 
      >>> G = PermutationGroup(Permutation(1,2)(3,4), Permutation(1,2,3,4))
