@@ -1,4 +1,4 @@
-This application is work in progress.
+This application is work in progress. . At this state of writing, it should nonetheless convey a good idea of what I am planning to do.
 
 # Preliminaries
 
