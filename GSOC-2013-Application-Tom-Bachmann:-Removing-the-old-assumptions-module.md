@@ -165,10 +165,11 @@ In my experience, estimating a schedule for software projects is next to impossi
 
 - **week 1** implement local caching (memoization) system, use it in ask (2 PRs)
 - **week 2** use the new caching system in gruntz, expand (2 PRs)
-- **week 3** remove linear scaling from ask (about 2 PRs)
-- **week 4** add new assumptions to symbols (and have ask retrieve them), implement static consistency checking for handlers (2 PRs)
-- **week 5** implement "the switch" (including disabling non-memoization caching) and start fixing issues (2 PRs?)
-- **weeks 6 - ?** fix issues, performance problems; remove old assumptions
+- **week 3** fix remaining issues with disabled cache
+- **week 4** remove linear scaling from ask (about 2 PRs)
+- **week 5** add new assumptions to symbols (and have ask retrieve them), implement static consistency checking for handlers (2 PRs)
+- **week 6** implement "the switch" (including disabling non-memoization caching) and start fixing issues (2 PRs?)
+- **weeks 7 - ?** fix issues, performance problems; remove old assumptions
 - **week ?+1** write detailed documentation of the new assumptions system (1 PR)
 - **weeks ?+2 - end** stretch goals
 
