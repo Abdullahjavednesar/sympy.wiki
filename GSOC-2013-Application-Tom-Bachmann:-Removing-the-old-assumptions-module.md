@@ -69,15 +69,15 @@ As discussed below, this is actually a highly nontrivial task, whose solution wi
 
 There is a second core part to this project, which is to very carefully document the new assumptions system.
 
-## Stretch goals
+### Stretch goals
 
-Hopefully it should be possible to make progress on at least one of these points:
+Hopefully it should be possible to make progress on at least one of these points (see discussion at the end for details):
 
-### dynamically defined assumptions
-### transforming the current autosimplification system of sympy into autorefinement
-### improving refine() using logpy
-### reorganize the handlers code
-### better interaction of inference engine and handlers
+- dynamically defined assumptions
+- transforming the current autosimplification system of sympy into autorefinement
+- improving refine() using logpy
+- reorganize the handlers code
+- better interaction of inference engine and handlers
 
 # Discussion
 
@@ -126,7 +126,7 @@ The problems caused by the \(Symbol('x', positive=True)\) pattern are exacerbate
 
 It seems that solving the last three issues requires a set of interrelated measures. First of all, the pervasiveness of caching in sympy has to be reduced. Specifically, we should remove the global, "always-on" cache and replace it by smaller, algorithm-specific caches, which are cleared upon completion of the algorithm. The algorithm then has to be written in such a way that the assumptions related to objects are irrelevant for caching. For example TODO gruntz, expand. Another example is the use of the pattern \(@cacheit def sort_key\). Here it is even more clear that the caching can be done locally (on each object separately). But probably the sort key should not depend on global assumptions in the first place, so there is not actually a real problem with caching here. In total, there are 83 cached functions in sympy. Note that the removal of the global cache has been identified as desirable a long time ago. It tends to create very subtle problems which are incredibly difficult to debug. In this project, I plan to do minimal changes which allow the system to maintain performance and correctness in presence of the new assumptions. Nonetheless, it should be a good start towards removing the cache altogether.
 
-Secondly, the \(Symbol('x', positive=True)\) pattern cannot be implemented naively (i.e. by appending the assumption to the global list). The reason is that if we do this, existing client code which repeatedly creates and destroys many small objects with assumptions on them will swamp the global assumptions list. Even if \(ask()\) is improved to depend logarithmically on the number of global assumptions, this would likely not yield acceptable performance. One might additionally store only weak references in the assumptions list (so as to allow it to shrink again), but since there are no guarantees on garbage collection in python, one should not rely on it for performance. Instead, it seems sensible to store the \(positive\) assumption on the symbol itself, at least for an interim period while we still allow this pattern. This simply seems to yield the best and most stable performance.
+Secondly, the \(Symbol('x', positive=True)\) pattern cannot be implemented naively (i.e. by appending the assumption to the global list). The reason is that if we do this, existing client code which repeatedly creates and destroys many small objects with assumptions on them will swamp the global assumptions list. Even if \(ask()\) is improved to depend logarithmically on the number of global assumptions, this would likely not yield acceptable performance. One might additionally store only weak references in the assumptions list (so as to allow it to shrink again), but since there are no guarantees on garbage collection in python, one should not rely on it for performance. Instead, it seems sensible to store the \(positive\) assumption on the symbol itself, at least for an interim period while we still allow this pattern. This simply seems to yield the best and most stable performance. Note that this associates extra data with sympy objects in a non-standard way, and so should be done cautiously. In particular, in much of sympy we expect \(expr.func(*expr.args)\) to return an equivalent of \(expr\). This pattern does *not* work with the Symbol class, so it is OK to associate the data in a non-standard way there, but not in general.
 
 So there would be several ways to associate facts to expressions:
 
@@ -174,3 +174,11 @@ In my experience, estimating a schedule for software projects is next to impossi
 - **weeks ?+2 - end** stretch goals
 
 I realise this covers only half of the GSOC period, but I believe being more specific, or planning further ahead, would be delusional.
+
+# Stretch goals
+TODO
+### dynamically defined assumptions
+### transforming the current autosimplification system of sympy into autorefinement
+### improving refine() using logpy
+### reorganize the handlers code
+### better interaction of inference engine and handlers
