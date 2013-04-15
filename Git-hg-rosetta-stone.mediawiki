@@ -10,9 +10,7 @@ The first and the most important thing is that you should understand that git is
 * git documentation http://git.or.cz/gitwiki/GitDocumentation
 
 
-Here is a nice cheatsheet which will probably make your life easier in the beginning:
-
-http://jan-krueger.net/development/git-cheat-sheet-extended-edition
+Here is a nice cheatsheet which will probably make your life easier in the beginning: http://jan-krueger.net/development/git-cheat-sheet-extended-edition
 
 
 Being said all this, now comes a ''simplified'' mapping between hg commands and git commands. Use it with care -- there are some semantic differences ...
