@@ -102,6 +102,15 @@ Each of these classes are explained in detail below.
 _How to read this?_
   
 For every class, I have first explained the parameters that the user will/can provide (the API). _Some_ of the class methods have also been explained, but certainly not all. I have explained only those methods which will be required for the core functionality, for example. That is, the methods which are _obvious_ in some sense (that is the user will expect them) haven't been explained. This has been done to keep the proposal to a reasonable length. Then, at places, I have explained the internal working of that class. Often, to understand what one parameter means/does, you might have to read the complete working of the class.
+
+Also, throughout the text, I will try to give examples wherever possible. For the examples, we will be using the following:
+    >>> c = CoordSystem(name='c', basis_var='e', dim=3, coord_type='rect')
+    >>> c_cyl = CoordSystem(name='c_cyl', basis_var='e', dim=3, coord_type='cylindrical')
+    >>> c_sph = CoordSystem(name='c_sph', basis_var='e', dim=3, coord_type='spherical')
+
+These will be used for coordinate system objects. (Please see the description of the CoordSystem class below to understand what these 3 lines of code mean).
+
+
   
 # CoordSystem
 -------------
@@ -199,11 +208,20 @@ The following operations can be performed on a vector once it is defined.
 
 A grad() function will be present in the namespace of Vector module.  
     **_params_**  
-    vector (Vector) : A vector whose gradient is to be calculated.  
+    scalar_field : The scalar field whose gradient is to be calculated. 
     coord_sys (CoordSystem) : The coordinate system in which the Vector will be returned in. Defaults to the CoordSystem of the vector provided.  
-    vars (list) : A list of coordinates to use for differentiating the vector.
+    vars (tuple) : A list of coordinates to use for differentiating the vector.
+
+**Other details:** 
+This will support the gradient of undefined function objects. For example:
+    >>> f = Function('f')(r, t, p) # For r, theta, phi
+    >>> g = grad(scalar_field=f, coord_sys=c_sph, vars=(r, t, p))
+    # representing Derivative with D, D = Derivative
+    >>> g.coords
+    ( D(f(r, t, p), r), D(f(r, t, p), t)/r, D(f(r, t, p), p)/(r*sin(t)) )
 
 
+ 
 ### Integration
 
 Vector.integrate():
