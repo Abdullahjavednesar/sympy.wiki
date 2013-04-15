@@ -4,8 +4,7 @@ The first and the most important thing is that you should understand that git is
 
 * git project page  http://git.or.cz/
 * git faq explaining many things http://git.or.cz/gitwiki/GitFaq
-*: make sure you read mails referenced from the faq - they are really brilliant, e.g. this mail by Linus about git and renames:
-*: http://permalink.gmane.org/gmane.comp.version-control.git/217
+*: make sure you read mails referenced from the faq - they are really brilliant, e.g. this mail by Linus about git and renames: http://permalink.gmane.org/gmane.comp.version-control.git/217
 
 * git wiki http://git.or.cz/gitwiki
 * git documentation http://git.or.cz/gitwiki/GitDocumentation
