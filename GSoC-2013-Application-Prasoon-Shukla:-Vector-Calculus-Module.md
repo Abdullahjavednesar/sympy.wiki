@@ -184,8 +184,12 @@ c) vars (tuple) : a tuple containing the symbols to be used to represent each of
   
 The following operations can be performed on a vector once it is defined.
 
+Also note that all methods returning a Vector have a parameter, `eval_at`, that will take care of the evaluation of the Vector at a point.
+
 1. Scalar multiplication:  
     This multiplies each component of the given vector by a constant. The constant can be a symbol provided via vars in which case, the vector field changes.
+  
+Implementation: As
 
 2. Vector addition:  
     Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later)
@@ -224,6 +228,7 @@ This will support the gradient of undefined function objects. For example:
 
 There will also be support for gradient of vector fields in Cartesian coordinates. The Jacobian matrix will be returned in such cases as a SymPy matrix.
 
+Support for Hessian, as @krastanov mentioned on the mailing list, is not a part of this proposal just yet. But, if some time remains towards the end of the GSoC timeline, then, I'll definitely implement this as well.
 
 
  
