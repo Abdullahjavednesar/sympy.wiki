@@ -18,9 +18,9 @@ Being said all this, now comes a ''simplified'' mapping between hg commands and 
 ----
 
 If you know how to use hg very well and just looking at how to do the same things in git, this page is right for you. Use it like a dictionary hg -> git.
-Some equivalent git commands may seem more complex than the corresponding hg counterparts, that's because the natural flow of work in git doesn't map 1:1 to mercurial. But important is, that if you are used to some workflow in hg, it can be directly translated to git using the table below and it does exactly the same thing as you are expecting it to.
+Some equivalent git commands may seem more complex than the corresponding hg counterparts; that's because the natural flow of work in git doesn't map 1:1 to Mercurial. But the point here is that if you are used to some specific workflow in hg, it can be directly translated to git using the table below and it does exactly the same thing as you are expecting it to.
 
-When editing this wiki page, please only add an exact equivalent to some hg command, explanation can always be found somewhere else on the net.
+When editing this wiki page, please only add an exact equivalent to some hg command; a full explanation can always be found somewhere else on the net.
 
 == Rosetta Stone ==
 
@@ -121,11 +121,14 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg in
 | git fetch && git log master..FETCH_HEAD
 |-
-| hg up tip
+| hg update tip
 | git checkout HEAD   # or this: "git checkout master", or  "git merge FETCH_HEAD", depending on what you did before this
 |-
 | hg update -C
 | git checkout -f
+|-
+| hg update some.branch
+| git checkout some.branch # ''Note that "git branch some.branch" is '''not''' the same as this.''
 |-
 | hg qimport
 | stg something (A separate patch manager extension is probably not necessary in git -- normal workflow combined with git rebase -i should cover your needs)
