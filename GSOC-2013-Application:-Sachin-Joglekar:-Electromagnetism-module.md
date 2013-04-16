@@ -254,8 +254,7 @@ Would return the `MagneticField` produced by `ParticleCharge` as per Biot-Savart
 
 * `potential_energy()`
 
-potential_energy of the `ParticleCharge` would be set to zero by default, or set by user.
-It would change with calls to ‘set_motion’.
+
 
 The last phase would be modification of `ParticleCharge` to accomodate and express its interactions with other instances of `ParticleCharge`, especially the changes to `potential_energy()` and `set_motion()` where the field of one `ParticleCharge` would affect the other.
 
