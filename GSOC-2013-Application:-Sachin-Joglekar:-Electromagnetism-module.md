@@ -112,9 +112,9 @@ Example of working -
 
     Output -> 6 * R.x
 
-### ScalarField
+### ScalarPotential
 
-`ScalarField` class would denote scalar fields in space. They would essentially help in initialisation of corresponding `ElectricField`s and to get the `ScalarField` produced by an `ElectricField`.
+`ScalarPotential` class would denote scalar fields in space. They would essentially help in initialisation of corresponding `ElectricField`s and to get the `ScalarPotential` produced by an `ElectricField` [ If ElectricField is non-conservative, a corresponding `VectorPotential` or `MagneticField` will also be have to be provided to get the `ScalarPotential`]
 
 API-
 
@@ -152,7 +152,7 @@ API –
 
 * Flux of the `ElectricField` through a given area
 
-Example of working of ScalarField and ElectricField-
+Example of working of ScalarPotential and ElectricField-
 
     sfield = ScalarPotential(6 * x_v**2 * y_v)
 
@@ -175,9 +175,9 @@ Example of working of ScalarField and ElectricField-
 
     Output -> 1.5937538076e-08
 
-### VectorField
+### VectorPotential
 
-The class `VectorField` would be implemented in analogy to `ScalarField`, to help initialise `MagneticField`s and `Electricfield`s.
+The class `VectorPotential` would be implemented in analogy to `ScalarPotential`, to help initialise `MagneticField`s and `Electricfield`s.
 
 ### ChargeDensity and CurrentDensity
 
