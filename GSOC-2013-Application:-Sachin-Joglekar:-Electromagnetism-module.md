@@ -254,7 +254,7 @@ Would return the `MagneticField` produced by `ParticleCharge` as per Biot-Savart
 
 * `potential_energy()`
 
-
+Would return the potential energy of the ParticleCharge
 
 The last phase would be modification of `ParticleCharge` to accomodate and express its interactions with other instances of `ParticleCharge`, especially the changes to `potential_energy()` and `set_motion()` where the field of one `ParticleCharge` would affect the other.
 
