@@ -66,7 +66,7 @@ My GSoC work would also serve as a foundation for further efforts in the directi
 
 ## Implementation
 
-This is a rough sketch of how I would implement my proposed module.
+This is a rough sketch of how I would implement my proposed module. I have included bits of code here and there to give a demo of my overall idea.
 
 ### Vector Field framework
 
