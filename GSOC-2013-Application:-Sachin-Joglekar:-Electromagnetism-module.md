@@ -238,7 +238,7 @@ Example of use of MagneticField and EMF_induced-
 
 * `set_motion(*factors, time = 0)`
 
-This method would just set the `ParticleCharge`’s velocities and accelerations according to fields provided, if no time is specified. If time is positive, it would calculate the velocity, acceleration and Point parameters of the `ParticleCharge` and set the values accordingly.
+This method would just set the `ParticleCharge`’s velocities and accelerations symbolically according to fields provided (in terms of coordinate variables). If time is zero or positive, it would calculate the velocity, acceleration and Point parameters of the `ParticleCharge` and set the values accordingly.
 
 This part would take some time, especially considering handling of different ReferenceFrames and complexity of operations. 
 
