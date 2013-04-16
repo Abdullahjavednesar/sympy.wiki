@@ -68,9 +68,53 @@ My GSoC work would also serve as a foundation for further efforts in the directi
 
 This is a rough sketch of how I would implement my proposed module.
 
+### Vector Field framework
+
+This part would involve-
+
+* Construction of a basic framework to handle coordinate and time variables for vector field calculations. This framework would essentially produce special types of Symbols to distinguish them from ordinary Symbols which the user may use in his definitions of vector fields.
+Please refer to the shown example below to get an idea of how this would work.
+
+* Implementation of the methods/API to derive quantities like curl, gradient, divergence and time derivatives of any vector field V of the type V(x, y, z, t).
+
+* Implementation of the methods/API to derive line, surface(area) and volume integrals of any vector field V of type V(x, y, z, t).
+
+API –
+
+a.	`line_integral(vfield, curve, Point1, Point2)`
+
+b.	Implementation of surface and volume integrals would take some planning to do.
+
+In the worst case, I will implement all the special cases like spheres and circles, cubes and squares etc using equations of curves in space. (I have tried to demonstrate a surface integral in the prototype during the usage of EMF_induced, using intersection of two curves.) Further work done on Vector Calculus would aid my code in that case.
+
+* Implement methods to handle different units systems like MKS, Heaviside-Lorents and CGS(Gaussian) during calculations on electromagnetic quantities.
+
+Example of working - 
+
+    /*Define coordinate and time variables*/
+
+    x_v, y_v, z_v, t_v = CoordinateSymbols(‘ x_v y_v z_v t_v’)
+
+    R = ReferenceFrame(‘R’)
+
+    vector1 = 2 * x_v * R.x + 3 * y_v**2 * R.y – sin(z_v) * R.z
+
+    gradient(vector1)
+
+    Output –> 2 * R.x + 6 * y_v * R.y – cos(z_v) * R.z
+
+    vector2 = 3 * t_v**2 * R.x
+
+    time_derivative(vector2, 2)
+    
+
+    /*time_derivative would automatically find the time variable and differentiate. In case of multiple time variables, raise error.*/
+
+    Output -> 6 * R.x
+
 ### ScalarField
 
-`ScalarField` class would denote scalar fields in space. They would essentially help in calculation of corresponding `ElectricField`s and to get the `ScalarField` produced by an `ElectricField`.
+`ScalarField` class would denote scalar fields in space. They would essentially help in initialisation of corresponding `ElectricField`s and to get the `ScalarField` produced by an `ElectricField`.
 
 API-
 
@@ -96,21 +140,44 @@ API –
 
 a.	`efield.scalar_potential(c)` would return `ScalarPotential` with added constant ‘c’.
 
-b.	`efield.potential_difference(Point1, Point2)`
+b.	`efield.potential_difference(Point1, Point2, origin)` [The origin would be required to find values of coordinates of Point1 and Point2]
 
 c.	`efield.scalar_potential(p, datumpoint, valueatdatum)` would return value of scalar potential at Point p with respect to specified datum, which may be infinity as remarked earlier.
 
-* Field energy density at a Point, Field energy in a given volume
+* Field energy density at a Point, Field energy in a given volume(in vaccum)
 
 API – 
 
-`efield.energy_density()` would give value of energy density in terms of coordinate variables, while `efield.energy_density(p)` would give value of the energy density at Point p.
+`efield.energy_density()` would return Vector value of energy density in terms of coordinate variables, while `efield.energy_density(p, origin)` would give value of the energy density at Point p.
 
 * Flux of the `ElectricField` through a given area
 
+Example of working of ScalarField and ElectricField-
+
+    sfield = ScalarPotential(6 * x_v**2 * y_v)
+
+    sfield.vector_gradient(R)
+
+    Output -> 12 * x_v * y_v * R.x + 6 * x_v**2 * R.y
+    
+
+    /*Define ElectricField with respect to ScalarPotential*/
+
+    efield = ElectricField(sfield)
+
+    /*Assume Point m is at R.x + R.z with respect to Point origin*/
+
+    efield.value(m, origin)
+
+    Output -> 6 * R.y
+
+    efield.energy_density(m, origin, 'MKS')
+
+    Output -> 1.5937538076e-08
+
 ### VectorField
 
-The class `VectorField` would be implemented in analogy to `ScalarField`, to help calculate `MagneticField`s and `Electricfield`s.
+The class `VectorField` would be implemented in analogy to `ScalarField`, to help initialise `MagneticField`s and `Electricfield`s.
 
 ### ChargeDensity and CurrentDensity
 
@@ -142,8 +209,7 @@ Once `MagneticField` is implemented, the focus would shift to `ElectricField`. T
 
 * Adding methods to `ElectricField` to generate `MagneticField` based on its time-varying nature and `CurrentDensity` of environment, using Ampere’s Law.
 
-* Overloading  of the constructor for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`. Constructor for `MagneticField` would also be 
-overloaded in a similar fashion.
+* Overloading  of the constructor for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`. This would help a user define the ElectricField according to the specific parameters of his particular problem, instead of having to convert them. Constructor for `MagneticField` would also be overloaded in a similar fashion.
 
 I also plan to implement certain auxiliary methods like -
 
@@ -152,6 +218,19 @@ I also plan to implement certain auxiliary methods like -
 2. `total_Magnetic_Field_at(Point, *factors)`
 
 3. `EMF_induced(curve, *magneticfields)`
+
+Example of use of MagneticField and EMF_induced-
+
+    /*Define magnetic field with vector*/
+
+    mfield = MagneticField(3 * R.y)
+    
+
+    /*Find EMF induced in circle in X-Y plane*/
+
+    EMF_induced( [x_v  ** 2 + y_v ** 2 = 4, z_v = 0], mfield)
+
+    Output -> 0
 
 ### ParticleCharge
 
@@ -181,6 +260,31 @@ It would change with calls to ‘set_motion’.
 The last phase would be modification of `ParticleCharge` to accomodate and express its interactions with other instances of `ParticleCharge`, especially the changes to `potential_energy()` and `set_motion()` where the field of one `ParticleCharge` would affect the other.
 
 Also included in this phase would be the creation of auxiliary functions to study ParticleCharge distributions in presence or absence of an `ElectricField` and/or `MagneticField`, energy of assembly of charge distributions, etc.
+
+Example of basic usage of ParticleCharge-
+
+    origin = Point(‘origin’)
+
+    p = Point(‘p’)
+
+    q = Point('q')
+
+    p.set_pos(origin, 1 * R.x)
+
+    q.set_pos(origin, -R.x)
+    
+    /*Define ParticleCharges having charge 1 Coulomb at Points p and q*/
+
+    P1 = ParticleCharge('P1', p, 1)
+
+    Q1 = ParticleCharge('Q1', q, 1)
+    
+
+    /*The vectorial value of field due to P1 and Q1 has no component along R.x*/
+
+    (P1.electric_field_at(r) + Q1.electric_field_at(r)).get_vector().dot(R.x)
+
+    Output -> 0
 
 ## Important formulae and concepts
 
@@ -243,66 +347,56 @@ I intend to extend this part backwards up to the day I write this, to ensure tha
 
 * Figure out ways to implement functions of line, surface and volume integrals of vector fields.
 
-### Week 1
+### Week 1-2
 
 _Objectives_-
 
-* Construction of a basic framework to handle coordinate and time variables for vector field calculations. This framework would essentially produce special types of Symbols to distinguish them from ordinary Symbols which the user may use in his definitions of vector fields.
-Please refer to the shown prototype below to get an idea of how this would work.
+* Implement the Vector field framework and add tests to ensure its proper working.
 
-* Plan and implement the methods/API to derive quantities like curl, gradient, divergence and time derivatives of any vector field V of the type V(x, y, z, t).
+* Write detailed plans and rough docstrings for every class and method I plan to implement as a part of GSoC. Get these approved by mentor. 
 
-* Plan and implement the methods/API to derive line, surface(area) and volume integrals of any vector field V of type V(x, y, z, t).
-
-API –
-
-a.	`line_integral(vfield, curve, Point1, Point2)`
-
-b.	Implementaion of surface and volume integrals would take some planning to do.
-
-In the worst case, I will implement all the special cases like spheres and circles, cubes and squares etc using equations of curves in space. (I have tried to demonstrate a surface integral in the prototype during the usage of EMF_induced, using intersection of two curves.) Further work done on Vector Calculus would aid my code in that case.
-
-* Implement methods to handle different units systems like MKS, Heaviside-Lorents and CGS(Gaussian) during calculations on electromagnetic quantities.
-
-### Week 2-3
+### Week 3-4
 
 Objectives-
 
-1.	Implementation of `ScalarPotential` class.
+* Implementation of `ScalarPotential` class.
 
-2.	Implementation of features of conservative `ElectricField`.
+* Implementation of features of conservative `ElectricField`.
 
-### Week 4-5
+* Add tests to ensure proper working of code. Make sure documentation is perfect.
 
-_Objectives_-
-
-1.	Implementation of a `VectorPotential` class in analogy with `ScalarPotential`.
-
-2.	Implementation of classes to represent `CurrentDensity`(j) of magnetization and `ChargeDensity`(rho).
-
-3.	Implementation of features of `MagneticField` class.
-
-4. Addition of auxiliary functions for `MagneticField` and `ElectricField`, as specified in Implementaion section.
-
-### Week 6
+### Week 5-6
 
 _Objectives_-
 
-* Overloading constructors for `ElectricField` and `MagneticField`.
+* Implementation of a `VectorPotential` class in analogy with `ScalarPotential`.
 
-* Improving `ElectricField` class to accomodate generation of non-conservative `ElectricField`.
+* Implementation of classes to represent `CurrentDensity`(j) of magnetization and `ChargeDensity`(rho).
 
-(For details, please refer to Implementation section)
+* Implementation of features of `MagneticField` class.
 
-* Ensuring complete consistency of infrastructure created till this week.
+* Add tests and perfect the documentation for `VectorPotential` , `MagneticField` and the density classes.
 
 ### MID-TERM EVALUATION
 
-### Week 7
+### Week 7-8
 
 _Objectives_-
 
-* Write detailed tests for work done so far.
+* Addition of auxiliary functions for `MagneticField` and `ElectricField`, as specified in Implementaion section.
+
+* Overloading constructors for `ElectricField` and `MagneticField`.
+
+* Improving `ElectricField` class to accommodate handling of non-conservative `ElectricField`.
+
+(For details, please refer to Implementation section)
+
+* Ensuring complete consistency of infrastructure created till this week through tests and detailed examples.
+
+
+### Week 9
+
+_Objectives_-
 
 * Add docstrings to Sphinx documentation.
 
@@ -310,20 +404,20 @@ _Objectives_-
 
 * Make any further tweaks as per mentor’s reviews on code.
 
-### Week 8-10
+### Week 10-11
 
 _Objectives_-
 
-1.	Implementation of `ParticleCharge` as a class.
+1.	Implementation of `ParticleCharge`
 
-### Week 11
+### Week 12
 
 _Objectives_-
 
 1.	Implementation of functions to study interactions of instances of `ParticleCharge` with each other.
 For example, work done in assembly of charges, charged-particle distributions in electric fields, etc.
 
-### Week 12-13
+### Week 13
 
 Buffer period.
 
@@ -337,87 +431,20 @@ _Objectives_-
 
 4.	Write a tutorial on the use of the code written during GSoC, along with sufficient examples for illustration.
 
-## Example of usage (Prototype)
-
-Below I have described examples of some basic operations that could be performed with my code.
-
-    
-    /*Define coordinate and time variables*/
-
-    x_v, y_v, z_v, t_v = CoordinateSymbols(‘ x_v y_v z_v t_v’)
-
-    R = ReferenceFrame(‘R’)
-
-    vector1 = 2 * x_v * R.x + 3 * y_v**2 * R.y – sin(z_v) * R.z
-
-    gradient(vector1)
-
-    Output –> 2 * R.x + 6 * y_v * R.y – cos(z_v) * R.z
-
-    vector2 = 3 * t_v**2 * R.x
-
-    time_derivative(vector2, 2)
-    
-
-    /*time_derivative would automatically find the time variable and differentiate. In case of multiple time variables, raise error.*/
-
-    Output -> 6 * R.x
-
-    sfield = ScalarPotential(6 * x_v**2 * y_v)
-
-    sfield.vector_gradient(R)
-
-    Output -> 12 * x_v * y_v * R.x + 6 * x_v**2 * R.y
-    
-
-    /*Define ElectricField with respect to ScalarPotential*/
-
-    efield = ElectricField(sfield)
-
-    origin = Point(‘origin’)
-
-    p = Point(‘p’)
-
-    q = Point('q')
-
-    p.set_pos(origin, 1 * R.x)
-
-    q.set_pos(origin, -R.x)
-
-    efield.energy_density_at(p, origin, ‘MKS’)
-
-    Output -> 2.65625635e-11
-    
-
-    /*Define magnetic field with vector*/
-
-    mfield = MagneticField(3 * R.y)
-    
-
-    /*Find EMF induced in circle in X-Y plane*/
-
-    EMF_induced( [x_v  ** 2 + y_v ** 2 = 4, z_v = 0], mfield)
-
-    Output -> 0
-    
-
-    /*Define ParticleCharges having charge 1 Coulomb at Points p and q*/
-
-    P1 = ParticleCharge('P1', p, 1)
-
-    Q1 = ParticleCharge('Q1', q, 1)
-    
-
-    /*The vectorial value of field due to P1 and Q1 has no component along R.x*/
-
-    (P1.electric_field_at(r) + Q1.electric_field_at(r)).get_vector().dot(R.x)
-
-    Output -> 0
 
 ## Notes-
-* Prasoon’s project on Vector Calculus, if accepted, may aid my work with basic functions of vector fields and coordinate frames. I will interact with him and get the relevant functions from his API to insert into my code. This would speed up my timeline, especially in the first week.
-In such a case, I plan to implement dipoles and wires as a part of the module, considering they are quite relevant to the understanding of electromagnetic fields in space. I will have an API of these classes ready by the end of the community bonding period.
-In the unfortunate case that Prasoon’s project does not get accepted, I would be implementing those vector functions in 3 dimensions in the manner I have specified before. If any work is done in the future regarding vector calculus, the relevant API would gel easily into my code.
+* Prasoon’s project on Vector Calculus, if successful, will aid my work with basic functions of vector fields and coordinate frames, thus improving their handling in my module. What I propose to do in such a case is to get his working API and fit it right into my code. I plan to structure the relevant parts of my module in such a way that this process would be easy and his methods would gel easily into my work. This would essentially be done during the last two weeks of my GSoC period. In the unfortunate case that Prasoon’s project does not get accepted, I would be implementing the required vector functions in 3 dimensions in the manner I have specified before. If any work is done in the future regarding vector calculus, the relevant API would gel easily into my code.
+* If I happen to make progress faster than the timeline shown above, I plan to implement dipoles and wires as a part of the module, considering they are quite relevant to the understanding of electromagnetic fields in space. They will be implemented to interact with fields in a manner similar to `ParticleCharges`. I will have an API of these classes ready by the end of the community bonding period.
+
+### Post-GSoC
+
+As stated earlier, I plan to work on this module even after GSoC. Future work on this module would include-
+
+* Implementation of special electromagnetic bodies like dipoles, wires, special magnets and also dielectrics.
+
+* Integration of this module with PyDy to enable solving electromagnetism-mechanics based problems on complex bodies.
+
+* Implementation of relativistic fields in space.
 
 # References-
 * Classical Electrodynamics for Undergraduates, John Norbury
