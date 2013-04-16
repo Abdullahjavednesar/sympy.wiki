@@ -176,9 +176,33 @@ In my experience, estimating a schedule for software projects is next to impossi
 I realise this covers only half of the GSOC period, but I believe being more specific, or planning further ahead, would be delusional.
 
 # Stretch goals
-TODO
+
+The following ideas have come up during discussions of the new assumptions system. To some extent these motivate the entire "removal of the old assumptions" business: they illustrate that people have many ideas in which direction to take the assumptions system, but none of them seem feasible in the old system. They are less well-defined than the plan above. My idea is that during the phases one and two of this GSOC project, I will understand in more detail the possibilities and weaknesses of the new system, allowing me to refine the ideas stated below and assess their feasibility. Then additional, informed discussion can take place as to which of them to implement.
+
 ### dynamically defined assumptions
+The current assumptions system is not extensible without changing the core. In the current implementation of the new assumptions, adding new types of assumptions requires changing the module, because all assumptions are statically defined there.
+
+We should allow clients to *dynamically* define new assumptions, and how they relate to old assumptions. We want it to be possible to define new assumptions without changing sympy (so as to increase reusability, and improve the status of non-sympy modules). But also we want modules of sympy to be able to define their own assumptions, without needing to change the assumptions module. This is because (a) maintaining a huge list of assumptions and facts within the assumptions module is going to be very difficult, and perhaps more importantly, (b) we do not want optional modules (e.g. matrix expressions) to slow down the startup of sympy.
+
 ### transforming the current autosimplification system of sympy into autorefinement
+One idea which has always been closely linked to the new assumptions system is abolishing, or drastically changing, autosimplification. For example, if `p` is a positive symbol, then `abs(p)` will automatically evaluate to `p`, which sometimes leads to undesirable behaviour. The grand idea to replace this seems to be to have only extremely minimal (if any) simplification be done automatically, and everything else initiated by a new function called `refine`. In particular, `refine` should take as a second argument additional assumptions, which should be used in simplifying the expression.
+
+Independent of whether or not we want to make as drastic a change as abolishing most autosimplification, once the old assumptions are removed, `refine` will become a first-class citizen of sympy. This is going to lead to code duplication: for example, the `abs` function knows how to simplify itself if the argument is positive. But `refine` also needs to know this, in case the positivity is passed in as an "after-the-fact" assumption.
+
+One solution, which certainly seems useful in the short term, is to make refine use the existing autosimplification logic, by rebuilding the expression with new global assumptions:
+
+```
+def refine(expr, *facts):
+  with assume(*facts)
+      expr = rebuild_tree(expr)
+  # do everything else we would normally do here
+  return expr
+```
+
+This will make `refine` at least as powerful as the autosimplification. This is still not entirely satisfying, because simplification logic is now in two completely separate code locations. Further steps depend on where we want to go with autosimplification, and where we want the code to live. (For example, should `sin(pi)` automatically turn into `0`? If not, should refine do this? It doesn't sound like refinement to me.)
+
+What can be done as an easy next step is to identify logic inside sympy classes (typically eval) which definitely belongs to the refine module. Move the code there, and add a call to `refine(self)` (so using only the global assumptions) at the end of (e.g.) `eval`.
+
 ### improving refine() using logpy
 ### reorganize the handlers code
 ### better interaction of inference engine and handlers
