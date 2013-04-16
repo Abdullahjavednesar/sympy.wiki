@@ -120,7 +120,7 @@ This is a class to represent the coordinate system to be used to represent a poi
   
 **_params:_**
 
-**basis_var (string)** : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis elements will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates).
+**basis_var (string)** : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis elements will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates). These symbols will be generated in the object itself and will be non-commutative.
 
 **dim (int)** : an integer that defines the dimension of the space to be used. Dimension can be any positive integer for rectangular coordinates. For special coordinates (see 'coord_type'), it can be upto 3.
 
@@ -128,11 +128,18 @@ This is a class to represent the coordinate system to be used to represent a poi
 
 **basis (list)** : a list of n-tuple representing a basis for the coordinate system. Defaults to standard basis for rectangular coordinates and the standard coordinate dependent basis for other coordinate systems.
   
+For example:  
+    
+    # Quick declaration, defaults to dimension 3, basis as c.e_x,c. e_y and c.e_z  
+    >>> c = CoordSystem(type='rect')  
+    # Detailed declaration, spherical polar coordinates  
+    >>> c = c_sph = CoordSystem(name='c_sph', basis_var='e', dim=3, coord_type='spherical')  
+  
 ### Notes
   
 a) The basis_var is defined by default as per the general convention. So, rectangular 3d basis names would be e_x, e_y, and e_z. Similarly for other coordinates.
 
-b) The coord_type will just store a string that will be used as a check, whenever required, to determine what definitions to use for any vector calculus operations (see Vector class). For example, the definition of curl will differ in different coordinate systems. These definitions will be stored internally as a part of the CoordSystem object.
+b) The coord_type will just store a string that will be used as a check, whenever required, to determine what definitions to use for any vector calculus operations (see Vector class). While initializing data members of the object, this string will be used. For example, the definition of curl will differ in different coordinate systems. Accordingly, a different definition will be stored internally as a part of the CoordSystem object for the curl. Similarly for other vector operations.
 
 c) Whenever the user provides a basis, we check if it's valid (Like checking for linear dependence, zero entries etc)
 
@@ -145,8 +152,20 @@ CoorSystem._convert_to(),
 which will be used via a Vector to convert the vector from one set of coordinates to another.
 
 Other methods will include (but aren't limited to) functions that will:  
--> Evaluate a coordinate dependent basis at a certain point.  
--> Check if a basis is valid.  
+* Evaluate a coordinate dependent basis at a certain point.  
+`>>> c.eval_at(point=(1, 2, 3))`
+
+* Check if a basis is valid.  
+    
+    # Change the basis of the coordinate system to another orthonormal basis  
+    >>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))    
+    # Here the basis will be checked by default. Or we can just check a basis  
+    >>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))  
+    False  
+    # Not linearly independent  
+  
+
+
 -> Output conversion matrices (like the dcm matrix in mechanics).  
 
 ### Summary
@@ -154,7 +173,7 @@ Other methods will include (but aren't limited to) functions that will:
   
 Since we are working with component wise vector operations, any vector can be written as:
 v = c1*e1 + c2*e2 + .... + cn*en
-This class will act as a placeholder for (e1, ..., en). These basis elements may be coordinate dependant, in which case the class will hold relationship between the rectangular and any other coodinate system (since for rectangular, the basis remains fixed). Also, since the choice of coordinate systems is limited to 4 or 5 different systems, so, the symbolic relationships between different coordinates will be inbuilt in the class. For conversion between different set of coordinates, we will again use the inbuilt symbolic relationships.
+This class will act as a placeholder for (e1, ..., en). These basis elements may be coordinate dependent, in which case the class will hold relationship between the rectangular and any other coordinate system (since for rectangular, the basis remains fixed). Also, since the choice of coordinate systems is limited to 4 or 5 different systems, so, the symbolic relationships between different coordinates will be inbuilt in the class. For conversion between different set of coordinates, we will again use the inbuilt symbolic relationships.
 
 In vector calculus operations, the component wise definitions are different in different coordinates. So, we will store a list/tuple that will contain contain elements such as (h1, h2, .. hn) for general curvilinear orthogonal coordinates[1]. Using these elements, we can define vector calculus operations for any coordinate system.
 
@@ -187,9 +206,14 @@ The following operations can be performed on a vector once it is defined.
 Also note that all methods returning a Vector have a parameter, `eval_at`, that will take care of the evaluation of the Vector at a point.
 
 1. Scalar multiplication:  
-    This multiplies each component of the given vector by a constant. The constant can be a symbol provided via vars in which case, the vector field changes.
+    This multiplies each component of the given vector by a constant. The constant can be a symbol provided via vars in which case, the vector field changes.  
+For example:  
+    >>> v = Vector(coord_sys=c_sph, coords=(2, 3, 4), vars=(r, t, p)) #vars same as used in c_sph  
+    >>> c = Symbol('c')  
+    >>> (c*v).coords  
+    (2*c, 3*c, 4*c)  
   
-Implementation: As
+Implementation: We are going to
 
 2. Vector addition:  
     Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later)
