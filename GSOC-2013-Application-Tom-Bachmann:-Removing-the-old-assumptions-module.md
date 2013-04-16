@@ -216,7 +216,7 @@ In the old system, implementations of such functionality are grouped by object t
 
 In the (current implementation of) the new system, such code is grouped by query: all code to decide positivity lives in the `AskPositiveHandler`, all code to decide boundedness lives in the `AskBoundedHandler`, etc. This just switches around the two undesirable situations. (There is, however, support for having several handlers answering the `positive` query; this will just call all in turn.)
 
-So it seems useful to allow both patterns. While we are at it, it probably makes sense about where such code *should* live, and in what ways we want it to operate. (Clearly, extending `ask` to support both patterns as special cases of something more general seems easy enough, but this should be preceeded by a discussion what kinds of patterns we actually want to encourage.)
+So it seems useful to allow both patterns. While we are at it, it probably makes sense to think about where such code *should* live, and in what ways we want it to operate. (Clearly, extending `ask` to support both patterns as special cases of something more general seems easy enough, but this should be preceeded by a discussion what kinds of patterns we actually want to encourage.)
 
 ### better interaction of inference engine and handlers
 The old assumptions system uses backwards chaining: given an expression `e` and a property `foo`, in order to answer `is_foo(e)`, it first tries calling the `foo` handler for `e`. If this is not successful, it looks at a list of all properties `bar` which, under some circumstances, imply `foo`. Then, recursively, each of them is investigated using the handler etc.
