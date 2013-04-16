@@ -204,5 +204,23 @@ This will make `refine` at least as powerful as the autosimplification. This is 
 What can be done as an easy next step is to identify logic inside sympy classes (typically eval) which definitely belongs to the refine module. Move the code there, and add a call to `refine(self)` (so using only the global assumptions) at the end of (e.g.) `eval`.
 
 ### improving refine() using logpy
+
+Currently all autosimplification and refinement code is procedural and ad-hoc. It seems useful to try and encode simplification rules in a more declarative fashion, and let a kind of general simplification engine attempt to do the simplifications. This will likely lead to much more maintainable code.
+
+One attempt to do this is in pull request [[1996|https://github.com/sympy/sympy/pull/1996]], using a logic programming system for python. I could investigate how much of our current code can be offloaded in this fashion.
+
 ### reorganize the handlers code
+Special rules/code for answering queries about objects is, essentially, indexed by both expression *type*, and *query*. For example, methods of answering `Q.is_positive(expr)` depend on the fact that we want to know something is positive, and what that something is.
+
+In the old system, implementations of such functionality are grouped by object type: classes can implement `_eval_is_positive` and the like to supply extra information. This makes a lot of sense for classes like special functions (certainly we expect code to tell us when the gamma function is positive to be near code telling us where it is real), but not so much for core data structures, like `Add` and `Mul` (surely we expect code to tell us when a sum is positive to live near code telling us when a product is positive).
+
+In the (current implementation of) the new system, such code is grouped by query: all code to decide positivity lives in the `AskPositiveHandler`, all code to decide boundedness lives in the `AskBoundedHandler`, etc. This just switches around the two undesirable situations. (There is, however, support for having several handlers answering the `positive` query; this will just call all in turn.)
+
+So it seems useful to allow both patterns. While we are at it, it probably makes sense about where such code *should* live, and in what ways we want it to operate. (Clearly, extending `ask` to support both patterns as special cases of something more general seems easy enough, but this should be preceeded by a discussion what kinds of patterns we actually want to encourage.)
+
 ### better interaction of inference engine and handlers
+The old assumptions system uses backwards chaining: given an expression `e` and a property `foo`, in order to answer `is_foo(e)`, it first tries calling the `foo` handler for `e`. If this is not successful, it looks at a list of all properties `bar` which, under some circumstances, imply `foo`. Then, recursively, each of them is investigated using the handler etc.
+
+In the (current implementation of the) new system, the handlers and logic inference are completely separate. For example, given an expression `e`, suppose we `ask(Q.is_nonzero(e))` in the absence of global assumptions, the current implementation of `ask` is going to call the `nonzero` handler for `e`, and if this is inconclusive, terminate. Even if there is a conclusive `is_positive` handler, it is not going to be called.
+
+This surely (?) seems undesirable, and once the new system is in place, we should investigate how to link more closely together the handlers and logic inference.
