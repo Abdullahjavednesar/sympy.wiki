@@ -430,6 +430,55 @@ _Objectives_-
 
 4.	Write a tutorial on the use of the code written during GSoC, along with sufficient examples for illustration.
 
+## Solved Example (Prototype)
+
+This section demonstrates the procedure to solve a simple example problem using my module.
+
+Problem statement : An intitially static particle of mass m and charge q is put under the influence of an electric field of magnitude E and angle Y to the X-axis. After time t, this field is switched off and a magnetic field of magnitude M, along the X-axis is switched on. At the same moment, another particle is projected in direction of the magnetic field from the same point as the initial particle. What should be the speed of the second particle so that the particles meet again and again after regular intervals of time?
+
+Solution : Consider R as the ReferenceFrame. The first charged particle, under the influence of the electric field, will gain a velocity of (q*E*t/m)*(cos(Y)*R.x + sin(Y)*R.y) after time t. Once the magnetic field is switched on and electric field is switched off, it will start moving in a helical path due to Lorentz force such that the axis of the helix will lie along the X-axis(i.e. in the direction of the magnetic field). As the second particle's velocity is along the magnetic field, it will not experience any acceleration. Now, the two particles will meet only if the first particle's velocity along the magnetic field is equal to the second particle's velocity.
+
+Note that the solution is same irrespective of directions of the fields, as long as their relative angle remains the same.
+
+    # Initialise the essentials, assuming all required imports have been made
+    
+    R = ReferenceFrame('R')
+    
+    E, M, q, Y, t = symbols('E M q Y t')
+    
+    # Initialise ElectricField with vector 
+    
+    efield = ElectricField(E * cos(Y) * R.x + E * sin(Y) * R.y)
+    
+    # Set properties of first particle
+    
+    p = Point('p')
+    
+    P = ParticleCharge('P', p, q)
+    
+    P.set_mass(m)
+    
+    # Set motion of P with the values after time t with respect to efield
+    
+    P.set_motion(efield, t)
+    
+    # Set acceleration to zero to denote switching off of Electricfield
+    
+    P.set_acceleration(0)
+    
+    # Define MagneticField with vector 
+    
+    mfield = MagneticField(R.x)
+    
+    # Set motion as per MagneticField. As the component of velocity along MagneticField will be constant, time does not matter 
+    
+    P.set_motion(mfield)
+    
+    # Get component of P's velocity along mfield's direction 
+    
+    (P.linear_momentum() / P.get_mass).dot(mfield.get_vector())
+    
+    Output -> q*E*t*cos(Y)/m
 
 ## Notes-
 * Prasoon’s project on Vector Calculus, if successful, will aid my work with basic functions of vector fields and coordinate frames, thus improving their handling in my module. What I propose to do in such a case is to get his working API and fit it right into my code. I plan to structure the relevant parts of my module in such a way that this process would be easy and his methods would gel easily into my work. This would essentially be done during the last two weeks of my GSoC period. In the unfortunate case that Prasoon’s project does not get accepted, I would be implementing the required vector functions in 3 dimensions in the manner I have specified before. If any work is done in the future regarding vector calculus, the relevant API would gel easily into my code.
