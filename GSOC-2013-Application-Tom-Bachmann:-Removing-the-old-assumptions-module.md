@@ -221,6 +221,6 @@ So it seems useful to allow both patterns. While we are at it, it probably makes
 ### better interaction of inference engine and handlers
 The old assumptions system uses backwards chaining: given an expression `e` and a property `foo`, in order to answer `is_foo(e)`, it first tries calling the `foo` handler for `e`. If this is not successful, it looks at a list of all properties `bar` which, under some circumstances, imply `foo`. Then, recursively, each of them is investigated (first using the handler, then looking at properties implying it), etc.
 
-In the (current implementation of the) new system, the handlers and logic inference are completely separate. For example, given an expression `e`, suppose we `ask(Q.is_nonzero(e))` in the absence of global assumptions, the current implementation of `ask` is going to call the `nonzero` handler for `e`, and if this is inconclusive, terminate. Even if there is a conclusive `is_positive` handler, it is not going to be called.
+In the (current implementation of the) new system, the handlers and logic inference are completely separate. For example, given an expression `e`, suppose we `ask(Q.is_nonzero(e))`. In the absence of global assumptions, the current implementation of `ask` is going to call the `nonzero` handler for `e`, and if this is inconclusive, terminate. Even if there is a conclusive `is_positive` handler, it is not going to be called.
 
-This surely (?) seems undesirable, and once the new system is in place, we should investigate how to link more closely together the handlers and logic inference.
+This surely (?) seems undesirable, and once the new system is in place, we should investigate how to link more closely together the handlers and logic inference code.
