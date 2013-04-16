@@ -91,7 +91,7 @@ In the worst case, I will implement all the special cases like spheres and circl
 
 Example of working - 
 
-    /*Define coordinate and time variables*/
+    #Define coordinate and time variables
 
     x_v, y_v, z_v, t_v = CoordinateSymbols(‘ x_v y_v z_v t_v’)
 
@@ -108,7 +108,7 @@ Example of working -
     time_derivative(vector2, 2)
     
 
-    /*time_derivative would automatically find the time variable and differentiate. In case of multiple time variables, raise error.*/
+    #time_derivative would automatically find the time variable and differentiate. In case of multiple time variables, raise error.
 
     Output -> 6 * R.x
 
@@ -161,11 +161,11 @@ Example of working of ScalarPotential and ElectricField-
     Output -> 12 * x_v * y_v * R.x + 6 * x_v**2 * R.y
     
 
-    /*Define ElectricField with respect to ScalarPotential*/
+    #Define ElectricField with respect to ScalarPotential
 
     efield = ElectricField(sfield)
 
-    /*Assume Point m is at R.x + R.z with respect to Point origin*/
+    #Assume Point m is at R.x + R.z with respect to Point origin
 
     efield.value(m, origin)
 
@@ -221,12 +221,12 @@ I also plan to implement certain auxiliary methods like -
 
 Example of use of MagneticField and EMF_induced-
 
-    /*Define magnetic field with vector*/
+    #Define magnetic field with vector
 
     mfield = MagneticField(3 * R.y)
     
 
-    /*Find EMF induced in circle in X-Y plane*/
+    #Find EMF induced in circle in X-Y plane
 
     EMF_induced( [x_v  ** 2 + y_v ** 2 = 4, z_v = 0], mfield)
 
@@ -272,14 +272,14 @@ Example of basic usage of ParticleCharge-
 
     q.set_pos(origin, -R.x)
     
-    /*Define ParticleCharges having charge 1 Coulomb at Points p and q*/
+    #Define ParticleCharges having charge 1 Coulomb at Points p and q
 
     P1 = ParticleCharge('P1', p, 1)
 
     Q1 = ParticleCharge('Q1', q, 1)
     
 
-    /*The vectorial value of field due to P1 and Q1 has no component along R.x*/
+    #The vectorial value of field due to P1 and Q1 has no component along R.x
 
     (P1.electric_field_at(r) + Q1.electric_field_at(r)).get_vector().dot(R.x)
 
@@ -434,9 +434,9 @@ _Objectives_-
 
 This section demonstrates the procedure to solve a simple example problem using my module.
 
-Problem statement : An intitially static particle of mass m and charge q is put under the influence of an electric field of magnitude E and angle Y to the X-axis. After time t, this field is switched off and a magnetic field of magnitude M, along the X-axis is switched on. At the same moment, another particle is projected in direction of the magnetic field from the same point as the initial particle. What should be the speed of the second particle so that the particles meet again and again after regular intervals of time?
+_Problem statement_ : An intitially static particle of mass m and charge q is put under the influence of an electric field of magnitude E and angle Y to the X-axis. After time t, this field is switched off and a magnetic field of magnitude M, along the X-axis is switched on. At the same moment, another particle is projected in direction of the magnetic field from the same point as the initial particle. What should be the speed of the second particle so that the particles meet again and again after regular intervals of time?
 
-Solution : Consider R as the ReferenceFrame. The first charged particle, under the influence of the electric field, will gain a velocity of (q*E*t/m)*(cos(Y)*R.x + sin(Y)*R.y) after time t. Once the magnetic field is switched on and electric field is switched off, it will start moving in a helical path due to Lorentz force such that the axis of the helix will lie along the X-axis(i.e. in the direction of the magnetic field). As the second particle's velocity is along the magnetic field, it will not experience any acceleration. Now, the two particles will meet only if the first particle's velocity along the magnetic field is equal to the second particle's velocity.
+_Solution_ : Consider R as the ReferenceFrame. The first charged particle, under the influence of the electric field, will gain a velocity of (q*E*t/m)*(cos(Y)*R.x + sin(Y)*R.y) after time t. Once the magnetic field is switched on and electric field is switched off, it will start moving in a helical path due to Lorentz force such that the axis of the helix will lie along the X-axis(i.e. in the direction of the magnetic field). As the second particle's velocity is along the magnetic field, it will not experience any acceleration. Now, the two particles will meet only if the first particle's velocity along the magnetic field is equal to the second particle's velocity.
 
 Note that the solution is same irrespective of directions of the fields, as long as their relative angle remains the same.
 
