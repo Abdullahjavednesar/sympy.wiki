@@ -38,25 +38,25 @@ I have been contributing to SymPy since February this year. Here is a list of th
 
 **Merged** _(sorted by date, earliest first)_:
 
-1. My first PR. Made changes to Rational.__mod__() to check if `self` was indeed a float. https://github.com/sympy/sympy/pull/1709
+1. My first PR. Made changes to Rational.__mod__() to check if `self` was indeed a float. [#1709](https://github.com/sympy/sympy/pull/1709)
 
-2. Tolerance passed to nsimplify with `rational=True`. https://github.com/sympy/sympy/pull/1713
+2. Tolerance passed to nsimplify with `rational=True`. [#1713](https://github.com/sympy/sympy/pull/1713)
 
-3. Fix for problems due to IEEE representation of special numbers. https://github.com/sympy/sympy/pull/1714. Merged via https://github.com/sympy/sympy/pull/1721.
+3. Fix for problems due to IEEE representation of special numbers. [#1714](https://github.com/sympy/sympy/pull/1714). Merged via [#1721](https://github.com/sympy/sympy/pull/1721).
 
-4. Binomial coefficients not expanded by default. https://github.com/sympy/sympy/pull/1726
+4. Binomial coefficients not expanded by default. [#1726](https://github.com/sympy/sympy/pull/1726)
 
-5. Passing a dictionary to `.n()` now works on cos and sin functions. https://github.com/sympy/sympy/pull/1736
+5. Passing a dictionary to `.n()` now works on cos and sin functions. [#1736](https://github.com/sympy/sympy/pull/1736)
 
-6. Closed form solutions of solvable quintics. Had a few unrelated problems with this one. https://github.com/sympy/sympy/pull/1746
+6. Closed form solutions of solvable quintics. Had a few unrelated problems with this one. [#1746](https://github.com/sympy/sympy/pull/1746)
 
-7. Problem with addition of order terms solved. https://github.com/sympy/sympy/pull/1798
+7. Problem with addition of order terms solved. [#1798](https://github.com/sympy/sympy/pull/1798)
 
-8. Change `factorint` to take only integer arguments. https://github.com/sympy/sympy/pull/1851
+8. Change `factorint` to take only integer arguments. [#1851](https://github.com/sympy/sympy/pull/1851)
 
 **Unmerged**:
 
-1. Expansion of binomials with non-integer powers. The expansion results in a Piecewise object. The PR hasn't been merged because of a problem with Piecewise.as_leading_term(). Temporarily closed this because I was working on this proposal. https://github.com/sympy/sympy/pull/1769
+1. Expansion of binomials with non-integer powers. The expansion results in a Piecewise object. The PR hasn't been merged because of a problem with Piecewise.as_leading_term(). Temporarily closed this because I was working on this proposal. [#1769](https://github.com/sympy/sympy/pull/1769)
 
 
 
@@ -153,21 +153,22 @@ which will be used via a Vector to convert the vector from one set of coordinate
 
 Other methods will include (but aren't limited to) functions that will:  
 * Evaluate a coordinate dependent basis at a certain point.  
-`>>> c.eval_at(point=(1, 2, 3))`
+`>>> c_sph.eval_at(point=(1, 2, 3))`
 
-* Check if a basis is valid.  
+* Check if a basis is valid.
     
-    # Change the basis of the coordinate system to another orthonormal basis  
-    >>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))    
-    # Here the basis will be checked by default. Or we can just check a basis  
-    >>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))  
-    False  
-    # Not linearly independent  
+    `>>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))`    
+    `# Change the basis of the coordinate system to another orthonormal basis`  
+    
+    `# Here the basis will be checked by default. Or we can just check a basis`  
+    `>>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))`  
+    `False`  
+    `# Not linearly independent`  
   
 
 
--> Output conversion matrices (like the dcm matrix in mechanics).  
-
+* Output conversion matrices (like the dcm matrix in mechanics).
+  
 ### Summary
   
   
@@ -175,7 +176,7 @@ Since we are working with component wise vector operations, any vector can be wr
 v = c1*e1 + c2*e2 + .... + cn*en
 This class will act as a placeholder for (e1, ..., en). These basis elements may be coordinate dependent, in which case the class will hold relationship between the rectangular and any other coordinate system (since for rectangular, the basis remains fixed). Also, since the choice of coordinate systems is limited to 4 or 5 different systems, so, the symbolic relationships between different coordinates will be inbuilt in the class. For conversion between different set of coordinates, we will again use the inbuilt symbolic relationships.
 
-In vector calculus operations, the component wise definitions are different in different coordinates. So, we will store a list/tuple that will contain contain elements such as (h1, h2, .. hn) for general curvilinear orthogonal coordinates[1]. Using these elements, we can define vector calculus operations for any coordinate system.
+In vector calculus operations, the component wise definitions are different in different coordinates. So, we will store a list/tuple that will contain contain elements such as (h1, h2, .. hn) for performing [vector calculus operations on general orthogonal coordinates](http://en.wikipedia.org/wiki/Curvilinear_coordinates#Coordinates.2C_basis.2C_and_vectors) . Using these elements, we can define vector calculus operations for any coordinate system.
 
 Here, I'd like to mention that the user dependence of this class is really low. The whole class hinges on internally defined relationships between coordinates systems, the definition of various operations, and some other meta-data. As such, to initialize an object of this class, the user input is minimum.
 
@@ -198,6 +199,9 @@ b) coords (tuple) : A tuple containing each of the components of the vector (in 
 
 c) vars (tuple) : a tuple containing the symbols to be used to represent each of the different coordinates. These are the symbols that will be used to determine which variables of differentiation/integration. If not provided, we will try to guess the variables (for example, r - theta - phi for spherical coordinates) from the coord_sys parameter. In case we cannot guess correctly, it defaults to (x1, x2, .., xn).
 
+For example:
+    `>>> v = Vector(coord_sys=c_cyl, coords=(rho*2, rho*phi, sin(z)), vars=(rho, phi, z))`
+
 ### Methods and operations
   
   
@@ -208,15 +212,17 @@ Also note that all methods returning a Vector have a parameter, `eval_at`, that 
 1. Scalar multiplication:  
     This multiplies each component of the given vector by a constant. The constant can be a symbol provided via vars in which case, the vector field changes.  
 For example:  
+```        
     >>> v = Vector(coord_sys=c_sph, coords=(2, 3, 4), vars=(r, t, p)) #vars same as used in c_sph  
-    >>> c = Symbol('c')  
-    >>> (c*v).coords  
-    (2*c, 3*c, 4*c)  
-  
-Implementation: We are going to
+    >>> c = Symbol('c')   
+    >>> (c*v).coords    
+    (2*c, 3*c, 4*c)
+```
 
 2. Vector addition:  
     Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later)
+
+Implementation: As before, `v = c1*e1 + c2*e2 + .... + cn*en` and `w = d1*e1 + d2*e2 + .. + dn*en`. Then, the usual addition will give v + w. But, note that since the vector object is more that merely the sum of 
 
 3. Dot Product:  
     Dot product of two vectors. Returns a scalar SymPy Add object.
