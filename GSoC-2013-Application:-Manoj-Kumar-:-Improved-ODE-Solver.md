@@ -19,7 +19,7 @@ I am Manoj Kumar, a Mechanical sophomore enrolled in Birla Institute of Technolo
 A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](https://github.com/Manoj-Kumar-S) and my blog [http://manojbits.wordpress.com/](http://manojbits.wordpress.com/) where I put up posts on them regularly. I work on a Ubuntu 12.04 machine using gedit / geany as my principal text editor. I've also been using git seriously for around a year right now, and I believe I have mastered the basics.
 
 # Contributions to sympy
-I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions. All mentioned PR's are merged unless otherwise specified.
+I have been working with the ode solver of sympy for quite some time now, and I've made the following contributions. The below mentioned patches have made me well acquainted with the codebase of the Ordinary Differential Equation solver of sympy and this makes me a good candidate to do this project. All mentioned PR's are merged unless otherwise specified.
 
 **Added support for the following differential equations**
 
