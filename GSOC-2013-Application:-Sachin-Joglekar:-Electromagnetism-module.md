@@ -444,9 +444,7 @@ _Solution_ : Consider R as the ReferenceFrame. The first charged particle, under
 
 Note that the solution is same irrespective of directions of the fields, as long as their relative angle remains the same.
 
-    # Initialise the essentials, assuming all required imports have been made
-    
-    R = ReferenceFrame('R')
+    # Initialise the essentials, assuming all required import have been made and ReferenceFrame R with CoordinateSymbols is already defined
     
     E, M, q, Y, t = symbols('E M q Y t')
     
