@@ -476,7 +476,7 @@ Note that the solution is same irrespective of directions of the fields, as long
     
     # Get component of P's velocity along mfield's direction 
     
-    (P.linear_momentum() / P.get_mass).dot(mfield.value())
+    (P.linear_momentum() / P.get_mass()).dot(mfield.value())
     
     Output -> q*E*t*cos(Y)/m
 
