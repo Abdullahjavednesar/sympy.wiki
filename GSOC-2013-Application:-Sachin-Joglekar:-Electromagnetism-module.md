@@ -281,7 +281,7 @@ Example of basic usage of ParticleCharge-
 
     #The vectorial value of field due to P1 and Q1 has no component along R.x
 
-    (P1.electric_field_at(r) + Q1.electric_field_at(r)).get_vector().dot(R.x)
+    (P1.electric_field_at(r) + Q1.electric_field_at(r)).value().dot(R.x)
 
     Output -> 0
 
@@ -476,7 +476,7 @@ Note that the solution is same irrespective of directions of the fields, as long
     
     # Get component of P's velocity along mfield's direction 
     
-    (P.linear_momentum() / P.get_mass).dot(mfield.get_vector())
+    (P.linear_momentum() / P.get_mass).dot(mfield.value())
     
     Output -> q*E*t*cos(Y)/m
 
