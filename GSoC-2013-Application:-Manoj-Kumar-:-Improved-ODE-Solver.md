@@ -141,11 +141,11 @@ The rational ansatze as described by Maple, according to the example given in [3
 
 * The fourth set assumes one of the infinitesimals to be a function of `x` and the other to be a function of `y`. Let us assume 'η' is a function of `y` and `ξ` is a function of `x` ,the PDE `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` reduces to `(ηy − ξx )*h − (ξ*hx + η*hy) = 0`. Subexpressions are built individually for `η` and `ξ` and solved, which implies trying to solve `ηy*h − η*hy = 0` and `−ξx*h − ξ*hx= 0` . Since they are ODE's there are many possible solutions for both, however Maple restricts itself to two solutions for each ODE, leaving to four possible solution pairs which are tried for.
 
-The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly. These two algorithms use ansatze and would be throughly discussed with my mentor during the community bonding period. 
+The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly. Maple doesn't clearly explain how this polynomial is to be built, and I would try to figure it out with the help of my mentor clearly during the community bonding period and when I reach this stage. 
 
 * The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation. 
  
-* The sixth algorithm would be to build a polynomial of degree 2 using all possible algebraic objects from the differential equation and undetermined coefficients, which would be determined from the differential equation itself. Maple doesn't clearly explain how this polynomial is to be built, and I would try to figure it out with the help of my mentor when I reach this stage.
+* The sixth algorithm would be to build a polynomial of degree 2 using all possible algebraic objects from the differential equation and undetermined coefficients, which would be determined from the differential equation itself. 
 
 Apart from these algorithms, the user should also be given the option to set his own heuristics for the infinitesimals.
 
