@@ -29,7 +29,7 @@ The discussions related to this topic on mailing list including: https://groups.
 
 I plan to implement following things for Group Theory:
 
-Presently, there is no module on Young Tableaux in sympy. I plan to implement a module on Young Tableaux. Hence, this will be useful for labeling the irreducible representations of various groups. I would also like to implement the functionality of character tables as it is still missing in sympy. Also, there is no method or functionality for Quotient group, cohomology of groups, homology of groups for permutation groups in sympy. I would like to implement it. I think it would be nice if we have methods for the conjugacy classes that can give list of representatives of conjugacy class of groups and subgroups in permutation group. Hence, I think of implementing the support for conjugacy class. Also, there is no implementation of Todd-Coxeter algorithm for coset enumeration. Hence, I would implement Todd-Coxeter algortithm which will be helpful for finding coset enumeration. Also ,it would be helpful if we have the support for Sylow p-subgroup in SymPy.
+Presently, there is no module on Young Tableaux in sympy. I plan to implement a module on Young Tableaux. Hence, this will be useful for labeling the irreducible representations of various groups. I would also like to implement the functionality of character tables as it is still missing in sympy. Also, there is no method or functionality for Quotient group for permutation groups in sympy. I would like to implement it. I think it would be nice if we have method for the conjugacy classes that can give list of representatives of conjugacy class of groups and subgroups in permutation group. Hence, I think of implementing the support for conjugacy class representatives. Also, there is no implementation of Todd-Coxeter algorithm for coset enumeration. Hence, I would implement Todd-Coxeter algortithm which will be helpful for finding coset enumeration. Also ,it would be helpful if we have the support for Sylow p-subgroup in SymPy.
 
 # Implementation details
 
@@ -81,28 +81,6 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
     >>> 3
 ``````
 
-* I would also like to implement the character tables for permutation group. Having the group structure as embedded in table would be great as it would be helpful to represent the conjugacy classes (columns of character table would represent the conjugacy classes of permutation group). The necessary procedure to implement the character table will be somewhat as given in [1]. Hence, I would implement the methods of character table for the permutation group. The implementation of character table would be as follows :
-
-``````
-
-     >>> G = PermutationGroup([Permutation(1,2)(3,4), Permutation(1,2,3,4)])
-     
-     # Returns the character table of given permutation group.
-     
-     >>> G.character_table()
-     >>> [1,  1,  1, 1, 1]
-         [1, -1, -1, 1, 1]
-         [1, -1, 1, -1, 1]
-         [1, 1, -1, -1, 1]
-         [2, 0, 0,  0, -2]
-
-     # Character table of symmetric group
-     >>> S = SymmetricGroup(4)
-     >>> S.character_table()
-     >>> [1, -1]
-         [1,  1]
-``````
-
 * Representations of conjugacy classes representatives are also needed to be implemented in sympy. There is no support for it at present. I think of implementing it as it is given in [1]. If G is a permutation Group then `G.conjugacy_classes_representatives()` yields the list of representatives of each conjugacy classes of elements of G i.e the elements that are conjugate to the elements of G. The size of the each conjugacy class is equal to order of the group divided by the order of the centralizer of an element of the class.The interface for the same can be as follows as it is done in sage and GAP :
 
 `````` 
@@ -138,8 +116,6 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      >>> PermutationGroup(Permutation())
 ``````
 
-* I also want to implement the cohomology and homology of groups for permutation group. But I am not clear about how I will represent and implement it. I need some guidance here as how I approach to implement the cohomology and homology of permutation groups. I will be referring [5] for its implementation. 
-
 * Todd-Coxeter algorithm is not yet implemented in SymPy. Todd-Coxeter algorithm can be used to describe the permutation representation of a Group G over a set of cosets with respect to its subgroup H. It also holds the information about the cosets. The implementation details for the same is given nicely in [4]. Hence, I would also like to implement Todd-Coxeter algorithm for coset enumeration.
 
 * Sylow Subgroups: If in any group G, p^n (where p is prime) divides the order of group G, then G must have subgroup with order p^n. Sylow theorem will help to find such sub-group. Hence, for any prime p of the order of finite group G, there exists a Sylow p-subgroup of G. The order of a Sylow p-subgroup of a finite group G is p^n. So, it would then become easy to find the subgroup with order of p^n as Sylow subgroup will only take the argument as p (prime no.) and not any power to p. Hence, it would be nice to have Sylow subgroups in sympy. The algorithm for implementing sylow subgroup is as given in [1]. It would look like follows as done in sage and GAP :
@@ -158,7 +134,7 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
 Timeline
 
 ***
-I intend to follow this tentative timeline during the summer for my project. I will be working about 35-40 hours/week for my project during the summer
+I intend to follow the following tentative timeline during the summer for my project. I will be working about 35-40 hours/week for my project during the summer
 
 Pre-Coding and Community Bonding Period:
 
@@ -174,27 +150,25 @@ During this course of time, I will spend my time to get familiar with books that
      * Add the necessary tests and generate the PR for it.
 
 * Week 4-5
-     * Implementation of cohomology and homology of groups. First, I need to figure out as how I would be representing the cohomology and homology of groups in Sympy. I will be needed some help in this topic. Hence, I would be implementing these during this time.
-     * Add the necessary tests and generate the PR for it.
-
-* Week 6-7
-     * Implementation of character table for permutation groups. The implementation will be similar as done in sage and GAP.
      * Implement the support for conjugacy classes.
      * Add tests for the same and generate PR for the unmerged work.
 
-* Week 8-9
+* Week 6-7
      * Coset enumeration by Todd-Coxeter algorithm and its consequences: represents the group over a set of cosets with respect to its subgroup.
      * Add tests and the PR for the same.
 
-* Week 10-11
+* Week 8-9
      * Implementation of p-core and solvable radical
-     * Implementation of sylow subgroup.
-     * Adding the tests and PR for the unmerged work.
+     * Adding the tests and PR for the same.
 
-* Week 12-13
+* Week 10-11
+     * Implement the support for sylow p-subroup.
+     * Add necessary tests for the same and generate the pull request.
+
+* Week 10-11
      * Going through the entire code and see if it needs any changes or improvement and some code cleaning. 
-     * Work on unmerged PR's.
-     * Adding the documentation and add some more complex test cases, if needed.
+     * Will work on unmerged PR's.
+     * Adding the Sphinx documentation and add some more complex test cases, if needed.
 
 ***
 This is how I plan to work for my project in summer. This is the tentative timeline as how I will be working on my project.
