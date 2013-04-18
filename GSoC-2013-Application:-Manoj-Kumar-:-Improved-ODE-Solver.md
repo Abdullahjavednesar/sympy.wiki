@@ -45,7 +45,7 @@ I have been working with the ode solver of sympy for quite some time now, and I'
 
 * I've also helped in the following PR's [Pull 1928](https://github.com/sympy/sympy/pull/1928) and [Pull1833](https://github.com/sympy/sympy/pull/1833)
 
-* One of my most important PR's includes building basic infrastructure for PDE's [https://github.com/sympy/sympy/pull/1970](https://github.com/sympy/sympy/pull/1970) similar to the ODE module. Hopefully it should be merged before Google Summer of Code.
+* One of my most important PR's includes building basic infrastructure for PDE's [https://github.com/sympy/sympy/pull/1970](https://github.com/sympy/sympy/pull/1970) similar to the ODE module.
 
 # Project Idea
 
@@ -253,7 +253,7 @@ The user interface should gel with the present dsolve module.
 **Future Work** - The hint lie-groups would be structured in such a way that if anyone wants to add support for second order differential equations and partial differential equations it can be done quite easily.
 
 **Notes** - 
-One important thing regarding this project that was discussed on the mailing list was the limitations of the existing PDE solver in sympy which would have to be extended to solve the intermediate PDE's in the lie group solver. In order to save time, during my GSoC Project if I do get selected, I have been working on extending the capabilities of the PDE solver which can be seen in this [#1970](https://github.com/sympy/sympy/pull/1970) so that necessary PDE solvers, can be added as hints easily during my GSoC project, instead of building the infrastructure then.
+One important thing regarding this project that was discussed on the mailing list was the limitations of the existing PDE solver in sympy which would have to be extended to solve the intermediate PDE's in the lie group solver. In order to save time, during my GSoC Project if I do get selected, I have worked on extending the capabilities of the PDE solver which can be seen here [#1970](https://github.com/sympy/sympy/pull/1970) so that necessary PDE solvers, can be added as hints easily during my GSoC project, instead of building the infrastructure then.
 
 Also, my timeline is realistic, If I do get stuck somewhere, my first priority would be finish work on the lie group solver and then would be to work on the series methods.
 
