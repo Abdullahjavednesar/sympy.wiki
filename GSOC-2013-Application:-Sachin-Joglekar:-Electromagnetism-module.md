@@ -58,7 +58,7 @@ As a part of my first year undergraduate curriculum, I have completed a course o
 
 ### Why this project?
 
-Electric and magnetic fields, even in their classic, non-relativistic forms are used extensively in problems of physics, with and without presence of physical bodies in space. Combined with the mechanics package of SymPy, my proposed module would also enable users to easily and effortlessly apply these concepts to study the mechanics of particles (and in the future, complex bodies) in an electromagnetic environment.
+Electric and magnetic fields, even in their classic, non-relativistic forms are used extensively in problems of physics. Combined with the mechanics package of SymPy, my proposed module would enable users to easily and effortlessly apply these concepts to study not just the said fields themselves, but also the mechanics of particles (and in the future, complex bodies) in an electromagnetic environment.
 
 As far as my GSoC code is considered, it would be more of an extension to sympy.physics.mechanics. This is because after the application of certain key concepts and formulae, my work would essentially boil down to handling Vectors (interactions of fields as vectors) and mechanics (of ParticleCharges). Considering the complexity of the motion of ParticleCharges in presence of E-M fields, dynamics of particles would play a major role in my project.
 
@@ -213,7 +213,7 @@ Once `MagneticField` is implemented, the focus would shift to `ElectricField`. T
 
 * Adding methods to `ElectricField` to generate `MagneticField` based on its time-varying nature and `CurrentDensity` of environment, using Ampere’s Law.
 
-* Overloading  of the constructor for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`. This would help a user define the ElectricField according to the specific parameters of his particular problem, instead of having to convert them. Constructor for `MagneticField` would also be overloaded in a similar fashion.
+* Overloading  of the initializer for `ElectricField` to accept different arguments like Vectors, `ScalarPotentials` and magnetic `VectorPotentials`. This would help a user define the ElectricField according to the specific parameters of his particular problem, instead of having to convert them. Constructor for `MagneticField` would also be overloaded in a similar fashion.
 
 I also plan to implement certain auxiliary methods like -
 
@@ -223,7 +223,7 @@ I also plan to implement certain auxiliary methods like -
 
 3. `EMF_induced(curve, *magneticfields)`
 
-Example of use of MagneticField and EMF_induced-
+Example of use of MagneticField and EMF_induced(To find EMF induced by a certain magnetic field in a given curve)-
 
     #Define magnetic field with vector
 
