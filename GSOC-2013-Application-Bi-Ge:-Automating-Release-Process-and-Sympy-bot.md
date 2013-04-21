@@ -42,6 +42,10 @@ if tests != test_list:
 
     and compare it against a list in the setup.py. But we can use the method like previous one to automate this check.
 
+* Tox
+
+    Automating the tox part is pretty straight-forward as long as the `tox.ini` file is correctly set up. 
+
 * Check import speed
 
     This can be easily done both with and without a real person. However, because everyone is using a different machine, it makes sense to let people take a look at this and choose whether or not to proceed with the release process.
@@ -61,9 +65,15 @@ Done. Run '/tmp/test_sympy.sh'.
 
     Again, using `subprocess` and check return value should be sufficient for automation.
 
-* Tox
+* Make sure all examples work
+    
+    Simply run from `subprocess` and check if string `NO FAILED EXAMPLES` appears at the end.
 
-    Automating the tox part is pretty straight-forward as long as the `tox.ini` file is correctly set up. 
+* Check pyglet
+
+    After running the commands, a real person must check the plots open correctly all three times.
+
+
 
 * Check numpy, scipy, sage, fortran
 
@@ -76,13 +86,25 @@ except CalledProcessError:
     print "external tests failed"
     ```
 
-* Make sure Examples work
+* Check docs
+    
+    `bin/release.py` will change the version number first before running
+    ```
+cd doc
+ make clean
+ make html
+ make htmli18n
+    ```
+     to ensure all the docs contain the correct version number and the maintainer must open _build/html/index.html as well as the pdf in his/her browser to inspect everything works.
+  
+ 
+* Make tarball and installers, update authors and websites
+    
+    Making tarball and installers shouldn't be too hard while updating authors and websites(mostly upload files to various sites) may require a case-by-case approach and require a bit work from the maintainer.   
 
-    ```
-result_string = subprocess.check_output("examples/all.py -w")
-    ```
-and see if `result_string` contains 
-    ```
-NO FAILED EXAMPLES
-    ``` 
-in the end.
+
+* Write release notes
+    
+    It would be handy to have a list of changes since last release. Search through github commit/merge messages should be enough since if we are releasing more ofter, there shouldn't be too much change from previous version to this one.
+
+* Do clean-ups with the branch
