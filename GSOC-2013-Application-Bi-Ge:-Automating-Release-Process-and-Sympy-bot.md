@@ -129,7 +129,7 @@ cd doc
 ##Sympy-bot
 
 * ###Authenticated API requests
-    Actually there is a pull request for this[[link]](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
+    Actually there is a pull request for this [(link)](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
 
 * ###Make sympy-bot automatically checks for new/untested commit
     This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start over. 
