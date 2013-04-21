@@ -1,3 +1,10 @@
+#Contact information
+
+Name: Bi Ge
+email: seange727@gmail.com (backup: bge6@gatech.edu)
+github username: bgee
+Google account: seange727@gmail.com
+
 #Short Bio and Background:
 
 I'm a third year Computer Engineering student at Georgia Institute of Technology, Atlanta GA. My main interests are computer networking and embedded system design. 
@@ -118,16 +125,34 @@ cd doc
 
 ##Sympy-bot
 
-* ##Authenticated API requests
+* ###Authenticated API requests
     Actually there is a pull request for this[[link]](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
 
-* ##Make sympy-bot automatically checks for new/untested commit
+* ###Make sympy-bot automatically checks for new/untested commit
     This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start over. 
 
-* ##Add color code(html) to sympy-bot reports
+* ###Add color code(html) to sympy-bot reports
     This requires parse terminal colors into html tags before the result being posted instead of parsing the color at the report side.
+
+* ###Multiprocessing tests (if time allows)
+
+    We have quite a lot of tests to do on different interpreters. It would be nice to run multiple tests on a multiple core machine to reduce the time. 
 
 #Timeline
 
+* ###Week 1-2  Automatic creating new brance, pull request and release candidate.
+    
+* ###Week 3-4  Make `bin/release.py` able to check all tests and modules are included
+
+* ###Week 5-6  Automating Tox, import speed testing and isolated tests
+
+* ###Week 7-8  Automating tests of pyglet and external tests(sage, scipy etc)
+
+* ###Week 9-10 Docs test and creating tarball
+
+* ###Week 10-12 Generating hints for release notes and clean up the branch
+
+* ###Week 13-  Sympy-bot Oauth, automatic checking for new commits, color support for html report and possible multiprocessing
+        
 
     
