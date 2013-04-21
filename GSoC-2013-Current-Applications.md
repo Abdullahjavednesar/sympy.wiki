@@ -17,3 +17,5 @@ Project Proposals:
 [GSoC 2013 Application: Tarang Patel: Group Theory](https://github.com/sympy/sympy/wiki/GSoC-2013-Application:--Tarang-Patel:--Group-Theory)
 
 [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
+
+[[GSOC-2013-Application-Bi-Ge:-Automating-Release-Process-and-Sympy-bot]]
