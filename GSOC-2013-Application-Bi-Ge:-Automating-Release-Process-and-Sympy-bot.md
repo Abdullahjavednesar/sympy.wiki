@@ -1,8 +1,11 @@
 #Contact information
 
 Name: Bi Ge
+
 email: seange727@gmail.com (backup: bge6@gatech.edu)
+
 github username: bgee
+
 Google account: seange727@gmail.com
 
 #Short Bio and Background:
