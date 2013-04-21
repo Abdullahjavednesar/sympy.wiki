@@ -1,4 +1,4 @@
-Short Bio and Background:
+#Short Bio and Background:
 
 I'm a third year Computer Engineering student at Georgia Institute of Technology, Atlanta GA. My main interests are computer networking and embedded system design. 
 
@@ -6,7 +6,7 @@ I mainly program in Emacs running on a Macbook Pro and have an old Gentoo linux 
 
 I'm comfortable with C, PHP, C++, Matlab, Python, MIPS, ARM assembly and Mysql (ranked with familiarity).  I've used both git and svn intensively for school assignments. Besides all the programming classes, this semester I am involved in e-stadium team in virtual interpreted projects at Georgia Tech where my team develops Web applications to provide various services to the football fans in the stadium during games (such as instant replay). I learned Python about one year ago and it now is my favorite language for its elegance and readability. My favorite feature in Python would be `for x in range(2, n):`
 
-###Goal
+#Goal
 The goal of my GSOC is to automate the release process and enhance sympy-bot. As Aaron stated in the mailinglist: "In almost two year's time, we've had three releases, and are struggling to get out a fourth." Even though we should always be careful about releasing, having a rather complicated release process may eventually postpone pushing new features to user. We should take the advantage of the fact that sympy has an active developing community so we can release more often while maintaining a high level of quality. Frequent release may also solve the problem of holding back a release for a specific feature because we can just add it to the next release. There are procedures in the release process requiring some human thoughts which I will elaborate in the detail later.
 
 Another part of this project is to improve Sympy-bot. Despite of Travis CI, sympy-bot still has its advantage. First, Sympy-bot allows us to run the tests under a specific setup that is not present in Travis. Second, with `-t` option, we can only run the tests we need. Right now the main issue with the bot is that it requires much human effort, like the releasing process. For example, to review all the pull requests, we need to `sympy-bot list` and manually enter all the numbers to `sympy-bot review`. By the end of the project, Sympy-bot should be just like Travis that it will run tests on all un-checked commits, post the results to github and continue looping until someone terminates it. Other possible things can be done to Sympy-bot include writing a really simple web front end so that if we have the bot running on a old laptop under the desk, we don't need to ssh into it just to check whether it has crashed; we can just go to `192.168.1.2:/sympy-bot` and it will display the current status of the bot (how long it has been running, how many tests has passed etc).
@@ -21,13 +21,13 @@ The graph above is a flow chart of the current release. Each step must be done b
 I outline all the procedures we need to do and possible solution to automation.
 ##Release Process
 
-* Branching and release candidate
+* ###Branching and release candidate
 
     As far as creating new branch and pull request go, everything should be straightforward using github authenticated(oauth) api. We still need to be careful when we merge the branch because the version number will be changed by the time we commit.
 
     After we create the pull request, it is time to fire up sympy-bot (or sympy-bot will automatically finds out about this, once we automate the whole review cycle of the bot).
 
-* Check all tests are included 
+* ###Check all tests are included 
 
     Right now the way we are doing it is run `python bin/generate_test_list.py` and compare it against a list in `setup.py` by hand. This can be easily done by saving the output from `generate_test_list.py` to a string and check it with the list in `setup.py`. It would be something like 
 ``` 
@@ -37,7 +37,7 @@ if tests != test_list:
     exit(1)
 ```
 
-* Check all modules are included
+* ###Check all modules are included
 
     Like how we check tests, the old way of doing this is to run 
 
@@ -46,19 +46,17 @@ if tests != test_list:
     for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" | egrep -v "tests$" `; do echo "'${i//\//.}',"; done | sort
    ```
 
-
-
     and compare it against a list in the setup.py. But we can use the method like previous one to automate this check.
 
-* Tox
+* ###Tox
 
     Automating the tox part is pretty straight-forward as long as the `tox.ini` file is correctly set up. 
 
-* Check import speed
+* ###Check import speed
 
     This can be easily done both with and without a real person. However, because everyone is using a different machine, it makes sense to let people take a look at this and choose whether or not to proceed with the release process.
 
-* Run tests in isolated environment
+* ###Run tests in isolated environment
 
     After we run 
 
@@ -70,22 +68,21 @@ Done. Run '/tmp/test_sympy.sh'.
     The `$ /tmp/test_sympy.sh | less` can be called with `subprocess` to make sure all tests pass.
                     
 
-* Slow tests
+* ###Slow tests
 
     Again, using `subprocess` and check return value should be sufficient for automation.
 
          
-* Make sure all examples work
+* ###Make sure all examples work
     
     Simply run from `subprocess` and check if string `NO FAILED EXAMPLES` appears at the end.
 
-* Check pyglet
+* ###Check pyglet
 
     After running the commands, a real person must check the plots open correctly all three times.
 
 
-
-* Check numpy, scipy, sage, fortran
+* ###Check numpy, scipy, sage, fortran
 
     This could be implemented by using subprocess and check the return code.
 
@@ -96,7 +93,7 @@ except CalledProcessError:
     print "external tests failed"
     ```
 
-* Check docs
+* ###Check docs
     
     `bin/release.py` will change the version number first before running
     ```
@@ -108,15 +105,15 @@ cd doc
      to ensure all the docs contain the correct version number and the maintainer must open _build/html/index.html as well as the pdf in his/her browser to inspect everything works.
   
  
-* Make tarball and installers, update authors and websites
+* ###Make tarball and installers, update authors and websites
     
     Making tarball and installers shouldn't be too hard while updating authors and websites(mostly upload files to various sites) may require a case-by-case approach and require a bit work from the maintainer.   
 
 
-* Write release notes
+* ###Write release notes
     
     It would be handy to have a list of changes since last release. Search through github commit/merge messages should be enough since if we are releasing more ofter, there shouldn't be too much change from previous version to this one.
 
-* Do clean-ups with the branch
+* ###Do clean-ups with the branch
 
 ##Sympy-bot
