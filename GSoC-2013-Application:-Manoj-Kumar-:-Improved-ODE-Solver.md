@@ -137,11 +137,11 @@ Let us take an example given in [3], which is `x*(dy/dx) - y*(ln(x^2/y) + 2) = 0
 * The third set of algorithms would be to assume bivariate polynomials and rational ansatze for the infinitesimals, whose maximum degree can be determined by observing the differential equation.
 
 
-The rational ansatze as described by Maple, according to the example given in [3] that is `(dy/dx) = (y**2 + 2*y + 2*x) / (x*(y + 4))` seems to be by assuming infinitesimals as factors in the denominator and numerator. However this shall be a thought to ponder and shall be clearly discussed with the mentor during the community bonding period and when I come to this part. 
+The rational ansatze as described by Maple, according to the example given in [3] that is `(dy/dx) = (y**2 + 2*y + 2*x) / (x*(y + 4))` seems to be by assuming infinitesimals as factors in the denominator and numerator. However this shall be a thought to ponder and shall be clearly discussed with the mentor during the community bonding period. 
 
 * The fourth set assumes one of the infinitesimals to be a function of `x` and the other to be a function of `y`. Let us assume 'η' is a function of `y` and `ξ` is a function of `x` ,the PDE `ηx − ξy*h^2 + (ηy − ξx )*h − (ξ*hx + η*hy) = 0.` reduces to `(ηy − ξx )*h − (ξ*hx + η*hy) = 0`. Subexpressions are built individually for `η` and `ξ` and solved, which implies trying to solve `ηy*h − η*hy = 0` and `−ξx*h − ξ*hx= 0` . Since they are ODE's there are many possible solutions for both, however Maple restricts itself to two solutions for each ODE, leaving to four possible solution pairs which are tried for.
 
-The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly. Maple doesn't clearly explain how this polynomial is to be built, and I would try to figure it out with the help of my mentor clearly during the community bonding period and when I reach this stage. 
+The last two algorithms use a different approach for calculating the infinitesimals which assumes `η = ξ*h + X` as a solution and solving the PDE `Xx + h*Xy - hy*X = 0` after solving for X , `η` and `ξ` can be set accordingly. Maple doesn't clearly explain how this polynomial is to be built, and I would try to figure it out with the help of my mentor clearly during the community bonding period. 
 
 * The fifth is to assume X to be a bi-variate polynomial in x and y trying to satisfy the given equation. 
  
@@ -253,7 +253,7 @@ The user interface should gel with the present dsolve module.
 **Future Work** - The hint lie-groups would be structured in such a way that if anyone wants to add support for second order differential equations and partial differential equations it can be done quite easily.
 
 **Notes** - 
-One important thing regarding this project that was discussed on the mailing list was the limitations of the existing PDE solver in sympy which would have to be extended to solve the intermediate PDE's in the lie group solver. In order to save time, during my GSoC Project if I do get selected, I have worked on extending the capabilities of the PDE solver which can be seen here [#1970](https://github.com/sympy/sympy/pull/1970) so that necessary PDE solvers, can be added as hints easily during my GSoC project, instead of building the infrastructure then.
+One important thing regarding this project that was discussed on the mailing list was the limitations of the existing PDE solver in sympy which would have to be extended to solve the intermediate PDE's in the lie group solver. In order to save time, during my GSoC Project if I do get selected, I have worked on extending the capabilities of the PDE solver which can be seen here [#1970](https://github.com/sympy/sympy/pull/1970) so that necessary PDE solvers, can be added as hints easily during my GSoC project, instead of building the infrastructure then. 
 
 Also, my timeline is realistic, If I do get stuck somewhere, my first priority would be finish work on the lie group solver and then would be to work on the series methods.
 
