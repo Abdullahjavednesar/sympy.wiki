@@ -13,13 +13,21 @@ Another part of this project is to improve Sympy-bot. Despite of Travis CI, symp
 
 To summarize, the purpose of this project is to automate the release as much as possible and improve the usability of sympy-bot to better integrate with the release process.
 
-###Detail
+#Implementation details
 
 ![manual flow chart](http://farm9.staticflickr.com/8258/8665577253_c15531f9fc_c_d.jpg)
 
 The graph above is a flow chart of the current release. Each step must be done by hand except for the first one. 
 I outline all the procedures we need to do and possible solution to automation.
-* Check all tests are included. 
+##Release Process
+
+* Branching and release candidate
+
+    As far as creating new branch and pull request go, everything should be straightforward using github authenticated(oauth) api. We still need to be careful when we merge the branch because the version number will be changed by the time we commit.
+
+    After we create the pull request, it is time to fire up sympy-bot (or sympy-bot will automatically finds out about this, once we automate the whole review cycle of the bot).
+
+* Check all tests are included 
 
     Right now the way we are doing it is run `python bin/generate_test_list.py` and compare it against a list in `setup.py` by hand. This can be easily done by saving the output from `generate_test_list.py` to a string and check it with the list in `setup.py`. It would be something like 
 ``` 
@@ -29,7 +37,7 @@ if tests != test_list:
     exit(1)
 ```
 
-* Check all modules are included.
+* Check all modules are included
 
     Like how we check tests, the old way of doing this is to run 
 
@@ -60,11 +68,13 @@ Generating py.test isolated testsuite...
 Done. Run '/tmp/test_sympy.sh'.
     ```
     The `$ /tmp/test_sympy.sh | less` can be called with `subprocess` to make sure all tests pass.
+                    
 
 * Slow tests
 
     Again, using `subprocess` and check return value should be sufficient for automation.
 
+         
 * Make sure all examples work
     
     Simply run from `subprocess` and check if string `NO FAILED EXAMPLES` appears at the end.
@@ -108,3 +118,5 @@ cd doc
     It would be handy to have a list of changes since last release. Search through github commit/merge messages should be enough since if we are releasing more ofter, there shouldn't be too much change from previous version to this one.
 
 * Do clean-ups with the branch
+
+##Sympy-bot
