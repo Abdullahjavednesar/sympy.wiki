@@ -18,4 +18,4 @@ Project Proposals:
 
 [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
 
-[[GSOC-2013-Application-Bi-Ge:-Automating-Release-Process-and-Sympy-bot]]
+[[GSOC 2013 Application Bi Ge: Automating Release Process and Sympy-bot]]
