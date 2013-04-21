@@ -16,3 +16,73 @@ To summarize, the purpose of this project is to automate the release as much as 
 ###Detail
 
 ![manual flow chart](http://farm9.staticflickr.com/8258/8665577253_c15531f9fc_c_d.jpg)
+
+The graph above is a flow chart of the current release. Each step must be done by hand except for the first one. 
+I outline all the procedures we need to do and possible solution to automation.
+* Check all tests are included. 
+
+    Right now the way we are doing it is run `python bin/generate_test_list.py` and compare it against a list in `setup.py` by hand. This can be easily done by saving the output from `generate_test_list.py` to a string and check it with the list in `setup.py`. It would be something like 
+``` 
+test_list = subprocess.check_output("python bin/generate_test_list.py", shell=True)
+if tests != test_list:
+    print "not all tests are include"
+    exit(1)
+```
+
+* Check all modules are included.
+
+    Like how we check tests, the old way of doing this is to run 
+
+
+   ```
+    for i in `find sympy -name __init__.py | rev | cut -f 2- -d '/' | rev | egrep -v "^sympy$" | egrep -v "tests$" `; do echo "'${i//\//.}',"; done | sort
+   ```
+
+
+
+    and compare it against a list in the setup.py. But we can use the method like previous one to automate this check.
+
+* Check import speed
+
+    This can be easily done both with and without a real person. However, because everyone is using a different machine, it makes sense to let people take a look at this and choose whether or not to proceed with the release process.
+
+* Run tests in isolated environment
+
+    After we run 
+
+    ```
+$ bin/test_isolated
+Generating py.test isolated testsuite...
+Done. Run '/tmp/test_sympy.sh'.
+    ```
+    The `$ /tmp/test_sympy.sh | less` can be called with `subprocess` to make sure all tests pass.
+
+* Slow tests
+
+    Again, using `subprocess` and check return value should be sufficient for automation.
+
+* Tox
+
+    Automating the tox part is pretty straight-forward as long as the `tox.ini` file is correctly set up. 
+
+* Check numpy, scipy, sage, fortran
+
+    This could be implemented by using subprocess and check the return code.
+
+    ```
+try:
+    return = subprocess.call("sage -python bin/test sympy/external/tests/test_sage.py")
+except CalledProcessError:
+    print "external tests failed"
+    ```
+
+* Make sure Examples work
+
+    ```
+result_string = subprocess.check_output("examples/all.py -w")
+    ```
+and see if `result_string` contains 
+    ```
+NO FAILED EXAMPLES
+    ``` 
+in the end.
