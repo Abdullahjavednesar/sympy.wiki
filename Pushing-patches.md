@@ -25,4 +25,4 @@ There are basically four things that you need to do before pushing anything in:
 
 -------------------------------
 
-There is also a way to push patches from a command line [[Pushing-patches-expert]], but please do not use it, as it is too easy to screw things up.
+There is also a way to push patches from a command line ([[Pushing-patches-expert]]), but please do not use it, as it is too easy to screw things up.
