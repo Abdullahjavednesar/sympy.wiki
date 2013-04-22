@@ -2,7 +2,7 @@ If you have been around for some time and actively participating in
 SymPy's development, you will be granted push access to the main
 repository.  Then you can push in patches that passed review.
 
-### How to Push to Master
+## How to Push to Master
 
 Once the Pull Request (PR) is reviewed, click the green "Merge" button at the github PR page.
 
@@ -10,6 +10,20 @@ Continue using the following url to clone the sympy repository, just like everyb
 https://github.com/sympy/sympy.git
 
 (In particular, do not use the ``git@github.com:sympy/sympy.git`` url, even if you can now.)
+
+## Checklist
+
+There are basically four things that you need to do before pushing anything in:
+
+1. Make sure all tests pass (if it is part of the main repo; for the webpage, make sure everything looks good and also that the pages are built).  Do this for the merged/rebased version to make sure that that didn't introduce any errors.
+
+2. Make sure that all content has been reviewed (for example, make sure that the person didn't push in a new commit to the branch for review that you didn't notice).
+
+3. Make sure that no one else has any objections to the branch.  Everything is based on consensus, so until one is reached, the branch cannot be pushed in.
+
+4. All new functionality should be tested, and all new methods/functions/classes should have some doctests showing how to use them (the `./bin/coverage_doctest.py` script will show you what methods have doctests).
+
+-------------------------------
 
 ###From command line (DO NOT USE BY DEFAULT)
 
@@ -46,7 +60,7 @@ the history to master, it will screw up the history of everyone who pulls from
 it.  If you want to change what has been pushed in, you need to do it using
 additional patches, like with ``git revert``.
 
-### In any case
+In any case.
 
 Once you have pushed the test branch in, if test is the same as the
 commit from a pull request at GitHub, or if you merged with master,
@@ -72,16 +86,4 @@ chance to state their objections.
 
 
 
-
-## Checklist
-
-There are basically four things that you need to do before pushing anything in:
-
-1. Make sure all tests pass (if it is part of the main repo; for the webpage, make sure everything looks good and also that the pages are built).  Do this for the merged/rebased version to make sure that that didn't introduce any errors.
-
-2. Make sure that all content has been reviewed (for example, make sure that the person didn't push in a new commit to the branch for review that you didn't notice).
-
-3. Make sure that no one else has any objections to the branch.  Everything is based on consensus, so until one is reached, the branch cannot be pushed in.
-
-4. All new functionality should be tested, and all new methods/functions/classes should have some doctests showing how to use them (the `./bin/coverage_doctest.py` script will show you what methods have doctests).
 
