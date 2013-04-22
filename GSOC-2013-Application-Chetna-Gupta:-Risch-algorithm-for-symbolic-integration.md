@@ -51,7 +51,7 @@ Consideration of Non-Linear Cases in Parametric Risch Differntial Equation
 * Week 5<br>
 Solution for Hyper-tangent Cases by using Cancellation Algorithm
 * Week 6<br>
-Would start looking into code for implementation of coupled differential equation and would solve CDS for the primitive cases 
+Would start looking into code for implementation of coupled differential equation and would solve CDS for the primitive cases, more sophisticated testing and benchmark  
 * Week 7-8<br> (Mid-term Evaluation)
 Solution of CDE for hypertangent and exponential cases with test cases
 * Week 9<br>
@@ -200,7 +200,7 @@ Note, some of these are straightforward to implement. For example, After going t
  
 ##Logistics / Disclaimers
 
-I have no plans other than traveling back home in the beginning of May , though this won’t affect my productivity but I may lose connectivity. I would be back in college by Mid-May for next 3 months. Inorder to accomplish the opportunity I seek through this project, I would  dedicate a whole-hearted 40 hours a week to work completely according to the timeline. I am mostly a self taught coder and learner but as most of the implementation left does not have a psudeo code or examples, though i would refer to various possible research papers, I would need some help to structure my work accordingly. I plan to an active sympy developer even after GSoC time-period and would continue the work I would undertake this summer 
+I have no plans other than traveling back home in the beginning of May , though this won’t affect my productivity. I would be back in college by Mid-May for next 3 months. Inorder to accomplish the opportunity I seek through this project, I would  dedicate a whole-hearted 40 hours a week to work completely according to the timeline. I am mostly a self taught coder and learner but as most of the implementation left does not have a psudeo code or examples, though i would refer to various possible research papers, I would need some help to structure my work accordingly. I plan to an active sympy developer even after GSoC time-period and would continue the work I would undertake this summer 
 
 
 
