@@ -2,7 +2,19 @@ If you have been around for some time and actively participating in
 SymPy's development, you will be granted push access to the main
 repository.  Then you can push in patches that passed review.
 
-###From command line
+### How to Push to Master
+
+Once the Pull Request (PR) is reviewed, click the green "Merge" button at the github PR page.
+
+Continue using the following url to clone the sympy repository, just like everybody else:
+https://github.com/sympy/sympy.git
+
+(In particular, do not use the ``git@github.com:sympy/sympy.git`` url, even if you can now.)
+
+###From command line (DO NOT USE BY DEFAULT)
+
+You can also push into master from a command line, but this should only be used in special
+circumstances and only if you are 100% sure you know what you are doing.
 
 You need to add a remote repository for the main sympy repo if you don't
 already have one (``git remote`` will show you all your remote
@@ -33,12 +45,6 @@ history using ``git rebase`` or some similar. The reason is that if you change
 the history to master, it will screw up the history of everyone who pulls from
 it.  If you want to change what has been pushed in, you need to do it using
 additional patches, like with ``git revert``.
-
-### Graphically
-
-If a [pull request](https://github.com/sympy/sympy/pulls) can be merged without conflicts, GitHub will display a green _Merge pull request_ button at the bottom right.
-
-So, once pull request has passed review and all tests, you may simply use it (as said below, please wait at least 24 hours for non trivial changes before doing so). 
 
 ### In any case
 
