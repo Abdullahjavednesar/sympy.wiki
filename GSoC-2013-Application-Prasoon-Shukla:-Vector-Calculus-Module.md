@@ -70,7 +70,7 @@ My project aims at implementing a module for vector calculus in SymPy. The discu
 
 ## Why this project
   
-While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that __just needed to be there__ in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
+While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that _just needed to be there_ in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
 
 This then led to discussions on the mailing list and I got know that the mechanics module has implemented vector calculus in some capacity. Nevertheless, further discussion ensued and we concluded that the new module is a good idea for implementing vector calculus functionality outside of mechanics. Also, it was decided that the new module must preserve the basic elements of the functionality in mechanics module.
 
@@ -85,7 +85,7 @@ I will be completely free during this summer. I can devote myself completely to 
 
 During April and for the first week of May, I will be quite busy because of quizzes/exams/project submissions etc. I'll be free from 10th of May onward. After this time, I can start working freely on the implementation details of this idea. During this time, I plan start writing some test code to get an idea of the problems I might (read will) face during the course of the actual implementation. Additionally, I will also brush up on the mathematics required for this project. Also, if things go well, I might have a WIP pull request implementing some very basic functionality. I hope that this PR will act as a means to convince the community that this project will be a valuable addition to the SymPy codebase.
 
-After GSoC, I hope to keep on contributing to SymPy as much as I can. Still, I am looking to contribute to some other open source projects too, preferably in C. So, I might not be able to devote __too__ much time but I will __definitely__ stick around. In fact, I hope that in a few years time, when I have more mathematical knowledge, I can become a core committer for SymPy.
+After GSoC, I hope to keep on contributing to SymPy as much as I can. Still, I am looking to contribute to some other open source projects too, preferably in C. So, I might not be able to devote _too_ much time but I will _definitely_ stick around. In fact, I hope that in a few years time, when I have more mathematical knowledge, I can become a core committer for SymPy.
 
 # Detailed description
 ----------------------
@@ -102,7 +102,7 @@ Each of these classes are explained in detail below.
 
 _How to read this?_
   
-For every class, I have first explained the parameters that the user will/can provide (the API). _Some_ of the class methods have also been explained, but certainly not all. I have explained only those methods which will be required for the core functionality, for example. That is, the methods which are _obvious_ in some sense (that is the user will expect them) haven't been explained. This has been done to keep the proposal to a reasonable length. Then, at places, I have explained the internal working of that class. Often, to understand what one parameter means/does, you might have to read the complete working of the class.
+For every class, I have first explained the parameters that the user will/can provide (the API). _Some_ of the class methods have also been explained, but certainly not all. I have explained only those methods which will be required for the core functionality and the ones which I believe the user will _expect_. This has been done to keep the proposal to a reasonable length. Also, at places, I have explained the internal working of that class. Often, to understand what one parameter means/does, you might have to read the complete working of the class.
 
 Also, throughout the text, I will try to give examples wherever possible. For the examples, we will be using the following:  
 
@@ -121,18 +121,18 @@ This is a class to represent the coordinate system to be used to represent a poi
   
 **_params:_**
 
-**basis_var (string)** : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis elements will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates). These symbols will be generated in the object itself and will be non-commutative.
+basis_var (string) : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis symbols generated withing the object will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates). These symbols will be generated in the object itself and will be non-commutative.
 
-**dim (int)** : an integer that defines the dimension of the space to be used. Dimension can be any positive integer for rectangular coordinates. For special coordinates (see 'coord_type'), it can be upto 3.
+dim (int) : an integer that defines the dimension of the space to be used. Dimension can be any positive integer for rectangular coordinates. For special coordinates (see 'coord_type'), it can be upto 3.
 
-**coord_type (string)** : a string that indicates the coordinate system that is used to represent points in space. This can have certain fixed values for every coordinate system that has been implemented. The coordinate systems I have been thinking of implementing are: rectangular, cylindrical polar, spherical polar, Parabolic cylindrical, Paraboloidal coordinates and perharps also Elliptic cylindrical coordinates. This string tells the module what coordinates to use and defines, say, how to take the curl, or say, what is the differential element of integration.
+coord_type (string) : a string that indicates the coordinate system that is used to represent points in space. This can have certain fixed values for every coordinate system that has been implemented. The coordinate systems I have been thinking of implementing are: rectangular, cylindrical polar, spherical polar, Parabolic cylindrical, Paraboloidal coordinates and perharps also Elliptic cylindrical coordinates. This string tells the module what coordinates to use and defines, say, how to take the curl, or say, what is the differential element of integration.
 
-**basis (list)** : a list of n-tuple representing a basis for the coordinate system. Defaults to standard basis for rectangular coordinates and the standard coordinate dependent basis for other coordinate systems.
+basis (list) : a list of n-tuple representing a basis for the coordinate system. Defaults to standard basis for rectangular coordinates and the standard coordinate dependent basis for other coordinate systems.
   
 For example:  
     
     # Quick declaration, defaults to dimension 3, basis as c.e_x,c. e_y and c.e_z  
-    >>> c = CoordSystem(type='rect')  
+    >>> c = CoordSystem(coord_type='rect')  
     # Detailed declaration, spherical polar coordinates  
     >>> c = c_sph = CoordSystem(name='c_sph', basis_var='e', dim=3, coord_type='spherical')  
   
@@ -144,7 +144,7 @@ b) The coord_type will just store a string that will be used as a check, wheneve
 
 c) Whenever the user provides a basis, we check if it's valid (Like checking for linear dependence, zero entries etc)
 
-Also, as suggested on the mailing list, the symbols being generated in the class will be non-commutataive. This will not be done by the user; the user only has to provide the name (s)he wants for the basis. This is done to facilitate vector operations using substitutions on pre-defined dictionaries. More mention about this method is in the Vector class' description.
+Also, as suggested on the mailing list, the symbols being generated in the class will be non-commutataive. This will not be done by the user; the user only has to provide the name (s)he wants for the basis. This is done to facilitate vector operations using substitutions on pre-defined dictionaries.
  
 ### Methods
   
@@ -157,15 +157,15 @@ Other methods will include (but aren't limited to) functions that will:
 `>>> c_sph.eval_at(point=(1, 2, 3))`
 
 * Check if a basis is valid.
+    ```
+    >>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))    
+    # Change the basis of the coordinate system to another orthonormal basis  
     
-    `>>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))`    
-    `# Change the basis of the coordinate system to another orthonormal basis`  
-    
-    `# Here the basis will be checked by default. Or we can just check a basis`  
-    `>>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))`  
-    `False`  
-    `# Not linearly independent`  
-  
+    # Here the basis will be checked by default. Or we can just check a basis  
+    >>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))  
+    False  
+    # Not linearly independent  
+    ```
 
 
 * Output conversion matrices (like the dcm matrix in mechanics).
