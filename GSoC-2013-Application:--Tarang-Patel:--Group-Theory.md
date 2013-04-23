@@ -21,7 +21,7 @@ I can be contacted any time at my email address. I remain online on IRC occasion
 
 
 # The Project
-My project is about the group theory. Some parts of group theory is already implemented in SymPy during the last summer as a part of GSoC project. But still there are some things that needs to be implemented in group theory. 
+My project is about the group theory. Some parts of group theory are already implemented in SymPy during the last summer as a part of GSoC project. But still there are some things that needs to be implemented in group theory. 
 
 Hence for my GSoC project I plan to implement the things related to group theory that are lacking in combinatorics module of sympy. I feel I have the mathematical background for the project. I had done a course on Group Theory and abstract algebra in my last semester and I acquired solid understanding of concepts of group theory. I referred to the texts like: Derek F. Holt, Bettina Eick, Bettina, Eamonn A. O'Brien, "Handbook of computational group theory", Jin-Quan Chen, Jialun Ping & Fan Wang, "Group Representation Theory for Physicists", I.N. Herstein, "Topics in Algebra" 2nd ed. This motivated me to select this project and I think I can implement the lacking parts in combinatorics module for group theory.
 
