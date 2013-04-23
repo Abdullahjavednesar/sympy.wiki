@@ -29,7 +29,7 @@ I use a GNU/Linux distribution as my primary development platform. I keep switch
   
 I have been working with git for about a 7 months, primarily for developing apps for my college's intranet portal with about 20 other people. I believe I have a good understanding of the basic git features.
 
-My knowledge of higher mathematics is somewhat limited in scope, yet. I have had a course in calculus and vector calculus, a basic course for ODEs and PDEs, an introductory course in complex analysis, a course in linear algebra and another in numerical analysis and also some other general topics (Fourier, Laplace, Z transforms/ Series solutions of differential equations etc). I have also had q physics course in electrodynamics (this last one also is relevant to my proposal).
+My knowledge of higher mathematics is somewhat limited in scope, yet. I have had a course in calculus and vector calculus, a basic course for ODEs and PDEs, an introductory course in complex analysis, a course in linear algebra and another in numerical analysis and have also studied some other general topics (Fourier, Laplace, Z transforms/ Series solutions of differential equations etc). Among the physics courses that I have taken, there is a course in electrodynamics which is relevant to this proposal.
   
     
 # Contribution to SymPy
@@ -65,26 +65,27 @@ I have been contributing to SymPy since February this year. Here is a list of th
 
 ## Aim of this project
   
-My project aims at implementing a module for vector calculus in SymPy. The discussions on the Google group page that led to the consolidation of ideas can be found [here](https://groups.google.com/forum/?fromgroups=#!topic/sympy/y4xlsLNVs4c). Vector calculus is a very fundamental tool for analyzing vector fields and how they change with coordinates. This is a functionality that, in my opinion, any CAS must definitely support. Currently, SymPy has limited support for vector calculus. The mechanics module offers some vector calculus functionality but it is difficult to use it outside of mechanics. The proposed module will allow some of the ideas implemented in mechanics and many other newer ideas to be abstracted out of mechanics in other parts of SymPy.
+My project aims at implementing a module for vector calculus in SymPy. The discussions on the Google group page that led to the consolidation of ideas can be found [here](https://groups.google.com/forum/?fromgroups=#!topic/sympy/y4xlsLNVs4c). Vector calculus is a very fundamental tool for analyzing vector fields and how they change with coordinates. This is a functionality that, in my opinion, any CAS must definitely support. Currently, SymPy has limited support for vector calculus. The mechanics module offers some vector calculus functionality but it is difficult to use it outside of mechanics. The proposed module will allow this functionality to be used with other modules.
 
 
 ## Why this project
   
-While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that just needed to be there in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
+While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that __just needed to be there__ in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
 
-This then led to discussions on the mailing list and I got know that the mechanics module has some vector calculus capability. Nevertheless, further discussion ensued and we concluded that the new module is a good idea for implementing vector calculus functionality outside of mechanics. Also, it was decided that the new module must preserve the basic elements of the functionality in mechanics module.
+This then led to discussions on the mailing list and I got know that the mechanics module has implemented vector calculus in some capacity. Nevertheless, further discussion ensued and we concluded that the new module is a good idea for implementing vector calculus functionality outside of mechanics. Also, it was decided that the new module must preserve the basic elements of the functionality in mechanics module.
 
 ## How I fit
   
 
-I have had a course in 3 variable vector calculus. That coupled with some help from the SymPy community will be quite sufficient for the mathematics required for the implementation of this project. I have also worked on Python quite a bit and there shouldn't be any difficulties there. Also, I am quite passionate about contributing something significant to SymPy and this project is my way of contributing. And thus, I believe I fit nicely for the role of implementing this project idea.
-
+I have had a course in 3 variable vector calculus. That coupled with some help from the SymPy community will be quite sufficient for the mathematics required for the implementation of this project. I have also worked on Python quite a bit and there shouldn't be any difficulties there. Also, I am quite passionate about contributing something significant to SymPy and I see this project as my way of contributing.
+  
+  
 ## Some general information
-I will be completely free during this summer. I can devote myself completely to SymPy during that time. I plan to invest from 7 - 10 hours everyday on weekdays and 5 - 7 hours on weekends. This easily covers the 40 hr/week work requirement. I don't plan on taking any vacations.
+I will be completely free during this summer. I can devote myself completely to SymPy during that time. I plan to invest from 7 - 9 hours everyday on weekdays and 5 - 7 hours on weekends. This easily covers the 40 hr/week work requirement. I don't plan on taking any vacations.
 
-Before the commencement of GSoC, I can start working on the my project. Although, during April and for the first week of May, I will be quite busy because of quizzes/exams/project submissions etc, still I will contribute what little I can during that time. After 10th May, I can begin working freely on this project. I plan to invest this time solidifying my idea and brushing up on relevant topics.
+During April and for the first week of May, I will be quite busy because of quizzes/exams/project submissions etc. I'll be free from 10th of May onward. After this time, I can start working freely on the implementation details of this idea. During this time, I plan start writing some test code to get an idea of the problems I might (read will) face during the course of the actual implementation. Additionally, I will also brush up on the mathematics required for this project. Also, if things go well, I might have a WIP pull request implementing some very basic functionality. I hope that this PR will act as a means to convince the community that this project will be a valuable addition to the SymPy codebase.
 
-After GSoC, I will keep on contributing to SymPy in my spare time, since I will be in a much better position to do so because of the familiarity with the codebase. Infact, I hope that in time, I can become a core commiter for SymPy (but that might come much later).
+After GSoC, I hope to keep on contributing to SymPy as much as I can. Still, I am looking to contribute to some other open source projects too, preferably in C. So, I might not be able to devote __too__ much time but I will __definitely__ stick around. In fact, I hope that in a few years time, when I have more mathematical knowledge, I can become a core committer for SymPy.
 
 # Detailed description
 ----------------------
