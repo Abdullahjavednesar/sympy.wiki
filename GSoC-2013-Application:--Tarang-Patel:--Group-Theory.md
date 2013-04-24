@@ -2,7 +2,7 @@
 
 **Email**: tarangrockr@gmail.com
 
-**IRC Nick**: tarang_
+**IRC Nick**: tarang
 
 **Github**: Tarang1993
 
