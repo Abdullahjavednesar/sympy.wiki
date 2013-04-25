@@ -170,7 +170,7 @@ Other methods will include (but aren't limited to) functions that will:
 
 * Output conversion matrices (like the dcm matrix in mechanics).
   
-### Summary
+### More Information
   
   
 Since we are working with component wise vector operations, any vector can be written as:
@@ -221,19 +221,17 @@ For example:
 ```
 
 2. Vector addition:  
-    Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later)
-
-Implementation: As before, `v = c1*e1 + c2*e2 + .... + cn*en` and `w = d1*e1 + d2*e2 + .. + dn*en`. Then, the usual addition will give v + w. But, note that since the vector object is more that merely the sum of 
+    Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later). For the implementation, we are just going to use a component wise addition approach. In case, the two vectors are in different coordinate systems, then one vector will internally be converted to a different coordinate system using the Vector.convert_to method and then added to the other vector. Returns a Vector object.
 
 3. Dot Product:  
-    Dot product of two vectors. Returns a scalar SymPy Add object.
+    Dot product of two vectors. Returns a scalar SymPy Add object. See the heading Interface > Example for seeing an example.
     
 4. Cross Product:  
-    Cross product of two vectors. Returns a Vector. The CoordSystem object is used of the first vector in the cross product.
+    Cross product of two vectors. Returns a Vector. The CoordSystem object is used of the first vector in the cross product. See the heading Interface > Example for seeing an example.
 
 4. Divergence:  
-    Vector.div() - Calculate the divergence of a vector field. Returns a scalar field as a combination of Add and Mul objects (which will be just an Add object).
-
+    Vector.div() - Calculate the divergence of a vector field. Returns a scalar field as an Add object.
+  
 5. Curl:  
     Vector.curl() - Calculates the curl of a vector field. Returns a Vector object.  
     **_params_**  
@@ -259,7 +257,7 @@ This will support the gradient of undefined function objects. For example:
 
 There will also be support for gradient of vector fields in Cartesian coordinates. The Jacobian matrix will be returned in such cases as a SymPy matrix.
 
-Support for Hessian, as @krastanov mentioned on the mailing list, is not a part of this proposal just yet. But, if some time remains towards the end of the GSoC timeline, then, I'll definitely implement this as well.
+Support for the Hessian, as @krastanov mentioned on the mailing list, is not a part of this proposal just yet. There was also talk of implementing dual vectors on the mailing list. The implementation details for this idea aren't clear to me yet. But, I am confident that before 15th of May, I will come up with a good idea at which point I'll discuss it on the mailing list. If some time remains towards the end of the GSoC timeline, then, I'll definitely implement these ideas as well.
 
 
  
@@ -275,7 +273,7 @@ This method will take care of all types of integrals possible with vectors. This
 Let F be a vector field. Then we can calculate integrals of F over any region defined parametrically.
 First, based on the ParamRegion object, we will determine the type of integral. For more details, please see the description of the VectorIntegral class.
 
-**params**
+_**params:**_
   
 region (ParamRegion) : The parametrically defined region to integrate over. (See ParamRegion).
 
@@ -299,15 +297,17 @@ coord_sys (CoordSystem) : The coordinate system in which the Vector will be retu
 
 ### Notes
   
-A point discussed on the mailing list was this: How do you support both constant vectors and vector fields with a common class? Here, the way vectors have been implemented, makes answering this question easy. While vector fields represent vector at a certain point in space, the components of a constant vector remains the same throughout space. Thus, while defining the Vector object, the user can just pass constant coordinates to the object. This will work because a constant vector is just a special case of a general vector field, that is, instead of variables, the components are just some constants. Clearly, all the operations defined above will work for a constant component vector as well. To determine whether the given vector is a vector field or not, we just check against the vars parameter provided to the vector. If any of the symbols are present, then it is a vector field. Else it's a constant vector. As dicussed on the mailing list, we will have a property, Vector.is_field that will be a part of the user API.
+A point discussed on the mailing list was this: How do you support both constant vectors and vector fields with a common class? Here, the way vectors have been implemented, makes answering this question easy. While vector fields represent vector at a certain point in space, the components of a constant vector remains the same throughout space. It may be the basis that changes from point to point. Thus, while defining the Vector object, the user can just pass constant coordinates to the object. This will work because a constant vector is just a special case of a general vector field, that is, instead of variables, the components are just some constants. Clearly, all the operations defined above will work for a constant component vector as well. To determine whether the given vector is a vector field or not, we just check against the vars parameter provided to the vector. If any of the symbols are present, then it is a vector field. Else it's a constant vector. As discussed on the mailing list, we will have a property, Vector.is_field that will be a part of the user API.
+
+There are infact two kinds of vectors to be thought about at this point. One is obviously vector fields, which depend on point. This kind of vectors cannot be translated from one point to another without chaning them. In the above paragraph, that is the kind that we have talked about. But, there is also another type of vectors, the ones which do not change from translation. Indeed, I think that this was the question which arose on the mailing list. For implementation of this kind of vectors, I plan to have a class which inherits from the Vector class. This class will have some more attributes that will specify completely the _free_ vector.
 
 Another point was about unbounded vectors. Here, we do not pass components to the Vector. This, as was concluded on the mailing list, is not going in the vector module primarily because I cannot see any use of this yet and also because my project idea is based on component wise calculation and unbounded vectors do not allow for that.
 
-### Summary
+### More Information
 
 The major user interaction will be through this class. This class serves as a container to hold components of the vector provided by the user, and, provides methods on it.
-The usual vector calculus operations shouldn't be hard to implement. As we discussed on the list, we will be taking a middle ground between implementing in R3 and Rn. So, for example, the curl operation can only extend upto 7 dimensions. Similarly, for all things that can be implemented in n dimensions, we will implement them in n dimesnion.
-The Vector class will depend upon the CoordSystem class for providing a basis (stationaty or otheriwse).
+The usual vector calculus operations shouldn't be hard to implement. As we discussed on the list, we will be taking a middle ground between implementing in R3 and Rn. So, for example, the curl operation will only be extend upto 7 dimensions. Similarly, for all things that _can_ be implemented in n dimensions _will_ be implement in n dimesnion.
+The Vector class will depend upon the CoordSystem class for providing a basis (stationary or otherwise).
 
   
 
