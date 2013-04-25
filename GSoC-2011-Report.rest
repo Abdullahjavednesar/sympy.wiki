@@ -58,7 +58,7 @@ Accepted Students
    * - Porting to Python 3
      - Vladimir Peric
      - Ronan Lamy
-     - [[GSoC 2011 Application: Vladimir Peric: Porting to Python 3]]
+     - [[GSoC 2011 Application Vladimir Peric: Porting to Python 3]]
      - http://vperic.blogspot.com/
      - [[GSoC 2011 Report Vladimir Peric: Porting to Python 3]]
    * - SymPy Stats: Random Variables
@@ -72,7 +72,7 @@ Accepted Students
      - Ondřej Čertík
      - [[GSoC 2011 Application Sean Vig Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
      - http://seanvig.blogspot.com/
-     - [[GSoC 2011 Report Sean Vig Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
+     - [[GSoC 2011 Report Sean Vig: Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
    * - Implementing F5
      - Jeremias Yehdegho
      - Mateusz Paprocki

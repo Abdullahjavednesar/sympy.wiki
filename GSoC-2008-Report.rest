@@ -21,4 +21,4 @@ Details
    * - Fredrik Johansson
      - Ondřej Čertík
      - PSF
-     - [[GSoC 2008 Report Fredrick Johansson Numerical Evaluation]]
+     - [[GSoC 2008 Report Fredrik Johansson: Numerical Evaluation]]

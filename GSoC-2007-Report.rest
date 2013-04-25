@@ -28,31 +28,31 @@ Details
      - lethargo
      - Fabian Seoane
      - PSF
-     - [[GSoC 2007 Report Robert Schwarz Polynomials]]
+     - [[GSoC 2007 Report Robert Schwarz: Polynomials]]
      - PolynomialsTutorial
    * - Mateusz Paprocki
      - mattpap
      - Ondřej Čertík
      - STScI
-     - [[GsoC 2007 Report Mateusz Paprocki Concrete Math]]
+     - [[GsoC 2007 Report Mateusz Paprocki: Concrete Math]]
      - [[Concrete Math And Term Rewriting]]
    * - Brian Jorgensen
      - brian.jorgensen
      - Ondřej Čertík
      - PSF
-     - [[GSoC 2007 Report Brian Jorgensen Plotting]]
+     - [[GSoC 2007 Report Brian Jorgensen: Plotting]]
      - PlottingModule
    * - Chris Wu
      - Chris.Wu
      - Mike Haertel
      - PSU
-     - [[GSoC 2007 Report Mike Haertel Lin Alg]]
+     - [[GSoC 2007 Report Mike Haertel: Lin Alg]]
      - LinearAlgebraTutorial
    * - Jason Gedge
      - inferno1386
      - Jim Jewett
      - PSF
-     - [[GSoC 2007 Report Jason Gedge Geometry]]
+     - [[GSoC 2007 Report Jason Gedge: Geometry]]
      - GeometryModule
 
 Other information

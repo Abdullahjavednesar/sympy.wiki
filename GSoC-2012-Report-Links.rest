@@ -66,3 +66,4 @@ Accepted Students
      - [[GSoC 2012 Application Stefan Krastanov: Vector Analysis]]
      - http://krastanov.wordpress.com/
      - [[GSoC 2012 Report Stefan Krastanov: Functional Differential Geometry (Vector Analysis)]]
+
