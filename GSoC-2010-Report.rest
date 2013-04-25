@@ -34,7 +34,7 @@ Details
      - PSF
      - http://asmeurersympy.wordpress.com/
      - [[GSoC 2010 Report Aaron Meurer: Risch Integration]]
-     - [[GsoC 2010 Application: Aaron Meurer]]
+     - [[GSoC 2010 Application Aaron Meurer]]
    * - Matthew Curry
      - Brian Granger
      - PSF

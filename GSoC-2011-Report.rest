@@ -70,7 +70,7 @@ Accepted Students
    * - Symbolic Clebsch-Gordon coefficients/Wigner symbols and Implementing Addition of Spin Angular Momenta
      - Sean Vig
      - Ondřej Čertík
-     - [[GSoC 2011 Application Sean Vig Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
+     - [[GSoC 2011 Application Sean Vig: Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
      - http://seanvig.blogspot.com/
      - [[GSoC 2011 Report Sean Vig: Symbolic Clebsch-Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
    * - Implementing F5
