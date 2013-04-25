@@ -21,31 +21,31 @@ Details
      - Brian Granger
      - PSU
      - http://addisoncugini.blogspot.com/
-     - [[GSoC-2010-Quantum-Computation-Report]]
+     - [[GSoC 2010 Report Addison Cugini Quantum Computation]]
      -
    * - Christian Muise
      - Ondřej Čertík
      - PSF
      - http://haz-tech.blogspot.com/search/label/sympy
-     - [[GSoC-2010-Supercharging-Assumptions-Report]]
+     - [[GSoC 2010 Report Chrisian Muise Supercharging Assumptions]]
      -
    * - Aaron Meurer
      - Mateusz Paprocki
      - PSF
      - http://asmeurersympy.wordpress.com/
-     - [[GSoC-2010-Risch-Integration-Report]]
-     - [[GsoC-2010-Application-Aaron-Meurer]]
+     - [[GSoC 2010 Report Aaron Meurer Risch Integration]]
+     - [[GsoC 2010 Application Aaron Meurer]]
    * - Matthew Curry
      - Brian Granger
      - PSF
      - http://mattjcurry.blogspot.com/
-     - [[GSoC-2010-Symbolic-QMReport]]
+     - [[GSoC 2010 Report Matthew Curry Symbolic QM]]
      -
    * - Øyvind Jensen
      - Andy Terrel
      - PSF
      - http://ojensen.wordpress.com/
-     - [[GSoC-2010-Code-Generation-Report]]
+     - [[GSoC 2010 Report Oyvind Jensen Code Generation]]
      -
 
 Old info

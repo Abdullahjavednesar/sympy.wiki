@@ -24,30 +24,30 @@ Details
      - PSF
      - http://plaes.org/blog/tags/sympy
      -
-     - [[GSoC-2009-Application-Priit-Laes]]
+     - [[GSoC 2009 Application Priit Laes]]
    * - Freddie Witherden
      - John Hunter
      - PSF
      - http://gsoc-mathtex.blogspot.com/
-     - [[GSoC-2009-Mathtex-Report]]
+     - [[GSoC 2009 Report Freddie Witherden Mathtex]]
      -
    * - Aaron Meurer
      - Andy Terrel
      - PSU
      - http://asmeurersympy.wordpress.com/
-     - [[GSoC-2009-ODEs-Module-Report]]
-     - [[GSoC-2009-Application-Aaron-Meurer]]
+     - [[GSoC 2009 Report Aaron Meurer ODEs Module]]
+     - [[GSoC 2009 Application Aaron Meurer]]
    * - Fabian Pedregosa
      - Mateusz Paprocki
      - PSU
      - http://fseoane.net/blog/
-     - [[GSoC-2009-Assumptions-Report]]
+     - [[GSoC 2009 Report Fabian Pedregosa Assumptions]]
      -
    * - Dale Peterson
      - Ondřej Čertík
      - PSU
      - http://dlpeterson.com/blog/
-     - [[GSoC-2009-PyDy-Report]]
+     - [[GSoC 2009 Report Dale Peterson PyDy]]
      -
 
 Old info
