@@ -335,16 +335,16 @@ Since we want to stick to the basics of mechanincs.ReferenceFrame, therefore, we
 
 1) orient, orientnew : similar as in the mechanics module.
 
-**params**  
+_**params:**_  
 
-ref_frame (RefFrame) : the reference frame to orient against. Defaults to the global frame.
-rot_type (string) : a string to define the type of orientation to perform. Similar to the mechanics module.
-amounts (list) : the amounts by which the orientation will occur.
-rot_order (string) : string specifying the rotation order.
+ref_frame (RefFrame) : the reference frame to orient against. Defaults to the global frame.  
+rot_type (string) : a string to define the type of orientation to perform. Similar to the mechanics module.  
+amounts (list) : the amounts by which the orientation will occur.  
+rot_order (string) : string specifying the rotation order.  
 
 2) rot_x, rot_y, rot_z: Methods to rotate the given frame taking x, y and z directions as axes respectively. Unlike the orient, orientnew methods, these three methods are for quick use and orient wrt to the global frame. Does not return anything, changes made in the RefFrame object itself.
 
-**params**
+_**params:**_
 
 amount (value) : how much to rotate by.
 
@@ -352,7 +352,7 @@ Also, these methods can be chained.
 
 ### Notes  
   
-All the time based functionality will be implemented in this class. This decision was taken because there was no other place for incorporating any time dependence in a vector calculus module. We want to abstract vector calculus outside of and as such the module cannot focus on just a single part.
+All the time based functionality will be implemented in this class. This decision was taken because there was no other place for incorporating any time dependence in a vector calculus module. We want to abstract vector calculus outside of mechanics and as such the module cannot focus on just a single part.
 
 
 
@@ -381,7 +381,7 @@ Also, in reducing the integrals, we will employ all the usual methods used for s
 
 ### Notes
 
-From my description of this class, it may appear that this class will be easy to code. The truth is, the methods of this class may prove the most difficult to code. There is the problem of representing a region of space in patches. Also, the helper methods to simplify the vector integral will also pose somewhat of a challenge to code because we have to make sure that this works for different coordinate systems and n different dimensions. All in all, I think that this class will require some significant amount of time to code properly so that things don't break later on.
+From my description of this class, it may appear that this class will require relatively less time. The truth is, I suspect the methods of this class may prove the most difficult to code. There is the problem of representing a region of space in patches. Also, the helper methods to simplify the vector integral will also pose somewhat of a challenge to code because we have to make sure that this works for different coordinate systems and n different dimensions. All in all, I think that this class will require some significant amount of time to code properly so that things don't break later on.
 
 
 
@@ -401,16 +401,18 @@ The methods available to the user will include setter and getter methods (we may
 
 # Interface
 
-The typical workflow would be like this:
-1. Create a CoordSystem object.
-2. Define a RefFrame object (optional).
-3. Create a Vector object by passing the above two objects to it.
+The typical workflow would be like this:  
+
+1. Create a CoordSystem object.  
+2. Define a RefFrame object (optional).  
+3. Create a Vector object by passing the above two objects to it.  
 4. Perform operation on the Vector object.  
   
-If integration in required,
-5. Create a ParamRegion object.
-6. Pass the above object to the Vector.integrate() method.
-7. This results in a VectorIntegral object. Using methods of this object, the integral can be evaluated symbolically (if possible) or numerically. Also, applications of theorems of vector calculus is also possible.
+If integration in required,  
+  
+1. Create a ParamRegion object.  
+2. Pass the above object to the Vector.integrate() method.  
+3. This results in a VectorIntegral object. Using methods of this object, the integral can be evaluated symbolically (if possible) or numerically. Also, applications of theorems of vector calculus is also possible.  
 
 ### Example
   
@@ -453,7 +455,7 @@ Here's how a user will proceed:
     # Now, let us perfom some additions/subtractions
     
     >>> f = w - 4*v
-    >>> f is v
+    >>> f == v
     True
     
     # Now, let us define a spherical polar coordinate system
@@ -465,7 +467,7 @@ Here's how a user will proceed:
     # Now, let's express the vector field in c_sph
     >>> v_sph = v.convert_to(c_sph)
     
-    # Now let's check the components of c_sph
+    # Now let's check the components of v_sph
     >>> v_sph.coords
     ( r**2 * sin(theta)**2 * cos(phi)**2, r**2 * sin(theta)**2 * sin(phi) * cos(phi), r**2 * sin(theta)**2 * sin(phi)**2  )
 
@@ -507,7 +509,7 @@ Here's how a user will proceed:
     # I'll just write the example from the mailing list
 
     >>> from sympy.abc import u, v, w
-    >>> r = ParamRegion(x=5*sin(u)*cos(v), y=5*sin(u)*sin(v), z=5*cos(u), params=[u, v], bounds=[(u, 0, PI), (v, 0, 2*PI) ])
+    >>> r = ParamRegion(x=5*sin(u)*cos(v), y=5*sin(u)*sin(v), z=5*cos(u), params=(u, v), bounds=[(u, 0, PI), (v, 0, 2*PI) ])
 
     # Now define an integral of v over this parametric surface.
     # Using the number of parameters, we can tell what kind of integral this is
@@ -548,7 +550,7 @@ _Second pull request._
 By now, the Vector and CoordSystem class will be done and working, complete with documentation. Vector class will be also nearly complete with the exception of the Vector.integrate() method. More methods might be added to the Vector class at a later stage since it is the central class. 
 
 
-**8 July - 21 July :** Begin working on the ParamRegion Class and the VectorIntegral class side-by-side. (Please see the description  of these classes). These the VectorIntegral class and the Vector.integrate() method depend on the ParamRegion class and hence, I'll be trying to get it made first - at least to the point where it can be used to hold some of the basic, if not the more advanced of the methods. Add relevant tests.
+**8 July - 21 July :** Begin working on the ParamRegion Class and the VectorIntegral class side-by-side. (Please see the description  of these classes). The VectorIntegral class and the Vector.integrate() method depend on the ParamRegion class and hence, I'll be trying to get it made first - at least to the point where it can be used to hold some of the basic, if not the more advanced of the methods. Add relevant tests.
 
 By now, we will have a fully working CoordSystem class, a partially (but everything working) Vector class and a sufficiently OK (just-working with half the functionality) ParamRegion class. Also, there would have been some work in the VectorIntergral object (not sure how much, most likely the constructor and maybe the .evalf() method).
 
@@ -562,7 +564,7 @@ _Mid term evaluation begins_
   
 _Fourth pull request_
 
-**12 August - 1 September : ** Complete the Vector.integral method. Write documentation for VectorIntegral class. Write tests.
+**12 August - 1 September :** Complete the Vector.integrate method. I would like to devote a little more time to this method, as was discussed earlier. Write documentation for VectorIntegral class. Write tests.
 
 By this point, all the functionality except that related to the RefFrame class will have been implemented and documented. (Refer to class description for more)  
 _Fifth pull request_
@@ -578,10 +580,10 @@ _Final pull request. Work complete._
 
 # References
 ------------
-http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
-http://en.wikipedia.org/wiki/Orthogonal_coordinates  
-http://en.wikipedia.org/wiki/Coordinate_system  
-http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
-http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
-www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
-https://en.wikipedia.org/wiki/Frame_of_reference  
+*http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
+*http://en.wikipedia.org/wiki/Orthogonal_coordinates  
+*http://en.wikipedia.org/wiki/Coordinate_system  
+*http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
+*http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
+*http://www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
+*https://en.wikipedia.org/wiki/Frame_of_reference  
