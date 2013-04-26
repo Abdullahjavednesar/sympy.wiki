@@ -110,7 +110,7 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      >>> G.solvable_radical()
      # Gives the solvable radical of given permutation group G.
      
-     >>> Permutation(1,2)(1,2,3,4)
+     >>> PermutationGroup(Permutation(1,2)(1,2,3,4))
      >>> H = SymmetricGroup(5)
      >>> H.solvable_radical() 
      >>> PermutationGroup(Permutation())
