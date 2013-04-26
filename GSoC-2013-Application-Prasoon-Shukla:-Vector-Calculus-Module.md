@@ -580,10 +580,11 @@ _Final pull request. Work complete._
 
 # References
 ------------
-*http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
-*http://en.wikipedia.org/wiki/Orthogonal_coordinates  
-*http://en.wikipedia.org/wiki/Coordinate_system  
-*http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
-*http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
-*http://www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
-*https://en.wikipedia.org/wiki/Frame_of_reference  
+  
+* http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
+* http://en.wikipedia.org/wiki/Orthogonal_coordinates  
+* http://en.wikipedia.org/wiki/Coordinate_system  
+* http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
+* http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
+* http://www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
+* https://en.wikipedia.org/wiki/Frame_of_reference  
