@@ -70,6 +70,11 @@ Please put this information at the top of your proposal.
   username, etc.)?  This information will help us associate all of your
   various usernames with you.
 
+  - Email
+  - IRC Handle
+  - GitHub username
+  - Google Code usernames
+
 You the programmer
 ^^^^^^^^^^^^^^^^^^
 
