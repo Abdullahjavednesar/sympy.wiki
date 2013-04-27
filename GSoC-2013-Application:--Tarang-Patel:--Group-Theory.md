@@ -56,8 +56,17 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
     >>> 2
 ``````
 
-* I would also like to implement some methods of Young Tableaux. Young Tableaux would be useful for calulating the dimension of irreducible representations of corresponding Sn Symmetric group. It can be calculated by hook's rule as done in [2] and [3]. I think of implementing following things in Young Tableaux.
+* I would also like to implement some methods of Young Tableaux. Young Tableaux would be useful for calulating the dimension of irreducible representations of corresponding Sn Symmetric group. It can be calculated by hook's rule as done in [2] and [3].
 
+* Also, Young Tableaux are useful for labeling irreps of various groups.
+
+ (1) The k-box Young diagrams label all irreps of the corresponding symmetric group Sk.
+
+ (2) The standard tableaux of k-box Young diagrams with no more than n rows 
+     label the irreps of General Linear group of order n.
+
+ (3) The standard tableaux of k-box Young diagrams with no more than n − 1
+     rows label the irreps of Special Linear group of order n.
 ``````
     >>> k = 4
     >>> Y = YoungTableaux(4)
@@ -185,4 +194,3 @@ This is how I plan to work for my project in summer. This is the tentative timel
 [4]http://www.ams.org/journals/mcom/1973-27-123/S0025-5718-1973-0335610-5/S0025-5718-1973-0335610-5.pdf
 
 [5]http://arxiv.org/pdf/0706.0549.pdf
-
