@@ -73,66 +73,6 @@ August 24: Final Evaluation deadline
 My college summer schedule starts as the major exams end on 8th may(almost 13 days before the official 'coding starts' day). As soon as possible i will try to build up a structured schedule for the summer which i would follow (by discussing with the mentors or the concerned persons). My summer vacation starts almost 2 weeks before official coding day . In that period plus the community bonding period i would build up a structured schedule for the summer. I would like to be at a better off stage at midterm evaluation . So will try to finish most of my project by mid term evaluation . This would give a huge push to the project which would help in implementing more CAD application (such as Exact Global Optimsation).
 I will be in touch with my mentors on a daily basis and will have a solid structured schedule before the start of the first week(mentioned below).
 
-Here is a tentative **Week-by-Week Schedule**(to be filled up after discussion).
-
-Week 1 (13th May - 19th May)
-
-
-
-Week 2 (20th May - 26nd May)
-
-
-Week 3 (27rd May - 2nd June)
-
-
-Week 4 (3rd June - 9th June)
-
-
-Week 5 (10 June - 16th June)
-
-
-Week 6 (17th June - 23th June)
-
-
-Week 7 (24th June - 30th June)
-
-Week 8 (1st July - 7th July)
-
-
-Week 9 (8th July - 14th July)
-
---- Mid term Evaluation (On 13th July)----
-
-
-Week 10 (15th July - 21st July)
-
-
-Week 11  (22nd July - 28th July)
-
-
-Week 12  (29th July - 4th Aug)
-
-
-Week 13 (5th August - 11th august)
-
-Documentation.
-
-
-**Biographical Info**
-
-I'm a first year undergraduate student pursuing Bachelors in Technology in the Indian Institute of Technology Delhi, in the department of Electrical Engineering.
-
-**Relevant course Taken:**
-
---> CSL201 : Data Structure and Algorithms -- Object Oriented Programming, Trees Implementation, Sorting Techniques, Graph Theory ...
-
---> MAL124 : Introduction to Abstract Algebra and Matrix Analysis -- Group Theory, Langrange theorems, Homomorphism and Isomorphism theorems, Permutation groups, Rings 
-and fields, Ideals, Euclidean domains, Finite and Infinite fields, polynomial rings, Matrix rings, Linear Algebra and Matrix Theory, Finite Dimensional product spaces.
- 
-
-In a previous course, CSL101, I have implemented several sorting algorithms in Python Language.
-
-I work on linux operating system .
 
 **Involvement in Open Source Organisation**
  

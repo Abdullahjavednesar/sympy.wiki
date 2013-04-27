@@ -30,19 +30,19 @@ Accepted Students
      - David Joyner
      - [[GSoC 2012 Application Aleksandar Makelov: Group theory]]
      - http://amakelov.wordpress.com/
-     - [[GSoC 2012 report: Computational Group Theory]]
+     - [[GSoC 2012 Report Aleksandar Makelov: Computational Group Theory]]
    * - Implicit Plotting Module
      - Bharath M R
      - `catchmrbharath <https://github.com/catchmrbharath>`_
      - Aaron Meurer
      - [[GSoC 2012 Application Bharath M R: Plotting Module]]
      - http://catchmrbharath.github.com
-     - [[GSoC 2012 Report Bharath M R: Implicit plotting.]]
+     - [[GSoC 2012 Report Bharath M R: Implicit plotting]]
    * - Enhancements to sympy.physics.mechanics
      - Angadh Nanjangud
      - `angadhn <https://github.com/angadhn>`_
      - Gilbert Gede
-     - [[GSoC-2012-Application-Angadh-Nanjangud: sympy.physics.mechanics]]
+     - [[GSoC 2012 Application Angadh Nanjangud: sympy.physics.mechanics]]
      - http://angadhsympy.wordpress.com/
      - [[GSoC 2012 Report Angath Nanjangud: sympy.physics.mechanics]]
    * - Density Operators for Quantum Module in sympy.physics.quantum
@@ -51,7 +51,7 @@ Accepted Students
      - Brian Granger, Sean Vig
      - [[GSoC 2012 Application Guru Devanla: Density Operators for Quantum Module]]
      - http://rhoforsympy.wordpress.com/
-     - [[GSoC 2012 Report : Density Operators, Trace and Partial Trace for Quantum Module]]
+     - [[GSoC 2012 Report Guru Devanla: Density Operators, Trace and Partial Trace for Quantum Module]]
    * - Category Theory Module
      - Sergiu Ivanov
      - `scolobb <https://github.com/scolobb>`_
@@ -65,4 +65,5 @@ Accepted Students
      - Matthew Rocklin
      - [[GSoC 2012 Application Stefan Krastanov: Vector Analysis]]
      - http://krastanov.wordpress.com/
-     - [[GSoC 2012 report: Functional Differential Geometry (Vector Analysis)]]
+     - [[GSoC 2012 Report Stefan Krastanov: Functional Differential Geometry (Vector Analysis)]]
+

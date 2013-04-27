@@ -2,7 +2,7 @@
 
 **Email**: tarangrockr@gmail.com
 
-**IRC Nick**: tarang_
+**IRC Nick**: tarang
 
 **Github**: Tarang1993
 
@@ -110,7 +110,7 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      >>> G.solvable_radical()
      # Gives the solvable radical of given permutation group G.
      
-     >>> Permutation(1,2)(1,2,3,4)
+     >>> PermutationGroup(Permutation(1,2)(1,2,3,4))
      >>> H = SymmetricGroup(5)
      >>> H.solvable_radical() 
      >>> PermutationGroup(Permutation())
@@ -150,7 +150,7 @@ During this course of time, I will spend my time to get familiar with books that
      * Add the necessary tests and generate the PR for it.
 
 * Week 4-5
-     * Implement the support for conjugacy classes.
+     * Implement the support for conjugacy classes representatives.
      * Add tests for the same and generate PR for the unmerged work.
 
 * Week 6-7
@@ -165,7 +165,7 @@ During this course of time, I will spend my time to get familiar with books that
      * Implement the support for sylow p-subroup.
      * Add necessary tests for the same and generate the pull request.
 
-* Week 10-11
+* Week 12-13
      * Going through the entire code and see if it needs any changes or improvement and some code cleaning. 
      * Will work on unmerged PR's.
      * Adding the Sphinx documentation and add some more complex test cases, if needed.

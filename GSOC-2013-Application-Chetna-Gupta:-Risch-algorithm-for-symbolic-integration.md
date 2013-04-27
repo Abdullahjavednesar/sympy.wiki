@@ -207,11 +207,21 @@ I have no plans other than traveling back home in the beginning of May , though 
 
 #### References
 * [1] - M. Bronstein. Symbolic integration I: transcendental functions. Springer Verlag, 2005.
+
 * [2] - Lattice Basis Reduction Part II: Algorithms Sanzheng Qiao Department of Computing and Software
-McMaster University, Canada qiao@mcmaster.ca www.cas.mcmaster.ca/ ̃qiao
-* Wronskian
-* Rothstein-Trager
-* http://www.maths.surrey.ac.uk/explore/vithyaspages/coupled.html
+
+* [3] - Basic Concepts of Differential Algebra Andreas W ̈rfl McMaster University, Canada qiao@mcmaster.ca 
+www.cas.mcmaster.ca/ ̃qiao
+
+* [4] - Wronskian - http://mathworld.wolfram.com/Wronskian.html
+
+* [5] - Rothstein-Trager - http://www.apmaths.uwo.ca/~rcorless/AM563/NOTES/Nov_16_95/node12.html
+
+* [6] - http://www.maths.surrey.ac.uk/explore/vithyaspages/coupled.html
+
+* [7] - Barry M. Trager. On the Integration of Algebraic Functions. PhD thesis, MIT, 1984.
+
+* [8] - James H. Davenport. On the Integration of Algebraic Functions. Lecture Notes in Computer Science 102. Springer, 1981. 
 
 
 

@@ -20,7 +20,7 @@ Project Proposals:
 * [[GSoC 2011 Application Oscar Najera: Abstract Dirac notation]]
 * [[GSoC 2011 Application Pavel Fedotov: Multivariate polynomials and factorization]]
 * [GSoC 2011 Application Saptarshi Mandal: Combinatorics package](GSoC-2011-Application-Saptarshi-Mandal)
-* [[GSoC 2011 Application Sean Vig Symbolic Clebsch Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
+* [[GSoC 2011 Application Sean Vig: Symbolic Clebsch Gordon coefficients:Wigner symbols and Implementing Addition of Spin Angular Momenta]]
 * [[GSoC 2011 Application Shai Wyborski: complex arithmetics, analysis and integration]]
 * [GSoC 2011 Application Sherjil Ozair: Symbolic Linear Algebra](http://www.google-melange.com/gsoc/proposal/review/google/gsoc2011/sherjilozair/1)
 * [[GSoC 2011 Application Tom Bachmann: Definite Integration]]
@@ -28,7 +28,7 @@ Project Proposals:
 * [[GSoC 2011 Application Tomo Lazovich: Position and Momentum Bases for QM]]
 * [GSoC 2011 Application Vladimir Lagunov: Expression simplification](GSoC 2011 Application Vladimir Lagunov: Expression simplification)
 * [GSoC 2011 Application Yuri Karadzhov: Parametrization and Symmetries](GSoC-2011-Application-Yuri-Karadzhov)
-* [[GSoC 2011 Application: Vladimir Perić: Porting to Python 3]]
+* [[GSoC 2011 Application Vladimir Peric: Porting to Python 3]]
 
 
 # Links

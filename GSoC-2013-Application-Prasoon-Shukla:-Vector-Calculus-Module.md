@@ -29,7 +29,7 @@ I use a GNU/Linux distribution as my primary development platform. I keep switch
   
 I have been working with git for about a 7 months, primarily for developing apps for my college's intranet portal with about 20 other people. I believe I have a good understanding of the basic git features.
 
-My knowledge of higher mathematics is somewhat limited in scope, yet. I have had a course in calculus and vector calculus, a basic course for ODEs and PDEs, an introductory course in complex analysis, a course in linear algebra and another in numerical analysis and also some other general topics (Fourier, Laplace, Z transforms/ Series solutions of differential equations etc). I have also had q physics course in electrodynamics (this last one also is relevant to my proposal).
+My knowledge of higher mathematics is somewhat limited in scope, yet. I have had a course in calculus and vector calculus, a basic course for ODEs and PDEs, an introductory course in complex analysis, a course in linear algebra and another in numerical analysis and have also studied some other general topics (Fourier, Laplace, Z transforms/ Series solutions of differential equations etc). Among the physics courses that I have taken, there is a course in electrodynamics which is relevant to this proposal.
   
     
 # Contribution to SymPy
@@ -65,26 +65,27 @@ I have been contributing to SymPy since February this year. Here is a list of th
 
 ## Aim of this project
   
-My project aims at implementing a module for vector calculus in SymPy. The discussions on the Google group page that led to the consolidation of ideas can be found [here](https://groups.google.com/forum/?fromgroups=#!topic/sympy/y4xlsLNVs4c). Vector calculus is a very fundamental tool for analyzing vector fields and how they change with coordinates. This is a functionality that, in my opinion, any CAS must definitely support. Currently, SymPy has limited support for vector calculus. The mechanics module offers some vector calculus functionality but it is difficult to use it outside of mechanics. The proposed module will allow some of the ideas implemented in mechanics and many other newer ideas to be abstracted out of mechanics in other parts of SymPy.
+My project aims at implementing a module for vector calculus in SymPy. The discussions on the Google group page that led to the consolidation of ideas can be found [here](https://groups.google.com/forum/?fromgroups=#!topic/sympy/y4xlsLNVs4c). Vector calculus is a very fundamental tool for analyzing vector fields and how they change with coordinates. This is a functionality that, in my opinion, any CAS must definitely support. Currently, SymPy has limited support for vector calculus. The mechanics module offers some vector calculus functionality but it is difficult to use it outside of mechanics. The proposed module will allow this functionality to be used with other modules.
 
 
 ## Why this project
   
-While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that just needed to be there in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
+While going through the ideas page, a lot of the ideas caught my attention. The idea for implementing a vector calculus module though, struck me as something that _just needed to be there_ in SymPy (as I have mentioned before). Also, the implementation was within limits of my mathematical knowledge. So, I looked around a bit and concluded that functionality for vector calculus wasn't available in SymPy, at least not directly.
 
-This then led to discussions on the mailing list and I got know that the mechanics module has some vector calculus capability. Nevertheless, further discussion ensued and we concluded that the new module is a good idea for implementing vector calculus functionality outside of mechanics. Also, it was decided that the new module must preserve the basic elements of the functionality in mechanics module.
+This then led to discussions on the mailing list and I got know that the mechanics module has implemented vector calculus in some capacity. Nevertheless, further discussion ensued and we concluded that the new module is a good idea for implementing vector calculus functionality outside of mechanics. Also, it was decided that the new module must preserve the basic elements of the functionality in mechanics module.
 
 ## How I fit
   
 
-I have had a course in 3 variable vector calculus. That coupled with some help from the SymPy community will be quite sufficient for the mathematics required for the implementation of this project. I have also worked on Python quite a bit and there shouldn't be any difficulties there. Also, I am quite passionate about contributing something significant to SymPy and this project is my way of contributing. And thus, I believe I fit nicely for the role of implementing this project idea.
-
+I have had a course in 3 variable vector calculus. That coupled with some help from the SymPy community will be quite sufficient for the mathematics required for the implementation of this project. I have also worked on Python quite a bit and there shouldn't be any difficulties there. Also, I am quite passionate about contributing something significant to SymPy and I see this project as my way of contributing.
+  
+  
 ## Some general information
-I will be completely free during this summer. I can devote myself completely to SymPy during that time. I plan to invest from 7 - 10 hours everyday on weekdays and 5 - 7 hours on weekends. This easily covers the 40 hr/week work requirement. I don't plan on taking any vacations.
+I will be completely free during this summer. I can devote myself completely to SymPy during that time. I plan to invest from 7 - 9 hours everyday on weekdays and 5 - 7 hours on weekends. This easily covers the 40 hr/week work requirement. I don't plan on taking any vacations.
 
-Before the commencement of GSoC, I can start working on the my project. Although, during April and for the first week of May, I will be quite busy because of quizzes/exams/project submissions etc, still I will contribute what little I can during that time. After 10th May, I can begin working freely on this project. I plan to invest this time solidifying my idea and brushing up on relevant topics.
+During April and for the first week of May, I will be quite busy because of quizzes/exams/project submissions etc. I'll be free from 10th of May onward. After this time, I can start working freely on the implementation details of this idea. During this time, I plan start writing some test code to get an idea of the problems I might (read will) face during the course of the actual implementation. Additionally, I will also brush up on the mathematics required for this project. Also, if things go well, I might have a WIP pull request implementing some very basic functionality. I hope that this PR will act as a means to convince the community that this project will be a valuable addition to the SymPy codebase.
 
-After GSoC, I will keep on contributing to SymPy in my spare time, since I will be in a much better position to do so because of the familiarity with the codebase. Infact, I hope that in time, I can become a core commiter for SymPy (but that might come much later).
+After GSoC, I hope to keep on contributing to SymPy as much as I can. Still, I am looking to contribute to some other open source projects too, preferably in C. So, I might not be able to devote _too_ much time but I will _definitely_ stick around. In fact, I hope that in a few years time, when I have more mathematical knowledge, I can become a core committer for SymPy.
 
 # Detailed description
 ----------------------
@@ -101,7 +102,7 @@ Each of these classes are explained in detail below.
 
 _How to read this?_
   
-For every class, I have first explained the parameters that the user will/can provide (the API). _Some_ of the class methods have also been explained, but certainly not all. I have explained only those methods which will be required for the core functionality, for example. That is, the methods which are _obvious_ in some sense (that is the user will expect them) haven't been explained. This has been done to keep the proposal to a reasonable length. Then, at places, I have explained the internal working of that class. Often, to understand what one parameter means/does, you might have to read the complete working of the class.
+For every class, I have first explained the parameters that the user will/can provide (the API). _Some_ of the class methods have also been explained, but certainly not all. I have explained only those methods which will be required for the core functionality and the ones which I believe the user will _expect_. This has been done to keep the proposal to a reasonable length. Also, at places, I have explained the internal working of that class. Often, to understand what one parameter means/does, you might have to read the complete working of the class.
 
 Also, throughout the text, I will try to give examples wherever possible. For the examples, we will be using the following:  
 
@@ -120,18 +121,18 @@ This is a class to represent the coordinate system to be used to represent a poi
   
 **_params:_**
 
-**basis_var (string)** : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis elements will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates). These symbols will be generated in the object itself and will be non-commutative.
+basis_var (string) : a string that will be used to name the basis elements as a prefix. For example, if I give basis_var='x', then the basis symbols generated withing the object will be named x1, x2, x3, .., xn (n is the dimension. See 'dim' argument) for rectangular coordinates (see 'coord_type' argument). This defaults to 'e' for rectangular coordinates of dim >=3. For all other cases, specific default values are defined (such as e_r, e_theta, e_phi for spherical coordinates). These symbols will be generated in the object itself and will be non-commutative.
 
-**dim (int)** : an integer that defines the dimension of the space to be used. Dimension can be any positive integer for rectangular coordinates. For special coordinates (see 'coord_type'), it can be upto 3.
+dim (int) : an integer that defines the dimension of the space to be used. Dimension can be any positive integer for rectangular coordinates. For special coordinates (see 'coord_type'), it can be upto 3.
 
-**coord_type (string)** : a string that indicates the coordinate system that is used to represent points in space. This can have certain fixed values for every coordinate system that has been implemented. The coordinate systems I have been thinking of implementing are: rectangular, cylindrical polar, spherical polar, Parabolic cylindrical, Paraboloidal coordinates and perharps also Elliptic cylindrical coordinates. This string tells the module what coordinates to use and defines, say, how to take the curl, or say, what is the differential element of integration.
+coord_type (string) : a string that indicates the coordinate system that is used to represent points in space. This can have certain fixed values for every coordinate system that has been implemented. The coordinate systems I have been thinking of implementing are: rectangular, cylindrical polar, spherical polar, Parabolic cylindrical, Paraboloidal coordinates and perharps also Elliptic cylindrical coordinates. This string tells the module what coordinates to use and defines, say, how to take the curl, or say, what is the differential element of integration.
 
-**basis (list)** : a list of n-tuple representing a basis for the coordinate system. Defaults to standard basis for rectangular coordinates and the standard coordinate dependent basis for other coordinate systems.
+basis (list) : a list of n-tuple representing a basis for the coordinate system. Defaults to standard basis for rectangular coordinates and the standard coordinate dependent basis for other coordinate systems.
   
 For example:  
     
     # Quick declaration, defaults to dimension 3, basis as c.e_x,c. e_y and c.e_z  
-    >>> c = CoordSystem(type='rect')  
+    >>> c = CoordSystem(coord_type='rect')  
     # Detailed declaration, spherical polar coordinates  
     >>> c = c_sph = CoordSystem(name='c_sph', basis_var='e', dim=3, coord_type='spherical')  
   
@@ -143,7 +144,7 @@ b) The coord_type will just store a string that will be used as a check, wheneve
 
 c) Whenever the user provides a basis, we check if it's valid (Like checking for linear dependence, zero entries etc)
 
-Also, as suggested on the mailing list, the symbols being generated in the class will be non-commutataive. This will not be done by the user; the user only has to provide the name (s)he wants for the basis. This is done to facilitate vector operations using substitutions on pre-defined dictionaries. More mention about this method is in the Vector class' description.
+Also, as suggested on the mailing list, the symbols being generated in the class will be non-commutataive. This will not be done by the user; the user only has to provide the name (s)he wants for the basis. This is done to facilitate vector operations using substitutions on pre-defined dictionaries.
  
 ### Methods
   
@@ -156,20 +157,20 @@ Other methods will include (but aren't limited to) functions that will:
 `>>> c_sph.eval_at(point=(1, 2, 3))`
 
 * Check if a basis is valid.
+    ```
+    >>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))    
+    # Change the basis of the coordinate system to another orthonormal basis  
     
-    `>>> c.set_basis((1, 2, -1), (0, 1, 2), (5, -2, 1))`    
-    `# Change the basis of the coordinate system to another orthonormal basis`  
-    
-    `# Here the basis will be checked by default. Or we can just check a basis`  
-    `>>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))`  
-    `False`  
-    `# Not linearly independent`  
-  
+    # Here the basis will be checked by default. Or we can just check a basis  
+    >>> c.is_valid_basis((1, 2, 1), (2, 4, 2), (3, 2, 6))  
+    False  
+    # Not linearly independent  
+    ```
 
 
 * Output conversion matrices (like the dcm matrix in mechanics).
   
-### Summary
+### More Information
   
   
 Since we are working with component wise vector operations, any vector can be written as:
@@ -220,19 +221,17 @@ For example:
 ```
 
 2. Vector addition:  
-    Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later)
-
-Implementation: As before, `v = c1*e1 + c2*e2 + .... + cn*en` and `w = d1*e1 + d2*e2 + .. + dn*en`. Then, the usual addition will give v + w. But, note that since the vector object is more that merely the sum of 
+    Simple addition of two or more vectors. In case the vectors contain different coord_sys variables, then Vector returned will use the CoordSystem object of the first vector. This then can be converted to a vector in different coordinate system using the method Vector.convert_to() (described later). For the implementation, we are just going to use a component wise addition approach. In case, the two vectors are in different coordinate systems, then one vector will internally be converted to a different coordinate system using the Vector.convert_to method and then added to the other vector. Returns a Vector object.
 
 3. Dot Product:  
-    Dot product of two vectors. Returns a scalar SymPy Add object.
+    Dot product of two vectors. Returns a scalar SymPy Add object. See the heading Interface > Example for seeing an example.
     
 4. Cross Product:  
-    Cross product of two vectors. Returns a Vector. The CoordSystem object is used of the first vector in the cross product.
+    Cross product of two vectors. Returns a Vector. The CoordSystem object is used of the first vector in the cross product. See the heading Interface > Example for seeing an example.
 
 4. Divergence:  
-    Vector.div() - Calculate the divergence of a vector field. Returns a scalar field as a combination of Add and Mul objects (which will be just an Add object).
-
+    Vector.div() - Calculate the divergence of a vector field. Returns a scalar field as an Add object.
+  
 5. Curl:  
     Vector.curl() - Calculates the curl of a vector field. Returns a Vector object.  
     **_params_**  
@@ -258,7 +257,7 @@ This will support the gradient of undefined function objects. For example:
 
 There will also be support for gradient of vector fields in Cartesian coordinates. The Jacobian matrix will be returned in such cases as a SymPy matrix.
 
-Support for Hessian, as @krastanov mentioned on the mailing list, is not a part of this proposal just yet. But, if some time remains towards the end of the GSoC timeline, then, I'll definitely implement this as well.
+Support for the Hessian, as @krastanov mentioned on the mailing list, is not a part of this proposal just yet. There was also talk of implementing dual vectors on the mailing list. The implementation details for this idea aren't clear to me yet. But, I am confident that before 15th of May, I will come up with a good idea at which point I'll discuss it on the mailing list. If some time remains towards the end of the GSoC timeline, then, I'll definitely implement these ideas as well.
 
 
  
@@ -274,7 +273,7 @@ This method will take care of all types of integrals possible with vectors. This
 Let F be a vector field. Then we can calculate integrals of F over any region defined parametrically.
 First, based on the ParamRegion object, we will determine the type of integral. For more details, please see the description of the VectorIntegral class.
 
-**params**
+_**params:**_
   
 region (ParamRegion) : The parametrically defined region to integrate over. (See ParamRegion).
 
@@ -298,15 +297,17 @@ coord_sys (CoordSystem) : The coordinate system in which the Vector will be retu
 
 ### Notes
   
-A point discussed on the mailing list was this: How do you support both constant vectors and vector fields with a common class? Here, the way vectors have been implemented, makes answering this question easy. While vector fields represent vector at a certain point in space, the components of a constant vector remains the same throughout space. Thus, while defining the Vector object, the user can just pass constant coordinates to the object. This will work because a constant vector is just a special case of a general vector field, that is, instead of variables, the components are just some constants. Clearly, all the operations defined above will work for a constant component vector as well. To determine whether the given vector is a vector field or not, we just check against the vars parameter provided to the vector. If any of the symbols are present, then it is a vector field. Else it's a constant vector. As dicussed on the mailing list, we will have a property, Vector.is_field that will be a part of the user API.
+A point discussed on the mailing list was this: How do you support both constant vectors and vector fields with a common class? Here, the way vectors have been implemented, makes answering this question easy. While vector fields represent vector at a certain point in space, the components of a constant vector remains the same throughout space. It may be the basis that changes from point to point. Thus, while defining the Vector object, the user can just pass constant coordinates to the object. This will work because a constant vector is just a special case of a general vector field, that is, instead of variables, the components are just some constants. Clearly, all the operations defined above will work for a constant component vector as well. To determine whether the given vector is a vector field or not, we just check against the vars parameter provided to the vector. If any of the symbols are present, then it is a vector field. Else it's a constant vector. As discussed on the mailing list, we will have a property, Vector.is_field that will be a part of the user API.
+
+There are infact two kinds of vectors to be thought about at this point. One is obviously vector fields, which depend on point. This kind of vectors cannot be translated from one point to another without chaning them. In the above paragraph, that is the kind that we have talked about. But, there is also another type of vectors, the ones which do not change from translation. Indeed, I think that this was the question which arose on the mailing list. For implementation of this kind of vectors, I plan to have a class which inherits from the Vector class. This class will have some more attributes that will specify completely the _free_ vector.
 
 Another point was about unbounded vectors. Here, we do not pass components to the Vector. This, as was concluded on the mailing list, is not going in the vector module primarily because I cannot see any use of this yet and also because my project idea is based on component wise calculation and unbounded vectors do not allow for that.
 
-### Summary
+### More Information
 
 The major user interaction will be through this class. This class serves as a container to hold components of the vector provided by the user, and, provides methods on it.
-The usual vector calculus operations shouldn't be hard to implement. As we discussed on the list, we will be taking a middle ground between implementing in R3 and Rn. So, for example, the curl operation can only extend upto 7 dimensions. Similarly, for all things that can be implemented in n dimensions, we will implement them in n dimesnion.
-The Vector class will depend upon the CoordSystem class for providing a basis (stationaty or otheriwse).
+The usual vector calculus operations shouldn't be hard to implement. As we discussed on the list, we will be taking a middle ground between implementing in R3 and Rn. So, for example, the curl operation will only be extend upto 7 dimensions. Similarly, for all things that _can_ be implemented in n dimensions _will_ be implement in n dimesnion.
+The Vector class will depend upon the CoordSystem class for providing a basis (stationary or otherwise).
 
   
 
@@ -334,16 +335,16 @@ Since we want to stick to the basics of mechanincs.ReferenceFrame, therefore, we
 
 1) orient, orientnew : similar as in the mechanics module.
 
-**params**  
+_**params:**_  
 
-ref_frame (RefFrame) : the reference frame to orient against. Defaults to the global frame.
-rot_type (string) : a string to define the type of orientation to perform. Similar to the mechanics module.
-amounts (list) : the amounts by which the orientation will occur.
-rot_order (string) : string specifying the rotation order.
+ref_frame (RefFrame) : the reference frame to orient against. Defaults to the global frame.  
+rot_type (string) : a string to define the type of orientation to perform. Similar to the mechanics module.  
+amounts (list) : the amounts by which the orientation will occur.  
+rot_order (string) : string specifying the rotation order.  
 
 2) rot_x, rot_y, rot_z: Methods to rotate the given frame taking x, y and z directions as axes respectively. Unlike the orient, orientnew methods, these three methods are for quick use and orient wrt to the global frame. Does not return anything, changes made in the RefFrame object itself.
 
-**params**
+_**params:**_
 
 amount (value) : how much to rotate by.
 
@@ -351,7 +352,7 @@ Also, these methods can be chained.
 
 ### Notes  
   
-All the time based functionality will be implemented in this class. This decision was taken because there was no other place for incorporating any time dependence in a vector calculus module. We want to abstract vector calculus outside of and as such the module cannot focus on just a single part.
+All the time based functionality will be implemented in this class. This decision was taken because there was no other place for incorporating any time dependence in a vector calculus module. We want to abstract vector calculus outside of mechanics and as such the module cannot focus on just a single part.
 
 
 
@@ -380,7 +381,7 @@ Also, in reducing the integrals, we will employ all the usual methods used for s
 
 ### Notes
 
-From my description of this class, it may appear that this class will be easy to code. The truth is, the methods of this class may prove the most difficult to code. There is the problem of representing a region of space in patches. Also, the helper methods to simplify the vector integral will also pose somewhat of a challenge to code because we have to make sure that this works for different coordinate systems and n different dimensions. All in all, I think that this class will require some significant amount of time to code properly so that things don't break later on.
+From my description of this class, it may appear that this class will require relatively less time. The truth is, I suspect the methods of this class may prove the most difficult to code. There is the problem of representing a region of space in patches. Also, the helper methods to simplify the vector integral will also pose somewhat of a challenge to code because we have to make sure that this works for different coordinate systems and n different dimensions. All in all, I think that this class will require some significant amount of time to code properly so that things don't break later on.
 
 
 
@@ -400,16 +401,18 @@ The methods available to the user will include setter and getter methods (we may
 
 # Interface
 
-The typical workflow would be like this:
-1. Create a CoordSystem object.
-2. Define a RefFrame object (optional).
-3. Create a Vector object by passing the above two objects to it.
+The typical workflow would be like this:  
+
+1. Create a CoordSystem object.  
+2. Define a RefFrame object (optional).  
+3. Create a Vector object by passing the above two objects to it.  
 4. Perform operation on the Vector object.  
   
-If integration in required,
-5. Create a ParamRegion object.
-6. Pass the above object to the Vector.integrate() method.
-7. This results in a VectorIntegral object. Using methods of this object, the integral can be evaluated symbolically (if possible) or numerically. Also, applications of theorems of vector calculus is also possible.
+If integration in required,  
+  
+1. Create a ParamRegion object.  
+2. Pass the above object to the Vector.integrate() method.  
+3. This results in a VectorIntegral object. Using methods of this object, the integral can be evaluated symbolically (if possible) or numerically. Also, applications of theorems of vector calculus is also possible.  
 
 ### Example
   
@@ -452,7 +455,7 @@ Here's how a user will proceed:
     # Now, let us perfom some additions/subtractions
     
     >>> f = w - 4*v
-    >>> f is v
+    >>> f == v
     True
     
     # Now, let us define a spherical polar coordinate system
@@ -464,7 +467,7 @@ Here's how a user will proceed:
     # Now, let's express the vector field in c_sph
     >>> v_sph = v.convert_to(c_sph)
     
-    # Now let's check the components of c_sph
+    # Now let's check the components of v_sph
     >>> v_sph.coords
     ( r**2 * sin(theta)**2 * cos(phi)**2, r**2 * sin(theta)**2 * sin(phi) * cos(phi), r**2 * sin(theta)**2 * sin(phi)**2  )
 
@@ -506,7 +509,7 @@ Here's how a user will proceed:
     # I'll just write the example from the mailing list
 
     >>> from sympy.abc import u, v, w
-    >>> r = ParamRegion(x=5*sin(u)*cos(v), y=5*sin(u)*sin(v), z=5*cos(u), params=[u, v], bounds=[(u, 0, PI), (v, 0, 2*PI) ])
+    >>> r = ParamRegion(x=5*sin(u)*cos(v), y=5*sin(u)*sin(v), z=5*cos(u), params=(u, v), bounds=[(u, 0, PI), (v, 0, 2*PI) ])
 
     # Now define an integral of v over this parametric surface.
     # Using the number of parameters, we can tell what kind of integral this is
@@ -547,7 +550,7 @@ _Second pull request._
 By now, the Vector and CoordSystem class will be done and working, complete with documentation. Vector class will be also nearly complete with the exception of the Vector.integrate() method. More methods might be added to the Vector class at a later stage since it is the central class. 
 
 
-**8 July - 21 July :** Begin working on the ParamRegion Class and the VectorIntegral class side-by-side. (Please see the description  of these classes). These the VectorIntegral class and the Vector.integrate() method depend on the ParamRegion class and hence, I'll be trying to get it made first - at least to the point where it can be used to hold some of the basic, if not the more advanced of the methods. Add relevant tests.
+**8 July - 21 July :** Begin working on the ParamRegion Class and the VectorIntegral class side-by-side. (Please see the description  of these classes). The VectorIntegral class and the Vector.integrate() method depend on the ParamRegion class and hence, I'll be trying to get it made first - at least to the point where it can be used to hold some of the basic, if not the more advanced of the methods. Add relevant tests.
 
 By now, we will have a fully working CoordSystem class, a partially (but everything working) Vector class and a sufficiently OK (just-working with half the functionality) ParamRegion class. Also, there would have been some work in the VectorIntergral object (not sure how much, most likely the constructor and maybe the .evalf() method).
 
@@ -561,7 +564,7 @@ _Mid term evaluation begins_
   
 _Fourth pull request_
 
-**12 August - 1 September : ** Complete the Vector.integral method. Write documentation for VectorIntegral class. Write tests.
+**12 August - 1 September :** Complete the Vector.integrate method. I would like to devote a little more time to this method, as was discussed earlier. Write documentation for VectorIntegral class. Write tests.
 
 By this point, all the functionality except that related to the RefFrame class will have been implemented and documented. (Refer to class description for more)  
 _Fifth pull request_
@@ -577,10 +580,11 @@ _Final pull request. Work complete._
 
 # References
 ------------
-http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
-http://en.wikipedia.org/wiki/Orthogonal_coordinates  
-http://en.wikipedia.org/wiki/Coordinate_system  
-http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
-http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
-www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
-https://en.wikipedia.org/wiki/Frame_of_reference  
+  
+* http://books.google.co.in/books/about/Vector_calculus.html?id=9wmR7kDdO8EC&redir_esc=y  
+* http://en.wikipedia.org/wiki/Orthogonal_coordinates  
+* http://en.wikipedia.org/wiki/Coordinate_system  
+* http://mathworld.wolfram.com/OrthogonalCoordinateSystem.html  
+* http://www.eaeeie.org/theiere/curvilinear/FieldOperators.htm  
+* http://www.maths.qmul.ac.uk/~wjs/MTH5102/curvcoord.pdf  
+* https://en.wikipedia.org/wiki/Frame_of_reference  
