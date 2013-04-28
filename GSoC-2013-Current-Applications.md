@@ -12,3 +12,4 @@ Project Proposals:
 * [[GSoC 2013 Application:  Tarang Patel:  Group Theory]]
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
+* [[GSoC 2013 Application Katja Sophie Hotz: Faster Algorithms for Polynomials over Algebraic Number Fields]]
