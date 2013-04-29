@@ -59,6 +59,6 @@ In addition, I filed a [http://code.google.com/p/sympy/issues/detail?id=3779 bug
 
 ==References==
 * [1] M. van Hoeij and M. Monagan, A modular GCD algorithm over number fields presented with multiple extensions, Proceedings of ISSAC 2002, pp. 109-116, ACM, 2002.
-* [2] M. van Hoeij and M. Monagan, Algorithms for Polynomial GCD Computation over Algebraic Function Fields, Proceedings of ISSAC 2004, pp. 297-304, ACM, 2004. 
+* [2] M. van Hoeij and M. Monagan, Algorithms for Polynomial GCD Computation over Algebraic Function Fields, Proceedings of ISSAC 2004, pp. 297-304, ACM, 2004.
 * [3] S. M. M. Javadi and  M. Monagan, On factorization of multivariate polynomials over algebraic number and function fields,  Proceedings of ISSAC 2009, pp. 199-206, ACM, 2009.
 * [4] M. Monagan and A. Wittkopf, On the Design and Implementation of Brown’s Algorithm over the Integers and Number Fields, Proceedings of ISSAC 2000, pp. 225-233, ACM, 2000.
