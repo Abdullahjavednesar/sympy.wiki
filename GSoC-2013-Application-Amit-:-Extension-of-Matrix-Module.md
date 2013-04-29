@@ -1,10 +1,12 @@
 **Extensions to the Matrix Module.**
 
 Name : G Amit Jamadagni
+
 University : Birla Institute of Technology and Science- Pilani.
-Short bio / overview of your background :
+
+Bio :
+
 I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electrical Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
-Interests in Physics, Mathematics and Computer Science.
 
 **Contacts**
  
@@ -258,15 +260,34 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
     Span : Given a span it can be reduced using
 
         (i) Simplified Span Method
+            Span ({5x^3 + 2x^2 + 4x -3, -x^2 + 3x - 7, 2x^3 + 4x^2 - 8x + 5, x^3 + 2x + 5})
+            If inputted as 
+                  >> Span ([5,2,4,-3],[0,-1,3,-7],[2,4,-8,5],[1,0,2,5])
+                  >> ([1,0,2,0],[1,1,-3,0],[0,0,0,1],[0,0,0,0])
+
+            Taking the coefficients would be a task to work on (sympy.polys.polytools.degree) and recursively calling would be a method here.
+
+            Building back the Span would again construct a polynomial using the reduced span
 
             (a) Expression of the co ordinates using these span vectors
 
-            (b) This can be extended to polynomial space and find the span given any span (Either reduce it 
-             or check whether it is already spanning).
+                    >> General co ordinates would be a linear combination of Reduced Span
+
+
+            (b) This can be extended to matrix space and find the span given any span (Either reduce it 
+                or check whether it is already spanning).(That would be a more simplied version compared to polynomials)
 
     Linear Independence.
         (a) Checking for the linear independence of vectors (matrices as well as polynomials) using the 
-           Linear Independence Algorithm.
+           Linear Independence Algorithm. (Algorithm referred to Page 205 from the text book on Linear Algebra)
+
+                  >> is_independent([3,1,-1] , [-5,-2,2] , [2,2,-1])
+                  >> True 
+
+        (b) The above procedure can be extended to matrix space 
+
+                  >> is_independent[([2,3],[-1,4]),([-1,0],[1,1]),([6,-1],[3,2])]
+                  >> True
 
     Basis and Dimension :
 
@@ -289,7 +310,7 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
     Implementation of the Transition Matrix 
 
-        Given the basis to of two systems A and B we can find the transition matrix to move from B to C. Using the Transition Method which creates the augmented matrix.Then the (rref) algorithm should be extended to the augmented matrix to find the transition matrix.
+        Given the basis to of two systems A and B we can find the transition matrix to move from B to C. Using the Transition Method which creates the augmented matrix.Then the (rref) algorithm should be extended to the augmented matrix to find the transition matrix.(Again this would be a challenge extending)
 
     Implementation of the kernel of a linear transformation.
 
@@ -297,10 +318,11 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
         (b) Using range method to for finding the basis of Rm.
 
-    The final implementation if time remains then I would like to start working the implementation of finding eigen values of matrices like Toeplitz using the fast algorithms.
 
-   In one of the courses we were dealt with Linear Algebra and it was taken for a semester followed  by some real analysis which dealt with properties like metric function where we were introduced to norm.Then we had one more course on Measure again after the abstractness we were dealt with L2 normed spaces.
-    Most of the ideas have been taken from the references and there has been a lot of work going on in improving the efficiency using the special matrices which have been implemented.
+The final implementation if time remains then I would like to start working the implementation of finding eigen values of matrices like Toeplitz using the fast algorithms.
+
+In one of the courses we were dealt with Linear Algebra and it was taken for a semester followed  by some real analysis which dealt with properties like metric function where we were introduced to norm.Then we had one more course on Measure again after the abstractness we were dealt with L2 normed spaces.
+Most of the ideas have been taken from the references and there has been a lot of work going on in improving the efficiency using the special matrices which have been implemented.
 
 **Time line** :
 
