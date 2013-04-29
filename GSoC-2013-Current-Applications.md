@@ -3,14 +3,14 @@
 List your GSoC 2013 Project Proposal wiki page here.
 
 Project Proposals:
-* [[GSOC 2013 Application Mary Clark: Lie Algebras]]
-* [[GSOC 2013 Application Saurabh Jha: Linear Algebra Module]]
 * [[GSOC 2013 Application Bi Ge: Automating Release Process and Sympy-bot]]
 * [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic integration]]
+* [[GSoC 2013 Application Katja Sophie Hotz: Faster Algorithms for Polynomials over Algebraic Number Fields]]
 * [[GSoC 2013 Application: Manoj Kumar : Improved ODE Solver]]
+* [[GSOC 2013 Application Mary Clark: Lie Algebras]]
 * [[GSoC 2013 Application Prasoon Shukla: Vector Calculus Module]]
 * [[GSOC 2013 Application: Sachin Joglekar: Electromagnetism module]]
+* [[GSOC 2013 Application Saurabh Jha: Linear Algebra Module]]
 * [[GSoC 2013 Application:  Tarang Patel:  Group Theory]]
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
-* [[GSoC 2013 Application Katja Sophie Hotz: Faster Algorithms for Polynomials over Algebraic Number Fields]]
