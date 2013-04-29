@@ -116,6 +116,8 @@ Example of working -
 
     Output -> 6 * R.x
 
+[Note: I have not yet finalized the Vector Field framework, and the above API is tentative. I plan to work on this more after my endsems end and interact with the mentor/community before I settle on any implementation.]
+
 ### ScalarPotential
 
 `ScalarPotential` class would denote scalar fields in space. They would essentially help in initialisation of corresponding `ElectricField`s and to get the `ScalarPotential` produced by an `ElectricField` [ If ElectricField is non-conservative, a corresponding `VectorPotential` or `MagneticField` will also be have to be provided to get the `ScalarPotential`]
