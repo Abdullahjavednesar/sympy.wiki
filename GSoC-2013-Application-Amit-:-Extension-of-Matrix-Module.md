@@ -4,15 +4,16 @@ Name : G Amit Jamadagni
 University : Birla Institute of Technology and Science- Pilani.
 Short bio / overview of your background :
 I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electrical Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
-I have always been a physics enthusiast and a great fan of abstract mathematics.
+Interests in Physics, Mathematics and Computer Science.
 
-**Contacts**-
+**Contacts**
  
-Email ID : bitsjamadagni@gmail.com
+Email ID :   bitsjamadagni@gmail.com
 
-GitHub : amitjamadagni
+GitHub   :   amitjamadagni
 
-IRC FreeNode : esornep
+IRC      : esornep
+
 I have been working on Linux as my primary OS for the past 2 years and have learnt a lot about it.I have been shifting between Ubuntu and Fedora.I like to experiment with various Operating Systems for fun.
     
 I have followed the LFS guide (Linux from Scratch) to compile the kernel (this was from the book) and then added GUI to make an completely independent OS (taking reference from BLFS (Beyond Linux From Scratch)) in summer of 2012 as a self assigned project.I have had the experience of working with various network security tools and have learnt a lot of the network intricacies.I had the opportunity of participating in testing cycles of Ubuntu. I have packaged some .deb packages following the wiki pages on the net and have made some successful packages.
@@ -22,10 +23,31 @@ I was introduced to the world of programming through C language. It was a course
  
 As mentioned above Math forms the basis for physics, and it also being the framework of Physics, I was in search of something which would club both these fields; and coding being my interest, the search was for something like Sympy. For the first time I was impressed by the features it had. Even though it had great amount of math implemented, Physics implementation made me excited.I was doing a course on Quantum Computation and found it had some libraries related to the same.Being an open source enthusiast I always wanted to contribute back.This had everything what I wanted and found it a great platform to start contributing.I have had fun playing around with the integration module of sympy.(Mainly in isympy)
 
+
+**My Contributions to Sympy (Pull Requests)**
+
+**Merged**
+
+1.https://github.com/sympy/sympy/pull/1834
+
+   Extension of qpply to the Rotation Operator.
+
+Comments : This was my first exposure to open source and Git and it had everything.Since I was still learning Python there were some elementary mistakes in the start.But as it progressed it had become better not before I met with the obstacle in the test cases.That was a great learning curve and many thanks to all the people who helped me out not only with the code but teaching me how to use Git.
+
+2.https://github.com/sympy/sympy/pull/1900
+
+   IntQubit to work on innerproduct.
+
+3.https://github.com/sympy/sympy/pull/1928
+
+Un-merged :
+
+1.https://github.com/sympy/sympy/pull/1945
+  
     			    
 I have used git in making my contributions to sympy and other projects.I have tried out other version control systems (Mainly in the effort to contribute to projects like Mozbaze).
 
-Project
+**Project**
 
 My project would focus on the improving the current matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and many properties related to them.It would also add the features of series expansion of matrices and logarithmic and exponential of a matrix.Using the Toeplitz matrix implemented there would be some algorithms which would calculate the eigen values specific to the Toeplitz matrix.
 
@@ -72,10 +94,10 @@ Other methods as extended for Toeplitz matrix would be extended.
 
 Exchange matrix 
     
->> Exchange(1,2)
+    >> Exchange(1,2)
 
->> [0 ,1]
-   [1 ,0]
+    >> [0 ,1]
+       [1 ,0]
 
 
 is_centrosymmetric  
@@ -88,11 +110,11 @@ is_projection
 
 Circulant Matrix
 
->> Circulant([1,2,3])
+    >> Circulant([1,2,3])
 
->> [1 ,2, 3]
-   [2 ,3, 1]
-   [3, 1, 2]
+    >> [1 ,2, 3]
+       [2 ,3, 1]
+       [3, 1, 2]
 
 
 Pseudo inversion of matrices.(Moore Penrose inverse).
@@ -103,18 +125,18 @@ Quasi Diagonal (Page 15)
 
 The matrix inputs on the diagonal would be given.
 
->> Qausidia(A1,A2,....,An)
+    >> Qausidia(A1,A2,....,An)
 
->> Dia(A1,A2,....An)
+    >> Dia(A1,A2,....An)
 
 TriDiagonal Matrix
 
->> Tridiagonal([1,4,3,3],[4,1,4],[3,2,1])
+    >> Tridiagonal([1,4,3,3],[4,1,4],[3,2,1])
 
->> [1,4,0,0]
-   [3,4,1,0]
-   [0,2,3,4]
-   [0,0,1,3] 
+    >> [1,4,0,0]
+       [3,4,1,0]
+       [0,2,3,4]
+       [0,0,1,3] 
 
 Pascal Matrix
 
@@ -122,44 +144,42 @@ All the three types would be implemented :
 
 Upper Triangular Pascal Matrix :
 
->> U5 :
+    >> U5 :
 
->> [1,1,1,1,1]
-   [0,1,2,3,4]
-   [0,0,1,3,6]
-   [0,0,0,1,4]
-   [0,0,0,0,1]
+    >> [1,1,1,1,1]
+       [0,1,2,3,4]
+       [0,0,1,3,6]
+       [0,0,0,1,4]
+       [0,0,0,0,1]
 
->> L5 :
+    >> L5 :
 
->> [1,0,0,0,0]
-   [1,1,0,0,0]
-   [1,2,1,0,0]
-   [1,3,3,1,0]
-   [1,4,6,4,1]
+    >> [1,0,0,0,0]
+       [1,1,0,0,0]
+       [1,2,1,0,0]
+       [1,3,3,1,0]
+       [1,4,6,4,1]
 
->> S5 :
-   [1,1,1,1,1]
-   [1,2,3,4,5]
-   [1,3,6,10,15]
-   [1,4,10,20,35]
-   [1,5,15,35,70]
+    >> S5 :
+       [1,1,1,1,1]
+       [1,2,3,4,5]
+       [1,3,6,10,15]
+       [1,4,10,20,35]
+       [1,5,15,35,70]
 
 
 Vandermonde Matrix 
 
->> V([1,2,3])
+    >> V([1,2,3])
 
->> [1,1,1]
-   [1,2,4]
-   [1,3,9]
+    >> [1,1,1]
+       [1,2,4]
+       [1,3,9]
 
-
-
-These would add to the current matrices and the implemented Toeplitz and Circulant matrices would be used later for knowing the eigen values and vectors in a faster approach.
-
+These would add to the current matrices and the implemented Toeplitz and Circulant matrices.
 
 Matrix Norm :
+
     Various matrix norms for any given matrix would be implemented.
 
     (1) Schatten norm
@@ -178,7 +198,6 @@ Matrix Norm :
     (4) Inner Product
 
     (5) Outer Product or the Kronecker Product
-
     
 
 Sequence of matrices :
@@ -199,7 +218,7 @@ Commutators
     Nested Commutators
 
     >> Nested(A,B,3)
-    >> [[A,B], [A,[A,B]] , [B,[A,B]]
+    >> [[A,B], [A,[A,B]] , [B,[A,B]]]
     
 
 Series expansion of Matrices 
@@ -210,7 +229,7 @@ Series expansion of Matrices
 
     e^X = I + X/1! + X/2! + .........
 
-    (Depending upon whether the series will coverge or not). Which is given in link below
+    (Depending upon whether the series will converge or not)
 
     (b) Solving ODE using numerical integration
 
@@ -226,6 +245,10 @@ Series expansion of Matrices
 
     Matrix square root.
 
+Most of the properties mentioned below depend on whether A and B commute or not.So if A and B do not commute for the first property then we use the Baker–Campbell–Hausdorff formula.
+
+First the co efficients would be calculated then the Series Expansion in terms of logarithm would be calculated.
+
 Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
             sin(A+B) = sinAcosB + cosAsinB where A and B commute (This is just an example).
@@ -238,10 +261,12 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
             (a) Expression of the co ordinates using these span vectors
 
-            (b) This can be extended to polynomial space and find the span given any span (Either reduce it or check whether it is already spanning).
+            (b) This can be extended to polynomial space and find the span given any span (Either reduce it 
+             or check whether it is already spanning).
 
     Linear Independence.
-        (a) Checking for the linear independence of vectors (matrices as well as polynomials) using the Linear Independence Algorithm.
+        (a) Checking for the linear independence of vectors (matrices as well as polynomials) using the 
+           Linear Independence Algorithm.
 
     Basis and Dimension :
 
@@ -252,7 +277,8 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
             (ii)They should be linearly independent (checked by the Linear Independence Algorithm)
 
-        The above rules can be extended to matrix as well as polynomial space.(The input also contains the field)
+        The above rules can be extended to matrix as well as polynomial space.(The input also contains the 
+        field)
 
 
     Implementation of the Co ordinatization method (Finite Ordered Basis)
@@ -271,55 +297,65 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
         (b) Using range method to for finding the basis of Rm.
 
-
-        All algorithms would be taken from Elementary Linear Algebra by Andrilli & Hecker.
-
     The final implementation if time remains then I would like to start working the implementation of finding eigen values of matrices like Toeplitz using the fast algorithms.
 
-   
-    Arrays have also been my favorite in programming and even my pull request had one involved in it.Matrices are the closed that one can get to the implementation.Not only that Matrix representations have the closed representation to the problem than to any other mathematical formulation.Being a math student they have always been an object of excitement and the way they were dealt to in Linear Algebra was very interesting so I think it would great to these implemented.
-
-
-    In one of the courses we were dealt with Linear Algebra and it was taken for a semester followed  by some real analysis which dealt with properties like metric function where we were introduced to norm.Then we had one more course on Measure again after the abstractness we were dealt with L2 normed spaces.
-
+   In one of the courses we were dealt with Linear Algebra and it was taken for a semester followed  by some real analysis which dealt with properties like metric function where we were introduced to norm.Then we had one more course on Measure again after the abstractness we were dealt with L2 normed spaces.
     Most of the ideas have been taken from the references and there has been a lot of work going on in improving the efficiency using the special matrices which have been implemented.
 
-    Time line :
+**Time line** :
 
-    Community Bonding Period :
-        I would like to look closely upon the implementation of the above mentioned topics and move around the theory looking to fill the gaps present.I would also like to discuss the implementation of few topics with the mentors.
+Community Bonding Period :
 
+The aim of this period would be studying the implementation of the various methods and getting some useful inputs from the mentor as well as the community.
+    This time would also be utilized to revise the various concepts and to move to some greater depths in understanding the algorithms if necessary.
 
-    Week 1 - 2  : (1 PR)
-     (a) Implementation of special matrices , start working on the norms.
-     (b) Test cases to be implemented. 
+Week 1 - 2  : (1 PR)
 
-    Week 3 - 4 : (2 PR)
-     (a) Implementation of the missing norms and laying the foundation for sequence of matrices
-     (b) Test cases would be implemented.
+(a) Implementation of special matrices , start working on the norms.
 
-    Week 5 - 6 : (1 PR)
-     (a) Start working on the series expansion of various mentioned functions(This would be split into two cases)
-     (b) Test cases would be implemented
+(b) Test cases to be implemented. 
 
-    MIDTERM EVALUATION :
+Week 3 - 4 : (2 PR)
 
-    Week 7 - 9 : (2 PR)
-      (a) Work on the second half the series implementation (mainly focus on Nested Commutators and Baker–Campbell–Hausdorff formula)    and start laying the foundation for span,  basis and dimension section.
-      (b) Test cases would be implemented
+(a) Implementation of the missing norms and laying the foundation for sequence of matrices
 
-    Week 10 - 12 : (2 PR)
-      (a) Start working the implementation of topics mentioned under Span , Basis and Dimension.
-      (b) Test cases would be implemented
+(b) Test cases would be implemented.
+
+Week 5 - 6 : (1 PR)
+
+(a) Start working on the series expansion of various mentioned functions(This would be split into two 
+    cases)
+
+(b) Test cases would be implemented
+
+MIDTERM EVALUATION :
+
+Week 7 - 9 : (2 PR)
+
+(a) Work on the second half the series implementation (mainly focus on Nested Commutators and Baker–
+    Campbell–Hausdorff formula)    and start laying the foundation for span,  basis and dimension 
+    section.
+
+(b) Test cases would be implemented
+
+Week 10 - 12 : (2 PR)
+
+(a) Start working the implementation of topics mentioned under Span , Basis and Dimension.
+
+(b) Test cases would be implemented
       
-    Week 13 :
-      (a) Reviewing the written code and making the changes as required.
-      (b) Documenting the work.
+Week 13 :
 
-References :
+(a) Reviewing the written code and making the changes as required.
+
+(b) Documenting the work.
+
+**References** :
 
 [1] http://en.wikipedia.org/wiki/Toeplitz_matrix
 
-[2]http://en.wikipedia.org/wiki/Hankel_matrix
+[2] http://en.wikipedia.org/wiki/Hankel_matrix
 
-http://en.wikipedia.org/wiki/Matrix_norm#Schatten_norms
+[3] http://en.wikipedia.org/wiki/Matrix_norm#Schatten_norms
+
+[4] Elementary Linear Algebra by Andrilli & Hecker.
