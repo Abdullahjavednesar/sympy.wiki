@@ -18,8 +18,8 @@ I have been using many open source softwares for my daily programming purposes a
 
 ## Contributions to Sympy :
 * Added functions for correlation, moment, central moment and standard moment in stats/rv_interface.py (first PR) https://github.com/sympy/sympy/pull/1875
-* Implementation of Morse Encoding and Decoding routines in wdjoyner's crypto branch(under development) https://github.com/wdjoyner/sympy/pull/2
 * (To be Merged) Added dot product tests from different frames in sympy.physics.mechanics https://github.com/sympy/sympy/pull/1936
+* Implementation of Morse Encoding and Decoding routines in wdjoyner's crypto branch(under development) https://github.com/wdjoyner/sympy/pull/2
 * (WIP) Temporary fix for a bug discussed on [this thread](https://groups.google.com/forum/?fromgroups=#!searchin/sympy/limit$20bug/sympy/61pRw1PINUA/dQ2LqSeW-qsJ)  https://github.com/sympy/sympy/pull/1980
 * Initial implementation of Modified Nodal Analysis algorithm to be used in Symbolic Circuit Analysis package https://github.com/sympy/sympy/pull/2017
 
