@@ -25,9 +25,12 @@ I have been using many open source softwares for my daily programming purposes a
 
 ## Motivation :
 (in progress)
-
+Softwares such as SPICE used for circuit simulation and testing are very popular in Electrical Engineering. However, they solve the circuits numerically which limits their functionality. A Symbolic Circuit Analysis software on the other hand solves the circuits symbolically and hence is able to output the symbolic expressions of unknown Node Voltages and unknown Branch currents in time domain as well as the transfer functions of similar circuit parameters in frequency domain. This makes it more suitable for analysis and design of electrical circuits by giving the values of unknown circuit parameters in terms of other known circuit elements.
 ## Implementation :
 (in progress)
 
 ## Timeline:
+(in progress)
+
+##Reference:
 (in progress)
