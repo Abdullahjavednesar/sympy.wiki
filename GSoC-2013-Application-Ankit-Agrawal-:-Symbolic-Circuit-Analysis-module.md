@@ -17,7 +17,11 @@ Python is the programming language I am most confident with. I am also comfortab
 I have been using many open source softwares for my daily programming purposes and have always felt the desire to contribute back to the open source community. The last few weeks have been very satisfying to me because of the learning curve I have ascended by writing good quality test-driven code in a collaborative environment while contributing to some open source projects in Python. Becoming a part of development team of such open source projects requires time to gain trust in the code you write and the decisions you make. Google Summer of Code provides a perfect platform for someone like me to become a part of well established open source project.  
 
 ## Contributions to Sympy :
-(in progress)
+* Added functions for correlation, moment, central moment and standard moment in stats/rv_interface.py (first PR) https://github.com/sympy/sympy/pull/1875
+* Implementation of Morse Encoding and Decoding routines in wdjoyner's crypto branch(under development) https://github.com/wdjoyner/sympy/pull/2
+* (To be Merged) Added dot product tests from different frames in sympy.physics.mechanics https://github.com/sympy/sympy/pull/1936
+* (WIP) Temporary fix for a bug discussed on [this thread](https://groups.google.com/forum/?fromgroups=#!searchin/sympy/limit$20bug/sympy/61pRw1PINUA/dQ2LqSeW-qsJ)  https://github.com/sympy/sympy/pull/1980
+* Initial implementation of Modified Nodal Analysis algorithm to be used in Symbolic Circuit Analysis package https://github.com/sympy/sympy/pull/2017
 
 ## Motivation :
 (in progress)
