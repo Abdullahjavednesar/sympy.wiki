@@ -3,6 +3,7 @@
 List your GSoC 2013 Project Proposal wiki page here.
 
 Project Proposals:
+* [[GSOC 2013 Application Mary Clark: Lie Algebras]]
 * [[GSOC 2013 Application Saurabh Jha: Linear Algebra Module]]
 * [[GSOC 2013 Application Bi Ge: Automating Release Process and Sympy-bot]]
 * [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic integration]]
