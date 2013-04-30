@@ -79,6 +79,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | .hgignore
 | [http://www.kernel.org/pub/software/scm/git/docs/gitignore.html .gitignore]
 |-
+| [http://mercurial.selenic.com/wiki/TipsAndTricks#Ignore_files_in_local_working_copy_only .hg/hgrc [ui] ignore]
+| [http://stackoverflow.com/a/6117232/3829 .git/info/exclude]
+|-
 | hg add
 | git add  (note, it adds _content_ to index; can work on a hunk-by-hunk basis with -p!)
 |-
