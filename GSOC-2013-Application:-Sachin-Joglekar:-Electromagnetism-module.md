@@ -392,7 +392,7 @@ _Objectives_-
 
 * Addition of auxiliary functions for `MagneticField` and `ElectricField`, as specified in Implementaion section.
 
-* Overloading constructors for `ElectricField` and `MagneticField`.
+* Overloading initializers for `ElectricField` and `MagneticField`.
 
 * Improving `ElectricField` class to accommodate handling of non-conservative `ElectricField`.
 
