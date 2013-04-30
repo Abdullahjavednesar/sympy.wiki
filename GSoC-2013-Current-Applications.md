@@ -13,6 +13,6 @@ Project Proposals:
 * [[GSOC 2013 Application Saurabh Jha: Linear Algebra Module]]
 * [[GSOC 2013 Application Shravas Rao: Coding Theory]]
 * [[GSoC 2013 Application:  Tarang Patel:  Group Theory]]
-* [GSoC 2013 Application Thilina Rathnayake: Diophantine Equation Module](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module)
+* [GSoC 2013 Application Thilina Rathnayake: Diophantine Equation Module](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module-%5BDraft%5D)
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
