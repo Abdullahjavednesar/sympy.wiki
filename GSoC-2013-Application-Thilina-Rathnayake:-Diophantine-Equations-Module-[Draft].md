@@ -8,13 +8,14 @@ Email       : thilinarmtb@gmail.com
 
 Github      : thilinarmtb
 
-IRC         : thilinarmtb
+IRC         : thilinarmtb on freenode
 
 I am a 2nd year undergraduate in Computer Science and Engineering
 Department. My semester 4 examinations are about to start in mid May and end
 on the first week in June. During this period, amount of time I am able to spend
 on this project will be limited. With the end of the examinations I will be able to
-spend most of my time (Nearly 12-16 hrs per day) on this project.
+spend most of my time (Nearly 12-16 hrs per day) on this project.I like to continue 
+contributing to Sympy on this project and other interesting projects.
 
 # Background
 
@@ -170,6 +171,27 @@ Next the solution should be implemented in a function, `diop_<type name>()`.
 
 # Tentative Schedule
 
+I hope to follow the following schedule loosely.
+
+Week 1 - 4:  Work on classification function and helper functions
+             that have to be implemented. Write Matching expressions for the equation types.
+
+Week 5: Solve the General Pythogorean equation. (3rd on the Deliverables)
+
+Week 6 - 7: Solve the Quadratic Diophantine equation (4th on the Deliverables)
+
+Week 8: Solve the General Pythogorean equation with a constant on the right. (2nd on the Deliverables)
+
+Week 9 - 10: Solve linear Diophantine equation.
+
+Week 11 - 12: Solve Pell’s Equation.
+
+Week 13 - 14: Solving equations which can be solved using Pell’s equation.
+
+Here the first 4 weeks are devoted to implement the common functionalities required by all
+the equations. After solving General Pythogorean equation(GPE) and Quadratic DE it will be
+easier to solve GPE with a constant on right. So only a week has been allocated for it.
+Tests will be done in parallel with the coding of the project.
 
 # References
 
