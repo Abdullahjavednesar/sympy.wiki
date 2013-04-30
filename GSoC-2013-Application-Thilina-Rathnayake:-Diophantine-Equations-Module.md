@@ -37,11 +37,11 @@ Sympy.
 
 Ex: To find the number which is 2 mod 3, 3 mod 4 and 4 mod 5,
 
-from sympy.ntheory.modular import solve_congruence
+`from sympy.ntheory.modular import solve_congruence`
 
-solve_congruence((2, 3), (3, 4), (4, 5))
+`solve_congruence((2, 3), (3, 4), (4, 5))`
 
-I have used git to push my patch for issue 3562.
+I have used git to push my patch for [issue 3562](https://github.com/sympy/sympy/pull/2024).
 
 # Project
 
@@ -81,17 +81,17 @@ respectively.
 Solving this is pretty standard. All the solutions can be given as,
 
 
-x1 = m1**2 + m2**2 + m3**2 + ... mn-1**2- mn**2
+`x1 = m1**2 + m2**2 + m3**2 + ... mn-1**2- mn**2`
 
-x2 =  2m1mn
+`x2 =  2m1mn`
 
-:
+`:`
 
-:
+`:`
 
-xn =  2mn-1mn
+`xn =  2mn-1mn`
 
-xn+1 = m1**2 + m2**2 + m3**2 + ... mn-1**2+ mn**2
+`xn+1 = m1**2 + m2**2 + m3**2 + ... mn-1**2+ mn**2`
 
 where `mi`'s are arbitrary integers.
 
