@@ -11,6 +11,7 @@ Project Proposals:
 * [[GSoC 2013 Application Prasoon Shukla: Vector Calculus Module]]
 * [[GSOC 2013 Application: Sachin Joglekar: Electromagnetism module]]
 * [[GSOC 2013 Application Saurabh Jha: Linear Algebra Module]]
+* [[GSOC 2013 Application Shravas Rao: Coding Theory]]
 * [[GSoC 2013 Application:  Tarang Patel:  Group Theory]]
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
