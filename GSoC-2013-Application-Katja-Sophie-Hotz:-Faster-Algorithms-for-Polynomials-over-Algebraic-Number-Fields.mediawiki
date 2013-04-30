@@ -1,5 +1,5 @@
 ==About me==
-My name is Katja Sophie Hotz and I am studying Technical Mathematics at the Vienna University of Technology in Austria. I'm in the last year of my master's and have specialized in Mathematics in Computer Science.
+My name is Katja Sophie Hotz and I am studying Technical Mathematics at the Vienna University of Technology in Austria. I am in the final year of my master's and have specialized in Mathematics in Computer Science.
 
 * Email: katja.sophie.hotz (at) NOSPAM.ac.at (replace NOSPAM with student.tuwien)<br />
 * IRC: katjasophie  (registered on freenode)<br />
@@ -10,14 +10,14 @@ I acquired basic programming skills in C++, Java and Matlab at the university by
 
 At university, I took courses on Linear Algebra (two semesters), Algebra (two semesters), Universal Algebra, Algebraic Number Theory and Error Correcting Codes, so I feel comfortable working with algebraic extension fields and polynomial rings.
 
-I use git for versioning my master thesis, which is written using LaTeX and is about equidissectable polytopes. Other than that, I have submitted two patches to SymPy via github (see below). In summary, I think I know enough to handle everyday tasks in git.
+I use git for versioning my master thesis, which is written using LaTeX and is about equidissectable polytopes. Other than that, I have submitted two patches to SymPy via github (see below). Summing up, I am confident that I know how to handle everyday tasks in git.
 
 My main operating system has been Ubuntu for a few years now, so this is where I will do my coding. For Python programming I am currently using gedit, since it is the default editor and supports most of the features I need.
 
 ==The project==
 The goal of this project is the implementation of faster greatest common divisor (gcd) and factorization algorithms for univariate and multivariate polynomials over algebraic number fields. This is important for symbolic integration of rational functions and simplification of expressions among other things.
 
-I'd like to start by briefly discussing the basic mathematics involved.
+I would like to start by briefly discussing the basic mathematics involved.
 
 Let <math>K</math> be a field. A field <math>L \supseteq K</math> is called an extension of <math>K</math> and <math>K</math> a subfield of <math>L</math>. For a finite subset <math>V \subset L</math>, <math>K(V)</math> denotes the smallest subfield of <math>L</math> which contains <math>K</math> and <math>V</math>. If <math>V</math> only contains one element, then <math>K(\alpha)</math> is called a simple extension of <math>K</math>.
 
