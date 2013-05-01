@@ -26,6 +26,7 @@ Merged:
 WIP:
 
   [PR 1924](https://github.com/sympy/sympy/pull/1924) Apply `.doit()` to `simplify.py`
+  [PR 164](https://github.com/sympy/sympy-bot/pull/164) Add import_time test to sympy-bot
 
 #Goal
 The goal of my GSOC is to automate the release process and enhance sympy-bot. As Aaron stated in the mailinglist: "In almost two year's time, we've had three releases, and are struggling to get out a fourth." Even though we should always be careful about releasing, having a rather complicated release process may eventually postpone pushing new features to user. We should take the advantage of the fact that sympy has an active developing community so we can release more often while maintaining a high level of quality. Frequent release may also solve the problem of holding back a release for a specific feature because we can just add it to the next release. There are procedures in the release process requiring some human thoughts which I will elaborate in the detail later.
