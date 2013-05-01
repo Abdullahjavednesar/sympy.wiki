@@ -125,7 +125,15 @@ Presently, there is no module on Young Tableaux in sympy. I plan to implement a 
      >>> PermutationGroup(Permutation())
 ``````
 
-* Todd-Coxeter algorithm is not yet implemented in SymPy. Todd-Coxeter algorithm can be used to describe the permutation representation of a Group G over a set of cosets with respect to its subgroup H. It also holds the information about the cosets. The implementation details for the same is given nicely in [4]. Hence, I would also like to implement Todd-Coxeter algorithm for coset enumeration.
+* Todd-Coxeter algorithm for coset enumeration is not yet implemented in SymPy. Coset enumeration is a procedure to obtain the permutation representation of permutation group of G on the set of cosets of a subgroup of a finite index. Todd-Coxeter algorithm can be used to describe the permutation representation of a Group G over a set of cosets with respect to its subgroup H. In this  process of coset enumeration, three kinds of tables are produced.:           
+
+(1)Subgroup Table : It is made for every generator of the subgroup. It contains information on the specific    generator of the subgroup.
+
+(2)Relator tables: The specific relator is expressed in terms of the generators of the group..
+
+(3)Coset Tables: Contains all the cosets and the action of the generators of H on the cosets of H.
+
+ The implementation details for the same is given nicely in [4]. Hence, I would also like to implement Todd-    Coxeter algorithm for coset enumeration.
 
 * Sylow Subgroups: If in any group G, p^n (where p is prime) divides the order of group G, then G must have subgroup with order p^n. Sylow theorem will help to find such sub-group. Hence, for any prime p of the order of finite group G, there exists a Sylow p-subgroup of G. The order of a Sylow p-subgroup of a finite group G is p^n. So, it would then become easy to find the subgroup with order of p^n as Sylow subgroup will only take the argument as p (prime no.) and not any power to p. Hence, it would be nice to have Sylow subgroups in sympy. The algorithm for implementing sylow subgroup is as given in [1]. It would look like follows as done in sage and GAP :
 
