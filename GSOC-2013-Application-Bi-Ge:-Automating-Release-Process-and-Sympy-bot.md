@@ -26,6 +26,7 @@ Merged:
 WIP:
 
   [PR 1924](https://github.com/sympy/sympy/pull/1924) Apply `.doit()` to `simplify.py`
+  
   [PR 164](https://github.com/sympy/sympy-bot/pull/164) Add import_time test to sympy-bot
 
 #Goal
