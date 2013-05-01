@@ -102,7 +102,7 @@ Here `a` is a constant. If `z` is a variable, a general solution can be given to
 using a and three arbitrary integers. If `z` is a constant actual solutions can be given
 (If they exist).
 
-### 5. `x**2 - Dy**2 = m**2`  (Pell's equation)  
+### 5. `x**2 - Dy**2 = m`  (Pell's equation)  
 
 Here `D` and `m` are constants. This has either no solution or infinitely many solutions
 depending on `D` is a perfect square or not. `ax**2 - by**2 = 1` and
