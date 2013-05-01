@@ -18,6 +18,8 @@ Installing qtconsole for the new [IPython 0.11](http://ipython.org/) to work in 
 
 3. First, you will need Xcode to compile some stuff.  In Lion, just install it from the App store (note, this installs an installer, which you then need to run).  I used Xcode 4, but this might also work with Xcode 3.
 
+[patricksurry: FWIW, I used macports to install ipython in the first place (sudo port install py27-ipython), and then following your hints here I just needed to do "sudo port install py27-pyqt4" followed by "sudo port install py27-pygments" and qtconsole started working. I did have Xcode installed from the app store first.]
+
 4. Next, you need to install Qt.  Install the Qt **Library** (not the SDK) for Mac OS X from http://qt-project.org/downloads.  If you installed the right one, there should now be a Qt folder in `/Developer/Applications`.  
 
 5. Here is the hard part: pyqt.  Don't even try compiling this yourself; it won't work (or at least that's what I've been told; I haven't tried it since a few months ago when I was using Mac OS X 10.6, when it didn't work).  You want to rather use [homebrew](https://github.com/mxcl/homebrew) to compile it for you (alternately, you can try manually applying the [homebrew formula](https://github.com/mxcl/homebrew/blob/master/Library/Formula/pyqt.rb) for it; I haven't tried this myself).  
