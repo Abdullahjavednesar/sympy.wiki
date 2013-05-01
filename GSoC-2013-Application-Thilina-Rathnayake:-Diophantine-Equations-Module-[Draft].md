@@ -77,7 +77,7 @@ similar to the ODE module so that adding solutions to the new types of equations
 
 updating/ improving solutions will be easy.
 
-1. a1x1 + a2x2 + a3x3  + ...+ anxn = b (Linear diophantine equation)
+1) a1x1 + a2x2 + a3x3  + ...+ anxn = b (Linear diophantine equation)
 
 Here a1, a2, ... an and b are constants. This solvable if gcd(a1, a2, …, an) divides b.
 
@@ -87,7 +87,7 @@ x1 = x1,  x2 = x2, ... xn-2 = xn-2,  xn-1 = f( x1, x2, ... xn-2, m), xn = g( x1,
 
 Here, f and g are functions to be determined.
 
-2.  x1**2 +  x2**2 +  x3**2 + ... xn**2 = k
+2) x1**2 +  x2**2 +  x3**2 + ... xn**2 = k
 
 Here k is an non negative integer. There will be a number of solutions depending
 
@@ -95,7 +95,7 @@ on n and k. Solving this means assigning constants  b1, b2, ... bn to xi's
 
 respectively.                  
 
-3. x1**2 + x2**2 + x3**2 + ... xn**2 = xn+1**2 (Extension of Pythogorean equation)
+3) x1**2 + x2**2 + x3**2 + ... xn**2 = xn+1**2 (Extension of Pythogorean equation)
 
 Solving this is pretty standard. All the solutions can be given as,
 
@@ -113,7 +113,7 @@ xn+1 = m1**2 + m2**2 + m3**2 + ... mn-1**2+ mn**2
 
 where mi ’s are arbitrary integers.
 
-4. x**2 + axy + y**2 = z**2
+4) x**2 + axy + y**2 = z**2
 
 Here a is a constant. If z is a variable, a general solution can be given to this equation
 
@@ -129,7 +129,7 @@ where k, m, n are arbitrary integers. If z is a constant, actual solutions can b
 
 (If they exist).
 
-5. x**2 - Dy**2 = 1  (Simplified Pell's equation)  
+5) x**2 - Dy**2 = 1  (Simplified Pell's equation)  
 
 Here D is a non square positive integer. General Pell equation x**2 - Dy**2 = m is Harder
 
