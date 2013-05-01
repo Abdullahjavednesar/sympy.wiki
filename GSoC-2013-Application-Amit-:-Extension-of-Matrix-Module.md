@@ -32,7 +32,7 @@ As mentioned above Math forms the basis for physics, and it also being the frame
 
 1.https://github.com/sympy/sympy/pull/1834
 
-   Extension of qpply to the Rotation Operator.
+   Extension of qapply to the Rotation Operator.
 
 Comments : This was my first exposure to open source and Git and it had everything.Since I was still learning Python there were some elementary mistakes in the start.But as it progressed it had become better not before I met with the obstacle in the test cases.That was a great learning curve and many thanks to all the people who helped me out not only with the code but teaching me how to use Git.
 
