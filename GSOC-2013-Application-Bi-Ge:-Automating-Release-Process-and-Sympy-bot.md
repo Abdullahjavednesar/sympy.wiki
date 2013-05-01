@@ -16,9 +16,16 @@ I mainly program in Emacs running on a Macbook Pro and have an old Gentoo linux 
 
 I'm comfortable with C, PHP, C++, Matlab, Python, MIPS, ARM assembly and Mysql (ranked with familiarity).  I've used both git and svn intensively for school assignments. Besides all the programming classes, this semester I am involved in e-stadium team in virtual interpreted projects at Georgia Tech where my team develops Web applications to provide various services to the football fans in the stadium during games (such as instant replay). I learned Python about one year ago and it now is my favorite language for its elegance and readability. My favorite feature in Python would be `for x in range(2, n):`
 
-Merged [pull request](https://github.com/sympy/sympy/pull/1869) fixed KroneckerDelta not being canonical.
+Merged:
 
-[PR 1924](https://github.com/sympy/sympy/pull/1924) Apply `.doit()` to `simplify.py`, still under review.
+  [PR 1869](https://github.com/sympy/sympy/pull/1869) fixed KroneckerDelta not being canonical.
+ 
+  [PR 2056](https://github.com/sympy/sympy/pull/2056) fixed test_import directory dependency issue.
+
+ 
+WIP:
+
+  [PR 1924](https://github.com/sympy/sympy/pull/1924) Apply `.doit()` to `simplify.py`
 
 #Goal
 The goal of my GSOC is to automate the release process and enhance sympy-bot. As Aaron stated in the mailinglist: "In almost two year's time, we've had three releases, and are struggling to get out a fourth." Even though we should always be careful about releasing, having a rather complicated release process may eventually postpone pushing new features to user. We should take the advantage of the fact that sympy has an active developing community so we can release more often while maintaining a high level of quality. Frequent release may also solve the problem of holding back a release for a specific feature because we can just add it to the next release. There are procedures in the release process requiring some human thoughts which I will elaborate in the detail later.
