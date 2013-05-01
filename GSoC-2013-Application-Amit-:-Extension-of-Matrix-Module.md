@@ -6,7 +6,7 @@ University : Birla Institute of Technology and Science- Pilani.
 
 Bio :
 
-I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electronics Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
+I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electrical Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
 
 **Contacts**
  
@@ -51,7 +51,7 @@ I have used git in making my contributions to sympy and other projects.I have tr
 
 **Project**
 
-My project would focus on the improving the current matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and many properties related to them.It would also add the features of series expansion of matrices and logarithmic and exponential of a matrix.Using the Toeplitz matrix implemented there would be some algorithms which would calculate the eigen values specific to the Toeplitz matrix.
+My project would focus on the improving the current mp math matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and properties related to them.This would be an added capability to the present implementations in the mp math module.Using the Toeplitz matrix implemented there are some algorithms which would calculate the eigen values specific to the Toeplitz matrix.The algorithm to solve an ODE has been referred to which makes use of the series of Matrices and it would be a nice addition to the present mp math library.
 
 The current project would deal with the implementation of the following topics :
 
@@ -62,6 +62,8 @@ Toeplitz matrix :
     Few methods that would be implemented are mentioned for this and would be extended to the other matrices as well.    
 
     (a) The input would be a single row as the matrix is developed from this and the size of the matrix.The output would be a Toeplitz matrix.
+
+
 
     >> toeplitz([a,f,g,h,i], [a,b,c,d,e])  
 
@@ -179,27 +181,18 @@ Vandermonde Matrix
        [1,3,9]
 
 These would add to the current matrices and the implemented Toeplitz and Circulant matrices.
-
+      
 Matrix Norm :
 
     Various matrix norms for any given matrix would be implemented.
 
-    (1) Schatten norm
-
-     Matrix.Norm.Schatten(A)
-
-
-    (2) Ky - Fan k-norm
+    (1) Ky - Fan k-norm
 
     Matrix.Norm.Kyfank(A)
 
-    (3) Hilbert Schmidt norm
+    (2) Inner Product
 
-    Matrix.Norm.HS(A)
-
-    (4) Inner Product
-
-    (5) Outer Product or the Kronecker Product
+    (3) Outer Product or the Kronecker Product
     
 
 Sequence of matrices :
@@ -223,37 +216,23 @@ Commutators
     >> [[A,B], [A,[A,B]] , [B,[A,B]]]
     
 
-Series expansion of Matrices 
-
-    Exponential of matrix : e^X
-
-    (a) Taylor Series
-
-    e^X = I + X/1! + X/2! + .........
-
-    (Depending upon whether the series will converge or not)
-
-    (b) Solving ODE using numerical integration
+    (a) Solving ODE using numerical integration
 
     Given Xk' = AXk and X(0) = ek 
 
     then xk (t) = e^(tA) ek 
 
-    (c) Using Pade Approximation
 
-    Logarithm of the Matrix
+Most of the properties defined in the mp math library depend on whether A and B commute or not.So if A and B do not commute then for certain cases we use the Baker–Campbell–Hausdorff formula.
 
-    Taylor series of Cosine , Sine and Tangent of a matrix.
-
-    Matrix square root.
-
-Most of the properties mentioned below depend on whether A and B commute or not.So if A and B do not commute for the first property then we use the Baker–Campbell–Hausdorff formula.
+There can also be an implementation of the The Zassenhaus formula using nested operators.
 
 First the co efficients would be calculated then the Series Expansion in terms of logarithm would be calculated.
 
-Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
+Properties : If X and Y commute then e^X * e^Y = e^(X+ Y) Otherwise approximated using the BCH formula.
 
             sin(A+B) = sinAcosB + cosAsinB where A and B commute (This is just an example).
+
 
 3.Span,Basis and Dimension
 
@@ -286,7 +265,7 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
         (b) The above procedure can be extended to matrix space 
 
-                  >> is_independent[([2,3],[-1,4]),([-1,0],[1,1]),([6,-1],[3,2])]
+                  >> is_independent[[[2,3],[-1,4]],[[-1,0],[1,1]],[[6,-1],[3,2]]
                   >> True
 
     Basis and Dimension :
@@ -339,14 +318,13 @@ Week 1 - 2  : (1 PR)
 
 Week 3 - 4 : (2 PR)
 
-(a) Implementation of the missing norms and laying the foundation for sequence of matrices
+(a) Implementation of the missing norms and laying the foundation for non commutative matrices.
 
 (b) Test cases would be implemented.
 
 Week 5 - 6 : (1 PR)
 
-(a) Start working on the series expansion of various mentioned functions(This would be split into two 
-    cases)
+(a) Start working with Nested Commutators and ODE solving algorithm.
 
 (b) Test cases would be implemented
 
@@ -354,8 +332,7 @@ MIDTERM EVALUATION :
 
 Week 7 - 9 : (2 PR)
 
-(a) Work on the second half the series implementation (mainly focus on Nested Commutators and Baker–
-    Campbell–Hausdorff formula)    and start laying the foundation for span,  basis and dimension 
+(a) Work on the Baker–Campbell–Hausdorff formula , The Zassenhaus formula and start laying the foundation for span,  basis and dimension 
     section.
 
 (b) Test cases would be implemented
@@ -378,6 +355,8 @@ Week 13 :
 
 [2] http://en.wikipedia.org/wiki/Hankel_matrix
 
-[3] http://en.wikipedia.org/wiki/Matrix_norm#Schatten_norms
+[3] http://en.wikipedia.org/wiki/Baker%E2%80%93Campbell%E2%80%93Hausdorff_formula
 
 [4] Elementary Linear Algebra by Andrilli & Hecker.
+
+[5] http://www.ing.unitn.it/~bertolaz/2-teaching/2012-2013/AA-2012-2013-DYSY/lucidi/Exponential.pdf
