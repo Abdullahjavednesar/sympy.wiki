@@ -1,3 +1,5 @@
+This proposal has some minor details omitted / changed. For a more upto-date version, please refer [https://google-melange.appspot.com/gsoc/proposal/review/google/gsoc2013/manojkumar/1](https://google-melange.appspot.com/gsoc/proposal/review/google/gsoc2013/manojkumar/1)
+
 # Basic information about me
 **Name** : Manoj Kumar 
 
