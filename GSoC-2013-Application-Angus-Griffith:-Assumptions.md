@@ -18,7 +18,8 @@ The majority of my university courses are in mathematics with focuses on real/co
 * I've been using Linux as my primary desktop OS for 5 years now. Arch Linux is my distro of choice. 
 * Editor: vim, because I find it much faster to code with and it's preinstalled on most of the platforms I use. In particular I like the syntax highlighting, and macros. [my vimrc](https://github.com/sn6uv/my-configs/blob/master/.vimrc).
 * My programming knowledge is mostly self-taught after and I'm familiar with C/C++, Javascript, Fortran90/95, Mathematica, but Python is by far my favourite language. One project I'm proud of is the Plotting in Mathics [live demo](http://mathics.net/#queries=Plot3D%5Bx%20%5E2%20y%20%2F%20%28y%5E2%20%2B%201%29%2C%20%7Bx%2C%20-3%2C%203%7D%2C%20%7By%2C%20-3%2C%203%7D%5D&queries=ParametricPlot%5B%7BCos%5Bu%5D%20%2F%20u%2C%20Sin%5Bu%5D%20%2F%20u%7D%2C%20%7Bu%2C%200%2C%2050%7D%2C%20PlotRange-%3E0.5%5D). In particular the adaptive sampling algorithm and the interactive 3D plot.
-* I've contributed almost 30K lines of (mostly Python) code (see [here](https://github.com/poeschko/Mathics/contributors)) to Mathics including the Mathics parser, PyPy compatibility, and various other improvements. Mathics uses Sympy extensively, which has given me a good overview of Sympy (and it's codebase).
+* I've contributed almost 30K lines of (mostly Python) code (see [here](https://github.com/poeschko/Mathics/contributors)) to Mathics including the Mathics parser, PyPy compatibility, and various other improvements.
+* One feature of Python I really like is list comprehension.
 * Cool example: Sympy's integrate function allows Mathics to perform an integral Mathematica can't [live demo](http://mathics.net/#queries=Integrate%5B1%20%2F%20%281%20-%204%20x%20%2B%20x%20%5E%202%29%2C%20x%5D). 
 * I've used svn, cvs and git. I prefer git over the others. 
 
