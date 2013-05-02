@@ -149,9 +149,10 @@ cd doc
     This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start looping.  
 
 * ###Benchmarking
-    Sympy used to have a benchmark system in `/utilities/benchmark.py`. The directory is still there but it does not cover all the aspects we want to test in sympy. What we need to do is to add boarder coverage of the tests and have sympy-bot run the benchmark and leave a comment in the pull request page. Such as `./sympy-bot review 2000 --profile benchmark` (or this is default in the loop mentioned above) and whoever submits that pull request will get information about the overall performance.  
-  Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following:
-```python
+    + Sympy used to have a benchmark system in `/utilities/benchmark.py`. The directory is still there but it does not cover all the aspects we want to test in sympy. What we need to do is to add boarder coverage of the tests and have sympy-bot run the benchmark and leave a comment in the pull request page. Such as `./sympy-bot review 2000 --profile benchmark` (or this is default in the loop mentioned above) and whoever submits that pull request will get information about the overall performance.  
+    + Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following: `./sympy-bot review 2000 --benchmark pystone.py`  
+  
+      ```python
 Pystone(1.1) time for 50000 passes = 2.48
 This machine benchmarks at 20161.3 pystones/second
 Wrote profile results to pystone.py.lprof
@@ -174,24 +175,24 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
    159     50000        61575      1.2     10.1      return IntParIO
 ```  
 
-* ###Authenticated API requests
+* ###Authenticated API requests (if time permits)
     Actually there is a pull request for this [(link)](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
 
 
-* ###Add color code(html) to sympy-bot reports
+* ###Add color code(html) to sympy-bot reports (if time permits)
     This requires parse terminal colors into html tags before the result being posted instead of parsing the color at the report side.
 
-* ###Multiprocessing tests (if time allows)
+* ###Multiprocessing tests (if time permits)
 
     We have quite a lot of tests to do on different interpreters. It would be nice to run multiple tests on a multiple core machine to reduce the time. 
 
 #Timeline
 
-* ###Week 1-2  Automatic creating new brance, pull request and release candidate.
+* ###Week 1-2  Make `bin/release.py` able to check all tests and modules are included
     
-* ###Week 3-4  Make `bin/release.py` able to check all tests and modules are included
+* ###Week 3-4  Automatic creating new branch, import test
 
-* ###Week 5-6  Automating Tox, import speed testing and isolated tests
+* ###Week 5-6  Automatic tarball process and generating hints for release notes
 
 * ###Week 7-8  Automating tests of pyglet and external tests(sage, scipy etc)
 
@@ -201,5 +202,5 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 
 * ###Week 13-  Sympy-bot Oauth, automatic checking for new commits, color support for html report and possible multiprocessing
         
-
+#Reference
     
