@@ -148,6 +148,9 @@ cd doc
 * ###Make sympy-bot automatically checks for new/untested commit
     This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start looping.  
 
+* ###Add stress test mode to Sympy-bot
+    Stress test will let Sympy-bot run slower tests that takes longer to finish. If stress test turned on, a more thorough test will be performed on Sympy-bot.
+
 * ###Benchmarking
     + Sympy used to have a benchmark system in `/utilities/benchmark.py`. The directory is still there but it does not cover all the aspects we want to test in sympy. What we need to do is to add boarder coverage of the tests and have sympy-bot run the benchmark and leave a comment in the pull request page. Such as `./sympy-bot review 2000 --profile benchmark` (or this is default in the loop mentioned above) and whoever submits that pull request will get information about the overall performance.  
     + Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following: `./sympy-bot review 2000 --benchmark pystone.py`  
@@ -196,7 +199,7 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 
 * ###Week 7-8  Update authors and upload new version to various website
 
-* ###Week 9-10 Clean up old benchmarking code and have Sympy-bot displaying statistic in the comment 
+* ###Week 9-10 Stress test, clean up old benchmarking code and have Sympy-bot displaying statistic in the comment 
 
 * ###Week 10-12 Apply looping to Sympy-bot, add line-profiling feature
 
