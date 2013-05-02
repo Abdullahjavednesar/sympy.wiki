@@ -99,7 +99,7 @@ Example of working -
 
     #Associate ReferenceFrame with CoordinateSymbols
 
-    R.add_symbols(x_v, y_v, z_v, t_v)
+    R.associate_symbols(x_v, y_v, z_v, t_v)
 
     vector1 = 2 * x_v * R.x + 3 * y_v**2 * R.y – sin(z_v) * R.z
 
