@@ -1,7 +1,7 @@
+*Note:* Proposal submitted to melange is [here](http://www.google-melange.com/gsoc/proposal/review/google/gsoc2013/prasoon2211/1).
   
   
-  
-# About 
+# About me
   
 Hi. My name is Prasoon Shukla, a second year undergrad at IIT Roorkee, India. I am pursuing a degree in Applied Mathematics.  
 
