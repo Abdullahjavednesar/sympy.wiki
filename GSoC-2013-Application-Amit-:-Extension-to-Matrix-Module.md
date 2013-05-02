@@ -1,14 +1,14 @@
 **Extensions to the Matrix Module.**
 
-Name : G Amit Jamadagni
+**Name** : G Amit Jamadagni
 
-University : Birla Institute of Technology and Science- Pilani.
+**University** : Birla Institute of Technology and Science- Pilani.
 
-Bio :
+**Bio** :
 
 I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electrical Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
 
-**Contacts**
+**Contacts** :
  
 Email ID :   bitsjamadagni@gmail.com
 
@@ -26,13 +26,16 @@ I was introduced to the world of programming through C language. It was a course
 As mentioned above Math forms the basis for physics, and it also being the framework of Physics, I was in search of something which would club both these fields; and coding being my interest, the search was for something like Sympy. For the first time I was impressed by the features it had. Even though it had great amount of math implemented, Physics implementation made me excited.I was doing a course on Quantum Computation and found it had some libraries related to the same.Being an open source enthusiast I always wanted to contribute back.This had everything what I wanted and found it a great platform to start contributing.I have had fun playing around with the integration module of sympy.(Mainly in isympy)
 
 
+***
+
+
 **My Contributions to Sympy (Pull Requests)**
 
 **Merged**
 
 1.https://github.com/sympy/sympy/pull/1834
 
-   Extension of qapply to the Rotation Operator.
+   Extension of qpply to the Rotation Operator.
 
 Comments : This was my first exposure to open source and Git and it had everything.Since I was still learning Python there were some elementary mistakes in the start.But as it progressed it had become better not before I met with the obstacle in the test cases.That was a great learning curve and many thanks to all the people who helped me out not only with the code but teaching me how to use Git.
 
@@ -42,16 +45,30 @@ Comments : This was my first exposure to open source and Git and it had everythi
 
 3.https://github.com/sympy/sympy/pull/1928
 
-Un-merged :
+**Un-merged**:
 
 1.https://github.com/sympy/sympy/pull/1945
   
-    			    
+              
 I have used git in making my contributions to sympy and other projects.I have tried out other version control systems (Mainly in the effort to contribute to projects like Mozbaze).
+
+
+***
+
 
 **Project**
 
-My project would focus on the improving the current mp math matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and properties related to them.This would be an added capability to the present implementations in the mp math module.Using the Toeplitz matrix implemented there are some algorithms which would calculate the eigen values specific to the Toeplitz matrix.The algorithm to solve an ODE has been referred to which makes use of the series of Matrices and it would be a nice addition to the present mp math library.
+**Why this project** :
+
+* Adding of special matrices would add to the robustness of the present matrix module as it would reduce the number of inputs the user has to focus on.
+
+* The present series implementation of matrices is entirely dependent on the mpmath-module.Current project aims to bring out an implementation where it would return Symbolic as well as numerical results.
+
+* Span, Dimensions and Basis implementation is an attempt to make the current implementation of linear algebra more complete. 
+
+**Aim** :
+
+My project would focus on the improving the current matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and many properties related to them.It would also add the features of series expansion of matrices and logarithmic and exponential of a matrix.Using the Toeplitz matrix implemented there would be some algorithms which would calculate the eigen values specific to the Toeplitz matrix.
 
 The current project would deal with the implementation of the following topics :
 
@@ -62,8 +79,6 @@ Toeplitz matrix :
     Few methods that would be implemented are mentioned for this and would be extended to the other matrices as well.    
 
     (a) The input would be a single row as the matrix is developed from this and the size of the matrix.The output would be a Toeplitz matrix.
-
-
 
     >> toeplitz([a,f,g,h,i], [a,b,c,d,e])  
 
@@ -181,16 +196,21 @@ Vandermonde Matrix
        [1,3,9]
 
 These would add to the current matrices and the implemented Toeplitz and Circulant matrices.
-      
+
 Matrix Norm :
 
     Various matrix norms for any given matrix would be implemented.
 
+
     (1) Ky - Fan k-norm
 
-    Matrix.Norm.Kyfank(A)
-
+        >>Matrix.Norm.Kyfank(A)
+        >> maximum of the singular values (Check on whether matrix is normal or not).
+    
     (2) Inner Product
+
+        >> row[1,2]*col[1,2]
+        >> 5
 
     (3) Outer Product or the Kronecker Product
     
@@ -213,26 +233,60 @@ Commutators
     Nested Commutators
 
     >> Nested(A,B,3)
-    >> [[A,B], [A,[A,B]] , [B,[A,B]]]
+    >> ( [[A,B], [A,[A,B]] , [B,[A,B]]] )
     
 
-    (a) Solving ODE using numerical integration
+Series expansion of Matrices 
+
+    Exponential of matrix : e^X
+
+    (a) Taylor Series
+
+    e^X = I + X/1! + X/2! + .........
+
+    (Depending upon whether the series will converge or not)
+
+    The norms implmented would be used to test the convergence.
+
+    (b) Solving ODE using numerical integration
 
     Given Xk' = AXk and X(0) = ek 
 
     then xk (t) = e^(tA) ek 
 
+    Algorithm :
 
-Most of the properties defined in the mp math library depend on whether A and B commute or not.So if A and B do not commute then for certain cases we use the Baker–Campbell–Hausdorff formula.
+    Reference [5] would be used.
 
-There can also be an implementation of the The Zassenhaus formula using nested operators.
+    (c) Using Pade Approximation
 
-First the co efficients would be calculated then the Series Expansion in terms of logarithm would be calculated.
+    Logarithm of the Matrix
 
-Properties : If X and Y commute then e^X * e^Y = e^(X+ Y) Otherwise approximated using the BCH formula.
+    Taylor series of Cosine , Sine and Tangent of a matrix.
+
+    Matrix square root.
+
+General Pseudo code :
+
+1.Function and the number of terms are taken as input.
+
+2.Depending on the number of terms the coefficients are calculated. (These would be factorials and stored in variables and a for loop would be run to cut down on the variables).
+
+3.Finally these would be clubbed with the terms to display the result.
+
+Before Baker–Campbell–Hausdorff formula is implemented I would like to implement Zassenhaus formula using Nested opertors.This would form the basis for the implementation of the next formula.
+
+Most of the properties mentioned below depend on whether A and B commute or not.So if A and B do not commute for the first property then we use the Baker–Campbell–Hausdorff formula[3].
+
+Method of implementation :
+
+1.Coefficients would be calculated 
+
+2.Then these would be integrated into the Baker–Campbell–Hausdorff formula.
+
+Properties : If X and Y commute then e^X * e^Y = e^(X+ Y)
 
             sin(A+B) = sinAcosB + cosAsinB where A and B commute (This is just an example).
-
 
 3.Span,Basis and Dimension
 
@@ -265,7 +319,7 @@ Properties : If X and Y commute then e^X * e^Y = e^(X+ Y) Otherwise approximated
 
         (b) The above procedure can be extended to matrix space 
 
-                  >> is_independent[[[2,3],[-1,4]],[[-1,0],[1,1]],[[6,-1],[3,2]]
+                  >> is_independent[([2,3],[-1,4]),([-1,0],[1,1]),([6,-1],[3,2])]
                   >> True
 
     Basis and Dimension :
@@ -303,47 +357,53 @@ The final implementation if time remains then I would like to start working the 
 In one of the courses we were dealt with Linear Algebra and it was taken for a semester followed  by some real analysis which dealt with properties like metric function where we were introduced to norm.Then we had one more course on Measure again after the abstractness we were dealt with L2 normed spaces.
 Most of the ideas have been taken from the references and there has been a lot of work going on in improving the efficiency using the special matrices which have been implemented.
 
+
+***
+
+
 **Time line** :
 
-Community Bonding Period :
+**Community Bonding Period** :
 
 The aim of this period would be studying the implementation of the various methods and getting some useful inputs from the mentor as well as the community.
     This time would also be utilized to revise the various concepts and to move to some greater depths in understanding the algorithms if necessary.
 
-Week 1 - 2  : (1 PR)
+**Week 1 - 2**  : (1 PR)
 
 (a) Implementation of special matrices , start working on the norms.
 
 (b) Test cases to be implemented. 
 
-Week 3 - 4 : (2 PR)
+**Week 3 - 4** : (2 PR)
 
-(a) Implementation of the missing norms and laying the foundation for non commutative matrices.
+(a) Implementation of the missing norms and laying the foundation for sequence of matrices
 
 (b) Test cases would be implemented.
 
-Week 5 - 6 : (1 PR)
+**Week 5 - 6** : (1 PR)
 
-(a) Start working with Nested Commutators and ODE solving algorithm.
+(a) Start working on the series expansion of various mentioned functions(This would be split into two 
+    cases)
 
 (b) Test cases would be implemented
 
-MIDTERM EVALUATION :
+**MIDTERM EVALUATION** :
 
-Week 7 - 9 : (2 PR)
+**Week 7 - 10**: (2 PR)
 
-(a) Work on the Baker–Campbell–Hausdorff formula , The Zassenhaus formula and start laying the foundation for span,  basis and dimension 
+(a) Work on the second half the series implementation (mainly focus on Nested Commutators and Baker–
+    Campbell–Hausdorff formula)    and start laying the foundation for span,  basis and dimension 
     section.
 
 (b) Test cases would be implemented
 
-Week 10 - 12 : (2 PR)
+**Week 11 - 13** : (2 PR)
 
 (a) Start working the implementation of topics mentioned under Span , Basis and Dimension.
 
 (b) Test cases would be implemented
       
-Week 13 :
+**Week 14** :
 
 (a) Reviewing the written code and making the changes as required.
 
