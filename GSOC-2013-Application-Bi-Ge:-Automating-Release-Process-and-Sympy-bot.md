@@ -10,7 +10,7 @@ Google account: seange727@gmail.com
 
 #Short Bio and Background:
 
-I'm a third year Computer Engineering student at Georgia Institute of Technology, Atlanta GA. My main interests are computer networking and embedded system design. 
+I'm a third year Computer Engineering student at Georgia Institute of Technology. 
 
 I mainly program in Emacs running on a Macbook Pro and have an old Gentoo linux box mainly running git for homework code hosting. I like Emacs for its great portability because I need to constantly work across different platforms and grabbing the dot file from github can really keep me in my comfort zone. Another reason is when I just started learning programming, I was first introduced to Emacs and stick with it ever since. 
 
