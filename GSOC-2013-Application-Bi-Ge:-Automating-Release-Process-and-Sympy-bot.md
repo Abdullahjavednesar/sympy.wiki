@@ -203,4 +203,9 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 * ###Week 13-  Improve docs, if time permits continue to work on fixes to Sympy-bot
         
 #Reference
-    
+  * Discussion in the mailing list: https://groups.google.com/forum/#!topic/sympy/UfNhyFv-oMg/discussion  
+  * Another discussion about release process in Google code https://code.google.com/p/sympy/issues/detail?id=3445  
+  * Older discussion on automating release process in mailing list: https://groups.google.com/forum/#!topic/sympy/UfNhyFv-oMg/discussion  
+  * Github wiki on automating test: https://github.com/sympy/sympy/wiki/Test-automation  
+  * Github wiki on release proces: https://github.com/sympy/sympy/wiki/New-Release
+  
