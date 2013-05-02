@@ -153,7 +153,8 @@ cd doc
 
 * ###Benchmarking
     + Sympy used to have a benchmark system in `/utilities/benchmark.py`. The directory is still there but it does not cover all the aspects we want to test in sympy. What we need to do is to add boarder coverage of the tests and have sympy-bot run the benchmark and leave a comment in the pull request page. Such as `./sympy-bot review 2000 --profile benchmark` (or this is default in the loop mentioned above) and whoever submits that pull request will get information about the overall performance.  
-    + Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following: `./sympy-bot review 2000 --benchmark pystone.py`  
+    + Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following: `./sympy-bot review 2000 --benchmark pystone.py`
+
   
       ```python
 Pystone(1.1) time for 50000 passes = 2.48
@@ -177,6 +178,7 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
    158     50000        63739      1.3     10.5              break
    159     50000        61575      1.2     10.1      return IntParIO
 ```  
+    + Another point is to advertise benchmarking heavily in the community. Since whoever writes the new feature probably understands it best, it would be natural for the developer to write benchmarking for his/her own work and get feedback from the benchmarking while testing.  
 
 * ###Authenticated API requests (if time permits)
     Actually there is a pull request for this [(link)](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
