@@ -3,6 +3,7 @@
 List your GSoC 2013 Project Proposal wiki page here.
 
 Project Proposals:
+* [[GSoC 2013 Application Amit : Extensions to Matrix Module]]
 * [[GSOC 2013 Application Bi Ge: Automating Release Process and Sympy-bot]]
 * [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic integration]]
 * [[GSoC 2013 Application Katja Sophie Hotz: Faster Algorithms for Polynomials over Algebraic Number Fields]]
@@ -17,4 +18,3 @@ Project Proposals:
 * [GSoC 2013 Application Thilina Rathnayake: Diophantine Equation Module](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module-%5BDraft%5D)
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
-* [[GSoC 2013 Application Amit : Extensions to Matrix Module]]
