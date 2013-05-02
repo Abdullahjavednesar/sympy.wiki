@@ -58,6 +58,11 @@ I have used git in making my contributions to sympy and other projects.I have tr
 
 **Project**
 
+**Aim** :
+
+My project would focus on the improving the current matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and many properties related to them.It would also add the features of series expansion of matrices and logarithmic and exponential of a matrix.Using the Toeplitz matrix implemented there would be some algorithms which would calculate the eigen values specific to the Toeplitz matrix.
+
+
 **Why this project** :
 
 * Adding of special matrices would add to the robustness of the present matrix module as it would reduce the number of inputs the user has to focus on.
@@ -66,9 +71,6 @@ I have used git in making my contributions to sympy and other projects.I have tr
 
 * Span, Dimensions and Basis implementation is an attempt to make the current implementation of linear algebra more complete. 
 
-**Aim** :
-
-My project would focus on the improving the current matrix module .The aim of the project would be to add additional features like Hankel Matrix, Toeplitz matrix, Circulant matrix ,to mention a few. Further there would an implementation of span, basis and dimension  in the matrix space as well as the Polynomial space.Reduction of span and testing the basis using various algorithms available and development of transition matrix and implementation of the kernel of the transformation matrix.More properties relating to Matrix space would be added bringing in the notion of various norms using the currently existing classes.This would include the implementation of Pseudo Inverse of matrix and many properties related to them.It would also add the features of series expansion of matrices and logarithmic and exponential of a matrix.Using the Toeplitz matrix implemented there would be some algorithms which would calculate the eigen values specific to the Toeplitz matrix.
 
 The current project would deal with the implementation of the following topics :
 
