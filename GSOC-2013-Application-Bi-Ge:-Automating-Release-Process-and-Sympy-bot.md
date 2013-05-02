@@ -140,12 +140,43 @@ cd doc
 * ###Do clean-ups with the branch
 
 ##Sympy-bot
+ 
+  The main problems with sympy-bot are 
+  1. Right now, if we want to test all the new committed push requests on github, we have to first do `sympy-bot list`, then `sympy-bot review 2021 2022 2023 etc.`. We would like to make sympy-bot automative. So that one can just have sympy-bot running and it will constantly find all un-tested commits and test them. For example, we can just do `./sympy-bot review --loop`.
+  2. Another feature I would like to add to sympy-bot is benchmarking. We would really love to know which part of sympy is slow and how each patch affects the speed. The goal is to have a sophisticated benchmark suite that will be executed by sympy-bot.
+
+* ###Make sympy-bot automatically checks for new/untested commit
+    This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start looping.  
+
+* ###Benchmarking
+    Sympy used to have a benchmark system in `/utilities/benchmark.py`. The directory is still there but it does not cover all the aspects we want to test in sympy. What we need to do is to add boarder coverage of the tests and have sympy-bot run the benchmark and leave a comment in the pull request page. Such as `./sympy-bot review 2000 --profile benchmark` (or this is default in the loop mentioned above) and whoever submits that pull request will get information about the overall performance.  
+  Further more, adding detail line-profiling feature can be helpful when people are trying to figure out which part of the code is slowing down the system. We can mimic the line_profiler library to produce a output similar to the following:
+```python
+Pystone(1.1) time for 50000 passes = 2.48
+This machine benchmarks at 20161.3 pystones/second
+Wrote profile results to pystone.py.lprof
+Timer unit: 1e-06 s
+File: pystone.py
+Function: Proc2 at line 149
+Total time: 0.606656 s
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   149                                           @profile
+   150                                           def Proc2(IntParIO):
+   151     50000        82003      1.6     13.5      IntLoc = IntParIO + 10
+   152     50000        63162      1.3     10.4      while 1:
+   153     50000        69065      1.4     11.4          if Char1Glob == 'A':
+   154     50000        66354      1.3     10.9              IntLoc = IntLoc - 1
+   155     50000        67263      1.3     11.1              IntParIO = IntLoc - IntGlob
+   156     50000        65494      1.3     10.8              EnumLoc = Ident1
+   157     50000        68001      1.4     11.2          if EnumLoc == Ident1:
+   158     50000        63739      1.3     10.5              break
+   159     50000        61575      1.2     10.1      return IntParIO
+```  
 
 * ###Authenticated API requests
     Actually there is a pull request for this [(link)](https://github.com/sympy/sympy-bot/pull/153). We should get this done if by the time we complete working on release process this is still not merged.
 
-* ###Make sympy-bot automatically checks for new/untested commit
-    This could be done by constantly looping though the pull request list, check if there are any new commits, test them and start over. 
 
 * ###Add color code(html) to sympy-bot reports
     This requires parse terminal colors into html tags before the result being posted instead of parsing the color at the report side.
