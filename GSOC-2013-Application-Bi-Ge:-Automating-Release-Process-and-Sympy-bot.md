@@ -190,17 +190,17 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 
 * ###Week 1-2  Make `bin/release.py` able to check all tests and modules are included
     
-* ###Week 3-4  Automatic creating new branch, import test
+* ###Week 3-4  Automate creating new branch, import test
 
-* ###Week 5-6  Automatic tarball process and generating hints for release notes
+* ###Week 5-6  Automate tarball process and generating hints for release notes
 
-* ###Week 7-8  Automating tests of pyglet and external tests(sage, scipy etc)
+* ###Week 7-8  Update authors and upload new version to various website
 
-* ###Week 9-10 Docs test and creating tarball
+* ###Week 9-10 Clean up old benchmarking code and have Sympy-bot displaying statistic in the comment 
 
-* ###Week 10-12 Generating hints for release notes and clean up the branch
+* ###Week 10-12 Apply looping to Sympy-bot, add line-profiling feature
 
-* ###Week 13-  Sympy-bot Oauth, automatic checking for new commits, color support for html report and possible multiprocessing
+* ###Week 13-  Improve docs, if time permits continue to work on fixes to Sympy-bot
         
 #Reference
     
