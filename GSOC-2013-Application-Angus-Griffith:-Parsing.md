@@ -52,3 +52,6 @@ The majority of my university courses are in mathematics with focuses on real/co
 * C/Fortran - possibly difficult. I'm not fully convinced this is a good idea, we're probably better of just using `autowrap`.
 * MathML - probably not too difficult. Potentially very useful for Sympy|Gamma.
 * Python - should be easy since we only need to convert math functions and numbers.
+
+## Patch requirement:
+\#1582, \#1512, \#1555. These are old so I made \#2070 which hasn't been merged yet.
