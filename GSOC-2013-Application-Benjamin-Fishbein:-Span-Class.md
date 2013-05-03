@@ -152,5 +152,7 @@ Documentation and fixing bugs
 The final pull request
 
 References:
+
 1. https://groups.google.com/d/msg/sympy/M_Vti7o8Wfo/kYYmUiy91mkJ
+
 2. Otto Bretscher - Linear Algebra with Applications Fourth Edition
