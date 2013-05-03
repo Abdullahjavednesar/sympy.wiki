@@ -40,6 +40,7 @@ The majority of my university courses are in mathematics with focuses on real/co
 * Many of the Mathics tests can be adapted when writing tests for Sympy's Mathematica parser.
 * Implementing the full Mathematica language will require many additions to Sympy. The parser should fail gracefully when an expression is given that has no Sympy counterpart (raising `NotImplementedError` is a possibility).
 * Licensing (non)issues: Mathics is released under the GPL license. As the author of the Mathics parser I'm more than happy to relicence it for use by Sympy.
+
 ### Other parsers
 * If I'm writing a parser from scratch I'll probably use `ply` since it's fast and it's what I'm most familiar with. My preference would be to write a MathML parser since that will probably be of most use for the web applications using Sympy (SympyLive and Sympy|Gamma).
 * I'll aim to keep the dependencies to a minimum (hopefully just `ply`). If needed this could be an optional  dependency since the majority of users are probably not interested in parsing.
