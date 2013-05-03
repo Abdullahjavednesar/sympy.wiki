@@ -1,4 +1,4 @@
-This application is a work in progress. I am expecting it to get more sharpened as it approaches the deadline
+Proposal is at http://www.google-melange.com/gsoc/proposal/review/google/gsoc2013/saurabh_jha/11001
 
 Personal Background
  
