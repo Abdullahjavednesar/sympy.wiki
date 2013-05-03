@@ -6,7 +6,7 @@
 
 **Bio** :
 
-I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electrical Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
+I am currently pursuing Masters in Mathematics along with Bachelors in Electrical and Electronics Engineering (M.Sc. Mathematics + B.E.Electrical and Electronics).
 
 **Contacts** :
  
