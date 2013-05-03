@@ -38,7 +38,7 @@ Should you choose me, you will have the chance to mentor a very passionate kid.
   - **week 5** write unit tests. fine-tune everything. make awesome. we should already be proud of it at this stage _~ 1 Pull Request_
   - **week 6** dive into offline and online syncing and think about what advantage online gives us _~ 2 Pull Requests_
   - **weeks 7 - ?** fix issues
-  - **week ?** buffer in case I get behind schedule
+  - **week ?** buffer in case I get behind schedule. try to publish it
   - **weeks ? - end** time for final code cleanup and documentation touches, presentations etc.
 
 
