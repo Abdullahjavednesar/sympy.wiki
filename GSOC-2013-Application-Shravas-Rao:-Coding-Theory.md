@@ -26,7 +26,9 @@ Finally, if selected, I plan on spending the vast majority of my summer working 
 
 # Contributions to SymPy:
 
-The following are my contributions to SymPy thusfar (todo)
+The following are my contributions to SymPy thusfar
+ 
+* Pull Request 2059: Implement prev_lexicographic and next_lexicographic
 
 # Project:
 
@@ -40,7 +42,9 @@ The original inspiration for this project comes from the course I'm currently ta
 
 The work involved with my project will be divided up into three different parts, including implementing finite fields, implementing general linear codes, and implementing more specific linear codes.
 
-- Finite Fields: As mentioned previously, linear codes are use finite fields.  Currently, SymPy only supports cyclic finite fields, so it will be helpful to implement arbitrary finite fields.  Although these would be developed to use for this project, I hope that implementing arbitrary finite fields will be useful in many other contexts.  Finally, once finite fields are implemented as domains, matrix algorithms and operations on matrices whose entries are from finite fields will become available to be used.  These are also needed for this project.  In case matrices do not support domains by the time the summer starts, there are a few workarounds suggested to be able to proceed on working on this project, without spending too much time working on this part (one of these was to make these classes a subclass of Basic).
+- Finite Fields: As mentioned previously, linear codes are use finite fields.  Currently, SymPy only supports cyclic finite fields, so it will be helpful to implement arbitrary finite fields.  Although these would be developed to use for this project, I hope that implementing arbitrary finite fields will be useful in many other contexts.  Finally, once finite fields are implemented as domains, matrix algorithms and operations on matrices whose entries are from finite fields will become available to be used.  These are also needed for this project.  In case matrices do not support domains by the time the summer starts, there are a few workarounds suggested to be able to proceed on working on this project (one of these was to make these classes a subclass of Basic).
+
+In particular, I plan to implement non-cyclic finite fields by creating a class analogous to polys/domains/modularinteger.py, but for a quotient ring of the polynomial ring over a cyclic finite field instead.  Using this class, I plan to modify polys/domains/finitefield.py to incorporate non-cyclic finite fields.  Because non-cyclic finite fields can be defined as F[x]/f for any irreducible polynomial, it will be allowed for the f to be provided.  If only the size of the finite field is provided, then such an f can be chosen arbitrarily.  Because non-cyclic finite fields are constructed slightly differently from cyclic finite fields, it might even be useful to split these up into two different classes.  Finally, NZMATH [2] provides an implementation of both cyclic and noncyclic finite fields in Python, so it will be useful to consult that when working on this part of the project.
 
 - Linear Codes: There will be a class for linear codes, which will serve as the base for my project.  This class will support any linear code, and will include the following.
 
@@ -141,20 +145,21 @@ False
 
 May 27th - June 17th: This is the community bonding period, and as suggested by Google, I'll take this time to learn more about how SymPy goes about things, but also to learn more about the code, and to understand where my project will fit in.  In addition, I will use a lot of this time to finalize my design for this project.
 
-June 17th - June 24th: Implement and test non-cyclic finite fields.  My first pull request would be around this time.
+June 17th - June 4th: Implement and test non-cyclic finite fields.  My first pull request would be around this time.
 
-June 24th - July 4th: Being working on the main linear codes class, and focus on coding the first four functions described above.
+June 4th - July 11th: Being working on the main linear codes class, and focus on coding the first four functions described above.
 
-July 4th - July 15th: Finish working on the main linear codes class, and start adding some of the other functions mentioned. My second pull request would be around this tim.
+July 11th - July 22th: Finish working on the main linear codes class, and start adding some of the other functions mentioned. My second pull request would be around this tim.
 
-July 15th - July 22nd: Implement a subclass for Hadamard codes, and if possible, begin to implement a subclass for Hamming codes
+July 22th - August 1st: Implement a subclass for Hadamard codes, andS a subclass for Hamming codes
 
-July 22nd - July 29th: Implement a subclass for Hamming codes.
-
-July 29th - August 15th: Implement subclasses for Reed Muller and Reed Solomon codes.  My third pull request would be around this time.
+August 1st - August 15th: Implement subclasses for Reed Muller and Reed Solomon codes.  My third pull request would be around this time.
 
 August 15th - August 22nd: This mostly exists as a buffer in case I get behind schedule, but if time exists, look over the functionality of the preceding classes, and add anything useful that is not already added.
 
 August 22nd - September 23rd: Use this time to clean up code and work on finishing up testing and documentation leftover from the summer.  I start school around here, so I will not be able to devote as much time, which is why this period is much longer than recommended.
 
-# References (todo)
+# References
+
+[1] - Essential Coding Theory Notes http://people.csail.mit.edu/madhu/ST13/
+[2] - NZMATH - http://tnt.math.se.tmu.ac.jp/nzmath/
