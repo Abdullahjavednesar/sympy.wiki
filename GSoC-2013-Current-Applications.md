@@ -5,6 +5,7 @@ List your GSoC 2013 Project Proposal wiki page here.
 Project Proposals:
 * [[GSoC 2013 Application Amit : Extensions to Matrix Module]]
 * [[GSOC 2013 Application Angus Griffith: Assumptions]]
+* [[GSOC 2013 Application Angus Griffith: Parsing]]
 * [[GSOC 2013 Application Benjamin Fishbein: Span Class]]
 * [[GSOC 2013 Application Bi Ge: Automating Release Process and Sympy-bot]]
 * [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic integration]]
