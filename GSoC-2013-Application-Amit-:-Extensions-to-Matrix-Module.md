@@ -18,7 +18,7 @@ IRC      : esornep
 
 I have been working on Linux as my primary OS for the past 2 years and have learnt a lot about it.I have been shifting between Ubuntu and Fedora.I like to experiment with various Operating Systems for fun.
     
-I have followed the LFS guide (Linux from Scratch) to compile the kernel (this was from the book) and then added GUI to make an completely independent OS (taking reference from BLFS (Beyond Linux From Scratch)) in summer of 2012 as a self assigned project.I have had the experience of working with various network security tools and have learnt a lot of the network intricacies.I had the opportunity of participating in testing cycles of Ubuntu. I have packaged some .deb packages following the wiki pages on the net and have made some successful packages.
+I have followed the LFS guide (Linux from Scratch) to compile the kernel (this was from the book) and then added GUI to make a completely independent OS (taking reference from BLFS (Beyond Linux From Scratch)) in summer of 2012 as a self assigned project.I have had the experience of working with various network security tools and have learnt a lot of the network intricacies.I had the opportunity of participating in testing cycles of Ubuntu. I have packaged some .deb packages following the wiki pages on the net and have made some successful packages.
 
 I was introduced to the world of programming through C language. It was a course which was challenging and was exciting at the same time. I loved it and started to search for other languages because I wanted some library support. Being a Math student and my interest in Computation, had propelled me to look into something where the language would speak. And then came Python. I am still in the learning process and have made some great progress in learning it in a short period of time.I have been using gedit and Vim for code editing purposes.
 
@@ -67,7 +67,7 @@ My project would focus on the improving the current matrix module .The aim of th
 
 * Adding of special matrices would add to the robustness of the present matrix module as it would reduce the number of inputs the user has to focus on.
 
-* The present series implementation of matrices is entirely dependent on the mpmath-module.Current project aims to bring out an implementation where it would return Symbolic as well as numerical results.
+* The present series implementation of matrices is entirely dependent on the mpmath-module.Current project attempts to bring out an implementation where it would return Symbolic as well as numerical results.
 
 * Span, Dimensions and Basis implementation is an attempt to make the current implementation of linear algebra more complete. 
 
@@ -260,14 +260,8 @@ Series expansion of Matrices
 
     Reference [5] would be used.
 
-    (c) Using Pade Approximation
-
     Logarithm of the Matrix
-
-    Taylor series of Cosine , Sine and Tangent of a matrix.
-
-    Matrix square root.
-
+    
 General Pseudo code :
 
 1.Function and the number of terms are taken as input.
