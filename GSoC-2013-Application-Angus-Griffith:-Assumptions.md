@@ -43,7 +43,7 @@ NotImplementedError: Result depends on the sign of -sign(n)
 ```
 But by telling the CAS your assumptions these problems can all be solved. Improvements to the `assumptions` module will allow sympy to solve such problems. In particular I'm attracted to the challenge of developing a robust solution to a high priority issue. 
 * The maths needed to understand this project is fairly limited. What's more important is writing fast, readable, and maintainable code. I think my experience with Mathics will be invaluable in this regard. 
-* Previous attempts: TODO
+* Sympy already has a working assumptions module, which is the result of many individuals working and contributing over a large period of time. There are too many issues to list them all here, but I plan to construct an extensive list of issues this project will solve (see rough timeline for June below). There is a blog post [here](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/) describing one particular major change to the assumptions module which is followed by a discussion of some of issues to consider when planning this new module.
 * I'll be moving house in mid July which may impact my progress for that week only. I will be returning to university part time from the 27th of July. Through prior experience (working 20+ hrs/week on Mathics while studying full time) I am confident that I will be able to maintain the 40 hours a week required of me throughout the entire project's duration.
 * Rough Timeline:
   * June - Compile a list of relevant issues and plan the new assumptions system. Generate feedback from the Sympy community on the proposed new behaviour (through discussions with mentor and Sympy mailing list). 
@@ -51,6 +51,7 @@ Start working on a base class for assumptions holder (i.e. like assumptions.Assu
 Implement and test the `with assuming` (possible test-driven development). 
   * July - Adapt the existing Sympy methods which use assumptions to use the new assumption system (possible PR here). Evaluate how many issues remain and work on closing those. Possibly many PRs for individual functions / issues.
   * August / September - Extend other sympy functions to use the new assumptions module (e.g. simplify, limit). Continue closing as many issues as possible. 
+* Prior Sympy successful PRs: #1582, #1512.
 
 ## Project Ideas
 ### Idea1
