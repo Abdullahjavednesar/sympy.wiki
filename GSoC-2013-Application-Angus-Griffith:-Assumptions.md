@@ -24,7 +24,33 @@ The majority of my university courses are in mathematics with focuses on real/co
 * I've used svn, cvs and git. I prefer git over the others. 
 
 ## Me and the Project
-* I'd like to do a total rewrite of the `assumptions` module and introduce a global
+* I'd like to introduce some new functionality into Sympy that makes the `assumptions` module easier to use. I'd also like to make the assumptions module much more powerful.
+* The more a CAS knows about a particular problem, the simpler the solutions can be. Consider the simple expression `x ** n`. Sympy, among other CAS, has trouble with this because the expressions has very different behaviour depending the value of `n`. 
+```
+>>> from sympy import Symbol, integrate, limit, oo
+>>> x, n = Symbol('x'), Symbol('n')
+## Example 1 (consider n = -1):
+>>> integrate(x ** n, (x, 0, 1))
+>>> -0**(n + 1)/(n + 1) + 1/(n + 1)
+## Example 2:
+>>> limit(x ** n, x, oo)
+NotImplementedError: Result depends on the sign of sign(n)
+>>> limit(x ** n, x, 0)
+NotImplementedError: Result depends on the sign of -sign(n)
+## Example 3: (what if n != 0)
+>>> (x ** n) ** (1 / n)
+(x**n)**(1/n)
+```
+But by telling the CAS your assumptions these problems can all be solved. Improvements to the `assumptions` module will allow sympy to solve such problems. In particular I'm attracted to the challenge of developing a robust solution to a high priority issue. 
+* The maths needed to understand this project is fairly limited. What's more important is writing fast, readable, and maintainable code. I think my experience with Mathics will be invaluable in this regard. 
+* Previous attempts: TODO
+* I'll be moving house in mid July which may impact my progress for that week only. I will be returning to university part time from the 27th of July. Through prior experience (working 20+ hrs/week on Mathics while studying full time) I am confident that I will be able to maintain the 40 hours a week required of me throughout the entire project's duration.
+* Rough Timeline:
+  * June - Compile a list of relevant issues and plan the new assumptions system. Generate feedback from the Sympy community on the proposed new behaviour (through discussions with mentor and Sympy mailing list). 
+Start working on a base class for assumptions holder (i.e. like assumptions.AssumptionsContext). 
+Implement and test the `with assuming` (possible test-driven development). 
+  * July - Adapt the existing Sympy methods which use assumptions to use the new assumption system (possible PR here). Evaluate how many issues remain and work on closing those. Possibly many PRs for individual functions / issues.
+  * August / September - Extend other sympy functions to use the new assumptions module (e.g. simplify, limit). Continue closing as many issues as possible. 
 
 ## Project Ideas
 ### Idea1
