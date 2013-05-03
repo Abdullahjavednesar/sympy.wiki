@@ -21,3 +21,4 @@ Project Proposals:
 * [GSoC 2013 Application Thilina Rathnayake: Diophantine Equation Module](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module-%5BDraft%5D)
 * [[GSOC 2013 Application Tom Bachmann: Removing the old assumptions module]]
 * [[GSoC 2013 Application Tom Bachmann: Extensions to the AGCA module]]
+* [[GSoC 2013 Application Laurentiu Ion: Mobile app for iOS and Andriod]]
