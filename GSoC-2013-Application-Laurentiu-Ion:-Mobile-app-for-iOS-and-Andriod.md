@@ -44,4 +44,4 @@ Should you choose me, you will have the chance to mentor a very passionate kid.
 
 ### Important things to consider:
 
-It should work offline. I often find myself in need of WolframAlpha or SymPy but I don't have internet access.
+It will work offline. I often find myself in need of WolframAlpha or SymPy but I don't have internet access.
