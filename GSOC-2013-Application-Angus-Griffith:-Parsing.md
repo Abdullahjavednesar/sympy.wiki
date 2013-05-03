@@ -31,7 +31,7 @@ The majority of my university courses are in mathematics with focuses on real/co
 * Rough Timeline:
   * Week 1 : Refactor the parser framework so that it is more usable (plan the API in conjunction with the Sympy|Gamma developers and other stakeholders).
   * Weeks 2-4 : Adapt Mathics' Mathematica parser for Sympy. (See Implementation details) This will take longer depending on how much of the Mathematica language we intend to support.
-  * Weeks 5-12 : Write other parsers. I know this is exceptionally vague, but the process will be largely dependent on which language we choose and whether it's possible to reuse someone else's parser. If I'm writing a parser from scratch I'll probably use `ply` since it's fast and it's what I'm most familiar with. My preference would be to write a MathML parser since that will probably be of most use for the web applications using sympy (SympyLive and Sympy | Gamma). Once we decide what parsers would be most beneficial I will plan a much more rigorous timeline for this section). 
+  * Weeks 5-12 : Write other parsers. I know this is exceptionally vague, but the process will be largely dependent on which language we choose and whether it's possible to reuse someone else's parser. Once we decide what parsers would be most beneficial I will plan a much more rigorous timeline for this section). 
 
 ## Implementation details 
 ### Mathematica parser
@@ -40,3 +40,14 @@ The majority of my university courses are in mathematics with focuses on real/co
 * Many of the Mathics tests can be adapted when writing tests for Sympy's Mathematica parser.
 * Implementing the full Mathematica language will require many additions to Sympy. The parser should fail gracefully when an expression is given that has no Sympy counterpart (raising `NotImplementedError` is a possibility).
 * Licensing (non)issues: Mathics is released under the GPL license. As the author of the Mathics parser I'm more than happy to relicence it for use by Sympy.
+### Other parsers
+* If I'm writing a parser from scratch I'll probably use `ply` since it's fast and it's what I'm most familiar with. My preference would be to write a MathML parser since that will probably be of most use for the web applications using Sympy (SympyLive and Sympy|Gamma).
+* I'll aim to keep the dependencies to a minimum (hopefully just `ply`). If needed this could be an optional  dependency since the majority of users are probably not interested in parsing.
+
+## What languages to parse
+* Mathematica - This will be the easiest since I'm already familiar with the Mathics parser. (see Matlab/Maxima). 
+* Matlab/Maxima - Of most use to Sympy|Gamma and anyone wanting to run simple Matlab/Maxima scripts with sympy. Potentially time consuming because these languages are quite large and there are many functions to convert.
+* LaTeX - very useful for Sympy|Gamma. Parsing a subset will probably not be too difficult.
+* C/Fortran - possibly difficult. I'm not fully convinced this is a good idea, we're probably better of just using `autowrap`.
+* MathML - probably not too difficult. Potentially very useful for Sympy|Gamma.
+* Python - should be easy since we only need to convert math functions and numbers.
