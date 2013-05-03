@@ -24,5 +24,26 @@ The majority of my university courses are in mathematics with focuses on real/co
 * I've used svn, cvs and git. I prefer git over the others. 
 
 ## Me and the Project
+* I'd like to do a total rewrite of the `assumptions` module and introduce a global
 
-TODO
+## Project Ideas
+### Idea1
+Maintain a 'global' assumptions list (similar to `global_assumptions`, but perhaps renamed to just `assumptions`) which onto which assumptions can pushed/popped using the `with assuming` construct:
+```
+>>> from sympy import assumptions, assuming, Symbol
+>>> x, y = Symbol('x'), Symbol('y')
+>>> # assumptions behaves just like global_assumptions
+>>> print assumptions
+AssumptionsContext([])
+>>> assumptions.add(y < 0)
+>>> print assumptions
+AssumptionsContext([y < 0])
+>>> with assuming(x > 0):    # modifies the assumptions
+       print assumptions
+AssumptionsContext([x > 0, y < 0])
+>>> print assumptions
+AssumptionsContext([y < 0])
+```
+Important things to consider:
+* `assuming` something already in `assumptions`, in particular not removing it when `assuming.__exit__` is called.
+* How assumptions can be used effectively by other sympy functions e.g. Refine, Integrate, etc. 
