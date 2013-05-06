@@ -9,6 +9,7 @@ For most antipatterns, try to add an example of how it should be done instead.
 ## Idioms
 
 - Rebuild an expression using `expr.func(*expr.args)`. 
+- When creating custom subclasses of `Basic` or `Expr`, make sure that it satisfies `expr == expr.func(*expr.args)`. Many very basic functions in SymPy rely on this idiom to modify an expression and rebuild it, such as `subs`.
 
 ## Antipatterns
 
