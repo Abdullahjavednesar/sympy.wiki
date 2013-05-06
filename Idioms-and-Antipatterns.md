@@ -35,7 +35,7 @@ a, b = Wild('a', exclude=[x, y]), Wild('b', exclude=[x, y])
 Without the exclude pattern, you may get matches that are technically correct, but not what you wanted. This is especially likely if the expression you are matching doesn't actually match your pattern. For example, using the above without `exclude`:
 
 ```py
-(2 + 3*y).match(a*x + b*y)
+>>> (2 + 3*y).match(a*x + b*y)
 {a: 2/x, b: 3}
 ```
 
