@@ -15,6 +15,7 @@ For most antipatterns, try to add an example of how it should be done instead.
   satisfies `expr == expr.func(*expr.args)`. Many very basic functions in
   SymPy rely on this idiom to modify an expression and rebuild it, such as
   `subs`.
+- TODO: How to properly subclass Basic and Expr (and when to).
 
 ## Antipatterns
 
