@@ -78,6 +78,12 @@ If your metric is "number of prime factors in the largest constant", then the fo
 
 Just a vague idea: Maybe we want a framework that can consider different metrics. If a transformation reduces a metric, we do it, if it doesn't, we skip it.
 
-> We do already have such a framework.  Look at the docstring of `simplify()`. Note that this document is specifically about *automatic* simplification, the kind that happens at expression instantiation time and that can not easily be undone. --Aaron
+We do already have such a framework.  Look at the docstring of `simplify()`. Note that this document is specifically about *automatic* simplification, the kind that happens at expression instantiation time and that can not easily be undone. --Aaron
 
+## The danger of automatic simplification
 
+One reason to avoid automatic simplification is that people will start to write algorithms that assume that that simplification will always take place, either intensionally or accidentally. In other words, the automatic simplification will become an *invariant* of the object.  This makes it very hard to someday remove the simplification, because those algorithms that used the invariant will become incorrect.   
+
+A great example of this is the simplification that we still have not removed `2*(x + y) -> 2*x + 2*y` (https://code.google.com/p/sympy/issues/detail?id=1497).  Removing this in Mul.flatten is easy.  The problem is that there are a lot of test failures. Many of them are just due to a different output, but many are completely wrong results, because the algorithms assume that such things will distribute.
+
+This also happend back when we changed powers to not automatically combine.  It used to happen that `x**a*x**b` always automatically became `x**(a + b)`, even though this clearly breaks rule 4 above.  Removing it was easy, but then tests failed in nontrivial ways.  The easiest way to fix it was to add powsimp calls in the correct places in the code, but better would have been to fix the algorithms themselves to not assume this.  
