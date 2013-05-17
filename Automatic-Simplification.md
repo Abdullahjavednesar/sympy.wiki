@@ -28,7 +28,7 @@ the explicit definition? One answer is: it depends on what we want to do.
 
 *More to come…*
 
-**Work from general to special**
+### Work from general to special
 
 > I would build a general expression that is "as written", then transform it as needed once the specific context can be clearly identified.
 
@@ -53,7 +53,7 @@ to be done manually. Who really wants `sin(0)` to stay so and not be changed to 
 * We shouldn't let the interface dictate the implementation. An end-user will never want to 
 see `sin(0)`, but a tool writer might need it. `sin(x)` should return something like `Apply(SinFunction, x)`. That way, `sin(0)` can return `0` and those who need it can use `Apply(SinFunction, 0)` (which should obviously not auto-evaluate in any way). --Ronan
 
-**Canonicalization**
+### Canonicalization
 
 Canonicalization can be understood as a kind of transformation for objects 
 which transfers objects into a unique canonical form. For example in case
@@ -79,3 +79,5 @@ If your metric is "number of prime factors in the largest constant", then the fo
 Just a vague idea: Maybe we want a framework that can consider different metrics. If a transformation reduces a metric, we do it, if it doesn't, we skip it.
 
 > We do already have such a framework.  Look at the docstring of `simplify()`. Note that this document is specifically about *automatic* simplification, the kind that happens at expression instantiation time and that can not easily be undone. --Aaron
+
+
