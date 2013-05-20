@@ -127,3 +127,51 @@ def atoms(expr, classes):
         ret |= atoms(arg, classes)
     return ret
 ```
+
+## Opinions
+
+### Aaron
+
+I prefer 3.  Here are my issues with 1:
+
+- It appears simpler, because the invariant is simpler (no check for empty
+  args), but it's deceptive.  As the above algorithms show, 3 is actually the
+  simpler version.  With 1, every algorithm has to nest its expression
+  recursion under an `if isinstance(expr, Basic)` block.  With 3, empty args
+  being leaves falls out naturally as an empty loop.
+
+- I think the bullet point under the cons for 1 about sympification is not to
+  be considered lightly.  Going with 1 would require a *huge* refactoring of
+  the way sympification is handled in SymPy.  The usual way is to
+  automatically coerce non-SymPy types into SymPy types, but with 1, it is not
+  clear when this should be done.  By default, in the Basic constructor, we
+  would have to *not* sympify arguments.  The burden for a class to specify
+  that all its arguments should be Basic lies on the individual classes (or at
+  least super classes).  Since this is by far the common case, it would make
+  the current code much more complicated, and lead to many bugs because people
+  don't expect to need to write `args = sympify(args)` at the top of their
+  constructors.
+
+  Actually, this is the current behavior (`Basic` does not call sympify in its
+  constructor). That's why classes exist that have non-Basic args.  But we
+  have this exact problem.  Code is littered with seemingly unnecessary `args
+  = sympify(args)` calls, and code that forgets to include it has subtle bugs
+  when someone calls the class with `0` instead of `x`.
+
+  Alternately, we could keep sympification as the default, and add a flag to
+  Basic that subclasses could use to signify that they allow non-Basic
+  args.  But this leads to two issues.  First, this becomes an inheritable
+  property of the class, meaning it will be easier to obtain Liskov violations
+  (this may actually be a non-issue, I'm not sure).  Second, this gives the
+  feeling that objects with non-Basic args are somehow second-class
+  citizens. In fact, that's my next point
+
+- No matter how we support 1, objects with non-Basic args will become like
+  second-class citizens, whether it's *de jure* from the implementation or *de
+  facto* from people forgetting to add the `if not isinstance(expr, Basic)` to
+  their algorithms.
+
+- I should point out that leaf nodes are free to define equality in a natural
+  way.  That is, even if something like `MatrixSymbol('x', 1, 2).args` is
+  `()`, we can still have `MatrixSymbol('x', 1, 2) != MatrixSymbol('y', 1, 2)
+  != MatrixSymbol('y', 2, 2)`.
