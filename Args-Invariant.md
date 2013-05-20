@@ -140,6 +140,10 @@ I prefer 3.  Here are my issues with 1:
   recursion under an `if isinstance(expr, Basic)` block.  With 3, empty args
   being leaves falls out naturally as an empty loop.
 
+  There are cases where you do have to check this condition with 3, such as in
+  `xreplace`, but you also have to check the `Basic` condition in the same
+  place with 1, so nothing is gained or lost in that case.
+
 - I think the bullet point under the cons for 1 about sympification is not to
   be considered lightly.  Going with 1 would require a *huge* refactoring of
   the way sympification is handled in SymPy.  The usual way is to
