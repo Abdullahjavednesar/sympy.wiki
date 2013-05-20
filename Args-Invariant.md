@@ -8,7 +8,7 @@ Basically, it boils down to, what is a leaf?
 2. An instance of Atom
 3. A Basic with empty .args
 
-I used to say 2, but I now think that is wrong. Atom is a convenient core class, but there is really no reason to use it instead of 3. At any rate, Atom is definitely a special case of 3. But requiring every class with empty args to be an Atom would be difficult, lead to unexpected corner cases, and wouldn't even make sense (a good example here is `Tuple()`, the empty Tuple).
+I used to say 2, but I now think that it is wrong. Atom is a convenient core class, but there is really no reason to use it instead of 3. At any rate, Atom is definitely a special case of 3. But requiring every class with empty args to be an Atom would be difficult, lead to unexpected corner cases, and wouldn't even make sense (a good example here is `Tuple()`, the empty Tuple).
 
 Now, here would be the exact invariants in each case
 
@@ -29,14 +29,14 @@ Some examples of where this comes up (all leaf objects, or near leaf objects if 
 
 *TODO: Does anyone want to format this into a table?*
 
-**Pros of 1 over 3/Cons of 3 over 1**
+### Pros of 1 over 3/Cons of 3 over 1
 - Easier to conceptualize, in the sense that all parts of an expression that define that expression are in .args
 - Easier to write objects. You don't have to write custom `__eq__` or `_hashable_content` if you want to make non-Basic objects part of the object.
 - Objects like `MatrixSymbol` might have part non-Basic and part Basic args, but 3 would require all or nothing (or a #2093 type workaround that uses a nesting the intuitive feeling of the object).
 - The invariant looks simpler.
 - non-Basics are treated as part of the expression tree. Any expression tree manipulation will also affect them.
 
-**Cons of 1 over 3/Pros of 3 over 1**
+### Cons of 1 over 3/Pros of 3 over 1
 - People might take it too far. If there is a Basic version of an object, you really should be using that object (e.g., use `Integer(1)` instead of `1` or `Tuple` instead of `tuple`). Otherwise you miss the whole point of having those objects in the first place.
 - Code that walks expression trees always has to be special-cased to look out for non-Basics.
 - It's a nice assumption to make (all elements of `.args` are Basic). It means you can write `for arg in expr.args` and know that you can call any method of Basic on `arg`.
@@ -49,11 +49,13 @@ Some examples of where this comes up (all leaf objects, or near leaf objects if 
   to be sure, the invariant does not need to include this because if `obj.args
   == ()`, then it must be the case that `obj == obj.func()`.
 
+## Algorithms
+
 But I think an important thing to consider is what expression traversal functions would look like with each of the invariants.
 
 To be fair, there is a difference between 1 algorithms and 3 algorithms, in that the 1 algorithms treat the non-Basics
 
-**preorder_traversal**
+### preorder_traversal
 
 Note: to make these generators in their current form, you need Python 3.3's `yield from`.  However, as we see below, the usual use case of the pre-order traversal is to use it to actually recurse through an expression, rebuilding at some part, and returning the result.   Thus, for simplicity, this version just prints each node.
 
@@ -76,7 +78,7 @@ def preorder_traversal(expr):
         preorder_traversal(arg)
 ```
 
-**exact replacement**
+### exact replacement
 
 1.
 
@@ -99,7 +101,7 @@ def xreplace(expr, old, new):
     return expr
 ```
 
-**Atoms**
+### Atoms
 
 1.
 
