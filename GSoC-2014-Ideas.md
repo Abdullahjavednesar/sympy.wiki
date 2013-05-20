@@ -74,8 +74,6 @@ not listed here.
 * Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
     * SymPy subprojects related to GUIs and user interaction
         * SymPy Live and SymPy Gamma (on Google App Engine)
-        * Mobile app for iOS and/or Andriod
-        * Equation editor
     * Parsing
     * Automating our release process
     * Improve the plotting module
@@ -496,42 +494,6 @@ with an IPython notebook.  SymPy Live could use a lot of the same features.
 Many of these things should be implemented in SymPy and simply called from the
 web applications, for example, improved parsing for SymPy Gamma.
 Look at Mathics (http://www.mathics.org/) for inspiration.
-
-#### Mobile app for iOS and/or Andriod
-
-Write a mobile app for Android and/or iOS.  Other app developers have already
-demonstrated that it's possible to run SymPy natively on both of these
-operating systems.  The project would be to write an app that gives a nice
-interface to it.  One thing that could be done would be to make a soft
-keyboard that is conducive to math input (similar to what WolframAlpha has for
-their mobile apps).  If there are issues with running SymPy on the device
-itself, we could make the app to just be a nice interface to SymPy
-Live/Gamma.  Perhaps it would be best to start doing this, and then once you
-have a nice interface, to work on running SymPy itself.
-
-An idea relating to soft keyboards: let people design their own keyboards,
-with each key showing some Unicode text, and running Python code on the input.
-Then, create some site (on the App Engine for example) where we can let people
-submit their keyboards and review them, and download other people's keyboards.
-
-**NOTE: If you want to do this project, you MUST discuss it with us first, so
-  that we can be sure that we have a mentor.**
-
-#### Equation editor
-
-Some kind of equation editor.  It could be considered part of a mobile app
-interface, part of a potential desktop app interface, or even a terminal
-curses interface. More users would be attracted to SymPy if it had some kind
-of 2d equation editing capabilities.
-
-For example, a curses interface could be built on top of our current
-pretty-printing system.  You would need to extend the printer to hold the
-printing information in such a way that it can be accessed by parts, then
-write a curses interface over it so that a user can select different parts of
-an equation and manipulate them.
-
-**Note: Please discuss this idea with us if you are interested, as as it
-  currently presented, it is somewhat vague.**
 
 ### Parsing
 
