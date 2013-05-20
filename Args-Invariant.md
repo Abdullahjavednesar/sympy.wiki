@@ -32,18 +32,24 @@ Some examples of where this comes up (all leaf objects, or near leaf objects if 
 **Pros of 1 over 3/Cons of 3 over 1**
 - Easier to conceptualize, in the sense that all parts of an expression that define that expression are in .args
 - Easier to write objects. You don't have to write custom `__eq__` or `_hashable_content` if you want to make non-Basic objects part of the object.
-- Objects like `MatrixSymbol` might have part non-Basic and part Basic args, but 3 would require all or nothing (or a #2093 type workaround that uses a nesting the intuitive feeling of the object). 
-- The invariant looks simpler. 
-- non-Basics are treated as part of the expression tree. Any expression tree manipulation will also affect them. 
+- Objects like `MatrixSymbol` might have part non-Basic and part Basic args, but 3 would require all or nothing (or a #2093 type workaround that uses a nesting the intuitive feeling of the object).
+- The invariant looks simpler.
+- non-Basics are treated as part of the expression tree. Any expression tree manipulation will also affect them.
 
 **Cons of 1 over 3/Pros of 3 over 1**
 - People might take it too far. If there is a Basic version of an object, you really should be using that object (e.g., use `Integer(1)` instead of `1` or `Tuple` instead of `tuple`). Otherwise you miss the whole point of having those objects in the first place.
 - Code that walks expression trees always has to be special-cased to look out for non-Basics.
-- It's a nice assumption to make (all elements of `.args` are Basic). It means you can write `for arg in expr.args` and know that you can call any method of Basic on `arg`. 
+- It's a nice assumption to make (all elements of `.args` are Basic). It means you can write `for arg in expr.args` and know that you can call any method of Basic on `arg`.
 - Existing code assumes this.
-- Treating non-Basics as part of the expression tree can be confusing. For example, `Symbol('x').xreplace('x', 'y')` will return `Symbol('y')`, but not because it replaced `'x'` with `'y'`, but because `'x'` is sympified into `Symbol('x')` and `'y'` is sympified into `Symbol('y')` and those are replaced (and there is nothing special about the non-Basic `str` in this case).  Doing 1 consistently would require changing the whole way that sympification is handled throughout SymPy. 
+- Treating non-Basics as part of the expression tree can be confusing. For example, `Symbol('x').xreplace('x', 'y')` will return `Symbol('y')`, but not because it replaced `'x'` with `'y'`, but because `'x'` is sympified into `Symbol('x')` and `'y'` is sympified into `Symbol('y')` and those are replaced (and there is nothing special about the non-Basic `str` in this case).  Doing 1 consistently would require changing the whole way that sympification is handled throughout SymPy.
+- With 1, there can be non-leaf nodes without any leaves, because there will
+  still be objects with empty args (`Tuple()` is again a classic example).  In
+  some sense, these objects will *still* have to be leaves, so perhaps 1
+  should really be `obj.args == () or not isinstance(obj, Basic)`.  However,
+  to be sure, the invariant does not need to include this because if `obj.args
+  == ()`, then it must be the case that `obj == obj.func()`.
 
-But I think an important thing to consider is what expression traversal functions would look like with each of the invariants.  
+But I think an important thing to consider is what expression traversal functions would look like with each of the invariants.
 
 To be fair, there is a difference between 1 algorithms and 3 algorithms, in that the 1 algorithms treat the non-Basics
 
@@ -51,12 +57,12 @@ To be fair, there is a difference between 1 algorithms and 3 algorithms, in that
 
 Note: to make these generators in their current form, you need Python 3.3's `yield from`.  However, as we see below, the usual use case of the pre-order traversal is to use it to actually recurse through an expression, rebuilding at some part, and returning the result.   Thus, for simplicity, this version just prints each node.
 
-1. 
+1.
 
 ```py
 def preorder_traversal(expr):
     print expr
-    if isinstance(expr, Basic): 
+    if isinstance(expr, Basic):
         for arg in expr.args:
             preorder_traversal(arg)
 ```
@@ -72,7 +78,7 @@ def preorder_traversal(expr):
 
 **exact replacement**
 
-1. 
+1.
 
 ```py
 def xreplace(expr, old, new):
