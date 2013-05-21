@@ -179,3 +179,31 @@ I prefer 3.  Here are my issues with 1:
   way.  That is, even if something like `MatrixSymbol('x', 1, 2).args` is
   `()`, we can still have `MatrixSymbol('x', 1, 2) != MatrixSymbol('y', 1, 2)
   != MatrixSymbol('y', 2, 2)`.
+
+### Matthew
+
+I mostly prefer 1
+
+- Small point but while it's fresh in your mind, `MatrixSymbol('x', 1, 2).args` can't be () easily.  This is because the expression could be `MatrixSymbol('x', n, k+m)`.  The second two arguments are the shape and in general are `Expr`s.  We'll need to traverse down these so they'll either need to be args or we'll need to do a lot of special casing within `MatrixSymbol`.  A pull request exists to replace `'x'` with `Symbol('x')`.  This seems wrong to me because `'x'` here is a name, not a mathematical scalar.  The right way to do this under 3 would be to create a `String(Basic)`.  This also feels wrong to me.
+
+- In general, I think that having all identifying information within args will simplify the code in the long term.  It also opens various performance improvements.  See the following timings from my laptop
+
+```
+In [2]: timeit Add(x, y, z)
+100000 loops, best of 3: 2.15 us per loop
+
+In [3]: timeit Add(x, y, z, evaluate=False)  # no idea why this is slower
+100000 loops, best of 3: 4.14 us per loop
+
+In [4]: timeit Basic.__new__(Add, x, y, z)
+1000000 loops, best of 3: 616 ns per loop
+
+In [5]: timeit (Add, x, y, z)
+10000000 loops, best of 3: 96.7 ns per loop
+```
+
+Having all information in args turns the SymPy Basic into something like an s-expression (a glorified tuple).  Certainly we don't want to go this far (we like lots of things that the Basic object gives to us), but having that simplicity enables more advanced manipulations of SymPy expressions with greater trust in their accuracy.  If someone wrote code that required really intense expression manipulation they could switch into tuple mode (or list mode for mutability), do lots of manipulations quickly, then switch back and re-evaluate.  If all information is in args then they could perform these transformations with high fidelity.  I'm not proposing that this is the reason we should switch but rather that this is an example of something that is easy with an invariant like "All identifying information is in `.args`"
+
+- Personally I manipulate SymPy expressions quite a bit.  I often do this from outside SymPy (Theano, LogPy, Strategies).  Having the "all identifying information is in `.args`" invariant makes SymPy significantly more interoperable if you don't have access to the codebase (or don't want to fuss with the codebase).  Classes like Symbol, Rational, AppliedPredicate all end up requiring special attention in each of these endeavors.  I'm mostly willing to put up with it because I'm familiar with them but potential collaborators are often turned off.  I believe that interoperability is more important than we realize for long term growth.
+
+I believe that interoperability is the most important direction for SymPy right now (personal opinion).  I believe that the "all identifying information is in `.args`" invariant is essential for that goal.
