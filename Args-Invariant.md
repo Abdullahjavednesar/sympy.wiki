@@ -21,13 +21,16 @@ Additionally, each instance of Basic would also satisfy
 
 Some examples of where this comes up (all leaf objects, or near leaf objects if we choose 1)
 
-- Symbol
-- Integer
-- Rational
-- NumberSymbol
-- MatrixSymbol (has a string name, and two integer shape arguments)
-
-*TODO: Does anyone want to format this into a table?*
+```
+Object       | example                 | args
+-------------|-------------------------|-------------------------------
+Symbol       | Symbol('x')             | ()
+Integer      | Integer(2)              | ()
+Rational     | Rational(2, 3)          | ()
+NumberSymbol | pi                      | ()
+MatrixSymbol | MatrixSymbol('x', 2, 3) | ('x', 2, 3) where 2 and 3 
+             |                         | are Integers and x is a string
+```
 
 ### Pros of 1 over 3/Cons of 3 over 1
 - Easier to conceptualize, in the sense that all parts of an expression that define that expression are in .args
