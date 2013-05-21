@@ -207,3 +207,10 @@ Having all information in args turns the SymPy Basic into something like an s-ex
 - Personally I manipulate SymPy expressions quite a bit.  I often do this from outside SymPy (Theano, LogPy, Strategies).  Having the "all identifying information is in `.args`" invariant makes SymPy significantly more interoperable if you don't have access to the codebase (or don't want to fuss with the codebase).  Classes like Symbol, Rational, AppliedPredicate all end up requiring special attention in each of these endeavors.  I'm mostly willing to put up with it because I'm familiar with them but potential collaborators are often turned off.  I believe that interoperability is more important than we realize for long term growth.
 
 I believe that interoperability is the most important direction for SymPy right now (personal opinion).  I believe that the "all identifying information is in `.args`" invariant is essential for that goal.
+
+It seems to me that this is a discussion about either 
+
+* 1. Simplifying our data structure
+* 3. Restricting the things that our data structure can hold to simplify our traversal code.
+
+I think that 3 is short-term more convenient but that 1 is long-term more convenient and much more convenient for interoperation and new developers.  To me 3 is insular.
