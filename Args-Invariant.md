@@ -32,6 +32,12 @@ MatrixSymbol | MatrixSymbol('x', 2, 3) | ('x', 2, 3) where 2 and 3
              |                         | are Integers and x is a string
 ```
 
+TODO: The *below* lists might be useful to have in a table, because many of
+the bullet points in on section correspond to bullet points in the other.  But
+to do tables in Markdown, you have to use html.
+
+
+
 ### Pros of 1 over 3/Cons of 3 over 1
 - Easier to conceptualize, in the sense that all parts of an expression that define that expression are in .args
 - Easier to write objects. You don't have to write custom `__eq__` or `_hashable_content` if you want to make non-Basic objects part of the object.
