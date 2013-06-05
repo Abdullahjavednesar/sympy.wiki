@@ -26,3 +26,13 @@ Example API-
     a_x + 2*a_y + (a_x*cos(theta) + a_y*sin(theta))**2
     >>> gradient(sfield3, system_b)
     (2*b_x + sin(theta) + cos(theta)) * system_b.b1 + (-sin(theta) + cos(theta)) * system_b.b2
+
+# TODO
+
+Just add an 'x' to whatever you consider finished (like this [x]).
+
+- [ ] Try to format the wikipage somewhat better. Instead of comments (hard to read) just use text. Think of this as if it is writing a tutorial for you future module meant for people that have never seen it. Do not answer questions below, just make the answer obvious in the tutorial above.
+- [ ] The origins of system_a, system_b and system_c are at different points (A, B and C respectively). In the example above all origins seem to be the same point. 
+- [ ] The python variables `a_x, a_y, a_z` and `b_x, b_y, b_z` are never created. `CoordSysRect('system_a', frame, vars = [a_x, a_y, a_z])` will just raise `NameError: name 'a_x' is not defined`
+- [ ] You use `system_b.orient(...)` does this mean that coordinate systems are mutable objects?
+- [ ] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
