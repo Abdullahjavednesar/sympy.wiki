@@ -66,3 +66,5 @@ Just add an 'x' to whatever you consider finished (like this [x]).
 - [x] You use `system_b.orient(...)` does this mean that coordinate systems are mutable objects?
 - [x] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
 - [ ] Rotate system_c as Stefan suggests
+- [ ] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
+- [ ] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
