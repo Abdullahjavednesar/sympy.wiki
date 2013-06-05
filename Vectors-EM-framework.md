@@ -68,3 +68,4 @@ Just add an 'x' to whatever you consider finished (like this [x]).
 - [ ] Rotate system_c as Stefan suggests
 - [ ] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
 - [ ] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
+- [ ] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
