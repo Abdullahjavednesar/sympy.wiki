@@ -37,7 +37,7 @@ Define system C as required
 
 TODO: Rotate C
 
-Define the scalar fields with respect to systems
+Define the scalar fields with respect to systems. For purely coordinate functions, ScalarField is not essential. However, if we want to support multiple systems with each having a different 'starting point' of time (the time variable 't' will remain global, but one system's t0 may be t itself, while some other system's may be t-5), then defining a field as a function of time in any one of the systems would be simpler with a dedicated class. Gilbert should comment on this.
 
     >>> sfield1 = ScalarField(system_a, a_x + 2 * a_y)
     >>> sfield2 = ScalarField(system_b, b_x**2)
@@ -54,7 +54,7 @@ ScalarFields and Vectors can be expressed in any system
     >>> gradient(sfield3, system_b)
     (2*b_x + sin(theta) + cos(theta)) * system_b.b1 + (-sin(theta) + cos(theta)) * system_b.b2
 
-Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another ScalarField instance. However, doing `sfield3.express(system_a) == sfield3` returns True
+Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another ScalarField instance. However, doing `sfield3.express(system_a) == sfield3` returns True. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. (again, for this reason, a ScalarField class is better) Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (thats how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class, yes. We will just have to define them that way.
 
 # TODO
 
@@ -66,6 +66,6 @@ Just add an 'x' to whatever you consider finished (like this [x]).
 - [x] You use `system_b.orient(...)` does this mean that coordinate systems are mutable objects?
 - [x] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
 - [ ] Rotate system_c as Stefan suggests
-- [ ] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
+- [x] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
 - [ ] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
-- [ ] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
+- [x] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
