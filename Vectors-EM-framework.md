@@ -24,15 +24,15 @@ Define a rectangular coordinate system as an instance of CoordSysRect, specifyin
 
 The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system. The type of the system is defined while attaching via a string. By default, its rectangular. The attach function automatically initialises an object of the corresponding class.
 
-To get the ith basis vector(starting from zero to dim-1), use systemname.basis(i)
+To get the ith basis vector(starting from 1), use systemname.basis(i)
 
-    >>> system_a.basis(0) == Vector(system_a, [1,0,0])
+    >>> system_a[1] == Vector(system_a, [1,0,0])
     True
 
 Define system_b, which has an origin at B (which has a certain position vector with respect to Point A, the origin of system_a). The definition of origins helps to determine translation of one system with respect to another. (As of now, the API of Points is same as that of mechanics module)
 
     >>> B = Point('B')
-    >>> B.set_pos(A, system_a.basis(0))
+    >>> B.set_pos(A, system_a[1])
     #Define axis_AB. Taken simple for now, could be any vector defined in A
     >>> axis_AB = system_a.basis(2)
     >>> theta_AB = Symbol('theta_AB')
@@ -47,7 +47,7 @@ Orient system_b in a certain way with respect to system_A. Like the current mech
 Define system C as required
 
     >>> C = Point('C')
-    >>> C.set_pos(A, 2 * system_a.basis(1) + system_b.basis(0))
+    >>> C.set_pos(A, 2 * system_a[2] + system_b.basis[1])
     >>> system_c = frame.attach_system(name = 'c', 'spherical', frame', vars = [r, phi, theta]))
 
 CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reasons already explained, a user will not initialise a coordinate system, he will do it via a frame. Hence,
@@ -66,7 +66,7 @@ Define the scalar fields. CoordinateSymbols of more than one coordinate systems 
 
 A vector field will be an instance of (a subclass of?) Vector
 
-    >>> vfield = 3 * r * system_c.basis(0) + r * system_c.basis(1)
+    >>> vfield = 3 * r * system_c[1] + r * system_c[2]
     >>> sfield3 = sfield1 + sfield2
 
 ScalarFields and Vectors can be expressed in any system
@@ -74,7 +74,7 @@ ScalarFields and Vectors can be expressed in any system
     >>> sfield3.express(system_a)
     1 + a_x + 2*a_y + ((a_x + 1)*cos(theta) + a_y*sin(theta))**2
     >>> gradient(sfield3, system_b)
-    (2*b_x + sin(theta) + cos(theta)) * system_b.b1 + (-sin(theta) + cos(theta)) * system_b.b2
+    (2*b_x + sin(theta) + cos(theta)) * system_b[1] + (-sin(theta) + cos(theta)) * system_b[2]
 
 Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing `sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
 
