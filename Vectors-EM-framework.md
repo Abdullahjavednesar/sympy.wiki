@@ -78,6 +78,10 @@ ScalarFields and Vectors can be expressed in any system
 
 Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing `sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
 
+Lastly, to quote Gilbert,
+
+'Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. I would like this functionality to be kept.'
+
 # TODO
 
 Just add an 'x' to whatever you consider finished (like this [x]).
