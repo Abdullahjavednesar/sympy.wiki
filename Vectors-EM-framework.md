@@ -20,9 +20,9 @@ Define a rectangular coordinate system as an instance of CoordSysRect, specifyin
 
     >>> A = Point('A')
     >>> a_x, a_y, a_z, b_x, b_y, b_z = CoordinateSymbols('a_x, a_y, a_z, b_x, b_y, b_z')
-    >>> system_a = frame.attach_system(name = 'a', origin = A, vars = [a_x, a_y, a_z])
+    >>> system_a = frame.attach_system(name = 'a', 'rectangular', origin = A, vars = [a_x, a_y, a_z])
 
-The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system.
+The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system. The type of the system is defined while attaching via a string. By default, its rectangular. The attach function automatically initialises an object of the corresponding class.
 
 To get the ith basis vector(starting from zero to dim-1), use systemname.basis(i)
 
@@ -51,11 +51,10 @@ Define system C as required
     >>> system_c = frame.attach_system(name = 'c', 'spherical', frame', vars = [r, phi, theta]))
 
 CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reasons already explained, a user will not initialise a coordinate system, he will do it via a frame. Hence, 
-
-   >>> system_c == frame['c']
-   True
-   >>> type(system_c)
-   ...CoordSysSph
+    >>> system_c == frame['c']
+    True
+    >>> type(system_c)
+    ...CoordSysSph
 
 TODO: Rotate C
 
@@ -76,7 +75,7 @@ ScalarFields and Vectors can be expressed in any system
     >>> gradient(sfield3, system_b)
     (2*b_x + sin(theta) + cos(theta)) * system_b.b1 + (-sin(theta) + cos(theta)) * system_b.b2
 
-Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing 'sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. (again, for this reason, a ScalarField class is better) Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
+Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing `sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
 
 # TODO
 
