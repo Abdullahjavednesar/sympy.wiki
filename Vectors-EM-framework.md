@@ -50,7 +50,8 @@ Define system C as required
     >>> C.set_pos(A, 2 * system_a.basis(1) + system_b.basis(0))
     >>> system_c = frame.attach_system(name = 'c', 'spherical', frame', vars = [r, phi, theta]))
 
-CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reasons already explained, a user will not initialise a coordinate system, he will do it via a frame. Hence, 
+CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reasons already explained, a user will not initialise a coordinate system, he will do it via a frame. Hence,
+
     >>> system_c == frame['c']
     True
     >>> type(system_c)
