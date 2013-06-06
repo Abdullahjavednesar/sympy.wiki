@@ -24,7 +24,7 @@ Define a rectangular coordinate system as an instance of CoordSysRect, specifyin
 
 The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system. The type of the system is defined while attaching via a string. By default, its rectangular. The attach function automatically initialises an object of the corresponding class.
 
-To get the ith basis vector(starting from 1), use systemname.basis(i)
+To get the ith basis vector(starting from 1), use systemname[i]
 
     >>> system_a[1] == Vector(system_a, [1,0,0])
     True
