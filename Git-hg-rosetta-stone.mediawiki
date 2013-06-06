@@ -152,7 +152,10 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | git add -u
 |-
 | hg glog
-| git log --graph --all --decorate # or: git log --graph --all
+| git log --graph --all --decorate # or: git log --graph --all;
+|-
+| hg verify
+| git fsck
 |}
 
 == Setup ==
@@ -172,10 +175,10 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
      email = ondrej@certik.cz
 
  [color]
-     diff  = auto
-     status= auto
-     branch= auto
-     interactive = true
+     ui = auto
+
+ [color]
+     decorate = short
 
  [alias]
      ci = commit
