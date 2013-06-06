@@ -24,6 +24,8 @@ Define a rectangular coordinate system as an instance of CoordSysRect, specifyin
 
 The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system. The type of the system is defined while attaching via a string. By default, its rectangular. The attach function automatically initialises an object of the corresponding class.
 
+**Comment** from Gilbert: Is the introduction of Point here really necessary, vs just introducing a translation vector on coordinate system creation?
+
 To get the ith basis vector(starting from 1), use systemname[i]
 
     >>> system_a[1] == Vector(system_a, [1,0,0])
@@ -57,12 +59,16 @@ CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reason
     >>> type(system_c)
     ...CoordSysSph
 
+**Comment** from Gilbert: Does a user do anything with a coordinate system besides access its basis vectors?
+
 TODO: Rotate C
 
 Define the scalar fields. CoordinateSymbols of more than one coordinate systems can be used in definition of one scalar field.
 
     >>> sfield1 = ScalarField(a_x + 2 * a_y)
     >>> sfield2 = ScalarField(b_x**2)
+
+**Comment** from Gilbert: Can you list all the possible operations someone would do with a scalar field? e.g. re-expression, gradient, ...?
 
 A vector field will be an instance of (a subclass of?) Vector
 
@@ -78,9 +84,10 @@ ScalarFields and Vectors can be expressed in any system
 
 Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing `sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
 
-Lastly, to quote Gilbert,
+**Comment** from Gilbert: equality comparisons between scalar fields seem like they would be impossible to perform without their own class (i.e., just representing scalar fields as a SymPy Expr wouldn't work).
 
-'Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. I would like this functionality to be kept.'
+
+**Comment** from Gilbert: Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. which should be kept. See: [http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe](http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe)
 
 # TODO
 
