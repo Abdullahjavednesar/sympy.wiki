@@ -1,15 +1,28 @@
-The following example procedure describes the tentative API of the proposed framework.
+The inspiration for the RefFrame/ CoordSys framework has been taken from [this article](http://en.wikipedia.org/wiki/Frame_of_reference#Different_aspects_of_.22frame_of_reference.22).
 
-The global Symbol for time and the global frame are defined.
+_Important points to be noted_ -
+
+"An observational frame (such as an inertial frame or non-inertial frame of reference) is a physical concept related to state of motion."
+
+"An observer in an observational frame of reference can choose to employ any coordinate system (Cartesian, polar, curvilinear, generalized, …) to describe observations made from that frame of reference. A change in the choice of this coordinate system does not change an observer's state of motion, and so does not entail a change in the observer's observational frame of reference."
+
+"The idea of a reference frame is really quite different from that of a coordinate system. Frames differ just when they define different spaces (sets of rest points) or times (sets of simultaneous events). So the ideas of a space, a time, of rest and simultaneity, go inextricably together with that of frame. However, a mere shift of origin, or a purely spatial rotation of space coordinates results in a new coordinate system. So frames correspond at best to classes of coordinate systems."
+
+Let us look at the steps involved in the solution of a sample problem - 
+
+The global Symbol for time and the global frame are defined. For a given RefFrame, the sense of 'time' is 
+SAME for all coordinate systems defined in it. Hence, all coordinate systems defined within a global RefFrame use the same symbol for time.
 
     >>> t = Symbol('t')
     >>> frame = RefFrame('frame', dim = 3, time_var = t)
 
-Define a rectangular coordinate system as an instance of CoordSysRect, specifying variables you define. If the coordinate variables are not defined by the user, they default to symbols of type 'Symbol(systemname_e1)'.
+Define a rectangular coordinate system as an instance of CoordSysRect, specifying variables you define. If the coordinate variables are not defined by the user, they default to symbols of type 'CoordinateSymbol(systemname_e1)'.
 
     >>> A = Point('A')
-    >>> a_x, a_y, a_z, b_x, b_y, b_z = Symbols('a_x, a_y, a_z, b_x, b_y, b_z')
-    >>> system_a = CoordSysRect('system_a', frame, origin = A, vars = [a_x, a_y, a_z])
+    >>> a_x, a_y, a_z, b_x, b_y, b_z = CoordinateSymbols('a_x, a_y, a_z, b_x, b_y, b_z')
+    >>> system_a = frame.attach_system(name = 'a', origin = A, vars = [a_x, a_y, a_z])
+
+The variables a_x, a_y and a_z are automatically linked with the system they are used in. Hence `a_x.system()` returns system_a. Plus, `system_a.varlist()` returns a tuple of all the variables defined in it Because a coordinate system needs a frame of reference, only a frame can initialize a coordinate system.
 
 To get the ith basis vector(starting from zero to dim-1), use systemname.basis(i)
 
@@ -24,23 +37,32 @@ Define system_b, which has an origin at B (which has a certain position vector w
     >>> axis_AB = system_a.basis(2)
     >>> theta_AB = Symbol('theta_AB')
 
-Orient system_b in a certain way with respect to system_A. Like the current mechanics framework, the orientation of one system with respect to another can be changed. This will change the behaviour of functions like `vector.express(system)`. In a way, the, the systems are mutable, but only as far as orientations and (possibly) location of origin is concerned. All other factors remain same.
+Orient system_b in a certain way with respect to system_A. Like the current mechanics framework, the orientation of one system with respect to another can be changed. Rotational orientation can be changed with 'orient' function, for translation, just redefine the position of origin of one with respect to the other.
 
-    >>> system_b = CoordSysRect('system_b', frame, origin = B, vars = [b_x, b_y, b_z])
+'orient' function will change the behaviour of functions like `vector.express(system)`. In a way, the, the systems are mutable, but only as far as orientations and location of origin is concerned. All other factors remain same.
+
+    >>> system_b = frame.attach_system(name = 'b', frame, origin = B, vars = [b_x, b_y, b_z])
     >>> system_b.orient(system_a, translate = [], rotate = ['Axis', [theta_AB, axis_AB]])
 
 Define system C as required
 
     >>> C = Point('C')
     >>> C.set_pos(A, 2 * system_a.basis(1) + system_b.basis(0))
-    >>> system_c = CoordSysSph('system_c', frame', vars = [r, phi, theta])
+    >>> system_c = frame.attach_system(name = 'c', 'spherical', frame', vars = [r, phi, theta]))
+
+CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reasons already explained, a user will not initialise a coordinate system, he will do it via a frame. Hence, 
+
+   >>> system_c == frame['c']
+   True
+   >>> type(system_c)
+   ...CoordSysSph
 
 TODO: Rotate C
 
-Define the scalar fields with respect to systems. For purely coordinate functions, ScalarField is not essential. However, if we want to support multiple systems with each having a different 'starting point' of time (the time variable 't' will remain global, but one system's t0 may be t itself, while some other system's may be t-5), then defining a field as a function of time in any one of the systems would be simpler with a dedicated class. Gilbert should comment on this.
+Define the scalar fields. CoordinateSymbols of more than one coordinate systems can be used in definition of one scalar field.
 
-    >>> sfield1 = ScalarField(system_a, a_x + 2 * a_y)
-    >>> sfield2 = ScalarField(system_b, b_x**2)
+    >>> sfield1 = ScalarField(a_x + 2 * a_y)
+    >>> sfield2 = ScalarField(b_x**2)
 
 A vector field will be an instance of (a subclass of?) Vector
 
@@ -54,7 +76,7 @@ ScalarFields and Vectors can be expressed in any system
     >>> gradient(sfield3, system_b)
     (2*b_x + sin(theta) + cos(theta)) * system_b.b1 + (-sin(theta) + cos(theta)) * system_b.b2
 
-Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another ScalarField instance. However, doing `sfield3.express(system_a) == sfield3` returns True. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. (again, for this reason, a ScalarField class is better) Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (thats how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class, yes. We will just have to define them that way.
+Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates another instance. Doing 'sfield3.express(system_a)==sfield3` returns `True`. This will be done similar to the way '==' has been overloaded in the current mechanics module for Vector. (again, for this reason, a ScalarField class is better) Instead of a structural comparison, it will focus on the VALUEs of the fields in a common system (that's how equality of fields should be tested). Functions like 'subs', 'atoms' will work on the class.
 
 # TODO
 
@@ -67,5 +89,5 @@ Just add an 'x' to whatever you consider finished (like this [x]).
 - [x] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
 - [ ] Rotate system_c as Stefan suggests
 - [x] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
-- [ ] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
+- [x] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
 - [x] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
