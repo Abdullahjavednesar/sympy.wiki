@@ -114,6 +114,121 @@ We could have a function like 'equate_fields' if we are intent on avoiding a new
 
 **Comment** from Gilbert: Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. which should be kept. See: [http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe](http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe)
 
+***
+# Explanantion : Part 2
+
+Alright, so here's my explanation of things. Note that I didn't read Sachin's explanation prior to writing this so that my thought process didn't get influenced.
+
+First, I shall describe a few things about the Vector module in brief. This really I considered necessary so that everyone knows clearly _exactly_ why is a part needed and how is it to be used. Then, I have tried to provide the mock session.
+
+### The Vector calculus module in brief:
+
+So first, I'll explain the basics once. Then using that, we will try to give a mock session of the stress test.
+
+**The basics:**
+
+First, I will explain using vectors that do not depend on time and are used in just one 'global' frame (in the sense that all calculations will be done wrt to the same origin of coordinates).
+
+Now, to create a vector, we require two things:
+
+* A coordinate system
+
+A coordinate system will be represented with a CoordSys object. Please note that a CoordSys object is _not_ the same as a reference frame. (I shall explain this in a bit). For the time being, the CoordSys object provides a container to hold the basis elements (whether constant or space dependent), the `h` parameters (that are used to provide general formula for grad, div, curl etc), several methods that help in conversion between the different coordinate systems and methods that provide functionality that is a there _due to_ usage of a particular coordinate system. So as you can see, this object is really concerned with providing functionality for a particular _type_ of a coordinate system. For example, in the rectangular system, the basis is constant everywhere - that is a feature of that particular coordinate system. The CoordSys object _represents_ this feature.
+So in the end, the CoordSys object is really used to just represent the features of a certain coordinate system and to provide a mathematical representation of that system. Nothing more. This means that this object won't be translated, rotated etc. This object just provides a way to represent points in space. That is it.
+
+
+* The Vector itself
+
+A Vector object holds the components of the vector we want to represent. So, in effect, using these two classes (Vector and CoordSys), we have separated the components of a vector and the basis elements of it. Now, the vector class will contain methods that operate on the vector. Note that these methods will work in conjunction with the methods of the CoordSys class.
+
+***
+
+Now, let me talk about the RefFrame class a bit since it seems to have caused quite a bit of confusion. This class is supposed to be a sort of a wrapper over the CoordSys object. What is a reference frame? There can be many definitions. According to me, a reference frame is just different set of coordinate axes to measure quantitites in. These coordinate axes may have been translated, rotated and/or given kinematic variables wrt to a frame of our choosing.
+Now, if we assess from this definition, then we could just as well have added some more functionality in the CoordSys class and we could have gotten the same results without needing a different RefFrame class. But, I decided to make different classes. One of the attributes of the RefFrame class will be a CoordSys object.
+Why I decided to make a separate implementation is more of matter of design. Traditionally, a vector module should just have to deal with vectors that change with coordinates, not time. Therefore, again going with the modular nature of SymPy, I decided that it was best to implement a separate RefFrame class that takes care of time related kinematic variables, translation, rotation etc.
+
+Now, let's talk about functionality of the RefFrame class and how things will work.
+
+First thing is about having different reference frames in the same coordinate system. For example, let us say we want two frames of reference for measuring a certain vector quantity. We also want both of those frames to measure this vector in Cartesian coordinates. So, we will define two RefFrame objects, provide these objects with details about their translational/rotational parameters, pass the coordinate system we are to use (here Cartesian) and then measure the required quantity. Using this example, it is easy to see the distinction between a coordinate system and a reference frame _in_ that coordinate system. The coordinate system provides the methods to represent and measure quantities in space whereas the reference frame provides a frame of reference in any given coordinate system and allows us to associate kinematic variable to that frame.
+
+Now let us see how things will work internally. When we define a vector in a reference frame, the vector will be stored just as if it was defined in the global frame. The reason for this is quite obvious - since the vector is defined in a certain frame, obviously the components of the vector will be in that frame too. The usage of the frame _computationally_ comes in when we try to express this vector in another frame. Let me take an example for this:
+
+Let's have two frames A and B. A measures quantities in Cartesian coordinates while B does it in spherical coordinates. A has its origin at Point_A and B has its origin at Point_B, each wrt to the global coordinates. Orientations of all frames are the same.
+Now, we define a vector in A. The vector has components (a, b, c) _in A_.
+So the Vector object will just store the components as (a, b, c). The ref_frame attribute of Vector will contain the RefFrame for A.
+So far so good. Note that we haven't done any conversions (that is computing how the vector will appear in another frame) yet.
+
+Now, if we want to express the vector in the reference frame B, then we will need to perform some computations. Now, if this vector is a free vector, then we will just convert it to spherical coordinates and return the new vector as being in frame B. If it is a vector field, then we will need to first compute the vector field in reference frame B and then we can convert it to spherical coordinates. This will be the general procedure of things internally.
+
+
+
+I hope now the distiction between a coordinate system and a reference frame is clear. Now, we can have a mock session of the problem
+
+```
+>>> from sympy import *
+>>> from sympy.vector import *
+>>> x, y, z = symbols('x y z')
+>>> r, phi, theta = symbols('r phi theta')
+
+>>> c_rect = CoordSysRect(name='c_rect', dim=3)
+>>> c_sph = CoordSysSph(name='c_sph')
+
+>>> point_A = Point(name='point_A', coordinates=(1, 1, 1), coord_system='rect')
+>>> point_B = Point(name='point_B', coordinates=(2, 2, 2), coord_system='rect')
+>>> point_C = Point(name='point_C', coordinates=(-1, -1, -1), coord_system='rect')
+
+# Let us keep RefFrame as mutable
+>>> frame_A = RefFrame(name='frame_A', coord_sys=c_rect, vars=(x, y, z))
+>>> frame_A.set_position(point_A)
+
+>>> frame_B = RefFrame(name='frame_B', coord_sys=c_rect, vars=(x, y, z))
+>>> frame_B.set_position(point_B)
+
+>>> frame_C = RefFrame(name='frame_C', coord_sys=c_sph, vars=(r, phi, theta))
+>>> frame_C.set_position(point_C)
+```
+
+Now we rotate the frames A and B.
+An axis can always be defined by using two points.
+So first we need two axis points.
+
+```
+>>> a_1 = Point(coordinates=(0, 0, 0), coord_system='rect')
+>>> a_2 = Point(coordinates=(3, 4, 5), coord_system='rect')
+
+# Define clock wise
+>>> theta_AB = Symbol('theta_AB')
+>>> frame_A.rotate(a_1, a_2, theta_AB, '+')
+>>> frame_B.rotate(a_1, a_2, theta_AB, '-')
+
+>>> alpha, beta, gamma = symbols('alpha beta gamma')
+
+# I do not get the point mentioning Euler angles. I'll add it once clear on that.
+
+>>> sc_A = ScalarField(frame=frame_A, x+y+z)
+>>> sc_B = ScalarField(frame=frame_B, x)
+>>> vc_C = Vector(coords=(r**2, r*sin(phi), cos(theta)), frame=frame_C)
+```
+
+We need a reference frame to show the sum of scalar fields in.
+
+Since no frame has been supplied, hence, return results in the global frame.
+Also since both sc_A and sc_B have the same coordinate systems underneath, hence we do not need to supply a coordinate system either.
+```
+>>> G = grad(sc_A + sc_B)
+
+# If we want it in any other frame, say in A, then
+>>> G_A = grad(sc_A + sc_B, frame=frame_A)
+>>> vc_new = custom_op(G, 'dot', 'nabla', oper_on=vc_C, frame=frame_A)
+
+# To express to any other coordinate system or frame
+# Express vc_C in in frame B
+>>> vc_C_in_frameB = vc_C.convert_to(frame=frame_B)
+# To express a scalar field in another frame (or coordinate system)
+>>> sc_A_in_frameB = sc_A.convert_to(frame=frameB)
+```
+   
+
 # TODO
 
 Just add an 'x' to whatever you consider finished (like this [x]).
