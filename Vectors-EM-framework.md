@@ -242,5 +242,8 @@ Also since both sc_A and sc_B have the same coordinate systems underneath, hence
 # To express a scalar field in another frame (or coordinate system)
 >>> sc_A_in_frameB = sc_A.convert_to(frame=frameB)
 ```
-   
 
+## TODO
+
+- [ ] The way you use Coordinate Systems and References are very confusing. It is a nice idea to abstract away the difference between rectangular, spherical, etc systems, however if this is a hardcoded abstraction why at all should the user bother to create instances of CoordSys which are only created to be used in RefFrame? Just create appropriate subclasses (`RectangularRefFrame`, `SpericalRefFrame`, etc).
+- [ ] I see no reason to specify variables on the creation of your CoordSys. This leads to the _extremely_ confusing definition of scalar fields: `sc_A = ScalarField(frame=frame_A, x+y+z); sc_B = ScalarField(frame=frame_B, x)` where the meaning of `x, y, z` is _completely_ different in the two cases.
