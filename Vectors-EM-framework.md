@@ -26,7 +26,7 @@ The variables a_x, a_y and a_z are automatically linked with the system they are
 
 **Comment** from Gilbert: Is the introduction of Point here really necessary, vs just introducing a translation vector on coordinate system creation?
 
-[I would prefer a translation vector. I just introduced Point because Stefan used points to denote origins of the systems. However, using just translation vectors is a better option. Stefan agrees?]
+[I would prefer a translation vector. I just introduced Point because Stefan used points to denote origins of the systems. However, using just translation vectors is a better option. Stefan agrees? But again, if Prasoon is thinking of allotting coordinates to every point in a system wrt an origin, its existence may be necessary. He should comment on this.]
 
 To get the ith basis vector(starting from 1), use systemname[i]
 
@@ -83,6 +83,8 @@ Operations on scalar fields-
 3. Laplacian
 
 4. Testing equality (supposing the same scalar field has been expressed in different ways)
+
+5. Substitution (finding value at a particular point in a particular system)
 
 A vector field will be an instance of (a subclass of?) Vector
 
