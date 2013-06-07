@@ -1,3 +1,5 @@
+# Sachin
+
 The inspiration for the RefFrame/ CoordSys framework has been taken from [this article](http://en.wikipedia.org/wiki/Frame_of_reference#Different_aspects_of_.22frame_of_reference.22).
 
 _Important points to be noted_ -
@@ -114,8 +116,21 @@ We could have a function like 'equate_fields' if we are intent on avoiding a new
 
 **Comment** from Gilbert: Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. which should be kept. See: [http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe](http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe)
 
-***
-# Explanantion : Part 2
+## TODO
+
+Just add an 'x' to whatever you consider finished (like this [x]).
+
+- [x] Try to format the wikipage somewhat better. Instead of comments (hard to read) just use text. Think of this as if it is writing a tutorial for you future module meant for people that have never seen it. Do not answer questions below, just make the answer obvious in the tutorial above.
+- [x] The origins of system_a, system_b and system_c are at different points (A, B and C respectively). In the example above all origins seem to be the same point. 
+- [x] The python variables `a_x, a_y, a_z` and `b_x, b_y, b_z` are never created. `CoordSysRect('system_a', frame, vars = [a_x, a_y, a_z])` will just raise `NameError: name 'a_x' is not defined`
+- [x] You use `system_b.orient(...)` does this mean that coordinate systems are mutable objects?
+- [x] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
+- [ ] Rotate system_c as Stefan suggests
+- [x] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
+- [x] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
+- [x] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
+
+# Prasoon
 
 Alright, so here's my explanation of things. Note that I didn't read Sachin's explanation prior to writing this so that my thought process didn't get influenced.
 
@@ -229,16 +244,3 @@ Also since both sc_A and sc_B have the same coordinate systems underneath, hence
 ```
    
 
-# TODO
-
-Just add an 'x' to whatever you consider finished (like this [x]).
-
-- [x] Try to format the wikipage somewhat better. Instead of comments (hard to read) just use text. Think of this as if it is writing a tutorial for you future module meant for people that have never seen it. Do not answer questions below, just make the answer obvious in the tutorial above.
-- [x] The origins of system_a, system_b and system_c are at different points (A, B and C respectively). In the example above all origins seem to be the same point. 
-- [x] The python variables `a_x, a_y, a_z` and `b_x, b_y, b_z` are never created. `CoordSysRect('system_a', frame, vars = [a_x, a_y, a_z])` will just raise `NameError: name 'a_x' is not defined`
-- [x] You use `system_b.orient(...)` does this mean that coordinate systems are mutable objects?
-- [x] What is `sfield3.express(system_a)` doing? Is it modifying the sfield3 object?
-- [ ] Rotate system_c as Stefan suggests
-- [x] `sfield3.express(system_a) == sfield3` being True means that `==` will not do structural comparison. This is not the way sympy works, mainly because it will break all tree-manipulation routines.
-- [x] Will `subs`, `atoms`, `free_symbols`, `has`, etc work on these?
-- [x] Why is the `ScalarField` class necessary? I do not see any use for it. __All__ the information is already present in the `Symbol` instance that you use.
