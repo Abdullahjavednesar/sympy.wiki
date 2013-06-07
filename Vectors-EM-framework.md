@@ -249,3 +249,5 @@ Also since both sc_A and sc_B have the same coordinate systems underneath, hence
 
 - [ ] The way you use Coordinate Systems and References are very confusing. It is a nice idea to abstract away the difference between rectangular, spherical, etc systems, however if this is a hardcoded abstraction why at all should the user bother to create instances of CoordSys which are only created to be used in RefFrame? Just create appropriate subclasses (`RectangularRefFrame`, `SpericalRefFrame`, etc).
 - [ ] I see no reason to specify variables on the creation of your CoordSys. This leads to the _extremely_ confusing definition of scalar fields: `sc_A = ScalarField(frame=frame_A, x+y+z); sc_B = ScalarField(frame=frame_B, x)` where the meaning of `x, y, z` is _completely_ different in the two cases.
+- [ ] Why you require `RefFrame` to be mutable?
+- [ ] On numerous occasions you use strings like `'rect'`? Why? You already have coordinate systems that are defined to be rectangular - if the whole point of `CoordSys` was to abstract away the type of coordinate system that is used, why are you then using some ad-hoc string interface?
