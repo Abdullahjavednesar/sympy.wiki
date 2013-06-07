@@ -1,3 +1,5 @@
+For the moment the page is separated in a proposal by Sachin and a proposal by Prasoon.
+
 # Sachin
 
 The inspiration for the RefFrame/ CoordSys framework has been taken from [this article](http://en.wikipedia.org/wiki/Frame_of_reference#Different_aspects_of_.22frame_of_reference.22).
