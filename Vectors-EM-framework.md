@@ -20,6 +20,8 @@ SAME for all coordinate systems defined in it. Hence, all coordinate systems def
     >>> t = Symbol('t')
     >>> frame = RefFrame('frame', dim = 3, time_var = t)
 
+**Comment** from Gilbert: I think it would be easier to have the time symbol defined under the ReferenceFrame class (not instances); e.g. ReferenceFrame.t == symbols('t').
+
 Define a rectangular coordinate system as an instance of CoordSysRect, specifying variables you define. If the coordinate variables are not defined by the user, they default to symbols of type 'CoordinateSymbol(systemname_e1)'.
 
     >>> A = Point('A')
