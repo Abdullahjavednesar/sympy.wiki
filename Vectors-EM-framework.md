@@ -26,6 +26,8 @@ The variables a_x, a_y and a_z are automatically linked with the system they are
 
 **Comment** from Gilbert: Is the introduction of Point here really necessary, vs just introducing a translation vector on coordinate system creation?
 
+[I would prefer a translation vector. I just introduced Point because Stefan used points to denote origins of the systems. However, using just translation vectors is a better option. Stefan agrees?]
+
 To get the ith basis vector(starting from 1), use systemname[i]
 
     >>> system_a[1] == Vector(system_a, [1,0,0])
@@ -61,6 +63,8 @@ CoordSysRect, CoordSysSph are classes of coordinate systems. However, for reason
 
 **Comment** from Gilbert: Does a user do anything with a coordinate system besides access its basis vectors?
 
+[CoordSys will have functions for accessing basis vectors, the coordinate variables, and orienting it with respect to some other system attached to the SAME frame]
+
 TODO: Rotate C
 
 Define the scalar fields. CoordinateSymbols of more than one coordinate systems can be used in definition of one scalar field.
@@ -69,6 +73,16 @@ Define the scalar fields. CoordinateSymbols of more than one coordinate systems 
     >>> sfield2 = ScalarField(b_x**2)
 
 **Comment** from Gilbert: Can you list all the possible operations someone would do with a scalar field? e.g. re-expression, gradient, ...?
+
+Operations on scalar fields-
+
+1. Re-expression in other systems
+
+2. Gradient
+
+3. Laplacian
+
+4. Testing equality (supposing the same scalar field has been expressed in different ways)
 
 A vector field will be an instance of (a subclass of?) Vector
 
@@ -86,6 +100,14 @@ Like the sympy.physics.mechanics module, `sfield3.express(system_a)` creates ano
 
 **Comment** from Gilbert: equality comparisons between scalar fields seem like they would be impossible to perform without their own class (i.e., just representing scalar fields as a SymPy Expr wouldn't work).
 **Comment** from Gilbert: Actually, thinking about this, if we did CoordSys.express(some_scalar_field), that would work if some_scalar_field was an Expr, as the CoordSys would know what its coordinate variables are, and those of the other coordinate systems that have been defined relative to it.
+
+[Yup, `system.express(sfield)` would work. Its that or the other way round (I prefered that way to be consistent with the current vector.express() method) The only problem remaining is the equality of fields. A user could check by -
+
+1. Find the system to which any one of the CoordinateSymbols in the expression belongs
+
+2. Express both fields in same system and then equate in the usual way
+
+We could have a function like 'equate_fields' if we are intent on avoiding a new class.]
 
 
 **Comment** from Gilbert: Right now, in sympy.physics.mechanics, ReferenceFrames allow the user to set custom names for basis vectors, and custom LaTeX strings. which should be kept. See: [http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe](http://docs.sympy.org/0.7.2/modules/physics/mechanics/advanced.html#referenceframe)
