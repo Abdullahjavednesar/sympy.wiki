@@ -250,6 +250,7 @@ Also since both sc_A and sc_B have the same coordinate systems underneath, hence
 ## TODO
 
 - [ ] The way you use Coordinate Systems and References are very confusing. It is a nice idea to abstract away the difference between rectangular, spherical, etc systems, however if this is a hardcoded abstraction why at all should the user bother to create instances of CoordSys which are only created to be used in RefFrame? Just create appropriate subclasses (`RectangularRefFrame`, `SpericalRefFrame`, etc).
+
 _Comment from Sachin_ : I think this entire discussion on frames and systems is getting confusing. At this rate, reaching a consensus seems difficult. Prasoon, could you provide a link to the source which you are using as a reference for these definitions like I have? It will make things much clearer and get us all on the same page. I am saying this because my source has very different ideas from yours, so we need to take a decision pronto.
 - [ ] I see no reason to specify the same variables on the creation of your RefFrames. This leads to the _extremely_ confusing definition of scalar fields: `sc_A = ScalarField(frame=frame_A, x+y+z); sc_B = ScalarField(frame=frame_B, x)` where the meaning of `x, y, z` is _completely_ different in the two cases.
 
