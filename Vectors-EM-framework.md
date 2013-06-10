@@ -249,16 +249,31 @@ Also since both sc_A and sc_B have the same coordinate systems underneath, hence
 
 ## TODO
 
-- [ ] The way you use Coordinate Systems and References are very confusing. It is a nice idea to abstract away the difference between rectangular, spherical, etc systems, however if this is a hardcoded abstraction why at all should the user bother to create instances of CoordSys which are only created to be used in RefFrame? Just create appropriate subclasses (`RectangularRefFrame`, `SpericalRefFrame`, etc).
+- [x] The way you use Coordinate Systems and References are very confusing. It is a nice idea to abstract away the difference between rectangular, spherical, etc systems, however if this is a hardcoded abstraction why at all should the user bother to create instances of CoordSys which are only created to be used in RefFrame? Just create appropriate subclasses (`RectangularRefFrame`, `SpericalRefFrame`, etc).
 
 _Comment from Sachin_ : I think this entire discussion on frames and systems is getting confusing. At this rate, reaching a consensus seems difficult. Prasoon, could you provide a link to the source which you are using as a reference for these definitions like I have? It will make things much clearer and get us all on the same page. I am saying this because my source has very different ideas from yours, so we need to take a decision pronto.
+
+_Comment from Prasoon_ : I didn't take the definition from a source exactly; I was just specifying the things that I think are intuitive and natural for defining a frame of reference. But let us not dwell on the definitions. And okay, I think we can proceed with subclassing the RefFrame class for each particular reference frames.
+
 - [ ] I see no reason to specify the same variables on the creation of your RefFrames. This leads to the _extremely_ confusing definition of scalar fields: `sc_A = ScalarField(frame=frame_A, x+y+z); sc_B = ScalarField(frame=frame_B, x)` where the meaning of `x, y, z` is _completely_ different in the two cases.
 
 _Comment from Sachin_ : We don't need to specify the frame/system during definition of ScalarField. The definition may contain coordinate variables from different systems. To express in one particular frame, the user may then use `sfield.express()`.
-- [ ] Why you require `RefFrame` to be mutable?
+
+_Comment from Prasoon_ : Well, I suppose this can get confusing. So we can perhaps use something like we used in mechanics before : like `R.x` for x coordinate in R.  
+
+- [x] Why you require `RefFrame` to be mutable?
 
 _Comment from Sachin_ : Considering the RefFrame needs to have parameters of its motion with respect to some other frame, it will be mutable in the sense that we can change its velocity etc. if needed.
-- [ ] On numerous occasions you use strings like `'rect'`? Why? You already have coordinate systems that are defined to be rectangular - if the whole point of `CoordSys` was to abstract away the type of coordinate system that is used, why are you then using some ad-hoc string interface?
-- [ ] You require a global reference frame. Why? The whole point of the module is to express vector calculus naturally without depending on some global reference frame in which the answers will always be simpler or in which it will always be easier to work. For instance you specify positions of reference frames not wrt each other but wrt the global frame.
+
+_Comment from Prasoon_ : It is as Sachin says.
+
+- [x] On numerous occasions you use strings like `'rect'`? Why? You already have coordinate systems that are defined to be rectangular - if the whole point of `CoordSys` was to abstract away the type of coordinate system that is used, why are you then using some ad-hoc string interface?
+
+_Comment from Prasoon_ : The only place where I have used the string is while defining points - the coordinates of which can be provided in any coordinate system. That is why we had those strings there.
+
+
+- [x] You require a global reference frame. Why? The whole point of the module is to express vector calculus naturally without depending on some global reference frame in which the answers will always be simpler or in which it will always be easier to work. For instance you specify positions of reference frames not wrt each other but wrt the global frame.
 
 _Comment from Sachin_ : I have stressed this before, we don't need a global frame. The user can define one on his own to be the 'global'. But mathematically speaking, there is no need. The only thing global, as Gilbert pointed out, must be the time variable.
+
+_Comment from Prasoon_ : Let's see what a global frame is. It is nothing special - it is just the lack of a proper defined frame. So from user's point of view, s/he doesn't need to _do_ anything more to _define_ a global frame. So, there is no global frame - it is just an abstraction.
