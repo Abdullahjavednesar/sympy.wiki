@@ -261,6 +261,8 @@ _Comment from Sachin_ : We don't need to specify the frame/system during definit
 
 _Comment from Prasoon_ : Well, I suppose this can get confusing. So we can perhaps use something like we used in mechanics before : like `R.x` for x coordinate in R.  
 
+_Comment from Sachin_ : Yup. But `sfield = R_x + R1_x` should be allowed. So no need to give the system. But ya, the variable will have information about the system it is attached to.
+
 - [x] Why you require `RefFrame` to be mutable?
 
 _Comment from Sachin_ : Considering the RefFrame needs to have parameters of its motion with respect to some other frame, it will be mutable in the sense that we can change its velocity etc. if needed.
