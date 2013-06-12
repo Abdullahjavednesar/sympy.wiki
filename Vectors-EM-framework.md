@@ -356,4 +356,15 @@ print world.dot(e_x_b, e_rho)
 #cos(alpha+omega*t-theta)
 ```
 
+And nonsense detection:
+
+```
+print world.is_vector(x_a)
+# False
+world.gradient(e_x_a)
+# TypeError
+nonsense = x_a + e_x_a # No error when executing Add
+world.<any method>(nonsense)
+# TypeError
+```
 
