@@ -311,8 +311,8 @@ Define another Carthesian system related to the first one:
 ```
 cart_B = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a, cart_A, delta, 0, 0, alpha, 0, 0, v, 0, 0, omega, 0, 0)
 #                                 \___________/  \_________________/  \____/  \_________/  \_________/ \___ ___/  \_________/
-#                                   coords          base vectors       wrt     translation  rotation  velo-  angular velocity
-#                                                                     which                            city
+#                                   coords          base vectors       wrt     translation  rotation    velo-  angular velocity
+#                                                                     which                              city
 #                                                                   coordinate
 #                                                                     system
 ```
