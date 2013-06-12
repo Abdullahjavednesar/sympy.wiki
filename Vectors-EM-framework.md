@@ -286,33 +286,74 @@ _Comment from Prasoon_ : Let's see what a global frame is. It is nothing special
 Because of the unnatural parametrization of SO(n) (the rotation group) in usual 3D mechanics the proposal below works only for 2D and 3D. If nD is necessary, the user will be expected to create his own class `BlahReferenceFrame`. I believe Gilbert will have a better solution (see the line defining cart_B).
 
 Prepare symbols for coordinates:
+
 ```
 x_a, y_a, z_a, x_b, y_b, z_b, rho, theta, phi = symbols(...)
 ```
+
 Prepare symbols for base vectors:
+
 ```
 e_x_a, e_y_a, e_z_a, e_x_b, e_y_b, e_z_b, e_rho, e_theta, e_phi = symbols(...)
 ```
+
 Prepare symbols for relative positions and speeds:
+
 ```
 delta, v, alpha, omega = symbols(...)
 ```
+
 And a symbol for time dependence:
+
 ```
 t = Symbol(...)
 ```
+
 Define a Cartesian reference frame:
+
 ```
-cart_A = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a) 
-#                                 \___________/  \_________________/
-#                                   coords          base vectors
+cart_A = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a, t) 
+#                                 \___________/  \_________________/  |
+#                                   coords          base vectors     time
 ```
+
 Define another Carthesian system related to the first one:
+
 ```
-cart_B = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a, cart_A, delta, 0, 0, alpha, 0, 0, v, 0, 0, omega, 0, 0)
-#                                 \___________/  \_________________/  \____/  \_________/  \_________/ \___ ___/  \_________/
-#                                   coords          base vectors       wrt     translation  rotation    velo-  angular velocity
-#                                                                     which                              city
-#                                                                   coordinate
-#                                                                     system
+cart_B = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a, t, cart_A, delta, 0, 0, alpha, 0, 0, v, 0, 0, omega, 0, 0)
+#                                 \___________/  \_________________/     \____/  \_________/  \_________/ \___ ___/  \_________/
+#                                   coords          base vectors          wrt     translation  rotation    velo-  angular velocity
+#                                                                        which                              city
+#                                                                      coordinate
+#                                                                        system
 ```
+
+Define a Spherical reference system with the same origin and orientation as `cart_A`:
+
+```
+sph = SphericalReferenceFrame(rho, theta, phi, e_rho, e_theta, e_phi, t, cart_A)
+```
+
+Maybe define a world:
+
+```
+world = World(sph, cart_A, cart_B)
+```
+
+Define a scalar field and take its gradient:
+
+```
+scalar = x_a+y_b+theta
+grad_scalar = world.gradient(scalar)
+print grad_scalar
+# e_x_a+e_y_b+1/r*e_theta
+```
+
+A dot product (at some point we might want to have a container `Dot`, but it does not seem necessary for the moment):
+
+```
+print world.dot(e_x_b, e_rho)
+#cos(alpha+omega*t-theta)
+```
+
+
