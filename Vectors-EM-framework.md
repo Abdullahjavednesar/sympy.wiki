@@ -279,3 +279,40 @@ _Comment from Prasoon_ : The only place where I have used the string is while de
 _Comment from Sachin_ : I have stressed this before, we don't need a global frame. The user can define one on his own to be the 'global'. But mathematically speaking, there is no need. The only thing global, as Gilbert pointed out, must be the time variable.
 
 _Comment from Prasoon_ : Let's see what a global frame is. It is nothing special - it is just the lack of a proper defined frame. So from user's point of view, s/he doesn't need to _do_ anything more to _define_ a global frame. So, there is no global frame - it is just an abstraction.
+
+
+# Another Proposal
+
+Because of the unnatural parametrization of SO(n) (the rotation group) in usual 3D mechanics the proposal below works only for 2D and 3D. If nD is necessary, the user will be expected to create his own class `BlahReferenceFrame`. I believe Gilbert will have a better solution (see the line defining cart_B).
+
+Prepare symbols for coordinates:
+```
+x_a, y_a, z_a, x_b, y_b, z_b, rho, theta, phi = symbols(...)
+```
+Prepare symbols for base vectors:
+```
+e_x_a, e_y_a, e_z_a, e_x_b, e_y_b, e_z_b, e_rho, e_theta, e_phi = symbols(...)
+```
+Prepare symbols for relative positions and speeds:
+```
+delta, v, alpha, omega = symbols(...)
+```
+And a symbol for time dependence:
+```
+t = Symbol(...)
+```
+Define a Cartesian reference frame:
+```
+cart_A = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a) 
+#                                 \___________/  \_________________/
+#                                   coords          base vectors
+```
+Define another Carthesian system related to the first one:
+```
+cart_B = CarthesianReferenceFrame(x_a, y_a, z_a, e_x_a, e_y_a, e_z_a, cart_A, delta, 0, 0, alpha, 0, 0, v, 0, 0, omega, 0, 0)
+#                                 \___________/  \_________________/  \____/  \_________/  \_________/ \___ ___/  \_________/
+#                                   coords          base vectors       wrt     translation  rotation  velo-  angular velocity
+#                                                                     which                            city
+#                                                                   coordinate
+#                                                                     system
+```
