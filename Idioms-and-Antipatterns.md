@@ -130,3 +130,104 @@ actual content.
 
 - As mentioned, they are not officially supported or tested, and so may go
 away at any time.
+
+### Creating Symbols
+
+There are several ways to create Symbols:
+
+1. `x = Symbol('x')`.
+2. `x, y, z = map(Symbol, 'xyz')`
+3. `var('x y >z')`
+4. `from sympy.abc import x, y, z`
+5. `x = S('x') # or sympify('x')`
+6. Using `isympy -a`
+7. `x, y, z = symbols('x y z')`
+
+There are also some variations on the above.  For example, 6 can also be
+spelled `symbols('x,y,z')` or `symbols('x:z')`.
+
+The recommended way to create Symbols is to use `symbols`, i.e.,
+number 6. Some of the other methods are useful when working interactively, but
+should be avoided when writing more permanent code.  Here is a discussion on
+each of the above:
+
+1. **`x = Symbol('x')`**
+
+   This way is actually the next best way, and if you are only creating a
+   single Symbol, it is fine. `Symbol` is the class of Symbol, so creating a
+   Symbol this way calls the constructor directly.  The primary disadvantage
+   of this method is that it does not generalize easily to creating multiple
+   Symbols.  The one situation where this method is required is if you wish to
+   create a Symbol with a character in the name that will be parsed by
+   `symbols`, such as a space, `,`, or `:`.
+
+2. **`x, y, z = map(Symbol, 'xyz')`**
+
+   There is no reason to do this. Just use `symbols` instead.  It is easier to
+   read, and has nice syntax for things like numbered symbols (see below).
+   Also, `map` works differently than `symbols` (if you put in space, you will
+   get the wrong thing), and it is harder to create multicharacter Symbols
+   with this method.
+
+3. **`var('x y z')`**
+
+   `var` uses the exact same syntax as `symbols`.  The difference is that
+   `var` automatically injects Symbols into the namespace.  Thus, it is
+   sufficient to type just `var('x y z')` instead of `x, y, z = var('x y
+   z')`.  There are a few reasons this should be avoided in permanent places
+   like scripts, libraries, and notebooks.  First, it is harder to read, both
+   by humans and by libraries that parse source code.  Second, it uses
+   `inspect.currentframe` to inject the symbols, which is not guaranteed to always
+   work. For example, it may not behave as expected in certain nested scopes,
+   or in alternate Python implementations from CPython.
+
+4. **`from sympy.abc import x, y, z`**
+
+   This method is convenient, and should work fine. The biggest disadvantage
+   to using `sympy.abc` is that it does not generalize to Symbol names that
+   are not single letters.  On the other hand, `symbols`, which is about as
+   much typing, does.  Also, it is easy to do `from sympy.abc import *`, which
+   will clobber several builtin uppercase names, like `I` or `Q`.
+
+5. **`x = S('x')`**
+
+   `sympify` will create Symbols, but this is just a side effect of its string
+   parsing abilities (see also the previous section).  The biggest issue here
+   is that if you mistype something (or heaven forbid you use pass user-input
+   through this), it will create that whole expression instead of the Symbol.
+
+6. **`isympy -a`**
+
+   This is the easiest way to work interactively and not have to worry about
+   defining Symbol names.  With the `-a` option, `isympy` will automatically
+   parse input for undefined names and convert them to Symbols.  This requires
+   IPython to work.  The disadvantage here is that if you later wish to move
+   something you wrote to a script, you will need to define all the Symbols.
+   Another disadvantage is that if you mistype a function name, it will create
+   a Symbol for it, instead of failing with NameError as usual. There are some
+   other subtleties with this method. See the section on `-a` in `isympy
+   --help` for more info.
+
+7. **`x, y, z = symbols('x y z')`**
+
+   This is the best way to create Symbols.  It works for single symbols (`x =
+   symbols('x')`), but generalizes easily to multiple symbols.  It has
+   convenient syntax for creating multiple Symbols at once. For example,
+   `symbols('x0:5')`, or just `symbols('x:5')` will create `x0, x1, x2, x3,
+   x4`.  `symbols('a:z')` will create a Symbol for every lowercase letter in
+   the English alphabet.  `symbols` also generalizes to other `Symbol`-like
+   classes, like `Wild` or `Dummy` (or actually, any class that takes a string
+   argument).  Just use `x, y, z = symbols('x y z', cls=Dummy)`. See the
+   docstring of `symbols` for more information on what this function can do.
+
+In summary
+
+**Do**
+
+Use `symbols` (number 7). If you are working strictly interactively, use `var`
+or `isympy -a` to avoid the hassle of creating symbols.  `Symbol('x')` and
+`from sympy.abc import x` are OK, but are not as general as `symbols`.
+
+**Don't**
+
+Never use `map(Symbols, 'xyz')` or `sympify` (2 or 5) to create Symbols.
