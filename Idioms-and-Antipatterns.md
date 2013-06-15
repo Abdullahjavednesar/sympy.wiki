@@ -157,9 +157,10 @@ each of the above:
    single Symbol, it is fine. `Symbol` is the class of Symbol, so creating a
    Symbol this way calls the constructor directly.  The primary disadvantage
    of this method is that it does not generalize easily to creating multiple
-   Symbols.  The one situation where this method is required is if you wish to
+   Symbols.  The one situation where this method is convenient is if you wish to
    create a Symbol with a character in the name that will be parsed by
-   `symbols`, such as a space, `,`, or `:`.
+   `symbols`, such as a space, `,`, or `:`. (To do this with `symbols` requires
+   escaping the special characters.)
 
 2. **`x, y, z = map(Symbol, 'xyz')`**
 
