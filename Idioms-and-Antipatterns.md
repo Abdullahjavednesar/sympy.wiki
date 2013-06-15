@@ -147,7 +147,7 @@ There are also some variations on the above.  For example, 6 can also be
 spelled `symbols('x,y,z')` or `symbols('x:z')`.
 
 The recommended way to create Symbols is to use `symbols`, i.e.,
-number 6. Some of the other methods are useful when working interactively, but
+number 7. Some of the other methods are useful when working interactively, but
 should be avoided when writing more permanent code.  Here is a discussion on
 each of the above:
 
