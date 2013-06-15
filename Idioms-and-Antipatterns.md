@@ -143,7 +143,7 @@ There are several ways to create Symbols:
 6. Using `isympy -a`
 7. `x, y, z = symbols('x y z')`
 
-There are also some variations on the above.  For example, 6 can also be
+There are also some variations on the above.  For example, 7 can also be
 spelled `symbols('x,y,z')` or `symbols('x:z')`.
 
 The recommended way to create Symbols is to use `symbols`, i.e.,
