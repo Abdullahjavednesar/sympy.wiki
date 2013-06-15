@@ -225,10 +225,10 @@ In summary
 
 **Do**
 
-Use `symbols` (number 7). If you are working strictly interactively, use `var`
+Do use `symbols` (number 7). If you are working strictly interactively, use `var`
 or `isympy -a` to avoid the hassle of creating symbols.  `Symbol('x')` and
 `from sympy.abc import x` are OK, but are not as general as `symbols`.
 
 **Don't**
 
-Never use `map(Symbols, 'xyz')` or `sympify` (2 or 5) to create Symbols.
+Don't use `map(Symbols, 'xyz')` or `sympify` (2 or 5) to create Symbols.
