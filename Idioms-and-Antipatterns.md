@@ -137,7 +137,7 @@ There are several ways to create Symbols:
 
 1. `x = Symbol('x')`.
 2. `x, y, z = map(Symbol, 'xyz')`
-3. `var('x y >z')`
+3. `var('x y z')`
 4. `from sympy.abc import x, y, z`
 5. `x = S('x') # or sympify('x')`
 6. Using `isympy -a`
