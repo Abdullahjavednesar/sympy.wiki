@@ -374,7 +374,7 @@ None
 
 # Printing
 
-SymPy comes pre-packed with several ways of printing expressions. The most basic way to print an expression is simply though the use of `str(expression)` or `repr(expression)`. 
+SymPy comes pre-packed with several ways of printing expressions. The most basic way to print an expression is simply through the use of `str(expression)` or `repr(expression)`. 
 
 Also a printing module available, `sympy.printing`. Level 2 printing is made possible through the pretty printing component of the printing module. Other printing methods available trough this module are:
 
