@@ -1,3 +1,5 @@
+Note: See this google doc for updated changes to the API. [Link](https://docs.google.com/document/d/1TOt22yGBbauYxkjLI_kkxttxeJlokoXHR9DtWqpLgPI/edit?usp=sharing). This is just bare bones API to get started with coding - more will be added as we code. Please comment on the ML if you want any changes. Currently Sachin and Prasoon have edit access.
+
 For the moment the page is separated in a proposal by Sachin and a proposal by Prasoon.
 
 # Sachin
