@@ -175,9 +175,9 @@ A CAS must provide methods to transform symbolic objects to the new ones by subs
 subexpressions (or patterns of subexpressions) with new expressions. There are two common
 cases that must be supported: a single substituton and a subsequent substitution (note that
 substitution operation is non-commutative). Here follows a proposed interface:
-* <tt><expr>.subs(<pattern or subexpression>, <expr>, wildcards=[]) -> <new expression></tt>
-* <tt><expr>.subs([(<pat1>, <expr1>), (<pat2>, <expr2>), ...], wildcards=[]) -> <new expression></tt>
-The last form supports the idiom <tt><expr>.subs(<pattern-expr dict>.items())</tt>. The <tt>wildcards</tt>
+* <tt>&lt;expr&gt;.subs(&lt;pattern or subexpression&gt;, &lt;expr&gt;, wildcards=[]) &rarr; &lt;new expression&gt;</tt>
+* <tt>&lt;expr&gt;.subs(&#91(&lt;pat1&gt;, &lt;expr1&gt;), (&lt;pat2&gt;, &lt;expr2&gt;), ...&#93, wildcards=[]) &rarr; &lt;new expression&gt;</tt>
+The last form supports the idiom <tt>&lt;expr&gt;.subs(&lt;pattern-expr dict&gt;.items())</tt>. The <tt>wildcards</tt>
 should contain wildcard arguments to the <tt>match</tt> method (see above).
 
 [[Category:Documentation]]
