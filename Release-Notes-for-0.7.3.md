@@ -18,6 +18,11 @@ nonelementary.  To determine if a function is nonelementary, integrate using
 `NonElementaryIntegral`, then it is not elementary (otherwise, that part of
 the algorithm has just not been implemented yet).
 
+### ODE
+
+- Built basic infrastructure of the PDE module (#1970)
+
+
 ## Backwards compatibility breaks and deprecations
 
 - This is the last version of SymPy to support Python 2.5.
@@ -41,8 +46,15 @@ the algorithm has just not been implemented yet).
   since SymPy 0.7.0.  See
   [issue 3377](https://code.google.com/p/sympy/issues/detail?id=3377).
 
-## Other changes
+## Minor changes
 
+- Added enhancements and improved the methods of solving exact differential equation (#1955) and (#1823)
+- Support for differential equations with linear coefficients and those that can be reduced to separable and linear form (#1940, #1864,  #1883)
+- Support for first order linear general PDE's with constant coefficients (#2109)
+- Added is_algebraic_expr() method (#2176)
 - Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#97](https://github.com/sympy/sympy/pull/1497))
+
+Major changes:
+
 
 ## Authors
