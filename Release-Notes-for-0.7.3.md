@@ -54,7 +54,10 @@ the algorithm has just not been implemented yet).
 - Added is_algebraic_expr() method (#2176)
 - Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#97](https://github.com/sympy/sympy/pull/1497))
 
-Major changes:
+- Addition of SOPform and POSform functions to sympy.logic to generate boolean expressions from truth tables.
+- Addition of simplify_logic function and enabling simplify() to reduce logic expressions to their simplest forms.
+- Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
+- Addition of disjunctive normal form methods - to_dnf, is_dnf
 
 
 ## Authors
