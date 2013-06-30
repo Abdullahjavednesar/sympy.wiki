@@ -53,11 +53,27 @@ the algorithm has just not been implemented yet).
 - Support for first order linear general PDE's with constant coefficients (#2109)
 - Added is_algebraic_expr() method (#2176)
 - Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#97](https://github.com/sympy/sympy/pull/1497))
-
 - Addition of SOPform and POSform functions to sympy.logic to generate boolean expressions from truth tables.
 - Addition of simplify_logic function and enabling simplify() to reduce logic expressions to their simplest forms.
 - Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
 - Addition of disjunctive normal form methods - to_dnf, is_dnf
-
+- Various new error and inverse error functions (cowork)
+- Use in heurisch for more symmetric and nicer results
+- Gruntz for expintegrals and all new erf*
+- Li, li logarithmic integrals
+- Integration of li/Li by heurisch
+- elliptic integrals, complete and incomplete
+- Integration of complete ones by meijerg
+- normalizes Jacobi polynomials
+- Quadrature rules for orthogonal polynomials in arbitrary precision
+  (hermite, laguerre, legendre, gen_legendre, jacobi)
+- summation of harmonic numbers
+- Many improvements of the polygamma functions
+- evaluation at special arguments
+- Connections to harmonic numbers
+- structured full partial fraction decomposition (mainly interesting for developers)
+- besselsimp improvements
+- Karr summation convention
+- New spherical harmonics
 
 ## Authors
