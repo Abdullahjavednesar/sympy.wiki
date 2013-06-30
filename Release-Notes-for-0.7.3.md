@@ -4,7 +4,7 @@ These are the release notes for SymPy 0.7.3, which hasn't been released yet.
 
 ## Major changes
 
-## Integration
+### Integration
 
 This release includes Risch integration algorithm from
 [Aaron Meurer's 2010 Google Summer of Code project](https://github.com/sympy/sympy/wiki/GSoC-2010-Risch-Integration-Report).
@@ -17,6 +17,29 @@ nonelementary.  To determine if a function is nonelementary, integrate using
 `risch=True`.  If the resulting `Integral` class is an instance of
 `NonElementaryIntegral`, then it is not elementary (otherwise, that part of
 the algorithm has just not been implemented yet).
+
+## Backwards compatibility breaks and deprecations
+
+- This is the last version of SymPy to support Python 2.5.
+
+- The IPython extension, i.e., `%load_ext sympy.interactive.ipythonprinting`
+  is deprecated.  Use `from sympy import init_printing; init_printing()`
+  instead. See
+  [issue 3914](https://code.google.com/p/sympy/issues/detail?id=3914).
+
+- The `viewer='file'` option to `preview` without a file name is
+  deprecated. Use `filename='name'`. <!-- TODO: Needs to be fixed, and needs
+  an issue -->
+
+- The deprecated syntax `Symbol('x', dummy=True)`, which has been deprecated
+  since 0.7.0, was removed. Use `Dummy('x')` or `symbols('x', cls=Dummy)`
+  instead. See [issue 3378](https://code.google.com/p/sympy/issues/detail?id=3378).
+
+- The `Expr` methods `as_coeff_terms` and `as_coeff_factors` have been
+  deprecated in favor of `as_coeff_mul` and `as_coeff_add`, respectively (see
+  also `as_coeff_Mul` and `as_coeff_Add`).  The methods have been deprecated
+  since SymPy 0.7.0.  See
+  [issue 3377](https://code.google.com/p/sympy/issues/detail?id=3377).
 
 ## Other changes
 
