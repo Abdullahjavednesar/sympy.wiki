@@ -43,4 +43,6 @@ the algorithm has just not been implemented yet).
 
 ## Other changes
 
+- Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#97](https://github.com/sympy/sympy/pull/1497))
+
 ## Authors
