@@ -2,6 +2,13 @@
 
 These are the release notes for SymPy 0.7.3, which hasn't been released yet.
 
+TODO:
+
+- Get all changes, especially major changes and backwards compatibility breaks and deprecations. 
+- Write blurbs for important stuff
+- Linkify all the issue and PR references.
+- Add list of authors to the bottom. 
+
 ## Major changes
 
 ### Integration
