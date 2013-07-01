@@ -4,10 +4,10 @@ These are the release notes for SymPy 0.7.3, which hasn't been released yet.
 
 TODO:
 
-- Get all changes, especially major changes and backwards compatibility breaks and deprecations. 
+- Get all changes, especially major changes and backwards compatibility breaks and deprecations.
 - Write blurbs for important stuff
 - Linkify all the issue and PR references.
-- Add list of authors to the bottom. 
+- Add list of authors to the bottom.
 
 ## Major changes
 
@@ -40,8 +40,8 @@ the algorithm has just not been implemented yet).
   [issue 3914](https://code.google.com/p/sympy/issues/detail?id=3914).
 
 - The `viewer='file'` option to `preview` without a file name is
-  deprecated. Use `filename='name'`. <!-- TODO: Needs to be fixed, and needs
-  an issue -->
+  deprecated. Use `filename='name'`. See
+  [issue 3919](https://code.google.com/p/sympy/issues/detail?id=3919).
 
 - The deprecated syntax `Symbol('x', dummy=True)`, which has been deprecated
   since 0.7.0, was removed. Use `Dummy('x')` or `symbols('x', cls=Dummy)`
