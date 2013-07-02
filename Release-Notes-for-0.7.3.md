@@ -27,7 +27,7 @@ the algorithm has just not been implemented yet).
 
 ### ODE
 
-- Built basic infrastructure of the PDE module (#1970)
+- Built basic infrastructure of the PDE module (PR [#1970](https://github.com/sympy/sympy/pull/1970))
 
 
 ## Backwards compatibility breaks and deprecations
@@ -55,20 +55,20 @@ the algorithm has just not been implemented yet).
 
 ## Minor changes
 
-- Added enhancements and improved the methods of solving exact differential equation (#1955) and (#1823)
-- Support for differential equations with linear coefficients and those that can be reduced to separable and linear form (#1940, #1864,  #1883)
-- Support for first order linear general PDE's with constant coefficients (#2109)
-- Added is_algebraic_expr() method (#2176)
-- Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#97](https://github.com/sympy/sympy/pull/1497))
+- Added enhancements and improved the methods of solving exact differential equation ((PR [#1955](https://github.com/sympy/sympy/pull/1955))) and ((PR [#1823](https://github.com/sympy/sympy/pull/1823)))
+- Support for differential equations with linear coefficients and those that can be reduced to separable and linear form ((PR [#1940](https://github.com/sympy/sympy/pull/1940)), (PR [#1864](https://github.com/sympy/sympy/pull/1864)),  (PR [#1883](https://github.com/sympy/sympy/pull/1883)))
+- Support for first order linear general PDE's with constant coefficients ((PR [#2109](https://github.com/sympy/sympy/pull/2109)))
+- Added is_algebraic_expr() method (PR [#2176](https://github.com/sympy/sympy/pull/2176))
+- Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#1497](https://github.com/sympy/sympy/pull/1497))
 - Addition of SOPform and POSform functions to sympy.logic to generate boolean expressions from truth tables.
 - Addition of simplify_logic function and enabling simplify() to reduce logic expressions to their simplest forms.
 - Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
 - Addition of disjunctive normal form methods - to_dnf, is_dnf
-- Various new error and inverse error functions (cowork)
+- Various new error and inverse error functions (cowork) (PR [#1703](https://github.com/sympy/sympy/pull/1703))
 - Use in heurisch for more symmetric and nicer results
 - Gruntz for expintegrals and all new erf*
-- Li, li logarithmic integrals
-- Integration of li/Li by heurisch
+- Li, li logarithmic integrals (PR [#1708](https://github.com/sympy/sympy/pull/1708))
+- Integration of li/Li by heurisch (PR [#1712](https://github.com/sympy/sympy/pull/1712))
 - elliptic integrals, complete and incomplete
 - Integration of complete ones by meijerg
 - normalizes Jacobi polynomials
