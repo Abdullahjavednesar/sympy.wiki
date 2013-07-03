@@ -21,11 +21,47 @@ Accepted Students
      - David Joyner
      - [[GSOC 2013 Application Mary Clark: Lie Algebras]]
      - http://meclark256.wordpress.com/
-     - 
+     -
    * - Diophantine Equations Module
      - Thilina Rathnayake
      - `thilinarmtb <https://github.com/thilinarmtb>`_
      - Ondřej Čertík
      - `GSoC 2013 Application Thilina Rathnayake: Diophantine Equations Module <https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module-%5BDraft%5D>`_
      - http://theperceptiveway.wordpress.com/
-     - 
+     -
+   * - Faster Algorithms for Polynomials over Algebraic Number Fields
+     - Katja Sophie Hotz
+     - `katjasophie <https://github.com/katjasophie>`_
+     - Mateusz Paprocki
+     - [[GSoC 2013 Application Katja Sophie Hotz: Faster Algorithms for Polynomials over Algebraic Number Fields]]
+     - http://sophiessympyblog.wordpress.com/
+     -
+   * - Addition of electromagnetism features to sympy.physics
+     - Sachin Joglekar
+     - `srjoglekar246 <https://github.com/srjoglekar246>`_
+     - Stefan Krastanov and Gilbert Gede
+     - [[GSOC 2013 Application: Sachin Joglekar: Electromagnetism module]]
+     - http://codesachin.blogspot.in/
+     -
+   * - Improved ODE Solver in SymPy
+     - Manoj Kumar
+     - `Manoj-Kumar-S <https://github.com/Manoj-Kumar-S>`_
+     - Sean Vig
+     - [[GSoC 2013 Application: Manoj Kumar : Improved ODE Solver]]
+     - http://manojbits.wordpress.com/
+     -
+   * - Risch algorithm for symbolic integration
+     - Chetna Gupta
+     - `cheatiiit <https://github.com/cheatiiit>`_
+     - Aaron Meurer
+     - [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic
+       integration]]
+     - http://geekiology.wordpress.com/
+     -
+   * - Vector calculus module
+     - Prasoon Shukla
+     - `prasoon2211 <https://github.com/prasoon2211>`_
+     - Stefan Krastanov and Gilbert Gede
+     - [[GSoC 2013 Application Prasoon Shukla: Vector Calculus Module]]
+     - http://musingsofafriend.wordpress.com/
+     -
