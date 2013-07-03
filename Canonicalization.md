@@ -121,6 +121,8 @@ See: https://groups.google.com/d/topic/sympy/fCQEdSQybTM/discussion
 
 See: https://groups.google.com/d/msg/sympy/rKnqkU_iK44/lzMBjSfN6EcJ
 
+See: https://groups.google.com/d/topic/sympy/kdhLn36ZpRE/discussion
+
 Double dispatch rules used *only* for operator precedence, not for simplification.
 That means that `x+x+y*z` is evaluated to `Add(x,Add(x,Mul(y,z)))`. No associativity
 or commutativity or anything. After the AST is created a default canonicalizer is called
