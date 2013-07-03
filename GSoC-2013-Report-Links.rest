@@ -54,8 +54,7 @@ Accepted Students
      - Chetna Gupta
      - `cheatiiit <https://github.com/cheatiiit>`_
      - Aaron Meurer
-     - [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic
-       integration]]
+     - [[GSOC 2013 Application Chetna Gupta: Risch algorithm for symbolic integration]]
      - http://geekiology.wordpress.com/
      -
    * - Vector calculus module
