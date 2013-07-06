@@ -1,12 +1,8 @@
-
 <!-- wikitest (pretty_print) -->
 
-*Pretty Printing
+### Introduction
 
-**Introduction
-
-
-SymPy is able to display nice-looking formulas on a pure terminal using ascii-art. Even more -- when unicode is available, it uses special better-looking symbols for drawing.
+SymPy is able to display nice-looking formulas on a pure terminal using ascii-art. In addition, When Unicode is available, it uses special better-looking symbols for drawing.
 
 To try it, run `isympy` in a unicode-capable terminal such as *uxterm* or *gnome-terminal*.
 
@@ -25,7 +21,7 @@ These commands were executed:
 ```
 
 
-*Example
+### Examples
 
 
     >>> from sympy import *
@@ -80,23 +76,13 @@ These commands were executed:
     ⎣ 1   f(x)⎦
 
 
-*This is what it looks like
+### In different terminal emulators
 
-in *uxterm*:
+*gnome-terminal*:
 
-[[Image:uterm-isympy-unicode.png]]
+TBD
 
-and *gnome-terminal*:
+*KDE Konsole*
 
-[[Image:gnome-terminal-unicode.png]]
+![KDE Konsole Unicode printing](http://amitksaha.files.wordpress.com/2013/07/pprint_konsole.png)
 
-and *gnome-terminal* in Debian testing:
-
-[[Image:isympy-pprint-gnome-terminal.png]]
-
-and here is one more axample:
-
-[[Image:isympy-pprint-integrals.png]]
-
-[[Category:Display]]
-[[Category:Documentation]]
