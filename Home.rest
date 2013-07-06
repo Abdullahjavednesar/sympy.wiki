@@ -10,7 +10,7 @@ that's it (no email confirmation, or other annoying things). Feel free to
 play/test something in the [[Sandbox]].
 
 Note, there are a *bunch* of pages in this wiki that are not linked to from
-here.  Go to [[_pages]] to see them all.
+here.  See them all `here <https://github.com/sympy/sympy/wiki/_pages>`__.
 
 Links
 =====
@@ -150,7 +150,7 @@ Moving from google wiki
 =======================
 
 There are many pages copied here from the old Google code wiki. These should be
-updated and reformatted for github. They can be found by going to [[_pages]]
+updated and reformatted for github. They can be found by going `here <https://github.com/sympy/sympy/wiki/_pages>`__.
 and looking for the pages starting with "old wiki". When these are updated, the
 header should be changed and the file moved to remove the "old wiki"
 designation.
