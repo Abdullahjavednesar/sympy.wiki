@@ -1,12 +1,8 @@
-
 <!-- wikitest (pretty_print) -->
 
-*Pretty Printing
+# Pretty Printing
 
-**Introduction
-
-
-SymPy is able to display nice-looking formulas on a pure terminal using ascii-art. Even more -- when unicode is available, it uses special better-looking symbols for drawing.
+SymPy is able to display nice-looking formulas on a pure terminal using ascii-art. In addition, When Unicode is available, it uses special better-looking symbols for drawing.
 
 To try it, run `isympy` in a unicode-capable terminal such as *uxterm* or *gnome-terminal*.
 
@@ -80,7 +76,7 @@ These commands were executed:
     ⎣ 1   f(x)⎦
 
 
-*This is what it looks like
+**In different terminal emulators**
 
 in *uxterm*:
 
