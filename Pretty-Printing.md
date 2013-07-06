@@ -88,5 +88,3 @@ TBD
 
 ![KDE Konsole Unicode printing](http://amitksaha.files.wordpress.com/2013/07/pprint_konsole.png)
 
-[[Category:Display]]
-[[Category:Documentation]]
