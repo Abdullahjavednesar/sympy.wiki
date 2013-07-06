@@ -78,21 +78,13 @@ These commands were executed:
 
 **In different terminal emulators**
 
-in *uxterm*:
+*gnome-terminal*:
 
-[[Image:uterm-isympy-unicode.png]]
+TBD
 
-and *gnome-terminal*:
+*KDE Konsole*
 
-[[Image:gnome-terminal-unicode.png]]
-
-and *gnome-terminal* in Debian testing:
-
-[[Image:isympy-pprint-gnome-terminal.png]]
-
-and here is one more axample:
-
-[[Image:isympy-pprint-integrals.png]]
+![KDE Konsole Unicode printing](http://amitksaha.files.wordpress.com/2013/07/pprint_konsole.png)
 
 [[Category:Display]]
 [[Category:Documentation]]
