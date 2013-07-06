@@ -1,7 +1,5 @@
 <!-- wikitest (pretty_print) -->
 
-# Pretty Printing
-
 ### Introduction
 
 SymPy is able to display nice-looking formulas on a pure terminal using ascii-art. In addition, When Unicode is available, it uses special better-looking symbols for drawing.
