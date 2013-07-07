@@ -119,11 +119,11 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - besselsimp improvements
 - Karr summation convention
 - New spherical harmonics
-- improved minimal_polynomial using composition of algebraic numbers (PR #2038)
-- faster integer polynomial factorization (PR #2148)
-- Euler-Descartes method for quartic equations (PR #1947)
-- algebraic operations on tensors (PR #1700)
-- tensor canonicalization (PR #1644)
+- improved minimal_polynomial using composition of algebraic numbers (PR [#2038](https://github.com/sympy/sympy/pull/2038))
+- faster integer polynomial factorization (PR [#2148](https://github.com/sympy/sympy/pull/2148))
+- Euler-Descartes method for quartic equations (PR [#1947](https://github.com/sympy/sympy/pull/1947))
+- algebraic operations on tensors (PR [#1700](https://github.com/sympy/sympy/pull/1700))
+- tensor canonicalization (PR [#1644](https://github.com/sympy/sympy/pull/1644))
 - Handle the simplification of summations and products over a KroneckerDelta.
 - Implemented LaTeX printing of DiracDelta, Heaviside, KroneckerDelta and LeviCivita, also many Matrix expressions.
 - Improved LaTeX printing of fractions, Mul in general.
