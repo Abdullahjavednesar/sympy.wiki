@@ -89,7 +89,7 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - Li, li logarithmic integrals (PR [#1708](https://github.com/sympy/sympy/pull/1708))
 - Integration of li/Li by heurisch (PR [#1712](https://github.com/sympy/sympy/pull/1712))
 - elliptic integrals, complete and incomplete
-- Integration of complete ones by meijerg
+- Integration of complete elliptic integrals by meijerg
 - Integration of Piecewise with symbolic conditions.
 - Fixed many wrong results of DiracDelta integrals.
 
