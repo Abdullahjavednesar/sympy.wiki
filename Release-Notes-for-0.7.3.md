@@ -27,7 +27,7 @@ the algorithm has just not been implemented yet).
 
 Here is an example integral that could not be computed before:
 
-```py
+```
 >>> f = x*(x + 1)*(2*x*(x - (2*x**3 + 2*x**2 + x + 1)*log(x + 1))*exp(3*x**2) + (x**2*exp(2*x**2) - log(x + 1)**2)**2)/((x + 1)*log(x + 1)**2 - (x**3 + x**2)*exp(2*x**2))**2
 >>> integrate(f, x)
                                              ⎛ ⎛ 2⎞             ⎞      ⎛ ⎛ 2⎞             ⎞
