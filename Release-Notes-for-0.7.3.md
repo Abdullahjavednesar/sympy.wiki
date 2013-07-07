@@ -82,5 +82,10 @@ the algorithm has just not been implemented yet).
 - besselsimp improvements
 - Karr summation convention
 - New spherical harmonics
+- improved minimal_polynomial using composition of algebraic numbers (PR #2038)
+- faster integer polynomial factorization (PR #2148)
+- Euler-Descartes method for quartic equations (PR #1947)
+- algebraic operations on tensors (PR #1700)
+- tensor canonicalization (PR #1644)
 
 ## Authors
