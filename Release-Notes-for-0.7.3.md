@@ -27,17 +27,10 @@ the algorithm has just not been implemented yet).
 
 Here is an example integral that could not be computed before:
 
-```
+```py
 >>> f = x*(x + 1)*(2*x*(x - (2*x**3 + 2*x**2 + x + 1)*log(x + 1))*exp(3*x**2) + (x**2*exp(2*x**2) - log(x + 1)**2)**2)/((x + 1)*log(x + 1)**2 - (x**3 + x**2)*exp(2*x**2))**2
 >>> integrate(f, x)
-                                             ⎛ ⎛ 2⎞             ⎞      ⎛ ⎛ 2⎞             ⎞
-         ⎛ 2⎞                                ⎜ ⎝x ⎠   log(x + 1)⎟      ⎜ ⎝x ⎠   log(x + 1)⎟
-         ⎝x ⎠                             log⎜ℯ     - ──────────⎟   log⎜ℯ     + ──────────⎟
-      x⋅ℯ    ⋅log(x + 1)                     ⎝            x     ⎠      ⎝            x     ⎠
-x + ────────────────────── - log(x + 1) - ─────────────────────── + ───────────────────────
-           2                                         2                         2
-     2  2⋅x       2
-    x ⋅ℯ     - log (x + 1)
+x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log(exp(x**2) - log(x + 1)/x)/2 + log(exp(x**2) + log(x + 1)/x)/2
 ```
 
 ### ODE
