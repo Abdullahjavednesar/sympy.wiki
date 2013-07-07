@@ -9,6 +9,20 @@ TODO:
 - Linkify all the issue and PR references.
 - Add list of authors to the bottom.
 
+## Files
+
+sympy-0.7.3.tar.gz ... Python 2 sources (works in >= 2.5)
+
+sympy-0.7.3-py3.2.tar.gz ... Python 3 sources (works in >= 3.2)
+
+sympy-0.7.3-py3.3.tar.gz ... The same file as sympy-0.7.3-py3.2.tar.gz, the reason we have separate filenames is a workaround for a behavior of pip ([pip#701](https://github.com/pypa/pip/issues/701)), so that it installs Python 3 sources instead of Python 2
+
+sympy-0.7.3.win32.exe ... Python 2 windows installer
+
+sympy-docs-html-0.7.3.zip ... Sphinx documentation for the Python 2 version
+
+sympy-docs-pdf-0.7.3.pdf ... pdf of the Sphinx documentation for Python 2 version
+
 ## Major changes
 
 ### Integration
