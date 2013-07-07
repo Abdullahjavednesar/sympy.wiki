@@ -82,7 +82,10 @@ the algorithm has just not been implemented yet).
 
 ### Integration
 
-- Integration requires explicit assumptions on the integrand, e.g. the integral of `x**y` with respect to `x` does not assume `y != -1` anymore.
+- `integrate` will split out integrals into Piecewise expressions when
+  conditions must hold for the answer to be true. For example,
+  `integrate(x**n, x)` now gives `Piecewise((log(x), Eq(n, -1), (x**(n +
+  1)/(n + 1), True))` (previously it just gave `x**(n + 1)/(n + 1)`)
 - Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#1497](https://github.com/sympy/sympy/pull/1497))
 - Various new error and inverse error functions (PR [#1703](https://github.com/sympy/sympy/pull/1703))
 - Use in heurisch for more symmetric and nicer results
