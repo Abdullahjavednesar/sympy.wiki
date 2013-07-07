@@ -67,24 +67,48 @@ the algorithm has just not been implemented yet).
   since SymPy 0.7.0.  See
   [issue 3377](https://code.google.com/p/sympy/issues/detail?id=3377).
 
+- The spherical harmonics have been completely rewritten. See PR [#1510](https://github.com/sympy/sympy/pull/1510).
+
 ## Minor changes
+
+### Solvers
 
 - Added enhancements and improved the methods of solving exact differential equation ((PR [#1955](https://github.com/sympy/sympy/pull/1955))) and ((PR [#1823](https://github.com/sympy/sympy/pull/1823)))
 - Support for differential equations with linear coefficients and those that can be reduced to separable and linear form ((PR [#1940](https://github.com/sympy/sympy/pull/1940)), (PR [#1864](https://github.com/sympy/sympy/pull/1864)),  (PR [#1883](https://github.com/sympy/sympy/pull/1883)))
 - Support for first order linear general PDE's with constant coefficients ((PR [#2109](https://github.com/sympy/sympy/pull/2109)))
-- Added is_algebraic_expr() method (PR [#2176](https://github.com/sympy/sympy/pull/2176))
+- Return all found independent solutions for underdetermined systems.
+- Handle recursive problems for which `y(0) = 0`.
+- Handle matrix equations.
+
+### Integration
+
+- Integration requires explicit assumptions on the integrand, e.g. the integral of `x**y` with respect to `x` does not assume `y != -1` anymore.
 - Calculate Gauss-Legendre and Gauss-Laguerre points and weights (PR [#1497](https://github.com/sympy/sympy/pull/1497))
-- Addition of SOPform and POSform functions to sympy.logic to generate boolean expressions from truth tables.
-- Addition of simplify_logic function and enabling simplify() to reduce logic expressions to their simplest forms.
-- Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
-- Addition of disjunctive normal form methods - to_dnf, is_dnf
-- Various new error and inverse error functions (cowork) (PR [#1703](https://github.com/sympy/sympy/pull/1703))
+- Various new error and inverse error functions (PR [#1703](https://github.com/sympy/sympy/pull/1703))
 - Use in heurisch for more symmetric and nicer results
 - Gruntz for expintegrals and all new erf*
 - Li, li logarithmic integrals (PR [#1708](https://github.com/sympy/sympy/pull/1708))
 - Integration of li/Li by heurisch (PR [#1712](https://github.com/sympy/sympy/pull/1712))
 - elliptic integrals, complete and incomplete
 - Integration of complete ones by meijerg
+- Integration of Piecewise with symbolic conditions.
+- Fixed many wrong results of DiracDelta integrals.
+
+### Logic
+
+- Addition of SOPform and POSform functions to sympy.logic to generate boolean expressions from truth tables.
+- Addition of simplify_logic function and enabling simplify() to reduce logic expressions to their simplest forms.
+- Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
+- Addition of disjunctive normal form methods - to_dnf, is_dnf
+
+### Others
+
+- Added is_algebraic_expr() method (PR [#2176](https://github.com/sympy/sympy/pull/2176))
+- Many improvements to the handling of noncommutative symbols:
+  - Better support in simplification functions, e.g. factor, trigsimp
+  - Better integration with Order()
+  - Better pattern matching
+- Improved pattern matching including matching the identity.
 - normalizes Jacobi polynomials
 - Quadrature rules for orthogonal polynomials in arbitrary precision
   (hermite, laguerre, legendre, gen_legendre, jacobi)
@@ -101,5 +125,9 @@ the algorithm has just not been implemented yet).
 - Euler-Descartes method for quartic equations (PR #1947)
 - algebraic operations on tensors (PR #1700)
 - tensor canonicalization (PR #1644)
+- Handle the simplification of summations and products over a KroneckerDelta.
+- Implemented LaTeX printing of DiracDelta, Heaviside, KroneckerDelta and LeviCivita, also many Matrix expressions.
+- Improved LaTeX printing of fractions, Mul in general.
+- IPython integration and printing issues have been ironed out.
 
 ## Authors
