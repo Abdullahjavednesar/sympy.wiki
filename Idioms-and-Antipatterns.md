@@ -223,12 +223,12 @@ each of the above:
 
 In summary
 
+**Don't**
+
+Don't use `map(Symbols, 'xyz')` or `sympify` (2 or 5) to create Symbols.
+
 **Do**
 
 Do use `symbols` (number 7). If you are working strictly interactively, use `var`
 or `isympy -a` to avoid the hassle of creating symbols.  `Symbol('x')` and
 `from sympy.abc import x` are OK, but are not as general as `symbols`.
-
-**Don't**
-
-Don't use `map(Symbols, 'xyz')` or `sympify` (2 or 5) to create Symbols.
