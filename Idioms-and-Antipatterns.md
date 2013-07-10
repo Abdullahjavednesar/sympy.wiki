@@ -120,6 +120,31 @@ In the first example, `sine`, a typo for `sin` is parsed into
 second case, we immediately get an error from the undefined name `sine`, and
 fixing our typo, we see that `expand_trig` can indeed do what we want.
 
+- See also the section on `S('x')` in the "Creating Symbols" section
+  below. Symbol names can contain any character, including things that aren't
+  valid Python. But using strings as input will pass the string to `sympify`,
+  even the argument to the function requires a Symbol. For example,
+
+```py
+>>> x = Symbol('2x')
+>>> solve(x - 1, x)
+[1]
+>>> solve(x - 1, '2x')
+Traceback (most recent call last):
+  File "<ipython-input-12-71e92ee34319>", line 1, in <module>
+    solve(Symbol('2d') - 1, '2d ')
+  File "/Users/aaronmeurer/Documents/Python/sympy/sympy/sympy/solvers/solvers.py", line 672, in solve
+    f, symbols = (_sympified_list(w) for w in [f, symbols])
+  File "/Users/aaronmeurer/Documents/Python/sympy/sympy/sympy/solvers/solvers.py", line 672, in <genexpr>
+    f, symbols = (_sympified_list(w) for w in [f, symbols])
+  File "/Users/aaronmeurer/Documents/Python/sympy/sympy/sympy/solvers/solvers.py", line 663, in _sympified_list
+    return map(sympify, w if iterable(w) else [w])
+  File "/Users/aaronmeurer/Documents/Python/sympy/sympy/sympy/core/sympify.py", line 297, in sympify
+    raise SympifyError('could not parse %r' % a, exc)
+SympifyError: Sympify of expression 'could not parse u'2d'' failed, because of exception being raised:
+SyntaxError: invalid syntax (<string>, line 1)
+```
+
 - If you use strings, syntax errors won't be caught until the line is run. If
 you build up the expressions, syntax errors will be caught when Python
 compiles the script before any of it runs.
