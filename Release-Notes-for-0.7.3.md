@@ -130,3 +130,97 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - IPython integration and printing issues have been ironed out.
 
 ## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 85 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 56 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+Acebulf*
+Akshit Agarwal*
+Ankit Agrawal*
+Tom Bachmann
+Madeleine Ball*
+Raoul Bourquin
+Christian Bühler
+CJ Carey*
+Ondřej Čertík
+Mary Clark*
+Chris Conley*
+Renato Coutinho
+Björn Dahlgren*
+Christopher Dembia*
+Guru Devanla
+Rishabh Dixit*
+Alexander Eberspächer*
+Pavel Fedotov
+Benjamin Fishbein*
+Sean Ge*
+Gilbert Gede
+Brian E. Granger
+Angus Griffith*
+Chetna Gupta*
+Ananya H*
+Randy Heydon*
+Alexander Hirzel*
+Thomas Hisch*
+hm*
+Matthew Hoff*
+Case Van Horsen*
+Katja Sophie Hotz*
+Max Hutchinson*
+Sachin Irukula
+Sergiu Ivanov
+Amit Jamadagni*
+Saurabh Jha
+Sachin Joglekar*
+Varun Joshi*
+Robert Kern
+Sergey B Kirpichev*
+Stefan Krastanov
+Manoj Kumar*
+Patrick Lacasse*
+Ronan Lamy
+Colleen Lee*
+Oliver Lee*
+David Li
+Stephen Loo*
+Huijun Mai*
+Aaron Meurer
+Angadh Nanjangud
+Eric Nelson*
+Sherjil Ozair
+Mateusz Paprocki
+Tarang Patel*
+Khagesh Patel*
+Mario Pernici
+Luke Peterson
+Tyler Pirtle*
+Vasily Povalyaev*
+Seshagiri Prabhu*
+Pradyumna*
+Roland Puntaier*
+Bharath M R
+Shravas K Rao*
+Thilina Rathnayake*
+Timothy Reluga*
+Julien Rioux
+Matthew Rocklin
+Christophe Saint-Jean*
+Prasoon Shukla*
+Chris Smith
+Cristóvão Sousa
+Brian Stephanik*
+Marek Šuppa*
+Tim Swast*
+Grzegorz Świrski
+Matthew Tadd*
+Niklas Thörne*
+Ramana Venkata*
+Sean Vig
+Demian Wassermann*
+Erik Welch*
+Stefen Yin*
