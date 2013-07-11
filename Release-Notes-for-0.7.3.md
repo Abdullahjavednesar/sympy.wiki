@@ -41,6 +41,10 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - Built basic infrastructure of the PDE module (PR [#1970](https://github.com/sympy/sympy/pull/1970))
 
 
+### Theano Interaction
+
+SymPy expressions can now be translated into [Theano](http://deeplearning.net/software/theano/) expressions for numeric evaluation.  This includes most standard scalar operations (e.g. `sin`, `exp`, `gamma`, but not `beta` or `MeijerG`) and matrices.  This system generally outperforms `lambdify` and `autowrap` but does require Theano to be installed.
+
 ## Backwards compatibility breaks and deprecations
 
 - This is the last version of SymPy to support Python 2.5.
