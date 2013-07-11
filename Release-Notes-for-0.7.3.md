@@ -55,6 +55,11 @@ Matrix expressions now support inference using the new assumptions system.  New 
 
 New operators include `Adjoint`, `HadamardProduct`, `Determinant`, `MatrixSlice`, `DFT`.  Also, preliminary support exists for factorizations like `SVD` and `LU`.
 
+### Context manager for New Assumptions
+
+Added the `with assuming(*facts)` context manager for new assumptions.  See [blogpost](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/)
+
+
 
 ## Backwards compatibility breaks and deprecations
 
