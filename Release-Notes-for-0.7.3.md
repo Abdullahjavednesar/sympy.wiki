@@ -45,6 +45,17 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 
 SymPy expressions can now be translated into [Theano](http://deeplearning.net/software/theano/) expressions for numeric evaluation.  This includes most standard scalar operations (e.g. `sin`, `exp`, `gamma`, but not `beta` or `MeijerG`) and matrices.  This system generally outperforms `lambdify` and `autowrap` but does require Theano to be installed.
 
+### Matrix Expressions
+
+#### Assumptions
+
+Matrix expressions now support inference using the new assumptions system.  New predicates include `invertible, symmetric, positive_definite, orthogonal`, ....
+
+#### New Operators
+
+New operators include `Adjoint`, `HadamardProduct`, `Determinant`, `MatrixSlice`, `DFT`.  Also, preliminary support exists for factorizations like `SVD` and `LU`.
+
+
 ## Backwards compatibility breaks and deprecations
 
 - This is the last version of SymPy to support Python 2.5.
