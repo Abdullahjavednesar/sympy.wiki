@@ -135,6 +135,7 @@ SymPy expressions can now be translated into [Theano](http://deeplearning.net/so
 - Implemented LaTeX printing of DiracDelta, Heaviside, KroneckerDelta and LeviCivita, also many Matrix expressions.
 - Improved LaTeX printing of fractions, Mul in general.
 - IPython integration and printing issues have been ironed out.
+- Stats now support discrete distributions (e.g. `Poisson`) by relying on `Summation` objects
 
 ## Authors
 
