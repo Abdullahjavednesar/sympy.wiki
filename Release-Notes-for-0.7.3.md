@@ -151,7 +151,8 @@ Added the `with assuming(*facts)` context manager for new assumptions.  See [blo
 - Implemented LaTeX printing of DiracDelta, Heaviside, KroneckerDelta and LeviCivita, also many Matrix expressions.
 - Improved LaTeX printing of fractions, Mul in general.
 - IPython integration and printing issues have been ironed out.
-- Stats now support discrete distributions (e.g. `Poisson`) by relying on `Summation` objects
+- Stats now supports discrete distributions (e.g. `Poisson`) by relying on `Summation` objects
+- Added DOT printing for visualization of expression trees
 
 ## Authors
 
