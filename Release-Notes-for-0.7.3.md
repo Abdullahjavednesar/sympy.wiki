@@ -41,6 +41,26 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - Built basic infrastructure of the PDE module (PR [#1970](https://github.com/sympy/sympy/pull/1970))
 
 
+### Theano Interaction
+
+SymPy expressions can now be translated into [Theano](http://deeplearning.net/software/theano/) expressions for numeric evaluation.  This includes most standard scalar operations (e.g. `sin`, `exp`, `gamma`, but not `beta` or `MeijerG`) and matrices.  This system generally outperforms `lambdify` and `autowrap` but does require Theano to be installed.
+
+### Matrix Expressions
+
+#### Assumptions
+
+Matrix expressions now support inference using the new assumptions system.  New predicates include `invertible, symmetric, positive_definite, orthogonal`, ....
+
+#### New Operators
+
+New operators include `Adjoint`, `HadamardProduct`, `Determinant`, `MatrixSlice`, `DFT`.  Also, preliminary support exists for factorizations like `SVD` and `LU`.
+
+### Context manager for New Assumptions
+
+Added the `with assuming(*facts)` context manager for new assumptions.  See [blogpost](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/)
+
+
+
 ## Backwards compatibility breaks and deprecations
 
 - This is the last version of SymPy to support Python 2.5.
@@ -131,6 +151,8 @@ x + x*exp(x**2)*log(x + 1)/(x**2*exp(2*x**2) - log(x + 1)**2) - log(x + 1) - log
 - Implemented LaTeX printing of DiracDelta, Heaviside, KroneckerDelta and LeviCivita, also many Matrix expressions.
 - Improved LaTeX printing of fractions, Mul in general.
 - IPython integration and printing issues have been ironed out.
+- Stats now supports discrete distributions (e.g. `Poisson`) by relying on `Summation` objects
+- Added DOT printing for visualization of expression trees
 
 ## Authors
 
