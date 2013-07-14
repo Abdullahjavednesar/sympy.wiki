@@ -1,16 +1,11 @@
 # Release notes for SymPy 0.7.3
 
-These are the release notes for SymPy 0.7.3, which hasn't been released yet.
+These are the release notes for SymPy 0.7.3, which was released on July 13,
+2013.  It can be downloaded from
+https://github.com/sympy/sympy/releases/tag/sympy-0.7.3.
 
 This version of SymPy has been tested on Python 2.5, 2.6, 2.7, 3.2, 3.3, and
 PyPy.
-
-TODO:
-
-- Get all changes, especially major changes and backwards compatibility breaks and deprecations.
-- Write blurbs for important stuff
-- Linkify all the issue and PR references.
-- Add list of authors to the bottom.
 
 ## Major changes
 
