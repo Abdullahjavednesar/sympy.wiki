@@ -1,4 +1,4 @@
-#GSoC 2012 Application  --  Sai Nikhil : Work on series expansions to improve Series Module of sympy
+#GSoC 2012 Application Sai Nikhil : Work on series expansions to improve Series Module of sympy
 
 # About Me
 

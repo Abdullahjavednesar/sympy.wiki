@@ -1,4 +1,4 @@
-# GSoC 2012 Application: Stefan Krastanov: Vector Analysis
+# GSoC 2012 Application Stefan Krastanov: Vector Analysis
 
 # Personal Background and Skills
 
