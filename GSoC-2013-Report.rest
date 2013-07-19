@@ -40,14 +40,14 @@ Accepted Students
      - Sachin Joglekar
      - `srjoglekar246 <https://github.com/srjoglekar246>`_
      - Stefan Krastanov and Gilbert Gede
-     - [[GSOC 2013 Application: Sachin Joglekar: Electromagnetism module]]
+     - [[GSOC 2013 Application Sachin Joglekar: Electromagnetism module]]
      - http://codesachin.blogspot.in/
      -
    * - Improved ODE Solver in SymPy
      - Manoj Kumar
      - `Manoj-Kumar-S <https://github.com/Manoj-Kumar-S>`_
      - Sean Vig
-     - [[GSoC 2013 Application: Manoj Kumar : Improved ODE Solver]]
+     - [[GSoC 2013 Application Manoj Kumar : Improved ODE Solver]]
      - http://manojbits.wordpress.com/
      -
    * - Risch algorithm for symbolic integration
