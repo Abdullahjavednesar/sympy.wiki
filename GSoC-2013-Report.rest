@@ -47,7 +47,7 @@ Accepted Students
      - Manoj Kumar
      - `Manoj-Kumar-S <https://github.com/Manoj-Kumar-S>`_
      - Sean Vig
-     - [[GSoC 2013 Application Manoj Kumar : Improved ODE Solver]]
+     - [[GSoC 2013 Application Manoj Kumar: Improved ODE Solver]]
      - http://manojbits.wordpress.com/
      -
    * - Risch algorithm for symbolic integration
