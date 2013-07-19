@@ -120,6 +120,7 @@ Added the `with assuming(*facts)` context manager for new assumptions.  See [blo
 
 ### Others
 
+- gmpy version 2 is now supported
 - Added is_algebraic_expr() method (PR [#2176](https://github.com/sympy/sympy/pull/2176))
 - Many improvements to the handling of noncommutative symbols:
   - Better support in simplification functions, e.g. factor, trigsimp
