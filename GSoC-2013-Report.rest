@@ -27,7 +27,7 @@ Accepted Students
      - `thilinarmtb <https://github.com/thilinarmtb>`_
      - Ondřej Čertík
      - `GSoC 2013 Application Thilina Rathnayake: Diophantine Equations Module <https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Thilina-Rathnayake:-Diophantine-Equations-Module-%5BDraft%5D>`_
-     - http://theperceptiveway.wordpress.com/
+     - http://thilinaatsympy.wordpress.com
      -
    * - Faster Algorithms for Polynomials over Algebraic Number Fields
      - Katja Sophie Hotz
