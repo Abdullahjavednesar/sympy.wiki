@@ -107,7 +107,9 @@ The basic work-flow for both variants is a follows:
 5. Only then commit changes.
 6. Create patch file, or pull request from GitHub.
 
-All those are described in the details below `Workflow process`_, but before you read that, it would be useful to acquaint yourself with `Coding conventions in Sympy`_.
+All those are described in the details below `Workflow process`_, but before
+you read that, it would be useful to acquaint yourself with `Coding
+conventions in Sympy`_.
 
 If you have any questions you can ask them on the `mailinglist`_.
 
@@ -200,14 +202,16 @@ In Windows systems, first of all, install Python from::
     http://python.org/download/
 
 by downloading the "Python 2.7 Windows installer" (or Python 2.6 or 2.5) and running it. Then do not
-forget to add Python to the $PATH environment. And install `msysgit`:
+forget to add Python to the $PATH environment.
 
-    http://code.google.com/p/msysgit/
+On Windows and Mac OS X, the easiest way to get git is to download GitHub's
+software, which will install git, and also provide a nice GUI (this tutorial
+will be based on the command line interface). Note, you may need to go into
+the GitHub preferences and choose the "Install Command Line Tools" option to
+get git installed into the terminal.
 
-
-In both Mac 10.4 and 10.5, you can install Git via MacPorts ::
-
-    $ sudo port install git
+If you do decide to use the GitHub GUI, you should make sure that any "sync
+does rebase" option is disabled in the settings.
 
 Install other software
 ~~~~~~~~~~~~~~~~~~~~~~
