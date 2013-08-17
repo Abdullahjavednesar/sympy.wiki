@@ -26,18 +26,18 @@
       4.3  Code modification
       4.4  Be sure that all tests of SymPy_ pass
       4.5  Commit the changes
-      4.6  Create a patch file or pull request for GitHub
-      4.7  Updating your pull request
-      4.8  Synchronization with master `sympy/sympy`.
-        4.8.1  Rebasing
-        4.8.2  Changing of commit messages
-        4.8.3  Merging
-    5  Quick patch variant
-    6  Reviewing patches
-      6.1  Manual testing
-      6.2  Sympy-bot
-      6.3  Requirements for inclusion
-    7  References
+      4.6  Writing commit messages
+      4.7  Create a patch file or pull request for GitHub
+      4.8  Updating your pull request
+      4.9  Synchronization with master `sympy/sympy`.
+        4.9.1  Merging
+        4.9.2  Rebasing
+        4.9.3  Changing of commit messages
+    5  Reviewing patches
+      5.1  Manual testing
+      5.2  Sympy-bot
+      5.3  Requirements for inclusion
+    6  References
 
 Introduction
 ============
@@ -422,7 +422,9 @@ Check total changes::
 
     $ git diff
 
-You are ready to commit changes locally. A commit also contains a `commit message` which describes it.
+You are ready to commit changes locally. A commit also contains a `commit
+message` which describes it.  See the next section for guidelines on writing
+good commit messages.
 
 It is best if your commit messages are wrapped so that no line is longer than 80 characters.
 Also, the first line should be separated from the rest of the message by a blank line.
@@ -451,6 +453,77 @@ If you want to stage only part of your changes, you can use the interactive comm
 
 and choose the changes you want in the resulting interface.
 
+Writing commit messages
+-----------------------
+
+There are only two formatting rules for commit messages
+
+- All lines should be 78 characters of less.  This is so they can be easily
+  read in terminals, which don't automatically line wrap things.
+
+- There should be a single line with a summary, then an empty line, followed
+  by (optional) additional details.
+
+Here is an example commit message (from the commit
+bf0e81e12a2f75711c30f0788daf4e58f72b2a41, which is part of the SymPy history)::
+
+    integrals: Improved speed of heurisch() and revised tests
+
+    Improved speed of anti-derivative candidate expansion and solution
+    phases using explicit domains and solve_lin_sys(). The upside of
+    this change is that large integrals (those that generate lots of
+    monomials) are now computed *much* faster. The downside is that
+    integrals involving Derivative() don't work anymore. I'm not sure
+    if they really used to work properly or it was just a coincidence
+    and/or bad implementation. This needs further investigation.
+
+    Example:
+
+    In [1]: from sympy.integrals.heurisch import heurisch
+
+    In [2]: f = (1 + x + x*exp(x))*(x + log(x) + exp(x) - 1)/(x + log(x) + exp(x))**2/x
+
+    In [3]: %time ratsimp(heurisch(f, x))
+    CPU times: user 7.27 s, sys: 0.04 s, total: 7.31 s
+    Wall time: 7.32 s
+    Out[3]:
+       ⎛ 2        x                 2⋅x      x             2   ⎞
+    log⎝x  + 2⋅x⋅ℯ  + 2⋅x⋅log(x) + ℯ    + 2⋅ℯ ⋅log(x) + log (x)⎠          1
+    ──────────────────────────────────────────────────────────── + ───────────────
+                                 2                                      x
+                                                                   x + ℯ  + log(x)
+
+    Previously it took 450 seconds and 4 GB of RAM to compute.
+
+Some things to note about this commit message:
+
+- The first line gives a brief description of what the commit does. Tools like
+  ``git shortlog`` or even GitHub only show the first line of the commit by
+  default, so it is important to convey the most important aspects of the
+  commit in the first line.
+
+- The first line has ``integrals:``, which gives context to the commit. A
+  commit won't always be seen in the context of your branch, so it is often
+  helpful to give each commit some context. This is not required, though, as
+  it is not hard to look at the commit metadata to see what files were
+  modified or at the commit history to see the nearby related commits.
+
+- After the first line, there is a paragraph describing the commit in more
+  detail. This is important, as it describes what the commit does, which might
+  be hard to figure out just from looking at the diff. It also gives
+  information that might not be in the diff at all, such as known issues. Such
+  paragraphs should be written in plain English. Commit messages are intended
+  for human readers, both for people who will be reviewing your code right
+  now, and for people who might come across your commit in the future while
+  researching some change in the code. Sometimes, bulleted lists are a good
+  format to convey the changes of a commit.
+
+- Last, there is an example.  It is nice to give a concrete example in commits
+  that add new features.  This particular example is about improving the speed
+  of something, so the example is a benchmark result.
+
+Note that you may feel free to use Unicode characters in commit messages, such
+as output from the SymPy Unicode pretty printer.
 
 Create a patch file or pull request for GitHub
 ----------------------------------------------
