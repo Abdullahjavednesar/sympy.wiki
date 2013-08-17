@@ -12,7 +12,17 @@ We try to mimic http://kernelnewbies.org/LinuxChanges
 
 You can see all changes in the [git repository](https://github.com/sympy/sympy/commits/master).
 
-Preliminary release notes for 0.7.2 are at [[Release-Notes-for-0.7.2]].
+Preliminary release notes for 0.7.4 are at [[Release-Notes-for-0.7.4]].
+
+## 0.7.3
+date: July 13, 2013
+
+You can see the release notes for this release at [[Release-Notes-for-0.7.3]]
+
+## 0.7.2
+date: October 16, 2012
+
+You can see the release notes for this release at [[Release-Notes-for-0.7.2]]
 
 ## 0.7.1
 date: 29 July 2011
