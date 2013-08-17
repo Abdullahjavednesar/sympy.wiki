@@ -384,13 +384,13 @@ To ensure everything stays in shape, let’s see if all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
-    $ ./bin/test --slow
 
 Each command will show a *DO NOT COMMIT* message if any of the tests it runs does not pass.
 
 bin/test and bin/doctest do fast tests (those that take seconds). You'll want to run them whenever your code is supposed to work and not break anything.
 
-bin/test --slow does the slow tests (those that may take minutes). You'll want to run them whenever your work is supposed to be ready for merge into SymPy.
+You can also run ``bin/test --slow``, to run the slow tests (those that may
+take minutes each).
 
 Code quality (unwanted spaces and indents) are checked by *./bin/test* utilities too. But you can separately run this test with the help of this command::
 
@@ -406,6 +406,14 @@ If you want to test only one set of tests try::
 
 But remember that all tests should pass before committing.
 
+Note that all tests will be run when you make your pull request automatically
+by Travis CI, so do not worry too much about running every possible test. You
+can usually just run::
+
+    $ ./bin/test mod
+    $ ./bin/doctest mod
+
+where ``mod`` is the name of the module that you modified.
 
 Commit the changes
 ------------------
@@ -424,17 +432,7 @@ Check total changes::
 
 You are ready to commit changes locally. A commit also contains a `commit
 message` which describes it.  See the next section for guidelines on writing
-good commit messages.
-
-It is best if your commit messages are wrapped so that no line is longer than 80 characters.
-Also, the first line should be separated from the rest of the message by a blank line.
-This makes the message work the best with the various things in git and GitHub that show the message.
-
-If your `commit message` is one line then you can use this command::
-
-    $ git commit -m "1234: sequences base implementation."
-
-or if you plan to enter a fuller description::
+good commit messages. Type::
 
     $ git commit
 
@@ -445,7 +443,7 @@ Also with the help of option `-a` you can tell the command `commit` to automatic
 that have been modified and deleted, but new files you have not told git about will not be
 affected, e.g.,::
 
-    $ git commit -a -m "1234: sequences base implementation."
+    $ git commit -a
 
 If you want to stage only part of your changes, you can use the interactive commit feature.  Just type::
 
@@ -462,10 +460,14 @@ There are only two formatting rules for commit messages
   read in terminals, which don't automatically line wrap things.
 
 - There should be a single line with a summary, then an empty line, followed
-  by (optional) additional details.
+  by (optional) additional details.  A common convention is to not end the
+  first line with a ``.``, but all additional lines should (this convention
+  probably exists to save an extra character to make it easier to fit the
+  first line summary in 78 characters).
 
 Here is an example commit message (from the commit
-bf0e81e12a2f75711c30f0788daf4e58f72b2a41, which is part of the SymPy history)::
+[bf0e81e12a2f75711c30f0788daf4e58f72b2a41](https://github.com/sympy/sympy/commit/bf0e81e12a2f75711c30f0788daf4e58f72b2a41),
+which is part of the SymPy history)::
 
     integrals: Improved speed of heurisch() and revised tests
 
@@ -525,6 +527,18 @@ Some things to note about this commit message:
 Note that you may feel free to use Unicode characters in commit messages, such
 as output from the SymPy Unicode pretty printer.
 
+Other things to do in commit messages:
+
+- If the bug fixes an issue, reference that issue in the message. Also
+  reference any pull requests or mailing list messages with links. This will
+  make it easier to find related discussions about the commit in the
+  future. You do not need to add a reference to the pull request that contains
+  the commit. That can be found from the git log.
+
+Try to avoid short commit messages, like "Fix", and commit messages that give
+no context, like "Found the bug".  When in doubt, a longer commit message is
+probably better than a short one.
+
 Create a patch file or pull request for GitHub
 ----------------------------------------------
 
@@ -572,7 +586,7 @@ Updating your pull request
 If after a time you need to make changes in pull request then the best way is to add a new commit
 in you local repository and simply repeat push command::
 
-    $ git commit -m "1234: some additional corrections."
+    $ git commit
     $ git push github 1234_sequences
 
 Note that if you do any rebasing or in any way edit your commit history, you will have to add
@@ -580,20 +594,24 @@ the `-f` (force) option to the push command for it to work::
 
     $ git push -f github
 
+You don't need to do this if you merge, which is the recommended way.
 
 Synchronization with master `sympy/sympy`.
 ------------------------------------------
 
-Note, that those operations must be carried out with accuracy and with understanding what you do.
+Sometimes, you may need to merge your branch with the upstream master. Usually
+you don't need to do this, but you may need to if
 
-**Your code changes and the history of them can be lost!**
+- Someone tells you that your branch needs to be merged because there are
+  merge conflicts.
 
-This is a frequent situation, when the branch is out of date with sympy/sympy repository.
+- sympy-bot tells you that your branch could not be merged.
 
-Note, that after cloning a repository, it has a default remote called `origin` that points
-to the `sympy/sympy` repository.
-And your fork remote named as `github`. You can observe the remotes names with the help
-of this command::
+- You need some change from master that was made after you started your branch.
+
+Note, that after cloning a repository, it has a default remote called `origin`
+that points to the `sympy/sympy` repository.  And your fork remote named as
+`github`. You can observe the remotes names with the help of this command::
 
     $ git remote -v
     github  git@github.com:mynick/sympy.git (fetch)
@@ -604,7 +622,7 @@ of this command::
 
 As an example, consider that we have these commits in the master branch of local git repository::
 
-  A---B---C        master
+    A---B---C        master
 
 Then we have divergent branch `1234_sequences`::
 
@@ -620,37 +638,110 @@ In the meantime the remote `sympy/sympy` master repository was updated too::
              \
               a---b     1234_sequences
 
-There are basically two ways to get up to date with a changed master: rebasing and merging.
-Rebasing is recommended for smaller branches, and is also the way to edit/squash commits
-(so you might as well do it if you are doing those too).  For people who are new to git,
-we recommend rebasing for this reason.
+There are basically two ways to get up to date with a changed master: rebasing
+and merging.  Merging is recommended.
 
-For larger branches (for example, 20 commits or more), there are some advantages to merging
-instead of rebasing.  Rebasing reapplies each commit iteratively over master, and if the
-state of the files changed by that commit is different from when it was originally made, the
-commit will change.   This means what you can end up getting commits that are broken, or
-commits that do not do what they say they do (because the changes have been "rebased out").
-This can lead to confusion if someone in the future tries to test something by checking out
-commits from the history.
+Merging creates a special commit, called a "merge commit", that joins your
+branch and master together::
 
-Merging keeps everything intact.  The commits you make are exactly the same, down to the SHA1
-hash, which means that if you checkout a commit from a merged branch, it is exactly the same
-as checking it out from a non-merged branch.  What it does instead is create a single commit,
-the merge commit, that makes it so that the history is both master and your branch.  This
-commit contains all merge conflict resolution information, which is another advantage over
-rebasing (all merge conflict resolutions when rebasing are "sifted" into the commits that
-caused them, making them invisible).
+    A---B---C------D       origin/master
+             \      \
+              \      M     merge
+               \    /
+                a--b       1234_sequences
 
-Since this guide is aimed at new git users, you should be learning how to rebase.  Also, git
-rebase has a very friendly interface (compared to git merge) that guides you through each
-action (editing commits, fixing merge conflicts, etc.).  And, while the merge conflict
-resolutions will be hidden in the final result, they are easier to apply with git rebase
-because you only have to apply the resolution for one commit at a time, instead of the
-whole branch at once.
+
+Note that the commits ``A``, ``B``, ``C``, and ``D`` from master and the
+commits ``a`` and ``b`` from ``1234_sequences`` remain unchanged. Only the new
+commit, ``M``, is added to ``1234_sequences``, which merges in the new commit
+branch from master.
+
+Rebasing essentially takes the commits from ``1234_sequences`` and reapplies
+them on the latest master, so that it is as if you had made them from the
+latest version of that branch instead.  Since these commits have a different
+history, they are different (they will have different SHA1 hashes, and will
+often have different content)::
+
+    A---B---C---D---a'---b' origin/master
+
+Rebasing is required if you want to edit your commit history (e.g., squash
+commits, edit commit messages, remove unnecessary commits). But note that
+since this rewrites history, it is possible to lose data this way, and it
+makes it harder for people reviewing your code, because they can no longer
+just look at the "new commits"; they have to look at everything again, because
+all the commits are effectively new.
+
+There are several advantages to merging instead of rebasing.  Rebasing
+reapplies each commit iteratively over master, and if the state of the files
+changed by that commit is different from when it was originally made, the
+commit will change.  This means what you can end up getting commits that are
+broken, or commits that do not do what they say they do (because the changes
+have been "rebased out").  This can lead to confusion if someone in the future
+tries to test something by checking out commits from the history.  Finally,
+merge conflict resolutions can be more difficult with rebasing, because you
+have to resolve the conflicts for each individual commit.  With merging, you
+only have to resolve the conflicts between the branches, not the commits.  It
+is quite common for a merge to not have any conflicts but for a rebase to have
+several, because the conflicts are "already resolved" by later commits.
+
+Merging keeps everything intact.  The commits you make are exactly the same,
+down to the SHA1 hash, which means that if you checkout a commit from a merged
+branch, it is exactly the same as checking it out from a non-merged branch.
+What it does instead is create a single commit, the merge commit, that makes
+it so that the history is both master and your branch.  This commit contains
+all merge conflict resolution information, which is another advantage over
+rebasing (all merge conflict resolutions when rebasing are "sifted" into the
+commits that caused them, making them invisible).
+
+Since this guide is aimed at new git users, you should be learning how to
+merge.
+
+Merging
+~~~~~~~
+
+First merge your local repository with the remote::
+
+    $ git checkout master
+    $ git pull
+
+This results in::
+
+    A---B---C---D       master
+             \
+              a---b     1234_sequences
+
+Then merge your `1234_sequences` branch from `1234_sequences`::
+
+    $ git checkout 1234_sequences
+    $ git merge master
+
+If the last command tells you that conflicts must be solved for a few indicated files.
+
+If that's the case then the marks **>>>** and **<<<** will appear at those files. Fix the
+code with **>>>** and **<<<** around it to what it should be.
+You must manually remove useless pieces, and leave only new changes from your branch.
+
+Then be sure that all tests pass::
+
+    $ ./bin/test
+    $ ./bin/doctest
+
+and commit::
+
+    $ git commit
+
+So the result will be like that (automatic merging `c`)::
+
+    A---B---C-------D     master
+             \       \
+              a---b---M   1234_sequences
+
 
 
 Rebasing
 ~~~~~~~~
+
+*Note*: merging is recommended over rebasing.
 
 The final aim, that we want to obtain is::
 
@@ -675,14 +766,13 @@ Then::
     $ git rebase master
 
 Note that this last one will require you to fix some merge conflicts if there are changes
-to the same file in `master` and `1234_sequences`. Open the file that it tells you is wrong,
+to the same file in ``master`` and ``1234_sequences``. Open the file that it tells you is wrong,
 fix the code with **>>>** and **<<<** around it to what it should be.
 
 Then be sure that all tests pass::
 
     $ ./bin/test
     $ ./bin/doctest
-    $ ./bin/test --slow
 
 Then do::
 
@@ -694,7 +784,12 @@ Then do::
 Changing of commit messages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If the task consist just in to edit commit messages then it might be more simple rebasing usage.
+The only time when it is recommended to rebase instead of merge is when you
+need to edit your commit messages, or remove unnecessary commits.
+
+Note, it is much better to get your commit messages right the first time.  See
+the section on writing good commit messages above.
+
 Consider these commit messages::
 
     $ git log --oneline
@@ -724,8 +819,13 @@ A new editor window will appear (note that order is reversed with respect to the
     #  s, squash = use commit, but meld into previous commit
     #  f, fixup = like "squash", but discard this commit's log message
 
-Change *pick* to *reword* (or on old versions of git, to *edit*) for those that you want
-to edit and save that file.
+To edit a commit message, change *pick* to *reword* (or on old versions of
+git, to *edit*) for those that you want to edit and save that file.
+
+To squash two commits together, change *pick* to *squash*. To remove a commit,
+just delete the line with the commit.
+
+To edit a commit, change *pick* to *edit*.
 
 After that, git will drop you back into your editor for every commit you want to reword,
 and into the shell for every commit you wanted to edit::
@@ -734,77 +834,27 @@ and into the shell for every commit you wanted to edit::
     $ git commit --amend "your new message"
     $ git rebase --continue
 
+For commits that you want to edit, it will stop. You can then do::
+
+    $ git reset --mixed HEAD^
+
+This will "uncommit" all the changes from the commit. You can then recommit
+them however you want. When you are done, remember to do::
+
+    $ git rebase --continue
+
 Most of this sequence will be explained to you by the output of the various commands of git.
 Continue until it says: ::
 
     Successfully rebased and updated refs/heads/master.
 
-Merging
-~~~~~~~
+If at any point you want to abort the rebase, do::
 
-Note, that for people who are new to git, we recommend rebasing for the above reasons.
+   $ git rebase --abort
 
-Nevertheless, first merge your local repository with the remote::
-
-    $ git checkout master
-    $ git pull
-
-This results in::
-
-    A---B---C---D       master
-             \
-              a---b     1234_sequences
-
-Then merge your `1234_sequences` branch from `1234_sequences`::
-
-    $ git checkout 1234_sequences
-    $ git merge master
-
-Probably the last command will tell you that conflicts must be solved for a few indicated files.
-
-If that's the case then the marks **>>>** and **<<<** will appear at those files. Fix the
-code with **>>>** and **<<<** around it to what it should be.
-You must manually remove useless pieces, and leave only new changes from your branch.
-
-Then be sure that all tests pass::
-
-    $ ./bin/test
-    $ ./bin/doctest
-    $ ./bin/test --slow
-
-and commit::
-
-    $ git commit -m "Merging with master"
-
-So the result will be like that (automatic merging `c`)::
-
-    A---B---C-------D     master
-             \       \
-              a---b---c   1234_sequences
-
-
-Quick patch variant
-===================
-
-Note that the GitHub variant is *highly* preferred, and will increase your chances of the
-patch not being lost or forgotten about.
-
-First clone the read-only SymPy repository::
-
-    $ git clone git://github.com/sympy/sympy.git
-    $ cd sympy
-
-then you can create a new branch for your code modifications.
-
-Also take into account all which was written for the GitHub procedure about git tuning,
-code conversions, the testing and the commit operations.
-
-Then create a patch-file::
-
-    $ git format-patch master --stdout > 1234_sequences_base_implementation.patch
-
-And send us it.
-
+**Warning**: this will run ``git reset --hard``, deleting any uncommitted
+changes you have. If you want to save your uncommitted changes, run ``git
+stash`` first, and then run ``git stash pop`` when you are done.
 
 Reviewing patches
 =================
@@ -844,7 +894,6 @@ execute::
 
     $ ./bin/test
     $ ./bin/doctest
-    $ ./bin/test --slow
 
 If there are any problems, notify the author in the pull request by commenting.
 
