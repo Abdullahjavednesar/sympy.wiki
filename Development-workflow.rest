@@ -13,6 +13,7 @@
     3  Coding conventions in Sympy
       3.1  Standard Python coding conventions
       3.2  Documentation strings
+      3.3  Python 3
     4  Workflow process
       4.1  Create your environment
         4.1.1  Install git
@@ -177,6 +178,29 @@ Documentation strings
 	"""
 
 For more information see [[Writing documentation]] article on wiki.
+
+Python 3
+--------
+
+SymPy uses a single codebase for Python 2 and Python 3 (the current supported
+versions are Python 2.6, 2.7, 3.2, and 3.3). This means that your code needs
+to run in both Python 2 and Python 3.
+
+To make this easier, there are many functions in ``sympy.core.compatibility``
+that should be used when there are differences between the two Python
+versions.  To see what things you need to import from that file, look `its
+source
+<https://github.com/sympy/sympy/blob/master/sympy/core/compatibility.py>`_.
+
+You should also make sure that you have::
+
+    from __future__ import print_function, division
+
+at the top of each file. This will make sure that ``print`` is a function, and
+that ``1/2`` does floating point division and not integer division. You should
+also be aware that all imports are absolute, so ``import module`` will not
+work if ``module`` is a module in the same directory as your file.  You will
+need to use ``import .module``.
 
 Workflow process
 ================
