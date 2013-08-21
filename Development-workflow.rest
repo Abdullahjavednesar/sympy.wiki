@@ -188,9 +188,16 @@ to run in both Python 2 and Python 3.
 
 To make this easier, there are many functions in ``sympy.core.compatibility``
 that should be used when there are differences between the two Python
-versions.  To see what things you need to import from that file, look `its
+versions.  To see what things you can import from that file, look at `its
 source
 <https://github.com/sympy/sympy/blob/master/sympy/core/compatibility.py>`_.
+
+If you need to use additional functions or methods that change names
+from Python 2 to Python 3, it is far better to add to
+``sympy.core.compatibility`` and import from there than to bloat
+individual source files with version-specific logic.
+In general, the Python 3 names are to be preferred, but this is not an
+absolute requirement.  For example, the current codebase uses xrange extensively.
 
 You should also make sure that you have::
 
