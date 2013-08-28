@@ -159,6 +159,7 @@ Implements:
 - IPython integration and printing issues have been ironed out.
 - Stats now supports discrete distributions (e.g. `Poisson`) by relying on `Summation` objects
 - Added DOT printing for visualization of expression trees
+- Added information about solvability and nilpotency of named groups.
 
 ## Authors
 
