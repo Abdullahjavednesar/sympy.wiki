@@ -43,3 +43,17 @@ on the manifold. The operations available to be performed on these fields are
 directional derivative, gradient, and projection. The weak point of the
 current manifold representation is that all fields on the manifold are
 represented in terms of the bases of the embedding vector space.
+
+### Classical Cryptography
+
+Implements:
+- Affine ciphers
+- Vigenere ciphers
+- Bifid ciphers
+- Hill ciphers
+- RSA and "kid RSA"
+- linear feedback shift registers.
+
+### Authors
+
+- David Joyner*
