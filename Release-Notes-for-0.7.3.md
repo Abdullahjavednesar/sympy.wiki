@@ -118,16 +118,6 @@ Added the `with assuming(*facts)` context manager for new assumptions.  See [blo
 - Addition of bool_equals function to check equality of boolean expressions and return a mapping of variables from one expr to other that leads to the equality.
 - Addition of disjunctive normal form methods - to_dnf, is_dnf
 
-### Classical Cryptography
-
-Implements:
-- Affine ciphers
-- Vigenere ciphers
-- Bifid ciphers
-- Hill ciphers
-- RSA and "kid RSA"
-- linear feedback shift registers.
-
 ### Others
 
 - gmpy version 2 is now supported
@@ -210,7 +200,6 @@ Thanks to everyone who contributed to this release!
 - Saurabh Jha
 - Sachin Joglekar*
 - Varun Joshi*
-- David Joyner*
 - Robert Kern
 - Sergey B Kirpichev*
 - Stefan Krastanov
