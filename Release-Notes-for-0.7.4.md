@@ -53,7 +53,3 @@ Implements:
 - Hill ciphers
 - RSA and "kid RSA"
 - linear feedback shift registers.
-
-### Authors
-
-- David Joyner*
