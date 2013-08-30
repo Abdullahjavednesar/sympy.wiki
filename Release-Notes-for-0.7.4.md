@@ -53,3 +53,8 @@ Implements:
 - Hill ciphers
 - RSA and "kid RSA"
 - linear feedback shift registers.
+
+## Backwards compatibility breaks and deprecations
+
+- Removed deprecated Real class and is_Real property of Basic, see [issue 1721](http://code.google.com/p/sympy/issues/detail?id=1721).
+- Removed deprecated 'each_char' option for symbols(), see [issue 1919](http://code.google.com/p/sympy/issues/detail?id=1919).
