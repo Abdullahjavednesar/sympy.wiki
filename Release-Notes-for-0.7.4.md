@@ -54,6 +54,16 @@ Implements:
 - RSA and "kid RSA"
 - linear feedback shift registers.
 
+### Other
+
+- Arbitrary comparisons between expressions (like `x < y`) no longer have a
+boolean truth value. This means code like `if x < y` or `sorted(exprs)` will
+raise `TypeError` if `x < y` is symbolic.  A typical fix of the former is `if
+(x < y) is True` (assuming the `if` block should be skipped if `x < y` is
+symbolic), and of the latter is `sorted(exprs, key=default_sort_key)`, which
+will order the expressions in an arbitrary, but consistent way, even across
+platforms and Python versions.
+
 ## Backwards compatibility breaks and deprecations
 
 - Removed deprecated Real class and is_Real property of Basic, see [issue 1721](http://code.google.com/p/sympy/issues/detail?id=1721).
