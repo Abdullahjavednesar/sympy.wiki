@@ -20,7 +20,7 @@ of `2**N`.  The different products of geometric algebra are implemented as
 functions that take pairs of bases symbols and return a multivector for each
 pair of bases.
 
-The LaTeX printing module for multivectors has been rewritten to simply extent
+The LaTeX printing module for multivectors has been rewritten to simply extend
 the existing sympy LaTeX printing module and the sympy LaTeX module is now
 used to print the bases coefficients in the multivector representation instead
 of writing an entire LaTeX printing module from scratch.
