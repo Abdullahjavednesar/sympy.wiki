@@ -54,6 +54,29 @@ Implements:
 - RSA and "kid RSA"
 - linear feedback shift registers.
 
+### Common Subexpression Elimination (CSE)
+
+Major changes have been done in cse internals resulting in a big speedup for
+larger expressions. Some changes reflect on the user side:
+- Adds and Muls are now recursively matched (`[w*x, w*x*y, w*x*y*z]` ǹow turns
+into `[(x0, w*x), (x1, x0*y)], [x0, x1, x1*z]`)
+- CSE is now not performed on the non-commutative parts of multiplications
+(it avoids some bugs).
+- Pre and post optimizations are not performed by default anymore. The
+`optimizations` parameter still exists and `optimizations='basic'` can be used
+to apply previous default optimizations. These optimizations could really slow
+down cse on larger expressions and are no guarantee of better results.
+- An `order` parameter has been introduced to control whether Adds and Muls
+terms are ordered independently of hashing implementation. The default
+`order='canonical'` will independently order the terms. `order='none'` will
+not do any ordering (hashes order is used) and will represent a major
+performance improvement for really huge expressions.
+- In general, the output of cse will be slightly different from the previous
+implementation.
+
+
+
+
 ### Other
 
 - Arbitrary comparisons between expressions (like `x < y`) no longer have a
