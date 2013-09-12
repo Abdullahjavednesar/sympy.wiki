@@ -43,6 +43,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg status
 | git status
 |-
+| hg status -c
+| git ls-files -t <nowiki>|</nowiki> grep '^H'
+|-
 | hg manifest
 | git ls-tree -r --name-only --full-tree HEAD
 |-
@@ -197,8 +200,8 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 
 One can find some info here:
 
- o http://git.or.cz/course/svn.html
- o http://www.redhatmagazine.com/2008/05/02/shipping-quality-code-with-git/
+* http://git.or.cz/course/svn.html
+* http://www.redhatmagazine.com/2008/05/02/shipping-quality-code-with-git/
 
 and at many other pages.
 
