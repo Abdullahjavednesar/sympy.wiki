@@ -76,7 +76,7 @@ implementation.
 
 ### Diophantine Equation Module
 
-This is a new addition to SymPy as a result of a GSoC project. With current
+This is a new addition to SymPy as a result of a GSoC project. With the current
 release, following five types of equations are supported.
 - Linear Diophantine equation, `a_{1}x_{1} + a_{2}x_{2} + . . . + a_{n}x_{n} = b`
 - General binary quadratic equation, `ax^2 + bxy + cy^2 + dx + ey + f = 0`
