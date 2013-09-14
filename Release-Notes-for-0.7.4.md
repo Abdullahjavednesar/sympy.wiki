@@ -74,7 +74,15 @@ performance improvement for really huge expressions.
 - In general, the output of cse will be slightly different from the previous
 implementation.
 
+### Diophantine Equation Module
 
+This is a new addition to SymPy as a result of a GSoC project. With current
+release, following five types of equations are supported.
+- Linear Diophantine equation, `a_{1}x_{1} + a_{2}x_{2} + . . . + a_{n}x_{n} = b`
+- General binary quadratic equation, `ax^2 + bxy + cy^2 + dx + ey + f = 0`
+- Homogeneous ternary quadratic equation, `ax^2 + by^2 + cz^2 + dxy + eyz + fzx = 0`
+- Extended Pythagorean equation, `a_{1}x_{1}^2 + a_{2}x_{2}^2 + . . . + a_{n}x_{n}^2 = a_{n+1}x_{n+1}^2`
+- General sum of squares, `x_{1}^2 + x_{2}^2 + . . . + x_{n}^2 = k`
 
 
 ### Other
