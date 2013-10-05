@@ -46,6 +46,39 @@ exhaustive, because some of the code is confusing, redundant, or tautological.
 |               |                              | ZeroMatrix is never orthogonal                           |                                     |
 |               |                              | A is orthogonal iff A.T is orthogonal                    |                                     |
 |               |                              | A is orthogonal iff A**-1 is orthogonal                  |                                     |
+| (I skipped a  |                              |                                                          |                                     |
+| lot of the    |                              |                                                          |                                     |
+| matrix        |                              |                                                          |                                     |
+| expression    |                              |                                                          |                                     |
+| stuff because |                              |                                                          |                                     |
+| it was        |                              |                                                          |                                     |
+| getting       |                              |                                                          |                                     |
+| repetitive)   |                              |                                                          |                                     |
+|               |                              |                                                          |                                     |
+| Prime         |                              | Mul of integers is not prime (note, this is not entirely | For explicit integers, uses isprime |
+|               |                              | true, as Q.integer does not mean it's not 1)             |                                     |
+|               |                              | integer**integer is not prime (again, not true because   |                                     |
+|               |                              | of some corner cases)                                    |                                     |
+|               |                              |                                                          |                                     |
+| Composite     | composite iff nonprime       |                                                          |                                     |
+|               | positive integer             |                                                          |                                     |
+|               |                              |                                                          |                                     |
+| Even          | even >> integer              | Various combinations of even and odd in Mul              | For explicit integers i % 2 == 0    |
+|               | various things that can be   | Integer*Integer is even if Integer + Integer is odd      |                                     |
+|               | deduced from this            | If exactly one element of a Mul is irrational, it isn't  |                                     |
+|               |                              | even (actually isn't an integer, so it probably should   |                                     |
+|               |                              | go there).                                               |                                     |
+|               |                              | The obvious ones for even and odd in Add                 |                                     |
+|               |                              | Various rules for integer**integer                       |                                     |
+|               |                              | if x is even, then abs(x), re(x), im(x) are even         |                                     |
+|               |                              |                                                          |                                     |
+| Odd           | odd iff integer and not even |                                                          |                                     |
+|               |                              |                                                          |                                     |
+| Negative      |                              | positive + positive = positive                           | If is_number, evalf < 0             |
+|               |                              | negative + negative = negative                           |                                     |
+|               |                              | (this is actually done more generally for and Add of n   |                                     |
+|               |                              | args)                                                    |                                     |
+|               |                              | For Mul, parity of positive and negative elements        |                                     |
 
 
 * Notes:
@@ -65,3 +98,9 @@ exhaustive, because some of the code is confusing, redundant, or tautological.
   Equivalent(Q.invertible(A), True) when A is an IdentityMatrix, and it will
   take care of itself. This may sound silly, but I think we can use the same
   idea for the computational assumptions.
+
+- I'm not sure how the Factorization stuff in the matrix expressions work.
+
+- Most subexpressions are just vectorized over the same assumption, either via
+  And or Or. A few are interesting, though. For example integer*integer is
+  even if integer + integer is odd.
