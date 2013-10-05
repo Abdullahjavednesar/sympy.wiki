@@ -1,0 +1,67 @@
+* Types of assumptions handlers
+
+The following table goes through the handler code, but is not entirely
+exhaustive, because some of the code is confusing, redundant, or tautological.
+
+| Assumption    | Free                         | Subexpression                                            | Computational                       |
+|---------------+------------------------------+----------------------------------------------------------+-------------------------------------|
+| Infinitesimal |                              | any(Q.infinitesimal(arg) for arg in Mul.args)            | expr.evalf() == 0 if expr.is_number |
+|               |                              | (only works if each arg is infinitesimal or bounded)     |                                     |
+|               |                              |                                                          |                                     |
+| Bounded       |                              | See truth table in AskBoundedHandler.Add                 |                                     |
+|               |                              | See truth table in AskBoundedHandler.Mul                 | Abs()<=1**Positive -> Bounded       |
+|               |                              | Unbounded**NonZero -> Unbounded                          | Abs()>=1**Positive -> Bounded       |
+|               |                              | Bounded**Bounded -> Bounded                              |                                     |
+|               |                              | Q.bounded(x) >> Q.bounded(log(x))                        |                                     |
+|               |                              | Q.bounded(x) >> Q.bounded(exp(x))                        |                                     |
+|               |                              | (these last two may be iff)                              |                                     |
+|               |                              |                                                          |                                     |
+| Commutative   |                              | Not commutative if any subexpression is not commutative  |                                     |
+|               |                              | (it actually just checks the .args, but I think forward  |                                     |
+|               |                              | chaining would give this)                                |                                     |
+|               |                              |                                                          |                                     |
+| Square        |                              |                                                          | expr.shape[0] == expr.shape[1]      |
+|               |                              |                                                          |                                     |
+| Symmetric     |                              | all(symmetric(arg) for arg in MatMul.args)               |                                     |
+|               |                              | A*...*A.T is symmetric iff the ... is symmetric          |                                     |
+|               |                              | all(symmetric(arg) for arg in MatAdd.args)               |                                     |
+|               | ~Q.square >> ~Q.symmetric    | symmetric iff square for ZeroMatrix                      |                                     |
+|               | (this is only specified for  | Q.symmetric(A) iff Q.symmetric(A.T)                      |                                     |
+|               | MatrixSymbol, but it should  | slice is symmetric if it's on_diag and the parent is     |                                     |
+|               | be true for any expression)  | symmetric                                                |                                     |
+|               |                              |                                                          |                                     |
+| Invertible    | Q.invertible >> Q.square     | Mul is invertible iff each arg is                        | (this is not in there, but for an   |
+|               |                              | Identity and Inverse are always invertible               | explicit matrix, the invertibility  |
+|               |                              | ZeroMatrix is always not invertible                      | can be computed)                    |
+|               |                              | (not in there, but Q.invertible(A) iff Q.zero(det(A)))   |                                     |
+|               |                              | A is invertible iff A.T is invertible                    |                                     |
+|               |                              | slice is invertible if it's on_diag and the parent is    |                                     |
+|               |                              | invertible                                               |                                     |
+|               |                              |                                                          |                                     |
+| Orthogonal    | Q.orthogonal >> Q.invertible | MatMul is orthogonal iff each factor is and the scalar   |                                     |
+|               | Q.orthogonal >> Q.square     | factor is 1                                              |                                     |
+|               | (this can be deduced)        | MatMul is not orthogonal if any factor is not invertible |                                     |
+|               |                              | (this one can probably be deduced from other facts)      |                                     |
+|               |                              | Identity is always orthogonal                            |                                     |
+|               |                              | ZeroMatrix is never orthogonal                           |                                     |
+|               |                              | A is orthogonal iff A.T is orthogonal                    |                                     |
+|               |                              | A is orthogonal iff A**-1 is orthogonal                  |                                     |
+
+
+* Notes:
+
+- It's hard to tell which implications are really double implications. Each
+  one would have to be checked.
+
+- There are a lot "if Q.assumption(expr) in conjuncts(assumptions)" which are
+  completely irrelevant to the handler in question. I have a hard time
+  believing that these wouldn't work without this bit of code.
+
+- Some of these apply to single constants (like pi), which could technically
+  be viewed as subexpression or computational
+
+- I don't think there's a need to special-case things like "IdentityMatrix is
+  always invertible" in the code. You can just add the fact
+  Equivalent(Q.invertible(A), True) when A is an IdentityMatrix, and it will
+  take care of itself. This may sound silly, but I think we can use the same
+  idea for the computational assumptions.
