@@ -10,7 +10,7 @@ But at the same time we must keep in the mind the ideal solution of the assumpti
 
 # Target vision
 
-## The aims of assumptions 
+## The aims of assumptions
 ### for the end-user.
 
 To simplify expressions:
@@ -46,7 +46,7 @@ How to manipulate with symbols in mathematical sense.
 
 ## Classification of assumptions
 
-- related with symbols for simplification, e.g. `Q.positive`, `Q.even`. 
+- related with symbols for simplification, e.g. `Q.positive`, `Q.even`.
 - related with algebraic fields/rings, e.g. `Q.real`, `Q.complex`.
 - related with some facts, e.g. `.is_bounded`, `is_infinity`, `is_zero` and so on. They are help us to operate with calculation in core. Apparently they are derived from the above other classes of assumptions (while start-upping of the objects) (in this case e.g. is_zero is means that it is a Zero for the ring). Or they can be derived from expression's analyze: in this case we can create some class of assumption that are calculated (in this case is_zero can be means but it this sort of calculation is a difficult so called "zero test" problem). In any case we can realize in mind with what we deal exactly (now in the core somewhere we used is_zero in second sense).
 
@@ -196,7 +196,7 @@ And not to mention the fact that this would perform drastically differently in P
 #### Replacing global assumptions by local assumptions
 As outlined by Vinzent in the discussion of issue [[1884|http://code.google.com/p/sympy/issues/detail?id=1884]], even if global assumptions can be cleaned automatically as symbols die, this still would hardly be the desired behaviour. A better approach would be to use local assumptions, and inject a local assumptions context in the stack frame of the symbol creation. This has the disadvantage of being somewhat hackish, but apart from that it would have all the benefits of the above solution, plus more desirable semantics.
 
-*Vinzent:* 
+*Vinzent:*
 The idea is the following: In the old system assumptions were tied to symbols. We decided to decouple assumptions from symbols, so the new assumptions system was born. Tying assumptions to symbols had the advantage that they were also tied automatically to the local scope. The idea is to reproduce this behavior in the new system, by using "local assumptions" which are stored as a hidden variable in the local scope where the symbol was defined. This way, we can conserve the advantage of the old system.
 
 I think this approach in not as intrusive as other approaches, because it allows to use both assumption systems in parallel. This would allow to replace the old system gradually with the new one, without changing the interface. (If we decide to, we can still deprecate and remove the old syntax.)
