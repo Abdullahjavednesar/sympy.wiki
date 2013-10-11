@@ -95,6 +95,9 @@ symbolic), and of the latter is `sorted(exprs, key=default_sort_key)`, which
 will order the expressions in an arbitrary, but consistent way, even across
 platforms and Python versions.
 
+- `minpoly` now works with algebraic functions, like `minpoly(sqrt(x) + sqrt(x
++ 1), y)`.
+
 ## Backwards compatibility breaks and deprecations
 
 - Removed deprecated Real class and is_Real property of Basic, see [issue 1721](http://code.google.com/p/sympy/issues/detail?id=1721).
