@@ -96,6 +96,10 @@ Sum(f(i),(i,1,3)).subs(f(i),i**2), while S.change_index() is now used for other
 changes of summation or integration variables.  Support for finite and infinite
 sequence products has also been restored.
 
+### Physics
+
+- Initial work on gamma matrices, depending on the tensor module.
+
 ### Other
 
 - Arbitrary comparisons between expressions (like `x < y`) no longer have a
@@ -108,6 +112,10 @@ platforms and Python versions.
 
 - `minpoly` now works with algebraic functions, like `minpoly(sqrt(x) + sqrt(x
 + 1), y)`.
+
+- `exp` can now act on any matrix, even those which are not diagonalizable. It
+is also more comfortable to call it, `exp(m)` instead of just `m.exp()`, as
+was required previously.
 
 ## Backwards compatibility breaks and deprecations
 
