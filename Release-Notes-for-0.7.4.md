@@ -117,6 +117,8 @@ platforms and Python versions.
 is also more comfortable to call it, `exp(m)` instead of just `m.exp()`, as
 was required previously.
 
+- `sympify` now has an option `evaluate=False` that will not automatically simplify expressions like `x+x`.
+
 ## Backwards compatibility breaks and deprecations
 
 - Removed deprecated Real class and is_Real property of Basic, see [issue 1721](http://code.google.com/p/sympy/issues/detail?id=1721).
