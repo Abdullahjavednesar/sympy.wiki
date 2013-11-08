@@ -100,6 +100,11 @@ sequence products has also been restored.
 
 - Initial work on gamma matrices, depending on the tensor module.
 
+### Logic
+
+- New objects ``true`` and ``false`` which are ``Basic`` versions of the
+Python builtins ``True`` and ``False``.
+
 ### Other
 
 - Arbitrary comparisons between expressions (like `x < y`) no longer have a
