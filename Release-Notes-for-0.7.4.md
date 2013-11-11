@@ -7,6 +7,10 @@ PyPy.
 
 ## Major changes
 
+## Python 3
+
+SymPy now uses a single code-base for Python 2 and Python 3.
+
 ### Geometric Algebra
 
 The internal representation of a multivector has been changes to more fully
