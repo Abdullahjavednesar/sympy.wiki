@@ -1,7 +1,7 @@
 Here is a list of some of the mentors for Google Code-In.  The preferred communication is through our [mailing list](http://groups.google.com/group/sympy) or IRC channel (#sympy on freenode).  Specific mentors may be busy at various time throughout the program, so the best way is to contact the entire community.  This is also more aligned with the way that open source development works.
 
 # Aaron Meurer
-![Aaron Meurer](http://en.gravatar.com/userimage/7754439/ecebba885eadcbe6f2a6134d92bacead.jpg)
+![Aaron Meurer](https://en.gravatar.com/userimage/7754439/79ecff7265bdfdbe1f721fdc0062a735.jpg?size=200)
 
 **GitHub account**: https://github.com/asmeurer
 
