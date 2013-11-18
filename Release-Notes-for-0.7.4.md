@@ -119,6 +119,9 @@ symbolic), and of the latter is `sorted(exprs, key=default_sort_key)`, which
 will order the expressions in an arbitrary, but consistent way, even across
 platforms and Python versions.
 
+- Arbitrary comparisons between complex _numbers_ (for example,
+`I > 1`) now raise `TypeError` as well (see PR [#2510](https://github.com/sympy/sympy/pull/2510)).
+
 - `minpoly` now works with algebraic functions, like `minpoly(sqrt(x) + sqrt(x + 1), y)`.
 
 - `exp` can now act on any matrix, even those which are not diagonalizable. It
