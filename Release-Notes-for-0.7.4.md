@@ -119,8 +119,7 @@ symbolic), and of the latter is `sorted(exprs, key=default_sort_key)`, which
 will order the expressions in an arbitrary, but consistent way, even across
 platforms and Python versions.
 
-- `minpoly` now works with algebraic functions, like `minpoly(sqrt(x) + sqrt(x
-+ 1), y)`.
+- `minpoly` now works with algebraic functions, like `minpoly(sqrt(x) + sqrt(x + 1), y)`.
 
 - `exp` can now act on any matrix, even those which are not diagonalizable. It
 is also more comfortable to call it, `exp(m)` instead of just `m.exp()`, as
