@@ -2,7 +2,7 @@
 
 While beginning to work with the codebase I have stumbled a couple of
 times over the aforementioned problem. A situation occured in bug
-1321; also bug 360 is directly related. The "official" ticket is 2200.
+[1321](http://code.google.com/p/sympy/issues/detail?id=1321); also bug [360](http://code.google.com/p/sympy/issues/detail?id=360) is directly related. The "official" ticket is [2200](http://code.google.com/p/sympy/issues/detail?id=2200).
 You can find there also a link to previous discussion, though under a
 non-ideal heading. 
 
