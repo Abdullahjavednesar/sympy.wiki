@@ -1,9 +1,9 @@
 _Note: this page is still in progress: the core of the module is still not finished, but it's a good time to begin to gather new ideas for the following. See the discussion on [google groups](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)._
 
 Some articles speaking about the mathematical formulation of unit/dimension systems:
-* [Page1952] [C. H. Page, _Classes of units in the SI_](http://ajp.aapt.org/resource/1/ajpias/v20/i1/p1_s1). Am. J. of Phys. 20, 1 (1952): 1
-* [Page1978] [C. H. Page, _Units and Dimensions in Physics_](http://ajp.aapt.org/resource/1/ajpias/v46/i1/p78_s1). Am. J. of Phys. 46, 1 (1978): 78.
-* [deBoer1979] [J. de Boer, _Group properties of quantities and units_](http://ajp.aapt.org/resource/1/ajpias/v47/i9/p818_s1) Am. J. of Phys. 47, 9 (1979): 818.
+* [Page52] [C. H. Page, _Classes of units in the SI_](http://ajp.aapt.org/resource/1/ajpias/v20/i1/p1_s1). Am. J. of Phys. 20, 1 (1952): 1
+* [Page78] [C. H. Page, _Units and Dimensions in Physics_](http://ajp.aapt.org/resource/1/ajpias/v46/i1/p78_s1). Am. J. of Phys. 46, 1 (1978): 78.
+* [deBoer79] [J. de Boer, _Group properties of quantities and units_](http://ajp.aapt.org/resource/1/ajpias/v47/i9/p818_s1) Am. J. of Phys. 47, 9 (1979): 818.
 
 Here follow several proposition to improve the unit module.
 
