@@ -6,10 +6,15 @@ repository.  Then you can push in patches that passed review.
 
 Once the Pull Request (PR) is reviewed, click the green "Merge" button at the github PR page.
 
-Continue using the following url to clone the sympy repository, just like everybody else:
-https://github.com/sympy/sympy.git
+**Only use the merge button**. Don't try to do stuff from the command line, because it is too easy to mess stuff up, and it's not worth it (and plus, Travis won't run unless there is a pull request).
 
-(In particular, do not use the ``git@github.com:sympy/sympy.git`` url, even if you can now.)
+To make sure that you never accidentally push something to SymPy, run
+
+```shell
+$ git remote set-url origin git://github.com/sympy/sympy.git
+```
+
+(replace `sympy.git` with the name of the repo for the other repos). This will set your origin url to `git://`, which is read only. Note that this may cause issues if you are on a firewall or proxy, so if you have issues pulling, you may need to set it back.
 
 ## Checklist
 
