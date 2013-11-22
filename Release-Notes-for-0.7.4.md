@@ -91,14 +91,15 @@ release, following five types of equations are supported.
 ### Unification of Sum, Product, and Integral classes
 
 A new superclass has been introduced to unify the treatments of indexed
-expressions, such as Sum, Product, and Integral.  This enforced common behavior
-accross the objects, and provides more robust support for a number of
-operations.  For example, Sum's and Integral's can now be factored or expanded.
-And S.subs() can be used to substitute for expressions inside Sum that are
-independent of the index variables, including unknown functions,
-Sum(f(i),(i,1,3)).subs(f(i),i**2), while S.change_index() is now used for other
-changes of summation or integration variables.  Support for finite and infinite
-sequence products has also been restored.
+expressions, such as Sum, Product, and Integral.  This enforced common
+behavior accross the objects, and provides more robust support for a number of
+operations.  For example, Sums and Integrals can now be factored or expanded.
+`S.subs()` can be used to substitute for expressions inside a
+Sum/Integral/Product that are independent of the index variables, including
+unknown functions, for instance, `Integral(f(x), (x, 1, 3)).subs(f(x), x**2)`,
+while `Sum.change_index()` or `Integral.transform` are now used for other
+changes of summation or integration variables.  Support for finite and
+infinite sequence products has also been restored.
 
 ### Physics
 
