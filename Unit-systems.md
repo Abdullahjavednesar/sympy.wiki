@@ -1,33 +1,59 @@
-_Note: this page is still in progress: the core of the module is still not finished, but it's a good time to begin to gather new ideas for the following. See the discussion on [google groups](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)._
+This page aims to discuss open questions on unit systems (`sympy.physics.unitsystems`) in Sympy as well as possible improvements that can be made. You can propose your ideas and if you need help you can send me a message.
+
+For some historical discussions you can take a look at:
+* [google groups](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)
+* https://github.com/sympy/sympy/pull/1389 (aborted pull request)
+* (current pull request)
 
 Some articles speaking about the mathematical formulation of unit/dimension systems:
 * [Page52] [C. H. Page, _Classes of units in the SI_](http://ajp.aapt.org/resource/1/ajpias/v20/i1/p1_s1). Am. J. of Phys. 20, 1 (1952): 1
 * [Page78] [C. H. Page, _Units and Dimensions in Physics_](http://ajp.aapt.org/resource/1/ajpias/v46/i1/p78_s1). Am. J. of Phys. 46, 1 (1978): 78.
 * [deBoer79] [J. de Boer, _Group properties of quantities and units_](http://ajp.aapt.org/resource/1/ajpias/v47/i9/p818_s1) Am. J. of Phys. 47, 9 (1979): 818.
+* [LevyLeblond77] [J.-M. Lévy-Leblond, _On the Conceptual Nature of the Physical Constants_](<http://link.springer.com/article/10.1007%2FBF02748049>), La Rivista Del Nuovo Cimento 7, no. 2 (1977): 187-214.
+* [NIST] [_NIST reference on constants, units and uncertainties_](<http://physics.nist.gov/cuu/Units/introduction.html>).
 
-Here follow several proposition to improve the unit module.
+## Open questions
 
-## Dimensional analysis
+The module can already be used in daily life, but it will need some polishing in order to be fully convenient to use. In this section I suggest several points that could be improved.
 
-* Implement Buckingham Π theorem: find all adimensional quantities with n quantities and N base units.
-
-## Units
-
-* Add name to unit.
-* Units with offset (like °C).
-* Logarithmic units (dB, pH, bytes, etc.) : one has to take care to allow log in different basis (cf [deBoer1979]).
+Various points:
 * Verify that function arg are dimensionless (there is care to take with angles, cf the papers above).
 
-## Unit system
+### Operations with units and numbers
 
-* After an operation, search if the resulting units is the power or the multiple of an unit of the current system.
-* Extend to time system? (like hour/minutes/seconds) calendars?
-* Add prefixed units in two ways: either give a list of prefixes and all units of the system will have these prefixes, or give a dict as (unit): (list of prefixes) to associates only some prefixes.
+This is the big question: currently operations with units return either a unit or an instance Add/Mul/Pow. The main problem is for add/sub: we can get units with negative scale, which has no sense with regard to the way we defined them. The solution could be that every operation implying a unit return a quantity. For example 10*m return the quantity Quantity(10, m); similarly Unit(length, 10) - Unit(length, 20) returns Quantity(-10, m).
 
-## Quantities
+### Conversions
 
-* When a quantity can be expressed in a simpler way with a "bigger" unit, do conversion; e.g 1200 m → 1.2 km. Add a global option to disable this automatic conversion (and other conversion).
+A lot of work is needed to tie better units and unit systems. For example if one wants to define a quantity with Quantity("10 m"), we have somehow to say what is the current system. One could define a gloval variable SYSTEM which says in which system one wants to work, and then add some function in units to take this into account (but some people don't like global variables).
 
-## Misc
+We can also add a method to print quantities in term of the unit that makes its factor the closest of 1. For example 1.7e6 eV will be written 1.7 MeV.
+
+## Improvements
+
+### New unit systems
+
+Several systems have to be defined:
+* SI
+* Planck system
+* computer science system
+* astronomical (with ua, earth mass, solar radius, etc.)
+
+### Dimensional analysis
+
+A lot of things can be done with dimensional analysis.
+
+* Parse equations to check dimensions (there is already a function for this, but its very rough).
+* Implement Buckingham Π theorem: find all adimensional quantities with n quantities and N base units.
+
+### New objects
+
+Several kinds of new objects can be implemented:
+* Units with offset (like °C).
+* Logarithmic units (dB, pH, bytes, etc.) : one has to take care to allow log in different basis (cf [deBoer1979]).
+* Quantities with uncertainties.
+
+### Misc
 
 * Define sympy printing for the different objects (use the package siunitx for LaTeX).
+* Allow for time system? (like hour/minutes/seconds) calendars?
