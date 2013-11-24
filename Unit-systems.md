@@ -3,7 +3,7 @@ This page aims to discuss open questions on unit systems (`sympy.physics.unitsys
 For some historical discussions you can take a look at:
 * [google groups discussion](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)
 * https://github.com/sympy/sympy/pull/1389 (aborted pull request)
-* (current pull request)
+* https://github.com/sympy/sympy/pull/2628 (current pull request)
 
 Some articles speaking about the mathematical formulation of unit/dimension systems:
 * [Page52] [C. H. Page, _Classes of units in the SI_](http://ajp.aapt.org/resource/1/ajpias/v20/i1/p1_s1). Am. J. of Phys. 20, 1 (1952): 1
