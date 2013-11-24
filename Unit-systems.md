@@ -1,7 +1,7 @@
 This page aims to discuss open questions on unit systems (`sympy.physics.unitsystems`) in Sympy as well as possible improvements that can be made. You can propose your ideas and if you need help you can send me a message.
 
 For some historical discussions you can take a look at:
-* [google groups](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)
+* [google groups discussion](https://groups.google.com/forum/?fromgroups#!topic/sympy/XbWxpKS6S94)
 * https://github.com/sympy/sympy/pull/1389 (aborted pull request)
 * (current pull request)
 
