@@ -18,6 +18,8 @@ The module can already be used in daily life, but it will need some polishing in
 
 Various points:
 * Verify that function arg are dimensionless (there is care to take with angles, cf the papers above).
+* Parse Quantity argument like "10 m".
+* Should we add angles to MKS(A)?
 
 ### Operations with units and numbers
 
@@ -28,6 +30,10 @@ This is the big question: currently operations with units return either a unit o
 A lot of work is needed to tie better units and unit systems. For example if one wants to define a quantity with Quantity("10 m"), we have somehow to say what is the current system. One could define a gloval variable SYSTEM which says in which system one wants to work, and then add some function in units to take this into account (but some people don't like global variables).
 
 We can also add a method to print quantities in term of the unit that makes its factor the closest of 1. For example 1.7e6 eV will be written 1.7 MeV.
+
+### TODO
+
+* When a system display a unit, be sure that the object is compatible with the system.
 
 ## Improvements
 
