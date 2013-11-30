@@ -70,7 +70,7 @@ Real axes:
 
     >>> Interval(-1, 1)
     [-1, 1]
-    >>> Interval(-1, 1])**2
+    >>> Interval(-1, 1)**2
     [0, 1]
     
     >>> Interval(RR - S.Zero)
