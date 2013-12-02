@@ -101,6 +101,25 @@ while `Sum.change_index()` or `Integral.transform` are now used for other
 changes of summation or integration variables.  Support for finite and
 infinite sequence products has also been restored.
 
+In addition there were a number of fixes to the evaluation of nested sums
+and sums involving Kronecker delta functions,
+see [issue 3924](http://code.google.com/p/sympy/issues/detail?id=3924)
+and [issue 3987](http://code.google.com/p/sympy/issues/detail?id=3987).
+
+### Series
+
+- The `Order` object used to represent the growth of a function in series expansions
+as a variable tend to zero can now also represent growth as a variable tend to infinity.
+This also fixed a number of issues with limits.
+See [issue 234](http://code.google.com/p/sympy/issues/detail?id=234)
+and [issue 2670](http://code.google.com/p/sympy/issues/detail?id=2670).
+
+- Division by `Order` is disallowed,
+see [issue 1756](http://code.google.com/p/sympy/issues/detail?id=1756).
+
+- Addition of `Order` object is now commutative,
+see [issue 1180](http://code.google.com/p/sympy/issues/detail?id=1180).
+
 ### Physics
 
 - Initial work on gamma matrices, depending on the tensor module.
@@ -119,6 +138,7 @@ raise `TypeError` if `x < y` is symbolic.  A typical fix of the former is `if
 symbolic), and of the latter is `sorted(exprs, key=default_sort_key)`, which
 will order the expressions in an arbitrary, but consistent way, even across
 platforms and Python versions.
+See [issue 2832](http://code.google.com/p/sympy/issues/detail?id=2832).
 
 - Arbitrary comparisons between complex _numbers_ (for example,
 `I > 1`) now raise `TypeError` as well (see PR [#2510](https://github.com/sympy/sympy/pull/2510)).
@@ -130,6 +150,15 @@ is also more comfortable to call it, `exp(m)` instead of just `m.exp()`, as
 was required previously.
 
 - `sympify` now has an option `evaluate=False` that will not automatically simplify expressions like `x+x`.
+
+- Deep processing of `cancel` and `simplify` functions.
+`simplify` is now recursive through the expression tree.
+See e.g. [issue 3923](http://code.google.com/p/sympy/issues/detail?id=3923).
+
+- Improved the modularity of the codebase for potential subclasses,
+see [issue 3652](http://code.google.com/p/sympy/issues/detail?id=3652).
+
+- The SymPy cheatsheet was cleaned up.
 
 ## Backwards compatibility breaks and deprecations
 
