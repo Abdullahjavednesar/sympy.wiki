@@ -137,3 +137,69 @@ was required previously.
 - Removed deprecated 'each_char' option for symbols(), see [issue 1919](http://code.google.com/p/sympy/issues/detail?id=1919).
 - The `viewer="StringIO"` option to `preview()` has been deprecated. Use
   `viewer="BytesIO"` instead. See [issue 3984](https://code.google.com/p/sympy/issues/detail?id=3984).
+
+## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 55 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 20 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+- Ankit Agrawal
+- Tuomas Airaksinen*
+- Alkiviadis G. Akritas*
+- Tom Bachmann
+- Dmitry Batkovich*
+- Francesco Bonazzi*
+- Raoul Bourquin
+- Mike Boyle*
+- Alan Bromborsky
+- Lars Buitinck*
+- Ondřej Čertík
+- Mary Clark
+- Christopher Dembia
+- Yuriy Demidov*
+- Joachim Durchholz
+- James Fiedler*
+- Gilbert Gede
+- Manish Gill*
+- Brian E. Granger
+- Chetna Gupta
+- Harsh Gupta*
+- Randy Heydon
+- Alexander Hirzel
+- hm
+- Katja Sophie Hotz
+- Jeremy*
+- Sachin Joglekar
+- David Joyner*
+- Heiner Kirchhoffer*
+- Sergey B Kirpichev
+- Stefan Krastanov
+- Manoj Kumar
+- Ronan Lamy
+- Oliver Lee
+- David Li
+- Stephen Loo
+- Aaron Meurer
+- Jason Moore
+- Rick Muller*
+- Markus Müller*
+- Mateusz Paprocki
+- Mario Pernici
+- Pablo Puente*
+- QuaBoo*
+- Thilina Rathnayake
+- Vinit Ravishankar*
+- Timothy Reluga
+- Julien Rioux
+- Matthew Rocklin
+- Amit Saha*
+- Chris Smith
+- Cristóvão Sousa
+- Ramana Venkata
+- Sean Vig
+- Stefan van der Walt*
