@@ -166,6 +166,7 @@ see [issue 3652](http://code.google.com/p/sympy/issues/detail?id=3652).
 - Removed deprecated 'each_char' option for symbols(), see [issue 1919](http://code.google.com/p/sympy/issues/detail?id=1919).
 - The `viewer="StringIO"` option to `preview()` has been deprecated. Use
   `viewer="BytesIO"` instead. See [issue 3984](https://code.google.com/p/sympy/issues/detail?id=3984).
+- `TransformationSet` has been renamed to `ImageSet`.  Added public facing `imageset` function.
 
 ## Authors
 
