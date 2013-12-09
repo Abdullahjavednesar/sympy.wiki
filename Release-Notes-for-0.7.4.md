@@ -171,9 +171,9 @@ see [issue 3652](http://code.google.com/p/sympy/issues/detail?id=3652).
 ## Authors
 
 The following people contributed at least one patch to this release (names are
-given in alphabetical order by last name). A total of 55 people
+given in alphabetical order by last name). A total of 56 people
 contributed to this release. People with a * by their names contributed a
-patch for the first time for this release; 20 people contributed
+patch for the first time for this release; 21 people contributed
 for the first time for this release.
 
 Thanks to everyone who contributed to this release!
@@ -215,6 +215,25 @@ Thanks to everyone who contributed to this release!
 - David Li
 - Stephen Loo
 - Aaron Meurer
+- Jason Moore
+- Rick Muller*
+- Markus Müller*
+- Mateusz Paprocki
+- Mario Pernici
+- Pablo Puente*
+- QuaBoo*
+- rathmann*
+- Thilina Rathnayake
+- Vinit Ravishankar*
+- Timothy Reluga
+- Julien Rioux
+- Matthew Rocklin
+- Amit Saha*
+- Chris Smith
+- Cristóvão Sousa
+- Ramana Venkata
+- Sean Vig
+- Stefan van der Walt*- Aaron Meurer
 - Jason Moore
 - Rick Muller*
 - Markus Müller*
