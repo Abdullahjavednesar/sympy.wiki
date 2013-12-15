@@ -1,0 +1,1 @@
+This was a small bugfix release to fix an import issue on Windows (https://github.com/sympy/sympy/issues/2681).
