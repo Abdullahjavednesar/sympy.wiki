@@ -117,7 +117,7 @@ Related with:
 
 References:
 
-- http://www.texmacs.org/www.texmacs.org/joris/unif/unif.html
+- http://www.texmacs.org/joris/unif/unif.html
 -  [vdH97] J. van der Hoeven. Automatic asymptotics. PhD thesis, École polytechnique, Palaiseau, France, 1997. 
 - [vdH06] J. van der Hoeven. Transseries and real differential algebra, volume 1888 of Lecture Notes in Mathematics. Springer-Verlag, 2006. 
 
