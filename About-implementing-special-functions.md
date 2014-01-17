@@ -71,7 +71,8 @@ for getteing back `x` and `y`.
 
 TODO:
 
-* Are the args sorted? (Remebers me of a atan2 fix to finish)
+* Are the args sorted? (Reminds me of a atan2 fix to finish)
+// Anurag - Arguments are not sorted in my opinion. args[0] stores the first argument passed and so on. 
 
 
 # Function evaluation
