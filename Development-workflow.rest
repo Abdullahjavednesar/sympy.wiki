@@ -251,6 +251,7 @@ Sympy development uses a few tools that are not included in a basic Python distr
 
 * Sphinx documentation generator (package sphinx-doc on Debian-based systems)
 * Python coverage library (package python-coverage)
+* Programs needed for building docs, such as rsvg-convert.  An up-to-date list is is maintained in doc/README.rst.
 
 Basic git settings
 ~~~~~~~~~~~~~~~~~~
