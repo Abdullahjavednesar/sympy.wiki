@@ -352,7 +352,8 @@ This includes numerous smaller subprojects.
 * **Status**:  SymPy currently features Gosper algorithm and some heuristics
     for computing sums of expressions. Special preference is for summations of
     hypergeometric type. It would be very convenient to support more classes
-    of expressions, like (generalized) harmonic numbers etc.
+    of expressions, like (generalized) harmonic numbers etc. There is already
+    an complete algorithm rational expression summation.
 * **Idea**:  Algorithm due to Karr is the most powerful tool in the field of
     symbolic summation, which you will implement in SymPy. There are strong
     similarities between this method and Risch algorithm for the integration
