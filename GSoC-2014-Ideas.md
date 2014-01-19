@@ -213,6 +213,7 @@ look at
       * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
 
   * Lie groups and symmetry related:
+      * An implementation of these methods was done for first order ODEs during gsoc13. But we can do the same tricks for second order ODEs too. 
       * "Computer Algebra Solving of First Order ODEs Using Symmetry Methods" by
         E.S. Cheb-Terrab, L.G.S. Duarte and L.A.C.P. da Mota.
         There is a short (15 pages) and an updated (24 pages) version of this paper.
