@@ -51,6 +51,7 @@ not listed here.
 * High Priority
     * Assumptions
 * Detailed Projects: Mathematics
+    * Solvers
     * Group theory
     * Risch algorithm for symbolic integration
     * Ordinary Differential Equations
@@ -97,6 +98,45 @@ https://github.com/sympy/sympy/pull/2508.
 Numerous related tasks are mentioned in the "Ideas" section.
 
 ## Detailed Projects: Mathematics
+
+### Solvers
+
+SymPy already has a pretty powerful `solve` function, but the interface is a
+bit of a mess (see https://code.google.com/p/sympy/issues/detail?id=3560).
+
+There are some things that could be done in the solvers:
+
+- Refactor the code to use a hints system similar to the
+[ODE module](http://docs.sympy.org/latest/modules/solvers/ode.html#module-sympy.solvers.ode).
+
+- Try to clean up the public API. The functions for solving linear systems in
+  particular are messy.
+
+- Try to make the output of `solve()` more consistent.  Right now you have to
+  pass `dict=True` if you want the same output type regardless of the input.
+
+- Related to the previous point, support infinite solutions.
+
+- Create an unevaluated Solve object, for solutions that cannot be found
+  exactly. How could you unambiguously represent a specific solution (and not
+  any others)? This would be similar to `RootOf`, except for a more general
+  set of equations.
+
+- `solve` needs some way to say that it knows that it has found *all* the
+  solutions to an equation or system of equations. Right now, there are no
+  guarantees whatsoever about how many solutions `solve` has found, only that
+  the ones that it does find are correct.  But in many cases it can know that
+  it has found all of them (univariate polynomials are a simple example of
+  this). This sort of thing would be useful for many other things. For
+  instance, a function that tries to find the maximum or minimum of a function
+  via critical points would require this because it would need to be sure that
+  it hasn't missed any solutions.
+
+This project is difficult because it requires a good deal of thought in the
+application period.  You should have a clear plan of most of what you plan to
+do in your application: waiting until the Summer to do the designing will not
+work.
+
 
 ### Group theory
 
@@ -680,14 +720,6 @@ If you are willing to mentor, please add yourself here.  In parentheses, put
 your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
-* Stefan Krastanov (Krastanov)
-* Ondřej Čertík (certik)
-* Sean Vig (seanv775)
-* David Joyner (wdjoyner) - error-correcting codes, groups, cryptography
-* Mateusz Paprocki (mattpap) - parsing, code generation, interoperability
-* Dale Lukas Peterson (hazelnusse) - common subexpression elimination, sympy.physics.mechanics
-* Jason K. Moore (moorepants) - projects relating to sympy.physics.mechanics (e.g. code generation, tensor core, and symbolic dynamics)
-* Gilbert Gede (gilbertgede) - sympy.physics
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
