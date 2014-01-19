@@ -173,7 +173,9 @@ that can be done both for discrete groups and for Lie groups.
 
   * **Status** The algorithm has already been partially implemented, but there
     is plenty of work remaining to do.  Contact Aaron Meurer for more
-    information.
+    information. There was also work done in 2013, which hasn't been
+    completely merged yet. A good place to start would be to look at finishing
+    this work: https://github.com/sympy/sympy/pulls/cheatiiit.
 
   * **Idea** The Risch algorithm is a complete algorithm to integrate any
     elementary function.  Given an elementary function, it will either produce
