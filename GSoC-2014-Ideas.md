@@ -91,6 +91,9 @@ The difference between the two systems is outlined in the first two sections of 
 
 This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.  It is also very important and of high value to the SymPy community.
 
+You should take a look at the work started at
+https://github.com/sympy/sympy/pull/2508.
+
 Numerous related tasks are mentioned in the "Ideas" section.
 
 ## Detailed Projects: Mathematics
