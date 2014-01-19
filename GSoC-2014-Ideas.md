@@ -706,8 +706,8 @@ A very approximate difficulty guesstimate is given.
     it is somewhat vague.
 * Control theory. systems for Maple and Mathematica might provide insight
   here. http://www.mcs.anl.gov/~wozniak/papers/wozniak_mmath.pdf might be useful.
-* Diophantine Equations: SymPy doesn't have any support for solving these, so
-  there is a lot of work to do.
+* Diophantine Equations: SymPy does have substantial support for solving these, never the less
+  there is more work possible to improve the solver.
 
 ## Non-Ideas
 
