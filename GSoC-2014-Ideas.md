@@ -132,6 +132,10 @@ There are some things that could be done in the solvers:
   via critical points would require this because it would need to be sure that
   it hasn't missed any solutions.
 
+- You could also implement more solvers for equations that can't be solved
+  along the way.  The ability to represent infinitely many solutions in
+  particular will open many possibilities for new solvers.
+
 This project is difficult because it requires a good deal of thought in the
 application period.  You should have a clear plan of most of what you plan to
 do in your application: waiting until the Summer to do the designing will not
