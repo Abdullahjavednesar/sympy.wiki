@@ -136,6 +136,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg update some.branch
 | git checkout some.branch # ''Note that "git branch some.branch" is '''not''' the same as this.''
 |-
+| hg up -d 2014-01-01
+| git checkout `git rev-list -n 1 --before="2014-01-21 00:00" master`
+|-
 | hg qimport
 | stg something (A separate patch manager extension is probably not necessary in git -- normal workflow combined with git rebase -i should cover your needs)
 |-
