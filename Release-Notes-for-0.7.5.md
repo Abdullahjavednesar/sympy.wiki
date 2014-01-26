@@ -10,7 +10,7 @@ PyPy.
 
 * fancy indexing of matrices is now provided, e.g. `A[:, [1, 2, 5]]` selects all rows and only 3 columns.
 
-* enumeration of multisets has been greatly enhanced
+* enumeration of multisets has been greatly enhanced (see new file sympy.utilities.enumerative.py)
 
 * `distance` methods were added to Line and Ray to compute the shortest distance to them from a point.
 
@@ -19,6 +19,8 @@ at a normal angle.
 
 * `inv_quick` and `det_quick` were added as functions in solvers.py to fascilitate fast solution of
 small symbolic matrices; their use in solve has reduced greatly the time needed to solve such systems.
+
+* `solve_univariate_inequality` has been added to sympy.solvers.inequalities.py.
 
 ## Minor changes
 
@@ -29,6 +31,12 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
 * It is no longer necessary to provide nargs to objects subclassed from Function unless
 an eval method is not defined. (If eval is defined, the number of arguments will be
 inferred from its arguments.)
+
+* geometric Point creation will be faster since simplification is done only on Floats
+
+* solutions from solve of equations involving multiple log terms are more robust
+
+* idiff can now return higher order derivatives
 
 ## Backwards compatibility breaks and deprecations
 
@@ -43,3 +51,7 @@ by providing slices or list of rows/columns to matrix directly, e.g. `A[:, [1, 2
 `(4*x*y).extract_multiplicatively(-2*x)` will return None.
 
 * the shape of the result from `M.cross(B)` now has the same shape as matrix M.
+
+* input to a function created by lambdify no longer needs to be flattened if it involves iterables
+
+* factorial of negative numbers is no longer 0
