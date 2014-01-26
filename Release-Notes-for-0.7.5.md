@@ -5,4 +5,11 @@ PyPy.
 
 ## Major changes
 
+* New routines for efficiently compute the _dispersion_ of a polynomial
+  or a pair thereof.
+
+## Minor changes
+
+* Some improvements of the gamma function.
+
 ## Backwards compatibility breaks and deprecations
