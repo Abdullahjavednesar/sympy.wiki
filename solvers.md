@@ -5,12 +5,10 @@ Solvers
 
 ### Polynomials
 
-Any univariate polynomial upto degree four can be solved by sympy.
+Any univariate polynomial up to degree four can be solved by sympy.
 It is known that there can be no general formula for solving fifth or higher
 order polynomials in terms of their radical but nevertheless many special type
 of higher order polynomials that can be solved by sympy.
-Methods to solve solvable quintics are implemented in sympy. Methods to solve
-solvable sixtic and septic polynomials can be added in future.
 
 `sympy.poly.polyroots` holds the code to solve polynomials.
 
