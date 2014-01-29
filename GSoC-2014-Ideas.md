@@ -729,7 +729,7 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 
-*Sachin Joglekar (srjoglekar246) (First Order logic, Optimization of logic SAT solver)
+* Sachin Joglekar (srjoglekar246) (First Order logic, Optimization of logic SAT solver)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
