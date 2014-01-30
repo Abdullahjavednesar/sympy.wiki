@@ -414,6 +414,12 @@ Note, not all of these questions are unanswered.  It's probably a good idea to
 discuss this with us (as always) if you are interested, as we will probably
 have some ideas ourselves on how to answer these questions.
 
+#### A Strategy for step-by-step
+
+The logic behind many SymPy operations is separated into several small methods.  For example objects like `sin` or `exp` have `_eval_derivative` methods that are called as SymPy evaluates the derivative of a complex expression like `sin(exp(x))`.  By capturing the inputs and outputs of all of these small methods we can collect a great quantity of information.  This approach of capturing the inputs of many internal functions is similar to logging systems traditionally used to analyze large codebases.  We should investigate how they work and if they cause any problems with normal operation.  Once this source of information is available we can then think about interesting ways to visualize and to interact with it.
+
+This approach is straightforward intellectually but may require the student to interact with a lot of the codebase.  Approaches like `_eval_derivative` are ubiquitous throughout SymPy but often have small variations in different modules.
+
 ## Detailed subprojects in Physics
 
 ### Symbolic quantum mechanics (sympy.physics.quantum)
