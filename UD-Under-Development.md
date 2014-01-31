@@ -98,19 +98,26 @@ Can be use Sequences to describe infinite number of points in (or out of) interv
 
 ## Singularities
 
-(Yuri GSoC-2011 concern this topic too)
-
     >>> singularities(1/x)
     [0]  # Infinite singularity
 
+Current Status:
+
+An implementation for rational functions is being discussed at https://github.com/sympy/sympy/pull/2723. An implementation for `exp-log` functions was also being tried. You fork that code from https://github.com/hargup/sympy/tree/singularities, in that see sympy.calculus.singularites. For a possibly more generalized approach see https://github.com/sympy/sympy/pull/2723#issuecomment-33714986.
+
 Needed for:
 
-- to analyse the continuous of functions 
+- to analyze the continuous of functions
+- improving plots of functions with infinite discontinuities, (eg., try plotting `1/x` for `x` in -1 to 1). 
     
 Might use other topics:
 
 - Solve (for finding the roots in denominator)
 - Resolve question is_equal_zero (mixing python == and relative operation with expressions, `zero-test` problem)
+
+Possible roadblocks:
+
+- Solve is not reliable and it is not guaranteed that it will return all the possible solution.
 
 Related with:
 - sympy/polys/algebratools.py: Field
