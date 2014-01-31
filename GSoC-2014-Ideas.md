@@ -384,7 +384,7 @@ This includes numerous smaller subprojects.
 
 * **Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, NumPy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
 
-### Step-by-step Expression Manipulation
+### Step-by-step Expression Visualization
 
 Many times, people ask how they can tell what some functions are doing.  For
 example, they want to know step by step how something like `diff(x*sin(x**2),
@@ -414,6 +414,16 @@ and make things extensible?
 Note, not all of these questions are unanswered.  It's probably a good idea to
 discuss this with us (as always) if you are interested, as we will probably
 have some ideas ourselves on how to answer these questions.
+
+#### A Strategy for step-by-step
+
+The logic behind many SymPy operations is separated into several small methods.  For example objects like `sin` or `exp` have `_eval_derivative` methods that are called as SymPy evaluates the derivative of a complex expression like `sin(exp(x))`.  By capturing the inputs and outputs of all of these small methods we can collect a great quantity of information about the steps that SymPy takes.  We can see that `exp._eval_derivative` took in `exp(x)` and returned `exp(x)` and that `sin._eval_derivative` took in `sin(exp(x))` and returned `cos(exp(x))*exp(x)`.  These input-output pairs for each method are probably sufficient to illustrate how SymPy solves problems in many domains.  
+
+This approach of capturing the inputs of many internal functions is similar to logging systems traditionally used to analyze large codebases.  We should investigate how they work and if they cause any problems with normal operation.  
+
+Once this source of information is available we can then think about interesting ways to visualize and to interact with it.  A good solution will not irrevocably tie the data stream to a particular visualization technique.
+
+This approach is straightforward intellectually but may require the student to interact with a lot of the codebase.  Approaches like `_eval_derivative` are ubiquitous throughout SymPy but often have small variations in different modules.
 
 ## Detailed subprojects in Physics
 
