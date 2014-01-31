@@ -751,6 +751,8 @@ your link-id from http://www.google-melange.com.
 
 * Sachin Joglekar (srjoglekar246) (First Order logic, Optimization of logic SAT solver)
 
+* Matthew Rocklin (mrocklin) (Step-by-step expression manipulation)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
