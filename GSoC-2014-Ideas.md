@@ -78,6 +78,7 @@ not listed here.
     * Parsing
     * Automating our release process
     * Improve the plotting module
+    * Benchmarks
 * Ideas
 
 
@@ -213,7 +214,7 @@ look at
       * Corresponding ISSAC 08 paper: http://www.mathematik.uni-kassel.de/~debeerst/master/paper_issac2008.pdf
 
   * Lie groups and symmetry related:
-      * An implementation of these methods was done for first order ODEs during gsoc13. But we can do the same tricks for second order ODEs too. 
+      * An implementation of these methods was done for first order ODEs during gsoc13. But we can do the same tricks for second order ODEs too.
       * "Computer Algebra Solving of First Order ODEs Using Symmetry Methods" by
         E.S. Cheb-Terrab, L.G.S. Duarte and L.A.C.P. da Mota.
         There is a short (15 pages) and an updated (24 pages) version of this paper.
@@ -605,7 +606,16 @@ A very approximate difficulty guesstimate is given.
   * Improve textplot so that it can support all kinds of plots using
     ASCII/Unicode characters right in the terminal (with no dependencies).
 
+### Benchmarks
 
+Speed is important for SymPy. One issue is that it's difficult to tell what is
+too slow, and, more importantly, if a given change makes things faster or
+slower.
+
+SymPy needs more benchmarks. It also needs an automated system to run them
+(similar to PyPy, you should look at what they are using). That way, when
+someone when someone adds some code that slows things down in an unexpected
+way, we will know about it.
 
 ## Ideas
 
