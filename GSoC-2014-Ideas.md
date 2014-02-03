@@ -757,6 +757,8 @@ your link-id from http://www.google-melange.com.
 
 * Sean Vig (seanv775)
 
+* Mateusz Paprocki (mattpap)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
