@@ -753,7 +753,7 @@ your link-id from http://www.google-melange.com.
 
 * Matthew Rocklin (mrocklin) (Step-by-step expression manipulation)
 
-* Ondřej Čertík (certik)
+* Stefan Krastanov (Krastanov) (plotting module, diffgeom module)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
