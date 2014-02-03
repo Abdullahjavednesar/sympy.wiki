@@ -753,6 +753,8 @@ your link-id from http://www.google-melange.com.
 
 * Matthew Rocklin (mrocklin) (Step-by-step expression manipulation)
 
+* Ondřej Čertík (certik)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
