@@ -755,6 +755,8 @@ your link-id from http://www.google-melange.com.
 
 * Stefan Krastanov (Krastanov) (plotting module, maybe diffgeom module)
 
+* Sean Vig (seanv775)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
