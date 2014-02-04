@@ -233,6 +233,7 @@ the program.
 **What will you do to encourage your accepted students to stick with the
 project after Google Summer of Code concludes?**
 
+This year we plan to require each student to spend at least 10% ore more time in reviewing other students pull requests (PRs). That way, they will become more integrated in our community and hopefully more likely to stay after the GSoC is over. Historically, students that were active in our PR queue were more likely to stay afterwards.
 
 Making sure that the accepted students stick around has been the most
 important thing for us (besides their actually finishing their projects),
