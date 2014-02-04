@@ -759,7 +759,7 @@ your link-id from http://www.google-melange.com.
 
 * Mateusz Paprocki (mattpap)
 
-* Jason Moore (sympy.physics.vector, sympy.physics.mechanics, vector calculus package, PyDy)
+* Jason Moore (moorepants) (sympy.physics.vector, sympy.physics.mechanics, vector calculus package, PyDy)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
