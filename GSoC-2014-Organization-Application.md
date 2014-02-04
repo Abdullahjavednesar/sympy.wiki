@@ -348,11 +348,11 @@ fit anywhere else on the application?** (not required)
 
 # Links (This is not part of the application)
 
-- [[GSoC-2013-Ideas]] -- Ideas for Google Summer of Code projects
-- [[GSoC-2013-Application-Template]] -- The template for student applications
+- [[GSoC-2014-Ideas]] -- Ideas for Google Summer of Code projects
+- [[GSoC-2014-Application-Template]] -- The template for student applications
   for Google Summer of Code.
-- [[GSoC-2013-Current-Applications]] -- A list of active proposals.
-- [[GSoC-2012-Report]] -- Report for the GSoC 2012
+- [[GSoC-2014-Current-Applications]] -- A list of active proposals.
+- [[GSoC-2013-Report]] -- Report for the GSoC 2013
 - [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
   of Code applications from the past.
 
