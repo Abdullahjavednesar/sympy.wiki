@@ -228,10 +228,6 @@ look at
       * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
       * And probably some more by these authors ...
 
-  * Solutions in terms of Series
-      * "An algorithmic approach to exact power series solutions of second order linear homogeneous differential equations with polynomial coefficients" by Onur Kiymaz, Seref Mirasyedioglu
-      * Google for "series solve axiom" ...
-
 
 ### Series expansions
 
