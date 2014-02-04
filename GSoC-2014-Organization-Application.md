@@ -56,10 +56,10 @@ instead of directly to SymPy.
 **How many potential mentors do you have for this year's program? What
 criteria did you use to select them?**
 
-Our mentors will be chosen from members of the community who have shown
+We currently have 8 signed up mentors. They have been chosen from members of the community who have shown
 themselves to be committed to the development of SymPy.  This means that they
 will be familiar both with the code base and with git, so they will be able to
-help the students effectively with these.  Also, if possible, we will choose
+help the students effectively with these.  Also, we put lots of effort in choosing
 mentors who are familiar with the concepts that the student will be
 implementing.  In SymPy, these are often mathematically complicated, so it is
 useful to have a mentor who understands them well.  And of course, if someone
