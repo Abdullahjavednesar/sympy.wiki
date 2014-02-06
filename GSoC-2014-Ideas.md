@@ -528,6 +528,17 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 *  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
 * Also see https://pydy.org/google_summer_of_code
 
+## Detailed subprojects in CSymPy
+
+[CSymPy](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
+
+Please contact the SymPy list (or Ondřej Čertík) for
+questions about the CSymPy related topics.
+
+### Implement Fast Series Expansion
+
+* **Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h). They can differentiate themselves, but series expansion is not implemented yet.
+* **Idea**: Implement fast series expansion by following the similar design in SymPy. Add the `.taylor_term()` method that efficiently returns the n-th Taylor term. Then implement general machinery that uses this to return a series expansion
 
 ## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
