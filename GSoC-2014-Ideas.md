@@ -535,10 +535,17 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 Please contact the SymPy list (or Ondřej Čertík) for
 questions about the CSymPy related topics.
 
+### Implement More Elementary Functions
+
+* **Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h).
+* **Idea**: Implement more elementary functions. See the SymPy's [implementation](https://github.com/sympy/sympy/tree/master/sympy/functions) for ideas.
+* **Difficulty**: medium
+
 ### Implement Fast Series Expansion
 
 * **Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h). They can differentiate themselves, but series expansion is not implemented yet.
 * **Idea**: Implement fast series expansion by following the similar design in SymPy. Add the `.taylor_term()` method that efficiently returns the n-th Taylor term. Then implement general machinery that uses this to return a series expansion
+* **Difficulty**: medium
 
 ## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
