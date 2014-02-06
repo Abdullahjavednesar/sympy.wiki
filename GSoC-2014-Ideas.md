@@ -759,6 +759,8 @@ your link-id from http://www.google-melange.com.
 
 * Ondřej Čertík (certik)
 
+* Chetna Gupta (chetna) (Risch Algorithm, Integration Module, Karr Algorithm)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
