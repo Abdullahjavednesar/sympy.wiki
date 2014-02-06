@@ -547,6 +547,12 @@ questions about the CSymPy related topics.
 * **Idea**: Implement fast series expansion by following the similar design in SymPy. Add the `.taylor_term()` method that efficiently returns the n-th Taylor term. Then implement general machinery that uses this to return a series expansion
 * **Difficulty**: medium
 
+### Improve Python wrappers
+
+* **Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
+* **Idea**: Make `CSymPy` work with `Sage`. This requires implementing the `_sage_` methods as well as converting from `Sage`. This would be tested in a similar way as in SymPy, see e.g. the [sympy/external/tests/test_sage.py](https://github.com/sympy/sympy/blob/master/sympy/external/tests/test_sage.py) and [.travis.yml](https://github.com/sympy/sympy/blob/master/.travis.yml#L101) as well as [bin/test_travis.sh](https://github.com/sympy/sympy/blob/master/bin/test_travis.sh#L16) for this. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `CSymPy` works out of the box in both SymPy and Sage. As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings.
+* **Difficulty**: easy/medium
+
 ## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
 ### SymPy subprojects related to GUIs and user interaction
