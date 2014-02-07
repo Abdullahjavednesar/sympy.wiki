@@ -9,57 +9,38 @@ From previous experiences, we've found that GSoC is an effective way to get
 students involved in the project, by coding on a specific task with a finite
 timeline.
 
-It will be beneficial for the project, since each year this has proven to give
-a huge boost to the project, and it will be beneficial for the students, who
-will get the chance to write code for an open source project (and get paid for
-it).
+It will be beneficial for the project and the students, who will get the
+chance to write code for an open source project (and get paid for it).
 
-Our participation from two years ago as an official mentoring organization for
-the first time was very successful.  A full report is available at
-[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]].  See also the
-summary on the Google Open Source Blog
-[[http://google-opensource.blogspot.com/2011/12/students-add-to-sympy.html]].
-All nine of our students that year passed their final evaluations.  We
-received boosts to many parts of our code base as a result.  Almost all of
-these projects would have never happened without GSoC, as our active community
-members would not have the time to do this work nor, in many cases, the
-background knowledge required for the implementation.
+Our participation from the past three years as an official mentoring
+organization has been very successful.  A full reports are available at
+[[https://github.com/sympy/sympy/wiki/gsoc-2011-report]],
+[[https://github.com/sympy/sympy/wiki/gsoc-2012-report]], and
+[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]]. We received boosts
+to many parts of our code base as a result.
 
-This also boosted our community, as 5 of the 9 students are still active till
-today.  Indeed, at the time of this writing, half of the core developers with
-push access to the main development repo originated as GSoC students (7 out of
-14).  Without this program, it is unlikely that any of them would have ever
-joined the project.
+Almost all of these projects would have never happened without GSoC, as our
+active community members would not have the time to do this work.  Or, as is
+more often the case, they would not have the background knowledge to do the
+projects.  Due to the highly technical nature of SymPy, many projects require
+an advanced knowledge in some mathematical area to complete. GSoC gives us the
+opportunity to find people capable of completing such projects.
 
-We have also participated in the Google Code-in in 2011.  See the summary at
-[[http://google-opensource.blogspot.com/2012/02/google-code-in-students-simply-best.html]].
-Thanks to that, many little things all over SymPy got fixed that otherwise
-wouldn't (SymPy Live improvements, mobile version of the site, translations of
-the site, our Sphinx documentation, doctests, docstrings and many other).  One
-of those students even continues to contribute to SymPy today, leading to
-things like a complete rewrite of SymPy Gamma.
-
-Last year we had 6 students, and the overall boost to SymPy has been enormous
-as well.  And again, few if any of the projects would have been done at all
-without the program.
-
-Before 2011, SymPy had participated in GSoC under the umbrella of the
-Python Software Foundation, the Space Telescope Science Institute, and
-Portland State University.  However, there is more competition for students
-applying under an umbrella organization, meaning that SymPy might not get as
-many students accepted as we would like or could handle.  Also, umbrella
-mentoring organizations may limit what applications are accepted to work on
-SymPy based on what they see as being beneficial to their own organization,
-instead of directly to SymPy.
-
+At the time of this writing, half of the core developers with push access to
+the main development repo originated as GSoC students (6 out of 15), including
+the lead developer.  Without this program, it is unlikely that any of them
+would have ever joined the project.
 
 **How many potential mentors do you have for this year's program? What
 criteria did you use to select them?**
 
-We currently have 8 signed up mentors. They have been chosen from members of the community who have shown
-themselves to be committed to the development of SymPy.  This means that they
-will be familiar both with the code base and with git, so they will be able to
-help the students effectively with these.  Also, we put lots of effort in choosing
+<!-- Make sure to update this number before submitting -->
+
+We currently have 9 mentors signed up (see the bottom of our ideas page). They
+have been chosen from members of the community who have shown themselves to be
+committed to the development of SymPy.  This means that they will be familiar
+both with the code base and with git, so they will be able to help the
+students effectively with these.  Also, we put lots of effort in choosing
 mentors who are familiar with the concepts that the student will be
 implementing.  In SymPy, these are often mathematically complicated, so it is
 useful to have a mentor who understands them well.  And of course, if someone
@@ -71,9 +52,9 @@ project.
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
 
-In particular, fourteen people have push access to the main SymPy repository
-at the time of writing this text. Those are people that have already proven to
-be part of the SymPy community and proven that they can be trusted. This is an
+In particular, fifteen people have push access to the main SymPy repository at
+the time of writing this text. Those are people that have already proven to be
+part of the SymPy community and proven that they can be trusted. This is an
 obvious pool of people to choose from. However, in the past, we also had
 excellent experience when we choose a mentor from outside this pool, for
 example a university professor familiar with the field of the project. In that
@@ -84,10 +65,10 @@ In 2011, we made a big push for students to be active in the community, so
 that instead of just talking with their mentors directly, they ask questions
 on the public mailing list or IRC channel, where even if the mentor is the
 only one to answer, everyone will see and have a chance to comment.  We found
-that this led to a huge increase in involvement after the program. As noted
-above, five of the nine students from 2011 are still active in the
-community. In contrast, only one of the five students from 2010 was active a
-year ago.
+that this led to a huge increase in involvement after the program. Five of the
+nine students from 2011 are still active in the community a year later, and
+three are still active today. In contrast, only one of the five students from
+2010 was active a year later.
 
 Therefore, one of the key roles of the mentors will be to push the students to
 participate openly as much as possible.  Thus, though it will still be the
@@ -97,7 +78,6 @@ will serve to "mentor" the students in that they will follow their work and
 participate in design discussions. In the past, we have even had members of
 the user community be active in certain projects that were exciting new
 developments, leading to things like pull requests against students' code.
-
 
 **What is your plan for dealing with disappearing students?**
 
@@ -157,7 +137,7 @@ it will be to everyone's benefit if the student can be brought back on track.
 We believe that it should not come as an honest surprise to the student if he
 or she is ultimately failed.
 
-From the 30 students that SymPy had so far, one project had to be ended at
+From the students that SymPy had so far, one project had to be ended at
 midterm, and we followed the above procedure in that case.
 
 **What is your plan for dealing with disappearing mentors?**
@@ -166,6 +146,10 @@ Traditionally, SymPy has had a lot of willing backup mentors. We are in
 frequent contact with all our mentors and we have collaborated with each other
 for several years, so we do not expect that such thing would happen.  However,
 we will assign a backup mentor for each student just in case.
+
+Many of our mentors have mentored with us in the past, so we have an idea of
+how reliable they are. We will be more cautious with new mentors, being sure
+to always pair them with a more seasoned mentor.
 
 Furthermore, we encourage students to interact with the whole community, and
 ask the whole community for help (i.e., on the IRC channel or on the mailing
@@ -178,13 +162,18 @@ become less available for a little while, it will not be a huge issue for this
 reason.  Additionally, in the past, exceptional GSoC students have helped each
 other out, though obviously we will not rely on this happening.
 
+We will also make sure to not request or assign too many slots. For example,
+if we have ten mentors, then we should not request ten slots, because that
+will stretch us too thin, an there will be no backup people if a mentor
+disappears. It would be better to only request five slots in that case.
+
 If, given the above, there is still some problem, both of the admins, Aaron
 Meurer (the current project leader) and Ondřej Čertík (the former project
 leader) are ready to step up and become a mentor or co-mentor for any project
 if needed.
 
-As shown by the past six years of our experience with GSoC, this model seems
-to work very well for us.
+As shown by the past years of our experience with GSoC, this model seems to
+work very well for us.
 
 **What steps will you take to encourage students to interact with your
 project's community before and during the program?**
@@ -192,7 +181,7 @@ project's community before and during the program?**
 
 We require all applicants to submit a patch to the project that gets reviewed
 and pushed in (see
-[[https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Template]] for a
+[[https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Template]] for a
 full list of our requirements).  We do not require that this be a particularly
 complicated patch.  In fact, we will reference to them the easy to fix issues
 in our tracker:
@@ -203,10 +192,9 @@ This is so that we can make sure that they can submit a patch and use git (if
 they can't we teach them at this stage) and also so that we have some
 experience with how they interact over email and other communication media.
 We will communicate with them very frequently before they are accepted, and
-try to get them involved in our community.  As was discussed in the previous
-questions, if we find that a student cannot do these fundamental things, then
-he or she will not be accepted to the program, even if their work and
-application are otherwise high quality.
+try to get them involved in our community.  If we find that a student cannot
+do these fundamental things, then he or she will not be accepted to the
+program, even if their work and application are otherwise high quality.
 
 During the program, they need to blog once a week about their progress and are
 encouraged to become active members of our community.  The mentors will also
@@ -233,7 +221,13 @@ the program.
 **What will you do to encourage your accepted students to stick with the
 project after Google Summer of Code concludes?**
 
-This year we plan to require each student to spend at least 10% ore more time in reviewing other students pull requests (PRs). That way, they will become more integrated in our community and hopefully more likely to stay after the GSoC is over. Historically, students that were active in our PR queue were more likely to stay afterwards.
+This year we plan to require each student to spend at least 10% or more of
+their time in reviewing other people's pull requests (PRs) (most of these will
+invariably be from other GSoC students, since they tend to be the most active
+contributors during the summer time). That way, they will become more
+integrated in our community and hopefully more likely to stay after the GSoC
+is over. Historically, students that were active in our PR queue were more
+likely to stay afterwards.
 
 Making sure that the accepted students stick around has been the most
 important thing for us (besides their actually finishing their projects),
@@ -244,10 +238,9 @@ involved with the project on the long term.
 We have found that the most effective way to get students hooked in is to
 directly encourage them to post and discuss issues on our public mailing list
 and to publicly help other people (not just other GSoC students but anybody
-who needs help). We also encourage them to review pull requests at GitHub of
-other people --- that is maybe the best way to get students integrated in our
-community --- and not be afraid to spent 10% (or even 20%) of their time doing
-just that.
+who needs help).
+
+<!-- We need to either fix planet by the deadline or remove this -->
 
 After the program is over, the students already have their blogs, which are
 synchronized with [[http://planet.sympy.org/]], and usually if they blogged
@@ -258,18 +251,22 @@ stuck around and continued to work with the community).
 
 It all depends how they like our community and how they communicate with
 others, so we will try hard to make them feel comfortable so that they will
-stick around.  We do encourage all students to stick around and become regular
-members of the community.  Sometimes they do, and become valuable contributors
-and sometimes they even participate in Google Summer of Code again in future
-years, either as a students again or as mentors.  Other times, they move on to
-do their own things, though often they will still sometimes submit bug reports
-or patches.  We will try to accept students who are likely to become regular
-contributors to the community after the program ends, because that will
-benefit SymPy the most.  But we do realize that people can become interested
-in other things, so while we do not require this of students (if it were even
-possible to require such a thing), we let them know that our expectation, as
-well as the expectation of the GSoC program, is to "contribute to open source,
-while getting paid, and stick around later and contribute more," as opposed to
+stick around.  This is how we treat all contributors to our project, not just
+GSoC students, because we have found that it's the best way to get people to
+contribute again.
+
+We do encourage all students to stick around and become regular members of the
+community.  Sometimes they do, and become valuable contributors and sometimes
+they even participate in Google Summer of Code again in future years, either
+as a students again or as mentors.  Other times, they move on to do their own
+things, though often they will still sometimes submit bug reports or patches.
+We will try to accept students who are likely to become regular contributors
+to the community after the program ends, because that will benefit SymPy the
+most.  But we do realize that people can become interested in other things, so
+while we do not require this of students (if it were even possible to require
+such a thing), we let them know that our expectation, as well as the
+expectation of the GSoC program, is to "contribute to open source, while
+getting paid, and stick around later and contribute more," as opposed to
 "getting paid, while contributing to open source, and move on after the job is
 finished."
 
@@ -279,6 +276,8 @@ finished."
 **Are you an established or larger organization who would like to vouch for a
   new organization applying this year? If so, please list their name(s)
   here.** (not required)
+
+<!-- PyDy, if they are applying -->
 
 **If you chose "veteran" in the organization profile dropdown, please
   summarize your involvement and the successes and challenges of your
@@ -320,7 +319,13 @@ projects. The details are here:
 
 [[https://github.com/sympy/sympy/wiki/GSoC-2012-Report]]
 
-A total of 30 out of 31 GSoC projects (29 out of 30 students) were successful,
+In 2013, we participated as an official mentoring organization for the third
+time. We mentored seven students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]]
+
+A total of 37 out of 38 GSoC projects (36 out of 37 students) were successful,
 and they incredibly boosted SymPy's development. Some of the students who did
 this program have continued developing for SymPy after the program ended,
 again helping to boost the program.  Not only are these students sticking
@@ -346,6 +351,8 @@ most cases, lack of knowledge required to implement the project.
 
 **Is there anything else we should know or you'd like to tell us that doesn't
 fit anywhere else on the application?** (not required)
+
+<!-- Anything we should put here? -->
 
 # Links (This is not part of the application)
 
