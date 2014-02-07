@@ -1,14 +1,13 @@
 Solvers
 ========
 
-## Univariate Equation without symbolic coefficients
+* NOTE: The audit of the solvers module is not yet complete, so the description given here might not be complete
+or accurate.
+
+## Univariate Equation without symbolic coefficents
 
 ### Polynomials
-
-Any univariate polynomial up to degree four can be solved by sympy.
-It is known that there can be no general formula for solving fifth or higher
-order polynomials in terms of their radical but nevertheless many special type
-of higher order polynomials that can be solved by sympy.
+Any univariate polynomial up to degree four can be solved by sympy. It is known that there can be no general formula for solving fifth or higher order polynomials in terms of their radical but nevertheless many special type of higher order polynomials that can be solved by sympy.
 
 `sympy.poly.polyroots` holds the code to solve polynomials.
 
@@ -16,27 +15,28 @@ of higher order polynomials that can be solved by sympy.
 ### Pure hyperbolic or Pure trigonometric Equations
 
 They are basically solved by converting the expression into polynomials with
-suitable generator. Hyperbolics are rewritten in terms of exponentials and
+suitable generator. Hyperbolics are rewriten in terms of exponentials and
 trigonometric functions are written in terms of tan. Then if the expression is
 a rational expression in tan with a single generator, it is solved as an univariate 
 rational.
-If it isn't then it is converted to exponential with imaginary powers.
+If it isn't then it is converted to exponential with imaginary coefficients.
 
 For example:
 
 `cos(x) + sin(x)` gets converted to `(-tan(x/2)**2 + 1)/(tan(x/2)**2 + 1) + 2*tan(x/2)/(tan(x/2)**2 + 1)`
-This expression has `-tan(x/2)**2 + 2*tan(x/2) + 1` as it's numerator which has a solution as `tan(x/2) = 1 +- sqrt(2)`. From it value of `x` can be calculated as `-pi/4` and `3*pi/4`
+This expression has `-tan(x/2)**2 + 2*tan(x/2) + 1` as it's numerator. the
+solution of this equations is `tan(x/2) = 1 +- sqrt(2)`.
 
 But for `tan(x) + tan(x/2)` sympy sees it as a polynomial with two generators
-that is `tan(x)` and `tan(x/2)`, then it is further converts the expression
+viz, `tan(x)` and `tan(x/2)`, therefore it is further converts the expression
 to rational function of exponentials with imaginary powers.
 
 #### Possible improvement in solving Pure trig equations
 
-It is a great idea to convert the trigonometric expression to rational in `tan`, but
-further converting them to `f(e**(I*x))` form can be avoided. For example sympy
+It's a great idea to convert the trigometric expression to rational in tan, but
+further converting them to `f(e**(I*x)` form can be avoided. For example sympy
 cannot solve `sin(3*x) + sin(6*x)` though it can solve `sin(x) + sin(2*x)`.
-A possible reason is that the degree of the converted `f(exp(a*I*x))` expression gets too
+A possibly reason is that the degree of the converted `f(exp(a*I*x))` gets too
 big to handle efficiently.
 
 Any rational function `f` with only trigonometric functions a generators can be
@@ -44,10 +44,32 @@ converted to another rational function `g` with generators as `tan(a_1*x)`,
 `tan(a_2*x)`, `tan(a_3*x)`, ... then `g` can be further converted to a rational
 function `h` with a single generator `tan(a*x)` where `a` is the greatest
 common divisor of `a_1, a_2, a_3, ...`. This can be solved using polynomial
-solving techniques. The method can be easily isolated to a single function 
+solving techniques. This can be easily isolated to a single function 
 `_solve_trig` or `_trig_solve`.
 
-### Transcendental equations
+
+### Transcendental equations (`_tsolve`)
+
+First the functions is tried to inverted using the `inverse` attribute
+associated with the various functions.
+
+If a total inversion is successful then the rhs is the solutions *explain*
+then the function is tried to combined by logcombine
+
+if the expression if of form f(x)**g(x) then the only solution is where f(x) ==
+0 and g(x) != 0 at the same place. (This is step is complete). It is then
+converted to form g(x)*log(f(x))
+
+Then a lambert pattern is tried.
+
+
+As the last resort all the symbols are posified and the solving algo is tried
+again. (Not complete)
+
+<!-- Figure out how LambertW branch works -->
+
+### `_solve_lambert`
+
 
 ### Piecewise equations
 
