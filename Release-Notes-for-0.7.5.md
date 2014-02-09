@@ -21,10 +21,12 @@ PyPy.
 * The `normal_lines` method was added to Ellipse to compute the lines from a point that strike the Ellipse
 at a normal angle.
 
-* `inv_quick` and `det_quick` were added as functions in solvers.py to fascilitate fast solution of
+* `inv_quick` and `det_quick` were added as functions in solvers.py to facilitate fast solution of
 small symbolic matrices; their use in solve has reduced greatly the time needed to solve such systems.
 
 * `solve_univariate_inequality` has been added to sympy.solvers.inequalities.py.
+
+* Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
 ## Minor changes
 
@@ -41,6 +43,8 @@ inferred from its arguments.)
 * solutions from solve of equations involving multiple log terms are more robust
 
 * idiff can now return higher order derivatives
+
+* Added `to_matrix()` method to `sympy.physics.vector.Vector` and `sympy.physics.dyadic.Dyadic`. ({R #2686).
 
 ## Backwards compatibility breaks and deprecations
 
