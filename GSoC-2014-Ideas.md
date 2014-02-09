@@ -76,7 +76,6 @@ not listed here.
     * SymPy subprojects related to GUIs and user interaction
         * SymPy Live and SymPy Gamma (on Google App Engine)
     * Parsing
-    * Automating our release process
     * Improve the plotting module
     * Benchmarks
 * Ideas
@@ -593,17 +592,6 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
     this system to implement parsers for a few of the languages listed above.
     See the other parsing ideas on this page, as well as [[Parsing]].
 
-### Automating our release process
-
-See http://code.google.com/p/sympy/issues/detail?id=3445, and
-[this discussion](https://groups.google.com/forum/#!topic/sympy/UfNhyFv-oMg/discussion)
-on the mailing list.  Currently, our release process consists of everything at
-[[New-Release]].  This needs to be reduced to a single step, so that we can
-literally do a full release in a single day.
-
-Note that as this currently stands, this is not enough work for a full GSoC
-project.  Talk with us about things that could be added to it to fill up a
-summer's work.
 
 ### Improve the plotting module
 
