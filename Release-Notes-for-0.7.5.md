@@ -8,19 +8,25 @@ PyPy.
 * New routines for efficiently compute the _dispersion_ of a polynomial
   or a pair thereof.
 
-* fancy indexing of matrices is now provided, e.g. `A[:, [1, 2, 5]]` selects all rows and only 3 columns.
+* Fancy indexing of matrices is now provided, e.g. `A[:, [1, 2, 5]]` selects all rows and only 3 columns.
 
-* enumeration of multisets has been greatly enhanced (see new file sympy.utilities.enumerative.py)
+* Enumeration of multiset partitions is now based on an implemenation of Algorithm 7.1.2.5M from
+  Knuth's **The Art of Computer Programming**. 
+  The new version is much faster, and includes fast methods for enumerating only those partitions 
+  with a restricted range of sizes, and counting multiset partitions.
+  (See new file sympy.utilities.enumerative.py.)
 
 * `distance` methods were added to Line and Ray to compute the shortest distance to them from a point.
 
-* the `normal_lines` method was added to Ellipse to compute the lines from a point that strike the Ellipse
+* The `normal_lines` method was added to Ellipse to compute the lines from a point that strike the Ellipse
 at a normal angle.
 
-* `inv_quick` and `det_quick` were added as functions in solvers.py to fascilitate fast solution of
+* `inv_quick` and `det_quick` were added as functions in solvers.py to facilitate fast solution of
 small symbolic matrices; their use in solve has reduced greatly the time needed to solve such systems.
 
 * `solve_univariate_inequality` has been added to sympy.solvers.inequalities.py.
+
+* Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
 ## Minor changes
 
@@ -37,6 +43,8 @@ inferred from its arguments.)
 * solutions from solve of equations involving multiple log terms are more robust
 
 * idiff can now return higher order derivatives
+
+* Added `to_matrix()` method to `sympy.physics.vector.Vector` and `sympy.physics.dyadic.Dyadic`. ({R #2686).
 
 ## Backwards compatibility breaks and deprecations
 
