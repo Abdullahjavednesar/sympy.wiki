@@ -44,7 +44,13 @@ inferred from its arguments.)
 
 * idiff can now return higher order derivatives
 
-* Added `to_matrix()` method to `sympy.physics.vector.Vector` and `sympy.physics.dyadic.Dyadic`. ({R #2686).
+* Added `to_matrix()` method to `sympy.physics.vector.Vector` and `sympy.physics.dyadic.Dyadic`. (PR #2686).
+
+* Printing improvements for sympy.physics.vector objects and mechanics printing. (PRs #2687, #2728, #2772, #2862, #2894)
+
+* Functions with LaTeX symbols now print correct LaTeX. (PR #2772)
+
+* init_printing now has a flag to prevent sympy printing of basic Python types. (PR #2683)
 
 ## Backwards compatibility breaks and deprecations
 
