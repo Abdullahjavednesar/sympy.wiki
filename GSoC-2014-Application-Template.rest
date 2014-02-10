@@ -22,9 +22,10 @@ Things to do
 
 * If you need help with anything, ask on the `SymPy list
   <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
-  Freenode <irc://irc.freenode.net/sympy>`_) (don't be afraid if you don't
+  Freenode <irc://irc.freenode.net/sympy>`_) or Gitter
+  (https://gitter.im/sympy/sympy) (don't be afraid if you don't
   know git for example. We'll teach you everything that is needed, the only
-  required thing from you is enthusiasm and willingness to learn new things)
+  required thing from you is enthusiasm and willingness to learn new things).
 
 
 Writing your proposal
