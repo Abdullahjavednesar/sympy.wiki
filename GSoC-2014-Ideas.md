@@ -519,13 +519,9 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
        R).
 * **Rating**: (hard)
 
-### Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
-*  Develop code output classes to interface with KanesMethod and LagrangesMethod classes.  Generated code should be able to directly be run/compiled and perform a numerical integration of the equations of motion and produce time history of states.
-*  Common subexpression elimination (cse) takes a long time (>1 hour) to run on systems of equations that are derived in a very short period of time (< 1 minute).  This needs to be improved.  See item regarding common subexpression elimination above.
-*  Generating animations of mechanical systems quickly and easily would be quite useful for understanding the behavior of these systems.  Identify a long term stable solution (pyglet, PyOpenGL, vtk, mayavi?) for generating animations in python, and designing nice interfaces between the existing sympy.physics.mechanics classes to this solution.
-*  IPython extensions to use mprint or mlatex printing by default.
-*  Implementing a NDSovle function and an InterpolatingFunction class for numerically solving differential equations within SymPy.
-* Also see https://pydy.org/google_summer_of_code
+### Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)
+
+* See https://pydy.org/gsoc_2014_ideas
 
 ## Detailed subprojects in CSymPy
 
@@ -634,7 +630,7 @@ slower.
 
 SymPy needs more benchmarks. It also needs an automated system to run them
 (similar to PyPy, you should look at what they are using). That way, when
-someone when someone adds some code that slows things down in an unexpected
+someone adds some code that slows things down in an unexpected
 way, we will know about it.
 
 ## Ideas
