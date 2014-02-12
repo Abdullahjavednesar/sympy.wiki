@@ -280,7 +280,23 @@ finished."
   new organization applying this year? If so, please list their name(s)
   here.** (not required)
 
-<!-- PyDy, if they are applying -->
+We'd like to vouch for the PyDy project (http://pydy.org). The PyDy project
+aims to build the tools needed to derive, simulate, and visualize multibody
+dynamic systems (i.e. robots, musculoskeletal models, vehicles, machinery,
+etc). SymPy currently hosts PyDy's core package, mechanics, which symbolically
+derives the equations of motion of multibody systems. PyDy has and will
+continue to have a symbiotic relationship with SymPy but the PyDy project is
+growing to encompass aspects that do not necessarily fit inside SymPy's code
+base, so they are starting up an independent project to house the new
+software. PyDy was birthed from three previous SymPy related GSoC projects
+and, we'd like to vouch for their ability to mentor students under the GSoC
+program and maintain a quality project.
+
+PyDy participated in GSoC last year under the umbrella of the PSF. Jason
+Moore, in particular, their org admin, did an excellent job of mentoring their
+student, and two of our students last year had projects closely related to the
+mechanics module and were mentored by PyDy contributors, as with help from
+Jason.
 
 **If you chose "veteran" in the organization profile dropdown, please
   summarize your involvement and the successes and challenges of your
