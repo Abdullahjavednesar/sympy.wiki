@@ -2,6 +2,9 @@ This is based on the
 [Google Summer of Code 2013 application](GSoC-2013-Organization-Application)
 for SymPy to be an organization.
 
+NOTE: Do not use any markup in this document. We have to copy-paste the text
+to the application. All URLs should be in plain text.
+
 **Why is your organization applying to participate in Google Summer of Code
 2014? What do you hope to gain by participating?**
 
