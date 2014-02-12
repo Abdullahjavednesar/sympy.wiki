@@ -39,18 +39,18 @@ criteria did you use to select them?**
 
 <!-- Make sure to update this number before submitting -->
 
-We currently have 9 mentors signed up (see the bottom of our ideas page). They
-have been chosen from members of the community who have shown themselves to be
-committed to the development of SymPy.  This means that they will be familiar
-both with the code base and with git, so they will be able to help the
-students effectively with these.  Also, we put lots of effort in choosing
-mentors who are familiar with the concepts that the student will be
-implementing.  In SymPy, these are often mathematically complicated, so it is
-useful to have a mentor who understands them well.  And of course, if someone
-whom we feel meets the above qualifications wants to mentor a particular
-student, we will let him/her, because that person is the most likely to be the
-best person to stick with that student and help him or her to complete his
-project.
+We currently have 9 mentors signed up (see the bottom of our ideas page,
+[[https://github.com/sympy/sympy/wiki/gsoc-2014-ideas]]). They have been
+chosen from members of the community who have shown themselves to be committed
+to the development of SymPy.  This means that they will be familiar both with
+the code base and with git, so they will be able to help the students
+effectively with these.  Also, we put lots of effort in choosing mentors who
+are familiar with the concepts that the student will be implementing.  In
+SymPy, these are often mathematically complicated, so it is useful to have a
+mentor who understands them well.  And of course, if someone whom we feel
+meets the above qualifications wants to mentor a particular student, we will
+let him/her, because that person is the most likely to be the best person to
+stick with that student and help him or her to complete his project.
 
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
