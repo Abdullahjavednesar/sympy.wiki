@@ -408,9 +408,11 @@ by hand (e.g., differentiation), what is a good way to avoid code duplication
 and make things extensible?
 
 
-Note, not all of these questions are unanswered.  It's probably a good idea to
-discuss this with us (as always) if you are interested, as we will probably
-have some ideas ourselves on how to answer these questions.
+Note, not all of these questions are unanswered.  For instance,
+`sympy.integrals.manualintegrate` already implements some of these
+ideas. It's probably a good idea to discuss this with us (as always) if you
+are interested, as we will probably have some ideas ourselves on how to
+answer these questions.
 
 #### A Strategy for step-by-step
 
@@ -561,14 +563,17 @@ Right now, our competition to WolframAlpha is SymPy Live
 (http://live.sympy.org/), but this works a little differently.  SymPy Live is
 an exact duplicate of the console version of SymPy, running on the App Engine,
 but WolframAlpha tries to be smart about what the user wants.  A while back,
-Ondřej whipped up a thing called SymPy Gamma (http://gamma.sympy.org/), which
+Ondřej whipped up a thing called SymPy Gamma (http://sympygamma.com/), which
 is a little closer to WolframAlpha.
 
 The GSoC project would be to improve one or both of these projects.  SymPy Gamma
 could be improved a lot, by making it more intelligent about what output it
 produces for different inputs, making it parse expressions that aren't given
-in exact SymPy syntax, making it produce plots, perhaps replacing the notebook
-with an IPython notebook.  SymPy Live could use a lot of the same features.
+in exact SymPy syntax (e.g. natural language queries like Wolfram|Alpha allows),
+making it produce plots, perhaps replacing the notebook with an IPython notebook.
+SymPy Live could use a lot of the same features.  Furthermore, SymPy Live has bugs
+with pickling, which could be fixed or eliminated by converting Live to use dill
+instead of pickle and/or by improving the pickling support in SymPy itself.
 
 Many of these things should be implemented in SymPy and simply called from the
 web applications, for example, improved parsing for SymPy Gamma.
