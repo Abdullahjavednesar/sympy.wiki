@@ -28,6 +28,9 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
 
 * Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
+* New implementation of the Ariy function `Ai` and `Bi` and their derivatives `Ai'` and `Bi'`. Most of the usual featurs of our special function are present. Notable exceptions are Gruntz limit computataion helpers and meijerG special functions integration code.
+  
+
 ## Minor changes
 
 * Some improvements of the gamma function.
