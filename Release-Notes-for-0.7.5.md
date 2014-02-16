@@ -28,6 +28,8 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
 
 * `solve_univariate_inequality` has been added to sympy.solvers.inequalities.py.
 
+* `as_set` attribute for Relationals and Booleans has been added.
+
 * Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
 * New implementation of the Airy functions `Ai` and `Bi` and their derivatives
@@ -62,6 +64,8 @@ the number of arguments will be inferred from its signature.)
 * `init_printing` has several new options, including a flag `print_builtin` to prevent SymPy
   printing of basic Python types (PR #2683), and flags to let you choose
   different printers from the defaults.
+
+* improvements in evaluation of `imageset` for Intervals.
 
 ## Backwards compatibility breaks and deprecations
 
