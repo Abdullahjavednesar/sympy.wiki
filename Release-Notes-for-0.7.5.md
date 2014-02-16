@@ -69,6 +69,8 @@ the number of arguments will be inferred from its signature.)
 
 * improvements in evaluation of `imageset` for Intervals.
 
+* Set properties to determine boundary and interior.
+
 ## Backwards compatibility breaks and deprecations
 
 * the `submatrix` method of matrices was removed; access the functionality by
