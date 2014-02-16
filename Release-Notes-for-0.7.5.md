@@ -51,6 +51,8 @@ the number of arguments will be inferred from its signature.)
 
 * geometric `Point` creation will be faster since simplification is done only on Floats
 
+* Some improvements to the intersection method of the Ellipse.
+
 * solutions from solve of equations involving multiple log terms are more robust
 
 * `idiff` can now return higher order derivatives
