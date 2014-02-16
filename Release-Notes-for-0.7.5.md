@@ -26,6 +26,8 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
 
 * `solve_univariate_inequality` has been added to sympy.solvers.inequalities.py.
 
+* `as_set` attribute for Relationals and Booleans has been added.
+
 * Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
 * New implementation of the Ariy function `Ai` and `Bi` and their derivatives `Ai'` and `Bi'`. Most of the usual featurs of our special function are present. Notable exceptions are Gruntz limit computataion helpers and meijerG special functions integration code.
@@ -54,6 +56,8 @@ inferred from its arguments.)
 * Functions with LaTeX symbols now print correct LaTeX. (PR #2772)
 
 * init_printing now has a flag to prevent sympy printing of basic Python types. (PR #2683)
+
+* improvements in evaluation of `imageset` for Intervals.
 
 ## Backwards compatibility breaks and deprecations
 
