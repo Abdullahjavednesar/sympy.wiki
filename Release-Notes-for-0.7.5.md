@@ -5,16 +5,18 @@ PyPy.
 
 ## Major changes
 
+* The version of mpmath included in SymPy has been updated to 0.18.
+
 * New routines for efficiently compute the _dispersion_ of a polynomial
   or a pair thereof.
 
 * Fancy indexing of matrices is now provided, e.g. `A[:, [1, 2, 5]]` selects all rows and only 3 columns.
 
-* Enumeration of multiset partitions is now based on an implemenation of Algorithm 7.1.2.5M from
-  Knuth's **The Art of Computer Programming**. 
-  The new version is much faster, and includes fast methods for enumerating only those partitions 
-  with a restricted range of sizes, and counting multiset partitions.
-  (See new file sympy.utilities.enumerative.py.)
+* Enumeration of multiset partitions is now based on an implementation of
+  Algorithm 7.1.2.5M from Knuth's *The Art of Computer Programming*.  The new
+  version is much faster, and includes fast methods for enumerating only those
+  partitions with a restricted range of sizes, and counting multiset
+  partitions.  (See the new file sympy.utilities.enumerative.py.)
 
 * `distance` methods were added to Line and Ray to compute the shortest distance to them from a point.
 
@@ -28,39 +30,46 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
 
 * Several classes and functions strictly associated with vector calculus were moved from `sympy.physics.mechanics` to a new package `sympy.physics.vector`. (PRs #2732 #2862)
 
-* New implementation of the Ariy function `Ai` and `Bi` and their derivatives `Ai'` and `Bi'`. Most of the usual featurs of our special function are present. Notable exceptions are Gruntz limit computataion helpers and meijerG special functions integration code.
-  
+* New implementation of the Airy functions `Ai` and `Bi` and their derivatives
+  `Ai'` and `Bi'` (called `airyai`, `airybi`, `airyaiprime` and `airybiprime`,
+  respectively). Most of the usual features of SymPy special function are
+  present. Notable exceptions are Gruntz limit computation helpers and
+  meijerg special functions integration code.
+
 
 ## Minor changes
 
-* Some improvements of the gamma function.
+* Some improvements to the gamma function.
 
 * `generate_bell` now generates correct permutations for any number of elements.
 
-* It is no longer necessary to provide nargs to objects subclassed from Function unless
-an eval method is not defined. (If eval is defined, the number of arguments will be
-inferred from its arguments.)
+* It is no longer necessary to provide `nargs` to objects subclassed from
+Function unless an `eval` class method is not defined. (If `eval` is defined,
+the number of arguments will be inferred from its signature.)
 
-* geometric Point creation will be faster since simplification is done only on Floats
+* geometric `Point` creation will be faster since simplification is done only on Floats
 
 * solutions from solve of equations involving multiple log terms are more robust
 
-* idiff can now return higher order derivatives
+* `idiff` can now return higher order derivatives
 
 * Added `to_matrix()` method to `sympy.physics.vector.Vector` and `sympy.physics.dyadic.Dyadic`. (PR #2686).
 
-* Printing improvements for sympy.physics.vector objects and mechanics printing. (PRs #2687, #2728, #2772, #2862, #2894)
+* Printing improvements for `sympy.physics.vector` objects and mechanics printing. (PRs #2687, #2728, #2772, #2862, #2894)
 
 * Functions with LaTeX symbols now print correct LaTeX. (PR #2772)
 
-* init_printing now has a flag to prevent sympy printing of basic Python types. (PR #2683)
+* `init_printing` has several new options, including a flag `print_builtin` to prevent SymPy
+  printing of basic Python types (PR #2683), and flags to let you choose
+  different printers from the defaults.
 
 ## Backwards compatibility breaks and deprecations
 
-* the `submatrix` method of matrices was removed; access the functionality
-by providing slices or list of rows/columns to matrix directly, e.g. `A[:, [1, 2]]`
+* the `submatrix` method of matrices was removed; access the functionality by
+providing slices or list of rows/columns to matrix directly,
+e.g. `A[:, [1, 2]]`.
 
-* Matrix([]) and Matrix([[]]) now both return a 0x0 matrix
+* `Matrix([])` and `Matrix([[]])` now both return a 0x0 matrix
 
 * `terms_gcd` no longer removes a -1.0 from expressions
 
@@ -69,6 +78,7 @@ by providing slices or list of rows/columns to matrix directly, e.g. `A[:, [1, 2
 
 * the shape of the result from `M.cross(B)` now has the same shape as matrix M.
 
-* input to a function created by lambdify no longer needs to be flattened if it involves iterables
+* input to a function created by lambdify no longer needs to be flattened.
 
-* factorial of negative numbers is no longer 0
+* The factorial of negative numbers is now `zoo` instead of `0`. This is
+  consistent with the definition `factorial(n) = gamma(n + 1)`.
