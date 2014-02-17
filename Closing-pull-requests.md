@@ -51,7 +51,7 @@ continue to work on this. Please contact us if you have any questions.
 
 Thanks for contributing.
 
-see https://github.com/sympy/sympy/wiki/Dev:-Closing-pull-requests for
+see https://github.com/sympy/sympy/wiki/Closing-pull-requests for
 our policies on closing pull request.
 
 I've opened <issue link> for this pull request so that we don't forget about
