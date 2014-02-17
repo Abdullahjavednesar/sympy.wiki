@@ -67,9 +67,9 @@ the number of arguments will be inferred from its signature.)
   printing of basic Python types (PR #2683), and flags to let you supply custom
   printers (PR #2894).
 
-* improvements in evaluation of `imageset` for Intervals.
+* improvements in evaluation of `imageset` for Intervals (PR #2723).
 
-* Set properties to determine boundary and interior.
+* Set properties to determine boundary and interior (PR #2744).
 
 ## Backwards compatibility breaks and deprecations
 
@@ -90,3 +90,11 @@ e.g. `A[:, [1, 2]]`.
 
 * The factorial of negative numbers is now `zoo` instead of `0`. This is
   consistent with the definition `factorial(n) = gamma(n + 1)`.
+
+* `1/0` returns `zoo`, not `oo` (PR #2813).
+
+* `zoo.is_number is True` (PR #2823).
+
+* `oo < I` raises `TypeError`, just as for finite numbers (PR #2734).
+
+* `1**oo == nan` instead of `1`, better documentation for Pow class (PR #2606).
