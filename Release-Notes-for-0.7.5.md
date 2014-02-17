@@ -38,6 +38,8 @@ small symbolic matrices; their use in solve has reduced greatly the time needed 
   present. Notable exceptions are Gruntz limit computation helpers and
   meijerg special functions integration code.
 
+* Euler-Lagrange equations in a new package `sympy.calculus` (PR #2431).
+
 
 ## Minor changes
 
