@@ -73,6 +73,8 @@ the number of arguments will be inferred from its signature.)
 
 * Set properties to determine boundary and interior (PR #2744).
 
+* input to a function created by lambdify no longer needs to be flattened.
+
 ## Backwards compatibility breaks and deprecations
 
 * the `submatrix` method of matrices was removed; access the functionality by
@@ -87,8 +89,6 @@ e.g. `A[:, [1, 2]]`.
 `(4*x*y).extract_multiplicatively(-2*x)` will return None.
 
 * the shape of the result from `M.cross(B)` now has the same shape as matrix M.
-
-* input to a function created by lambdify no longer needs to be flattened.
 
 * The factorial of negative numbers is now `zoo` instead of `0`. This is
   consistent with the definition `factorial(n) = gamma(n + 1)`.
