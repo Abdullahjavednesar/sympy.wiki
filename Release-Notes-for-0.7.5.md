@@ -100,3 +100,48 @@ e.g. `A[:, [1, 2]]`.
 * `oo < I` raises `TypeError`, just as for finite numbers (PR #2734).
 
 * `1**oo == nan` instead of `1`, better documentation for Pow class (PR #2606).
+
+## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 34 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 11 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+- Tuomas Airaksinen
+- Akshay*
+- Shipra Banga*
+- Francesco Bonazzi
+- Raoul Bourquin
+- Ondřej Čertík
+- Pramod Ch*
+- Björn Dahlgren
+- Avichal Dayal*
+- Edward*
+- Gilbert Gede
+- James Goppert*
+- Alexey U. Gudchenko
+- Harsh Gupta
+- Randy Heydon
+- hm
+- Sachin Joglekar
+- Sergey B Kirpichev
+- Stephen Loo
+- Aaron Meurer
+- Jonathan Miller*
+- Jason Moore
+- Khagesh Patel
+- rathmann
+- Thilina Rathnayake
+- Timothy Reluga
+- Julien Rioux
+- Matthew Rocklin
+- Rajath S*
+- Paul Scott*
+- Buck Shlegeris*
+- Chris Smith
+- Paul Strickland*
+- Ramana Venkata
