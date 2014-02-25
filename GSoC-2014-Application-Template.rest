@@ -171,7 +171,8 @@ patch and get it pushed into our current master. To do this:
 * Your patch must be code-related, not documentation. If your project will use
   a language other than Python (e.g., JavaScript), you should submit patches
   that use that language as well, so that we know that you know you are
-  proficient in that language.
+  proficient in that language. **However, for the patch requirement to be
+  fulfilled, you must have at least one patch in SymPy itself.**
 
 * Report success on the SymPy list
 
