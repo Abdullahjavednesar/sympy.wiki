@@ -47,29 +47,42 @@ common divisor of `a_1, a_2, a_3, ...`. This can be solved using polynomial
 solving techniques. This can be easily isolated to a single function 
 `_solve_trig` or `_trig_solve`.
 
+### Trancedentals equations (`_tsolve`)
 
-### Transcendental equations (`_tsolve`)
+First the functions is tried to inverted using the inverse attribute associated with the various functions and the `_invert`
 
-First the functions is tried to inverted using the `inverse` attribute
-associated with the various functions.
+If a total inversion is successful then the rhs is the solutions explain then the function is tried to combined by logcombine
 
-If a total inversion is successful then the rhs is the solutions *explain*
-then the function is tried to combined by logcombine
+if the expression if of form f(x)**g(x) then the only solution is where f(x) == 0 and g(x) != 0 at the same place. (This is step is complete). It is then converted to form g(x)*log(f(x))
 
-if the expression if of form f(x)**g(x) then the only solution is where f(x) ==
-0 and g(x) != 0 at the same place. (This is step is complete). It is then
-converted to form g(x)*log(f(x))
+After all this we try to recognize a lambert pattern in the equations and use
+`_solve_lambert` in to solve it.
 
-Then a lambert pattern is tried.
+As the last resort all the symbols are posified and the solving algo is tried again.
 
+#### `_invert`
+According to the docstring.
+Return tuple (i, d) where ``i`` is independent of ``symbols`` and ``d``
+contains symbols. ``i`` and ``d`` are obtained after recursively using
+algebraic inversion until an uninvertible ``d`` remains. If there are no
+free symbols then ``d`` will be zero. Some (but not necessarily all, because
+extrageneous roots might have evolved in the process of inversion),
+solutions to the expression ``i - d`` will be related to the solutions of
+the original expression.
 
-As the last resort all the symbols are posified and the solving algo is tried
-again. (Not complete)
+#### `_solve_lambert`
+According to the docstring.
+The equality, ``f(x, a..f) = a*log(b*X + c) + d*X - f = 0`` has the solution,
+`X = -c/b + (a/d)*W(d/(a*b)*exp(c*d/a/b)*exp(f/a))`.
 
-<!-- Figure out how LambertW branch works -->
+### Piecewise expressions
 
-### `_solve_lambert`
+For piecewise expressions we find the solution for each expression and then
+check if it satisfies the conditions. The final solution is union of all the
+such solutions.
 
+Remark: This is complete we are sure that the solvers will find all the
+solution of the expressions in the piecewise function.
 
 ### Piecewise equations
 
