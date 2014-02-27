@@ -621,6 +621,11 @@ x + x**3/6 + x**5/120 + x**7/5040 + ...
 [0, 1, 0, 1/6, 0, 1/120, 0, ...]
 ```
 
+## Some more examples
+
+[Some examples](http://www.goodok.ru/sympy/series/series-sympy-example.pdf) (pdf) of the formal power series with abstract sequences, abstract functions and diff operators.
+
+
 
 # Restrictions
 
