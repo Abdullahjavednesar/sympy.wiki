@@ -86,7 +86,17 @@ from ordinary expression mathematically)
 use limits to calculate terms.
 
 
-## 2. The Lpoly2 Distributed polynomials in series.
+## 3. polys/ring_series
+
+This is Mario Pernici  [current implementation of power series, wich is in SymPy](https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py) with the help of poly rings.
+
+### Advantages:
+
+- See advantages below (of Lpoly2)
+
+
+
+## 3. The Lpoly2 Distributed polynomials in series.
 
 It is the work of Mario Pernici which is upon review process now.
 See [pull request 609](https://github.com/sympy/sympy/pull/609) for details [3].
