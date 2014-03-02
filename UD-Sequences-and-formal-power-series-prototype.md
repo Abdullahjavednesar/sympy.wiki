@@ -63,7 +63,7 @@ The main content of the Sequences is its coefficients:
 
 >>> a = Sequence('a')
 >>> pprint(a)
-[a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
+[a0, a1, a2, a3, a4, a5, a6, ...]
 ```
 
 Another component is an interval, in which the index go through:
@@ -78,11 +78,11 @@ The interval is helpful to do not use the elements which are obviously zero.
 ```python
 >>> a = Sequence((3, 6), 'a')
 >>> pprint(a)
-[0, ..., a[3], a[4], a[5], a[6]]
+[0, ..., a3, a4, a5, a6]
 
 >>> b = Sequence((5, 9), 'b')
 >>> pprint(b)
-[0, ..., b[5], b[6], b[7], b[8], b[9]]
+[0, ..., b5, b6, b7, b8, b9]
 
 >>> (a + b).interval    # element-wise summation
 [3, 9]
@@ -112,7 +112,7 @@ Symbolic (abstract) sequence:
 {a}
 
 >>> pprint(a)
-[a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
+ [a0, a1, a2, a3, a4, a5, a6, ...]
 
 >>> a[2]
 a[2]
@@ -245,7 +245,7 @@ element-wise multiplication:
 SeqMulEW({a}, SeqPer([0, oo), (1, 0, 2)))
 
 >>> pprint(c)
-[a[0], 0, 2*a[2], a[3], 0, 2*a[5], a[6], ...]
+[a0, 0, 2*a2, a3, 0, 2*a5, a6, ...]
 
 >>> c[11]
 2*a[11]
@@ -258,9 +258,9 @@ factorization
 >>> b = Sequence(formula=(k, S(1)/factorial(k)))
 >>> c = SeqMulEW(a, b)
 >>> pprint(c)
-                 a[2]  a[3]  a[4]  a[5]  a[6]
-    [a[0], a[1], ----, ----, ----, ----, ----, ...]
-                  2     6     24   120   720
+             a2  a3  a4   a5   a6      
+    [a0, a1, --, --, --, ---, ---, ...]
+             2   6   24  120  720   
 ```
 
 Another way is the [Cauchy product](http://en.wikipedia.org/wiki/Cauchy_product)
@@ -318,13 +318,13 @@ Shifting of sequence:
 ```python
 >>> a = Sequence('a')
 >>> pprint(a.shiftleft(2))
-[a[2], a[3], a[4], a[5], a[6], a[7], a[8], ...]
+[a2, a3, a4, a5, a6, a7, a8, ...]
 
 >>> pprint(a.shiftright(2))
-[0, ..., a[0], a[1], a[2], a[3], a[4], ...]
+[0, ..., a0, a1, a2, a3, a4, a5, a6, ...]
 
 >>> pprint(a.shiftright(2).shiftleft(2))
-[a[0], a[1], a[2], a[3], a[4], a[5], a[6], ...]
+[a0, a1, a2, a3, a4, a5, a6, ...]
 ```
 
 It is used later for the Formal Power Series, to align the sequence to be with
@@ -454,11 +454,11 @@ This is similar to the formal power series, but the coefficients are placed near
 `x**n/n!` terms.
 
 ```python
->>> from sympy.series import PowerESeries
+>>> from sympy.series import PowerSeries_0E
 
 
 >>> seq = Sequence((1, oo), formula = (k, S(1)/k))
->>> PowerESeries(x, sequence=seq)
+>>> PowerSeries_0E(x, sequence=seq)
 x + x**2/4 + x**3/18 + x**4/96 + x**5/600 + ...
 ```
 
@@ -467,11 +467,11 @@ Let's construct the series for hyperbolic sin and cosine as examples
 and look to the operations with them
 
 ```python
->>> tcosh = PowerESeries(x, periodical=(1, 0))
+>>> tcosh = PowerSeries_0E(x, periodical=(1, 0))
 >>> tcosh
 1 + x**2/2 + x**4/24 + ...
 
->>> tsinh = PowerESeries(x, periodical=(0, 1))
+>>> tsinh = PowerSeries_0E(x, periodical=(0, 1))
 >>> tsinh
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
@@ -506,7 +506,7 @@ Slow (~ 2 sec):
 ### Negative power
 
 ```python
-    >>> tcos = PowerESeries(x, periodical=(1, 0, -1, 0))
+    >>> tcos = PowerSeries_0E(x, periodical=(1, 0, -1, 0))
     >>> tcos**(-1)
     1 + x**2/2 + 5*x**4/24 + 61*x**6/720 + 277*x**8/8064 + ...
 ```
@@ -529,7 +529,7 @@ x - x**3/3 + x**5/10 - 8*x**7/315 + 13*x**9/2520 - 47*x**11/49896 + O(x**12)
 
 
 ```python
->>> tsin = PowerESeries(x, periodical=(0, 1, 0, -1))
+>>> tsin = PowerSeries_0E(x, periodical=(0, 1, 0, -1))
 >>> ns = tsin.compose(tsin)
 >>> ns
 x - x**3/3 + x**5/10 - 8*x**7/315 + ...
@@ -540,8 +540,8 @@ x - x**3/3 + x**5/10 - 8*x**7/315 + ...
 >>> ns[11:13]
 -47*x**11/49896 + 15481*x**13/97297200 + ...
 
->>> tcos = PowerESeries(x, periodical=(1, 0, -1, 0))
->>> texp = PowerESeries(x, periodical=(1))
+>>> tcos = PowerSeries_0E(x, periodical=(1, 0, -1, 0))
+>>> texp = PowerSeries_0E(x, periodical=(1))
 
 >>> tcos.compose(tsin)
 1 - x**2/2 + 5*x**4/24 - 37*x**6/720 + ...
@@ -564,7 +564,7 @@ x + x**3/6 + 3*x**5/40 + 5*x**7/112 + 35*x**9/1152
 ```
 
 ```python
->>> t = PowerESeries(x, periodical=(0, 1, 0, -1))
+>>> t = PowerSeries_0E(x, periodical=(0, 1, 0, -1))
 >>> t.reverse()
 x + x**3/6 + 3*x**5/40 + 5*x**7/112 + ...
 
@@ -583,17 +583,17 @@ x - x**3/6 + x**5/120 - x**7/5040 + ...
 
 
 
-### Converting PowerESeries to PowerSeries and vice versa.
+### Converting PowerSeries_0E to PowerSeries and vice versa.
 
-Lets define some PowerESeries:
+Lets define some PowerSeries_0E:
 
 ```python
->>> ts = PowerESeries(x, periodical=(0, 1))
+>>> ts = PowerSeries_0E(x, periodical=(0, 1))
 >>> ts
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
 >>> type(ts)
-<class 'sympy.series.power_e.PowerESeries'>
+<class 'sympy.series.power_0e.PowerSeries_0E'>
 
 >>> pprint(ts.sequence)
  [0, 1, 0, 1, 0, 1, 0, ...]
@@ -614,12 +614,17 @@ calculated terms (series) are the same:
 x + x**3/6 + x**5/120 + x**7/5040 + ...
 
 >>> type(ps)
-<class 'sympy.series.power.PowerSeries'>
+<class 'sympy.series.power_0.PowerSeries0'>
 
 
 >>> pprint(ps.sequence)
 [0, 1, 0, 1/6, 0, 1/120, 0, ...]
 ```
+
+## Some more examples
+
+[Some examples](http://www.goodok.ru/sympy/series/series-sympy-example.pdf) (pdf) of the formal power series with abstract sequences, abstract functions and diff operators.
+
 
 
 # Restrictions

@@ -162,6 +162,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 |-
 | hg verify
 | git fsck
+|-
+| hg branches
+| git branch -a
 |}
 
 == Setup ==

@@ -16,6 +16,10 @@ In order to clarify the discussions about Taylor series and asymptotic expansion
 * [Current situation and applications](UD-series-situation)
 In this section there is description of application of series, current situation and other issues.
 
+* [Current power series with poly ring](https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
+
+Mario Pernici's current implementation of power series in SymPy with poly rings.
+
 * [Lpoly2 Distributed polynomials in series.](https://github.com/sympy/sympy/pull/609)
 Mario Pernici pull request.
 

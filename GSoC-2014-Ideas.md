@@ -272,6 +272,9 @@ This includes numerous smaller subprojects.
     Decomposition" by Marc Moreno Maza, Changbo Chen, Bican Xia, Lu Yang
   * "Simple CAD Construction and its Applications" by Christopher W. Brown
   * "Improved Projection for Cylindrical Algebraic Decomposition" by Christopher W. Brown
+  * "Symbolic Computation for Inequalities" by Manuel Kauers
+    [[http://www.sfb013.uni-linz.ac.at/uploads/media/SymCompIneq.pdf]]
+  * "How To Use Cylindrical Algebraic Decomposition" by Manuel Kauers
 
 
 ### Polynomials module
