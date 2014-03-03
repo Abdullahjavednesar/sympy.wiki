@@ -779,6 +779,8 @@ your link-id from http://www.google-melange.com.
 
 * Chetna Gupta (chetna) (Risch Algorithm, Integration Module, Karr Algorithm)
 
+* Christopher Dembia (chrisdembia) (PyDy)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
