@@ -763,8 +763,6 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 
-* Sachin Joglekar (srjoglekar246) (First Order logic, Optimization of logic SAT solver)
-
 * Matthew Rocklin (mrocklin) (Step-by-step expression manipulation)
 
 * Stefan Krastanov (Krastanov) (plotting module, maybe diffgeom module)
