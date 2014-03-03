@@ -781,6 +781,8 @@ your link-id from http://www.google-melange.com.
 
 * Christopher Dembia (chrisdembia) (PyDy)
 
+* Oliver Lee (oliverlee) (PyDy)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
