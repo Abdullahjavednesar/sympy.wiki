@@ -781,6 +781,8 @@ your link-id from http://www.google-melange.com.
 
 * Oliver Lee (oliverlee) (PyDy)
 
+* Luke Peterson (luke) (PyDy)
+
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
