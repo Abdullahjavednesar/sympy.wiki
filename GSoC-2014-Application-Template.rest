@@ -37,8 +37,8 @@ http://www.google-melange.com/.
 If you want, you can start a wiki page to work on your proposal at
 https://github.com/sympy/sympy/wiki/.  If you add your proposal there, we will
 help you edit it and provide feedback (though understand that we will not help
-you write it).  You can add your application to our [[list of current
-applications|GSoC-2014-Current-Applications]].  To maintain a consistent naming
+you write it).  You can add your application to our list of
+[[GSoC 2014 Current Applications]].  To maintain a consistent naming
 scheme, title your application: "GSoC 2014 Application <Your Name>: <Project
 Name>".  Old applications can be found either through the links on the main
 page of the wiki or by browsing through [[_pages]].
@@ -153,7 +153,7 @@ patch and get it pushed into our current master. To do this:
 
 * Set up your platform to develop with SymPy (install git, clone
   https://github.com/sympy/sympy.git, execute tests). The page on our
-  [[Development-workflow]] will walk you through setting up git and lays out
+  [[Development workflow]] will walk you through setting up git and lays out
   our preferred way of development.
 
 * Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy).
