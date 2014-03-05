@@ -3,6 +3,19 @@
 ###Email : akshaynukala95@gmail.com
 ###Github : akshayah3
 
+##Contributions to Sympy(From earliest to latest)
+Most of my work has been on the Geometry module, so I can say that I know the code well in and out.
+###Merged:
+* Normal Lines to Ellipse [#2811](https://github.com/sympy/sympy/pull/2811) merged in [#2828](https://github.com/sympy/sympy/pull/2828)
+* Intersection method of an Ellipse [#2857](https://github.com/sympy/sympy/pull/2857)
+* Reflect method extended for all lines [#2896](https://github.com/sympy/sympy/pull/2896)
+* Blocking Imaginary Points [#2912](https://github.com/sympy/sympy/pull/2912)
+* Intersection method of a Line [#2930](https://github.com/sympy/sympy/pull/2930)
+* Distance method of the Ray returns wrong results [#2950](https://github.com/sympy/sympy/pull/2950)
+
+###Issues reported:
+* Ray intersection problem [#2941](https://github.com/sympy/sympy/issues/2941)
+
 # Project Idea
 ##Abstract
 ###3-Dimensional Geometry
@@ -103,5 +116,14 @@ These are the classes I am planning on implementing
 
 ###Note
 This is just a prototype which includes two or three methods of any given class. 
-    
-    
+
+#Timeline
+
+* Week 1 Point class(Includes the functionality for 2-d and 3-d Points)
+* Week 2-5 Line class(Includes the functionalty for all lines, segments and rays.This will be a little long because this will require a lot of algorithms.)
+* Week 6 Adding tests (These classes require extensive testing.)  
+* Week 7-8 Plane class
+* Week 9-10 Hyperbola and Rectangular Hyperbola Class
+* Week 11 Parabola Class   
+* Week 12 Geometry Result class
+* Week 13 Documentation and Testing    
