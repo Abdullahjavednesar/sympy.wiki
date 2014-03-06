@@ -120,10 +120,13 @@ This is just a prototype which includes two or three methods of any given class.
 #Timeline
 
 * Week 1 Point class(Includes the functionality for 2-d and 3-d Points)
-* Week 2-5 Line class(Includes the functionalty for all lines, segments and rays.This will be a little long because this will require a lot of algorithms.)
-* Week 6 Adding tests (These classes require extensive testing.)  
-* Week 7-8 Plane class
-* Week 9-10 Hyperbola and Rectangular Hyperbola Class
-* Week 11 Parabola Class   
-* Week 12 Geometry Result class
-* Week 13 Documentation and Testing    
+* Week 2-4 Line class(Includes the functionality for all lines, segments and rays.This will be a little long because this will require a lot of algorithms.)
+* Week 5 Adding tests (These classes require extensive testing.)  
+* Week 6-7 Plane class
+* Week 8-9 Hyperbola and Rectangular Hyperbola Class
+* Week 10 Parabola Class   
+* Week 11 Geometry Result class
+* Week 12 Documentation and Testing    
+* Week 13 Buffer period.Make sure that these additions don't break the existing classes and removing bugs.
+
+This is a prototype of the proposal meant for getting suggestions from the community.
