@@ -78,6 +78,7 @@ not listed here.
     * Parsing
     * Improve the plotting module
     * Benchmarks
+* Other Related Projets
 * Ideas
 
 
@@ -640,6 +641,14 @@ SymPy needs more benchmarks. It also needs an automated system to run them
 (similar to PyPy, you should look at what they are using). That way, when
 someone adds some code that slows things down in an unexpected
 way, we will know about it.
+
+## Other Related Projets
+
+Their is 2 ideas in the
+[Theano GSoC
+ideas list](https://github.com/nouiz/Theano/wiki/Gsoc2014) that are of interest to SymPy user's. 1) Lower Theano
+overhead (significant for scalars) and 2) generate dynamic
+libraries. They are interesting to SymPy user's via the SymPy -> Theano bridge that allow to compile a SymPy graph for faster execution. If you are interested in them, contact them.
 
 ## Ideas
 
