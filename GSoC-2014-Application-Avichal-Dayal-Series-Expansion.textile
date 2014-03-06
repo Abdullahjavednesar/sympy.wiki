@@ -8,21 +8,21 @@ Github: avichaldayal
 
 **Contribution:**
 _Unmerged:_
-[Issue 2905](https://github.com/sympy/sympy/pull/2905)
+[#2905](https://github.com/sympy/sympy/pull/2905)
 This involves implementing asymptotic expansion of Fresnel integrals. Task is completed and I think reviewing is almost done.
-[Issue 2706](https://github.com/sympy/sympy/pull/2706)
+[#2706](https://github.com/sympy/sympy/pull/2706)
 Enhanced degree function in polynomial to work for constants without generators.
 
 _Merged:_
-[Issue 2812](https://github.com/sympy/sympy/pull/2812)
+[#2812](https://github.com/sympy/sympy/pull/2812)
 Passed logx parameter in leadterm to avoid expanding log(x) term
-[Issue 2717](https://github.com/sympy/sympy/pull/2717)
+[#2717](https://github.com/sympy/sympy/pull/2717)
 Fixed bug by changing force=False to True when combining log
-[Issue 2690](https://github.com/sympy/sympy/pull/2690)
+[#2690](https://github.com/sympy/sympy/pull/2690)
 Removed duplicate output from solvers by passing it through set
 
 _Closed:_
-[Issue 2899](https://github.com/sympy/sympy/pull/2899)
+[#2899](https://github.com/sympy/sympy/pull/2899)
 This aimed to improve residue but I realized the need to implement asymptotic expansion in SymPy. I discuss this in my ideas.
 
 
