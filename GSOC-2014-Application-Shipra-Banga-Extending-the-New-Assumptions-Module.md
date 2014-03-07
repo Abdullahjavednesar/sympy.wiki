@@ -1,5 +1,5 @@
 This application is basically a draft. It is meant to convey what my basic proposal is.
-### Introducing Myself
+# Introducing Myself
 I am Shipra Banga and I am pursuing Computer Science Engineering in International Institute Of Information Technology Hyderabad. I am currently in my Sophomore year.
 
 Email : bangashipra@gmail.com
@@ -8,11 +8,11 @@ IRC nick : shippy
 
 Github : shiprabanga
 
-### Programming Experience
+# Programming Experience
 I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing. 
 I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
 
-### My Project Idea
+# My Project Idea
 Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assumptions module can be extended to include a vast arena of facts enhancing the functionality of this module.
 The first step would obviously be to match the functionality to the old assumptions module that existed.
 Listing a few these are :
@@ -24,19 +24,19 @@ Listing a few these are :
 
 After this , comes the interesting part of thinking up all the interesting facts that can be implemented and worked on to make this module an extremely useful one from the user perspective.
 
-### Contribution
+# Contribution
 
-# Merged :
+### Merged :
 [Replacing all asserts in code with if-else constructs and raising apt exceptions](https://github.com/sympy/sympy/pull/2655)
-# Closed :
+### Closed :
 [Building Interactive Interface For Sympy](https://github.com/sympy/sympy/pull/2762)
-# Unmerged :
+### Unmerged :
 [Simplify should call doit() on all instances](https://github.com/sympy/sympy/pull/2936)
 
-### Contribution To New-Assumptions Module
-# Merged
+## Contribution To New-Assumptions Module
+### Merged
 [New Fact added Real*Imaginary = Imaginary](https://github.com/asmeurer/sympy/pull/54)
-# Unmerged
+### Unmerged
 [All Args are real implies that multiplication and addition of args is also real](https://github.com/asmeurer/sympy/pull/55)
 
  
