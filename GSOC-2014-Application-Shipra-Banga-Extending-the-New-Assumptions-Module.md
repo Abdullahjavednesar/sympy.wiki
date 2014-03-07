@@ -1,0 +1,22 @@
+This application is basically a draft. It is meant to convey what my basic proposal is.
+### Introducing Myself
+I am Shipra Banga and I am pursuing Computer Science Engineering in International Institute Of Information Technology Hyderabad. I am currently in my Sophomore year.
+Email : bangashipra@gmail.com
+IRC nick : shippy
+Github : shiprabanga
+
+### Programming Experience
+I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing. 
+I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
+
+### My Project Idea
+Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assumptions module can be extended to include a vast arena of facts enhancing the functionality of this module.
+The first step would obviously be to match the functionality to the old assumptions module that existed.
+Listing a few these are :
+- Calculus
+- Matrices
+- Number Theory
+- Order
+- Sets
+
+After this , comes the interesting part of thinking up all the interesting facts that can be implemented and worked on to make this module an extremely useful one from the user perspective.
