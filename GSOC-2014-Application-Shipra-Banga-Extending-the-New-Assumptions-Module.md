@@ -1,8 +1,11 @@
 This application is basically a draft. It is meant to convey what my basic proposal is.
 ### Introducing Myself
 I am Shipra Banga and I am pursuing Computer Science Engineering in International Institute Of Information Technology Hyderabad. I am currently in my Sophomore year.
+
 Email : bangashipra@gmail.com
+
 IRC nick : shippy
+
 Github : shiprabanga
 
 ### Programming Experience
@@ -20,3 +23,21 @@ Listing a few these are :
 - Sets
 
 After this , comes the interesting part of thinking up all the interesting facts that can be implemented and worked on to make this module an extremely useful one from the user perspective.
+
+### Contribution
+
+# Merged :
+[Replacing all asserts in code with if-else constructs and raising apt exceptions](https://github.com/sympy/sympy/pull/2655)
+# Closed :
+[Building Interactive Interface For Sympy](https://github.com/sympy/sympy/pull/2762)
+# Unmerged :
+[Simplify should call doit() on all instances](https://github.com/sympy/sympy/pull/2936)
+
+### Contribution To New-Assumptions Module
+# Merged
+[New Fact added Real*Imaginary = Imaginary](https://github.com/asmeurer/sympy/pull/54)
+# Unmerged
+[All Args are real implies that multiplication and addition of args is also real](https://github.com/asmeurer/sympy/pull/55)
+
+ 
+               
