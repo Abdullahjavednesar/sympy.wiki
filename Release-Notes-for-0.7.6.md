@@ -9,4 +9,4 @@ PyPy.
 
 ## Minor changes
 
-* Updated the parsing module to allow sympification of lambda statements to their Sympy equivalent.
+* Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
