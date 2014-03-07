@@ -8,3 +8,5 @@ PyPy.
 ## Backwards compatibility breaks and deprecations
 
 ## Minor changes
+
+* Updated the parsing module to allow sympification of lambda statements to their Sympy equivalent.
