@@ -10,7 +10,7 @@ Github : shiprabanga
 
 # Programming Experience
 I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing. 
-I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
+I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked and found interesting with are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
 
 # My Project Idea
 Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assumptions module can be extended to include a vast arena of facts enhancing the functionality of this module.
@@ -56,6 +56,8 @@ After this , comes the interesting part of thinking up all the interesting facts
 **week 7+8** : Implementing new facts
 
 **week 9** : Write detailed documentation for the module
+
+Although this is not the complete time frame , I believe planning beyond this would not be useful. 
 
 
  
