@@ -39,5 +39,24 @@ After this , comes the interesting part of thinking up all the interesting facts
 ### Unmerged
 [All Args are real implies that multiplication and addition of args is also real](https://github.com/asmeurer/sympy/pull/55)
 
+# Tentative Schedule
+
+**week 1** : Add basic facts in ntheory
+
+**week 2** : Add basic facts regarding sets,matrices
+
+**week 3** : Add basic facts regarding calculus
+
+**week 4** : Fix issues and test the code against border test cases
+
+**week 5** : Restructuring the code in the form of modules for better understanding
+
+**week 6** : Think about new facts
+
+**week 7+8** : Implementing new facts
+
+**week 9** : Write detailed documentation for the module
+
+
  
                
