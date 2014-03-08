@@ -23,4 +23,5 @@ My Project Idea has Three parts which are as follows: <br>
 2. Adding 3D Plotting support for SymPyGamma: <br>
 3. Improving the Result set and Interactive features: <br>
 
-
+## Demos
+## Problems which will occur while implementing
