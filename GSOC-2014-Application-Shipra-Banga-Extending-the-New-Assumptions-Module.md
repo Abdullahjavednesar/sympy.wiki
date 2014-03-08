@@ -59,6 +59,31 @@ After this , comes the interesting part of thinking up all the interesting facts
 
 Although this is not the complete time frame , I believe planning beyond this would not be useful. 
 
+## Implementation Details :
+The new assumptions module currently uses a system of predicate and args to evaluate the predicate on the arguments and return True or False . This makes computation easier and also makes extending it possible.
+
+Generally how this works is from the entire set of facts that are known , by forward chaining on facts we obtain more facts. For instance,
+X is an integer >> X is real
+
+The fact system works on the principle of known facts that will always stand true . 
+For instance, Multiplication of two positive numbers will always give a positive number.
+
+This in code will be implemented as 
+(Mul, Implies(AllArgs(Q.positive), Q.positive))
+
+My plan on Implementation would be to work in an organised fashion and implement facts one by one on ntheory,Calculus,matrices,etc. 
+
+Ntheory would constitute including facts about prime/composite,even/odd,real/imaginary numbers.
+
+Calculus would constitute including facts about bounded/unbounded nature of functions,monotonic nature,continuous nature,differentiability,etc.
+
+Matrices would include facts about symmetric matrices,zero matrices,transpose of a matrix,etc. 
+
+Similarly, module by module, facts need to be implemented and added to extend the functionality of the newassumptions module and wipe out the previous one that existed. 
+
+
+
+
 
  
                
