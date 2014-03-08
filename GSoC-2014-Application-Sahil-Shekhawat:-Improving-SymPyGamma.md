@@ -18,7 +18,7 @@ Adding the feature to download and share the entire result as IPython Notebook a
 fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.
 
 ## Project Synopsis
-My Project Idea has Three parts which are as follows:
+My Project Idea has Three parts which are as follows: <br>
 1. Adding Natural Language Queries (like WolfRam|Alpha) : <br>
 2. Adding 3D Plotting support for SymPyGamma: <br>
 3. Improving the Result set and Interactive features: <br>
