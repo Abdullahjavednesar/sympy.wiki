@@ -19,8 +19,8 @@ fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> 
 
 ## Project Synopsis
 My Project Idea has Three parts which are as follows:
-1. Adding Natural Language Queries (like WolfRam|Alpha) :
-2. Adding 3D Plotting support for SymPyGamma:
-3. Improving the Result set and Interactive features:
+1. Adding Natural Language Queries (like WolfRam|Alpha) : <br>
+2. Adding 3D Plotting support for SymPyGamma: <br>
+3. Improving the Result set and Interactive features: <br>
 
 
