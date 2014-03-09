@@ -64,13 +64,16 @@ Here I present the details of how the project will be implemented. The project c
 * This module uses a preexisting parser generator such as “modgrammar” which takes grammar in form of python code and generates the parser that recognizes the specified grammar.
 * Here, I choose modgrammar because of its ability to recognize ambiguous grammars in case such a grammar is provided. (Modgrammar is a GLR grammar parser).
 
+###AST Processor
+*This module processed the AST generates by the Parser and convert it to relevant tokens to pass to sympify module to be converted to SymPy expression.
+
 ###Final Block Diagram
 
 Language Spec File ==> Spec to Grammar Converter + Predefined Spec File ==> Parser Generator Framework ==> Parser
 
 ###Parser in Action
 
-Program ==> Parser ==> AST ==> Sympify ==> SymPy Code
+Program ==> Parser ==> AST Processor ==> Sympify ==> SymPy Code
 
 ###Prototype API
 Here I demonstrate the essence of the framework using a very simple example.
