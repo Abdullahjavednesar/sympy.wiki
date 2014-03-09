@@ -79,6 +79,9 @@ Using the above mentioned framework, I intend to create parsers for following
 ##Timeline
 
 
+##Post GSoC
+I intend to continue working in the field of parsing with SymPy after GSoC. I am particularly drawn to the study of Natural Language Processing and Natural Language Query analysis. I intend to contribute to the Natural Language Parser that I design during the GSoC project to cover more possibilities and take care of as many contingencies as possible.
+
 ##References
 * Compilers Principles, Techniques and Tools by Aho, Lam, Sethi and Ullman
 * http://pythonhosted.org/modgrammar/
