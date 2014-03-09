@@ -45,10 +45,12 @@ I am deeply impressed with the flawless code organization and implementation of 
 I have completed a course on Theory of Computation, in which I learned all about Regular languages, Finite State Automata, Context Free Languages, Push Down Automata and Turing machines. So, I have a deep understanding of how languages are defined and how corresponding matching machines are created. I am currently pursuing a course on Compiler Construction, where I have learnt about the various parsing techniques used by the compilers and how they make use of standard algorithms to compile programs.
 
 ##Implementation Details
-Here I present the details of how the project will be implemented. The project comprises mainly of 3 parts.
+Here I present the details of how the project will be implemented. The project comprises mainly of 4 parts.
+
 1. Language Spec File
 2. Spec to Grammar Converter
 3. Parser Generator Framework (PGF)
+4. Abstract Syntax Tree (AST) Processor
 
 ###Language Spec File
 * This file contains the details of the grammar to be processed by the PGF.
@@ -117,7 +119,7 @@ The program actually generates the final grammar as “grammar1.py” file to be
 ####Parser Generator Framework
 A PGF such a modgrammar takes in the “grammar1.py” and outputs a parser named “Sample_Parser.py” which recognizes the strings belonging to the grammar.
 
-####Parser in Action
+####AST Processor in Action
 * Suppose the string “(x*2) + 3” is given to the parser to convert to equivalent SymPy expression.
 * The parser generates the following AST (Abstract Syntax Tree):
 ```
