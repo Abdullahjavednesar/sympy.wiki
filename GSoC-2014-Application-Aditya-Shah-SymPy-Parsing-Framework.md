@@ -68,6 +68,73 @@ Here I present the details of how the project will be implemented. The project c
 
 Language Spec File ==> Spec to Grammar Converter + Predefined Spec File ==> Parser Generator Framework ==> Parser
 
+###Parser in Action
+
+Program ==> Parser ==> AST ==> Sympify ==> SymPy Code
+
+###Prototype API
+Here I demonstrate the essence of the framework using a very simple example.
+
+####Predefined Spec File
+```
+@R1
+E → E + T | T
+@R2
+T → T * F | F
+@R3
+F → (E) | id
+```
+
+####User's Language Spec File
+```
+@Name Sample_Parser
+@Output grammar1.py
+@Override R3
+F → (E) | alphabet | num
+```
+
+####Spec To Grammar Converter
+The program combines both the grammar to yield the final grammar
+```
+@Name Sample_Parser
+@Output grammar1.py
+@R1
+E → E + T | T
+@R2
+T → T * F | F
+@R3
+F → (E) | alphabet | num
+```
+The program actually generates the final grammar as “grammar1.py” file to be inputted to modgrammar.
+
+####Parser Generator Framework
+A PGF such a modgrammar takes in the “grammar1.py” and outputs a parser named “Sample_Parser.py” which recognizes the strings belonging to the grammar.
+
+####Parser in Action
+* Suppose the string “(x*2) + 3” is given to the parser to convert to equivalent SymPy expression.
+* The parser generates the following AST (Abstract Syntax Tree):
+```
+					E
+				E	+	T
+				T		F
+				F		num
+						3
+			(	E	)
+				T
+			T	*	F
+			F		num
+		alphabet		2
+			x
+```
+* This tree is then processed to finally generate the Sympy tokens by sympify.
+```
+(OP, (), (Alphbet, 'x'), (OP, *), (num, 2), (OP, )), (OP, +), (num, 3)
+```
+* These tokens are finally processed to generate the final SymPy expression
+```
+(Symbol('x')*2) + 3
+```
+
 ###Final Implementations
 Using the above mentioned framework, I intend to create parsers for following
 
