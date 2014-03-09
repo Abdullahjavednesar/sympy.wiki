@@ -77,3 +77,12 @@ Using the above mentioned framework, I intend to create parsers for following
 4. Natural Langauge (English)
 
 ##Timeline
+
+
+##References
+* Compilers Principles, Techniques and Tools by Aho, Lam, Sethi and Ullman
+* http://pythonhosted.org/modgrammar/
+* http://library.wolfram.com/conferences/devconf99/lichtblau/Links/index_lnk_10.html
+* https://reference.wolfram.com/mathematica/tutorial/TheSyntaxOfTheMathematicaLanguage.html
+* http://www.w3.org/TR/MathML3/
+* http://en.wikibooks.org/wiki/LaTeX/Mathematics
