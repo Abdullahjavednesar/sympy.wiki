@@ -67,4 +67,12 @@ Here I present the details of how the project will be implemented. The project c
 
 Language Spec File ==> Spec to Grammar Converter + Predefined Spec File  ==> Parser Generator Framework ==> Parser
 
+###Final Implementations
+Using the above mentioned framework, I intend to create parsers for following
+
+1. Mathematica
+2. MathML
+3. Latex
+4. Natural Language (English)
+
 ##Timeline
