@@ -137,7 +137,7 @@ A PGF such a modgrammar takes in the “grammar1.py” and outputs a parser name
 ```
 * This tree is then processed to finally generate the Sympy tokens by sympify.
 ```
-(OP, (), (Alphbet, 'x'), (OP, *), (num, 2), (OP, )), (OP, +), (num, 3)
+(OP, (), (alphabet, 'x'), (OP, *), (num, 2), (OP, )), (OP, +), (num, 3)
 ```
 * These tokens are finally processed to generate the final SymPy expression
 ```
