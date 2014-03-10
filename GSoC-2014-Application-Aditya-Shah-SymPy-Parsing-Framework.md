@@ -114,7 +114,9 @@ T → T * F | F
 @R3
 F → (E) | alphabet | num
 ```
-The program actually generates the final grammar as “grammar1.py” file to be inputted to modgrammar.
+* The program actually generates the final grammar as “grammar1.py” file to be inputted to modgrammar.
+* Please note that this is not the final file to be passed an an input to PGF. The file which is passed as an input is a Python file which encapsulates the above grammar. 
+* Also please note that, in the case that the user already knows the format of the input file to the PGF and doesn't want to be bothered with the Spec to Language Converter, he/she is at a complete liberty to do so. The user can directly write the input file (generally in Python) which then is passed as input to the PGF to generate the corresponding parser.
 
 ####Parser Generator Framework
 A PGF such a modgrammar takes in the “grammar1.py” and outputs a parser named “Sample_Parser.py” which recognizes the strings belonging to the grammar.
