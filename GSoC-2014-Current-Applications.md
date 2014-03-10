@@ -8,3 +8,4 @@ Project Proposals:
 * [[GSoC 2014 Application  Akshay  Geometry-Module]]
 * [[GSoC 2014 Application Aditya Shah SymPy Parsing Framework]]
 * [[GSoC 2014 Application Avichal Dayal Series Expansion]]
+* [[GSoC 2014 Application Harsh Gupta: Solvers]]
