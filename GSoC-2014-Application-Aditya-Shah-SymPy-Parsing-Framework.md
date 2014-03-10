@@ -54,6 +54,7 @@ Here I present the details of how the project will be implemented. The project c
 
 ###Language Spec File
 * This file contains the details of the grammar to be processed by the PGF.
+* The grammar is specified in Extended Backus-Naur Form (EBNF).
 * It doesn’t contain the grammar in its entirety. The reason behind this is that I observed that most of the Math-Spec Languages tend to have similarities in their grammar which leads to unnecessary repetition of generic rules. 
 * So here we define only the rules that differ from the predefined rules which are open to inspection and modulation whenever necessary. So the conflicting rules in the predefined file can be overridden and new rules can be added to the grammar.
 * This architecture allows for a flexible approach to grammar design by implementing the concept of code reusability.
