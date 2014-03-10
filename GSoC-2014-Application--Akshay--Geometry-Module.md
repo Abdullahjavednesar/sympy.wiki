@@ -1,30 +1,48 @@
-#  Basic information about me
-###Name : Akshay
-###Email : akshaynukala95@gmail.com
-###Github : akshayah3
+#  About me
+Hi, I am a second year undergradute student at Bits-Pilani, India pursuing dual degree in B.E(Hons) Electronics and Instrumentation and M.Sc (Hons) Economics.
+## Contact Information
+  
+**Name**           : Akshay
+
+**Email**          : akshaynukala95@gmail.com
+
+**Github**         : akshayah3
+
+### Programming Background and Environment
+I have been using Python for a year now and I can say that I am quite comfortable working with it.Apart from that I have a decent knowledge of Java and C++.I use Ubuntu 13.10 as my work machine and have been using git for 3 months now ,so I would say that I have grasped it's basics.Sublime Text 2 is my primary choice for editors.
 
 ##Contributions to Sympy(From earliest to latest)
-Most of my work has been on the Geometry module, so I can say that I know the code well in and out.
+Most of my work has been on the Geometry module, so I can say that I know the codebase pretty well.
 ###Merged:
 * Normal Lines to Ellipse [#2811](https://github.com/sympy/sympy/pull/2811) merged in [#2828](https://github.com/sympy/sympy/pull/2828)
+
 * Intersection method of an Ellipse [#2857](https://github.com/sympy/sympy/pull/2857)
+
 * Reflect method extended for all lines [#2896](https://github.com/sympy/sympy/pull/2896)
+
 * Blocking Imaginary Points [#2912](https://github.com/sympy/sympy/pull/2912)
+
 * Intersection method of a Line [#2930](https://github.com/sympy/sympy/pull/2930)
+
 * Distance method of the Ray returns wrong results [#2950](https://github.com/sympy/sympy/pull/2950)
 
 ###Issues reported:
 * Ray intersection problem [#2941](https://github.com/sympy/sympy/issues/2941)
 
+##Why this project
+Extending the Geometry module to 3-dimensions would be a great addition to sympy as most of the geometric computations require entities to be present in a 3-d space.And note that currently there are no computational libraries in PYTHON which support 3-d objects.And the classes like GeometryResult would increase the flexibility of the geometry module as a computational geometry module. 
+
 # Project Idea
 ##Abstract
 ###3-Dimensional Geometry
-The current geometry module restricts the functionality of it's entities to a 2-dimensional space.My proposal would be to extend the 3-dimensional functionality to some of the currently supported entities like Point, Line, Segment, Ray and implement a separate class for Planes as they are an important part of 3-d.I think this would be a good addition to sympy as there are currently no computational algebraic geometry module which includes 3-d in Python. As the algorithms used for 2-d cannot be extended to include the 3-d functionality so all the algorithms should be implemented from scratch.
+The current geometry module restricts the functionality of it's entities to a 2-dimensional space.I sould like to extend the 3-dimensional functionality to some of the currently supported entities like Point, Line, Segment, Ray and implement a separate class for Planes as they are an important part of 3-d. As the algorithms used for 2-d cannot be extended to include the 3-d functionality so all the algorithms should be implemented from scratch.
+
 ###Conics
 Currently the geometry module only supports 2 conics i.e Ellipse and Circle.So I would like to extend this to include Parabola and Hyperbola(including Rectangular Hyperbola) classes.
-###Geometry Result
-Many a times in Geometry when one is dealing with symbolic entities assertions cannot be
-guaranteed.Currently for the mentioned scenario Sympy returns False.Instead of this it would be better to return an expression which might help the user in further calculations.This class should contain the following methods:
+
+###GeometryResult
+Many a times in Geometry when one is dealing with symbolic entities,assertions cannot be
+guaranteed and for these cases presently Sympy simply returns False.Instead of this it would be better to return an expression which might help the user in further calculations.This class would contain the following methods, to name a few:
 * is_similar
 * is_parallel
 * is_concyclic
@@ -38,13 +56,23 @@ guaranteed.Currently for the mentioned scenario Sympy returns False.Instead of t
 
 ##Classes
 These are the classes I am planning on implementing
-*  Point
-*  Line
+*  Point (Implementing from scratch)
+*  Line (Implementing from scratch)
 *  Plane
 *  Parabola
 *  Hyperbola
-*  Geometry Result
+*  GeometryResult
 
+Existing classes which have to be changed
+* Polygon
+* GeometricEntity
+* Utils
+* Curve
+
+##Implementation
+
+Point is the fundamental entity on which the entire geometry module rests on.So implementing the point class first is necessary,.Line and plane classes will be built with this point class.As all these classes are being implemented from scratch we should ensure that the changes in these classes will not break the functionality of other classes(Polygon, Curve, geometric entity).Hence these classes should be changed accordingly to support the new Point and Line class.
+.
 #Prototype
 ###Point
     >>>a = Point(1,2,3)
@@ -97,7 +125,7 @@ These are the classes I am planning on implementing
     >>>a,b,c,d = map(Symbol,'abcd')
     >>>l = Line(Point(a,b),Point(c,d))
     >>>e = Circle(Point(0,0),1).is_tangent(l)
-    Output:The line is tangent if [{a: c}, [{b: d}]] # Instead of False 
+    Output:The line is tangent if [{a == c} and [{b == d}]] # Instead of False 
 ###Hyperbola
     >>>a = Hyperbola(Point(0,0),2,3)
     >>>a.equation()
@@ -118,15 +146,58 @@ These are the classes I am planning on implementing
 This is just a prototype which includes two or three methods of any given class. 
 
 #Timeline
+This timeline has been made keeping in mind the 40 hour requirement.I am not planning on taking any vacations during summer.
 
-* Week 1 Point class(Includes the functionality for 2-d and 3-d Points)
-* Week 2-4 Line class(Includes the functionality for all lines, segments and rays.This will be a little long because this will require a lot of algorithms.)
-* Week 5 Adding tests (These classes require extensive testing.)  
-* Week 6-7 Plane class
-* Week 8-9 Hyperbola and Rectangular Hyperbola Class
-* Week 10 Parabola Class   
-* Week 11 Geometry Result class
-* Week 12 Documentation and Testing    
-* Week 13 Buffer period.Make sure that these additions don't break the existing classes and removing bugs.
+###Community Bonding period
+Objectives-
+* Note the methods to be implemented in each class.
+* Decide the structure of all the classes.
 
-This is a prototype of the proposal meant for getting suggestions from the community.
+###Week 1 
+Objectives-
+* Implement the Point class(Includes the functionality for 2-D and 3-D Points)
+*Write unit tests.
+
+###Week 2-4
+Objectives-
+* Line class(Includes the functionality for all lines, segments, rays in 2-D and 3-D with a common Linear entity class)
+* Write unit tests
+
+###Week 5
+Objectives-
+* Make sure that the code for the classes like Polygon , Curve, Geometric entities doesn't break because of the implementation of the above classes.
+* Adding tests
+* Submit my first PR
+ 
+###Week 6-7 
+Objectives-
+* Implementation of the Plane class.
+* Make sure that it integrates properly with the existing Geometry module.
+* Write unit tests. 
+
+###Week 8-9
+ Hyperbola and Rectangular Hyperbola Class
+Objectives-
+* Implementing the Hyperbola class
+* Implementing the Rectangular Hyperbola class
+* Write unit tests
+
+###Week 10
+Objectives-
+* Implementing the Parabola class
+* Write unit tests
+   
+### Week 11
+Objectives-
+* Implementing the GeometryResult class and integrating it with the code.
+* Adding tests
+
+###Week 12 
+Objectives-
+* Make sure that the module works well as a whole 
+* Make sure that the code is extensively tested
+* Make sure that the code is properly documented 
+   
+###Week 13
+* Buffer period.
+* Removing bugs.
