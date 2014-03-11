@@ -1,4 +1,3 @@
-
 <!---
 TODO
 =======
@@ -386,7 +385,7 @@ Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
 plotting `1/x` renders to this pretty useless plot.
 
-![Plot 1/x](https://github.com/hargup/sympy.wiki/sing.png)
+![Plot 1/x](https://github.com/hargup/sympy/wiki/sing.png)
 
 If we can identify `0` as the point where `1/x` takes infinitely large value we
 can avoid plotting till *infinity*.
