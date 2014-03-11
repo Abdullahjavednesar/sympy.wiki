@@ -452,8 +452,6 @@ Out[]:
 # Timeline (tentative)
 
 
-##  Pre GSoC Period
-
 ## Week 1 - 3
 
 * Create an unevaluated solve class
