@@ -36,7 +36,6 @@ After this , comes the interesting part of thinking up all the interesting facts
 ## Contribution To New-Assumptions Module
 ### Merged
 [New Fact added Real*Imaginary = Imaginary](https://github.com/asmeurer/sympy/pull/54)
-### Unmerged
 [All Args are real implies that multiplication and addition of args is also real](https://github.com/asmeurer/sympy/pull/55)
 
 # Tentative Schedule
