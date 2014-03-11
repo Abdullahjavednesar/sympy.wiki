@@ -14,8 +14,8 @@ Decide the API for the unevaluated solve class.
 <!---
 # Raw Text
 
-All the parts seems to interwined with each other. Sets will need solvers and
-singularites to evaluate imageset. Solvers in turn returns a set. And
+All the parts seems to intertwined with each other. Sets will need solvers and
+singularities to evaluate imageset. Solvers in turn returns a set. And
 singularities in uses solvers to evaluate the result. But the things are not so
 bad. For example to handle the result of any of the equation we can solve we
 don't need to evaluate imageset.
@@ -23,7 +23,7 @@ I'll first implement the primitive algorithms which be able to work without
 much support from other modules, then more complex things will be build upon
 these implementations.
 
-It appear the proposal is becoming too big. A lot of things are comming under
+It appear the proposal is becoming too big. A lot of things are coming under
 the clause if time permits. I'll not sure how big will be the three months of
 the coding period. If I propose too much work I'll be putting myself under
 undue stress to complete the work on myself, but not proposing enough work will
@@ -63,27 +63,27 @@ I use VIM as my primary text editor. I love it for it's power and flexibility.
 
 ## Contributions to Sympy
 
-I first tried to contribute in Feburary 2013 and started working on Issue 3223
+I first tried to contribute in February 2013 and started working on Issue 3223
 at [#1793](https://github.com/sympy/sympy/pull/1793) but abandoned the work
-primarily due to lack of confindence and some other reason.
+primarily due to lack of confidence and some other reason.
 
-Then I started working again on sympy in October-November 2013 and heres a list
+Then I started working again on Sympy in October-November 2013 and heres a list
 of merged and unmerged contributions in chronological order:
 
 * (**Merged**) `Integrals.transforms: Fix for issue 2486` [#2498](https://github.com/sympy/sympy/pull/2498)
-Catched and raised an `IntegralTransformError` in case `hyperexpand` raised
+Caught and raised an `IntegralTransformError` in case `hyperexpand` raised
 a `NotImplementedError` in evaluation of Inverse Laplace Transform.
 
-* (**Rejected**) `Evaluating limits when substuting an expression with infinity.`
+* (**Rejected**) `Evaluating limits when substituting an expression with infinity.`
 [#2599](https://github.com/sympy/sympy/pull/2599)
-this PR was unecessary and was a result of misunderstanding of `subs` on my part,
+this PR was unnecessary and was a result of misunderstanding of `subs` on my part,
 but this PR lead to further fixes #2611 and #2649.
 
-* (**Merged**) `Return infinty for factorial(infinity)` [#2611](https://github.com/sympy/sympy/pull/2611)
+* (**Merged**) `Return infinity for factorial(infinity)` [#2611](https://github.com/sympy/sympy/pull/2611)
 
 * (**Merged**) `Better docs for Subs.` [#2649](https://github.com/sympy/sympy/pull/2649)
 
-* (**Rejected**) `Return nan for tan and cot at infinity` [#2667](https://github.com/sympy/sympy/pull/2667)
+* (**Rejected**) `Return NaN for tan and cot at infinity` [#2667](https://github.com/sympy/sympy/pull/2667)
 `tan(oo)` and `cot(oo)` returns an evaluated object which sometimes leads to
 wrong results like evaluating `limit(tan(x)/x, x, oo)` to zero. So I proposed
 that we return NaN for `cot(oo)` and `tan(oo)` but a wrong fix should not be
@@ -97,10 +97,10 @@ expressions will be more useful. [Matthew Rocklin](https://github.com/mrocklin)
 is working on Set Expressions at [#2721](https://github.com/sympy/sympy/pull/2721)
 
 * (**Merged**) `Fixed imageset for Interval` [#2723](https://github.com/sympy/sympy/pull/2723)
-It was my longest running PR and it lead to a lot of discussiont on finding singularities,
+It was my longest running PR and it lead to a lot of discussion on finding singularities,
 completeness of algorithms and on the robustness of solvers.
 
-* (**Merged**) `Implemented inequation solver for continous functions with finite number of solutions` [#2736](https://github.com/sympy/sympy/pull/2736)
+* (**Merged**) `Implemented inequation solver for continuous functions with finite number of solutions` [#2736](https://github.com/sympy/sympy/pull/2736)
 
 * (**Merged**) `Add reference of module solvers.inequalities in documentation.` [#2746](https://github.com/sympy/sympy/pull/2746)
 
@@ -123,32 +123,38 @@ Solving equations and system of equations is crucial feature of a Computer
 Algebra System. As mentioned in the ideas page we have reasonably powerful
 solver.
 
+<!--
+Write a Stronger Motivations section
+-->
 
-Symbolic solvers are of intrensic value. Solvers are directly relevant to
-- They are intrensic value
-- They can be used in plotting modules, fiding the asymptotes and
+
+<!--
+Symbolic solvers are of intrinsic value. Solvers are directly relevant to
+- They are intrinsic value
+- They can be used in plotting modules, finding the asymptotes and
   singularities.
 - In calculus module; maxima/minima and other stuff
 - Geometry module i.e., finding the intersection of two curves.
 - Set module
+-->
 
 We have following major problems with solve:
 
-1. We don't have a consitent output for various types of solutions
+1. We don't have a consistent output for various types of solutions
 
 We need to return a lot of types of solutions consistently:
 * single solution : ` x == 1`
 * Multiple solutions: `x**2 == 1`
 * No Solution: `x**2 + 1 == 0; x is real`
 * Interval of solution: `floor(x) == 0`
-* Infinitely manysolutions: `sin(x) == 0`
+* Infinitely many solutions: `sin(x) == 0`
 * Multivariate functions with point solutions `x**2 + y**2 == 0`
 * Multivariate functions with non point solution `x**2 + y**2 == 1`
 * System of equations `x + y == 1 and x - y == 0`
-* Relationals `x > 0`
+* Relational `x > 0`
 * And the most important case "We don't Know"
 
-and currently we don't do it right.
+And currently we don't do it right.
 
 2. Current solve isn't reliable enough. Currently it is not guaranteed that solve will
    return all the solutions. The equations it solves. Or at least we should know when
@@ -166,23 +172,23 @@ and currently we don't do it right.
 
 
 1. For the first issue I propose to return Set in cases we know the answer and
-   returing unevaluated Solve object in case solvers fail to get an anwer or
+   returning unevaluated Solve object in case solvers fail to get an answer or
    cannot guarantee that it has found all the solutions.
-   
 
-   Though there was dissentment in past regarding returing set as a result of solve, 
+
+   Though there was dissentment in past regarding returning set as a result of solve,
    there were no objection in the resent discussions.
    The reasons for set to be appropriate output for solve are:
-   
+
    * Mathematically solving an equation means returning the set where the equation
      is true.
    * Sets are most generic and can consistently represent all type of solutions.
-   * Our set theoric modules are maturing, the imageset module can be easily used
+   * Our set theoretic modules are maturing, the imageset module can be easily used
      to represent both countably and uncountably infinite solutions.
-   
-   Set Theoretic capabilites we need to have 
+
+   Set Theoretic capabilities we need to have
    - We don't have any complex sets yet. We need to implement them.
-   - We have almost no capability of dealing with multidimentional sets, they
+   - We have almost no capability of dealing with multidimensional sets, they
      need to implemented.
    - Sets need to get more powerful to deal with countable infinite sets. For
      example `imageset(x, x*pi, S.Intergers).intersect(Interval(0, 10))` needs to
@@ -197,10 +203,10 @@ and currently we don't do it right.
        * Finite sets can result from intersection of infinite sets.
    - Things like S.Intergers - S.Naturals also needs to work. We will probably have to
      implement a Set Difference class.
-   - Better imageset evaluater, that will need a more reliable solve.
-   - More general set to native type convertors, they inculde Bool to Set and Set to Bool conversion
+   - Better imageset evaluator, that will need a more reliable solve.
+   - More general set to native type converters, they include Bool to Set and Set to Bool conversion
      for multidimentional sets and bools.
-   
+
    It has also been suggested that we create a solution class for unevaluated.
    Maybe we just return a set here with boolean predicate.
 
@@ -208,7 +214,7 @@ and currently we don't do it right.
    I couldn't complete the whole it.
    But the audit for univariate equations is complete, and hopefully I understand how
    it works. To summarize how it works,
-   
+
    1. If the function is a polynomial, we use various polynomial solving
       algorithms implemented in the polynomials module.
    2. If the function is not a polynomial, we try to reduce it a polynomial with
@@ -221,12 +227,12 @@ and currently we don't do it right.
    5. If it fails we force some assumption, to simplify the expression. e.g.,
       `log(f(x)) + log(g(x))` is combined to `log(f(x)*g(x))` assuming both `f(x)`
       and `g(x)` are positive. And the above steps are repeated.
-   
-   
-   We have a possiblity of loosing a solution:
-   
+
+
+   We have a possibility of loosing a solution:
+
    - if we get `f(x)*g(x)` in some intermediate stage and the solution of f(x) is known but the solution of g(x) is not know.
-   - In simplification process where we force certain assumptions upton the
+   - In simplification process where we force certain assumptions upon the
      expressions and variables for example while solving log(f(x)) + log(g(x)) we
      force the assumption that both f(x) and g(x) are positive and we loose
      solutions in other domain.
@@ -236,13 +242,13 @@ and currently we don't do it right.
 
    To make sure we don't lose a solution the code will have to written in such
    a way that it will be aware of unsafe branches.
-   
+
    We will be refactoring the solvers horizontally across domains, i.e., Integers,
    Reals and Complexes. Then we will be breaking up them vertically across various
    types of functions; polynomials, pure trigonometric and hyperbolic equations,
-   piecewise functions, transcedental equations, misc equations; multivariate polynomials.
-   
-   
+   piecewise functions, transcendental equations, misc equations; multivariate polynomials.
+
+
 
 ## Execution
 
@@ -253,14 +259,13 @@ something that can be directly merged into the code base.
 
 #### Unevaluated Solve Class
 
-API for uneualated solve class.
-The solve function will return an unevaluated solve object in case 
+The solve function will return an unevaluated solve object in case
 it is not sure that it has found all the solutions. The result will be an
 unevaluated object even if we have some solutions.
 
 
 An unevaluated solve class will be needed when sympy fails to find all the
-solutions of the equation or cannot gauruntee that it has found all the
+solutions of the equation or cannot guarantee that it has found all the
 solutions.
 
 ```
@@ -286,7 +291,7 @@ In[]: soln.domain
 Out[]: Reals()
 ```
 
-For multivarite solvers
+For multivariate solvers
 ```
 In[]: b = var('b', real=True)
 In[]: soln =  solve((cos(x*y) - a*y*x)*sin(x*b)*sin(y), (x, y), input_set = S.Reals*S.Reals)
@@ -306,10 +311,10 @@ Out[]: {a, b}
 
 
 
-#### Set Infracture
+#### Set Infrastructure
 
 
-Building the basic set infracstructure include
+Building the basic set infrastructure include
 - Facilitating basic Set operations
    - Complement
    - Union
@@ -367,13 +372,13 @@ Out[]: 3
 
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
-### 3. Implementing new algorithms and futher imporving the solvers and benchmarking
+### 3. Implementing new algorithms and further improving the solvers and benchmarking
 
 #### Singularities
 In some areas it is important we know what are the critical points of
 a functions. For example while evaluating imageset for a internal, the
-algorithm is correct only if the given funciton is continous in the given
-Interval. Finding singularites is also important in plotting as by that we will
+algorithm is correct only if the given function is continuous in the given
+Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
 plotting `1/x` renders to this pretty useless plot.
 
@@ -400,14 +405,14 @@ Out[]: {0}
 #### Radical Denesting
 
 Using the polynomial formulas for higher degree polynomials returns deeply
-nested radicals, which are seldom usable. It is nessesary that we simplify them
+nested radicals, which are seldom usable. It is necessary that we simplify them
 and reduce the depth of nesting.
 
-Our current work is an implementation of these papers 
-[http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf](http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf) *exculding the last two sections
+Our current work is an implementation of these papers
+[http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf](http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf) *excluding the last two sections
 [Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
 
-I propose to implement the remaing sections of the **This** paper and then
+I propose to implement the remaining sections of the **This** paper and then
 I plan to implement denesting of Ramanujan's Nested Radicals. And if time
 permits I'll try to implement root denesting algorithm from the work of R. Zippel
 and S. Landau
@@ -417,31 +422,31 @@ In[]: rootdenest(sqrt(1 + sqrt(3)) + sqrt(3 + 3*sqrt(3)) - sqrt(10 + 6*sqrt(3))
 Out[]: 0
 
 In[]: rootdenest((2**(S.One/3) - 1)**(S.One/3))
-Out[]: 
+Out[]:
   3 ___   3 ___    2/3 3 ___
-  ╲╱ 6    ╲╱ 3    2   ⋅╲╱ 3 
+  ╲╱ 6    ╲╱ 3    2   ⋅╲╱ 3
 - ───── + ───── + ──────────
-    3       3         3     
+    3       3         3
 
 In[]: rootdenest((7*(20)**(S.One/3) - 19)**(S.One/6))
 Out[]:
   3 ___  2/3    2/3 3 ___
-  ╲╱ 2 ⋅3      3   ⋅╲╱ 5 
+  ╲╱ 2 ⋅3      3   ⋅╲╱ 5
 - ────────── + ──────────
-      3            3     
+      3            3
 ```
 
 <!---
 > #### Benchmarking
-> 
+>
 > There's a Paper by Laurent Bernardin called "A Review of Symbolic Solvers".
-> It provides 80 test problems to review various Symbolic solvers. Writting those
+> It provides 80 test problems to review various Symbolic solvers. Writing those
 > test cases will help us judge our solvers and will help proving direction to
 > future actions.
 -->
 
 
-# Timeline (tenative)
+# Timeline (tentative)
 
 
 ##  Pre GSoC Period
@@ -449,13 +454,13 @@ Out[]:
 ## Week 1 - 3
 
 
-My first priority will be handling infnitely indexed sets
+My first priority will be handling infinitely indexed sets
 
 Then implementing multivariate sets and complex sets
 
 Then creating a unevaluated solve class
 
-Cardinality etc
+Cardinality etc.
 
 ## Week 4 - 8
 
@@ -463,9 +468,9 @@ Cardinality etc
 Refactoring the current solvers code
 
 
-## Week 9 
+## Week 9
 
-Fix Errors from deprication. A lot of modules depends on solve and changing the
+Fix Errors from deprecation. A lot of modules depends on solve and changing the
 behaviour of it can break them. It is important that I fix them before my code
 can be merged. Here a list of test failures if solve raises
 a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
@@ -482,7 +487,7 @@ a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
 
 
-<!--- 
+<!---
 How do I fit in?
 -----------------
 
@@ -524,7 +529,7 @@ and some other details can be worked out during the coding period.
 Relevant Issues/ Discussions and References
 -------------------------------------
 
-[Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948) This contains a lot of discussion on solvers and 
+[Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948) This contains a lot of discussion on solvers and
 various other aspects of computer algebra systems. Especially the comments by
 Professor Richard Fateman are worth reading.
 
