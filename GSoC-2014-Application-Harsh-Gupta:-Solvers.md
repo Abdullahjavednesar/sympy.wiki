@@ -44,7 +44,7 @@ Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
 Kharagpur, India pursing a degree in Mathematics and Computing.
 
 
-### Username and Contact Information
+### Usename and Contact Information
 
 **Name**            :   Harsh Gupta
 
@@ -370,7 +370,11 @@ In[]: FiniteSet(1, pi, E).cardinality
 Out[]: 3
 ```
 
+TODO: write examples for all the feature the set infracture will have.
+
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
+
+TODO: elaborate this section.
 
 ### 3. Implementing new algorithms and further improving the solvers and benchmarking
 
@@ -382,7 +386,7 @@ Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
 plotting `1/x` renders to this pretty useless plot.
 
-![Plot 1/x](sing.png)
+![Plot 1/x](https://github.com/hargup/sympy.wiki/sing.png)
 
 If we can identify `0` as the point where `1/x` takes infinitely large value we
 can avoid plotting till *infinity*.
@@ -453,19 +457,14 @@ Out[]:
 
 ## Week 1 - 3
 
-
-My first priority will be handling infinitely indexed sets
-
-Then implementing multivariate sets and complex sets
-
-Then creating a unevaluated solve class
-
-Cardinality etc.
+* Create an unevaluated solve class
+* Create basic set infrastructure
 
 ## Week 4 - 8
 
 
-Refactoring the current solvers code
+Rewriting and refactoring the current solvers code into various smaller modules
+and then making it return a set.
 
 
 ## Week 9
@@ -483,7 +482,7 @@ a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
 ## Week 13
 
-* Final brush up.
+* Final brush up. And buffer period.
 
 
 
@@ -556,3 +555,19 @@ Professor Richard Fateman are worth reading.
 [Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
 
 [find singularities for any expression #2925](https://github.com/sympy/sympy/pull/2925)
+
+[#3699](https://code.google.com/p/sympy/issues/detail?id=3699)  solve should be able to tell you when it knows it's found all the solutions
+
+[#3590](https://code.google.com/p/sympy/issues/detail?id=3560)  solve is a giant mess
+
+[#3667](https://code.google.com/p/sympy/issues/detail?id=3667)  getting consistent output from solve until a Solution class is available
+
+[#1234](https://code.google.com/p/sympy/issues/detail?id=1234)  solve should give all solutions
+
+[#1579](https://code.google.com/p/sympy/issues/detail?id=1579)  Have solve return RootOf when it can't solve equations
+
+[#3975](https://code.google.com/p/sympy/issues/detail?id=3975)  solve(floor (x)-5,x) should not raise NotImplementedError
+
+[#3448](https://code.google.com/p/sympy/issues/detail?id=3448)  Cannot solve multivariate inequalities
+
+https://groups.google.com/forum/#!topic/sympy/OW1ezjt_E5c
