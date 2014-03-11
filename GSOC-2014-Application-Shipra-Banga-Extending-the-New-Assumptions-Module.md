@@ -81,9 +81,19 @@ Matrices would include facts about symmetric matrices,zero matrices,transpose of
 
 Similarly, module by module, facts need to be implemented and added to extend the functionality of the newassumptions module and wipe out the previous one that existed. 
 
+# References
+1. Tom Bachmann's Proposal
 
+(https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Tom-Bachmann%3A-Removing-the-old-assumptions-module)
 
+2. Work going on at #2508
 
+(https://github.com/sympy/sympy/pull/2508)
 
- 
-               
+3. The old assumptions module
+
+(https://github.com/sympy/sympy/tree/master/sympy/assumptions)
+
+# Disclaimers
+
+I will devote my full time and energy throughout the timeline in order to accomplish what I propose here. I plan on being an active contributor even after GSOC ends and contributing to the organisation in whichever way I can.              
