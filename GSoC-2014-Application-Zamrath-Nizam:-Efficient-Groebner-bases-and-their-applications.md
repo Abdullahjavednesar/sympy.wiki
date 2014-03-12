@@ -4,12 +4,17 @@ Efficient Groebner bases and their applications
 
 ## Name and Contact Info
 
-1. Zamrath Nizam
-1. e-mail: zamiguy.ni@gmail.com
-1. IRC: zami
-1. gitter: Zamrath
-1. Skype: zamrath.nizam
-1. Phone No: Will be provided upon request
+Name: Zamrath Nizam
+
+e-mail: zamiguy.ni@gmail.com
+
+IRC: zami
+
+gitter: Zamrath
+
+Skype: zamrath.nizam
+
+Phone No: Will be provided upon request
 
 ## Abstract
 
@@ -25,14 +30,18 @@ Groebner basis is one of the most important tool in Linear algebra which is bein
 
 This project is intended on introducing new algorithms to overcome the hurdles present in latest Groebner bases computation. Of course the present algorithms are way better than naive ones. Normally these algorithms compute s-pairs in order to determine whether there is a Groebner basis.
 
-1. Example:
-1. g1,...,gt ∈ S 
-1. sij = Sum [fk^(ij)gk+h(ij)] #an s-pair
-1. The set S is a Groebner basis if and only if all the h(ij)s are zero.
+Example:
+
+g1,...,gt ∈ S 
+
+sij = Sum [fk^(ij)gk+h(ij)] #an s-pair
+
+The set S is a Groebner basis if and only if all the h(ij)s are zero.
 
 This computation proceeds for all possible s-pair with one-by-one reduction in Buchberger whereas F4 suggests this reduction can be extended up to many by eliminating useless s-pairs simultaneously.
 
 Example:
+
 Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively. [reference]
 
 This discrepancy will be even higher as the matrices grow. When this bottleneck exists the dependent calculations also get slowed for higher magnitude computations. Therefore it is suggested to improve the efficiency of algorithms dealing with Groebner basis.
