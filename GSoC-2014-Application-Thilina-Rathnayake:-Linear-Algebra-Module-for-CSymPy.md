@@ -23,4 +23,4 @@ To be updated.
 
 # Project
 
-This summer I would like to work on a Linear Algebra Module for CSymPy. CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy compared when compared with SymPy is the speed boost we get due to C++. This comes in handy in places where users find SymPy is rather slow like Matrix manipulation. 
+CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy compared when compared with SymPy is the speed boost we get due to C++. This comes handy in places where users find SymPy rather slow, like in Matrix manipulation and solving linear systems. So it's clear that SymPy can highly benefit from a well structured and a fast Linear Algebra library.
