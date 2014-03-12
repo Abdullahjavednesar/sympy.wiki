@@ -15,6 +15,12 @@ I am a 3rd year undergraduate in Computer Science and Engineering Department, Un
 
 ### Personal Background
 
-To be Updated
+To be updated.
+
+### Patch Requirement
+
+To be updated.
 
 # Project
+
+This summer I would like to work on a Linear Algebra Module for CSymPy. CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy compared when compared with SymPy is the speed boost we get due to C++. This comes in handy in places where users find SymPy is rather slow like Matrix manipulation. 
