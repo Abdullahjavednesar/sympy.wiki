@@ -1,17 +1,15 @@
-### Project
-
 ## Title
 
 Efficient Groebner bases and their applications
 
 ## Name and Contact Info
 
-Zamrath Nizam
-e-mail: zamiguy.ni@gmail.com
-IRC: zami
-gitter: Zamrath
-Skype: zamrath.nizam
-Phone No: Will be provided upon request
+1. Zamrath Nizam
+1. e-mail: zamiguy.ni@gmail.com
+1. IRC: zami
+1. gitter: Zamrath
+1. Skype: zamrath.nizam
+1. Phone No: Will be provided upon request
 
 ## Abstract
 
@@ -27,10 +25,10 @@ Groebner basis is one of the most important tool in Linear algebra which is bein
 
 This project is intended on introducing new algorithms to overcome the hurdles present in latest Groebner bases computation. Of course the present algorithms are way better than naive ones. Normally these algorithms compute s-pairs in order to determine whether there is a Groebner basis.
 
-Example:
-g1,...,gt ∈ S 
-sij = Sum [fk^(ij)gk+h(ij)] #an s-pair
-The set S is a Groebner basis if and only if all the h(ij)s are zero.
+1. Example:
+1. g1,...,gt ∈ S 
+1. sij = Sum [fk^(ij)gk+h(ij)] #an s-pair
+1. The set S is a Groebner basis if and only if all the h(ij)s are zero.
 
 This computation proceeds for all possible s-pair with one-by-one reduction in Buchberger whereas F4 suggests this reduction can be extended up to many by eliminating useless s-pairs simultaneously.
 
