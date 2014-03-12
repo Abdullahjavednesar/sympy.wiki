@@ -10,3 +10,4 @@ Project Proposals:
 * [[GSoC 2014 Application Avichal Dayal Series Expansion]]
 * [[GSoC 2014 Application Harsh Gupta: Solvers]]
 * [GSoC 2014 Application Zamrath Nizam: Efficient Groebner bases and their applications](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Zamrath-Nizam:-Efficient-Groebner-bases-and-their-applications)
+*[GSOC 2014 Application Shipra Banga New Assumptions ] (https://github.com/sympy/sympy/wiki/GSOC-2014-Application-Shipra-Banga-Extending-the-New-Assumptions-Module)
