@@ -1,107 +1,132 @@
-**Personal Details:**
-Name: Avichal Dayal
-Email: avichal.dayal@gmail.com
-IRC: avichal on freenode
-Skype: avichaldayal
-Github: avichaldayal
+### Personal Details:
 
+**Name**    : Avichal Dayal
 
-**Contribution:**
-_Unmerged:_
-[#2905](https://github.com/sympy/sympy/pull/2905)
+**Email**   : avichal.dayal@gmail.com
+
+**IRC**     : avichal on freenode
+
+**Skype**   : avichaldayal
+
+**Github**  : avichaldayal
+
+***
+
+### Contribution:
+
+**Unmerged:**
+
+* [#2905](https://github.com/sympy/sympy/pull/2905)
 This involves implementing asymptotic expansion of Fresnel integrals. Task is completed and I think reviewing is almost done.
-[#2706](https://github.com/sympy/sympy/pull/2706)
+
+* [#2706](https://github.com/sympy/sympy/pull/2706)
 Enhanced degree function in polynomial to work for constants without generators.
 
-_Merged:_
-[#2812](https://github.com/sympy/sympy/pull/2812)
+**Merged:**
+* [#2812](https://github.com/sympy/sympy/pull/2812)
 Passed logx parameter in leadterm to avoid expanding log(x) term
-[#2717](https://github.com/sympy/sympy/pull/2717)
+
+* [#2717](https://github.com/sympy/sympy/pull/2717)
 Fixed bug by changing force=False to True when combining log
-[#2690](https://github.com/sympy/sympy/pull/2690)
+
+* [#2690](https://github.com/sympy/sympy/pull/2690)
 Removed duplicate output from solvers by passing it through set
 
-_Closed:_
-[#2899](https://github.com/sympy/sympy/pull/2899)
+**Closed:**
+* [#2899](https://github.com/sympy/sympy/pull/2899)
 This aimed to improve residue but I realized the need to implement asymptotic expansion in SymPy. I discuss this in my ideas.
 
+***
 
-**The Project:**
-_1) Formal Power Series_
+### The Project:
+* Formal Power Series:
+
 Other CAS are capable of returning an infinite series in terms of a generating function or a sequence. I feel we should have this. Currently series() returns something like 1 + x + x**2/2 + O(x**3) while Mathematica and others are also capable of returning something like summation(x**n/factorial(n), (n, 0, oo)).
 
-_2) Asymptotic series_
+* Asymptotic series:
+
 Most of the routines are implemented in gruntz.py. However still work is to be done to implement it. Series is extensively used by gruntz and asymptotic expansion is not implemented in SymPy. This would improve gruntz greatly.
 
+***
 
-**Timeline: (tentative)**
-Week 1
+### Timeline: (tentative)
+* Week 1: 
 Basic class structure for FormalSeries and Sequence
-Week 2
+* Week 2: 
 Implement periodical, formula and recurrence sequences
-Week 3
+* Week 3: 
 Add test-cases for FormalSeries with sequences.
-Week 4
+* Week 4: 
 Implement SimpleDE and DE-to-RE algorithms
-Week 5
+* Week 5: 
 Implement solveRE and add sophistcated test-cases
-Week 6
+* Week 6: 
 Implement rational algorithm and start implementing operations on FPS.
-Week 7 
+* Week 7:
 Implement operations on FPS – addition, multiplication, convolution, inversion, composition
-Week 8
+* Week 8: 
 Make FormalSeries work at points other than zero.  Solve bugs if present and make necessary changes. Add test-cases for operations on FormalSeries
-Week 9
+* Week 9: 
 Implement MrvAsymptotic algorithm
-Week 10
+* Week 10: 
 Implement asymptotic expansion for special functions
-Week 11
+* Week 11: 
 Implement rewrite_as_tractable functions where-ever possible
-Week 12
+* Week 12: 
 Add test cases for asymptotic series. This should cover examples in gruntz as well as series
-Week 13
+* Week 13: 
 Documentation, docstrings and stylistic changes where necessary
 
+***
 
-**Implementation details:**
+### Implementation details:
 Formal Series has two parts:
-1) Give a sequence / formula / recurrence relation to generate an infinite series.
-2) Give a function to get an infinite series in terms of a generating function.
+* Give a sequence / formula / recurrence relation to generate an infinite series.
+* Give a function to get an infinite series in terms of a generating function.
 
-Basic class structure:
-<--FormalSeries-->
-Attribute 1: Sequence
-Attribute 2: Formula
-Attribute 3: Recursion
-Attribute 4: Function
-Attribute 5: GenFunc (representated as summation(...))
-Attribute 6: Interval
-Operation 1: simpleDE()
-Operation 2: DE-to-RE()
-Operation 3: simpleRE() - performs simpleDE and DE-to-RE()
-Operation 4: solveRE()
-Operation 5: as_generating_func()
-Operation 6: Add
-Operation 7: Multiply
-Operation 8: Convulate
-Operation 9: Invert
-Operation 10: Shift
-Operation 11: Composition
+**Basic class structure:**
+**<--FormalSeries-->**
 
-_Representation of infinite series:_
+Attributes:
+* Attribute 1: Sequence
+* Attribute 2: Formula
+* Attribute 3: Recursion
+* Attribute 4: Function
+* Attribute 5: GenFunc (representated as summation(...))
+* Attribute 6: Interval
+
+Methods:
+* Method 1: simpleDE()
+* Method 2: DE-to-RE()
+* Method 3: simpleRE() - performs simpleDE and DE-to-RE()
+* Method 4: solveRE()
+* Method 5: as_generating_func()
+* Method 6: Add
+* Method 7: Multiply
+* Method 8: Convulate
+* Method 9: Invert
+* Method 10: Shift
+* Method 11: Composition
+
+**Representation of infinite series:**
+
 Reference[1] talks about how we can represent infinite series and how operations can be done on it.
 Infinite series are usually represented by a generating function or a formula of some sort. That's the advantage compared to truncated series. There is no need to store the coefficients, they can be generated on the fly.
 I'm planning to represent it using ordered term of (coeff, exponent) knows as “lazy evaluation” in the literature.
 
-Part 1)
+**Sequence**
+
 We will need a sequence object to represent sequences. This is already implemented here: 
 [https://github.com/goodok/sympy/tree/sequences/sympy/sequences](https://github.com/goodok/sympy/tree/sequences/sympy/sequences). 
 However the code is old and does not play nice with current SymPy structure. I plan to re-implement it based on a similar model.
 
-Part 2)
+**Formal Power Series**
+
 Implementation of routines to find generating function for a given function
 Reference [2] and [3] give an algorithm to do so
-1) _Finding DE of degree k_
+
+**1) Finding DE of degree k**
+
 We need to find DE of the following form: 
 summation(A(j) * f(x).diff(x, j)), (j, 0, k)) where A(j) is a rational function in x.
 ```
@@ -117,35 +142,43 @@ Example:-
 … Solving we get A(0) = 2, A(1) = -2 which are rational in x
 ```
 
-2) Convert DE to RE
+**2) Convert DE to RE**
+
 This is a rather easy step. In the DE, we just need to substitute 
 ```
 f.diff(x, k) * x**j -> pochhammer(n+1-j, k) * a(n+k-j)
 ```
 This is proved in Reference[3]. I didn't understand the proof completely but I don't think it will affect my work.
 
-3) Solving RE
+**3) Solving RE**
+
 Solvers already has the rsolve routine to solve recurrences which makes the task easier.
 (still working on it, unsure if current rsolve can handle all cases, if not will need to implement it based on algorithm given in [1] and [2])
 
-4) Rational Algorithm
+**4) Rational Algorithm**
+
 This is a kind of heuristic which finds a generating function and an infinite series for a rational function f. 
+
 Given f, we apply a partial fractional decomposition to separate into terms of form c/(x-a)**n. These terms can then be expanded separately using binomial theorem. SymPy already has the apart function which makes this task easy.
 
-5) At points other than zero: FormalSeries at points other than zero can be done by shifting similar to what series does. Also asymptotic expansion at oo or singularity points can be done using the same algorithm. Cases where singularity exist give an error.
+**5) Asymptotic** 
 
-6) Also I was thinking of having formalSeries made separately for special functions similar to what 
-eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential integral functions etc, as well, it might be better to implement for them separately.
-(needs decision)
+At points other than zero: FormalSeries at points other than zero can be done by shifting similar to what series does. Also asymptotic expansion at oo or singularity points can be done using the same algorithm. Cases where singularity exist give an error.
 
-7) Operations on FPS
-7.1) Addition
-7.2) Multiplication
-7.3) Inverse
-7.4) Composition
-7.5) Convolution
+**6) Special functions** 
 
-Example on how code will run:-
+Also I was thinking of having formalSeries made separately for special functions similar to what 
+eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential integral functions etc, as well, it might be better to implement for them separately.(needs decision)
+
+**7) Operations on FPS**
+* Addition
+* Multiplication
+* Inverse
+* Shift
+* Composition
+* Convolution
+
+**Examples:**
 ```
 >>> formalseries(exp(x)*sin(x), x, 0)
 … procedure simpleDE(exp(x)*sin(x)):
@@ -162,9 +195,10 @@ Example on how code will run:-
 >>> ans = summation(a(n)*x**n, (n, 0, oo))
 ```
 
+**Asymptotic Expansion**
 
-Asymptotic Expansion:
 Relevant issue: [Issue 13](http://code.google.com/p/sympy/issues/detail?id=13)
+
 Most of the routines to find asymptotic expansion are implemented in gruntz.py which makes the implementation easier.
 ```
 Example:-
@@ -176,27 +210,37 @@ Better would be:-
 
 The MrvAsympt algorithm described in [1] page-90 solves this
 
-1) Mrv, rewriting and recursion
+**1) Mrv, rewriting and recursion**
+
 Finding the most-rapidly varying term and rewriting expression in terms of omega is already implemented. After rewriting the expression, coefficients are recursively expanded in terms of their most rapidly varying subexpression.
+
 Algorithm is terminated when coefficients become constant. Special handling in case recursion never terminates by keeping an upper bound or Heirarchical series.
 
-2) Heirarchical series
+**2) Heirarchical series**
+
 There are cases like exp(1/x + exp(-x**2) * (exp(a*x) - exp(b*x))  - exp(1/x)
 whose asymptotic expansion using the above algorithm will result in a complicated expansion.
 In such cases, it is better to terminate early in the recursion process. Coefficients need not be expanded completely. Also sometimes not expanding coefficients results in a more informative expansion.
-(Planning: when to stop recursion)
 
-3) Special functions
+**3) Special functions**
+
 Relevant issue: [Issue 2958](http://code.google.com/p/sympy/issues/detail?id=2958)
+
 Quite a few special functions don't have their asymptotic as well as eval_nseries method implemented. I already implemented it for fresnel integrals and it won't take long for other functions.
 Also after this I think various test-cases will need to be added both to series and gruntz.
 In case expansion does not exist at infinity, functions need to be rewritten in terms of exponential functions.
+
 For this I would refer [5] as it has extensive information related to this.
 
+***
 
-**References:**
+### References:
 [1] On computing limits in a symbolic manipulation world – Dominik Gruntz
+
 [2] "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
+
 [3] Power Series in Computer Algebra - Wolfram Koepf
+
 [4] "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
+
 [5] http://mathworld.wolfram.com/ 
