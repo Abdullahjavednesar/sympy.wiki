@@ -9,3 +9,4 @@ Project Proposals:
 * [[GSoC 2014 Application Aditya Shah SymPy Parsing Framework]]
 * [[GSoC 2014 Application Avichal Dayal Series Expansion]]
 * [[GSoC 2014 Application Harsh Gupta: Solvers]]
+* [GSoC 2014 Application Zamrath Nizam: Efficient Groebner bases and their applications](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Zamrath-Nizam:-Efficient-Groebner-bases-and-their-applications)
