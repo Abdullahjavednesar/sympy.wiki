@@ -10,5 +10,5 @@ Project Proposals:
 * [[GSoC 2014 Application Avichal Dayal Series Expansion]]
 * [[GSoC 2014 Application Harsh Gupta: Solvers]]
 * [GSoC 2014 Application: Jim Crist, Linearization Routines for Equations of Motion](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
-* [GSOC 2014 Application Shipra Banga New Assumptions ] (https://github.com/sympy/sympy/wiki/GSOC-2014-Application-Shipra-Banga-Extending-the-New-Assumptions-Module)
+* [GSOC 2014 Application Shipra Banga New Assumptions ] (https://github.com/sympy/sympy/wiki/GSOC-2014-Application-Shipra-Banga-Building-the-New-Assumptions-Module)
 * [GSoC 2014 Application Zamrath Nizam: Efficient Groebner bases and their applications](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Zamrath-Nizam:-Efficient-Groebner-bases-and-their-applications)  
