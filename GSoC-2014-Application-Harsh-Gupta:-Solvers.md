@@ -1,3 +1,4 @@
+
 <!---
 TODO
 =======
@@ -39,9 +40,6 @@ pass. Or the Travis show the count, improvement and all.
 
 ## About Me
 
-Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
-Kharagpur, India pursing a degree in Mathematics and Computing.
-
 
 ### Usename and Contact Information
 
@@ -55,10 +53,15 @@ Kharagpur, India pursing a degree in Mathematics and Computing.
 
 **github username** :   hargup
 
-### Programming Background
 
-I use VIM as my primary text editor. I love it for it's power and flexibility.
 
+
+### Personal Background
+
+Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
+Kharagpur, India pursing a degree in Mathematics and Computing.
+I work on Ubuntu 12.04 LTS with vim as my primary text editor. I love vim it for it's power and flexibility.
+I have been using python for around 2 years. ** Expand this section **
 
 ## Contributions to Sympy
 
@@ -330,6 +333,37 @@ Building the basic set infrastructure include
    - Extraction of Parameters and substituting it with some particular value
    - Conversion to lists
 
+**Complement**
+```
+In[]: 
+```
+
+**Union**
+```
+In[]:
+**Cardinality**
+```
+In[]: S.Natural.cardinality
+Out[]: Aleph(0)
+
+In[]: S.Reals.cardinality
+Out[]: Aleph(1)
+
+In[]: FiniteSet(1, pi, E).cardinality
+Out[]: 3
+```
+
+**Equality of Sets**
+```
+In[]: s1 = imageset((x, y), (cos(x), sin(y)), S.Reals*S.Reals)
+
+In[]: s2 = imageset((x, y), (sin(x), cos(y)), S.Reals*S.Reals)
+
+In[]: Eq(s1, s2)
+Out[]: True
+
+In[]: #Added more examples
+```
 
 ```
 In[]: soln = solve(sin(x)*sin(y), (x, y), input_set = S.Reals*S.Reals)
@@ -343,7 +377,7 @@ ValueError: Cannot convert infinitely indexed sets to dictionaries
 In[]: in4_4 = soln.intersect(Interval(0, 4)*Interval(0, 4))
 
 In[]: in4 = soln.intersect(Interval(0, 4))
-TypeError: Cannot intersect Sets of different dimentionality
+TypeError: Cannot intersect Sets of different dimensionality
 
 In[]: in4_4
 Out[]: FiniteSet((0, 0), (0, pi), (pi, 0), (pi, pi))
@@ -357,23 +391,13 @@ In[]: (x + y).subs(sol_dict[0])
 Out[]: 0
 ```
 
-**Cardinality**
-```
-In[]: S.Natural.cardinality
-Out[]: Aleph(0)
-
-In[]: S.Reals.cardinality
-Out[]: Aleph(1)
-
-In[]: FiniteSet(1, pi, E).cardinality
-Out[]: 3
-```
-
-TODO: write examples for all the feature the set infracture will have.
+TODO: write examples for all the feature the set infrastructure will have.
 
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
-TODO: elaborate this section.
+After we have build the basic set infrastructure, we will be ready to improve the
+current solvers.
+
 
 ### 3. Implementing new algorithms and further improving the solvers and benchmarking
 
@@ -385,7 +409,7 @@ Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
 plotting `1/x` renders to this pretty useless plot.
 
-![Plot 1/x](https://github.com/hargup/sympy/wiki/sing.png)
+![Plot 1/x](https://github.com/hargup/sympy.wiki/sing.png)
 
 If we can identify `0` as the point where `1/x` takes infinitely large value we
 can avoid plotting till *infinity*.
@@ -439,50 +463,49 @@ Out[]:
       3            3
 ```
 
-<!---
-> #### Benchmarking
->
-> There's a Paper by Laurent Bernardin called "A Review of Symbolic Solvers".
-> It provides 80 test problems to review various Symbolic solvers. Writing those
-> test cases will help us judge our solvers and will help proving direction to
-> future actions.
--->
+**Notes**
 
+I have no major plans for summer and I will contribute full time for 40 - 50
+hours a week. My college restart in mid July but I will still be able to
+contribute full time since there will no exams or tests.
 
 # Timeline (tentative)
 
+```
+## Community Bonding period (21st April - 19th May) and Week 1 and 2 and 3
 
-## Week 1 - 3
+My summer vacation will start from 25th of April and I can start coding right
+away. As I mentioned in the Execution part I have divided the project into
+three parts and after completion of each part we have code that can be merged
+and used right away.
 
 * Create an unevaluated solve class
 * Create basic set infrastructure
 
-## Week 4 - 8
+## Week 4, 5, 6 and 7 
 
 
 Rewriting and refactoring the current solvers code into various smaller modules
 and then making it return a set.
 
 
-## Week 9
+## Week 8
 
 Fix Errors from deprecation. A lot of modules depends on solve and changing the
 behaviour of it can break them. It is important that I fix them before my code
 can be merged. Here a list of test failures if solve raises
 a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
-## Week 10 - 12
+## Week 9, 10 and 11
 
 * Implement general singularity finder
 * Implement radical denesting
 * Write the test cases from "Review of Symbolic Solvers"
 
-## Week 13
+## Week 12 and 13
 
 * Final brush up. And buffer period.
-
-
-
+```
 <!---
 How do I fit in?
 -----------------
@@ -552,6 +575,8 @@ Professor Richard Fateman are worth reading.
 [Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
 
 [find singularities for any expression #2925](https://github.com/sympy/sympy/pull/2925)
+
+[ Comments on Sets in Computer Algebra Systems, especially including Infnite Indexed Sets](http://www.cs.berkeley.edu/~fateman/papers/sets.pdf)
 
 [#3699](https://code.google.com/p/sympy/issues/detail?id=3699)  solve should be able to tell you when it knows it's found all the solutions
 
