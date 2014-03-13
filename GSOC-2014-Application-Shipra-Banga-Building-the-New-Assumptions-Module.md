@@ -9,20 +9,31 @@ IRC nick : shippy
 Github : shiprabanga
 
 # Programming Experience
-I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing. 
-I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked and found interesting with are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
+I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing.  
+I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with and found interesting are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
 
 # My Project Idea
-Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assumptions module can be extended to include a vast arena of facts enhancing the functionality of this module.
+The assumptions module is a core part of the CAS system. It basically performs two features . One being that given an expression it records the properties of that expression . Also , it help in inferring results out of the known facts. For instance, given x is positive we can infer that 3*x + 2 will also be positive.
+Sympy alread has an assumptions module in existence , however this module needs to be wiped out due to the following issues:
+1. Limited expressiveness :
+For instance, It's impossible to write a handler that says "x is zero or y is zero, but we
+don't know which one when x*y is 0".
+2. Hard to extend
+3. Tightly coupled to the core
+4. Complicated working 
+5. Complicated organisation structure
+
+Hence there is a need to wipe out the old assumptions system and bring in the new one.
+Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assump module can be extended to include a vast arena of facts enhancing the functionality of this module. Also, there is a need to organise the work in a way to minimise coupling and overheads.
 The first step would obviously be to match the functionality to the old assumptions module that existed.
-Listing a few these are :
+Listing a few :
 - Calculus
 - Matrices
 - Number Theory
 - Order
 - Sets
 
-After this , comes the interesting part of thinking up all the interesting facts that can be implemented and worked on to make this module an extremely useful one from the user perspective.
+After this , comes the interesting part of organising the module and structuring it. In the past , there have been various attempts on this wiping out of the existing old assumptions system . I plan to use my free time in the summer in finally completing this major work.
 
 # Contribution
 
@@ -60,7 +71,9 @@ After this , comes the interesting part of thinking up all the interesting facts
 Although this is not the complete time frame , I believe planning beyond this would not be useful. 
 
 ## Implementation Details :
-The new assumptions module currently uses a system of predicate and args to evaluate the predicate on the arguments and return True or False . This makes computation easier and also makes extending it possible.
+The main aim of this project is to build the new-assump module , replace the old assumptions module with this without affecting the functionality of the system. 
+
+The new-assump ( work in progress at #2508) module currently uses a system of predicate and args to evaluate the predicate on the arguments and return True or False . This makes computation easier and also makes extending it possible.
 
 Generally how this works is from the entire set of facts that are known , by forward chaining on facts we obtain more facts. For instance,
 X is an integer >> X is real
