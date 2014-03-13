@@ -113,17 +113,20 @@ Matrices would include facts about symmetric matrices,zero matrices,transpose of
 Similarly, module by module, facts need to be implemented and added to extend the functionality of the newassumptions module and wipe out the previous one that existed. 
 
 ### Second Part : Organising the Module
+
 Proposed Structure :
-* Main Code : 
+* Main Code :
+ 
  Get input expression
  Get all relevant facts for the expression
  Evaluate the expression using these relevant facts in a predicate and arg format
 
-* Organisation 
+* Organisation :
+
  Module composing of all the facts that can be inferred which are organised in the form of modules.
  In general, these can be divided into two sub-modules:
-         * Ones that use the core facts. These are ntheory , sets, order.
-         * Ones that do not use the core facts . This includes matrices.
+ * Ones that use the core facts. These are ntheory , sets, order.
+ * Ones that do not use the core facts . This includes matrices.
  This will reduce the existent tight coupling with the core module of sympy.
  
  Also, the fact registry now is basically implemented as a huge group of facts that are referred to solve the expressions. There is a need to organise the fact registry also.
