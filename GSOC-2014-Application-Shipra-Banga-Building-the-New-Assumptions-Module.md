@@ -133,6 +133,11 @@ Proposed Structure :
 
 In this case, if we are evaluating an expression for real numbers only the fact registry related to real numbers will be accessed. This will reduce the time taken to evaluate expressions.
 
+### Third Part : Making The Final Switch
+The old assumptions module needs to be completely wiped out and be replaced with the new one . For this all the dependencies in the system need to be resolved.
+For instance, the sets, the logic module, the physics quantization module,etc  are dependent on the assumptions module. So modifications have to be made such that these modules work with the new assumptions structure also. 
+Once done with this, the final part would be to document the new module in a detailed manner and evaluate it and solve issues. 
+
 # References  
 1. Tom Bachmann's Proposal
 
