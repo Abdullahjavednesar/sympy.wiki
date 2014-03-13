@@ -471,8 +471,7 @@ contribute full time since there will no exams or tests.
 
 # Timeline (tentative)
 
-```
-## Community Bonding period (21st April - 19th May) and Week 1 and 2 and 3
+#### Community Bonding period (21st April - 19th May) and Week 1 and 2 and 3
 
 My summer vacation will start from 25th of April and I can start coding right
 away. As I mentioned in the Execution part I have divided the project into
@@ -482,30 +481,31 @@ and used right away.
 * Create an unevaluated solve class
 * Create basic set infrastructure
 
-## Week 4, 5, 6 and 7 
+* Week 4, 5, 6 and 7 
 
 
 Rewriting and refactoring the current solvers code into various smaller modules
 and then making it return a set.
 
 
-## Week 8
+#### Week 8
 
 Fix Errors from deprecation. A lot of modules depends on solve and changing the
 behaviour of it can break them. It is important that I fix them before my code
 can be merged. Here a list of test failures if solve raises
 a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
-## Week 9, 10 and 11
+#### Week 9, 10 and 11
 
 * Implement general singularity finder
 * Implement radical denesting
 * Write the test cases from "Review of Symbolic Solvers"
 
-## Week 12 and 13
+#### Week 12 and 13
 
 * Final brush up. And buffer period.
-```
+
+
 <!---
 How do I fit in?
 -----------------
