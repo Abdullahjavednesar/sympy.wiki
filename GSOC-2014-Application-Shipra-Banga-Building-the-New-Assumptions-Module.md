@@ -15,6 +15,7 @@ I have quite a lot of experience  with python and its multi-faceted libraries. A
 # My Project Idea
 The assumptions module is a core part of the CAS system. It basically performs two features . One being that given an expression it records the properties of that expression . Also , it help in inferring results out of the known facts. For instance, given x is positive we can infer that 3*x + 2 will also be positive.
 Sympy alread has an assumptions module in existence , however this module needs to be wiped out due to the following issues:
+
 1. Limited expressiveness : 
 
  For instance, It's impossible to write a handler that says "x is zero or y is zero, but we
