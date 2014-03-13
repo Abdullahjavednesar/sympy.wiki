@@ -83,9 +83,9 @@ After this , comes the interesting part of organising the module and structuring
 
 **week 10** : Refactoring the dependent modules to work on the new-assump module
 
-** week 11**: Testing it and fixing issues
+**week 11**: Testing it and fixing issues
 
-** week 12** : Work on performance and improve efficiency
+**week 12** : Work on performance and improve efficiency
  
 ### The End
 
