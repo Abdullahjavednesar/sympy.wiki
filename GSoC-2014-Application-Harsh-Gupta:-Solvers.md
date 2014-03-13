@@ -341,6 +341,8 @@ In[]:
 **Union**
 ```
 In[]:
+```
+
 **Cardinality**
 ```
 In[]: S.Natural.cardinality
@@ -593,3 +595,4 @@ Professor Richard Fateman are worth reading.
 [#3448](https://code.google.com/p/sympy/issues/detail?id=3448)  Cannot solve multivariate inequalities
 
 https://groups.google.com/forum/#!topic/sympy/OW1ezjt_E5c
+
