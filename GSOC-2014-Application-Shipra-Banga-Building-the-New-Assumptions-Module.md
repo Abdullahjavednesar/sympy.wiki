@@ -58,6 +58,8 @@ After this , comes the interesting part of organising the module and structuring
 [All Args are real implies that multiplication and addition of args is also real](https://github.com/asmeurer/sympy/pull/55)
 
 # Tentative Schedule
+ 
+### First Part : Bringing the newassump module up to speed with the old-assumptions module
 
 **week 1** : Add basic facts in ntheory
 
@@ -69,13 +71,25 @@ After this , comes the interesting part of organising the module and structuring
 
 **week 5** : Restructuring the code in the form of modules for better understanding
 
-**week 6** : Think about new facts
+### Second Part : Making the new-assump module more efficient 
 
-**week 7+8** : Implementing new facts
+**week 6** : Organisation of the code to reduce coupling with core 
 
-**week 9** : Write detailed documentation for the module
+**week 7+8** : Organisation of the fact registry and how its accessed in order to reduce time - overhead
 
-Although this is not the complete time frame , I believe planning beyond this would not be useful. 
+### Third Part : Making the final switch
+
+** week 9 ** : Replacing the old module with new assump module
+
+**week 13 ** : Refactoring the dependent modules to work on the new-assump module
+
+** week 11 **: Testing it and fixing issues
+
+** week 12 ** : Work on performance and improve efficiency
+ 
+### The End
+
+*** week 13+14 ** : Documentation and Evaluation
 
 ## Implementation Details :
 The main aim of this project is to build the new-assump module , replace the old assumptions module with this without affecting the functionality of the system. 
