@@ -16,12 +16,18 @@ I have quite a lot of experience  with python and its multi-faceted libraries. A
 The assumptions module is a core part of the CAS system. It basically performs two features . One being that given an expression it records the properties of that expression . Also , it help in inferring results out of the known facts. For instance, given x is positive we can infer that 3*x + 2 will also be positive.
 Sympy alread has an assumptions module in existence , however this module needs to be wiped out due to the following issues:
 1. Limited expressiveness : 
+
  For instance, It's impossible to write a handler that says "x is zero or y is zero, but we
  don't know which one when x*y is 0".
-2. Hard to extend 
-3. Tightly coupled to the core 
+
+2. Hard to extend
+ 
+3. Tightly coupled to the core
+ 
 4. Complicated working  
-5. Complicated organisation structure 
+
+5. Complicated organisation structure
+ 
 
 Hence there is a need to wipe out the old assumptions system and bring in the new one.
 Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assump module can be extended to include a vast arena of facts enhancing the functionality of this module. Also, there is a need to organise the work in a way to minimise coupling and overheads.
