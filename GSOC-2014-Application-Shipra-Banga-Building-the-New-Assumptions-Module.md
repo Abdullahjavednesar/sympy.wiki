@@ -79,17 +79,17 @@ After this , comes the interesting part of organising the module and structuring
 
 ### Third Part : Making the final switch
 
-** week 9 ** : Replacing the old module with new assump module
+**week 9** : Replacing the old module with new assump module
 
-**week 13 ** : Refactoring the dependent modules to work on the new-assump module
+**week 10** : Refactoring the dependent modules to work on the new-assump module
 
-** week 11 **: Testing it and fixing issues
+** week 11**: Testing it and fixing issues
 
-** week 12 ** : Work on performance and improve efficiency
+** week 12** : Work on performance and improve efficiency
  
 ### The End
 
-*** week 13+14 ** : Documentation and Evaluation
+**week 13+14** : Documentation and Evaluation
 
 ## Implementation Details :
 The main aim of this project is to build the new-assump module , replace the old assumptions module with this without affecting the functionality of the system. 
