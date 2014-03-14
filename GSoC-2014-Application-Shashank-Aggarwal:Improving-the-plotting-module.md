@@ -12,7 +12,7 @@ I am a 2nd year CSE student pursuing BTech in National Institute of Technology, 
 **Programming Details:**
 
 Platform and Editor:
-I use Ubuntu 12.04 LTS for my work machine.I am familiar with Git, and use Sublime Text as the editor of choice.
+I use Ubuntu 12.04 LTS for my work machine.I have used Git, and use Sublime Text as the editor of choice.
 
 
 **Programming experience:**
@@ -98,9 +98,9 @@ Week 8:
 - Send second PR with changes.
 
 Week 9 and 10:
--Implementing vector field plotting.
--Checks for different vector fields.
--Including mathematica features.
+- Implementing vector field plotting.
+- Checks for different vector fields.
+- Including mathematica features.
 
 
 Week 11:
