@@ -407,18 +407,18 @@ Out[]: True
 In[]: soln = solve(sin(x)*sin(y), (x, y), input_set = Interval(0, 4)*Interval(0, 4))
 
 In[]: soln
-Out[]: FiniteSet((0, 0), (0, pi), (pi, 0), (pi, pi))
+Out[]: FiniteSet((0, 0), (0, π), (π, 0), (π, π))
 
 In[]: sol_dict = soln.as_dict(x, y)
 
 In[]: sol_dict
-Out[]: [{x: 0, y:0}, {x: 0, y:pi}, {x:pi, y:0}, {x:pi, y:pi}]
+Out[]: [{x: 0, y:0}, {x: 0, y:π}, {x:π, y:0}, {x:π, y:π}]
 
 In[]: (x + y).subs(sol_dict[0])
 Out[]: 0
 ```
 
-** Boolean to set and set to Boolean conversions **
+**Boolean to set and set to Boolean conversions**
 
 
 TODO: write examples for all the feature the set infrastructure will have.
@@ -441,8 +441,7 @@ domain.
 The solve will be modularised broadly into various solvers across domains, that is
 Integers, Reals and complexes.
 
-Examples current
-
+**TODO**: write some examples
 
 ### 3. Implementing new algorithms and further improving the solvers and benchmarking
 
