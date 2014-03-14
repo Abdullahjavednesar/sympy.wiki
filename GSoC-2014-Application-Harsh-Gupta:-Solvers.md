@@ -1,16 +1,3 @@
-
-<!---
-TODO
-=======
-- []: Solvers
-Decide the API for the unevaluated solve class.
-- Know solutions
-- equation
-- independent variables
-- parameters
-
--->
-
 <!---
 # Raw Text
 
@@ -124,7 +111,8 @@ This was moved to PR 2723
 Solving equations and system of equations is crucial feature of a Computer
 Algebra System. As mentioned in the ideas page we have reasonably powerful
 solver.
-
+It is a high priority issue in our bug tracker, so the project the import for
+long term growth of sympy.
 <!--
 Write a Stronger Motivations section
 -->
@@ -315,13 +303,11 @@ Out[]: {a, b}
 
 #### Set Infrastructure
 
-
 Building the basic set infrastructure include
 - Facilitating basic Set operations
-   - Complement
-   - Union
+   - Complement and Set Difference
    - Intersections
-   - Set Difference
+   - Union
 
 - Other Set Properties
    - Cardinality
@@ -333,15 +319,56 @@ Building the basic set infrastructure include
    - Extraction of Parameters and substituting it with some particular value
    - Conversion to lists
 
-**Complement**
+**Complement and Set Difference**
 ```
-In[]: 
+In[]: s1 = Interval(0, 2)
+
+In[]: s1.complement()
+Out[]: (-∞, 0) ∪ (2, ∞)
+
+In[]: s2 = s1.complement(S.Complex)
+Out[]: ℂ - (0, 2)
+
+In[]: 1 in s2
+Out[]: False
+
+In[]: I in s2
+Out[]: True
 ```
+
+
+**Intersection**
+```
+In[]: s1 = imageset(n, 2*n, S.Integers)
+
+In[]: s2 = imageset(m, 2*m + 1, S.Intergers)
+
+In[]: Intersection(s1, s2)
+Out[]: ∅
+
+In[]: solve(sin(x), x).intersection(Interval(0, 4))
+Out[]: {0, π}
+
+In[]: s = imageset(n, n*pi, S.Intergers)*imageset(m, m*pi, S.Integers)
+
+In[]: s.intersect(Interval(0, 4))
+TypeError: Cannot intersect Sets of different dimensionality
+
+In[]: s.intersect(Interval(0, 4)*Interval(0, 4))
+Out[]: {(0, 0), (0, π), (π, 0), (π, π)}
+```
+
 
 **Union**
 ```
-In[]:
+In[]: s1 = imageset(n, 2*n, S.Integers)
+
+In[]: s2 = imageset(m, 2*m + 1, S.Intergers)
+
+In[]: Union(s1, s2)
+Out[]: ℤ
 ```
+
 
 **Cardinality**
 ```
@@ -355,6 +382,7 @@ In[]: FiniteSet(1, pi, E).cardinality
 Out[]: 3
 ```
 
+
 **Equality of Sets**
 ```
 In[]: s1 = imageset((x, y), (cos(x), sin(y)), S.Reals*S.Reals)
@@ -364,27 +392,24 @@ In[]: s2 = imageset((x, y), (sin(x), cos(y)), S.Reals*S.Reals)
 In[]: Eq(s1, s2)
 Out[]: True
 
-In[]: #Added more examples
-```
+In[]: s3 = imageset(n, n**2, S.Integers)
+
+In[]: s4 = imageset(m, m**2 - 2*m + 1, S.Intergers)
+
+In[]: Eq(s3, s4)
+Out[]: True
 
 ```
-In[]: soln = solve(sin(x)*sin(y), (x, y), input_set = S.Reals*S.Reals)
+
+
+**Conversion to dictionaries**
+```
+In[]: soln = solve(sin(x)*sin(y), (x, y), input_set = Interval(0, 4)*Interval(0, 4))
 
 In[]: soln
-Out[]: ImageSet(Lambda(c1, pi*c1), Integers)*Imageset(Lambda(c1, pi*c2))
-
-In[]: soln.as_dict(x, y)
-ValueError: Cannot convert infinitely indexed sets to dictionaries
-
-In[]: in4_4 = soln.intersect(Interval(0, 4)*Interval(0, 4))
-
-In[]: in4 = soln.intersect(Interval(0, 4))
-TypeError: Cannot intersect Sets of different dimensionality
-
-In[]: in4_4
 Out[]: FiniteSet((0, 0), (0, pi), (pi, 0), (pi, pi))
 
-In[]: sol_dict = in4_4.as_dict(x, y)
+In[]: sol_dict = soln.as_dict(x, y)
 
 In[]: sol_dict
 Out[]: [{x: 0, y:0}, {x: 0, y:pi}, {x:pi, y:0}, {x:pi, y:pi}]
@@ -393,12 +418,30 @@ In[]: (x + y).subs(sol_dict[0])
 Out[]: 0
 ```
 
+** Boolean to set and set to Boolean conversions **
+
+
 TODO: write examples for all the feature the set infrastructure will have.
 
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
+This is the most import portion of project.
 After we have build the basic set infrastructure, we will be ready to improve the
-current solvers.
+current solvers. The first task in this sub task will be identifying different
+solvers and sperating them. The task of identifying different solvers is
+partially completed in the audit I did on solvers. The new solvers will have
+a unified public interface as `solve(<equation>, <variables>, input_set = <domain>)`
+The input set defines the domain of variables we using. Because getting all
+solutions might not be possible in general we can restric our domain to answer
+the question "Have we found all soltions?". If the answer to this question is
+negative we will return an unevaluated solution object and we will return 
+set as a solution if and only if have found all the solutions in the give
+domain.
+
+The solve will be modularised broadly into various solvers across domains, that is
+Integers, Reals and complexes.
+
+Examples current
 
 
 ### 3. Implementing new algorithms and further improving the solvers and benchmarking
@@ -411,7 +454,7 @@ Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
 plotting `1/x` renders to this pretty useless plot.
 
-![Plot 1/x](https://github.com/hargup/sympy.wiki/sing.png)
+![Plot 1/x](https://github.com/hargup/sympy/wiki/sing.png)
 
 If we can identify `0` as the point where `1/x` takes infinitely large value we
 can avoid plotting till *infinity*.
