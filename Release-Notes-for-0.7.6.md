@@ -10,3 +10,4 @@ PyPy.
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
+* Lambdify now has a kwarg `use_array`, which will use numpy.array instead of numpy.matrix for matrices
