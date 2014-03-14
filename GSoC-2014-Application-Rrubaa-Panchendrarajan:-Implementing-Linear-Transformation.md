@@ -21,11 +21,16 @@ I am a Computer Science and Engineering undergraduate from University of Moratuw
 **Defining a transformation**
 Linear transformation is a function that maps a vector space V into vector space W.
 >>V=VectorSpace(x,y)
+
 >>W=VectorSpace(x-y,x+2y)
+
 >>T=Transformation(V,W)
+
 >>v=Vector(-1,2)
+
 (-1,2)	
 >>w=T.transform(v)
+
 (-3,3)
 
 **Domain and codomain of T**
