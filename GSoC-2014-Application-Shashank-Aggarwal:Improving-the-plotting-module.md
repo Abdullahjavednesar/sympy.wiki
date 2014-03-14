@@ -1,6 +1,6 @@
 **Name:**Shashank Aggarwal
 
-**About me:**n
+**About me:**
 I am a 2nd year CSE student pursuing BTech in National Institute of Technology, Karnataka.
 
 - Email : shashank.agarwal94@gmail.com
