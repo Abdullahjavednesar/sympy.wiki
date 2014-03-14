@@ -3,10 +3,15 @@ Implement all the functions related to linear transformation.
 
 ## Personal Information
 Name: 		Rrubaa Panchendrarajan
+
 University: 	Universiy of Moratuwa
+
 Email: 		ruba.11@cse.mrt.ac.lk
+
 		pruba16@gmail.com
+
 GitHub username: RubaP
+
 
 ## Biography
 I am a Computer Science and Engineering undergraduate from University of Moratuwa. Now I am in the end of my 2nd year.
