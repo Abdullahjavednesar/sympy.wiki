@@ -62,7 +62,7 @@ I have used python for about 2 years, and C/C++ for 4 years.I have worked on the
 - 5.2.**Vector-fields**: Implementable using mpl's streamplot() function.
 - 5.3. Include features similar to those in **Mathematica**. Mathematica plots provide options such as clipping,filling,plot range etc.This can be included into sympy.
 
-6. **Implement a Mayavi backend for 3D plotting**: This would be a much better way of plotting 3D plots as compared to mtl.It provides a simple API, and works well with numpy. Also, provides many built-in options, including a UI.
+6.**Implement a Mayavi backend for 3D plotting**: This would be a much better way of plotting 3D plots as compared to mtl.It provides a simple API, and works well with numpy. Also, provides many built-in options, including a UI.
 
 **Tentative schedule:**
 
@@ -75,8 +75,8 @@ Week 2:
 - Make sure the widgets handle various graphs.
 
 Week 3:
--Deciding which animations would be required/most useful.
--Implementing the animations into sympy.
+- Deciding which animations would be required/most useful.
+- Implementing the animations into sympy.
 - Send first PR for implemented functionalities.
 
 Week 4 and 5:
@@ -109,8 +109,8 @@ Week 11:
 
 
 Week 12:
--Developing mayavi functionality.
--Testing with backend class,documentation for mayavi.
+- Developing mayavi functionality.
+- Testing with backend class,documentation for mayavi.
 
 Week 13:
 - Completing any unfinished work.
