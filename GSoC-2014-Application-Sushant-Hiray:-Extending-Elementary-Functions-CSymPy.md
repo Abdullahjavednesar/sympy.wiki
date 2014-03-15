@@ -92,7 +92,7 @@ The overall class structure for each of these can be similar to existing functio
 _Numbers Module:_
 The following functions from the numbers module are planned to be implemented Fibonacci, Lucas, Bernoulli, Catalan Numbers. Catalan numbers have a dependency of Binomial Numbers so the numbers module will essentially be started after the Factorial Module. 
 
-Example of Working Prototype:
+### Example of Working Prototype:
 
     RCP<const Integer> i1 = integer(1);
     RCP<const Integer> i10 = integer(10);
@@ -106,7 +106,7 @@ Example of Working Prototype:
     assert(eq(risingfactorial(*i1,*i8), factorial(*i8));
     assert(eq(risingfactorial(*x,*i2), mul(add(mul(x,i1),1),x));
     
- References
+### References
 
 1.  http://en.wikipedia.org/wiki/Jacobi_symbol
 1.  http://en.wikipedia.org/wiki/Legendre_symbol 
