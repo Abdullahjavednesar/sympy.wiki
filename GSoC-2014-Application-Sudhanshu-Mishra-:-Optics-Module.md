@@ -151,7 +151,7 @@ Similarly thin lens equation will also be implemented.
 **Goal**: Write Major results used in optics
 * During this period I'll write the functions discussed above in theory.
 
-#####Week12(August 13 - August 19)
+#####Week13(August 13 - August 19)
 **Goal**: Fix Bugs, Write Docs and tests, Get the PR merged
 
 ###References
