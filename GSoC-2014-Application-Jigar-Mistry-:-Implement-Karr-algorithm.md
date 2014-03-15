@@ -80,7 +80,7 @@ KReduce.
 [Add link for Sympy Gamma](https://github.com/sympy/sympy.github.com/pull/73)[#73]
 
 ####Issues related to Concrete module:
-[Product().doit().simplify() raises OverflowError: cannot convert float infinity to integer(https://github.com/sympy/sympy/issues/7137)[#7137 ]<br><br>
+[Product().doit().simplify() raises OverflowError: cannot convert float infinity to integer](https://github.com/sympy/sympy/issues/7137)[#7137 ]<br><br>
 [Product(1 - 1/(2*k)**2, (k,1,oo)).doit() returns nan](https://github.com/sympy/sympy/issues/7136)[#7136]<br><br>
 [Summation by parts](https://github.com/sympy/sympy/issues/5450)[#5450]
 
@@ -102,3 +102,6 @@ Technical Report SFB 99-15, Johannes Kepler University Linz,
 August 1999.<br>
 [10] D. Zeilberger. A fast algorithm for proving terminating hypergeometric
 identities. Discr. Math., 80:207–211, 1990.
+[11] M. Fulmek and C. Krattenthaler. The number of rhombus tilings of a
+symmetric hexagon which contains a xed rhombus on the symmetric axis,
+II. European Journal of Combinatorics, 1999. to appear.
