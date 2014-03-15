@@ -43,5 +43,7 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
 The functions DefineSum and DefineProduct are used to define sums and products.
 There are several other functions available, like DefineHNumber, DefineBinomial or
 DefinePower to define harmonic numbers, binomials or powers. Additionally, various
-functions are provided to introduce new objects.
+functions are provided to introduce new objects.<br>
+Karr’s algorithm is applied to the summation problem by calling the function
+KReduce. 
    
