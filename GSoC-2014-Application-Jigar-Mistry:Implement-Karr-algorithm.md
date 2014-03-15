@@ -28,7 +28,16 @@ I comfortable with many more libraries and modules in python like Whoosh,flask w
 ##The Project
 ###Why this project?
 Currently sympy has one gosper algorithm in which we have methods for computing sums of expressions and other things.Now point is summations of hypergeometric type and more classes of expressions, like harmonic numbers etc.For this point we used karr's algorithm and implement this in sympy.
-###Introduction to karr algorithm
+
+###Theory
+####Introduction
 Karr's algorithm is, in a sense, the summation counterpart of Risch's algorithm for indenite integration.
 Karr developed an algorithm for indenite summation based on the theory of difference fields.The karr's algorithm is generalized so that linear dierence equations of any order can be solved.
 
+* Summation in finite terms:<br>
+       A difference field is a field F together with an automorphism sigma of F. 
+      The constant field K subset of F is the fixed field of sigma <br>
+                                `detla(g) = f`<br>
+                                 `sigma(g) - g = f`
+
+   
