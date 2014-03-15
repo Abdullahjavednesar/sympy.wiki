@@ -34,11 +34,11 @@ Currently sympy has one gosper algorithm in which we have methods for computing 
 Karr's algorithm is, in a sense, the summation counterpart of Risch's algorithm for indenite integration.
 Karr developed an algorithm for indenite summation based on the theory of difference fields.The karr's algorithm is generalized so that linear dierence equations of any order can be solved.
 
-* Summation in finite terms:<br>![Summation in finite terms](http://i.imgur.com/F06yl0r.jpg?1)
-* Karr's Algorithm:<br><br>![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?2)
-* Example :<br><br>![Example](http://i.imgur.com/1OROCZp.jpg?1)
+####Summation in finite terms:<br>![Summation in finite terms](http://i.imgur.com/F06yl0r.jpg?1)
+####Karr's Algorithm:<br><br>![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?2)
+####Example :<br><br>![Example](http://i.imgur.com/1OROCZp.jpg?1)
 
-* ###**Karr's algorithm implementation:**
+###Karr's algorithm implementation:
      <br>![first example](http://i.imgur.com/AaflyMe.jpg)<br>
 The functions DefineSum and DefineProduct are used to define sums and products.
 There are several other functions available, like DefineHNumber, DefineBinomial or
