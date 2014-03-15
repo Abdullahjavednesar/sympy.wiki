@@ -67,7 +67,7 @@ After this , comes the interesting part of organising the module and structuring
 
 **week 3** : Add basic facts regarding calculus
 
-**week 4** : Fix issues and test the code against border test cases
+**week 4** : Fix issues and do functional testing
 
 **week 5** : Restructuring the code in the form of modules for better understanding
 
@@ -83,7 +83,7 @@ After this , comes the interesting part of organising the module and structuring
 
 **week 10** : Refactoring the dependent modules to work on the new-assump module
 
-**week 11**: Testing it and fixing issues
+**week 11**: Integrated testing and load testing of the module and fixing issues
 
 **week 12** : Work on performance and improve efficiency
  
@@ -97,13 +97,20 @@ The main aim of this project is to build the new-assump module , replace the old
 The new-assump ( work in progress at #2508) module currently uses a system of predicate and args to evaluate the predicate on the arguments and return True or False . This makes computation easier and also makes extending it possible.
 
 Generally how this works is from the entire set of facts that are known , by forward chaining on facts we obtain more facts. For instance,
+
 X is an integer >> X is real
 
 The fact system works on the principle of known facts that will always stand true . 
 For instance, Multiplication of two positive numbers will always give a positive number.
 
 This in code will be implemented as 
-(Mul, Implies(AllArgs(Q.positive), Q.positive))
+<(Mul, Implies(AllArgs(Q.positive), Q.positive))>
+
+So to sum it all up, there are three basic components :
+1. My Query :
+<from sympy.assumptions.newask import newask 
+ newask(Q.real(x*y),Q.real(x) & Q.real(y))
+ True >
 
 ### First Part : Making it up to speed with old assumptions
 My plan on Implementation would be to work in an organised fashion and implement facts one by one on ntheory,Calculus,matrices,etc. 
