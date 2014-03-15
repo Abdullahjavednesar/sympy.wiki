@@ -44,7 +44,7 @@ dat.gui is GUI widget which I will use to change the parameters of the 3D plots 
      * Change the particular equation to plot another 3D plot.
      * Zooming the plot
      * Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui
-     * See graph better by Animation of flat surface to show intersection with the surface for better details using like <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].( see Demo to reference) like <a href="https://github.com/unconed/MathBox.js/>MathBox.js</a>
+     * See graph better by Animation of flat surface to show intersection with the surface for better details using like <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].( see Demo to reference) like <a href="https://github.com/unconed/MathBox.js"/>MathBox.js</a>
 I will also customize dat.gui for the SymPyGamma look and feel.
 
 ##Implementation
