@@ -104,13 +104,7 @@ The fact system works on the principle of known facts that will always stand tru
 For instance, Multiplication of two positive numbers will always give a positive number.
 
 This in code will be implemented as 
-<(Mul, Implies(AllArgs(Q.positive), Q.positive))>
-
-So to sum it all up, there are three basic components :
-1. My Query :
-<from sympy.assumptions.newask import newask 
- newask(Q.real(x*y),Q.real(x) & Q.real(y))
- True >
+< (Mul, Implies(AllArgs(Q.positive), Q.positive)) >
 
 ### First Part : Making it up to speed with old assumptions
 My plan on Implementation would be to work in an organised fashion and implement facts one by one on ntheory,Calculus,matrices,etc. 
