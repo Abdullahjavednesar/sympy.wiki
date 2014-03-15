@@ -28,7 +28,7 @@ pass. Or the Travis show the count, improvement and all.
 ## About Me
 
 
-### Usename and Contact Information
+### Username and Contact Information
 
 **Name**            :   Harsh Gupta
 
