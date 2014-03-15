@@ -52,6 +52,14 @@ KReduce.
 ->The closed form<br>
 ####Difference field extensions:
 <br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
+#####Functions to be implement:<br>
+`DefineSum`<br>
+`DefineProduct`<br>
+`DefineHNumber`<br>
+`DefineBinomial`<br>
+`DefinePower`<br>
+
+
 
 ##For Sympy:
 ####Issues reported and working on:
