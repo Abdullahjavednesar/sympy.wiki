@@ -21,7 +21,7 @@ For over three years now I have been coding in python.Python is my primary scrip
 ####Nympy
 I am quite familiar with numpy and used numpy in my project.
 ####Sympy
-For over six months now I have been using sympy and code in sympy.Now i know most of sympy's modules very well and also understand the coding style and logic of most of modules.
+For over six months now I have been using sympy and code in sympy.Now i know most of sympy's modules very well and also understand the coding style and logic of most of modules.Karr algorithm to be implemented in `Concrete module` of sympy so i understand the coding and idea behind that module.
 ####Git
 I have been using git over one year.Now i am familiar with many commands of git and use it.
 ####Other
