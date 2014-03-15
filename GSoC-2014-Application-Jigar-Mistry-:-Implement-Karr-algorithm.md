@@ -57,15 +57,15 @@ KReduce.
 ####Issues reported and working on:
 [problem in documentation of mpmath](https://github.com/sympy/sympy/issues/7273)[#7273]<br>
 
-change the line number 41 to solve problem of generating doc in python3 in doc/ext/numpydoc.py (https://github.com/sympy/sympy/issues/7243)[#7243]<br>
+[change the line number 41 to solve problem of generating doc in python3 in doc/ext/numpydoc.py] (https://github.com/sympy/sympy/issues/7243)[#7243]<br>
 
-preview() function give error(https://github.com/sympy/sympy/issues/7266)[#7266]
+[preview() function give error](https://github.com/sympy/sympy/issues/7266)[#7266]
 
-Change name of ga.rst to gal.rst and update index.rst(https://github.com/sympy/sympy/issues/7265)[#7265]
+[Change name of ga.rst to gal.rst and update index.rst](https://github.com/sympy/sympy/issues/7265)[#7265]
 
-In http://live.sympy.org/ page(https://github.com/sympy/sympy/issues/7261)[#7261]
+[In http://live.sympy.org/ page](https://github.com/sympy/sympy/issues/7261)[#7261]
 
-N(Max(0.0, n + m)) returns Max(1.0, n + m)(https://github.com/sympy/sympy/issues/7233)[#7233]
+[N(Max(0.0, n + m)) returns Max(1.0, n + m)](https://github.com/sympy/sympy/issues/7233)[#7233]
 
 
 ##References:
