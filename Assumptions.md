@@ -59,6 +59,35 @@ Here we discuss the merits of each approach to replacing the old assumption syst
 
 ### Current branches description
 
+
+Aaron Meurer's
+[/pull/2508/](https://github.com/sympy/sympy/pull/2508/)
+
+    This system already has
+    performance issues, and there are only a handful of facts implemented.
+    The old assumptions system has its limitations, but its actually quite
+    fast. This is clear from the fact that it is used everywhere in the
+    core. Take this very simple query:
+
+    Old assumptions:
+
+    In [1]: time Symbol('x', positive=False, real=True).is_negative
+    CPU times: user 160 µs, sys: 9 µs, total: 169 µs
+    Wall time: 176 µs
+
+    New assumptions:
+
+    In [5]: time ask(Q.negative(x), ~Q.positive(x) & Q.real(x))
+    CPU times: user 42.1 ms, sys: 4.01 ms, total: 46.1 ms
+    Wall time: 47.7 ms
+
+    Newask (my branch):
+
+    In [4]: time newask(Q.negative(x), ~Q.positive(x) & Q.real(x))
+    CPU times: user 86.9 ms, sys: 1.96 ms, total: 88.9 ms
+    Wall time: 87.8 ms
+
+
 ## Algebra Objects
 
 ### Introduction and Goals
