@@ -26,5 +26,11 @@ For over six months now I have been using sympy and code in sympy.Now i know mos
 I comfortable with many more libraries and modules in python like Whoosh,flask web framework,web2py,scipy and some graphics libraries.
 
 ##The Project
-
+###Why this project?
+Currently sympy has one gosper algorithm in which we have methods for computing sums of expressions and other things.Now point is summations of hypergeometric type and more classes of expressions, like harmonic numbers etc.For this point we used karr's algorithm and implement this in sympy.
+###Intoduction to karr algorithm
+Karr's algorithm is, in a sense, the summation counterpart of Risch's algorithm for indenite integration.
+Karr developed an algorithm for indenite summation based on the
+theory of dierence elds. He introduced so called -elds, in which rst
+order linear dierence equations can be solved in full generality
 
