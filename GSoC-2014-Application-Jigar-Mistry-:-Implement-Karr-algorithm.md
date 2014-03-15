@@ -47,8 +47,9 @@ Karr’s algorithm is applied to the summation problem by calling the function
 KReduce.
 
 ####Indefinite summation and first order linear difference equations:
-->A difference field for the problem
-->A first order difference equation
-->The closed form
+->A difference field for the problem<br>
+->A first order difference equation<br>
+->The closed form<br>
 ####Difference field extensions:
 <br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
+
