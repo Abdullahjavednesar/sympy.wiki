@@ -53,6 +53,21 @@ KReduce.
 ####Difference field extensions:
 <br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
 
+##For Sympy:
+####Issues reported and working on:
+#7273
+problem in documentation of mpmath<br>
+#7243
+change the line number 41 to solve problem of generating doc in python3 in doc/ext/numpydoc.py 
+#7266
+preview() function give error
+#7265
+Change name of ga.rst to gal.rst and update index.rst
+#7261
+In http://live.sympy.org/ page
+#7233
+N(Max(0.0, n + m)) returns Max(1.0, n + m)
+
 
 ##References:
 [1]"An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider<br>
