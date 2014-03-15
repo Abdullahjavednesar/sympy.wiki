@@ -40,4 +40,5 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
                                 `detla(g) = f`<br>
                                  `sigma(g) - g = f`
 
-   
+* Karr's algorithm:<br>
+ 
