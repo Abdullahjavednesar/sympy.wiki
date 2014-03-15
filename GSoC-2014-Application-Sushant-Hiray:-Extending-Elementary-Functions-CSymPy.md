@@ -38,7 +38,7 @@ I've always had a keen interest in Number Theory since my High School. I was sel
 Also having a fast algorithm implemented in C++ might prove to improve speed of calculating values for special numbers in large range. So, hopefully it would help improve the performance of SymPy.
 
 ### Project Details
-The project aims at developing the ntheory module for csympy. Currently the ntheory implements the following functions[12]: 
+The project aims at developing the `ntheory` module for CSymPy. Currently the `ntheory` implements the following functions[12]: 
 
 * Basic: LCM,GCD, mod inverse and divides;
 * Factorization: primefactors, primefactor multiplicities.
@@ -53,17 +53,17 @@ Currently we are using GMP's number theorotical implementation. Only few of thos
 * Binomial Coefficient of n over k [5][6]
 * Factorial [9][10][14]
 
-Of these, the Fibonacci Number is implemented a part of combinatorial.numbers module of sympy and factorials as well as binomial are implemented in combinatorial.factorials module of functions in sympy[11]. The functions implemented in factorials module are:
+Of these, the Fibonacci Number is implemented a part of `combinatorial.numbers` module of SymPy and factorials as well as binomial are implemented in `combinatorial.factorials` module of functions in SymPy[11]. The functions implemented in factorials module are:
 
-* Factorial$
+* Factorial*
 * SubFactorial
 * Rising Factorial[13]
 * Falling Factorial
-* Factorial2$
-* Multifactorial$
-* Binomial Coefficient$
+* Factorial2*
+* Multifactorial*
+* Binomial Coefficient*
 
-The numbers implemented in numbers module of sympy are:
+The numbers implemented in numbers module of SymPy are:
 
 * Fibonacci*
 * Lucas*
@@ -74,9 +74,9 @@ The numbers implemented in numbers module of sympy are:
 * Euler
 * Stirling 1st and 2nd Kind
 
-Note: * => Implemented in GMP. Apart from using the existing functions, we can look into implementing the other functions (non starred) to complete the combinatorial module.
+Note: * => Implemented in GMP. Apart from using the existing functions, we can look into implementing the other functions (non starred) to complete the `combinatorial` module.
 
-Apart from the available sources for the special numbers in gmp, I've looked for Bernoulli number, which is implemented as bernoulli in sage math[16][17] The implementation depends on GMP and NTL. We can look into using it for our purpose.
+Apart from the available sources for the special numbers in gmp, I've looked for Bernoulli number, which is implemented as `bernoulli` in sage math[16][17] The implementation depends on GMP and NTL. We can look into using it for our purpose.
 
 ### Implementation Details
 If we look in terms of SymPy implementations, the project in general consists of 2 phases:
