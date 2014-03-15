@@ -21,11 +21,11 @@ All of my contributions have been to sympy.logic. While none of my PRs have yet 
 
 # from \_\_future\_\_ import plan
 ## Abstract
-This proposal deals with extending the existing module for propositional logic and creating a new module for First Order Logic (FoL).
+This proposal deals with extending the existing module for propositional logic and creating a new module for First Order Logic (FoL). The extension to the propositional module is in the form of faster and more memory efficient algorithms and making the module ready for use by the assumption system. Currently, there exists no support for FoL in SymPy. My idea is to lay down a basic architecture for the same and implement all its essential algorithms and move towards an inference system.
 
 ## Implementation
 ### PROPOSITIONAL LOGIC
-### Conversion to Normal Forms (cnf, dnf):
+### Conversion to Normal Forms (cnf, dnf)
 Redundancy free (without calling simplify) conversion to the Conjunctive/Disjunctive Normal Form.
 Removes problems like:
 ```
@@ -36,7 +36,7 @@ And(Or(Not(a), a), Or(Not(a), b), Or(Not(b), a), Or(Not(b), b))
 ```
 Uses iterative manipulation of sets of literals instead of recursion over formula, hence significantly faster and eliminates function call overhead.
 
-### Negation Normal Form:
+### Negation Normal Form
 Check if the formula is in [NNF](http://en.wikipedia.org/wiki/Negation_normal_form) `is_nnf(expr)` <br/>
 Convert to NNF `to_nnf(expr)`. This is just a wrapper function for eliminate_implications. In Sympy, formulas not containing (bi)implications are implicitly in NNF.
 ```
@@ -249,7 +249,7 @@ Returns the interpretation of the formula under the given assignment. To maintai
 >>> constant_map = {a: 1}
 >>> function_map = {f: {(1): 2, (2): 1}}
 >>> predicate_map = {F: {(1): False, (2): True}, Q: {(1,1): True, (1,2): True, (2,1): False, (2,2):True}}
-fol_true(domain, constant_map, function_map, predicate_map)
+>>> fol_true(domain, constant_map, function_map, predicate_map)
 True
 ```
 The above method, while necessary to include, is not a very user friendly method for interpretation/ model checking. A better idea is to do something like the following along with the above.
@@ -288,7 +288,7 @@ Create a Knowledge Base capable of adding facts and clauses and querying those e
 >>> query(sibling(c1, c2))
 True
 ```
-To implicitly add facts and clauses to the KB, I plan on adding KB as a part of the predicate and modifying __call__() accordingly. The current assumption system uses an inference engine for propositional logic with forward chaining and RETE. Will study the existing system and if possible modify and extend the same to support FoL ([RETE with Quantifiers](http://en.wikipedia.org/wiki/Rete_algorithm#Existential_and_universal_quantifications)). I am yet to work out the exact implementation details for this functionality, but will definitely do so during the community bonding period.
+To implicitly add facts and clauses to the KB, I plan on adding KB as a part of the predicate and modifying \__call\__() accordingly. The current assumption system uses an inference engine for propositional logic with forward chaining and RETE. Will study the existing system and if possible modify and extend the same to support FoL ([RETE with Quantifiers](http://en.wikipedia.org/wiki/Rete_algorithm#Existential_and_universal_quantifications)). I am yet to work out the exact implementation details for this functionality, but will definitely do so during the community bonding period.
 
 ## Timeline
 ### Community bonding Period:
