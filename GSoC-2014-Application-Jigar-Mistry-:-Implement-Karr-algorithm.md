@@ -22,6 +22,8 @@ For over three years now I have been coding in python.Python is my primary scrip
 I am quite familiar with numpy and used numpy in my project.
 ####Sympy
 For over six months now I have been using sympy and code in sympy.Now i know most of sympy's modules very well and also understand the coding style and logic of most of modules.
+####Git
+I have been using git over one year.Now i am familiar with many commands of git and use it.
 ####Other
 I comfortable with many more libraries and modules in python like Whoosh,flask web framework,web2py,scipy and some graphics libraries.
 
