@@ -47,5 +47,5 @@ functions are provided to introduce new objects.<br>
 Karr’s algorithm is applied to the summation problem by calling the function
 KReduce.
 
-* Indefinite summation and first order linear difference equations
+* ####Indefinite summation and first order linear difference equations
    
