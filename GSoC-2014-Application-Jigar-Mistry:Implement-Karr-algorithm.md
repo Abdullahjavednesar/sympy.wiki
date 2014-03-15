@@ -35,10 +35,7 @@ Karr's algorithm is, in a sense, the summation counterpart of Risch's algorithm 
 Karr developed an algorithm for indenite summation based on the theory of difference fields.The karr's algorithm is generalized so that linear dierence equations of any order can be solved.
 
 * Summation in finite terms:<br>
-       A difference field is a field F together with an automorphism sigma of F. 
-      The constant field K subset of F is the fixed field of sigma <br>
-                                `detla(g) = f`<br>
-                                 `sigma(g) - g = f`
+       
 
-* Karr's algorithm:<br>
+* ![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg).
  
