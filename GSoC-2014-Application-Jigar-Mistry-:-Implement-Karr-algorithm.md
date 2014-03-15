@@ -53,3 +53,11 @@ KReduce.
 ####Difference field extensions:
 <br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
 
+
+##References:
+[1]"An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider
+[2]"A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
+[3]"Symbolic Summation with Radical Expressions" by Manuel Kauers and Carsten Schneider
+[4]Manuel Kauers, webpage: http://www.risc.jku.at/home/mkauers
+[5]arsten Schneider, webpage: http://www.risc.jku.at/people/cschneid
+[6]"Algorithmen für mehrfache Summen", by Torsten Sprenger
