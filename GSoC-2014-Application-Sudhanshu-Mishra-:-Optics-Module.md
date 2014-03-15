@@ -23,11 +23,9 @@ A few of my other projects can be seen at https://github.com/debugger22. I use x
 
 ## The Idea
 ### Abstract
-After considering the traditional areas of application; celestial mechanics, relativity and quantum mechanics, we can extend our examination to other areas of physics which would appear, from the literature, to be using computer algebra efficiently: fluid mechanics, plasma physics, optics, perturbation technology, continuum mechanics, numerical analysis for physics, mechanics, non-linear evolution equations, theoretical chemistry and other applications.
+After considering the traditional areas of application; mechanics, relativity and quantum mechanics, we can extend our examination to other areas of physics which would appear, from the literature, to be using computer algebra efficiently: optics, fluid mechanics, plasma physics  and other applications.
 
-My proposal intends to add to solve problems related to optics in SymPy.
-
-We already have tools and library of Vectors and Three Dimensional Coordinate Geometry, but here we have something crucial and constructive to be introduced to SymPy. It is optics. There's a lot to explore in it.
+My proposal intends to extend the work done related to optics in SymPy by introducing some good applications. Till now we have only module which can do computations related to Gaussian optics and a bit of geometrical optics.
 
 This new addition will enable the users to solve Optics related problems very easily, rather than penning down the long and untidy formulas for solving equations after equations. It's about give the data and take away the result. Don't care about the arduous mid-way, dealing with non-linear equations under the baffling sign convention. Why should we care for this? We want the result.
 
@@ -76,11 +74,13 @@ Following are some topics which can be covered under Wave Optics:
 * Scattering
 
 ####Major results used in optics
-######Fresnel's Integrals
+######Cornu's Spiral and Fresnel's Integrals
 Fresnel integrals, S(x) and C(x), are two transcendental functions that are used in optics, which are closely related to the error function (erf). They arise in the description of far field Fresnel diffraction phenomena, and are defined through the following integral representations:
 
 ![Fresnel's Integrals](https://upload.wikimedia.org/math/1/a/0/1a04b2260300d3784dcc9848aed9e9c1.png)<br/>
 The simultaneous parametric plot of S(x) and C(x) is the Euler spiral (also known as the Cornu spiral or clothoid).
+
+These integrals are used in the calculation of total intensity at a point on Cornu's spiral.
 
 ######Computations related to thin lenses
 One of the most widely used thing in optics is computations related to thin lenses. This portion will contain all the results helpful in solving problems related to thin lenses.
@@ -96,19 +96,19 @@ I'll start with vector representation of rays, planes. Using vectors I'll introd
 
 ![Specular Reflection](https://upload.wikimedia.org/math/8/c/b/8cbd3bca3dbaba1d68a34d8368045b95.png)<br/>
 
-```python
->>> from sympy.physics.optics import *
+```
 >>> from sympy import sqrt
+>>> from sympy.physics.optics import *
 >>> r1 = Ray(sqrt(3), sqrt(3), sqrt(3)) #A unit vector(Not necessarily) This Ray class will inherit Vector
 >>> n = Vector(a, b, c)  #Normal vector to the plane
->>> p = Plane(x0,y0,z0, normal=n)  #Equation of plane
+>>> p = Plane(x0,y0,z0, normal=n)  #Equation of a plane
 >>> r2 = p.incident(r1)  #r2 will be the reflected ray
 ```
 Cartesian sign convention will be followed everywhere dealing with the rays.
 ######Fermat's Principle and Snell's Law
-```python
+```
 >>> from sympy.physics.optics import *
->>> A = Point(a, b, c)
+>>> A = Point(a, b, c)  #3D Point
 >>> B = Point(p, q, r)
 >>> f = FermatsPrinciple(A=A,B=B,c=speed)  #his formula will be able to find any parameter when others are provided
 >>> T = f.T  #Minimum time
@@ -117,7 +117,7 @@ Cartesian sign convention will be followed everywhere dealing with the rays.
 Similarly Snell's law will also take few parameters and compute others
 
 ######Lens Maker's Formula
-```python
+```
 >>> from sympy.physics.optics import *
 >>> mFormula = LensMakersFormula(n=a, n0=b, r1=c, r2=d)  #This formula will be able to find any parameter when others are provided
 >>> P = mFormula.P  #Power of the lens
