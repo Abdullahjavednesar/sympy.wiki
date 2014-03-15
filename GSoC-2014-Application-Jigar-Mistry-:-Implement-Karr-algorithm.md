@@ -101,7 +101,7 @@ Sons, 1965.<br>
 Technical Report SFB 99-15, Johannes Kepler University Linz,
 August 1999.<br>
 [10] D. Zeilberger. A fast algorithm for proving terminating hypergeometric
-identities. Discr. Math., 80:207–211, 1990.
+identities. Discr. Math., 80:207–211, 1990.<br>
 [11] M. Fulmek and C. Krattenthaler. The number of rhombus tilings of a
 symmetric hexagon which contains a xed rhombus on the symmetric axis,
 II. European Journal of Combinatorics, 1999. to appear.
