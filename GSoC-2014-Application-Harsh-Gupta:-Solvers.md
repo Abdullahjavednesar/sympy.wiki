@@ -103,6 +103,7 @@ This was moved to PR 2723
 
 * (**Closed**) `Simplifications for LambertW` [#2870](https://github.com/sympy/sympy/pull/2870) Closed for the need of better patch
 
+* (**Unmerged**) `Added method for intersection for ImageSet` [#2904](https://github.com/sympy/pull/2904)
 
 # The Project
 
@@ -111,8 +112,8 @@ This was moved to PR 2723
 Solving equations and system of equations is crucial feature of a Computer
 Algebra System. As mentioned in the ideas page we have reasonably powerful
 solver.
-It is a high priority issue in our bug tracker, so the project the import for
-long term growth of sympy.
+It is a high priority issue in our bug tracker with a milestone for 8.0 release,
+so the project the import for long term growth of sympy.
 <!--
 Write a Stronger Motivations section
 -->
@@ -434,7 +435,7 @@ a unified public interface as `solve(<equation>, <variables>, input_set = <domai
 The input set defines the domain of variables we using. Because getting all
 solutions might not be possible in general we can restric our domain to answer
 the question "Have we found all soltions?". If the answer to this question is
-negative we will return an unevaluated solution object and we will return 
+negative we will return an unevaluated solution object and we will return
 set as a solution if and only if have found all the solutions in the give
 domain.
 
@@ -525,7 +526,7 @@ and used right away.
 * Create an unevaluated solve class
 * Create basic set infrastructure
 
-* Week 4, 5, 6 and 7 
+* Week 4, 5, 6 and 7
 
 
 Rewriting and refactoring the current solvers code into various smaller modules
@@ -590,11 +591,17 @@ and some other details can be worked out during the coding period.
 
 
 Relevant Issues/ Discussions and References
--------------------------------------
+---------------------------------------------
 
 [Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948) This contains a lot of discussion on solvers and
 various other aspects of computer algebra systems. Especially the comments by
 Professor Richard Fateman are worth reading.
+
+[syntax for results of solve() and dsolve()](https://groups.google.com/forum/#!topic/sympy/QMr7dds8tSI), it is a very old thread (May 2009) and it
+mainly compares the output of solve() of Maple and Mathematica.
+<!---
+Issue of solve() is recurrent and old and hence it is important.
+-->
 
 [Add cardinality to sets #2995](https://github.com/sympy/sympy/issues/2995)
 
@@ -622,19 +629,19 @@ Professor Richard Fateman are worth reading.
 
 [ Comments on Sets in Computer Algebra Systems, especially including Infnite Indexed Sets](http://www.cs.berkeley.edu/~fateman/papers/sets.pdf)
 
-[#3699](https://code.google.com/p/sympy/issues/detail?id=3699)  solve should be able to tell you when it knows it's found all the solutions
 
-[#3590](https://code.google.com/p/sympy/issues/detail?id=3560)  solve is a giant mess
+[#6659](https://github.com/sympy/sympy/issues/6659)  solve is a giant mess
 
-[#3667](https://code.google.com/p/sympy/issues/detail?id=3667)  getting consistent output from solve until a Solution class is available
+[#6766](https://github.com/sympy/sympy/issues/6766)  getting consistent output from solve until a Solution class is available
 
-[#1234](https://code.google.com/p/sympy/issues/detail?id=1234)  solve should give all solutions
+[#4333](https://github.com/sympy/sympy/issues/4333)  solve should give all solutions
 
-[#1579](https://code.google.com/p/sympy/issues/detail?id=1579)  Have solve return RootOf when it can't solve equations
+[#6798](https://github.com/sympy/sympy/issues/6798) solve() should be able to tell you when it knows it's found all the solutions
 
-[#3975](https://code.google.com/p/sympy/issues/detail?id=3975)  solve(floor (x)-5,x) should not raise NotImplementedError
+[#4678](https://github.com/sympy/sympy/issues/4678)  Have solve return RootOf when it can't solve equations
 
-[#3448](https://code.google.com/p/sympy/issues/detail?id=3448)  Cannot solve multivariate inequalities
+[#7074](https://github.com/sympy/sympy/issues/7074)  solve(floor (x)-5,x) should not raise NotImplementedError
+
+[#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
 
 https://groups.google.com/forum/#!topic/sympy/OW1ezjt_E5c
-
