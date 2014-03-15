@@ -37,5 +37,5 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
 * Summation in finite terms:<br>
        
 
-* ![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?1).
+* Karr's Algorithm:<br>![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?1).
  
