@@ -14,4 +14,4 @@ Project Proposals:
 * [GSoC 2014 Application Soumya Dipta Biswas: First Order Logic](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Soumya-Dipta-Biswas:-First-Order-Logic)
 * [GSoC 2014 Application Zamrath Nizam: Efficient Groebner bases and their applications](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Zamrath-Nizam:-Efficient-Groebner-bases-and-their-applications) 
 * [GSoC 2014 Application Sachin Joglekar: Vector Calculus Package](https://github.com/pydy/pydy/wiki/GSoC-2014-Application%3A-srjoglekar246%3A-sympy.vector-module)  
-* [GSoC-2014-Application-Jigar-Mistry : Implement-Karr-algorithm](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Jigar-Mistry-:-Implement-Karr-algorithm)
+* [GSoC-2014-Application Jigar Mistry : Implement-Karr-algorithm ](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Jigar-Mistry-:-Implement-Karr-algorithm)
