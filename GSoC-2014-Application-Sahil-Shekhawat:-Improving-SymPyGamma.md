@@ -39,21 +39,21 @@ The default backend for matplotlib on App Engine is AGG, which allows writing fi
 This way we will have two methods for 3D plotting and user can set its preferences between the two.
 
 * **Add widgets to 3D plots by using <a href="http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage">dat.gui</a> [3] to manipulate the parameters.**<br>
-dat.gui is GUI widget which I will use to change the parameters of the 3D plots plotted by Three.js.The user can:<p>
+dat.gui is GUI widget which I will use to change the parameters of the 3D plots plotted by Three.js.The user can:
      * Pan the plot and load another region
      * Change the particular equation to plot another 3D plot.
      * Zooming the plot
      * Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui
-     * See graph better by Animation of flat surface to show intersection with the surface for better details using like <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].( see Demo to reference) like <a href="https://github.com/unconed/MathBox.js/>MathBox.js</p> [5]
+     * See graph better by Animation of flat surface to show intersection with the surface for better details using like <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].( see Demo to reference) like <a href="https://github.com/unconed/MathBox.js/>MathBox.js [5]
 I will also customize dat.gui for the SymPyGamma look and feel.
 
-## Implementation
+##Implementation
 SymPy is very good in plotting and thus we don't need to configure Three.js to plot from scratch. SymPy 
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
 the graph by providing the surface to the points by using "getJSON" method of the JS. [6]
 A separate JS script will handle the mouse gestures which are core to Three.js
 
-## Demos
+##Demos
 I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
 see: http://gsoc-demo-improving-sympygamma.appspot.com
 **This is not yet finished.**
