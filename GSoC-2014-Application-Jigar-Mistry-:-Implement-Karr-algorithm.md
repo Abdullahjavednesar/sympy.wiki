@@ -80,8 +80,8 @@ KReduce.
 [Add link for Sympy Gamma](https://github.com/sympy/sympy.github.com/pull/73)[#73]
 
 ####Issues related to Concrete module:
-[Product().doit().simplify() raises OverflowError: cannot convert float infinity to integer](https://github.com/sympy/sympy/issues/7137)[#7137 ]<br>
-[Product(1 - 1/(2*k)**2, (k,1,oo)).doit() returns nan](https://github.com/sympy/sympy/issues/7136)[#7136]<br>
+[Product().doit().simplify() raises OverflowError: cannot convert float infinity to integer(https://github.com/sympy/sympy/issues/7137)[#7137 ]<br><br>
+[Product(1 - 1/(2*k)**2, (k,1,oo)).doit() returns nan](https://github.com/sympy/sympy/issues/7136)[#7136]<br><br>
 [Summation by parts](https://github.com/sympy/sympy/issues/5450)[#5450]
 
 
