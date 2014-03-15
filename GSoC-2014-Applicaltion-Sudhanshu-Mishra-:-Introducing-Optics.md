@@ -38,8 +38,7 @@ Introducing optics using SymPy will reduce a lot of effort in teaching, learning
 * Major results used in optics
 
 ###Inspiration
-My project proposal idea is inspired from my affection towards physics. Using the power of SymPy's mathematics it would be very easy to implement the results in optics.
-
+My project proposal idea is inspired from my affection towards physics. Using the power of SymPy's mathematics it would be very easy to implement the results in optics. I was also inspired by reading a book **Waves and Optics Simulations** on __[Consortium For Upper-Level Physics](http://physics.gmu.edu/~cups/wo.html)__. 
 This is the discussion in the mailing list, that led to finalizing my GSoC project idea:
 * https://groups.google.com/forum/#!topic/sympy/brvlmJtmUgM
 
