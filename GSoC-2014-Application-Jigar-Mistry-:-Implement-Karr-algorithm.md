@@ -55,9 +55,9 @@ KReduce.
 
 
 ##References:
-[1]"An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider
-[2]"A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
-[3]"Symbolic Summation with Radical Expressions" by Manuel Kauers and Carsten Schneider
-[4]Manuel Kauers, webpage: http://www.risc.jku.at/home/mkauers
-[5]arsten Schneider, webpage: http://www.risc.jku.at/people/cschneid
-[6]"Algorithmen für mehrfache Summen", by Torsten Sprenger
+[1]"An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider<br>
+[2]"A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger<br>
+[3]"Symbolic Summation with Radical Expressions" by Manuel Kauers and Carsten Schneider<br>
+[4]Manuel Kauers, webpage: http://www.risc.jku.at/home/mkauers<br>
+[5]arsten Schneider, webpage: http://www.risc.jku.at/people/cschneid<br>
+[6]"Algorithmen für mehrfache Summen", by Torsten Sprenger<br>
