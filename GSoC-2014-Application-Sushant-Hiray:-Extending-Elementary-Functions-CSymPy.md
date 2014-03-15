@@ -81,8 +81,8 @@ Apart from the available sources for the special numbers in gmp, I've looked for
 ### Implementation Details
 If we look in terms of SymPy implementations, the project in general consists of 2 phases:
 
-Implementing Factorial and equivalent functions (`factorial` module in SymPy)
-Implementing Special Numbers:( `numbers` module in SymPy) 
+1. Implementing Factorial and equivalent functions (`factorial` module in SymPy)
+1. Implementing Special Numbers:( `numbers` module in SymPy) 
 
 _Factorial Module:_
 As mentioned in Project Details, the Factorial module consists of  mix of functions already implemented in GMP and some yet to be implemented such a `subfactorial` which is essentially derangement; rising factorial and falling factorial.
