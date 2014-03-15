@@ -39,9 +39,9 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
 ####Example :<br><br>![Example](http://i.imgur.com/1OROCZp.jpg?1)
 #### Karr's algorithm implementation:
 <br>![first example](http://i.imgur.com/AaflyMe.jpg)
-<br>The functions DefineSum and DefineProduct are used to define sums and products.
-There are several other functions available, like DefineHNumber, DefineBinomial or
-DefinePower to define harmonic numbers, binomials or powers. Additionally, various
+<br>The functions `DefineSum and DefineProduct` are used to define sums and products.
+There are several other functions available, like `DefineHNumber, DefineBinomial or`
+`DefinePower to define harmonic numbers, binomials or powers`. Additionally, various
 functions are provided to introduce new objects.<br>
 Karr’s algorithm is applied to the summation problem by calling the function
 KReduce.
