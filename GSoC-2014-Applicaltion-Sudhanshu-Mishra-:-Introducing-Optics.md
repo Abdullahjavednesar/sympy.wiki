@@ -70,7 +70,6 @@ Partial differential equations are central to our understanding of physics. By u
 Following are some topics which can be covered under Wave Optics:
 
 * Classical Wave Equation, SHM, Superposition
->abcd
 * Fourier Analysis
 * YDSE and Fresnel's Bi-Prism
 * Maxwell's Equations
