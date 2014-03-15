@@ -27,7 +27,7 @@ After considering the traditional areas of application; mechanics, relativity an
 
 My proposal intends to extend the work done related to optics in SymPy by introducing some good applications. Till now we have only module which can do computations related to Gaussian optics and a bit of geometrical optics.
 
-This new addition will enable the users to solve Optics related problems very easily, rather than penning down the long and untidy formulas for solving equations after equations. It's about give the data and take away the result. Don't care about the arduous mid-way, dealing with non-linear equations under the baffling sign convention. Why should we care for this? We want the result.
+This new addition will enable the users to solve Optics related problems very easily, rather than penning down the long and untidy formulas for solving equations after equations. It's about give the data and take away the result. Don't care about the arduous mid-way, dealing with non-linear equations under the baffling sign convention. Why should we care for this? We want the result.I want to make it intuitive.
 
 Introducing optics using SymPy will reduce a lot of effort in teaching, learning and the practical applications of the same. My project will cover majorly following branches of optics:
 
@@ -131,27 +131,27 @@ Similarly thin lens equation will also be implemented.
 * During this period I'll majorly focus on interacting with the contributors of ```sympy.physics.mechanics``` and ```sympy.physics.vector``` and ask guidance from my mentor which will make it easier for me to implement geometrical optics because it will be the most challenging part of my project.
 * I might also start coding in this period.
 
-#####Week1 - Week5(May 19 - June 24)
+#####Week1 - Week5(May 19 - June 22)
 **Goal**: Implement Complete General Optics
-* I'll start with simple things like light rays, fundamental principles of reflection and refraction, Fermat's principle and move to typical concepts such as Small Aberration.
+* I'll start with simple things like 3D points, light rays, fundamental principles of reflection and refraction, Fermat's principle and move to typical concepts such as Small Aberration.
 * It will be a major portion of my project.
 
-#####Week6 - Week7(June 25 - July 8)
+#####Week6 - Week7(June 23 - July 7)
 **Goal**: Fix Bugs, Write Docs and tests, Send a PR
 
 #####Midterm Evalution
 * During this period I'll start writing code for waves.
 * Fix bugs if any
 
-#####Week8 - Week10(July 9 - July 31)
+#####Week8 - Week10(July 8 - July 28)
 **Goal**: Write complete Wave Optics
 * During this period I'll work on topics like Fourier Analysis, YDSE, Scattering, etc.
 
-#####Week11(August 1 - August 8)
+#####Week11 - Week12(July 29 - August 12)
 **Goal**: Write Major results used in optics
 * During this period I'll write the functions discussed above in theory.
 
-#####Week12(August 8 - August 19)
+#####Week12(August 13 - August 19)
 **Goal**: Fix Bugs, Write Docs and tests, Get the PR merged
 
 ###References
