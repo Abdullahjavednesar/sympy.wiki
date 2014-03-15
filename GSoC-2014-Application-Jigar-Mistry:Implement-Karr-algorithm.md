@@ -37,8 +37,7 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
 ####Summation in finite terms:<br>![Summation in finite terms](http://i.imgur.com/F06yl0r.jpg?1)
 ####Karr's Algorithm:<br><br>![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?2)
 ####Example :<br><br>![Example](http://i.imgur.com/1OROCZp.jpg?1)
-
-* ###**Karr's algorithm implementation:<br>**
+* ##Karr's algorithm implementation:
      ![first example](http://i.imgur.com/AaflyMe.jpg)<br>
 The functions DefineSum and DefineProduct are used to define sums and products.
 There are several other functions available, like DefineHNumber, DefineBinomial or
