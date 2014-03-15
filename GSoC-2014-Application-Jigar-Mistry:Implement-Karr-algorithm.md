@@ -38,7 +38,7 @@ Karr developed an algorithm for indenite summation based on the theory of diffe
 * Karr's Algorithm:<br><br>![karr's algorithm](http://i.imgur.com/hIEeVFa.jpg?2)
 * Example :<br><br>![Example](http://i.imgur.com/1OROCZp.jpg?1)
 
-####Karr's indenite summation algorithm:
+####Karr indenite summation algorithm:
      In[1]:DefineSum[k\^2DefineHNumber[n + k],{k, 1, n}]
      Out[1]:![out1](http://i.imgur.com/dM55OLx.jpg?1)
 
