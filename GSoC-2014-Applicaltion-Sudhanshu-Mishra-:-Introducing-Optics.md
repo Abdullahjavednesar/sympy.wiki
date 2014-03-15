@@ -38,7 +38,8 @@ Introducing optics using SymPy will reduce a lot of effort in teaching, learning
 * Major results used in optics
 
 ###Inspiration
-My project proposal idea is inspired from my affection towards physics. Using the power of SymPy's mathematics it would be very easy to implement the results in optics. I was also inspired by reading a book **Waves and Optics Simulations** on __[Consortium For Upper-Level Physics](http://physics.gmu.edu/~cups/wo.html)__. 
+My project proposal idea is inspired from my affection towards physics. Using the power of SymPy's mathematics it would be very easy to implement the results in optics. This idea is inspired by a book **Waves and Optics Simulations** by __[Consortium For Upper-Level Physics Software](http://physics.gmu.edu/~cups/wo.html)__.
+
 This is the discussion in the mailing list, that led to finalizing my GSoC project idea:
 * https://groups.google.com/forum/#!topic/sympy/brvlmJtmUgM
 
@@ -64,9 +65,12 @@ A quantity of considerable interest in classical optics is the _Strehl_ definiti
 ![Strehl Ratio Area](http://debugger22.github.io/images/sympy/strehl_ratio_area.png) is the area of the aperture.
 
 ####Wave Optics
+Partial differential equations are central to our understanding of physics. By using SymPy's PDE solvers we can demonstrate the similarities and differences between the various equations of wave optics.
+
 Following are some topics which can be covered under Wave Optics:
 
-* Simple Harmonic Motion, Superposition
+* Classical Wave Equation, SHM, Superposition
+>abcd
 * Fourier Analysis
 * YDSE and Fresnel's Bi-Prism
 * Maxwell's Equations
