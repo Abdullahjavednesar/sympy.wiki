@@ -67,6 +67,8 @@ KReduce.
 
 [N(Max(0.0, n + m)) returns Max(1.0, n + m)](https://github.com/sympy/sympy/issues/7233)[#7233]
 
+[Add link for Sympy Gamma](https://github.com/sympy/sympy.github.com/pull/73)[#73]
+
 
 ##References:
 [1]"An Implementation of Karr's Summation Algorithm in Mathematica" by Carsten Schneider<br>
