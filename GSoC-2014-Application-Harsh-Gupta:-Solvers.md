@@ -46,9 +46,8 @@ pass. Or the Travis show the count, improvement and all.
 ### Personal Background
 
 Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
-Kharagpur, India pursing a degree in Mathematics and Computing.
+Kharagpur, India pursuing a degree in Mathematics and Computing.
 I work on Ubuntu 12.04 LTS with vim as my primary text editor. I love vim it for it's power and flexibility.
-I have been using python for around 2 years. ** Expand this section **
 
 ## Contributions to Sympy
 
