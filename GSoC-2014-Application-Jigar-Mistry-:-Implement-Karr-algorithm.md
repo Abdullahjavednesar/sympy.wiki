@@ -61,3 +61,13 @@ KReduce.
 [4]Manuel Kauers, webpage: http://www.risc.jku.at/home/mkauers<br>
 [5]arsten Schneider, webpage: http://www.risc.jku.at/people/cschneid<br>
 [6]"Algorithmen für mehrfache Summen", by Torsten Sprenger<br>
+[7]F. Chyzak and B. Salvy. Non-commutative elimination in ore algebras
+proves multivariate identities. J. Symbolic Computation, 26(2):187–227,
+1998.<br>
+[8]R. M. Cohn. Difference Algebra. Interscience Publishers, John Wiley &
+Sons, 1965.<br>
+[9]C. Schneider. An implementation of Karr’s summation algorithm in Mathematica.
+Technical Report SFB 99-15, Johannes Kepler University Linz,
+August 1999.<br>
+[10]D. Zeilberger. A fast algorithm for proving terminating hypergeometric
+identities. Discr. Math., 80:207–211, 1990.
