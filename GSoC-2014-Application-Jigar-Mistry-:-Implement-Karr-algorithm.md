@@ -58,8 +58,8 @@ KReduce.
 `DefineHNumber`<br>
 `DefineBinomial`<br>
 `DefinePower`<br>
-
-
+`KReduce`<br>
+`Simplify`<br>
 
 ##For Sympy:
 ####Issues reported and working on:
