@@ -1,6 +1,6 @@
 ## Title
 
-Efficient Groebner bases and their applications
+### Efficient Groebner bases and their applications
 
 ## Name and Contact Info
 
@@ -36,19 +36,23 @@ If,
     Equivalent Groebner basis := G
     Algorithm := Buchberger
     Total degree of polynomials in B and number of variables:= d, n
-then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as 2(1/2*d^2 + d)^(2^(n-1)) which provides an insight on the memory requirement and run-time of the above algorithms. 
+then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as
+2(1/2*d^2 + d)^(2^(n-1)) which provides an insight on the memory requirement and run-time of the above
+algorithms. 
 ```
 
 As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name F4 [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (F5). 
 
 ```
 Example:
-Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively. [reference]
+Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis
+calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+
+seconds and 6.4 seconds respectively. [reference]
 ```
 
-## Deliverables
+### Deliverables
 
-# Selection criteria
+## Selection criteria
 
 It should be noted that during the execution of Buchberger algorithm, selecting the critical pair and the reductor from a list of polynomials is crucial. It was proven that these choices make no difference in correctness. But the above choices lead to an huge difference in run-time of the computation.
 This process yields a quick computation as a predefined degree (say d) which the Buchberger algorithm should truncate is defined. Here a degree named "Sugar" (say Sd) is calculated for each polynomial. In this sense we reject all the critical pairs whose Sd > d. In practice this algorithm is less efficient. 
@@ -65,13 +69,63 @@ sel(P)
         return P_d
 ``` 
 
-# F4 with analysis on approaches for differing contexts
+## F4 with analysis on approaches for differing contexts
 
 In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts.
 
-# Groebner walk
+### pseudo code for F4[3]
 
-In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. If the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions.
+```
+F4()
+    Input : F a finite subset of R[x], Sel a function there exist a Sel(u) for non trivial u
+    Output: A finite subset of R[x]
+    G := F, F(+) := F and d := 0
+    P := {Pair(f,g) | f,g of G with f != g}
+    while P is not zero set do:
+        d   := d + 1
+        P_d := Sel(P)
+        P   := P\P_d
+        L_d := Left(P_d) U Right(P_d)
+        F(+):= Reduction(L_d,G)
+        for h in F(+) do:
+           P := P U {Pair(h,g) | for g of G}
+           G := G U {h}
+```
+
+## Groebner walk
+
+In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
+In general if the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions. This idea can be better pictured by following example.
+
+```
+Example:
+Consider the two orderings as (<_1) and (<_2) where the starting order is the former whereas targeting
+order is the later. Consider as the Groebner basis (G) is computed with respect to I and (<_1) and the
+C(<_1) and C(<_2) are corresponding Groebner cones. And consider two points s and e as starting point in
+C(<_1) and ending point in C(<_2) respectively and walk along with the segment. As walk reaches a face of
+the cone it next enter in to the neighboring cone and first determine whether the (<_new) is equivalent to
+(<_2). If it is so the reduced Groebner basis related to I and (<_2) is computed. Otherwise follow the
+segment until to reach the (<_2). 
+```
+
+### Implementation
+
+psuedo code for Groebner walk.
+
+```
+Walk()
+    Input : G the reduced Groebner basis for I and (<_1)
+    Output: G' the reduced Groebner basis for (<_2) with respect to I
+
+        w <= -oo
+        while Compute_last_w() is not oo
+            compute generators in_w(G) for in_w(I)
+            compute reduced Groebner basis H for in_w(I) over (<_2)
+            H' <= {f-f^G | for all f in H}
+            Autoreduce H' and put G := H'
+
+        Output <= G
+```
 
 # Applications
 
