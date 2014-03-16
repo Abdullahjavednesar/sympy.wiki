@@ -67,11 +67,11 @@ see: http://gsoc-demo-improving-sympygamma.appspot.com
 **This is not yet finished.**
 
 ##Timeline
-Developing SymPyGamma is what I have as Summer plans and thus, I will be working 7 days a week with atleast 50-60 hours/week.Just as a fact i want to tell you that even now i am giving 35 hours/week Experimenting with three.js and matplotlib, so i will be able to work.Also, i will be sending a pull request after each objective achieved.
+I am wiling to work as much time as an objective require with atleast 40hours/week.Also, i will be sending a pull request after each objective is achieved which is normally within every 1-2 week.
 
 ###Community Bonding Period
-  * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors can be done on development server only.[2]
-  * write out the structure of the basic classes and functions to carry out various operations.
+  * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors for matplotlib can also be done on development server.[2]
+  * write out the structure of the basic classes and functions to carry out the operations.
   * Keep on Experimenting with  MAtplotlib on App Engine and Three.js.
 
 ## Problems which will occur while implementing and how i will tackle them
@@ -93,4 +93,4 @@ Developing SymPyGamma is what I have as Summer plans and thus, I will be working
 6. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file
   This discussion shows that how can we send the points from the Sympy to Three.js as Json.
 7. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk
-  This discussion of the Mathics developers is where i started from.Its nice and show how they started.
+  This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D                                                plotting.
