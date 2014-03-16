@@ -43,10 +43,26 @@ This aimed to improve residue but I realized the need to implement asymptotic ex
 
 Other CAS are capable of returning an infinite series in terms of a generating function or a sequence. I feel we should have this. Currently series() returns something like 1 + x + x**2/2 + O(x**3) while Mathematica and others are also capable of returning something like summation(x**n/factorial(n), (n, 0, oo)).
 
+Examples:
+```
+In[1] := FormalSeries(exp(x), x, 0)
+Out[1] := Summation(x**k/k!, (k, 0, oo))
+
+In[2] := FormalSeries(cos(x), x, 0)
+Out[2] := Summation((-1)**k * x**(2*k) / (2*k)!, (k, 0, oo))
+```
 * Asymptotic series:
 
 Most of the routines are implemented in gruntz.py. However still work is to be done to implement it. Series is extensively used by gruntz and asymptotic expansion is not implemented in SymPy. This would improve gruntz greatly.
 
+Examples:
+```
+In[1] := series(sin(1/x+exp(-x)) – sin(1/x), x, oo)
+Out[1] := (1 – 1/(2*x**2) +1/(24*x**4) + O(1/x**6)) * exp(-x)
+
+In[2] := series((exp(exp(x)) * (exp(sin(l/x+l/exp( exp(x))))-exp(sin(1/x))), x=oo, 3)
+Out[2] := 1 + 1/x - 1/(2*x**3) + O(1/x**4)
+```
 ***
 
 ### Timeline: (tentative)
