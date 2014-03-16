@@ -60,29 +60,29 @@ After this , comes the interesting part of organising the module and structuring
 
 # Tentative Schedule
  
-### First Part : Bringing the newassump module up to speed with the old-assumptions module
+### First Part : Solving Performance Issues
 
-**week 1** : Add facts in ntheory,sets,matrices and calculus
+**week 1** : Restructuring the code in the form of modules for better understanding
 
-**week 2** : Add the functions like OddnoofArgs() which facts use
+**week 2** : Organisation of the code to reduce coupling with core 
 
-**week 3** : Fix issues and do functional testing
+**week 3+4 ** : Organisation of the fact registry and how its accessed in order to reduce time - overhead
 
-### Second Part : Solving Performance Issues
+**week 5+6** :Implement a caching system
+
+### Second Part : Adding Facts 
  
-**week 4** : Restructuring the code in the form of modules for better understanding
+**week 7** : Implementation of Odd_no_of_Args() and Even_no_of_Args()
 
-**week 5+6** : Organisation of the code to reduce coupling with core 
+**week 8** : Work on exponential of imaginary bases 
 
-**week 7+8** : Organisation of the fact registry and how its accessed in order to reduce time - overhead
-
-**week 9+10** : Implement a caching system
+( Relational queries if time permits)
 
 ### Third Part : Making the final switch
 
-**week 11** : Replacing the old module with new assump module
+**week 10** : Getting out redundant code in old assumptions module which is not referred 
 
-**week 12+13** : Refactoring the dependent modules to work on the new-assump module
+**week 11 + 12 + 13** : Refactoring the dependent modules to work on the new-assump module step-by-step
  
 ### The End
 
@@ -113,7 +113,7 @@ This in code will be implemented as
  * A few like sets,ntheory are highly coupled with the core module
  * Some like matrices are not dependent on the core module
 
-So this major difference can form the basis for organisation .  The plan would be to group all the modules that call on core together and keep the independent modules seperate.
+ So this major difference can form the basis for organisation .  The plan would be to group all the modules that call on core together and keep the independent modules seperate.
 
 * Calling The Fact Registry  :
 
