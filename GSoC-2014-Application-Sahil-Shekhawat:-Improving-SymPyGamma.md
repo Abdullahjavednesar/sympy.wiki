@@ -65,9 +65,9 @@ Project will be in two parts.
 Developing SymPyGamma is what I have as Summer plans and thus, I will be working 7 days a week with atleast 50-60 hours/week.Just as a fact i want to tell you that even now i am giving 35 hours/week Experimenting with three.js and matplotlib, so i will be able to work.Also, i will be sending a pull request after each objective achieved.
 
 ###Community Bonding Period
-* Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors can be done on development server only.[2]
-* write out the structure of the basic classes and functions to carry out various operations.
-* Keep on Experimenting with  MAtplotlib on App Engine and Three.js.<br>
+  * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors can be done on development server only.[2]
+  * write out the structure of the basic classes and functions to carry out various operations.
+  * Keep on Experimenting with  MAtplotlib on App Engine and Three.js.
 ##Demos
 I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
 see: http://gsoc-demo-improving-sympygamma.appspot.com
