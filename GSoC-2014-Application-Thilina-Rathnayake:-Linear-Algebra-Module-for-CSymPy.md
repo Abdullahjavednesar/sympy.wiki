@@ -16,11 +16,9 @@ I am a 3rd year undergraduate in Computer Science and Engineering Department, Un
 
 ### Personal Background
 
-I have been programming for about six years now. I started programming with C and then learned C++ and after playing around with a few languages, ended with Python. Currently, I am little bit interested in Cython too. At present, most of my coding is being carried out with C++ and python. Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again.
+I have been programming for about six years now. I started programming with C and then learned C++ and after playing around with a few languages, ended with Python. At present, most of my coding is being carried out with C++ and python. Very recently, I have found Cython really interesting.
 
-I have been using python for problem solving. I also use scikit-learn for kaggle competitions with numpy and scipy. My favourite feature in python is that it's simplicity. 
-
-Python feature and SymPy feature.
+Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again. I hardly ever use Windows and I run Windows on a virtual machine If I have to.  
 
 I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2].
 
@@ -36,16 +34,18 @@ Linear Algebra is a branch of mathematics dealing with vector spaces and linear 
 
 Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps the most interesting application of linear algebra is to solve a system of linear equations. A system of linear equations can be represented in Matrix notation as **Ax = b** where **A** is the coefficient Matrix , **x** and **b** are column matrices representing the variables and the constant terms respectively. Determinants, Cramer's rule and Gaussian elimination can be used to solve a system of linear equations and several other techniques are available depending on the domain of the solutions.
 
+## Main Focus
+
 Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. Most of them focus on numerical calculations rather than the symbolic calculations. There are very fast numerical libraries like LAPACK [2] which is written in Fotran 90. Also there are C++ libraries like Armadillo [3], LELA [4] and Linbox [5]. Armadillo is designed for numerical calculations while Linbox does both numerical and symbolic calculations.
 
 CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy when compared with SymPy is the speed boost we get due to C++. This comes handy in places where users find SymPy rather slow, like in Matrix manipulation and solving linear systems. Also, there is a need to restructure the current Matrix implementation in SymPy similar to the Polynomial module. Both of these problems can be solved through the proposed project. 
 
-## Current state of the Art
 ## Module Architecture
 ## Representation
 ## Deliverables
 
 # References
+
 [1] http://en.wikipedia.org/wiki/Linear_algebra
 
 [2] http://thilinaatsympy.wordpress.com/
