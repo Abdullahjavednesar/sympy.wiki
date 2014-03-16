@@ -1,4 +1,5 @@
 # Preliminaries
+
 ### About Me
 
 Name: Thilina Rathnayake
@@ -15,7 +16,11 @@ I am a 3rd year undergraduate in Computer Science and Engineering Department, Un
 
 ### Personal Background
 
-To be updated.
+I have been programming for about six years now. I started programming with C and then learned C++ and after playing around with a few languages, ended with Python. Currently, I am little bit interested in Cython too. At present, most of my coding is being carried out with C++ and python. Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again.
+
+I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2].
+
+Python feature and SymPy feature.
 
 ### Patch Requirement
 
@@ -41,10 +46,12 @@ CSymPy is a standalone library for symbolic manipulation written in C++ and aims
 # References
 [1] http://en.wikipedia.org/wiki/Linear_algebra
 
-[2] http://www.netlib.org/lapack/
+[2] http://thilinaatsympy.wordpress.com/
 
-[3] http://arma.sourceforge.net/
+[3] http://www.netlib.org/lapack/
 
-[4] http://www.singular.uni-kl.de/lela/
+[4] http://arma.sourceforge.net/
 
-[5] http://linalg.org/linbox-html/index.html
+[5] http://www.singular.uni-kl.de/lela/
+
+[6] http://linalg.org/linbox-html/index.html
