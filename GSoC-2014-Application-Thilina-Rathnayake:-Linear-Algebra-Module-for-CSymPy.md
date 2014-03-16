@@ -23,7 +23,8 @@ To be updated.
 
 # Project
 
-Linear Algebra is a branch of mathematics dealing with vector spaces and linear mappings[1]. Linear algebra is widely applied in many fields 
+Linear Algebra is a branch of mathematics dealing with vector spaces and linear mappings[1]. Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps most interesting application of linear algebra might be to solve a system of linear equations.
+
 
 CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy when compared with SymPy is the speed boost we get due to C++. This comes handy in places where users find SymPy rather slow, like in Matrix manipulation and solving linear systems.
 
