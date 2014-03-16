@@ -36,12 +36,13 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 
 ## Main Focus
 
-Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. Most of them focus on numerical calculations rather than the symbolic calculations. There are very fast numerical libraries like LAPACK [2] which is written in Fotran 90. Also there are C++ libraries like Armadillo [3], LELA [4] and Linbox [5]. Armadillo is designed for numerical calculations while Linbox does both numerical and symbolic calculations.
+Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. Most of them focus on numerical calculations rather than the symbolic calculations. There are very fast numerical libraries like LAPACK [3] which is written in Fotran 90. Also there are C++ libraries like Armadillo [4] and LELA [5]. LELA also supports arbitrary precision calculations. Since these are well tested/used libraries, it will make a lot of sense to reuse these for numerical calculations rather than re-implementing the algorithms.
 
-CSymPy is a standalone library for symbolic manipulation written in C++ and aims to be used by SymPy through Python wrappers. Main advantage of using CSymPy when compared with SymPy is the speed boost we get due to C++. This comes handy in places where users find SymPy rather slow, like in Matrix manipulation and solving linear systems. Also, there is a need to restructure the current Matrix implementation in SymPy similar to the Polynomial module. Both of these problems can be solved through the proposed project. 
+The main concern at this point should be to concentrate on the CSymPy's Basic type. Since all the Integers, Rationals, Symbols and Functions in CSymPy are derived from Basic type, the work we do with Basic can easily be reused by these derived types. 
 
 ## Module Architecture
-## Representation
+## Algorithms
+## APIs
 ## Deliverables
 
 # References
