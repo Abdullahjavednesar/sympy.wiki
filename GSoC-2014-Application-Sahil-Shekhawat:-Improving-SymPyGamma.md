@@ -67,7 +67,7 @@ Developing SymPyGamma is what I have as Summer plans and thus, I will be working
 ###Community Bonding Period
 * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors can be done on development server only.[2]
 * write out the structure of the basic classes and functions to carry out various operations.
-* Keep on Experimenting with  MAtplotlib on App Engine and Three.js
+* Keep on Experimenting with  MAtplotlib on App Engine and Three.js.<br>
 ##Demos
 I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
 see: http://gsoc-demo-improving-sympygamma.appspot.com
