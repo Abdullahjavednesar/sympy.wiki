@@ -4,6 +4,7 @@ Efficient Groebner bases and their applications
 
 ## Name and Contact Info
 
+```
 Name: Zamrath Nizam
 
 e-mail: zamiguy.ni@gmail.com
@@ -15,43 +16,85 @@ gitter: Zamrath
 Skype: zamrath.nizam
 
 Phone No: Will be provided upon request
+```
 
 ## Abstract
 
-SymPy is an emerging Computer Algebra System (CAS) which provides a platform to deal with symbolic mathematics. This is completely written and used in Python. Currently it has Groebner bases supports with implementation of Buchberger and F5B algorithms but not at the most efficient method to date. This proposal is to improve the efficiency of the Groebner base computation by adding F4 algorithm to the pool and analyze which approach is better in differing contexts. 
+SymPy is an emerging full featured Computer Algebra System (CAS) which provides a platform to deal with symbolic mathematics. This is completely written and used in Python and the code is kept as comprehensible and easily extensible as possible. Groebner basis is a set of non-linear polynomials which provides simple arithmetic solutions for many fundamental problems in the fields of mathematics, natural and technical sciences. In SymPy, this computation uses Buchberger and F5B algorithms but not the most efficient algorithm to date. This proposal is to improve the efficiency of the Groebner base computation using better selection criteria for critical pairs, implement F4 algorithm along with other algorithms and analyze which approach is better in differing contexts, implementing Groebner walk and apply Groebner basis in integration and rational expression simplification.
 
 ## Community at large
 
-SymPy is a platform where users can easily compute symbolic mathematical operations such as symbolic integration, differentiation, etc even for multivariate polynomials. Python itself a handy language which comes with rich inbuilt libraries. SymPy is also can be considered as another module for Python which does not require building needs on the project platform. i.e. simply can be run in anywhere a python script can run. Even more when it comes to extend the code in SymPy, the readability challenges any other language. 
+SymPy is a platform where users can easily perform symbolic mathematical operations such as symbolic integration, differentiation, etc even for multivariate polynomials. Python itself a handy language which comes with rich inbuilt libraries. SymPy comes as another library for Python and it can be run in anywhere a python script can run. Further the comprehensible and easily extensible nature of SymPy provides the open source community a better value on extending their hands. 
 
-Groebner basis is one of the most important tool in Linear algebra which is being used in symbolic integration, homogenization/finding projective closure, testing for ideal membership, finding the initial ideal(which gives us lots of information), multivariate polynomial LCM and GCD computation, rational expression manipulation, solving system of equations, etc. Groebner bases computation is implemented in two algorithms so far namely Buchberger and F5B. But these algorithms take considerable amount of resources when the dimensionality of the context (matrices) gets charged up. Recent invention of F4 algorithm along with F5 for computing Groebner bases makes these pitfalls to overcome. Burchberger is improved to F4 by eliminating useless s-pairs and F4 is improved to F5 which reduces the size of matrices for computation. In this way, the computation efficiency of all the dependable modules could be improved.
+Groebner basis is one of the most important tool in Linear algebra which is being used in closed form symbolic integration and summation, homogenization/finding projective closure, testing for ideal membership, finding the initial ideal(which gives us lots of information), multivariate polynomial LCM and GCD computation, rational expression manipulation, solving system of equations, etc. Intriguingly this basis solves problems that are far away from algebra as construction of graph colorings, the solution of Sudoku games can be reduced to Groebner bases computation. Reverse Engineering of Software, intelligent control of oil platform, finding genetic relationships between species, solving the inverse robotic kinematics are some example of natural and technical science application [1].
 
-## Me and My Project
-
-This project is intended on introducing new algorithms to overcome the hurdles present in latest Groebner bases computation. Of course the present algorithms are way better than naive ones. Normally these algorithms compute s-pairs in order to determine whether there is a Groebner basis.
-
+A large variety of problems arising with arbitrary set of polynomials can be solved easily by using equivalent Groebner basis which would otherwise be die-hard. Groebner bases computation is implemented in two algorithms so far namely Buchberger and F5B. But these algorithms take considerable amount of resources when the dimensionality of the context (matrices) gets charged up. 
+```
 Example:
+If,
+    Arbitrary set of polynomial := B
+    Equivalent Groebner basis := G
+    Algorithm := Buchberger
+    Total degree of polynomials in B and number of variables:= d, n
+then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as 2(1/2*d^2 + d)^(2^(n-1)) which provides an insight on the memory requirement and run-time of the above algorithms. 
+```
 
-g1,...,gt ∈ S 
+As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name F4 [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (F5). 
 
-sij = Sum [fk^(ij)gk+h(ij)] #an s-pair
-
-The set S is a Groebner basis if and only if all the h(ij)s are zero.
-
-This computation proceeds for all possible s-pair with one-by-one reduction in Buchberger whereas F4 suggests this reduction can be extended up to many by eliminating useless s-pairs simultaneously.
-
+```
 Example:
-
 Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively. [reference]
+```
 
-This discrepancy will be even higher as the matrices grow. When this bottleneck exists the dependent calculations also get slowed for higher magnitude computations. Therefore it is suggested to improve the efficiency of algorithms dealing with Groebner basis.
+## Deliverables
 
-Another thought in this project is to laying an algorithm which determines the best suited approach to compute Groebner bases in differing contexts. This can be done using more powerful reduction techniques such as Sugar method.
+# Selection criteria
 
-[more to add] 
+It should be noted that during the execution of Buchberger algorithm, selecting the critical pair and the reductor from a list of polynomials is crucial. It was proven that these choices make no difference in correctness. But the above choices lead to an huge difference in run-time of the computation.
+This process yields a quick computation as a predefined degree (say d) which the Buchberger algorithm should truncate is defined. Here a degree named "Sugar" (say Sd) is calculated for each polynomial. In this sense we reject all the critical pairs whose Sd > d. In practice this algorithm is less efficient. 
+
+A better strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
+
+```
+
+sel(P)
+    Input : P a list of critical pairs
+    Output: a list of critical pairs
+        d  := min{deg(lcm(p)), for all p of P}
+        P_d:= {all p of P | deg(lcm(p)) = d}
+        return P_d
+``` 
+
+# F4 with analysis on approaches for differing contexts
+
+In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts.
+
+# Groebner walk
+
+In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. If the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions.
+
+# Applications
+
+This is a work around in some existing code blocks which needs Groebner basis to support their operations such as integration of rational and transcendental functions and simplification of rational expression modulo a polynomial ideal.
+
+
+## Tentative time plan
+
+Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
+
+[more to add]
 
 ## Me
 
-I am a third year undergraduate student who is pursuing Electronic and Telecommunication Engineering BSc(Hons) degree in University of Moratuwa, Sri Lanka. This is my first ever attempt to any GSoC version. I have completed modules related to Linear Algebra, Programming, Modular Software Development, Data Structures and Algorithm, etc. Familiar with Python and with any other basic language. For further reference see this [patch](https://github.com/sympy/sympy/pull/7236) set for this [issue](https://github.com/sympy/sympy/issues/6322). Apart from these, have experience in real time programming competitions such as IEEEXtreme, Google CodeJam, FB HackerCup, etc.
+I am a third year undergraduate student who is pursuing Electronic and Telecommunication Engineering BSc(Hons) degree in University of Moratuwa, Sri Lanka. This is my first ever attempt to any GSoC version. I have completed modules related to Linear Algebra, Programming, Modular Software Development, Data Structures and Algorithm, etc. Familiar with Python and with any other basic language. Apart from these, have experience in real time programming competitions such as IEEEXtreme, Google CodeJam, FB HackerCup, etc.
 
-As of me I am particularly keen on programming stuffs as well as mathematics and hence it would be an intriguing one off experience to deal with both ends in one platform. I have determined to devote 40 hours per week but could get altered with magnitude of 10 hours but could compensate with some overtime works.
+As of me I am particularly keen on programming stuffs as well as mathematics and hence it would be an intriguing one off experience to deal with both ends in one platform. I have determined to devote 40 hours per week as to complete the project timely.
+
+
+## References
+
+1. http://www.scholarpedia.org/article/Groebner_basis
+
+2. http://www.scholarpedia.org/article/Buchberger%27s_algorithm
+
+3. http://www-salsa.lip6.fr/~jcf/Papers/F99a.pdf
