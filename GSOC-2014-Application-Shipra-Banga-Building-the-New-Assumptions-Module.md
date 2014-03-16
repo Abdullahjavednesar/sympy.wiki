@@ -66,7 +66,7 @@ After this , comes the interesting part of organising the module and structuring
 
 **week 2** : Organisation of the code to reduce coupling with core 
 
-**week 3+4 ** : Organisation of the fact registry and how its accessed in order to reduce time - overhead
+**week 3+4** : Organisation of the fact registry and how its accessed in order to reduce time - overhead
 
 **week 5+6** :Implement a caching system
 
