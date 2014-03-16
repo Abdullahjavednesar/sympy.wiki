@@ -92,3 +92,5 @@ Developing SymPyGamma is what I have as Summer plans and thus, I will be working
   This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
 6. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file
   This discussion shows that how can we send the points from the Sympy to Three.js as Json.
+7. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk
+  This discussion of the Mathics developers is where i started from.Its nice and show how they started.
