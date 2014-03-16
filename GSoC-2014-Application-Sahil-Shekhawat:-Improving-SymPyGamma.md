@@ -55,11 +55,16 @@ I will also customize dat.gui for the SymPyGamma look and feel.
 ##Implementation
 SymPy is very good in plotting and thus we don't need to configure Three.js to plot from scratch. SymPy 
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
-the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]
+the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
 
 Project will be in two parts.
-1. Backend which will interact with Sympy.
-2. Frontend based on Three.js/matplotlib to render.
+1. Backend which will interact with Sympy.<br>
+2. Frontend based on Three.js/matplotlib to render.<br>
+
+##Demos
+I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
+see: http://gsoc-demo-improving-sympygamma.appspot.com
+**This is not yet finished.**
 
 ##Timeline
 Developing SymPyGamma is what I have as Summer plans and thus, I will be working 7 days a week with atleast 50-60 hours/week.Just as a fact i want to tell you that even now i am giving 35 hours/week Experimenting with three.js and matplotlib, so i will be able to work.Also, i will be sending a pull request after each objective achieved.
@@ -68,14 +73,11 @@ Developing SymPyGamma is what I have as Summer plans and thus, I will be working
   * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors can be done on development server only.[2]
   * write out the structure of the basic classes and functions to carry out various operations.
   * Keep on Experimenting with  MAtplotlib on App Engine and Three.js.
-##Demos
-I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
-see: http://gsoc-demo-improving-sympygamma.appspot.com
-**This is not yet finished.**
+
 ## Problems which will occur while implementing and how i will tackle them
 * Matplotlib on Google App Engine is experimental only and is not supported on development server which makes its development very slow because we cannot figure out the errors and uploading it everytime is just not feasible. For that i will write a script during community bonding period as a workaround to make it possible to detect error and test locally.
 * Google App Engine does not support interactivity feature of Matplotlib so making it change parameter will not be good and will use Three.js plot instead of matplotlib.
-* 
+
 
 ##References
 1. https://developers.google.com/appengine/docs/python/tools/libraries27#matplotlib
