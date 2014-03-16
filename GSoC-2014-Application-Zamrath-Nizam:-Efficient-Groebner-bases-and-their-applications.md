@@ -1,6 +1,4 @@
-## Title
-
-### Efficient Groebner bases and their applications
+# **Efficient Groebner bases and their applications**
 
 ## Name and Contact Info
 
@@ -29,7 +27,7 @@ SymPy is a platform where users can easily perform symbolic mathematical operati
 Groebner basis is one of the most important tool in Linear algebra which is being used in closed form symbolic integration and summation, homogenization/finding projective closure, testing for ideal membership, finding the initial ideal(which gives us lots of information), multivariate polynomial LCM and GCD computation, rational expression manipulation, solving system of equations, etc. Intriguingly this basis solves problems that are far away from algebra as construction of graph colorings, the solution of Sudoku games can be reduced to Groebner bases computation. Reverse Engineering of Software, intelligent control of oil platform, finding genetic relationships between species, solving the inverse robotic kinematics are some example of natural and technical science application [1].
 
 A large variety of problems arising with arbitrary set of polynomials can be solved easily by using equivalent Groebner basis which would otherwise be die-hard. Groebner bases computation is implemented in two algorithms so far namely Buchberger and F5B. But these algorithms take considerable amount of resources when the dimensionality of the context (matrices) gets charged up. 
-```
+
 Example:
 If,
     Arbitrary set of polynomial := B
@@ -39,18 +37,15 @@ If,
 then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as
 2(1/2*d^2 + d)^(2^(n-1)) which provides an insight on the memory requirement and run-time of the above
 algorithms. 
-```
+
 
 As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name F4 [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (F5). 
 
-```
 Example:
-Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis
-calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+
-seconds and 6.4 seconds respectively. [reference]
-```
+Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively[4].
 
-### Deliverables
+
+# Deliverables
 
 ## Selection criteria
 
@@ -60,7 +55,6 @@ This process yields a quick computation as a predefined degree (say d) which the
 A better strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
 
 ```
-
 sel(P)
     Input : P a list of critical pairs
     Output: a list of critical pairs
@@ -71,12 +65,10 @@ sel(P)
 
 ## F4 with analysis on approaches for differing contexts
 
-In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts.
-
-### pseudo code for F4[3]
+In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts. The pseudo code for F4[3] is given below.
 
 ```
-F4()
+F4():
     Input : F a finite subset of R[x], Sel a function there exist a Sel(u) for non trivial u
     Output: A finite subset of R[x]
     G := F, F(+) := F and d := 0
@@ -97,23 +89,11 @@ F4()
 In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
 In general if the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions. This idea can be better pictured by following example.
 
-```
 Example:
-Consider the two orderings as (<_1) and (<_2) where the starting order is the former whereas targeting
-order is the later. Consider as the Groebner basis (G) is computed with respect to I and (<_1) and the
-C(<_1) and C(<_2) are corresponding Groebner cones. And consider two points s and e as starting point in
-C(<_1) and ending point in C(<_2) respectively and walk along with the segment. As walk reaches a face of
-the cone it next enter in to the neighboring cone and first determine whether the (<_new) is equivalent to
-(<_2). If it is so the reduced Groebner basis related to I and (<_2) is computed. Otherwise follow the
-segment until to reach the (<_2). 
-```
-
-### Implementation
-
-psuedo code for Groebner walk.
+Consider the two orderings as (<_1) and (<_2) where the starting order is the former whereas targeting order is the later. Consider as the Groebner basis (G) is computed with respect to I and (<_1) and the C(<_1) and C(<_2) are corresponding Groebner cones. And consider two points s and e as starting point in C(<_1) and ending point in C(<_2) respectively and walk along with the segment. As walk reaches a face of the cone it next enter in to the neighboring cone and first determine whether the (<_new) is equivalent to (<_2). If it is so the reduced Groebner basis related to I and (<_2) is computed. Otherwise follow the segment until to reach the (<_2). The psuedo code for Groebner walk is provided below.
 
 ```
-Walk()
+Walk():
     Input : G the reduced Groebner basis for I and (<_1)
     Output: G' the reduced Groebner basis for (<_2) with respect to I
 
@@ -127,28 +107,30 @@ Walk()
         Output <= G
 ```
 
-# Applications
+### Applications
 
 This is a work around in some existing code blocks which needs Groebner basis to support their operations such as integration of rational and transcendental functions and simplification of rational expression modulo a polynomial ideal.
 
 
-## Tentative time plan
+#Tentative time plan
 
 Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
 
 [more to add]
 
-## Me
+# Me
 
 I am a third year undergraduate student who is pursuing Electronic and Telecommunication Engineering BSc(Hons) degree in University of Moratuwa, Sri Lanka. This is my first ever attempt to any GSoC version. I have completed modules related to Linear Algebra, Programming, Modular Software Development, Data Structures and Algorithm, etc. Familiar with Python and with any other basic language. Apart from these, have experience in real time programming competitions such as IEEEXtreme, Google CodeJam, FB HackerCup, etc.
 
 As of me I am particularly keen on programming stuffs as well as mathematics and hence it would be an intriguing one off experience to deal with both ends in one platform. I have determined to devote 40 hours per week as to complete the project timely.
 
 
-## References
+# References
 
 1. http://www.scholarpedia.org/article/Groebner_basis
 
 2. http://www.scholarpedia.org/article/Buchberger%27s_algorithm
 
 3. http://www-salsa.lip6.fr/~jcf/Papers/F99a.pdf
+
+4. http://math.berkeley.edu/~ralph42/Grobner%20Talk%20Notes.pdf
