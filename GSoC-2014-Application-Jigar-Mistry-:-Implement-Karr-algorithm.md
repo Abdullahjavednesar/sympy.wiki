@@ -54,7 +54,11 @@ KReduce.
 *A first order difference equation<br>
 *The closed form<br>
 ####Difference field extensions:
+#####Some Examples:<br>
+
 <br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
+<br>![example1](http://i.imgur.com/8Ga5qqs.jpg?1)
+<br>![example2](http://i.imgur.com/3qcT5VG.jpg?1)
 #####Functions to be implement:<br>
 `DefineSum`<br>
 `DefineProduct`<br>
