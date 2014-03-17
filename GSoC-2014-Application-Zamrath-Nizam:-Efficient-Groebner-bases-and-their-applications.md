@@ -67,6 +67,7 @@ sel(P)
 
 In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts. The pseudo code for F4[3] is given below.
 
+
 ```
 F4():
     Input : F a finite subset of R[x], Sel a function there exist a Sel(u) for non trivial u
@@ -84,21 +85,24 @@ F4():
            G := G U {h}
 ```
 
+
 ## Groebner walk
 
 In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
+
 In general if the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions. This idea can be better pictured by following example.
 
-Example:
-Consider the two orderings as (<_1) and (<_2) where the starting order is the former whereas targeting order is the later. Consider as the Groebner basis (G) is computed with respect to I and (<_1) and the C(<_1) and C(<_2) are corresponding Groebner cones. And consider two points s and e as starting point in C(<_1) and ending point in C(<_2) respectively and walk along with the segment. As walk reaches a face of the cone it next enter in to the neighboring cone and first determine whether the (<_new) is equivalent to (<_2). If it is so the reduced Groebner basis related to I and (<_2) is computed. Otherwise follow the segment until to reach the (<_2). The psuedo code for Groebner walk is provided below.
+Consider the two orderings as ```<_1``` and ```<_2``` where the starting order is the former whereas targeting order is the later. Consider as the Groebner basis is computed with respect to I and ```<_1``` and the ```C(<_1)``` and ```C(<_2)``` are corresponding Groebner cones. And consider two points s and e as starting point in ```C(<_1)``` and ending point in ```C(<_2)``` respectively and walk along with the segment. As walk reaches a face of the cone it next enters in to the neighboring cone (say ```<_new```) and first transform the Groebner basis over ```C(<_1)``` into the Groebner basis over ```C(<_new)```. The fact which ease our life here is the efficient conversion techniques which needs no Buchberger implementation to the Groebner basis over ```C(<_1)```. If the reduced Groebner basis over ```C(<_new)``` is equivalent to the ```C(<_2)``` then the computed Groebner basis over ```C(<_new)``` will be the targeted Groebner basis of Ideal I in the ordering of ```<_2```. Otherwise follow the segment until to reach the ```<_2```. This will be terminated in finite number of conversions. The psuedo code for Groebner walk is provided below.
+
 
 ```
-Walk():
-    Input : G the reduced Groebner basis for I and (<_1)
-    Output: G' the reduced Groebner basis for (<_2) with respect to I
+walk():
+    Input : G the reduced Groebner basis for I the ideal and (<_1) the ordering
+            (<_2) the targeting terms ordering
+    Output: G' the reduced Groebner basis for (<_2) the ordering with respect to I the ideal
 
         w <= -oo
-        while Compute_last_w() is not oo
+        while compute_last_w() is not oo
             compute generators in_w(G) for in_w(I)
             compute reduced Groebner basis H for in_w(I) over (<_2)
             H' <= {f-f^G | for all f in H}
@@ -106,6 +110,9 @@ Walk():
 
         Output <= G
 ```
+
+
+The ```walk``` function will be called for the Groebner basis conversion in terms of ordering. To store and compare the vectors of term ordering, a utility class named ```CallMonomial``` will be created. This will be able to create instance of specific monomial orderings such as ```LexOrder```, ```GradedLexOrder```, ```ReversedGradedLexOrder```, corresponding ```InverseOrder```s and ```ProductOrder```. The ```walk``` call will be instantiated with arguments A Groebner basis (```G```) correspondent to an ideal (```I```) and the targeting terms ordering (```(<_2)```). The termination condition for the loop is given by ```w``` which is computed by a special function ```compute_last_w``` where if ```w``` is defined as ```oo``` (which represents a considerably large vector set), it will output the ```G``` as ```G'```. In ```compute_last_w```, the output will be ```min_<{of all v of V}``` where ```V := {v of (D(G) and C_{<_1,<_2}) for all w<v}``` and ```oo``` if V is empty. As long as ```w``` is valid, the generators, reduced Groebner basis ```H``` and ```H'``` will be computed. Finally the ```auto_reduce``` function will be called upon. The ```auto_reduce``` functions already implemented with ```Buchberger``` will be utilized here.
 
 ### Applications
 
