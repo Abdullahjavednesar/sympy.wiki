@@ -1,23 +1,30 @@
-# AIM
+## AIM
 Implement all the functionalities related to linear transformation.
 
-# Personal Information
+## Personal Information
 Name: 		Rrubaa Panchendrarajan
+
 University: 	Universiy of Moratuwa
+
 Email: 		ruba.11@cse.mrt.ac.lk
+
 		pruba16@gmail.com
+
 GitHub username: RubaP
+
 I am a Computer Science and Engineering undergraduate from University of Moratuwa. Now I am in the end of my 2nd year.
 
-# As a programmer
+## # As a programmer
 I have more than 2 years of experience in programming especially in Java. I have a basic knowledge in Python. Only place where I used python was for the module called Object Oriented programming in my University. As I am a beginner in python programming I was just using the python window for editing. But I have enough interest to learn about the python IDEs before starting my project.
+
 As I am a student from department of Computer Science and Engineering, I have good enough knowledge to learn new languages and technologies and solve problems. Feature that I admired in python is declaring variables without specifying its types. It will be easy for a programmer to implement the code quickly. But there are some other problems such as understanding the code. The person who is not implemented the code and go through it will feel hard to understand.
+
 Best feature that I like in sympy is the symbolic expression. Finding the final value of an expression will not always be a need. Sometimes we may need only the way of solving. Symbolic expression will be a solution for that. For example:
->>> from sympy import MatMul, MatrixSymbol
->>> A = MatrixSymbol('A', 5, 4)
->>> B = MatrixSymbol('B', 4, 3)
->>> C = MatrixSymbol('C', 3, 6)
->>> MatMul(A, B, C)
+>> from sympy import MatMul, MatrixSymbol
+>> A = MatrixSymbol('A', 5, 4)
+>> B = MatrixSymbol('B', 4, 3)
+>> C = MatrixSymbol('C', 3, 6)
+>> MatMul(A, B, C)
 A*B*C
 
 Note: But I am suggesting improving this feature further more as it is not giving complete information
