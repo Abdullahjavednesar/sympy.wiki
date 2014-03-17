@@ -146,6 +146,7 @@ For this OddArgs needs to be implemented which basically tells us that the no. o
 * Another fact which interested me on which work is also going on is exponential of imaginary bases.Work is already in progress on this fact . There are several issues and also ambiguities which sprouted out when working on this fact . One of them is the ambiguity on the whole '0' aspect : Is it imaginary or real? I can look to solving all these problems if time permits.
 
 * Again, if time permits , another fact which is to be implemented are the relational facts.
+
 `newask(Q.greater_than(x,2),Q.positive(x))`
 `True`
 
