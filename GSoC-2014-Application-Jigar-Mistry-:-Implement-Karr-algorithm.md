@@ -63,6 +63,11 @@ KReduce.
 `KReduce`<br>
 `Simplify`<br>
 
+##Timeline
+I think there are 12-13 weeks for coding.So i will start my coding with implementing the basic function for karr algorithm.<br>
+After each function implementation i will send PR and write test cases for that function and also documentation to understand that function.<br>
+
+
 ##For Sympy:
 ####Issues reported and working on:
 [problem in documentation of mpmath](https://github.com/sympy/sympy/issues/7273)[#7273]<br>
