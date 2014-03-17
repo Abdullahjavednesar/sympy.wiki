@@ -56,9 +56,10 @@ KReduce.
 ####Difference field extensions:
 #####Some Examples:<br>
 
-<br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)
-<br>![example1](http://i.imgur.com/8Ga5qqs.jpg?1)
-<br>![example2](http://i.imgur.com/3qcT5VG.jpg?1)
+<br>![second example](http://i.imgur.com/LQ1IS6l.jpg?1)<br>
+<br>![example1](http://i.imgur.com/8Ga5qqs.jpg?1)<br>
+<br>![example2](http://i.imgur.com/3qcT5VG.jpg?1)<br>
+<br>![example3](http://i.imgur.com/2EA4HOQ.jpg?1)<br>
 #####Functions to be implement:<br>
 `DefineSum`<br>
 `DefineProduct`<br>
