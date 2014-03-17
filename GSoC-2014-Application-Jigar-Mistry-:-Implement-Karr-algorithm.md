@@ -60,6 +60,8 @@ KReduce.
 <br>![example1](http://i.imgur.com/8Ga5qqs.jpg?1)<br>
 <br>![example2](http://i.imgur.com/3qcT5VG.jpg?1)<br>
 <br>![example3](http://i.imgur.com/2EA4HOQ.jpg?1)<br>
+<br>![example4](http://i.imgur.com/aFW1FqS.jpg?1)<br>
+<br>![example5](http://i.imgur.com/YIUVIaP.jpg?1)<br>
 #####Functions to be implement:<br>
 `DefineSum`<br>
 `DefineProduct`<br>
