@@ -37,9 +37,12 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 ## Philosophy
 
 Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. Both Linbox and LELA supports arbitrary precision calculations and symbolic manipulations with Matrices. Reusing these libraries will make a lot of sense
-rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations can beat them in performance (at least not in near future). By using these, we can very quickly have a well tested and high speed linear algebra module in CSymPy which will enable it to be used within SymPy.
+rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed linear algebra module in CSymPy.
 
 ## CSymPy Wrappers for LELA/ LinBox
+### Current structure of LELA/ Linbox
+### API
+
 ## Fall-back implementation
 
 # References
