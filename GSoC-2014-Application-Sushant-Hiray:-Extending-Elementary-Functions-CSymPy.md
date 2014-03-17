@@ -37,91 +37,322 @@ The numbers.py in combinatorial module of SymPy contain a lot of special numbers
 I've always had a keen interest in Number Theory since my High School. I was selected for the National Rounds of Maths Olympiad for 3 straight years. After joining University, to pursue my interests further I took a course of Discrete Mathematics, which basically involved playing around in Number Theory. I took interest in Sympy with the Number Theory module and I guess the primary reason of being drawn to CSymPy has been this. CSymPy is a particularly young project with lots of possibilities to add code, experiment over the performance of the algorithms and reiterate.  
 Also having a fast algorithm implemented in C++ might prove to improve speed of calculating values for special numbers in large range. So, hopefully it would help improve the performance of SymPy.
 
-### Project Details
-The project aims at developing the `ntheory` module for CSymPy. Currently the `ntheory` implements the following functions[12]: 
+# Project Details
+## Trignometric Module
 
-* Basic: LCM,GCD, mod inverse and divides;
-* Factorization: primefactors, primefactor multiplicities.
-* Prime Functions: probablistic primality check, next prime.
+### Current Status:
 
-Currently we are using GMP's number theorotical implementation. Only few of those have been implemented in the CSymPy version. We can look into implementing the remaining of the other functions, namely:
+* Sin
+* Cos
 
-* Jacobi Symbol [1]
-* Legendre Symbol [2]
-* Fibonacci Number [3][7]
-* Lucas Number [4][8]
-* Binomial Coefficient of n over k [5][6]
-* Factorial [9][10][14]
+### Implemented Functions:
 
-Of these, the Fibonacci Number is implemented a part of `combinatorial.numbers` module of SymPy and factorials as well as binomial are implemented in `combinatorial.factorials` module of functions in SymPy[11]. The functions implemented in factorials module are:
+* is_canonical
+* __hash__
+* __eq__
+* compare
+* __str__
+* diff
+* subs
 
-* Factorial*
-* SubFactorial
-* Rising Factorial[13]
-* Falling Factorial
-* Factorial2*
-* Multifactorial*
-* Binomial Coefficient*
+### Expected Additions (functions):
 
-The numbers implemented in numbers module of SymPy are:
+* eval ( a basic eval using lookup tables[1][2], use some library for faster implementation)
+* rewrite as exponential, and other trignometric symbols.
+* expand ( will be implemented after discussing with mentor)
 
-* Fibonacci*
-* Lucas*
+### More definitions to be added:
+
+* Tan
+* Cot
+* Trignometric Inverses (asin, acos, atan, acot , atan2: takes two args)
+
+
+## Exponential Module
+
+### Current Status
+Unimplemented. `pow` class is implemented. 
+
+###Expected Addition
+Currently `pow` class is implemented. Inherit the `exp` module from it. 
+
+Some more functions:
+* rewrite as cos, sin
+* There are quite a few more classes implemented such as `log`, `MRVlog`,`LambertW` in SymPy. These will not be implemented
+* Look into library for fast implementation of `eval`. 
+
+## Hyperbolic Module
+### Current Status
+Unimplemented.
+
+### Expected Addition
+* `sinh`,`cosh`,`tanh`,`coth`,`asinh`,`acosh`,`atanh`,`acoth`
+* Symbolic representation will be completed. Dependecy: Exponential Module
+* Fast evaluation. Use of some library or use cmath just for starters.
+
+
+##Complex Module
+
+### Current Status
+Unimplemented
+
+###Expected Addition
+
+* re
+* img
+* arg
+* sign
+* abs
+* eval
+* conjugate
+
+Note: Handling of polar numbers will not be handled in current project
+
+
+##Numbers Module
+After selecting the special functions the following special numbers lie in the dependency list and have to be implemented.
+* Factorial
 * Bernoulli
-* Catalan
-* Bell
-* Harmonic
-* Euler
-* Stirling 1st and 2nd Kind
 
-Note: * => Implemented in GMP. Apart from using the existing functions, we can look into implementing the other functions (non starred) to complete the `combinatorial` module.
 
-Apart from the available sources for the special numbers in gmp, I've looked for Bernoulli number, which is implemented as `bernoulli` in sage math[16][17] The implementation depends on GMP and NTL. We can look into using it for our purpose.
+##Special Functions
 
-### Implementation Details
-If we look in terms of SymPy implementations, the project in general consists of 2 phases:
+There are quite a few interesting functions which have been implemented in SymPy, I've looked through the functions and decided which ones to implement and thus in turn I had to implement the above said modules, to complete the dependency list.
 
-1. Implementing Factorial and equivalent functions (`factorial` module in SymPy)
-1. Implementing Special Numbers:( `numbers` module in SymPy) 
+### Zeta Function
+Expected Addition:
+* Riemann Zeta[7] => `eval`,`rewrite_as_dirichlet_eta`
+* Dirichlet_eta[8] => `eval` , `rewrite_as_zeta`
 
-_Factorial Module:_
-As mentioned in Project Details, the Factorial module consists of  mix of functions already implemented in GMP and some yet to be implemented such a `subfactorial` which is essentially derangement; rising factorial and falling factorial.
+###Gamma Function
+Expected Addition:
+* Gamma
+* UpperGamma
+* LowerGamma
 
-The overall class structure for each of these can be similar to existing function definitions in CSymPy for instance (`sin`,`cs`)
+### Tensor Functions
+Expected Addition:
+* LeviCivita [4]
+* KroneckerDelta [5]
 
-_Numbers Module:_
-The following functions from the numbers module are planned to be implemented Fibonacci, Lucas, Bernoulli, Catalan Numbers. Catalan numbers have a dependency of Binomial Numbers so the numbers module will essentially be started after the Factorial Module. 
 
-### Example of Working Prototype:
+#Implementation Details
 
-    RCP<const Integer> i1 = integer(1);
-    RCP<const Integer> i10 = integer(10);
-    RCP<const Integer> i8 = integer(8);
-    RCP<const Symbol> x = symbol("x");  
-    assert(eq(catalan(*i8), integer(1430)));
-    assert(eq(subfactorial(*i8), integer(14833));            
-    assert(eq(factorial(*i8), integer(40320));
-    assert(eq(binomial_coefficient(*i10,*i8), integer(45));
-    assert(eq(factorial2(*i8), factorial(factorial(*i8));
-    assert(eq(risingfactorial(*i1,*i8), factorial(*i8));
-    assert(eq(risingfactorial(*x,*i2), mul(add(mul(x,i1),1),x));
-    
-### References
+##Trignometric Module
 
-1.  http://en.wikipedia.org/wiki/Jacobi_symbol
-1.  http://en.wikipedia.org/wiki/Legendre_symbol 
-1.  http://en.wikipedia.org/wiki/Fibonacci_number 
-1.  http://en.wikipedia.org/wiki/Lucas_number 
-1.  http://en.wikipedia.org/wiki/Binomial_coefficient 
-1.  https://gmplib.org/manual/Binomial-Coefficients-Algorithm.html#Binomial-Coefficients-Algorithm
-1.  https://gmplib.org/manual/Fibonacci-Numbers-Algorithm.html#Fibonacci-Numbers-Algorithm  
-1.  https://gmplib.org/manual/Lucas-Numbers-Algorithm.html#Lucas-Numbers-Algorithm 
-1.  https://gmplib.org/manual/Factorial-Algorithm.html#Factorial-Algorithm
-1.  http://en.wikipedia.org/wiki/Factorial 
-1.  https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/factorials.py 
-1.  https://github.com/certik/csympy/blob/master/src/ntheory.h 
-1.  http://en.wikipedia.org/wiki/Pochhammer_symbol  
-1.  http://www.luschny.de/math/factorial/FastFactorialFunctions.htm 
-1.  https://github.com/certik/csympy/blob/master/src/functions.h 
-1.  http://arxiv.org/pdf/0807.1347v2.pdf 
-1.  http://web.maths.unsw.edu.au/~davidharvey/code/bernmm/ 
+      class TF : public Function {
+    private:
+      RCP<const Basic> arg_; // The 'arg' in tf(arg)
+    public:
+      TF(const RCP<const Basic> &arg);
+      virtual std::size_t __hash__() const;
+      virtual bool __eq__(const Basic &o) const;
+      virtual int compare(const Basic &o) const;
+      virtual std::string __str__() const;
+      bool is_canonical(const RCP<const Basic> &arg);
+      virtual RCP<const Basic> diff(const RCP<const Symbol> &x) const;
+      virtual RCP<const Basic> subs(const map_basic_basic &subs_dict) const;
+      --------------------------------------------------------------------
+      RCP<const Basic> eval(); //eval will be a basic implementation
+                                       //for instance sin using lookup tables
+                                       //alternate libraries will be used for faster eval
+      RCP<const Basic> rewrite_as_other_tf(); // for eg: rewrite_as_sin() rewrite_as_tan();
+      
+    };
+
+##Exponential Module
+      
+      class exp : public Basic {
+      private:
+          RCP<const Basic> exp_; // base^exp
+      
+      public:
+          exp(const RCP<const Basic> &exp);
+          virtual std::size_t __hash__() const;
+          virtual bool __eq__(const Basic &o) const;
+          virtual int compare(const Basic &o) const;
+          virtual std::string __str__() const;
+          bool is_canonical(const RCP<const Basic> &exp);
+          inline RCP<const Basic> get_exp() const { return exp_; }
+          virtual RCP<const Basic> diff(const RCP<const Symbol> &x) const;
+          virtual RCP<const Basic> subs(const map_basic_basic &subs_dict) const;
+          virtual RCP<const Basic> rewrite_as_other_tf(); // for eg: rewrite_as_sin() rewrite_as_cos();
+          RCP<const Basic> eval(); //alternate libraries will be used for faster eval
+          
+      };
+
+
+##Hyperbolic Module
+      class HB : public Function {
+          private:
+            RCP<const Basic> arg_; // The 'arg' in tf(arg)
+          public:
+            HB(const RCP<const Basic> &arg);
+            virtual std::size_t __hash__() const;
+            virtual bool __eq__(const Basic &o) const;
+            virtual int compare(const Basic &o) const;
+            virtual std::string __str__() const;
+            bool is_canonical(const RCP<const Basic> &arg);
+            virtual RCP<const Basic> diff(const RCP<const Symbol> &x) const;
+            virtual RCP<const Basic> subs(const map_basic_basic &subs_dict) const;
+            RCP<const Basic> eval(); //alternate libraries will be used for faster eval
+            RCP<const Basic> rewrite_as_other_tf(); // for eg: rewrite_as_exp() rewrite_as_cosh();
+            RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
+       };
+
+##Numbers Module
+      class Factorial: public function {
+            private:
+                  RCP<const Basic> arg_; // The 'arg' in tf(arg)
+            public:
+                  Factorial(const RCP<const Basic> &arg);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  bool is_canonical(const RCP<const Basic> &arg);
+                  RCP<const Basic> eval(); //gmp itself provides a fast version of eval
+      };
+      
+      //to be decided after having a discussion with mentor
+      //since bernoulli is an infinite sum, we might just get away with 
+      //implementing the eval for integers
+      //so a function just like in ntheory.cpp would be sufficient rather than a class
+      class Bernoulli: public function {
+            private:
+                  RCP<const Basic> arg_; // The 'arg' in tf(arg)
+            public:
+                  Bernoulli(const RCP<const Basic> &arg);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  bool is_canonical(const RCP<const Basic> &arg);
+                  RCP<const Basic> eval(); // arb[3] itself provides a fast version of eval
+      };
+  
+##Special Functions
+### Zeta Function
+      class Zeta: public function {
+            private:
+                  RCP<const Basic> arg_; // The 'arg' in tf(arg)
+            public:
+                  Zeta(const RCP<const Basic> &arg);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  bool is_canonical(const RCP<const Basic> &arg);
+                  RCP<const Basic> eval(); //dependencies: bernoulli, factorial
+                  RCP <const Basic> rewrite_as_dirichlet_eta();
+      };
+      
+### Dirichlet_eta Function
+      class Dirichlet_eta: public function {
+            private:
+                  RCP<const Basic> arg_; 
+            public:
+                  Dirichlet_eta(const RCP<const Basic> &arg);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  bool is_canonical(const RCP<const Basic> &arg);
+                  RCP<const Basic> eval(); //dependencies: zeta
+                  RCP <const Basic> rewrite_as_zeta();
+      };
+      
+### LeviCivita 
+      class LeviCivita: public function {
+            private:
+                  umap_basic_int dict_;
+            public:
+                  LeviCivita(const umap_basic_int& dict);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  RCP<const Basic> eval(); //dependencies: factorial
+      };
+
+
+### KroneckerDelta
+      class KroneckerDelta: public function {
+            private:
+                  RCP<const Basic> arg_1_ , arg_2_; 
+            public:
+                  LeviCivita(RCP<const Basic> arg_1_ ,RCP<const Basic> arg_2_);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  RCP<const Basic> eval();
+                  bool  is_below_fermi();
+                  bool  is_above_fermi();
+                  bool  is_only_below_fermi();
+                  bool  is_only_above_fermi();
+                  RCP<const Basic> _get_preferred_index();
+      };
+
+
+### Gamma
+
+      class Gamma : public Function {
+          private:
+            RCP<const Basic> arg_; // The 'arg' in tf(arg)
+          public:
+            Gamma(const RCP<const Basic> &arg);
+            virtual std::size_t __hash__() const;
+            virtual bool __eq__(const Basic &o) const;
+            virtual int compare(const Basic &o) const;
+            virtual std::string __str__() const;
+            bool is_canonical(const RCP<const Basic> &arg);
+            RCP<const Basic> eval(); //dependency factorial
+            RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
+       };
+
+### Lower Gamma
+      
+      class LowerGamma : public Function {
+          private:
+            RCP<const Basic> arg_1_;
+            RCP<const Basic> arg_2_;
+          public:
+            LowerGamma(const RCP<const Basic> &arg1, const RCP<const Basic> &arg2);
+            virtual std::size_t __hash__() const;
+            virtual bool __eq__(const Basic &o) const;
+            virtual int compare(const Basic &o) const;
+            virtual std::string __str__() const;
+            bool is_canonical(const RCP<const Basic> &arg);
+            RCP<const Basic> eval();
+            RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
+       };
+      
+### Upper Gamma
+      
+      class UpperGamma : public Function {
+          private:
+            RCP<const Basic> arg_1_;
+            RCP<const Basic> arg_2_;
+          public:
+            UpperGamma(const RCP<const Basic> &arg1, const RCP<const Basic> &arg2);
+            virtual std::size_t __hash__() const;
+            virtual bool __eq__(const Basic &o) const;
+            virtual int compare(const Basic &o) const;
+            virtual std::string __str__() const;
+            bool is_canonical(const RCP<const Basic> &arg);
+            RCP<const Basic> eval();
+            RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
+       };
+ 
+# References
+      
+[1] http://stackoverflow.com/questions/3688649/create-sine-lookup-table-in-c
+
+[2] https://github.com/certik/sympy/blob/trig/sympy/functions/elementary/trigonometric.py
+
+[3] http://fredrikj.net/arb/bernoulli.html
+
+[4] http://en.wikipedia.org/wiki/Levi-Civita_symbol
+
+[5] http://en.wikipedia.org/wiki/Kronecker_delta
+
+[6] https://gmplib.org/manual/Number-Theoretic-Functions.html#Number-Theoretic-Functions
+
+[7] http://en.wikipedia.org/wiki/Riemann_zeta_function
+
+[8] http://en.wikipedia.org/wiki/Dirichlet_eta_function
