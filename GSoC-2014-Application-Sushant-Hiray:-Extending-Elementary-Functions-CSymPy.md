@@ -30,12 +30,27 @@ I've started working on CSympy quite recently and have helped fix a couple of sm
 ### Project Abstract
 
 Currently there are very few functions implemented in CSympy[15]. I aim to extend the module of the elementary functions further, on the similar lines of Sympy and GMP.
-Expected Modules to be developed: Mirroring the Combinatorial module of SymPy and the Number Theory module of gmp library.
-The numbers.py in combinatorial module of SymPy contain a lot of special numbers. I would look into completing a basic list first and then moving over to the other remaining numbers. More about this in the implementation details.
+
+I expect to implement a certain subset of special functions which are already implemented in SymPy.
+Since CSymPy is particularly new, almost all the special functions have certain dependencies. To give this a more modular approach, I aim to develop the following modules:
+* Trignometric
+* Exponential
+* Hyperbolic
+* Complex
+* Numbers
+* Special Functions
+
+These modules as such are quite big in nature and have been refined for a long time in SymPy. I've mentioned specific additions for each module which will be implemented as a part of the GSoC Project.
 
 ### Why this Project?
-I've always had a keen interest in Number Theory since my High School. I was selected for the National Rounds of Maths Olympiad for 3 straight years. After joining University, to pursue my interests further I took a course of Discrete Mathematics, which basically involved playing around in Number Theory. I took interest in Sympy with the Number Theory module and I guess the primary reason of being drawn to CSymPy has been this. CSymPy is a particularly young project with lots of possibilities to add code, experiment over the performance of the algorithms and reiterate.  
-Also having a fast algorithm implemented in C++ might prove to improve speed of calculating values for special numbers in large range. So, hopefully it would help improve the performance of SymPy.
+Currently there are various libraries available which have been specifically designed to perform High Speed Number Theory calculations . Most of them focus on numerical calculations rather than the symbolic calculations. This project is aimed towards building symbolic representation for some special functions which use various combinatorial number theory special numbers as a part of their representation.
+So this project involves adding symbolic capabilities to the existing fast evaluation of special functions.
+
+CSymPy has been primarily been designed to boost the performance of symbolic manipulation of long expressions for which SymPy in general takes more time to perform. This project will essentially act as a base platform from which adding new special functions will be quite easier. As by then most of the dependencies which occur would have been taken care of.
+
+Also this project has a lot of scope to be extended further way beyond the GSoC time slot. Thus, this project will help to add quite a few capabilities to the current existing API of CSymPy.
+
+The project details and the further implementation will give a more thorough idea of what will be implemented and what will not be implemented as a part of the project.
 
 # Project Details
 ## Trignometric Module
