@@ -2,8 +2,7 @@
 Implement all the functionalities related to linear transformation.
 
 ## Personal Information
-Name: 		Rrubaa Panchendrarajan   
-
+Name: 		Rrubaa Panchendrarajan      
 University: 	Universiy of Moratuwa
 
 Email: 		ruba.11@cse.mrt.ac.lk
