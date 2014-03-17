@@ -36,14 +36,12 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 
 ## Main Focus
 
-Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. Most of them focus on numerical calculations rather than the symbolic calculations. There are very fast numerical libraries like LAPACK [3] which is written in Fotran 90. Also there are C++ libraries like Armadillo [4] and LELA [5]. LELA also supports arbitrary precision calculations. Since these are well tested/used libraries, it will make a lot of sense to reuse these for numerical calculations rather than re-implementing the algorithms.
+Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. LELA also supports arbitrary precision calculations. Since these are well tested/used libraries, it will make a lot of sense to reuse these libraries rather than re-implementing the algorithms.
 
-The main concern at this point should be to concentrate on the CSymPy's Basic type. Since all the Integers, Rationals, Symbols and Functions in CSymPy are derived from Basic type, the work we do with Basic can easily be reused by these derived types. 
+Also we should have a fall-back implementation of our own if we run into a situation where a user or a developer doesn't install the external library. Having our own fall-back implementation would help us when developing. It also provides a very modest implementation of the algorithms if a user choose not to install the library. The main concern at this point should be to implement the algorithms for CSymPy's Basic type. Since all the Integers, Rationals, Symbols and Functions in CSymPy are derived from Basic type, the work we do with Basic can easily be reused by these derived types. 
 
-## Module Architecture
-## Algorithms
-## APIs
-## Deliverables
+## Python Wrappers
+## Fall-back implementation
 
 # References
 
@@ -51,9 +49,9 @@ The main concern at this point should be to concentrate on the CSymPy's Basic ty
 
 [2] http://thilinaatsympy.wordpress.com/
 
-[3] http://www.netlib.org/lapack/
+[3] http://www.flintlib.org/
 
-[4] http://arma.sourceforge.net/
+[4] http://linalg.org/linbox-html/index.html
 
 [5] http://www.singular.uni-kl.de/lela/
 
