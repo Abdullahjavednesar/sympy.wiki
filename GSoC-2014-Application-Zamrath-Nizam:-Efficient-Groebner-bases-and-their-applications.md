@@ -72,19 +72,38 @@ In contrast to Buchberger, the F4 has more powerful criterion to remove useless 
 F4():
     Input : F a finite subset of R[x], Sel a function there exist a Sel(u) for non trivial u
     Output: A finite subset of R[x]
-    G := F, F(+) := F and d := 0
+
+    G, F(+), d := F, F, 0
     P := {Pair(f,g) | f,g of G with f != g}
+
     while P is not zero set do:
         d   := d + 1
         P_d := Sel(P)
         P   := P\P_d
         L_d := Left(P_d) U Right(P_d)
-        F(+):= Reduction(L_d,G)
+        F(+):= reduction(L_d,G)
+
         for h in F(+) do:
            P := P U {Pair(h,g) | for g of G}
            G := G U {h}
 ```
 
+In F4, the reduction of a polynomial modulo a subset of ```R[x]``` should be extended to the reduction of a subset of ```R[x]``` modulo another subset of ```R[x]```. This can be done by calling ```reduction``` function which accepts ```L``` a finite subset of ```T x R[x]``` and ```G``` a finite subset of ```R[x]```. The ```red_groebner``` function already implemented in ```groebnertools.py``` should be extended as illustrated above on behalf of the ```reduction``` function in F4. In order to output (for ```F(+)```) the ```{f of F(hat) whereas HT(f) is not part of HT(F)}``` where ```F(hat)``` is reduction to raw echelon form of ```F```, the ```symbolic_preprocessing``` of ```L``` and ```G``` should be calculated. This is of course the ```F``` which is the important factor in this algorithm. The output of ```symbolic_preprocessing``` which is ```F``` will be a matrix. The ```symbolic_preprocessing``` function accepts L and G which are the same inputs provided to the ```reduction``` function and output being a finite subset of ```R[x]```. The pseudo code for this is given as follows.
+
+```
+symbolic_preprocessing():
+
+    F := {t*f | (t,f) of L}
+    Done := HT(F)
+
+    while T(F) is not Done do:
+        m an element of T(F)\Done
+        Done := Done U {m}
+        if m top reducible modulo G then
+            m := m' * HT(f) for some f of G and some m' of T
+            F := F U {m' * f}
+    return F
+```
 
 ## Groebner walk
 
