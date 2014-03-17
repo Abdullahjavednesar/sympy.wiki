@@ -30,7 +30,7 @@ Most of my work has been on the Geometry module, so I am well acquainted with th
 * Ray intersection problem [#2941](https://github.com/sympy/sympy/issues/2941)
 
 ##Why this project
-Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities to be present in a 3-D space.And note that currently there are no computational libraries in PURE Python which support 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational geometry system. 
+Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities  present in a 3-D space.And note that currently there are no computational geometry libraries in PURE Python which support 3-D objects which I plan on implementing.This would help sympy in the long run if there are plans for implementing things like optics to sympy.physics and also in plotting of simple 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational algebraic geometry system. 
 
 # Project Idea
 ##Abstract
