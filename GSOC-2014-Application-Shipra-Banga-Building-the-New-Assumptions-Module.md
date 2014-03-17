@@ -126,7 +126,7 @@ def newask(proposition, assumptions=True, context=global_assumptions,
         raise ValueError("Inconsistent assumptions")
 ```
 
-2. The Handler : 
+2.The Handler : 
 ```
  arg = _sympify(arg)
         predicates = arg.atoms(Predicate)
@@ -154,7 +154,7 @@ def newask(proposition, assumptions=True, context=global_assumptions,
         return
 ```
 
-3. The Fact Registry :
+3.The Fact Registry :
 ```
 (Add, Implies(AllArgs(Q.positive), Q.positive)),
     (Mul, Implies(AllArgs(Q.positive), Q.positive)),
@@ -179,6 +179,14 @@ def newask(proposition, assumptions=True, context=global_assumptions,
 * The handler handles the queries in the form of predicate and args.
 
 * The fact registry is used to get all relevant facts
+
+**Issues with This Implementation :**
+- Organisation
+- Scalability
+- Limited to a certain number of facts right now.
+
+I will hope to solve all these issues in my project.
+
 ### First Part : Improving the Scalability of The Module And Organisational Aspects
 
 * Organisation in Form Of Modules :
