@@ -121,8 +121,7 @@ This in code will be implemented as
 For instance, my query is 
 
 ```>>> newask(Q.positive(x*y),Q.positive(x) & Q.positive(y)  
-True
-```
+True`
 
 This query should call on the facts related with Mul and Q.positive . This would highly reduce the time taken to evaluate a query and increase scalability.
  
