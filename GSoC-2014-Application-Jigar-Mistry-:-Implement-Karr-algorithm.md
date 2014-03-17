@@ -46,7 +46,7 @@ There are several other functions available, like `DefineHNumber, DefineBinomial
 `DefinePower to define harmonic numbers, binomials or powers`. Additionally, various
 functions are provided to introduce new objects.<br>
 Karr’s algorithm is applied to the summation problem by calling the function
-KReduce.
+KReduce.<br>
 <br>![third example](http://i.imgur.com/5oO4gd0.jpg?1)
 
 ####Indefinite summation and first order linear difference equations:
