@@ -1,27 +1,27 @@
 **This proposal is still in progress.**
 ## Personal Details
-**Name**: <a href="http://sahilshekhawat.wordpress.com/">Sahil Shekhawat</a><br>
-**University**: <a href="iiitd.ac.in">Indraprastha Institute of Information Technology</a><br>
-**Email**: sahilshekhawat01@gmail.com<br>
-**Github**: <a href="https://github.com/sahilshekhawat">sahilshekhawat</a><br>
-**Profile**:<a href="https://home.iiitd.edu.in/~sahil13083">My University webpage</a>
+<p>**Name**: <a href="http://sahilshekhawat.wordpress.com/">Sahil Shekhawat</a></p>
+<p>**University**: <a href="iiitd.ac.in">Indraprastha Institute of Information Technology</a></p>
+<p>**Email**: sahilshekhawat01@gmail.com</p>
+<p>**Github**: <a href="https://github.com/sahilshekhawat">sahilshekhawat</a></p>
+<p>**Profile**:<a href="https://home.iiitd.edu.in/~sahil13083">My University webpage</a></p>
 ## Background
-I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop it to design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Their 3D plotting is  not very nice, atleast not in the basic verison.
+Hi everyone!,I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop and design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Their 3D plotting is not very nice, at-least not in the free version. You can  use their interactivity **"CDF" plugin** for browsers only in the pro version.
 ## Coding
-I have done coding mainly in Python and C. I have been using Python from the past 1 year and I like Python because being a Python Programmer, I can complete a task in 2 months which takes a year in C++ or Java and its Dynamic typed nature is fantastic.
-I started Web Development soon after starting Python using frameworks like Django hosted on Google App Engine in our Software Development club.Also, I started using GIT after being involved in SymPy community and now I can use it quite well and thus, I am very familiar with the SymPyGamma's codebase and coding styles.
-I started using Emacs about 6 months back and now I belong to the Churches of Emacs. It took a lot of time to understand the core and practice the keys but its pretty awesome.
-I will mainly use JavaScript and I have much experience in it as i am involved in web development from past 1 year.
+<p>I have done coding mainly in Python and C. I have been using Python from the past 1 year and I like Python because being a Python Programmer, I can complete a task in 2 months which takes a year in C++ or Java and its Dynamic typed nature is fantastic.</p>
+<p>I started Web Development soon after starting Python using frameworks like Django hosted on Google App Engine in our Software Development club.Also, I started using GIT after being involved in SymPy community and now I can use it quite well and during that period I became familiar with the SymPyGamma's codebase and coding styles.</p>
+<p>I belong to the Churches of Emacs.I started using Emacs about 6 months back firstly,It took a lot of time to understand the core and practice the keys but now it feels pretty awesome.I barely need to exit it.</P>
+<p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
 ## My contributions to SymPy community
 ###Currently working on:
 * https://github.com/sympy/sympy_gamma/pull/32: <br>
-Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results to users and provide suggestions to users.
+Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
 * https://github.com/sympy/sympy/pull/7251: <br>  **PATCH REQUIREMENT**<br>
 Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
 
 ###Merged Pull Request:
 * https://github.com/sympy/sympy_gamma/pull/33: <br>
-fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.
+fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
 
 ## Project Synopsis
 I feel that SymPyGamma is very nice but still it needs to be improved and for that I plan:<br>
