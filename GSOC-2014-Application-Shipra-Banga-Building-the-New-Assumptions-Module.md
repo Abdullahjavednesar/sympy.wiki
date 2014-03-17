@@ -120,7 +120,8 @@ This in code will be implemented as
  The current new-assump system is based on building a fact registry that is called on extensively when querying. A major method to let down the time in solving queries would be to implement this fact registry in an organised fashion.
 For instance, my query is 
 
-```>>> newask(Q.positive(x*y),Q.positive(x) & Q.positive(y)`
+```>>> newask(Q.positive(x*y),Q.positive(x) & Q.positive(y)  
+
 True```
 
 This query should call on the facts related with Mul and Q.positive . This would highly reduce the time taken to evaluate a query and increase scalability.
