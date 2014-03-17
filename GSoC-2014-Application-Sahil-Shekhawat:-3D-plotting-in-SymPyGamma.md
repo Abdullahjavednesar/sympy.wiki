@@ -54,15 +54,16 @@ This way we will have two methods for 3D plotting and user can set its preferenc
 
 ###3. Add widgets to 3D plots by using <a href="http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage">dat.gui</a> [3] to manipulate the parameters.
 
-dat.gui is GUI widget which I will integarte into Three.js to change the parameters of the 3D plots plotted.The user can:<br>
+dat.gui is GUI widget which I will integarte into Three.js to change the parameters of the 3D plots plotted.Thus, after implementing this a user can do the follow.
+
 1. Pan the plot and load another region<br> 
-For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
+For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.
 2. Change the particular equation to plot another 3D plot.<br>
-This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a> <br>
+This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a>
 3. Zooming the plot<br>
-Just mouse controls can also be used like <code>wheel</code> for zooming.<br>
+Just mouse controls can also be used like <code>wheel</code> for zooming.
 4. Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui.<br>
-This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.<br>
+This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.
 5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
