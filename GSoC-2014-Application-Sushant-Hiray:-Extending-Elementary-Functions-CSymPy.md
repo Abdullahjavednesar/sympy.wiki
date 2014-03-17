@@ -2,11 +2,11 @@
 
 Name: Sushant Hiray
 
-University: Indian Institute of Technology, Bombay
+University: [Indian Institute of Technology, Bombay](http://www.iitb.ac.in)
 
-Email: hiraysushant@gmail.com 
+Email: hiraysushant@gmail.com
 
-Github/IRC: sushant-hiray
+Github/IRC: [sushant-hiray](https://github.com/sushant-hiray)
 
 ## Bio
 
