@@ -28,18 +28,18 @@ To be updated.
 
 # Project: Linear Algebra Module for CSymPy
 
-## Introduction
+### Introduction
 
 Linear Algebra is a branch of mathematics dealing with vector spaces and linear mappings[1]. A vector space is a collection of vectors and vectors are defined using elements from a Field. These elements are known as scalars. A linear mapping *T* is a function from a vector space *V* to a vector space *W* so that the for any vectors **v1**, **v2**, **v** belong to *V* and scalar *a* we have *T*(**v1** + **v2**) = *T*(**v1**) + *T*(**v2**) and *T*(*a* **v**) = *a* *T*(**v**). If the dimension of the vector space *V* is *n* and the dimension of vector space *W* is *m* this relation can be represented by the equation **T = Av** where **A** is a *m x n* Matrix. In addition to this there are numerous concepts related to vectors and vector spaces like inner product spaces, span and basis and many more. 
 
 Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps the most interesting application of linear algebra is to solve a system of linear equations. A system of linear equations can be represented in Matrix notation as **Ax = b** where **A** is the coefficient Matrix , **x** and **b** are column matrices representing the variables and the constant terms respectively. Determinants, Cramer's rule and Gaussian elimination can be used to solve a system of linear equations and several other techniques are available depending on the domain of the solutions.
 
-## Philosophy
+### Philosophy
 
 Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. Both Linbox and LELA supports arbitrary precision calculations and symbolic manipulations with Matrices. Reusing these libraries will make a lot of sense
 rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed linear algebra module in CSymPy.
 
-## CSymPy Wrappers for LELA/ LinBox
+# CSymPy Wrappers for LELA/ LinBox
 ### Current structure of LELA/ Linbox
 ### API
 
