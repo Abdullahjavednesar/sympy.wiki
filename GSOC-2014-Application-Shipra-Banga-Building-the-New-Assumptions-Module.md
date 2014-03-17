@@ -147,7 +147,8 @@ For this OddArgs needs to be implemented which basically tells us that the no. o
 
 * Again, if time permits , another fact which is to be implemented are the relational facts.
 
-`newask(Q.greater_than(x,2),Q.positive(x))`
+`>>> newask(Q.greater_than(x,2),Q.positive(x))`
+
 `True`
 
 ### Third Part : Making The Final Switch
