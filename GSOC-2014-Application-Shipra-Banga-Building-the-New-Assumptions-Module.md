@@ -105,6 +105,60 @@ For instance, Multiplication of two positive numbers will always give a positive
 This in code will be implemented as 
 `(Mul, Implies(AllArgs(Q.positive), Q.positive))`
 
+The current implementation basically includes two major parts :
+ 
+1 . The newask System : Getting all relevant facts from the fact registry 
+```
+def newask(proposition, assumptions=True, context=global_assumptions,
+    use_known_facts=True, iterations=oo):
+    relevant_facts = get_all_relevant_facts(proposition, assumptions, context,
+        use_known_facts=use_known_facts, iterations=iterations)
+
+    can_be_true = satisfiable(And(proposition, assumptions,
+        relevant_facts, *context))
+    can_be_false = satisfiable(And(~proposition, assumptions,
+        relevant_facts, *context))
+
+    if can_be_true and can_be_false:
+        return None
+
+    if can_be_true and not can_be_false:
+        return True
+
+    if not can_be_true and can_be_false:
+        return False
+
+    if not can_be_true and not can_be_false:
+        raise ValueError("Inconsistent assumptions")
+```
+2. The Handler : 
+```
+ arg = _sympify(arg)
+        predicates = arg.atoms(Predicate)
+        applied_predicates = arg.atoms(AppliedPredicate)
+        if predicates and applied_predicates:
+            raise ValueError("arg must be either completely free or singly applied")
+        if not applied_predicates:
+            obj = BooleanFunction.__new__(cls, arg)
+            obj.pred = arg
+            obj.expr = None
+            return obj
+        predicate_args = set([pred.args[0] for pred in applied_predicates])
+        if len(predicate_args) > 1:
+            raise ValueError("The AppliedPredicates in arg must be applied to a single expression.")
+        obj = BooleanFunction.__new__(cls, arg)
+        obj.expr = predicate_args.pop()
+        obj.pred = arg.xreplace(Transform(lambda e: e.func, lambda e:
+            isinstance(e, AppliedPredicate)))
+        applied = obj.apply()
+        if applied is None:
+            return obj
+        return applied
+
+    def apply(self):
+        return
+```
+
 ### First Part : Improving the Scalability of The Module And Organisational Aspects
 
 * Organisation in Form Of Modules :
@@ -114,6 +168,7 @@ This in code will be implemented as
  * Some like matrices are not dependent on the core module
 
  So this major difference can form the basis for organisation .  The plan would be to group all the modules that call on core together and keep the independent modules seperate.
+
 
 * Calling The Fact Registry  :
 
