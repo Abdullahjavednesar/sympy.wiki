@@ -101,7 +101,7 @@ X is an integer >> X is real
 
 The current implementation basically includes three major parts :
  
-1 . The newask System : Getting all relevant facts from the fact registry 
+1.The newask System : Getting all relevant facts from the fact registry 
 ```
 def newask(proposition, assumptions=True, context=global_assumptions,
     use_known_facts=True, iterations=oo):
@@ -125,6 +125,7 @@ def newask(proposition, assumptions=True, context=global_assumptions,
     if not can_be_true and not can_be_false:
         raise ValueError("Inconsistent assumptions")
 ```
+
 2. The Handler : 
 ```
  arg = _sympify(arg)
@@ -173,9 +174,11 @@ def newask(proposition, assumptions=True, context=global_assumptions,
     (Add, Implies(AllArgs(Q.real), Q.real))
 ```
 
-*So the newask system obtains the query and calls for getting the relevant facts and evaluate the query.
-*The handler handles the queries in the form of predicate and args
-*The fact registry is used to get all relevant facts
+* So the newask system obtains the query and calls for getting the relevant facts and evaluate the query.
+
+* The handler handles the queries in the form of predicate and args.
+
+* The fact registry is used to get all relevant facts
 ### First Part : Improving the Scalability of The Module And Organisational Aspects
 
 * Organisation in Form Of Modules :
