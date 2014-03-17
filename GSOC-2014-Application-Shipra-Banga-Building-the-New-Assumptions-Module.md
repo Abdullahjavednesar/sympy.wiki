@@ -92,20 +92,14 @@ After this , comes the interesting part of organising the module and structuring
 The main aim of this project is to build the new-assump module , replace the old assumptions module with this without affecting the functionality of the system. 
 
 The complete replacements of the existent assumptions module in three months time, I realise , is a mammoth task . But I will aim towards this and would continue work on this even after the GSOC period comes to an end.
+Firstly , I would like to explain how the current new-assump system works and then progress to implementing essential changes in it.
 
 The new-assump ( work in progress at #2508) module currently uses a system of predicate and args to evaluate the predicate on the arguments and return True or False . This makes computation easier and also makes extending it possible.
 
 Generally how this works is from the entire set of facts that are known , by forward chaining on facts we obtain more facts. For instance,
-
 X is an integer >> X is real
 
-The fact system works on the principle of known facts that will always stand true . 
-For instance, Multiplication of two positive numbers will always give a positive number.
-
-This in code will be implemented as 
-`(Mul, Implies(AllArgs(Q.positive), Q.positive))`
-
-The current implementation basically includes two major parts :
+The current implementation basically includes three major parts :
  
 1 . The newask System : Getting all relevant facts from the fact registry 
 ```
@@ -159,6 +153,29 @@ def newask(proposition, assumptions=True, context=global_assumptions,
         return
 ```
 
+3. The Fact Registry :
+```
+(Add, Implies(AllArgs(Q.positive), Q.positive)),
+    (Mul, Implies(AllArgs(Q.positive), Q.positive)),
+    (Mul, Implies(AllArgs(Q.commutative), Q.commutative)),
+    (Mul, Implies(AllArgs(Q.real), Q.commutative)),
+    # This one can still be made easier to read. I think we need basic pattern
+    # matching, so that we can just write Equivalent(Q.zero(x**y), Q.zero(x) & Q.positive(y))
+    (Pow, CustomLambda(lambda power: Equivalent(Q.zero(power), Q.zero(power.base) & Q.positive(power.exp)))),
+    (Integer, CheckIsPrime(Q.prime)),
+    # Implicitly assumes Mul has more than one arg
+    # Would be AllArgs(Q.prime | Q.composite) except 1 is composite
+    (Mul, Implies(AllArgs(Q.prime), ~Q.prime)),
+    # More advanced prime assumptions will require inequalities, as 1 provides
+    # a corner case.
+    (Mul, Implies(AllArgs(Q.imaginary | Q.real), Implies(ExactlyOneArg(Q.imaginary), Q.imaginary))),
+    (Mul, Implies(AllArgs(Q.real), Q.real)),
+    (Add, Implies(AllArgs(Q.real), Q.real))
+```
+
+*So the newask system obtains the query and calls for getting the relevant facts and evaluate the query.
+*The handler handles the queries in the form of predicate and args
+*The fact registry is used to get all relevant facts
 ### First Part : Improving the Scalability of The Module And Organisational Aspects
 
 * Organisation in Form Of Modules :
