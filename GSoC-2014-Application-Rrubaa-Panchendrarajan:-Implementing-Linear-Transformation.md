@@ -14,25 +14,26 @@ GitHub username: RubaP
 
 I am a Computer Science and Engineering undergraduate from University of Moratuwa. Now I am in the end of my 2nd year.
 
-## # As a programmer
+## As a programmer
 I have more than 2 years of experience in programming especially in Java. I have a basic knowledge in Python. Only place where I used python was for the module called Object Oriented programming in my University. As I am a beginner in python programming I was just using the python window for editing. But I have enough interest to learn about the python IDEs before starting my project.
 
 As I am a student from department of Computer Science and Engineering, I have good enough knowledge to learn new languages and technologies and solve problems. Feature that I admired in python is declaring variables without specifying its types. It will be easy for a programmer to implement the code quickly. But there are some other problems such as understanding the code. The person who is not implemented the code and go through it will feel hard to understand.
 
 Best feature that I like in sympy is the symbolic expression. Finding the final value of an expression will not always be a need. Sometimes we may need only the way of solving. Symbolic expression will be a solution for that. For example:
->> from sympy import MatMul, MatrixSymbol
->> A = MatrixSymbol('A', 5, 4)
->> B = MatrixSymbol('B', 4, 3)
->> C = MatrixSymbol('C', 3, 6)
->> MatMul(A, B, C)
+`from sympy import MatMul, MatrixSymbol`
+`A = MatrixSymbol('A', 5, 4)`
+`B = MatrixSymbol('B', 4, 3)`
+`C = MatrixSymbol('C', 3, 6)`
+`MatMul(A, B, C)`
 A*B*C
 
 Note: But I am suggesting improving this feature further more as it is not giving complete information
 
 I have used Gig as a version control system in so many projects for modules in my University. We were taught Git while we were entering to our department.
 
-# My Project
+## My Project
 I am planning to implement all the functionalities of Linear Algebra. I am very much interested in mathematics and problem solving. Also I have enough knowledge in python. Mathematics and python, these two reasons were induced me to select sympy. I followed a module called Linear Algebra in semester four in my University. In that module I covered the sections such as vector space, linear transformations, inner product and so many other concepts. So once I saw the topic “Linear Algebra” I would like to go through the already available features.
+
 While going through the implementation I got to know that only “rotation of a matrix” is implemented. So I planned to work in this area which is very much interesting to work.
 
 
