@@ -18,9 +18,9 @@ I am a 3rd year undergraduate in Computer Science and Engineering Department, Un
 
 I have been programming for about six years now. I started programming with C and then learned C++ and after playing around with a few languages, ended with Python. At present, most of my coding is being carried out with C++ and python. Very recently, I have found Cython really interesting.
 
-Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again. I hardly ever use Windows and I run Windows on a virtual machine If I have to.  
+Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again. I hardly ever use Windows and run it on a virtual machine If I have to.  
 
-I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2].
+I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2]. I enjoy solving problems using c++ and Python. I also have a little bit of interest in Data mining and have competed in a few competitions in Kaggle.
 
 ### Patch Requirement
 
@@ -34,13 +34,12 @@ Linear Algebra is a branch of mathematics dealing with vector spaces and linear 
 
 Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps the most interesting application of linear algebra is to solve a system of linear equations. A system of linear equations can be represented in Matrix notation as **Ax = b** where **A** is the coefficient Matrix , **x** and **b** are column matrices representing the variables and the constant terms respectively. Determinants, Cramer's rule and Gaussian elimination can be used to solve a system of linear equations and several other techniques are available depending on the domain of the solutions.
 
-## Main Focus
+## Philosophy
 
-Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. LELA also supports arbitrary precision calculations. Since these are well tested/used libraries, it will make a lot of sense to reuse these libraries rather than re-implementing the algorithms.
+Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. Both Linbox and LELA supports arbitrary precision calculations and symbolic manipulations with Matrices. Reusing these libraries will make a lot of sense
+rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations can beat them in performance (at least not in near future). By using these, we can very quickly have a well tested and high speed linear algebra module in CSymPy which will enable it to be used within SymPy.
 
-Also we should have a fall-back implementation of our own if we run into a situation where a user or a developer doesn't install the external library. Having our own fall-back implementation would help us when developing. It also provides a very modest implementation of the algorithms if a user choose not to install the library. The main concern at this point should be to implement the algorithms for CSymPy's Basic type. Since all the Integers, Rationals, Symbols and Functions in CSymPy are derived from Basic type, the work we do with Basic can easily be reused by these derived types. 
-
-## Python Wrappers
+## CSymPy Wrappers for LELA/ LinBox
 ## Fall-back implementation
 
 # References
