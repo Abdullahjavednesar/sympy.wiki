@@ -69,13 +69,18 @@ This can be done by using <code>THREE.Vector</code> and <code>document.removeEve
 
 
 ##Implementation of the Idea
+Project will be in the following parts.
+1. Three.js Frontend.
+  a. Main Three.js script ( to read Json)
+  b. Mouse Movements
+  c. Keyboard Shorcuts
+  d. Integrating Dat.gui 
+2. Backend to link with SymPy ( Script to write Json for every part ,e.g. lighting, camera, points. etc.)
 SymPy is very good in plotting and thus we don't need to configure Three.js to plot from scratch. SymPy 
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
 the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
 
-Project will be in two parts.<br>
-1. Backend which will interact with Sympy.<br>
-2. Frontend based on Three.js/matplotlib to render.<br>
+
 
 ##Demos
 see: gsoc-demo-improving-sympygamma.appspot.com
