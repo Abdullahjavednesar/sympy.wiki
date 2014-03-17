@@ -64,8 +64,9 @@ This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issu
 Just mouse controls can also be used like <code>wheel</code> for zooming.
 4. Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui.<br>
 This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.
-5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
+5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
+
 
 ##Implementation of the Idea
 SymPy is very good in plotting and thus we don't need to configure Three.js to plot from scratch. SymPy 
@@ -77,9 +78,12 @@ Project will be in two parts.<br>
 2. Frontend based on Three.js/matplotlib to render.<br>
 
 ##Demos
-I am creating a Demo to demonstrate the implementation details and also to show that i understand the idea completely and have the prerequisite for it.<br>
-see: http://gsoc-demo-improving-sympygamma.appspot.com
-**This is not yet finished.**
+see: gsoc-demo-improving-sympygamma.appspot.com
+I have created a Demo ( A plot of <code> cos(x)*cos(y)-cos(x-2*y)</code>) to show the implementation details. I think after doing this i can say that i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface but still it gives a nice idea.<br>
+It does not support mouse movements or keyboard's shortcut as of now, it is simply plotting a 3D plot using dat.gui and Three.js ,and I have also used Detector.js provided by "mrdoob/Three.js".<br>
+The plotting.js can be configured further to increase or decrease the number of segments in the graph which is another feature for the users.
+
+
 
 ##Timeline
 I am wiling to work as much time as an objective require with atleast 40hours/week.Also, i will be sending a pull request after each objective is achieved which is normally within every 1-2 week.
@@ -88,6 +92,9 @@ I am wiling to work as much time as an objective require with atleast 40hours/we
   * Work on a Script ( basically a Django view ) which will mimic an app which is deployed using logging. It will use matplotlib from the working system so that testing and finding errors for matplotlib can also be done on development server.[2]
   * write out the structure of the basic classes and functions to carry out the operations.
   * Keep on Experimenting with  MAtplotlib on App Engine and Three.js.
+
+### Week 1
+  * 
 
 ## Problems which will occur while implementing and how i will tackle them
 * Matplotlib on Google App Engine is experimental only and is not supported on development server which makes its development very slow because we cannot figure out the errors and uploading it everytime is just not feasible. For that i will write a script during community bonding period as a workaround to make it possible to detect error and test locally.
