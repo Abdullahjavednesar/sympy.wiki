@@ -38,9 +38,11 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 
 Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. So the only remaining choice is Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
 
-On the other hand, libraries for symbolic Linear algebraic algorithms are not that common. To my knowledge Maxima and GiNac are the only libraries which support this. Maxima is written in Lisp and GiNac is GPL licensed. So, CSymPy will have to provide symbolic linear algebraic algorithms itself. This project mainly hopes to address the issue of creating a symbolic linear algebra library for CSymPy. This will be mo
+On the other hand, libraries for symbolic Linear algebraic algorithms are not that common. To my knowledge Maxima and GiNac are the only libraries which support this. Maxima is written in Lisp and GiNac is GPL licensed. So, CSymPy will have to provide symbolic linear algebraic algorithms itself. This project mainly hopes to address the issue of creating a symbolic linear algebra library for CSymPy. This will be very useful in PyDy and many other areas.
 
 # Deliverables
+
+Most of the algorithms found in SymPy can be re-implemented in C++ so that they perform faster. Here is a list of the things I wish to do during the summer.
 
 * Matrices (General)
    * Basic operations: Addition of two matrices, Scalar multiplication and transpose
@@ -48,16 +50,22 @@ On the other hand, libraries for symbolic Linear algebraic algorithms are not th
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
-   * Dense / Sparse Implementation
-* Square matrices,
+   * Iterators: Row and column
+* Square matrices
    * Trace, Determinant and Inverse
-   * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices, 
+   * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
    * characteristic polynomial
    * Eigen values
+* Matrix decomposition
 * Solutions of the system **Ax = b**
-* Matrix decomposition: LU, Cholesky decomposition
+* Miscellaneous
 
-# Discussion
+# Plan
+
+I plan to implement the module in separate phases as listed below.
+
+### Phase #1
+This phase lays the foundation for all the other phases which follow. I wish to implement the structure of matrix class and the most basic operations which are in the heart of the module.   
 
 ### Architecture
 ### API
