@@ -3,14 +3,14 @@ This application is basically a draft. It is meant to convey what my basic propo
 I am Shipra Banga and I am pursuing Computer Science Engineering in International Institute Of Information Technology Hyderabad. I am currently in my Sophomore year.
 
 Email : bangashipra@gmail.com
-
+,
 IRC nick : shippy
 
 Github : shiprabanga
 
 # Programming Experience
 I am about to finish my second year in IIIT-Hyderabad . Coding and development on versatile platforms constitutes the major half of my programming experience . Something I looked into beyond this was Image Processing and Language Processing.  
-I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with and found interesting are matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
+I have quite a lot of experience  with python and its multi-faceted libraries. A few I worked with and found interesting are kivy,matplotlib,sympy,numpy,nltk,etc . I have previous experience with SVN and am in the process of getting acquainted with all the features git has to offer.
 
 # My Project Idea
 
@@ -32,16 +32,8 @@ Sympy alread has an assumptions module in existence , however this module needs 
  
 
 Hence there is a need to wipe out the old assumptions system and bring in the new one.
-Work is already in process on the new assumptions module that aims to make the entire computation easy,clean and easier to understand. This new-assump module can be extended to include a vast arena of facts enhancing the functionality of this module. Also, there is a need to organise the work in a way to minimise coupling and overheads.
-The first step would obviously be to match the functionality to the old assumptions module that existed.
-Listing a few :
-- Calculus
-- Matrices
-- Number Theory
-- Order
-- Sets
-
-After this , comes the interesting part of organising the module and structuring it. In the past , there have been various attempts on this wiping out of the existing old assumptions system . I plan to use my free time in the summer in finally completing this major work.
+Work is already in process on the new assump module that aims to make the entire computation easy,clean and easier to understand. This new-assump module can be extended to include a vast arena of facts enhancing the functionality of this module. Also, there is a need to organise the work in a way to minimise coupling and overheads.
+In the past , there have been various attempts on wiping out the existing old assumptions system . I plan to use my free time in the summer in finally completing this major work. 
 
 # Contribution
 
@@ -258,5 +250,4 @@ I believe , step by step , if an issue is addressed any huge challenging task ca
 
 # Disclaimers
 
-I will devote my full time and energy throughout the timeline in order to accomplish what I propose here. I plan on being an active contributor even after GSOC ends and contributing to the organisation in whichever way I can. 
-I will continue my work on my project even after GSOC ends in order to complete what I proposed here if I am not able to finish the task . 
+I will devote my full time and energy in order to accomplish what I propose here.I will continue my work on my project even after GSOC ends in order to complete what I proposed here if I am not able to finish the task . 
