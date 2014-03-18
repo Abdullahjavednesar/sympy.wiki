@@ -567,7 +567,9 @@ as output from the SymPy Unicode pretty printer.
 
 Other things to do in commit messages:
 
-- If the bug fixes an issue, reference that issue in the message. Also
+- If the bug fixes an issue, reference that issue in the message (with a string like
+  ``closes #123``, see `this <https://help.github.com/articles/closing-issues-via-commit-messages>`_
+  for exact syntax reference). Also
   reference any pull requests or mailing list messages with links. This will
   make it easier to find related discussions about the commit in the
   future. You do not need to add a reference to the pull request that contains
