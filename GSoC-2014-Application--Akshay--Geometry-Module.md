@@ -195,23 +195,26 @@ Objectives-
 Objectives-
 * Implement the Point class(Includes the functionality for 2-D and 3-D Points)
 * Write unit tests.
+* Submit my first PR
 
 ###Week 2-4
 Objectives-
 * Line class(Includes the functionality for all lines, segments, rays in 2-D and 3-D with a common Linear entity class)
 * Write unit tests
+* Submit a PR
 
 ###Week 5
 Objectives-
 * Make sure that the code for the classes like Polygon , Curve, Geometric entities doesn't break because of the implementation of the above classes.
 * Adding tests
-* Submit my first PR
+* Submit a PR
  
 ###Week 6-7 
 Objectives-
 * Implementation of the Plane class.
 * Make sure that it integrates properly with the existing Geometry module.
 * Write unit tests. 
+* Submit a PR
 
 ###Week 8-9
  Hyperbola and Rectangular Hyperbola Class
@@ -219,16 +222,19 @@ Objectives-
 * Implementing the Hyperbola class
 * Implementing the Rectangular Hyperbola class
 * Write unit tests
+* Submit a PR
 
 ###Week 10
 Objectives-
 * Implementing the Parabola class
 * Write unit tests
+* Submit a PR
    
 ### Week 11
 Objectives-
 * Implementing the GeometryResult class and integrating it with the code.
 * Adding tests
+* Submit a PR
 
 ###Week 12 
 Objectives-
@@ -246,3 +252,9 @@ I would love to work not only on the geometry module but for sympy as a whole.Th
 * Adding a class for finding area between any two curves.This is the implementation by [Wolfram alpha](http://www.wolframalpha.com/input/?i=area+between+the+curves+y%3D1-x%5E2+and+y%3Dx&lk=3)
 
 ####I will begin  implementing these if my project gets over before the specified timeline
+
+##References
+* The elements of coordinate geometry, by S. L. Loney
+* Analytical Geometry of Three Dimensions by William H Mccrea
+* Geometry: A Comprehensive Course by Dan Pedoe
+* Technical Calculus with Analytic Geometry by Judith L Gersting
