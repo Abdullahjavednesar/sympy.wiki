@@ -36,12 +36,27 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 
 ### Philosophy
 
-Currently there are various libraries available which have been specifically designed to perform Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. Both Linbox and LELA supports arbitrary precision calculations and symbolic manipulations with Matrices. Reusing these libraries will make a lot of sense
-rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed linear algebra module in CSymPy.
+Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. So the only remaining choice is Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
 
-# CSymPy Wrappers for LELA/ LinBox
-### Current structure of LELA/ Linbox
+On the other hand, libraries for symbolic Linear algebraic algorithms are not that common. To my knowledge Maxima and GiNac are the only libraries which support this. Maxima is written in Lisp and GiNac is GPL licensed. So, CSymPy will have to provide symbolic linear algebraic algorithms itself. This project mainly hopes to address the issue of creating a symbolic linear algebra library for CSymPy. This will be mo
+
+# Deliverables
+
+* Matrices
+   * Basic operations: Addition of two matrices,
+   *  Multiplication of matrices.
+    * Multiplication by a scalar (a symbolic expression in this case)
+    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
+    * Element wise operations: 
+    * Dense / Sparse Implementation
+    * Inverse, Determinant
+
+# Discussion
+### Architecture
 ### API
+### Advantages
+
+# Plan
 
 # Tentative Schedule
 
@@ -57,4 +72,6 @@ rather than re-implementing them ourselves for several reasons. One serious adva
 
 [5] http://www.singular.uni-kl.de/lela/
 
-[6] http://linalg.org/linbox-html/index.html
+[6] https://forge.imag.fr/projects/givaro
+
+[7] http://linalg.org/projects/fflas-ffpack
