@@ -43,13 +43,16 @@ On the other hand, libraries for symbolic Linear algebraic algorithms are not th
 # Deliverables
 
 * Matrices
-   * Basic operations: Addition of two matrices,
-   *  Multiplication of matrices.
-    * Multiplication by a scalar (a symbolic expression in this case)
-    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
-    * Element wise operations: 
-    * Dense / Sparse Implementation
-    * Inverse, Determinant
+    In general,
+   * Basic operations: Addition of two matrices, Scalar multiplication and transpose
+   * Multiplication of matrices.
+   * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
+   * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
+   * Rank of a matrix
+   * Dense / Sparse Implementation
+    For square matrices,
+   * Determinant, Inverse
+   *
 
 # Discussion
 ### Architecture
