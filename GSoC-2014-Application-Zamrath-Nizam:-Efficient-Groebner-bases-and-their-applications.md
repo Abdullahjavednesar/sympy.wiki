@@ -26,23 +26,9 @@ SymPy is a platform where users can easily perform symbolic mathematical operati
 
 Groebner basis is one of the most important tool in Linear algebra which is being used in closed form symbolic integration and summation, homogenization/finding projective closure, testing for ideal membership, finding the initial ideal(which gives us lots of information), multivariate polynomial LCM and GCD computation, rational expression manipulation, solving system of equations, etc. Intriguingly this basis solves problems that are far away from algebra as construction of graph colorings, the solution of Sudoku games can be reduced to Groebner bases computation. Reverse Engineering of Software, intelligent control of oil platform, finding genetic relationships between species, solving the inverse robotic kinematics are some example of natural and technical science application [1].
 
-A large variety of problems arising with arbitrary set of polynomials can be solved easily by using equivalent Groebner basis which would otherwise be die-hard. Groebner bases computation is implemented in two algorithms so far namely Buchberger and F5B. But these algorithms take considerable amount of resources when the dimensionality of the context (matrices) gets charged up. 
+A large variety of problems arising with arbitrary set of polynomials can be solved easily by using equivalent Groebner basis which would otherwise be die-hard. Groebner bases computation is implemented in two algorithms so far namely ```buchberger``` and ```F5B```. But these algorithms take considerable amount of resources when the dimensionality of the context (matrices) gets charged up. If, Arbitrary set of polynomial := ```B```, Equivalent Groebner basis := ```G```, Algorithm := ```buchberger```, Total degree of polynomials in ```B``` and number of variables:= ```d```, ```n``` then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as ```2(1/2*d^2 + d)^(2^(n-1))``` which provides an insight on the memory requirement and run-time of the above algorithms. 
 
-Example:
-If,
-    Arbitrary set of polynomial := B
-    Equivalent Groebner basis := G
-    Algorithm := Buchberger
-    Total degree of polynomials in B and number of variables:= d, n
-then the G can be much larger than the B and the upper bound of degree of polynomials in G can be given as
-2(1/2*d^2 + d)^(2^(n-1)) which provides an insight on the memory requirement and run-time of the above
-algorithms. 
-
-
-As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name F4 [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (F5). 
-
-Example:
-Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively[4].
+As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name ```F4``` [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (```F5```). Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively[4].
 
 
 # Deliverables
@@ -50,18 +36,22 @@ Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 
 ## Selection criteria
 
 It should be noted that during the execution of Buchberger algorithm, selecting the critical pair and the reductor from a list of polynomials is crucial. It was proven that these choices make no difference in correctness. But the above choices lead to an huge difference in run-time of the computation.
-This process yields a quick computation as a predefined degree (say d) which the Buchberger algorithm should truncate is defined. Here a degree named "Sugar" (say Sd) is calculated for each polynomial. In this sense we reject all the critical pairs whose Sd > d. In practice this algorithm is less efficient. 
+This process yields a quick computation as a predefined degree (say d) on which the Buchberger algorithm should be truncated is defined. Here a degree named "Sugar" (say ```Sd```) is calculated for each polynomial. In this sense we reject all the critical pairs whose ```Sd``` > ```d```. In practice this algorithm is less efficient. (However the ```sugar``` function has been already implemented in ```sdm_groebner``` function in ```distributedmodules.py``` in ```polys```.)
 
-A better strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
+One thing that should be kept in mind is new algorithms such as F4 has outperformed the Buchberger with any selection strategy. But ```sugar``` is less efficient in practice. due to this inherent efficiency shortfalls of ```sugar```, new versions of Computer Algebra Systems use the Normal strategy explicitly. This strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
+
 
 ```
-sel(P)
+sel_normal():
     Input : P a list of critical pairs
     Output: a list of critical pairs
         d  := min{deg(lcm(p)), for all p of P}
         P_d:= {all p of P | deg(lcm(p)) = d}
         return P_d
 ``` 
+
+
+In ```groebnertools.py```, the selection of critical pairs are based on ```select``` function where it takes the pair with ```minimum LCM(LM(f), LM(g))```. But this is less efficient in some contexts such as when all the input polynomials have the same leading term and hence all critical pairs are equal. Above ```sel_normal``` can replace the ```select``` function since it's proven efficiency over ```sugar```.
 
 ## F4 with analysis on approaches for differing contexts
 
@@ -88,7 +78,9 @@ F4():
            G := G U {h}
 ```
 
+
 In F4, the reduction of a polynomial modulo a subset of ```R[x]``` should be extended to the reduction of a subset of ```R[x]``` modulo another subset of ```R[x]```. This can be done by calling ```reduction``` function which accepts ```L``` a finite subset of ```T x R[x]``` and ```G``` a finite subset of ```R[x]```. The ```red_groebner``` function already implemented in ```groebnertools.py``` should be extended as illustrated above on behalf of the ```reduction``` function in F4. In order to output (for ```F(+)```) the ```{f of F(hat) whereas HT(f) is not part of HT(F)}``` where ```F(hat)``` is reduction to raw echelon form of ```F```, the ```symbolic_preprocessing``` of ```L``` and ```G``` should be calculated. This is of course the ```F``` which is the important factor in this algorithm. The output of ```symbolic_preprocessing``` which is ```F``` will be a matrix. The ```symbolic_preprocessing``` function accepts L and G which are the same inputs provided to the ```reduction``` function and output being a finite subset of ```R[x]```. The pseudo code for this is given as follows.
+
 
 ```
 symbolic_preprocessing():
@@ -105,9 +97,10 @@ symbolic_preprocessing():
     return F
 ```
 
+
 ## Groebner walk
 
-In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
+In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional (finite number of solution), ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
 
 In general if the two regions for the orderings do not overlap, it is always possible to construct a path where all the consecutive orderings in the path have overlaps in their regions. This idea can be better pictured by following example.
 
@@ -133,7 +126,8 @@ walk():
 
 The ```walk``` function will be called for the Groebner basis conversion in terms of ordering. To store and compare the vectors of term ordering, a utility class named ```CallMonomial``` will be created. This will be able to create instance of specific monomial orderings such as ```LexOrder```, ```GradedLexOrder```, ```ReversedGradedLexOrder```, corresponding ```InverseOrder```s and ```ProductOrder```. The ```walk``` call will be instantiated with arguments A Groebner basis (```G```) correspondent to an ideal (```I```) and the targeting terms ordering (```(<_2)```). The termination condition for the loop is given by ```w``` which is computed by a special function ```compute_last_w``` where if ```w``` is defined as ```oo``` (which represents a considerably large vector set), it will output the ```G``` as ```G'```. In ```compute_last_w```, the output will be ```min_<{of all v of V}``` where ```V := {v of (D(G) and C_{<_1,<_2}) for all w<v}``` and ```oo``` if V is empty. As long as ```w``` is valid, the generators, reduced Groebner basis ```H``` and ```H'``` will be computed. Finally the ```auto_reduce``` function will be called upon. The ```auto_reduce``` functions already implemented with ```Buchberger``` will be utilized here.
 
-### Applications
+
+## Applications
 
 This is a work around in some existing code blocks which needs Groebner basis to support their operations such as integration of rational and transcendental functions and simplification of rational expression modulo a polynomial ideal.
 
@@ -143,6 +137,7 @@ This is a work around in some existing code blocks which needs Groebner basis to
 Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
 
 [more to add]
+
 
 # Me
 
