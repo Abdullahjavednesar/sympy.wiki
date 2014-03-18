@@ -26,7 +26,7 @@ Best feature that I like in sympy is the symbolic expression. Finding the final 
 
 Note: But I am suggesting improving this feature further more as it is not giving complete information
 
-I have used Gig as a version control system in so many projects for modules in my University. We were taught Git while we were entering to our department.
+I have used Git as a version control system in so many projects for modules in my University. We were taught Git while we were entering to our department.
 
 ## My Project
 I am planning to implement all the functionalities of Linear Algebra. I am very much interested in mathematics and problem solving. Also I have enough knowledge in python. Mathematics and python, these two reasons were induced me to select sympy. I followed a module called Linear Algebra in semester four in my University. In that module I covered the sections such as vector space, linear transformations, inner product and so many other concepts. So once I saw the topic “Linear Algebra” I would like to go through the already available features.
