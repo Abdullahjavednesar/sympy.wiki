@@ -20,7 +20,18 @@ Differential Equations etc
 
 
 ## Programming Background
-
+I am proficient in C, C++ have a decent knowledge of Python. All my pre-
+vious programming experience has been for related to various hackathons
+organised in our college and course projects. Here is a link to a Gesture
+recognition applet that was designed by me and my friends for a summer
+project in our first year.
+Link : http://www.youtube.com/watch?v=q-55tBvrD2g Apart from the
+hackathons and development related prject I am also a member of a three
+member team - MemoryOverflow, which represented IIT Kanpur in ACM
+ICPC regionals held at IIT Kharagput. My SPOJ handle is anurags92. I
+have solved 150+ problems on SPOJ and am quite good at writing code in
+timed contests. If I get selected in GSoC, it would be my first big contribution to an open source software. I had used git earlier for my projects but
+that was restricted only to basic commands. During my 2 3 months association with the community I have become quite familiar with this version control.
 ## Contributions to Sympy
 My contributions to Sympy are as follows:
 #### Working on:
@@ -87,4 +98,5 @@ Final Evaluation<br>
 
 
 ## Implementation Details
+
   
