@@ -1,32 +1,4 @@
-<!---
-# Raw Text
-
-All the parts seems to intertwined with each other. Sets will need solvers and
-singularities to evaluate imageset. Solvers in turn returns a set. And
-singularities in uses solvers to evaluate the result. But the things are not so
-bad. For example to handle the result of any of the equation we can solve we
-don't need to evaluate imageset.
-I'll first implement the primitive algorithms which be able to work without
-much support from other modules, then more complex things will be build upon
-these implementations.
-
-It appear the proposal is becoming too big. A lot of things are coming under
-the clause if time permits. I'll not sure how big will be the three months of
-the coding period. If I propose too much work I'll be putting myself under
-undue stress to complete the work on myself, but not proposing enough work will
-also be a problem.
-
-Theres a lot I can explore and I want to explore, reading the Maximas solvers
-code, implementing quintic equations, radical denesting but I don't how much
-will be feasible.
-
-We should put a page on our website showing how many of the Westner's Test we
-pass. Or the Travis show the count, improvement and all.
-
--->
-
 ## About Me
-
 
 ### Username and Contact Information
 
@@ -38,22 +10,26 @@ pass. Or the Travis show the count, improvement and all.
 
 **IRC Handle**      :   hargup
 
-**github username** :   hargup
-
-
-
+**github username** :   [hargup](https://github.com/hargup)
 
 ### Personal Background
 
 Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
 Kharagpur, India pursuing a degree in Mathematics and Computing.
 I work on Ubuntu 12.04 LTS with vim as my primary text editor. I love vim it for it's power and flexibility.
+I'm proficient in C and Python. I like Python because it easily lets me convert
+my ideas into code.
+
+<!--
+Write about python background
+-->
+
 
 ## Contributions to Sympy
 
 I first tried to contribute in February 2013 and started working on Issue 3223
 at [#1793](https://github.com/sympy/sympy/pull/1793) but abandoned the work
-primarily due to lack of confidence and some other reason.
+primarily due to lack of confidence and some other reasons.
 
 Then I started working again on Sympy in October-November 2013 and heres a list
 of merged and unmerged contributions in chronological order:
@@ -109,10 +85,18 @@ This was moved to PR 2723
 ## The Problem and Motivations
 
 Solving equations and system of equations is crucial feature of a Computer
-Algebra System. As mentioned in the ideas page we have reasonably powerful
+Algebra System.
+As mentioned in the ideas page we have reasonably powerful
 solver.
 It is a high priority issue in our bug tracker with a milestone for 8.0 release,
 so the project the import for long term growth of sympy.
+
+<!--
+Solvers are directly relavent to a modules like
+- Geometry: finding intersection of curves, finding tangent lines between
+  tangents and the curve
+- huerisch:
+-->
 <!--
 Write a Stronger Motivations section
 -->
@@ -140,13 +124,20 @@ We need to return a lot of types of solutions consistently:
 * Infinitely many solutions: `sin(x) == 0`
 * Multivariate functions with point solutions `x**2 + y**2 == 0`
 * Multivariate functions with non point solution `x**2 + y**2 == 1`
-* System of equations `x + y == 1 and x - y == 0`
+* System of equations `x + y == 1` and `x - y == 0`
 * Relational `x > 0`
 * And the most important case "We don't Know"
 
 And currently we don't do it right.
 
-2. Current solve isn't reliable enough. Currently it is not guaranteed that solve will
+2. The input API is also a mess, there are a lot of parameter. Thanks to Aaron here is the list of current
+   parameters
+`solve(f, *symbols, dict=False, set=False, exclude=(), check=True,
+numerical=True, minimal=False, warning=False, simplify=True,
+force=False, rational=True, manual=False, implicit=False,
+minimal=False, quick=False)`. We have to simplify it.
+
+3. Current solve isn't reliable enough. Currently it is not guaranteed that solve will
    return all the solutions. The equations it solves. Or at least we should know when
    it has not returned all the solutions. For example while evaluating imageset.
 
@@ -154,17 +145,9 @@ And currently we don't do it right.
 ## The Plan
 
 
-<!--
- We had a discussion on tackling this problem at [Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948)
- There had been a lot of discussion on handling this problem in this application
- period and in past.
--->
-
-
 1. For the first issue I propose to return Set in cases we know the answer and
    returning unevaluated Solve object in case solvers fail to get an answer or
    cannot guarantee that it has found all the solutions.
-
 
    Though there was dissentment in past regarding returning set as a result of solve,
    there were no objection in the resent discussions.
@@ -197,11 +180,101 @@ And currently we don't do it right.
    - More general set to native type converters, they include Bool to Set and Set to Bool conversion
      for multidimentional sets and bools.
 
-   It has also been suggested that we create a solution class for unevaluated.
-   Maybe we just return a set here with boolean predicate.
 
-2. To tackle this problem I did and audit of the current solvers at https://github.com/sympy/sympy/wiki/solvers. Unfortunately
-   I couldn't complete the whole it.
+2. Here is the list of all the parameters and my comments on them
+
+   `dict`=True (default is False)
+           return list (perhaps empty) of solution mappings
+
+   `set`=True (default is False)
+       return list of symbols and set of tuple(s) of solution(s)
+
+   Not needed, sets as output will take care of it.
+
+   `implicit=True (default is False)`
+       allows solve to return a solution for a pattern in terms of
+       other functions that contain that pattern; this is only
+       needed if the pattern is inside of some invertible function
+       like cos, exp, ....
+
+   We won't be able to support such output with our new output API
+   assert solve(x - exp(x), x, implicit=True) == [exp(x)]
+
+
+   `force=True (default is False)`
+       make positive all symbols without assumptions regarding sign.
+
+   The user can define this in the input_set parameter.
+
+   `rational=True (default)`
+       recast Floats as Rational; if this option is not used, the
+       system containing floats may fail to solve because of issues
+       with polys. If rational=None, Floats will be recast as
+       rationals but the answer will be recast as Floats. If the
+       flag is False then nothing will be done to the Floats.
+
+   I don't know if people use it. If such flag is not popular we will use
+   it. Anyway sympy solvers are mainly for "exact" symbolic coefficient so floating point
+   coefficients doesn't really fit in.
+
+   `exclude=[] (default)`
+       don't try to solve for any of the free symbols in exclude;
+       if expressions are given, the free symbols in them will
+       be extracted automatically.
+
+   The new API makes is mandatory to enter the variable as an argument so all symbols
+   not given in the variables list is excluded.
+
+   `particular=True (default is False)`
+       instructs solve to try to find a particular solution to a linear
+       system with as many zeros as possible; this is very expensive
+
+   I'm not sure about this one.
+
+   `check=True (default)`
+       If False, don't do any testing of solutions. This can be
+       useful if one wants to include solutions that make any
+       denominator zero.
+
+   `numerical=True (default)`
+       do a fast numerical check if ``f`` has only one symbol.
+
+   `minimal=True (default is False)`
+       a very fast, minimal testing.
+
+   `quick=True (default is False)`
+       when using particular=True, use a fast heuristic instead to find a
+       solution with many zeros (instead of using the very slow method
+       guaranteed to find the largest number of zeros possible)
+
+
+   `warning=True (default is False)`
+       show a warning if checksol() could not conclude.
+
+
+   `simplify=True (default)`
+       simplify all but cubic and quartic solutions before
+       returning them and (if check is not False) use the
+       general simplify function on the solutions and the
+       expression obtained when they are substituted into the
+       function which should be zero
+
+
+   `manual=True (default is False)`
+       do not use the polys/matrix method to solve a system of
+       equations, solve them one at a time as you might "manually".
+
+   All these parameters trade the speed of the solvers with the accuracy. I know there have been issue regarding speed, see https://github.com/sympy/sympy/issues/6611.
+   But I still think we should not be using these flags for the reason of maintaining simplicity.
+   If a lot of people report that our solvers are too slow then we might reintroduce a few of them.
+
+   It turns out that we might go about not using any of the current parameters and have a clean simple input api as
+
+   `solve(<expression>, <variables>, input_set=<domain of variables>)`
+
+
+3. To tackle this problem I did and audit of the current solvers at https://github.com/sympy/sympy/wiki/solvers.
+   Unfortunately I couldn't complete the whole it.
    But the audit for univariate equations is complete, and hopefully I understand how
    it works. To summarize how it works,
 
@@ -221,22 +294,19 @@ And currently we don't do it right.
 
    We have a possibility of loosing a solution:
 
-   - if we get `f(x)*g(x)` in some intermediate stage and the solution of f(x) is known but the solution of g(x) is not know.
+   - if we get `f(x)*g(x)` in some intermediate stage and the solution of `f(x)` is known but
+     the solution of `g(x)` is not know.
    - In simplification process where we force certain assumptions upon the
-     expressions and variables for example while solving log(f(x)) + log(g(x)) we
-     force the assumption that both f(x) and g(x) are positive and we loose
+     expressions and variables for example while solving `log(f(x)) + log(g(x))` we
+     force the assumption that both `f(x)` and `g(x)` are positive and we loose
      solutions in other domain.
    - In case all the function is not injective and all the branches of the inverse
-     function are not implemented. Ex: cos(x) == 0 is inverted to x == acos(0).
+     function are not implemented. Ex: `cos(x) == 0` is inverted to `x == acos(0)`.
      for x in `[0, 2*pi]` and all other branches of inverse of cos are neglected.
 
    To make sure we don't lose a solution the code will have to written in such
    a way that it will be aware of unsafe branches.
 
-   We will be refactoring the solvers horizontally across domains, i.e., Integers,
-   Reals and Complexes. Then we will be breaking up them vertically across various
-   types of functions; polynomials, pure trigonometric and hyperbolic equations,
-   piecewise functions, transcendental equations, misc equations; multivariate polynomials.
 
 
 
@@ -399,6 +469,13 @@ In[]: s4 = imageset(m, m**2 - 2*m + 1, S.Intergers)
 In[]: Eq(s3, s4)
 Out[]: True
 
+
+In[]: unit_ring1 = imageset(Lambda((theta), (cos(theta), sin(theta))), Interval(0, 2*pi))
+
+In[]: unit_ring2 = imageset(Lambda((theta), (cos(theta), sin(theta))), S.Reals)
+
+In[]: Eq(unit_ring1, unit_ring2)
+Out[]: True
 ```
 
 
@@ -420,28 +497,99 @@ Out[]: 0
 
 **Boolean to set and set to Boolean conversions**
 
+We already have set to Boolean and Boolean to set converters. I plan to extend
+them to multidimensional sets.
 
-TODO: write examples for all the feature the set infrastructure will have.
+```
+In[]: (x**2 + y**2 < 1).as_set(x, y)
+Out[]: {(r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ [0, 1] × [0, 2⋅π]}
+
+In[]: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
+Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
+
+```
+
+**Dealing with parametrised solution**
+
+```
+In[]: unit_disk = imageset(Lambda((r, theta), (r * cos(theta), r * sin(theta))), Interval(0, 1) * Interval(0, 2*pi))
+
+In[]: unit_disk.parameters
+Out[]: {r, theta}
+
+In[]: unit_disk.subs({r: 1})  # Currently subs does do anything on the imageset
+{(cos(θ), sin(θ)) |  θ ∊ [0, 2⋅π]}
+
+```
 
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
-This is the most import portion of project.
+This is the most important and challenging part of the project.
+
+Both the input API and the output API of current solvers is going to changed.
+The new solvers will have a unified public interface as
+`solve(<expressions>, <ordered tuple of variables>, input_set=<domain of variables>)`
+with no other flags or parameter.
+The input set defines the domain of variables we using. Because getting all
+solutions might not be possible in general we can restric our domain to answer
+the question "Have we found all soltions?".
+
+Though the input_set parameter doesn't appear to very friendly.
+this parameter allows us to unambigiously represent various types of domains of
+the variables. The axis is determined by the order in which variables appear in
+the variable list.
+
+Here are some examples from the input API.
+```
+In[]: solve((x - 2)*(y - 4), (x, y), input_set=Interval(0, 5)*Interval(0, 3))
+Out[]: {{2}*Interval(0, 3)}
+
+In[]: solve((x - 2)*(y - 4), (x, y), input_set=Interval(0, 3)*Interval(0, 5))
+Out[]: {{2} x [0, 5]} U {[0, 3] x {4}}
+
+In[]: unit_disk = imageset(Lambda((r, theta), (r * cos(theta), r * sin(theta))), Interval(0, 1) * Interval(0, 2*pi))
+
+In[]: solve(f(x, y), (x, y), unit_disk)
+
+```
+
+The output API will be a set of the solution in case we are sure we have found
+all the solutions. In case we are not sure it will return an unevaluated solve
+object.
+Properties of the unevaluated solve object are mentioned above.
+
+We will be breaking up and modularising the solvers horizontally across domains, i.e., Integers,
+Reals and Complexes. Then we will be breaking up them vertically across various
+types of functions; polynomials, pure trigonometric and hyperbolic equations,
+piecewise functions, transcendental equations, misc equations; multivariate polynomials.
+
+While doing this part we will have to be very careful that we know when we
+might lose a solution, and we don't implement any *wrong* algorithm.
+Ensuring mathematical correctness can turn out to be a challenge. To do that
+I plan to (other than being careful),
+* take regular feedback from the community on the implementation. (it should be
+  done anyway)
+* present the idea in non code form in wiki and documentation so that people
+  not familiar with the code
+  can point out the logical fallacies and come up with tricky test cases.
+* Whenever possible come up with formal prove of correctnes, or existing
+  literature to back the implementation.
+
+
+<!---
 After we have build the basic set infrastructure, we will be ready to improve the
 current solvers. The first task in this sub task will be identifying different
 solvers and sperating them. The task of identifying different solvers is
-partially completed in the audit I did on solvers. The new solvers will have
-a unified public interface as `solve(<equation>, <variables>, input_set = <domain>)`
-The input set defines the domain of variables we using. Because getting all
-solutions might not be possible in general we can restric our domain to answer
-the question "Have we found all soltions?". If the answer to this question is
+partially completed in the audit I did on solvers. If the answer to this question is
 negative we will return an unevaluated solution object and we will return
 set as a solution if and only if have found all the solutions in the give
 domain.
+-->
 
-The solve will be modularised broadly into various solvers across domains, that is
-Integers, Reals and complexes.
-
+<!---
 **TODO**: write some examples
+-->
+
 
 ### 3. Implementing new algorithms and further improving the solvers and benchmarking
 
@@ -462,12 +610,18 @@ The current function `sympy.calculus.singularities` is written by me, but it
 works only for rational functions. I plan to extend this functionality to more
 general functions.
 
+We need solvers to improved to complete this section because we need to know
+exactly where we have solutions to not get wrong result.
+
+A reliable singularity finder can help in proving the continuity of function,
+that can enable us to implement some new algorithms in solve itself.
+
 ```
 In[]: singularities(1/x, x)
 Out[]: {0}
 
 In[]: singularities(tan(x), x)
-Out[]: ImageSet(Lambda(C1, C1*pi), Integers())
+Out[]: {π⋅k | k ∊ ℤ}
 
 In[]: singularities(exp(1/x), x)
 Out[]: {0}
@@ -507,6 +661,7 @@ Out[]:
       3            3
 ```
 
+
 **Notes**
 
 I have no major plans for summer and I will contribute full time for 40 - 50
@@ -525,17 +680,18 @@ and used right away.
 * Create an unevaluated solve class
 * Create basic set infrastructure
 
-* Week 4, 5, 6 and 7
+#### Week 4, 5, 6 and 7
 
 
-Rewriting and refactoring the current solvers code into various smaller modules
+Rewriting the current solvers code into various smaller modules
 and then making it return a set.
 
 
 #### Week 8
 
-Fix Errors from deprecation. A lot of modules depends on solve and changing the
-behaviour of it can break them. It is important that I fix them before my code
+Since we are changing both the input API and the output API we should expect
+to break to a lot of existing code.
+It is important that I fix them before my code
 can be merged. Here a list of test failures if solve raises
 a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
@@ -550,30 +706,12 @@ a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 * Final brush up. And buffer period.
 
 
-<!---
-How do I fit in?
------------------
-
-I have been working on sympy from quite some time. We had a lot of discussion
-on improving the solvers and other issue here ... . I have read the code of the
-current solvers and I'm aware of the most of the working of current solvers and
-I have documented them here. Though I've read the code for solving Multivariate
-equations I'm not confident I understand them properly.
-
-Main points from the discussion on the github-PR
--------------------------------------------------
-
-- Hints system not necessarily needed.
-- API to map multivariate sets back to the variables.
-- Setting up domain
--->
-
 
 How do I fit in?
 -----------------
 
 I have been working with sympy from quite some time. I'm familiar with
-a significant section of the solvers code and I'm aware of the challenges
+a significant section of the solvers code and I'm well aware of the challenges
 of this project. Some of my contributions to sympy are directly relevant to the
 completion of this project. For example I'm the author of the
 `sympy.solvers.solve_univarite_inequality` and `as_set` method for booleans.
@@ -586,61 +724,35 @@ complete the project.
 Though there are some loose ends like I don't have a very clear idea of how
 multivariate solvers work and I don't claim to have read all the papers
 I mentioned in the citation but I can fill these gaps in the pre gsoc period,
-and some other details can be worked out during the coding period.
+and many other details can be worked out during the coding period.
 
 
 Relevant Issues/ Discussions and References
 ---------------------------------------------
 
-[Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948) This contains a lot of discussion on solvers and
-various other aspects of computer algebra systems. Especially the comments by
-Professor Richard Fateman are worth reading.
-
-[syntax for results of solve() and dsolve()](https://groups.google.com/forum/#!topic/sympy/QMr7dds8tSI), it is a very old thread (May 2009) and it
-mainly compares the output of solve() of Maple and Mathematica.
-<!---
-Issue of solve() is recurrent and old and hence it is important.
--->
-
-[Add cardinality to sets #2995](https://github.com/sympy/sympy/issues/2995)
-
-[Review of Symbolic Solvers](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.44.9444&rep=rep1&type=pdf)
-
-[Simplification of Nested Radicals](http://www.computer.org/csdl/proceedings/focs/1989/1982/00/063496.pdf) by Susan Landau
-
-[How to tangle with Nested Radicals](http://link.springer.com/article/10.1007%2FBF03024284) by Susan Landau
-
-[How to denest Ramanujan's Nested Radicals](http://pdf.aminer.org/001/059/825/simplification_of_nested_radicals.pdf)  by Johannes Blomer
-
-[note on “Zippel Denesting” ](http://www.sciencedirect.com/science/article/pii/074771719290004N) by Susan Landau
-
-[Simplification of expressions involving radicals ](http://www.sciencedirect.com/science/article/pii/S0747717185800146) by Richard Zippel
-
-[Square root denesting #3192](https://github.com/sympy/sympy/issues/3192)
-
-[Denesting by Bounded Degree Radicals](http://books.google.com.np/books?id=MUgsCkndkdsC) Page 53
-
-[Decreasing the Nesting Depth of Expressions Involving Square Root](http://researcher.watson.ibm.com/researcher/files/us-fagin/symb85.pdf)
-
-[Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
-
-[find singularities for any expression #2925](https://github.com/sympy/sympy/pull/2925)
-
-[ Comments on Sets in Computer Algebra Systems, especially including Infnite Indexed Sets](http://www.cs.berkeley.edu/~fateman/papers/sets.pdf)
-
-
-[#6659](https://github.com/sympy/sympy/issues/6659)  solve is a giant mess
-
-[#6766](https://github.com/sympy/sympy/issues/6766)  getting consistent output from solve until a Solution class is available
-
-[#4333](https://github.com/sympy/sympy/issues/4333)  solve should give all solutions
-
-[#6798](https://github.com/sympy/sympy/issues/6798) solve() should be able to tell you when it knows it's found all the solutions
-
-[#4678](https://github.com/sympy/sympy/issues/4678)  Have solve return RootOf when it can't solve equations
-
-[#7074](https://github.com/sympy/sympy/issues/7074)  solve(floor (x)-5,x) should not raise NotImplementedError
-
-[#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
-
-https://groups.google.com/forum/#!topic/sympy/OW1ezjt_E5c
+1. [Action Plan for improving solvers. #2948](https://github.com/sympy/sympy/pull/2948) This contains a lot of discussion on solvers and various other aspects of computer algebra systems. Especially the comments by Professor Richard Fateman are worth reading.
+1. https://groups.google.com/forum/#!topic/sympy/OW1ezjt_E5c
+1. [GSoC 2014 Solvers](https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk)
+1. [#6659](https://github.com/sympy/sympy/issues/6659)  solve is a giant mess
+1. [#6766](https://github.com/sympy/sympy/issues/6766)  getting consistent output from solve until a Solution class is available
+1. [#4333](https://github.com/sympy/sympy/issues/4333)  solve should give all solutions
+1. [#6798](https://github.com/sympy/sympy/issues/6798) solve() should be able to tell you when it knows it's found all the solutions
+1. [#4678](https://github.com/sympy/sympy/issues/4678)  Have solve return RootOf when it can't solve equations
+1. [#7074](https://github.com/sympy/sympy/issues/7074)  solve(floor (x)-5,x) should not raise NotImplementedError
+1. [#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
+1. [#6547](https://github.com/sympy/sympy/issues/6547)  Cannot solve multivariate inequalities
+1. [#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
+1. [syntax for results of solve() and dsolve()](https://groups.google.com/forum/#!topic/sympy/QMr7dds8tSI), it is a very old thread (May 2009) and it mainly compares the output of solve() of Maple and Mathematica.
+1. [Add cardinality to sets #2995](https://github.com/sympy/sympy/issues/2995)
+1. [Review of Symbolic Solvers](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.44.9444&rep=rep1&type=pdf)
+1. [Simplification of Nested Radicals](http://www.computer.org/csdl/proceedings/focs/1989/1982/00/063496.pdf) by Susan Landau
+1. [How to tangle with Nested Radicals](http://link.springer.com/article/10.1007%2FBF03024284) by Susan Landau
+1. [How to denest Ramanujan's Nested Radicals](http://pdf.aminer.org/001/059/825/simplification_of_nested_radicals.pdf)  by Johannes Blomer
+1. [note on “Zippel Denesting” ](http://www.sciencedirect.com/science/article/pii/074771719290004N) by Susan Landau
+1. [Simplification of expressions involving radicals ](http://www.sciencedirect.com/science/article/pii/S0747717185800146) by Richard Zippel
+1. [Square root denesting #3192](https://github.com/sympy/sympy/issues/3192)
+1. [Denesting by Bounded Degree Radicals](http://books.google.com.np/books?id=MUgsCkndkdsC) Page 53
+1. [Decreasing the Nesting Depth of Expressions Involving Square Root](http://researcher.watson.ibm.com/researcher/files/us-fagin/symb85.pdf)
+1. [Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
+1. [find singularities for any expression #2925](https://github.com/sympy/sympy/pull/2925)
+1. [ Comments on Sets in Computer Algebra Systems, especially including Infnite Indexed Sets](http://www.cs.berkeley.edu/~fateman/papers/sets.pdf)
