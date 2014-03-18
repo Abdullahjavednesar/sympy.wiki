@@ -42,19 +42,23 @@ On the other hand, libraries for symbolic Linear algebraic algorithms are not th
 
 # Deliverables
 
-* Matrices
-    In general,
+* Matrices (General)
    * Basic operations: Addition of two matrices, Scalar multiplication and transpose
    * Multiplication of matrices.
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
    * Dense / Sparse Implementation
-    For square matrices,
-   * Determinant, Inverse
-   *
+* Square matrices,
+   * Trace, Determinant and Inverse
+   * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices, 
+   * characteristic polynomial
+   * Eigen values
+* Solutions of the system **Ax = b**
+* Matrix decomposition: LU, Cholesky decomposition
 
 # Discussion
+
 ### Architecture
 ### API
 ### Advantages
