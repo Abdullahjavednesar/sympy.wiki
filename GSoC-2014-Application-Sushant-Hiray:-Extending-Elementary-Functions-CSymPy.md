@@ -391,7 +391,7 @@ Add basic unit tests. Also the eval can be implemented using a library. This wil
 Send a PR for this module.
 
 ##Week 7-8
-Week-7: Look into the basic wrapper module {Should be implementing the basic structure along the lines of SymPy}. Extending the numbers module and building on top of GMP.
+Week-7: Look into the basic wrapper module for `Complex` Module. {Should be implementing the basic structure along the lines of SymPy}. Extending the numbers module and building on top of `GMP`.
 Week-8: Reverse the couple of starting days (if need be) for the basic wrapper, if there are some issues in interfacing with `GMP`. Remaining of Week-8, look into various `rewrite_as_x` which can now be possible as a result of adding complex module.
 
 ##Week 9
