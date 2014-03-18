@@ -416,7 +416,7 @@ Implement the `Tensor` Functions Module. This is probably the smallest module am
 This is essentially a buffer week. In case there are some unimplemented definitions, or some TODO's, try to finish them off this week. Try and get the PR's merged in case they haven't.
 Polish the documentation.
 
-#Post GSoC
+##Post GSoC
 CSymPy is currently quite new and there are tons of features which can be added/refined to give even a better performance. I would certainly be more interested to look into some fast Data Structure implementations which could possibly help the speed up. Also prioritize and work towards features in which SymPy in general is lacking in speed. That being said, the possibilities are more than enough to keep any interested person occupied over a prolonged period of time. I happen to be an interested kind!
 
 # References
