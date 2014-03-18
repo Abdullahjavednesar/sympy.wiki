@@ -20,7 +20,7 @@ Links
 [[Mailing list|http://groups.google.com/group/sympy]] |
 [[Download current version|http://sympy.org/download.html]] |
 [[Documentation|http://docs.sympy.org/dev/index.html]] |
-[[Issues tracker|http://code.google.com/p/sympy/issues/list]] |
+[[Issues tracker|https://github.com/sympy/sympy/issues?state=open]] |
 [[Release Notes|https://github.com/sympy/sympy/wiki/Release-Notes|]]
 
 
