@@ -354,6 +354,29 @@ Expected Addition:
             RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
        };
  
+# Timeline
+
+##Community Bonding
+Looking through the code base and understanding the code flow. I do have a brief idea now, though it needs to be more clear. Getting used to `RCP` Memory Management and `GMP` functions for `Integer` and `Rationals`. It would be used during the `Complex` Module.
+Getting the planned API's approved by the mentor. Re-iterate over the design if need be.
+Also discussing about the documentation for CSymPy. Currently there are no specific guidelines for a uniform documentation. Also using something like `Doxygen` might help.
+
+##Week0-1
+Implementing the basic API for `tan`,`cot`,`sec`,`cosec`. Bringing them at par with the current implementation of `sin`,`cos`.
+Ideally this phase doesn't require 7 days, it is more of reusing the stuff. But I have accounted so time to get used to following the style guides particularly while writing API's.
+Send a PR to get the basic API up and running.
+
+##Week2-3
+Port the [t.py](https://github.com/certik/sympy/blob/trig/t.py) into a c++ version.
+This should be roughly completed in a week. Add unit tests the next week. 
+Fix bugs if any.
+Send a PR after the unit tests are complete.
+
+
+
+
+
+
 # References
       
 [1] http://stackoverflow.com/questions/3688649/create-sine-lookup-table-in-c
