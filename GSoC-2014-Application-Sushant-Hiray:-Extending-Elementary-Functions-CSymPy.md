@@ -361,21 +361,63 @@ Looking through the code base and understanding the code flow. I do have a brief
 Getting the planned API's approved by the mentor. Re-iterate over the design if need be.
 Also discussing about the documentation for CSymPy. Currently there are no specific guidelines for a uniform documentation. Also using something like `Doxygen` might help.
 
-##Week0-1
+##Week 1
 Implementing the basic API for `tan`,`cot`,`sec`,`cosec`. Bringing them at par with the current implementation of `sin`,`cos`.
 Ideally this phase doesn't require 7 days, it is more of reusing the stuff. But I have accounted so time to get used to following the style guides particularly while writing API's.
 Send a PR to get the basic API up and running.
 
-##Week2-3
+##Week 2-3
 Port the [t.py](https://github.com/certik/sympy/blob/trig/t.py) into a c++ version.
 This should be roughly completed in a week. Add unit tests the next week. 
 Fix bugs if any.
 Send a PR after the unit tests are complete.
 
+##Week 4
+Fix some loose threads (if any) from the unit tests.
+Add basic API's for Inverse Trignometric functions `asin`, `acos`, `atan`, `acot` , `atan2`.
+They will be implemented at par with the current implementation of trignometric functions.
+Add basic unit tests.
+Send a PR to check through the basic API for these functions.
 
+##Week 5
+Implement the `Exponential` Module. Complete the basic API in a day or two. Mirror functions present in SymPy and implement them. Can be done in a week's time.
+Add basic unit tests, importantly for `rewriting_as_cos` etc. Also the eval can be implemented using a library. This will be looked into during the community bonding period.
+Also with the help of mentor work on adding a python wrapper.
+Send a PR.
 
+##Week 6
+Implement the `Hyperbolic` Module. Complete the basic API first. More focus on implementing functions like `rewrite_as_x`.
+Add basic unit tests. Also the eval can be implemented using a library. This will be looked into during the community bonding period.
+Send a PR for this module.
 
+##Week 7-8
+Week-7: Look into the basic wrapper module {Should be implementing the basic structure along the lines of SymPy}. Extending the numbers module and building on top of GMP.
+Week-8: Reverse the couple of starting days (if need be) for the basic wrapper, if there are some issues in interfacing with `GMP`. Remaining of Week-8, look into various `rewrite_as_x` which can now be possible as a result of adding complex module.
 
+##Week 9
+Adding the basic dependencies from `Numbers` Module such as `Factorial`,`Bernoulli` which will be used in the upcoming special functions module. `Factorial` is inbuilt in `GMP`. So more functions around `factorial` such as `RisingFactorial` and `FallingFactorial` are not, so implement them. Primarily `RF` and `FF` are more useful if we consider symbolic manipulation.
+Add `Bernoulli` using the `ARB` library.
+Add basic unit tests. 
+Send a PR.
+
+##Week 10
+`Zeta Function` Module. Implement the basic Zeta Functions `Riemann_Zeta` and `Dirichlet_eta`. If the implementation completes earlier than expected, look into some other functions in `zeta` module. There are a couple of more functions, which haven't been explicitly mentioned as a part of the proposal.
+Send a PR.
+
+##Week 11
+Implement the `Gamma Function` Module. This module is the biggest amongst the 3 special functions. 
+Should be completed within a week though. Add appropriate unit tests for basic checks.
+Send a PR post completion.
+
+##Week 12
+Implement the `Tensor` Functions Module. This is probably the smallest module amongst the 3 special functions. Should be over in less than a weeks time. If I'm able to squeeze in the 3 special modules pretty quick, it might give me some time to start working on basic `taylor_term`. There are a couple of libraries[9][10] which can be used as a base class. 
+
+##Week 13
+This is essentially a buffer week. In case there are some unimplemented definitions, or some TODO's, try to finish them off this week. Try and get the PR's merged in case they haven't.
+Polish the documentation.
+
+#Post GSoC
+CSymPy is currently quite new and there are tons of features which can be added/refined to give even a better performance. I would certainly be more interested to look into some fast Data Structure implementations which could possibly help the speed up. Also prioritize and work towards features in which SymPy in general is lacking in speed. That being said, the possibilities are more than enough to keep any interested person occupied over a prolonged period of time. I happen to be an interested kind!
 
 # References
       
@@ -394,3 +436,7 @@ Send a PR after the unit tests are complete.
 [7] http://en.wikipedia.org/wiki/Riemann_zeta_function
 
 [8] http://en.wikipedia.org/wiki/Dirichlet_eta_function
+
+[9] http://code.google.com/p/libtaylor/
+
+[10] https://ctaylor.codeplex.com/
