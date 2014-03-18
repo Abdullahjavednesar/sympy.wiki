@@ -38,7 +38,7 @@ As par to the original algorithm, the S-polynomial of every pairs of polynomial 
 It should be noted that during the execution of Buchberger algorithm, selecting the critical pair and the reductor from a list of polynomials is crucial. It was proven that these choices make no difference in correctness. But the above choices lead to an huge difference in run-time of the computation.
 This process yields a quick computation as a predefined degree (say d) on which the Buchberger algorithm should be truncated is defined. Here a degree named "Sugar" (say ```Sd```) is calculated for each polynomial. In this sense we reject all the critical pairs whose ```Sd``` > ```d```. In practice this algorithm is less efficient. (However the ```sugar``` function has been already implemented in ```sdm_groebner``` function in ```distributedmodules.py``` in ```polys```.)
 
-One thing that should be kept in mind is new algorithms such as F4 has outperformed the Buchberger with any selection strategy. But ```sugar``` is less efficient in practice. due to this inherent efficiency shortfalls of ```sugar```, new versions of Computer Algebra Systems use the Normal strategy explicitly. This strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
+One thing that should be kept in mind is new algorithms such as F4 has outperformed the Buchberger with any of the selection strategies which have been proposed. Since the inherent efficiency shortfalls of ```sugar```, new versions of Computer Algebra Systems use the ```Normal strategy``` explicitly. This strategy is suggested in section 2.5 in [3] where only the critical pairs with a minimal total degree will be accepted. The pseudo code for this is as follows.
 
 
 ```
@@ -135,6 +135,8 @@ This is a work around in some existing code blocks which needs Groebner basis to
 #Tentative time plan
 
 Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
+
+A weekly basis time distribution for my activities is given below.
 
 [more to add]
 
