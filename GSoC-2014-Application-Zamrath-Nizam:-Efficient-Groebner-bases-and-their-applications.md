@@ -5,9 +5,11 @@
 ```
 Name: Zamrath Nizam
 
+University: University of Moratuwa, Sri Lanka
+
 e-mail: zamiguy.ni@gmail.com
 
-IRC: zami
+IRC handle: zami
 
 gitter: Zamrath
 
@@ -18,9 +20,9 @@ Phone No: Will be provided upon request
 
 ## Abstract
 
-SymPy is an emerging full featured Computer Algebra System (CAS) which provides a platform to deal with symbolic mathematics. This is completely written and used in Python and the code is kept as comprehensible and easily extensible as possible. Groebner basis is a set of non-linear polynomials which provides simple arithmetic solutions for many fundamental problems in the fields of mathematics, natural and technical sciences. In SymPy, this computation uses Buchberger and F5B algorithms but not the most efficient algorithm to date. This proposal is to improve the efficiency of the Groebner base computation using better selection criteria for critical pairs, implement F4 algorithm along with other algorithms and analyze which approach is better in differing contexts, implementing Groebner walk and apply Groebner basis in integration and rational expression simplification.
+SymPy is an emerging full featured Computer Algebra System (CAS) which provides a platform to deal with symbolic mathematics. This is completely written and used in Python while the code is kept as comprehensible and easily extensible as possible. Groebner basis is a set of non-linear polynomials which provides simple arithmetic solutions for many fundamental problems in the fields of mathematics, natural and technical sciences. In SymPy, this computation uses Buchberger and F5B algorithms but not the most efficient algorithm to date. This proposal is to improve the efficiency of the Groebner base computation using better selection criteria for critical pairs, implement F4 algorithm along with other algorithms and analyze which approach is better in differing contexts, implementing Groebner walk and apply Groebner basis in integration and rational expression simplification.
 
-## Community at large
+## Community at Large
 
 SymPy is a platform where users can easily perform symbolic mathematical operations such as symbolic integration, differentiation, etc even for multivariate polynomials. Python itself a handy language which comes with rich inbuilt libraries. SymPy comes as another library for Python and it can be run in anywhere a python script can run. Further the comprehensible and easily extensible nature of SymPy provides the open source community a better value on extending their hands. 
 
@@ -33,7 +35,7 @@ As par to the original algorithm, the S-polynomial of every pairs of polynomial 
 
 # Deliverables
 
-## Selection criteria
+## Selection Criteria
 
 It should be noted that during the execution of Buchberger algorithm, selecting the critical pair and the reductor from a list of polynomials is crucial. It was proven that these choices make no difference in correctness. But the above choices lead to an huge difference in run-time of the computation.
 This process yields a quick computation as a predefined degree (say d) on which the Buchberger algorithm should be truncated is defined. Here a degree named "Sugar" (say ```Sd```) is calculated for each polynomial. In this sense we reject all the critical pairs whose ```Sd``` > ```d```. In practice this algorithm is less efficient. (However the ```sugar``` function has been already implemented in ```sdm_groebner``` function in ```distributedmodules.py``` in ```polys```.)
@@ -53,7 +55,7 @@ sel_normal():
 
 In ```groebnertools.py```, the selection of critical pairs are based on ```select``` function where it takes the pair with ```minimum LCM(LM(f), LM(g))```. But this is less efficient in some contexts such as when all the input polynomials have the same leading term and hence all critical pairs are equal. Above ```sel_normal``` can replace the ```select``` function since it's proven efficiency over ```sugar```.
 
-## F4 with analysis on approaches for differing contexts
+## F4 Implementation with Analysis on Approaches For Differing Contexts
 
 In contrast to Buchberger, the F4 has more powerful criterion to remove useless critical pairs (S-polynomials). It should be noted that this algorithm does not provide an improvement in worst case scenario. But it is super fast in integer and modulo p polynomial than what can expect in previous implementation. Another factor which rises the speed is; even this algorithm works for any admissible ordering; the DRL ordering which gives the most efficient look for this algorithm. The 'sugar method' implementation on Buchberger gives rise to strong sequential ordering and hence results in difficulty in parallelization. F4 made it possible and provided a way of reducing simultaneously many polynomials utilizing linear algebra techniques. This ends with an analysis in which approach is better in what contexts. The pseudo code for F4[3] is given below.
 
@@ -98,7 +100,7 @@ symbolic_preprocessing():
 ```
 
 
-## Groebner walk
+## Groebner Walk
 
 In some application, a particular ordering of power products would make the Groebner basis computation efficient. In this context the computation should perform in this ordering and transform this Groebner basis to another Groebner basis which is based on the desired ordering. The Groebner walk is a technique which transforms such orderings from one monomial form to another. For ideals of zero dimensional (finite number of solution), ```fglm``` algorithm would be enough while for other generic ideals a more extensive algorithm like Groebner walk is needed. 
 
@@ -124,28 +126,65 @@ walk():
 ```
 
 
-The ```walk``` function will be called for the Groebner basis conversion in terms of ordering. To store and compare the vectors of term ordering, a utility class named ```CallMonomial``` will be created. This will be able to create instance of specific monomial orderings such as ```LexOrder```, ```GradedLexOrder```, ```ReversedGradedLexOrder```, corresponding ```InverseOrder```s and ```ProductOrder```. The ```walk``` call will be instantiated with arguments A Groebner basis (```G```) correspondent to an ideal (```I```) and the targeting terms ordering (```(<_2)```). The termination condition for the loop is given by ```w``` which is computed by a special function ```compute_last_w``` where if ```w``` is defined as ```oo``` (which represents a considerably large vector set), it will output the ```G``` as ```G'```. In ```compute_last_w```, the output will be ```min_<{of all v of V}``` where ```V := {v of (D(G) and C_{<_1,<_2}) for all w<v}``` and ```oo``` if V is empty. As long as ```w``` is valid, the generators, reduced Groebner basis ```H``` and ```H'``` will be computed. Finally the ```auto_reduce``` function will be called upon. The ```auto_reduce``` functions already implemented with ```Buchberger``` will be utilized here.
+The ```walk``` function will be called for the Groebner basis conversion in terms of ordering. To store and compare the vectors of term ordering, a utility class named ```CallMonomial``` will be created. This will be able to create instance of specific monomial orderings such as ```LexOrder```, ```GradedLexOrder```, ```ReversedGradedLexOrder```, corresponding ```InverseOrder```s and ```ProductOrder```. The ```walk``` call will be instantiated with arguments A Groebner basis (```G```) correspondent to an ideal (```I```) and the targeting terms ordering (```(<_2)```). The termination condition for the loop is given by ```w``` which is computed by a special function ```compute_last_w``` where if ```w``` is defined as ```oo``` (which represents a considerably large vector set), it will output the ```G``` as ```G'```. In ```compute_last_w```, the output will be ```min_<{of all v of V}``` where ```V := {v of (D(G) and C_{<_1,<_2}) for all w<v}``` and ```oo``` if V is empty. As long as ```w``` is valid, the generators, reduced Groebner basis ```H``` and ```H'``` will be computed. Finally the ```auto_reduce``` function will be called upon. The ```auto_reduce``` functions already implemented in ```Buchberger``` will be utilized here.
 
 
 ## Applications
 
-This is a work around in some existing code blocks which needs Groebner basis to support their operations such as integration of rational and transcendental functions and simplification of rational expression modulo a polynomial ideal.
+This is a work around in some existing code blocks which needs Groebner basis to support their operations such as simplification of rational expression modulo a polynomial ideal and integration functions including rational and transcendental. Moreover continue to extend the functions which needs Groebner bases to support their operations.
 
 
-#Tentative time plan
-
-Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
-
-A weekly basis time distribution for my activities is given below.
-
-[more to add]
+# Time Schedule
 
 
-# Me
+A weekly basis time distribution for my activities is given below. Before the coding phase kick off I have planned to continue the coding and provide a better working source code for this [patch](https://github.com/sympy/sympy/pull/7236). At the mean time I will try to have a more closer insight on already implemented algorithms related to Groebner basis. 
 
-I am a third year undergraduate student who is pursuing Electronic and Telecommunication Engineering BSc(Hons) degree in University of Moratuwa, Sri Lanka. This is my first ever attempt to any GSoC version. I have completed modules related to Linear Algebra, Programming, Modular Software Development, Data Structures and Algorithm, etc. Familiar with Python and with any other basic language. Apart from these, have experience in real time programming competitions such as IEEEXtreme, Google CodeJam, FB HackerCup, etc.
+* **May 19 - May 25:** Implement the "Normal strategy for F4" to improve the selection criteria
 
-As of me I am particularly keen on programming stuffs as well as mathematics and hence it would be an intriguing one off experience to deal with both ends in one platform. I have determined to devote 40 hours per week as to complete the project timely.
+* **May 26 - Jun 01:** Apply this strategy where the old ```select``` function have been used. Compare the outputs of undergoing functions and see whether those will give the desired outputs
+
+* **Jun 02 - Jun 08:** Implement F4 algorithm
+
+* **Jun 09 - Jun 15:** Finish and test the source code for F4
+
+* **Jun 16 - Jun 22:** Analyze which approach is better in what contexts. Implement an interface by defining the default Groebner basis computation algorithm as ```F4``` and providing user specification options to switch in to other algorithms as well 
+
+* **Jun 23 - Jun 29:** Measure the performance of F4 along with other Groebner basis algorithms and carry out the optimizations 
+
+* **Jun 30 - Jul 06:** Implement Groebner ```walk``` function with defining utility classes which support functions of walk
+
+* **Jul 07 - Jul 13:** Continue works on Groebner ```walk```
+
+* **Jul 14 - Jul 20:** Implement ```auto_order``` function to compromise the ```term``` ordering on which Groebner basis should be computed using run-time of computations over every possible ordering with a ```benchmark```
+
+* **Jul 21 - Jul 27:** Define ```order_options``` function which carries options to carry on the Groebner basis computation in either a specific term ordering or a heuristic way
+
+* **Jul 28 - Aug 03:** Integrate Groebner ```walk``` in to the ```order_options``` and check the performance. Apply the Groebner basis in functions which I have mentioned above
+
+* **Aug 04 - Aug 10:** Continue extending applications where the Groebner basis would be highly demanded to support the Groebner basis improvements
+
+At the meantime I would be able to push the changes as soon as I am done with a considerable amount of code as this would make the discussion on working progress more comprehensible. Along with these a document describing functions also will be delivered.
+
+## Post GSoC
+
+There are lots of researches underway in this particular [domain](http://scholar.google.com/scholar?q=researches+in+groebner+basis&hl=en&as_sdt=0&as_vis=1&oi=scholart&sa=X&ei=xxAoU8KGEsi4kgXYwYDIBA&ved=0CDAQgQMwAA). Several efficient selection criterion also being looked and tested. After successfully contributed to this project, I have determined to work on merging new proven efficient algorithms over old ones whenever possible.
+
+
+# Me and My Programming Background 
+
+I am a third year undergraduate student who is pursuing Electronic and Telecommunication Engineering BSc(Hons) degree in University of Moratuwa, Sri Lanka. This is my first ever attempt to any GSoC version. I have completed modules related to Linear Algebra, Programming, Modular Software Development, Data Structures and Algorithm, etc in the same university mentioned above. Familiar with C, C++, Java, JavaScript and especially with Python. Moreover I have coded some projects in Verilog, MATLAB, etc. Related to above mentioned modules, I could compile a GUI interface for student enrollment system, Library management system, etc. Truth to be told, I am still a beginner level user in version control platforms. Seniors guided me in this and also I went through resources in the web and could get the basic knowledge. Apart from these, have experience in real time programming competitions such as IEEEXtreme, Google CodeJam, FB HackerCup, etc.
+
+Briefly, I am particularly keen on programming stuffs as well as mathematics and hence it would be an intriguing one off experience to deal with these both ends in one platform. I have determined to devote 40 hours per week as to complete this project timely.
+
+## Contribution to SymPy
+
+The pull requests I have made related to SymPy are as follows.
+
+1. [Clear atoms(symbol) and use free_symbols instead #7272](https://github.com/sympy/sympy/pull/7272)
+
+2. [Improve degree calculation #7270 ](https://github.com/sympy/sympy/pull/7270)
+
+3. [Degree: Improving speed of polynomial's degree() #7236 ](https://github.com/sympy/sympy/pull/7236)
 
 
 # References
@@ -157,3 +196,11 @@ As of me I am particularly keen on programming stuffs as well as mathematics and
 3. http://www-salsa.lip6.fr/~jcf/Papers/F99a.pdf
 
 4. http://math.berkeley.edu/~ralph42/Grobner%20Talk%20Notes.pdf
+
+5. https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Sergiu-Ivanov%3A-Generic-Gr%C3%B6bner-Walk
+
+6. http://www.reduce-algebra.com/docs/groebner.pdf
+
+7. http://arxiv.org/pdf/math/0501345v3.pdf
+
+8. http://www.maplesoft.com/support/help/Maple/view.aspx?path=Groebner/Walk
