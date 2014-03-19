@@ -175,13 +175,13 @@ minimal=False, quick=False)`. We have to simplify it.
          and {2*k + 4| k in Intersection(Natural, Interval(-3, oo))}
        * tell that Union({2n + 1| n in Naturals},{2n | n in Naturals}) is same as
          Naturals
-       * Intersection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
+       * Intesection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
        * Finite sets can result from intersection of infinite sets.
    - Things like S.Intergers - S.Naturals also needs to work. We will have to
      define a Set Difference class.
    - Better imageset evaluator, that will need a more reliable solve.
    - More general set to native type converters, they include Bool to Set and Set to Bool conversion
-     for multi dimensional sets and booleans.
+     for multidimentional sets and bools.
 
 
 2. Here is the list of all the parameters and my comments on them
@@ -510,7 +510,7 @@ Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 
 ```
 
-**Dealing with parameterized solution**
+**Dealing with parametrised solution**
 
 ```
 In[]: unit_disk = imageset(Lambda((r, theta), (r * cos(theta), r * sin(theta))), Interval(0, 1) * Interval(0, 2*pi))
@@ -543,8 +543,8 @@ The new solvers will have a unified public interface as
 `solve(<expressions>, <ordered tuple of variables>, input_set=<domain of variables>)`
 with no other flags or parameter.
 The input set defines the domain of variables we using. Because getting all
-solutions might not be possible in general we can restrict our domain to answer
-the question "Have we found all solutions?".
+solutions might not be possible in general we can restric our domain to answer
+the question "Have we found all soltions?".
 
 Though the input_set parameter doesn't appear to very friendly.
 It will allow us to unambiguously represent various types of domains of
@@ -674,13 +674,8 @@ Out[]:
 ```
 
 
-**Notes**
 
-I have no major plans for summer and I will contribute full time for 40 - 50
-hours a week. My college restart in mid July but I will still be able to
-contribute full time since there will no exams or tests.
-
-# Timeline (tentative)
+## Timeline (tentative)
 
 #### Community Bonding period (21st April - 19th May) and Week 1 and 2 and 3
 
@@ -717,6 +712,11 @@ a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
 * Final brush up. And buffer period.
 
+**Notes**
+
+I have no major plans for summer and I will contribute full time for 40 - 50
+hours a week. My college restart in mid July but I will still be able to
+contribute full time since there will be no exams or tests.
 
 
 How do I fit in?
