@@ -1,6 +1,6 @@
 ### Personal Details:
 
-**Name**    : Avichal Dayal
+My name is Avichal Dayal and I am a second year Computer Science student at International Institute of Information Technology, Hyderabad.
 
 **Email**   : avichal.dayal@gmail.com
 
@@ -11,6 +11,13 @@
 **Github**  : avichaldayal
 
 ***
+
+### Programming and Mathematical background
+I have done coding in various high-level languages (C, C++, Python) with projects in Python and Python-related technologies(web2py). These include Data Visualization Comparator(analyzing images), signal analysis and web-applications.
+
+I was introduced to the open source community by my college's open source development group and I am amazed by the open source community. I have used svn before and I have become familiar with git by participating in SymPy's workflow. I have been using Linux for two years now.
+
+I have taken relevant courses in Math like Linear and Abstract algebra.
 
 ### Contribution:
 
@@ -45,10 +52,10 @@ Other CAS are capable of returning an infinite series in terms of a generating f
 
 Examples:
 ```
-In[1] := FormalSeries(exp(x), x, 0)
+In[1] := FormalSeries(exp(x), x, 0).as_summation()
 Out[1] := Summation(x**k/k!, (k, 0, oo))
 
-In[2] := FormalSeries(cos(x), x, 0)
+In[2] := FormalSeries(cos(x), x, 0).as_summation()
 Out[2] := Summation((-1)**k * x**(2*k) / (2*k)!, (k, 0, oo))
 ```
 * Asymptotic series:
@@ -105,24 +112,48 @@ Formal Series has two parts:
 
 Attributes:
 * Attribute 1: Sequence
+```
+In[1] := FormalSeries(seq=(1, 2, 3), x)
+Out[1] := 1 + 2*x + 3*x**2 + x**3 + 2*x**4 + 3*x**5 + x**6 + ...
+```
 * Attribute 2: Formula
-* Attribute 3: Recursion
-* Attribute 4: Function
-* Attribute 5: GenFunc (representated as summation(...))
-* Attribute 6: Interval
+```
+In[1] := FormalSeries(formula=(1/k, k), x)
+Out[1] := 1 + x + x**2/2! + x**3/3! + x**4/4! + ...
+```
+* Attribute 3: Recurrence equation
+* Attribute 4: Differential equation
+* Attribute 5: Function
+```
+Algorithm described below mentions how we can convert DE, RE or a function to a formula
+```
 
 Methods:
 * Method 1: simpleDE()
+```
+Converts a function to a simple differential equation
+```
 * Method 2: DE-to-RE()
-* Method 3: simpleRE() - performs simpleDE and DE-to-RE()
+```
+Converts a differential equation to recurrence equation
+```
 * Method 4: solveRE()
-* Method 5: as_generating_func()
+```
+Solves recurrence equation to find a formula
+```
+* Method 5: as_summation()
+```
+Writes the infinite series in summation form
+```
 * Method 6: Add
 * Method 7: Multiply
 * Method 8: Convulate
 * Method 9: Invert
 * Method 10: Shift
 * Method 11: Composition
+```
+Various operations on series
+```
 
 **Representation of infinite series:**
 
@@ -242,11 +273,16 @@ In such cases, it is better to terminate early in the recursion process. Coeffic
 
 Relevant issue: [Issue 2958](http://code.google.com/p/sympy/issues/detail?id=2958)
 
-Quite a few special functions don't have their asymptotic as well as eval_nseries method implemented. I already implemented it for fresnel integrals and it won't take long for other functions.
+Quite a few special functions don't have their asymptotic as well as eval_nseries method implemented. I already implemented it for ```fresnel integrals``` and it won't take long for other functions.
 Also after this I think various test-cases will need to be added both to series and gruntz.
 In case expansion does not exist at infinity, functions need to be rewritten in terms of exponential functions.
-
 For this I would refer [5] as it has extensive information related to this.
+
+***
+
+### Notes
+I have no other plans in summer and I am would dedicate 40 hours a week to complete my work according to my timeline.
+Most of the references have pseudo-code given in their paper and I would refer them for my help. I plan to be an active SymPy contributor after GSoC period and continue work on the series module in particular.
 
 ***
 
