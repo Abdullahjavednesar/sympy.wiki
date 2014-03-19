@@ -2,11 +2,11 @@
 
 ## About me
 ###Basic Information
-**Name** Sudhanshu Mishra<br/>
-**Email** mrsud94@gmail.com<br/>
-**IRC** debugger22<br/>
-**GitHub** debugger22<br/>
-**Blog** http://lifelesscode.blogspot.com<br/>
+**Name**: Sudhanshu Mishra<br/>
+**Email**: mrsud94@gmail.com<br/>
+**IRC**: debugger22<br/>
+**GitHub**: debugger22<br/>
+**Blog**: http://lifelesscode.blogspot.com<br/>
 
 ###Background Work and Programming Skills
 I am a second year undergraduate student of Information Systems at BITS Pilani, India.
@@ -19,7 +19,10 @@ We want to extend the hardware programming concepts to Python.
 
 A few of my other projects can be seen at https://github.com/debugger22. I use xubuntu, Sublime text for development. I've been using Git for a long time and have mastered the basics.
 ## Contributions to sympy
+
+######Merged
 * [Removed useless argument, added tests for wigner.racah(), Fixed error for half integers](https://github.com/sympy/sympy/pull/2992) which fixed [Issue 2767](https://github.com/sympy/sympy/issues/2767)
+* [Added DFT matrix in physics matrices](https://github.com/sympy/sympy/pull/7278)
 
 ## The Idea
 ### Abstract
@@ -29,11 +32,12 @@ My proposal intends to extend the work done related to optics in SymPy by introd
 
 This new addition will enable the users to solve Optics related problems very easily, rather than penning down the long and untidy formulas for solving equations after equations. It's about give the data and take away the result. Don't care about the arduous mid-way, dealing with non-linear equations under the baffling sign convention. Why should we care for this? We want the result.I want to make it intuitive.
 
-Introducing optics using SymPy will reduce a lot of effort in teaching, learning and the practical applications of the same. My project will cover majorly following branches of optics:
+Introducing optics using SymPy will reduce a lot of effort in teaching, learning and the practical applications of the same. My project will cover majorly following branches:
 
 * General Optics
 * Wave Optics
 * Major results used in optics
+* Adding documentations in the form of IPython notebooks of examples/illustrations provided in a fundamental optics book
 
 ###Inspiration
 My project proposal idea is inspired from my affection towards physics. Using the power of SymPy's mathematics it would be very easy to implement the results in optics. This idea is inspired by a book **Waves and Optics Simulations** by __[Consortium For Upper-Level Physics Software](http://physics.gmu.edu/~cups/wo.html)__.
@@ -43,7 +47,7 @@ This is the discussion in the mailing list, that led to finalizing my GSoC proje
 
 ###Theory
 ####General Optics
-######Concepts of light rays, reflection, refraction, optical path, Fermat's principle and dispersion.
+######Concepts of light rays, reflection, refraction, mirrors, lenses, optical path, Fermat's principle, etc.
 To derive one of the most fundamental principles in geometrical optics, it is appropriate to define a quantity called the optical path. The path ```d``` of a light ray in any medium is given by the product _velocity_ times _time_ i.e ```d=vt```.
 
 Results involving refraction using Prism(including thin prism), Lens Formula, Lens Makers' Formula will also be covered in this part. We can not go much into geometrical optics as it would require graphical representations of the diagram. Only generalized results would be implemented.
@@ -54,8 +58,6 @@ The time ```T``` a point of the electromagnetic wave needs to cover a path betwe
 ![Fermat's Principle](http://debugger22.github.io/images/sympy/fermatsprinciple.png)<br/>
 ```c``` is the speed of light in vacuum, ```ds``` an infinitesimal displacement along the ray, ```v = ds/dt``` the speed of light in a medium and ```n = c/v``` the refractive index of that medium.
 
-Later on, after adding wave optics, few results like Fresnel and Fraunhofer diffraction along with dispersion will be implemented.
-
 ######Small Aberrations
 A quantity of considerable interest in classical optics is the _Strehl_ definition `S`, which is defined as the ratio of the light intensity at the maximum of the diffraction pattern to that of the same instrument without aberrations. i.e.
 
@@ -65,28 +67,21 @@ A quantity of considerable interest in classical optics is the _Strehl_ definiti
 ####Wave Optics
 Partial differential equations are central to our understanding of physics. By using SymPy's PDE solvers we can demonstrate the similarities and differences between the various equations of wave optics.
 
-Following are some topics which can be covered under Wave Optics:
+Following are some topics which will be covered under wave optics:
 
-* Classical Wave Equation, SHM, Superposition
-* Fourier Analysis
-* YDSE and Fresnel's Bi-Prism
-* Maxwell's Equations
-* Scattering
+* Classical Wave Equation, SHM
+* Superposition of waves
+* Complex wave and Fourier analysis
+* Interference of two beams of lights
+* Fraunhofer Diffraction
+* Fresnel Diffraction
 
-####Major results used in optics
-######Cornu's Spiral and Fresnel's Integrals
-Fresnel integrals, S(x) and C(x), are two transcendental functions that are used in optics, which are closely related to the error function (erf). They arise in the description of far field Fresnel diffraction phenomena, and are defined through the following integral representations:
+    > Fresnel integrals, S(x) and C(x), are two transcendental functions that are used in optics, which are closely related to the error function (erf). They arise in the description of far field Fresnel diffraction phenomena, and are defined through the following integral representations:
+    ![Fresnel's Integrals](https://upload.wikimedia.org/math/1/a/0/1a04b2260300d3784dcc9848aed9e9c1.png)<br/>
+    > The simultaneous parametric plot of S(x) and C(x) is the Euler spiral (also known as the Cornu spiral or clothoid).
+    These integrals are used in the calculation of total intensity at a point on Cornu's spiral.
 
-![Fresnel's Integrals](https://upload.wikimedia.org/math/1/a/0/1a04b2260300d3784dcc9848aed9e9c1.png)<br/>
-The simultaneous parametric plot of S(x) and C(x) is the Euler spiral (also known as the Cornu spiral or clothoid).
-
-These integrals are used in the calculation of total intensity at a point on Cornu's spiral.
-
-######Computations related to thin lenses
-One of the most widely used thing in optics is computations related to thin lenses. This portion will contain all the results helpful in solving problems related to thin lenses.
-
-######Cauchy's Equation
-The first successful attempt to represent the curve of normal dispersion by an equation was made by Cauchy. His equation represents the curves in the visible region.
+* Scattering and Dispersion
 
 ###Implementation
 **Note:** Prototype examples have been provided wherever necessary. These examples are just the prototypes.
@@ -110,7 +105,7 @@ Cartesian sign convention will be followed everywhere dealing with the rays.
 >>> from sympy.physics.optics import *
 >>> A = Point(a, b, c)  #3D Point
 >>> B = Point(p, q, r)
->>> f = FermatsPrinciple(A=A,B=B,c=speed)  #his formula will be able to find any parameter when others are provided
+>>> f = FermatsPrinciple(A=A,B=B,c=speed)  #This formula will be able to find any parameter when others are provided
 >>> T = f.T  #Minimum time
 >>> S = f.S  #Optical path
 ```
@@ -128,31 +123,88 @@ Similarly thin lens equation will also be implemented.
 ###Timeline
 #####Community Bonding Period(April 21 - May 19)
 **Goal** : Community bonding
-* During this period I'll majorly focus on interacting with the contributors of ```sympy.physics.mechanics``` and ```sympy.physics.vector``` and ask guidance from my mentor which will make it easier for me to implement geometrical optics because it will be the most challenging part of my project.
-* I might also start coding in this period.
+* During this period I'll majorly focus on interacting with the contributors of ```sympy.physics.calculus``` and ode/pde solvers and ask guidance from my mentor which will make it easier for me to implement these things because solving equations is the most challenging part of my project.
+* I will start adding modules which will be required in the application of optics. These modules will be mathematics of 3D Points, Vectors and their operations(including projection and rotation), Planes, etc.
 
-#####Week1 - Week5(May 19 - June 22)
-**Goal**: Implement Complete General Optics
-* I'll start with simple things like 3D points, light rays, fundamental principles of reflection and refraction, Fermat's principle and move to typical concepts such as Small Aberration.
-* It will be a major portion of my project.
+#####Week 1(May 19 - May 26)
+**Goal**: Implement Basic Geometrical Optics
+* In this week I'll start with simple things like rays, paraxial rays, fundamental principles of reflection and refraction and Fermat's principle
+* Introduction of spherical mirrors and parabolic mirrors
 
-#####Week6 - Week7(June 23 - July 7)
-**Goal**: Fix Bugs, Write Docs and tests, Send a PR
+#####Week 2(May 27 - June 2)
+**Goal**: Adding more to Geometrical Optics
+* Addition of concepts like thin lens, lens formula, combination of thin lenses, prism
+* Introduction of spherical aberration (including 5th order) and chromatic aberration
 
-#####Midterm Evalution
-* During this period I'll start writing code for waves.
-* Fix bugs if any
+#####Week 3(June 3 - June 9)
+**Goal**: Fix bugs, write docs and extensive tests
+* During this week I'll make sure that the work done in first two weeks are complete and foolproof.
+* I'll write descriptive docstrings, tests and fix bugs for the same
+* If time permits I'll add properties like Image Size, etc.
 
-#####Week8 - Week10(July 8 - July 28)
-**Goal**: Write complete Wave Optics
-* During this period I'll work on topics like Fourier Analysis, YDSE, Scattering, etc.
+#####Week 4(June 10 - June 16)
+**Goal**: Start wave optics
+* During this week I'll write code for classical wave equation and simple harmonic motion
+* Introduction of properties like phase angles, phase velocity, wave velocity, amplitude, intensity, frequency and wavelength
 
-#####Week11 - Week12(July 29 - August 12)
-**Goal**: Write Major results used in optics
-* During this period I'll write the functions discussed above in theory.
+#####Week 5(June 17 - June 23)
+**Goal**: Superposition of waves
+* This period will include following work
+    * Addition of SHMs along the same line and right angles
+    * Vector additions of amplitudes
+    * Superposition of two/many waves
 
-#####Week13(August 13 - August 19)
-**Goal**: Fix Bugs, Write Docs and tests, Get the PR merged
+#####Week 6(June 24 - June 30)
+**Goal**: Complex wave and Fourier analysis
+* During this period I'll write code to represent complex waves
+* Code to represent complex waves as Fourier series and analysis of the same as discussed in the theory
+
+#####Week 7(July 1 - July 7)
+**Goal**: Add interference of two beams of lights
+* This period will include following work
+    * Relations/results in Young's experiment (double source interference)
+    * Fresnel's biprism method of interference
+* Write descriptive docs and extensive tests and bug fixes of any
+
+####Midterm Evaluation
+
+#####Week 8(July 8 - July 14)
+**Goal**: Continuing the interference
+* Add equation of intensity of fringe
+* Add concept of positions of the maxima and minima
+* Addition of following work related to interference involving multiple reflections
+    * Newton's Rings
+    * Complex amplitudes
+    * Intensity function
+
+#####Week 9(July 15 - July 21)
+**Goal**: Add Fraunhofer diffraction
+* This topic includes:
+    * Diffraction by a single slit
+    * Rectangular aperture and its intensity
+    * Resolving powers
+
+#####Week 10(July 22 - July 28)
+**Goal** Add Fresnel diffraction and scattering
+* During this period I'll add results involved in Fresnel diffraction including 
+    * Cornu's spiral
+    * Fresnel's integrals
+    * Solving diffraction problems using Fresnel's integrals
+* Add Rayleigh's law of scattering
+
+#####Week 11(July 29 - August 4)
+**Goal**: Add dispersion and extensive docs and tests of last three weeks
+* Dispersion of a prism
+* Cauchy's equation
+* Sellmeier's equation
+
+#####Week 12 - 13(August 5 - August 19)
+**Goal**: Write iPython notebooks for illustrations of a book for docs
+* In this week I'll write examples provided in a book of the topics which I'v already implemented during the summer in form of iPython notebooks. As suggested by Ondrej Certik, it would be a valuable resource for sympy docs.
+* In case of errors, I'll fix them simultaneously. 
+
+#####Post GSoC
+Post GSoC I'll be studying quantum optics and its application and usage in a CAS like SymPy. If it happens to be worthy, I'll write code for them.
 
 ###References
 * W. Brouwer, _Matrix Methods in Optical Instrument Design_, Benjamin(1963)
