@@ -61,16 +61,16 @@ I will use browser to render the javascript generated locally, (if the user want
 Due to its present integration with Three.js i will write the sliders with dat.gui . this is an awesome library which directly plays with the Three.js to change it parameters which changes the plot Client Side,
 This is the main reason that it **outperforms matplotlib**.
 
-After implementing the above the user will have the option to"
+After implementing the above the user will have the option to"<br>
 1. Pan the plot and load another region<br> 
-For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.
+For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
 2. Change the particular equation to plot another 3D plot in the browser itself<br>
-This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a>
-3. Zooming the plot<br>
-Just mouse controls can also be used like <code>wheel</code> for zooming.
+This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
+3. Zooming the plot<br><br>
+Just mouse controls can also be used like <code>wheel</code> for zooming<br>.
 4. Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui.<br>
-This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.
-5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].
+This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.<br>
+5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
 ##Implementation of the Idea
