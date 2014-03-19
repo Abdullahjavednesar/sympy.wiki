@@ -24,7 +24,8 @@ I participated in last year's GSoC and got accepted by SymPy to develop a Diopha
 
 ### Patch Requirement
 
-To be updated.
+I have several PR that are merged into the SymPy code base. [#2168](https://github.com/sympy/sympy/pull/2168) is my first PR for implementing the Diophantine equation module.
+I have made several PR to CSymPy as well. Have a look at [#99](https://github.com/certik/csympy/pull/99) and [#103](https://github.com/certik/csympy/pull/103). 
 
 # Project: Linear Algebra Module for CSymPy
 
@@ -132,6 +133,9 @@ There are considerable number of algorithms which are there in SymPy but I haven
 
 I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain three members, a vector to store the elements, number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure.
 
+In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently have a set of algorithms for Sparse matrices.
+
+# 
 # Tentative Schedule
 
 To be updated.
