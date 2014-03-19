@@ -85,14 +85,20 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
 
     class DenseMatrix: public MatrixBase {
     public:
-        
+        // Should implement all the virtual methods from MatrixBase
+        // and throw an exception if a method is not applicable.
+        // add_matrix and mul_matrix will have to find the correct function
+        // to call depending on the `other` argument.
     private:
-        std::vector<Basic> m;
+        std::vector<RCP<Basic>> m;
     };
 
     class SparseMatrix: public MatrixBase {
     public:
-        
+        // Should implement all the virtual methods from MatrixBase
+        // and throw an exception if a method is not applicable.
+        // add_matrix and mul_matrix will have to find the correct function
+        // to call depending on the `other` argument.
     private:
     };
 
