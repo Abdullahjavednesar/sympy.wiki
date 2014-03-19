@@ -12,15 +12,17 @@ Github: thilinarmtb
 
 IRC: thilinarmtb on freenode
 
-I am a 3rd year undergraduate in Computer Science and Engineering Department, University of Moratuwa. Currently I am undergoing my compulsory training period for completing my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
+I am a 3rd year undergraduate of Computer Science and Engineering Department, University of Moratuwa. Currently I am undergoing my compulsory training period for completing my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
 
 ### Personal Background
 
 I have been programming for about six years now. I started programming with C and then learned C++ and after playing around with a few languages, ended with Python. At present, most of my coding is being carried out with C++ and python. Very recently, I have found Cython really interesting.
 
-Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work. I have worked under three different Linux flavours within past years. I started with Ubuntu then switched into Fedora and Debian respectively. Currently I am using Ubuntu again. I hardly ever use Windows and run it on a virtual machine If I have to.  
+Recently, I stopped using IDEs for development since they just make things complicated. I respect the KISS principle, Keep it simple, stupid. This made me switch to a simple gedit environment with some cool extensions for development and found this arrangement extremely easy to work with. I have worked under three different Linux flavours during past years. I started with Ubuntu then switched to Fedora and Debian respectively. Currently I am using Ubuntu again. I hardly ever use Windows and run it on a virtual machine If I have to.  
 
-I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2]. I enjoy solving problems using c++ and Python. I also have a little bit of interest in Data mining and have competed in a few competitions in Kaggle.
+I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2]. I enjoy solving problems using c++ and Python. I also have a little bit of interest in Data mining and have competed in a few competitions on Kaggle.
+
+I have taken an elementary linear algebra course module which covered most of the things in this proposal. I think it would provide me a good foundation to successfully finish this project.
 
 ### Patch Requirement
 
@@ -31,15 +33,17 @@ I have merged PRs in CSymPy as well. Have a look at [#99](https://github.com/cer
 
 ### Introduction
 
-Linear Algebra is a branch of mathematics dealing with vector spaces and linear mappings[1]. A vector space is a collection of vectors and vectors are defined using elements from a Field. These elements are known as scalars. A linear mapping *T* is a function from a vector space *V* to a vector space *W* so that the for any vectors **v1**, **v2**, **v** belong to *V* and scalar *a* we have *T*(**v1** + **v2**) = *T*(**v1**) + *T*(**v2**) and *T*(*a* **v**) = *a* *T*(**v**). If the dimension of the vector space *V* is *n* and the dimension of vector space *W* is *m* this relation can be represented by the equation **T = Av** where **A** is a *m x n* Matrix. In addition to this there are numerous concepts related to vectors and vector spaces like inner product spaces, span and basis and many more. 
+Linear Algebra is a branch of mathematics dealing with vector spaces and linear mappings[1]. A vector space is a collection of vectors and vectors are defined using elements from a Field. These elements are known as scalars. A linear mapping *T* is a function from a vector space *V* to a vector space *W* so that the for any vectors **v1**, **v2**, **v** belong to *V* and scalar *a* we have *T*(**v1** + **v2**) = *T*(**v1**) + *T*(**v2**) and *T*(*a* **v**) = *a* *T*(**v**). If the dimension of the vector space *V* is *n* and the dimension of vector space *W* is *m* this relation can be represented by the equation **T = Av** where **A** is a *m x n* Matrix. In addition to this there are numerous concepts related to vectors and vector spaces like inner product spaces, span and basis. 
 
-Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps the most interesting application of linear algebra is to solve a system of linear equations. A system of linear equations can be represented in Matrix notation as **Ax = b** where **A** is the coefficient Matrix , **x** and **b** are column matrices representing the variables and the constant terms respectively. Determinants, Cramer's rule and Gaussian elimination can be used to solve a system of linear equations and several other techniques are available depending on the domain of the solutions.
+Linear algebra is widely used by many professionals like statisticians, physicists, biologists, computer scientists, engineers, and social scientists. It's also widely used in simulations and modeling. Perhaps the most interesting application of linear algebra is to solve a system of linear equations. A system of linear equations can be represented in Matrix notation as **Ax = b** where **A** is the coefficient Matrix and **x** and **b** are column matrices representing the variables and the constant terms respectively. Determinants, Cramer's rule and Gaussian elimination can be used to solve a system of linear equations and several other techniques are available depending on the domain of the solutions.
 
 ### Philosophy
 
-Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. We can use them as optional dependencies or we can go with Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
+Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library, we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. We can use them as optional dependencies to avoid this conflict or we can go with Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
 
 On the other hand, libraries for symbolic Linear algebraic algorithms are not that common. To my knowledge Maxima and GiNac are the only libraries which support this. Maxima is written in Lisp and GiNac is GPL licensed. So, CSymPy will have to provide symbolic linear algebraic algorithms itself. This project mainly hopes to address the issue of creating a symbolic linear algebra library for CSymPy. This will be very useful in PyDy and many other areas.
+
+Also CSymPy is intended to be used by SymPy through python wrappers, the idea is not to worry about the API at the CSymPy level and just provide functions which actually do the required thing.
 
 # Deliverables
 
@@ -61,16 +65,48 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
 * Solutions of the system **Ax = b**
 * Miscellaneous
 
+# Basic Architecture
+
+I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain three members, a vector to store the elements, number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure.
+
+In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices.
+
+    class MatrixBase : public Basic {
+    public:
+        virtual RCP<const Matrix> add_matrix(const Matrix &other) const = 0;
+        virtual RCP<const Matrix> mul_matrix(const Matrix &other) const = 0;
+        virtual RCP<const Matrix> add_basic(const Basic &other) const = 0;
+        virtual RCP<const Matrix> mul_basic(const Basic &other) const = 0;
+
+    private:
+        unsigned row;
+        unsigned col;
+    };
+
+    class DenseMatrix: public MatrixBase {
+    public:
+        
+    private:
+        std::vector<Basic> m;
+    };
+
+    class SparseMatrix: public MatrixBase {
+    public:
+        
+    private:
+    };
+
 # Plan
 
 I plan to implement the module in separate phases as listed below.
 
 ### Phase #1
+
 This phase lays the foundation for all the other phases which follow. I wish to implement the basic structure of matrix class and the most basic operations which are in the heart of the module.
 
 * Matrix structure
 
-Good design is as little design is as possible. So We should concentrate on keeping things as simple as possible. When thinking about a representation for a Matrix at first we need to think about how we are going to store the elements. Both SymPy and GiNac [8] follows a similar method. SymPy stores elements in a flat list and GiNac stores them as a vector. In CSymPy we can use a vector that stores the objects of type `Basic` to do this as well. The reason to go for `Basic` instead of `Symbol` is that we can support `Add`, `Mul`, `Function` and all the types which are derived from `Basic`. Other two parameters needed are the row size and the column size. If number of the rows is *m* and number of columns is *n*, then the (i, j)th entry of the Matrix will be the *(i*m + j)th* element of the vector (both i and j are indexed from zero).
+Good design is as little design is as possible. So We should concentrate on keeping things as simple as possible. When thinking about a representation for a Matrix at first we need to think about how we are going to store the elements. Both SymPy and GiNaC [8] follows a similar method. SymPy stores elements in a flat list and GiNaC stores them as a vector. In CSymPy we can use a vector that stores the objects of type `Basic` to do this as well. The reason to go for `Basic` instead of `Symbol` is that we can support `Add`, `Mul`, `Function` and all the types which are derived from `Basic`. Other two parameters needed are the row size and the column size. If number of the rows is *m* and number of columns is *n*, then the (i, j)th entry of the Matrix will be the *(i*m + j)th* element of the vector (both i and j are indexed from zero).
 
 One might find that providing members to store determinant, rank or other fixed properties of the Matrix would speed up certain user requests as we don't need to re-calculate them over and over again. In my opinion, that kind of an architecture would be only beneficial if we know for sure that matrix is immutable and in that case, We can derive an Immutable Matrix class from this base class adding those required members.
 
@@ -78,15 +114,11 @@ One might find that providing members to store determinant, rank or other fixed 
 
 Transpose of a matrix involves swapping the *(i, j)th* element with the *(j, i)th* element. Scalar multiplication of a matrix by a scalar(here any type derived from Basic) is performed by multiplying each element of the matrix by that scalar. Addition of two matrices also is a trivial task and can only performed if the dimensions of the two matrices match. One has to add the the two corresponding vectors belonging to the matrices element wise and create a new Matrix from the dimensions and the new vector resulting from the addition. 
 
-Additional concerns should be made when two or more matrices are involved. That is in cases like `A + B + C`. Under the normal overloading of `+` this will first add `A` and `B` and store it's value in a temporary matrix `T`. Then `C` will be added to this `T` resulting in the final required result. We can avoid the creation of temporaries by using the ideas from here [9]. Basic idea is to overload the `+` operator to return a so called `Glue` object which contains the references of the argument matrices. We can then overload the copy operator to find all the references inside the Glue object and add all them up. result can be stored in one temporary vector unlike in the previous case.
+For matrix multiplication GiNaC uses the naive algorithm [10], which has the complexity *O(mnp)* when multiplying two matrices of dimensions *m x p* and *p x n*. There is a slightly more efficient method (specially for matrices with larger dimensions) known as Strassen algorithm [11]. Two implementations of the algorithm can be found, one by C [12] and other by Java [13]. Since there is no considerable performance difference between the naive method and Strassen method for smaller dimensions, this should be implemented if we have time at the end of the summer.
 
-For matrix multiplication GiNac uses the naive algorithm [10], which has the complexity *O(mnp)* when multiplying two matrices of dimensions *m x p* and *p x n*. There is a slightly more efficient method (specially for matrices with larger dimensions) known as Strassen algorithm [11]. Two implementations of the algorithm can be found, one by C [12] and other by Java [13]. 
+* Rank of a matrix
 
-* Row operations, Rank of a matrix, and sub-matrix
-
-Row operations can be performed by updating relevant elements in the vector. Rank of a matrix can be calculated by converting matrix into an upper triangular form and counting the non-zero rows. This implemented in GiNac [14]. Sub-Matrix can be formed by letting user specify which rows and columns to include or exclude. 
-
-TODO: Write a template of the Matrix Class
+Rank of a matrix can be calculated by converting matrix into an upper triangular form and counting the non-zero rows. This is implemented in GiNac [14].
 
 ### Phase #2
 
@@ -129,13 +161,7 @@ Linear systems are solved in SymPy using several methods based on LU, LDL and Ch
 
 There are considerable number of algorithms which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
 
-# Architecture
-
-I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain three members, a vector to store the elements, number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure.
-
-In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently have a set of algorithms for Sparse matrices.
-
-# 
+# If time permits
 # Tentative Schedule
 
 To be updated.
