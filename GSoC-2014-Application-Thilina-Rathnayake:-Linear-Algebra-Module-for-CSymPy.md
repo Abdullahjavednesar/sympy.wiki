@@ -65,7 +65,7 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
 I plan to implement the module in separate phases as listed below.
 
 ### Phase #1
-This phase lays the foundation for all the other phases which follow. I wish to implement the structure of matrix class and the most basic operations which are in the heart of the module.   
+This phase lays the foundation for all the other phases which follow. I wish to implement the structure of matrix class and the most basic operations which are in the heart of the module. 
 
 ### Architecture
 ### API
