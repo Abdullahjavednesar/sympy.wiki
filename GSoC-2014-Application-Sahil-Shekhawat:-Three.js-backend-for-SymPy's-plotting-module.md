@@ -13,13 +13,14 @@
 
 ### Background
 
-Hi everyone!,I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop and design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Their 3D plotting is not very nice, at-least not in the free version. You can  use their interactivity **"CDF" plugin** for browsers only in the pro version.
+Hi everyone!,I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop and design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Wolfram|Alpha's 3D plotting is not very nice, at-least not in the free version. You can  use their interactivity **CDF plugin** for browsers only in the pro version.
 
 ### Coding skills
 <p>I have done coding mainly in Python and C. I have been using Python from the past 1 year and I like Python because being a Python Programmer, I can complete a task in 2 months which takes a year in C++ or Java and its Dynamic typed nature is fantastic.</p>
 <p>I started Web Development soon after starting Python using frameworks like Django hosted on Google App Engine in our Software Development club.Also, I started using GIT after being involved in SymPy community and now I can use it quite well and during that period I became familiar with the SymPyGamma's codebase and coding styles.</p>
 <p>I belong to the Churches of Emacs.I started using Emacs about 6 months back firstly,It took a lot of time to understand the core and practice the keys but now it feels pretty awesome.I barely need to exit it.</P>
 <p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
+
 ## My contributions to SymPy community
 
 * (**Unmerged**) ``Implementing issue 22 of SymPyGamma11`` <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
@@ -34,35 +35,36 @@ I closed this pull due to bad code quality but i learned how to run tests before
 * (**Merged**) ``Ordering factorint factors and making the SymPyGamma's arrows clickable`` <a href="https://github.com/sympy/sympy_gamma/pull/33">#33</a>: <br>
 fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
 
-# The Project
+# **The Project: Three.js backend for plotting module**
+## Synopsis
+3D plotting module in SymPy is mainly based on <code>matplotlib</code> whose backend is **TkAGG** which is fairly slow (specially interactive features like panning of plots). Furthermore, SymPy's sub-projects like Gamma and Live cannot use it due to the python code execution limit and poor support of matplotlib on App Engine. If someone will be able to implement matplotlib support to these applications, that will also be slow.<br>
+To resolve this issue I propose a Three.js backend for SymPy itself which will serve to local users as well as to Gamma and Live. I will write this backend in Sympy itself so that this can further be used in any project and also the local users (who constitute about 99% of sympy's userbase) will also be able to use it. 
+Three.js supports HTML5 canvas2d and WebGL (if available),thus it is pretty fast on laptop and works on                Andriod and Iphones and everything else with HTML5 canvas.It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between Gamma and user (specified in the last point)
+My project will be based on the following three parts:
 
-## My Idea
-I feel that SymPyGamma is very nice but still it needs to be improved and for that I plan:<br>
-###1. To write <a hre="threejs.org">Three.js</a> frontend for 3D plotting on SymPyGamma.
+###1. Python base for the Three.js backend
+This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
 
-**SymPy** will provide the points for the plot which Three.js will render client side.
-Three.js supports HTML5 canvas2d and WebGL (if available),thus it is pretty fast on laptop and works on                Andriod and Iphones and everything else with HTML5 canvas.It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between Gamma and user (specified in the last point). It will also open the door for future development of Physics related animations from SymPy.Physics like PyDy into SymPy Gamma itself (if we want to).
+###2.Json ( link between Python and Javascript ) 
+Python base will create a Json which will be specific to SymPy  by using Sympy's <code>BaseBackend</code> ( base class of sympy's plotting). This Json file will server as the feeder for JavaScript backend. For reference see what mathics have (see there discussionn <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
 
-###2. Add the experimental support of Matplotlib on Google App Engine to SymPyGamma and export the plots generated by SymPy to the browser.
+###3. JavaScript part
+I will further write javascript which will use the json created by python to render the plot. This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is that the local users can also render the nice Three.js plots (see next part). and other project can also use the codes as it is.</br>
 
-Google App Engine have experimental support of matplotlib which i will integrate into sympygamma to get the plots from SymPy itself .As Google App Engine does not support interactivity feature of matplotlib, I have to recalculate for every change which limits the options of interactivity.This gap created by App Engine will be filed by Three.js. Matplotlib support will be there for quick reference but if user want more, then Three.js will come into play.
+I want to point out the issue of time limit imposed by App engine on Live and Gamma. This is the main reason that i am not using python to create JavaScript directly because this will be problematic for them.
 
-1. Change the scale.<br>
-Changing the scale doesnot require recalculations of the points thus can be by loading more points if the user wants it.
-2. Plot another equation.<br>
-Giving user to see another plot without searching again is a nice idea.
-3. Download the plot as PNG, PS, RAW, PDF, JPEG<br>
-The default backend for matplotlib on App Engine is AGG, which allows writing files in many formats(like SVGZ, PS, RAW, TIFF also). "JPEG" format can be produced by using PIL library support from the App Engine
+###4. Rendering JavaScript locally
+I will use browser to render the javascript generated locally, (if the user wants it as he can always choose matplotlib plots ) due to their dynamic nature and the JS library that makes it possible. To do so I will write a server script which will pass the static files containing the sliders to the browser. These sliders will be used to change the parameters which users can define according to their will.
+**Note**: This server will be small and will be used only locally. Gamma and Live will not use it.
 
-This way we will have two methods for 3D plotting and user can set its preferences between the two.
+###5. Interating dat.gui into the Three.js
+Due to its present integration with Three.js i will write the sliders with dat.gui . this is an awesome library which directly plays with the Three.js to change it parameters which changes the plot Client Side,
+This is the main reason that it **outperforms matplotlib**.
 
-###3. Add widgets to 3D plots by using <a href="http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage">dat.gui</a> [3] to manipulate the parameters.
-
-dat.gui is GUI widget which I will integarte into Three.js to change the parameters of the 3D plots plotted.Thus, after implementing this a user can do the follow.
-
+After implementing the above the user will have the option to"
 1. Pan the plot and load another region<br> 
 For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.
-2. Change the particular equation to plot another 3D plot.<br>
+2. Change the particular equation to plot another 3D plot in the browser itself<br>
 This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a>
 3. Zooming the plot<br>
 Just mouse controls can also be used like <code>wheel</code> for zooming.
@@ -70,7 +72,6 @@ Just mouse controls can also be used like <code>wheel</code> for zooming.
 This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.
 5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
-
 
 ##Implementation of the Idea
 Project will be in the following parts.
