@@ -99,7 +99,10 @@ Trace of a square matrix is the sum of it's diagonal elements. So we have to sum
 There are several ways to calculate the determinant. Currently SymPy uses three method to calculate the determinant. Bareiss algorithm, berkowitz algorithm and computation of the determinant by LU-decomposition.
 code is already there in SymPy so these can be easily implemented.
 
-SymPy uses multiple method when calculating inverses of the matrices also.
+SymPy uses three method when calculating inverses of the matrices too. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
+
+### Phase #3
+
 
 # Tentative Schedule
 
