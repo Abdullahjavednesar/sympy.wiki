@@ -73,10 +73,14 @@ Good design is as little design is as possible. So We should concentrate on keep
 
 One might find that providing members to store determinant, rank or other fixed properties of the Matrix would speed up certain user requests as we don't need to re-calculate them over and over again. In my opinion, that kind of an architecture would be only beneficial if we know for sure that matrix is immutable and in that case, We can derive an Immutable Matrix class from this base class adding those required members.
 
-* Matric Transpose, Addition and Multiplication.
+* Matrix Transpose, Addition and Multiplication.
 
 Transpose of a matrix involves swapping the *(i, j)th* element with the *(j, i)th* element. Addition of two
-matrices also is a trivial task. One has to add the the two corresponding vectors belonging to the matrices element wise and create a new Matrix with same dimensions and the new vector resulting from the addition. Additional concerns should be made when two or more matrices are involved. That is in cases like `A + B + C`. Normally, under the normal overloading of `+` this will first add `A` and `B` and store it's value in a temporary matrix `T`. Then `C` will be added to this `T` resulting in the final required result. We can avoid the creation of temporaries by using the ideas from here [9].
+matrices also is a trivial task and can only performed if the dimensions of the two matrices match. One has to add the the two corresponding vectors belonging to the matrices element wise and create a new Matrix from the dimensions and the new vector resulting from the addition. 
+
+Additional concerns should be made when two or more matrices are involved. That is in cases like `A + B + C`. Under the normal overloading of `+` this will first add `A` and `B` and store it's value in a temporary matrix `T`. Then `C` will be added to this `T` resulting in the final required result. We can avoid the creation of temporaries by using the ideas from here [9]. Basic idea is to overload the `+` operator to return a so called `Glue` object which contains the references of the argument matrices. We can then overload the copy operator to find all the references inside the Glue object and add all them up. result can be stored in one temporary vector unlike in the previous case.
+
+For matrix multiplication GiNac uses the naive algorithm [10], which has the complexity *O(mnp)* when multiplying two matrices of dimensions *m x p* and *p x n*. There is a slightly more efficient method (specially for matrices with larger dimensions) known as Strassen algorithm [11]
 
 ### Architecture
 ### API
@@ -105,3 +109,7 @@ matrices also is a trivial task. One has to add the the two corresponding vector
 [8] http://www.ginac.de/
 
 [9] http://conradsanderson.id.au/misc/sanderson_templates_lecture_uqcomp7305.pdf
+
+[10] http://hg.pynac.org/pynac/src/b7fe62bfb3a682773a7157d965deea2b85e3719c/ginac/matrix.cpp?at=default#cl-593
+
+[11] http://en.wikipedia.org/wiki/Strassen_algorithm
