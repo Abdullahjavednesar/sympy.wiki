@@ -48,7 +48,7 @@ This aimed to improve residue but I realized the need to implement asymptotic ex
 ### The Project:
 * Formal Power Series:
 
-Other CAS are capable of returning an infinite series in terms of a generating function or a sequence. I feel we should have this. Currently series() returns something like 1 + x + x**2/2 + O(x**3) while Mathematica and others are also capable of returning something like summation(x**n/factorial(n), (n, 0, oo)).
+Other CAS are capable of returning an infinite series in terms of a generating function or a sequence. I feel we should have this. Currently series() returns something like ```1 + x + x**2/2 + O(x**3)``` while Mathematica and others are also capable of returning something like ```summation(x**n/factorial(n), (n, 0, oo))```.
 
 Examples:
 ```
@@ -70,6 +70,14 @@ Out[1] := (1 – 1/(2*x**2) +1/(24*x**4) + O(1/x**6)) * exp(-x)
 In[2] := series((exp(exp(x)) * (exp(sin(l/x+l/exp( exp(x))))-exp(sin(1/x))), x=oo, 3)
 Out[2] := 1 + 1/x - 1/(2*x**3) + O(1/x**4)
 ```
+
+**Overall aim of the project:**
+* Infinite series from sequence, differential equation, recurrence equation or a function
+* Convert function to summation (as a by product from above point)
+* Play with infinite series (addition, multiplication, invert, composition etc.)
+* Implement asymptotic series (MrvAsympt algorithm)
+* Special functions series implementation
+
 ***
 
 ### Timeline: (tentative)
@@ -102,11 +110,7 @@ Documentation, docstrings and stylistic changes where necessary
 
 ***
 
-### Implementation details:
-Formal Series has two parts:
-* Give a sequence / formula / recurrence relation to generate an infinite series.
-* Give a function to get an infinite series in terms of a generating function.
-
+### Formal Power Series
 **Basic class structure:**
 **<--FormalSeries-->**
 
@@ -242,7 +246,7 @@ eval_aseries and eval_nseries do. Although this algorithm can find series for er
 >>> ans = summation(a(n)*x**n, (n, 0, oo))
 ```
 
-**Asymptotic Expansion**
+### Asymptotic Expansion
 
 Relevant issue: [Issue 13](http://code.google.com/p/sympy/issues/detail?id=13)
 
@@ -261,13 +265,23 @@ The MrvAsympt algorithm described in [1] page-90 solves this
 
 Finding the most-rapidly varying term and rewriting expression in terms of omega is already implemented. After rewriting the expression, coefficients are recursively expanded in terms of their most rapidly varying subexpression.
 
-Algorithm is terminated when coefficients become constant. Special handling in case recursion never terminates by keeping an upper bound or Heirarchical series.
+Algorithm is terminated when coefficients become constant. Special handling is done in case recursion never terminates by keeping an upper bound or Heirarchical series.
+
+```
+(a) Determine set of mrv subexpressions
+(b) Choose w from above set and rewrite other expressions as g(x) = h(x)*w**p
+(c) Compute series around w = 0
+```
+Reference [1] and [4] give a detailed explanation and it won't be much trouble implementing this.
 
 **2) Heirarchical series**
 
 There are cases like exp(1/x + exp(-x**2) * (exp(a*x) - exp(b*x))  - exp(1/x)
 whose asymptotic expansion using the above algorithm will result in a complicated expansion.
 In such cases, it is better to terminate early in the recursion process. Coefficients need not be expanded completely. Also sometimes not expanding coefficients results in a more informative expansion.
+```
+
+```
 
 **3) Special functions**
 
@@ -278,10 +292,15 @@ Also after this I think various test-cases will need to be added both to series 
 In case expansion does not exist at infinity, functions need to be rewritten in terms of exponential functions.
 For this I would refer [5] as it has extensive information related to this.
 
+List of functions that don't have the ```_eval_nseries```, ```_eval_aseries``` methods implemented:
+* Bessel functions
+* Error functions
+
 ***
 
 ### Notes
 I have no other plans in summer and I am would dedicate 40 hours a week to complete my work according to my timeline.
+
 Most of the references have pseudo-code given in their paper and I would refer them for my help. I plan to be an active SymPy contributor after GSoC period and continue work on the series module in particular.
 
 ***
