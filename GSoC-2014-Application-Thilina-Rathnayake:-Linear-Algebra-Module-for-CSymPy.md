@@ -73,10 +73,11 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
 
     class MatrixBase : public Basic {
     public:
-        virtual RCP<const Matrix> add_matrix(const Matrix &other) const = 0;
-        virtual RCP<const Matrix> mul_matrix(const Matrix &other) const = 0;
-        virtual RCP<const Matrix> add_basic(const Basic &other) const = 0;
-        virtual RCP<const Matrix> mul_basic(const Basic &other) const = 0;
+        // These functions create a new instance of MatrixBase containing the result
+        virtual RCP<const MatrixBase> add_matrix(const MatrixBase &other) const = 0;
+        virtual RCP<const MatrixBase> mul_matrix(const MatrixBase &other) const = 0;
+        virtual RCP<const MatrixBase> add_basic(const Basic &other) const = 0;
+        virtual RCP<const MatrixBase> mul_basic(const Basic &other) const = 0;
 
     private:
         unsigned row;
@@ -87,7 +88,7 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
     public:
         // Should implement all the virtual methods from MatrixBase
         // and throw an exception if a method is not applicable.
-        // add_matrix and mul_matrix will have to find the correct function
+        // add_matrix, mul_matrix will have to find the correct function
         // to call depending on the `other` argument.
     private:
         std::vector<RCP<Basic>> m;
@@ -100,7 +101,18 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
         // add_matrix and mul_matrix will have to find the correct function
         // to call depending on the `other` argument.
     private:
+
     };
+
+    RCP<const DenseMatrix> mul_dense_dense(DenseMatrix, DenseMatrix);
+    RCP<const DenseMatrix> add_dense_dense(DenseMatrix, DenseMatrix);
+    RCP<const DenseMatrix> mul_dense_basic(DenseMatrix, Basic);
+    RCP<const DenseMatrix> add_dense_basic(DenseMatrix, Basic);
+
+    RCP<const SparseMatrix> mul_sparse_sparse(SparseMatrix, SparseMatrix);
+    RCP<const SparseMatrix> add_sparse_sparse(SparseMatrix, SparseMatrix);
+    RCP<const SparseMatrix> mul_sparse_basic(SparseMatrix, Basic);
+    RCP<const SparseMatrix> mul_sparse_sparse(SparseMatrix, SparseMatrix);
 
 # Plan
 
