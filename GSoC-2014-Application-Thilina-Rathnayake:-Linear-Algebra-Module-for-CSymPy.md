@@ -88,9 +88,11 @@ TODO: Write a template of the Matrix Class
 
 ### Phase #2
 
-In phase two, I mainly wish to focus on matrix decomposition and square matrices related algorithms. This is where the actual interesting and useful things are going to happen like inversion.
+In phase two, I mainly wish to focus on matrix decomposition and square matrices related algorithms.
 
-* Matrix decomposition
+* Matrix decompositions
+
+I wish to implement LU decomposition, LDL decomposition and Cholesky decomposition. Latter two are applicable only when Matrix is symmetric.
 
 * Trace, Determinant and Inverse
 
@@ -99,23 +101,35 @@ Trace of a square matrix is the sum of it's diagonal elements. So we have to sum
 There are several ways to calculate the determinant. Currently SymPy uses three method to calculate the determinant. Bareiss algorithm, berkowitz algorithm and computation of the determinant by LU-decomposition.
 code is already there in SymPy so these can be easily implemented.
 
-SymPy uses three method when calculating inverses of the matrices too. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
+SymPy uses three method when calculating inverses of the matrices as well. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
-Implementation is trivial, Just has to check whether the Matrix satisfies the respective definitions. 
+Implementation is trivial, just need to check whether the Matrix satisfies the respective definitions. 
 
 * Characteristic polynomial
 
-Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy currently implement this so it can be referred too.
-
-* Eigen values
+Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy's current implementation can also be used as a reference.
 
 ### Phase #3
 
+In this phase, I will focus on Eigen values / vectors and solving linear systems.
+
+* Eigen values /  vectors
+
+SymPy currently uses Berkovitz algorithm which can be used with symbolic elements. So we only have to implement something similar in CSymPy.
+
 * Solutions of the system **Ax = b**
+
+Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions.
+
 * Miscellaneous
 
+# Architecture
+
+# Challenges
+
+### I
 
 # Tentative Schedule
 
