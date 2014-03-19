@@ -24,8 +24,8 @@ I participated in last year's GSoC and got accepted by SymPy to develop a Diopha
 
 ### Patch Requirement
 
-I have several PR that are merged into the SymPy code base. [#2168](https://github.com/sympy/sympy/pull/2168) is my first PR for implementing the Diophantine equation module.
-I have made several PR to CSymPy as well. Have a look at [#99](https://github.com/certik/csympy/pull/99) and [#103](https://github.com/certik/csympy/pull/103). 
+I have made several PRs that are merged into the SymPy code base. [#2168](https://github.com/sympy/sympy/pull/2168) is my first PR for implementing the Diophantine equation module.
+I have merged PRs in CSymPy as well. Have a look at [#99](https://github.com/certik/csympy/pull/99) and [#103](https://github.com/certik/csympy/pull/103). 
 
 # Project: Linear Algebra Module for CSymPy
 
