@@ -54,7 +54,7 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
 * Square matrices
    * Trace, Determinant and Inverse
    * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
-   * characteristic polynomial
+   * Characteristic polynomial
    * Eigen values
 * Solutions of the system **Ax = b**
 * Miscellaneous
@@ -101,7 +101,20 @@ code is already there in SymPy so these can be easily implemented.
 
 SymPy uses three method when calculating inverses of the matrices too. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
 
+* Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
+
+Implementation is trivial, Just has to check whether the Matrix satisfies the respective definitions. 
+
+* Characteristic polynomial
+
+Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy currently implement this so it can be referred too.
+
+* Eigen values
+
 ### Phase #3
+
+* Solutions of the system **Ax = b**
+* Miscellaneous
 
 
 # Tentative Schedule
@@ -135,3 +148,5 @@ SymPy uses three method when calculating inverses of the matrices too. Currently
 [13] http://www.cs.huji.ac.il/~omrif01/Strassen
 
 [14] http://hg.pynac.org/pynac/src/b7fe62bfb3a682773a7157d965deea2b85e3719c/ginac/matrix.cpp?at=default#cl-1091
+
+[15]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
