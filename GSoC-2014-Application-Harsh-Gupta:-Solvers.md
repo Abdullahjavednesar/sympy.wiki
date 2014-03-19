@@ -175,13 +175,13 @@ minimal=False, quick=False)`. We have to simplify it.
          and {2*k + 4| k in Intersection(Natural, Interval(-3, oo))}
        * tell that Union({2n + 1| n in Naturals},{2n | n in Naturals}) is same as
          Naturals
-       * Intesection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
+       * Intersection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
        * Finite sets can result from intersection of infinite sets.
    - Things like S.Intergers - S.Naturals also needs to work. We will have to
      define a Set Difference class.
    - Better imageset evaluator, that will need a more reliable solve.
    - More general set to native type converters, they include Bool to Set and Set to Bool conversion
-     for multidimentional sets and bools.
+     for multi dimensional sets and booleans.
 
 
 2. Here is the list of all the parameters and my comments on them
@@ -510,7 +510,7 @@ Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 
 ```
 
-**Dealing with parametrised solution**
+**Dealing with parameterized solution**
 
 ```
 In[]: unit_disk = imageset(Lambda((r, theta), (r * cos(theta), r * sin(theta))), Interval(0, 1) * Interval(0, 2*pi))
@@ -523,6 +523,17 @@ In[]: unit_disk.subs({r: 1})  # Currently subs does do anything on the imageset
 
 ```
 
+**Assumptions and Sets**
+
+The assumption system and the set module are closely tied. Assumptions can answer questions like
+if k is in N, is k*(k+1)/2 in N?
+This will clearly help in resolving some of the set operations. Likewise
+algorithms in Set can be used in assumptions. I will try to implement to
+provide a clean interface to go back and forth between set and assumptions.
+Unfortunately it is not entirely clear at this point of time how that can be
+done. Some of the ideas are discussed here https://github.com/sympy/sympy/pull/2948#issuecomment-35789746 and on the mailing list https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk.
+
+
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
 This is the most important and challenging part of the project.
@@ -532,8 +543,8 @@ The new solvers will have a unified public interface as
 `solve(<expressions>, <ordered tuple of variables>, input_set=<domain of variables>)`
 with no other flags or parameter.
 The input set defines the domain of variables we using. Because getting all
-solutions might not be possible in general we can restric our domain to answer
-the question "Have we found all soltions?".
+solutions might not be possible in general we can restrict our domain to answer
+the question "Have we found all solutions?".
 
 Though the input_set parameter doesn't appear to very friendly.
 It will allow us to unambiguously represent various types of domains of
