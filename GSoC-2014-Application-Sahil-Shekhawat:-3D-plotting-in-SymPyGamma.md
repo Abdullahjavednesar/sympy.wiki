@@ -21,14 +21,15 @@ Hi everyone!,I am a first year Computer Science student at Indraprastha Institut
 <p>I belong to the Churches of Emacs.I started using Emacs about 6 months back firstly,It took a lot of time to understand the core and practice the keys but now it feels pretty awesome.I barely need to exit it.</P>
 <p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
 ## My contributions to SymPy community
-###Currently working on:
-* https://github.com/sympy/sympy_gamma/pull/32: <br>
-Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
-* https://github.com/sympy/sympy/pull/7251: <br>  **PATCH REQUIREMENT**<br>
-Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
 
-###Merged Pull Request:
-* https://github.com/sympy/sympy_gamma/pull/33: <br>
+* (**Unmerged**) https://github.com/sympy/sympy_gamma/pull/32: <br>
+Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
+* (**Unmerged**) https://github.com/sympy/sympy/pull/7303: <br>  **PATCH REQUIREMENT**<br>
+Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
+* (**Rejected**) https://github.com/sympy/sympy/pull/7251: <br>
+I closed this pull due to bad code quality but i learned how to run tests before commiting and debug it.
+
+* (**Merged**) https://github.com/sympy/sympy_gamma/pull/33: <br>
 fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
 
 # The Project
