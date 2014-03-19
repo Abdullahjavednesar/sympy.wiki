@@ -18,3 +18,4 @@ Project Proposals:
 * [GSoC 2014 Application Sachin Joglekar: Vector Calculus Package](https://github.com/pydy/pydy/wiki/GSoC-2014-Application%3A-srjoglekar246%3A-sympy.vector-module)  
 * [GSoC-2014-Application Jigar Mistry : Implement-Karr-algorithm ](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Jigar-Mistry-:-Implement Karr algorithm)
 * [GSoC-2014-Application Anurag Sharma : Risch Algorithm ](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Anurag-Sharma:-Risch-algorithm-for-symbolic-integration.)
+* [GSoC 2014 Application Sudhanshu Mishra : Optics Module](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Sudhanshu-Mishra-:-Optics-Module)
