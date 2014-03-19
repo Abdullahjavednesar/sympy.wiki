@@ -62,7 +62,7 @@ is working on Set Expressions at [#2721](https://github.com/sympy/sympy/pull/272
 
 * (**Merged**) `Fixed imageset for Interval` [#2723](https://github.com/sympy/sympy/pull/2723)
 It was my longest running PR and it lead to a lot of discussion on finding singularities,
-completeness of algorithms and on the robustness of solvers.
+completeness of algorithms and on the robustness of solvers. The function `sympy.calculus.singularities` was added in this PR.
 
 * (**Merged**) `Implemented inequation solver for continuous functions with finite number of solutions` [#2736](https://github.com/sympy/sympy/pull/2736)
 
@@ -137,19 +137,22 @@ numerical=True, minimal=False, warning=False, simplify=True,
 force=False, rational=True, manual=False, implicit=False,
 minimal=False, quick=False)`. We have to simplify it.
 
-3. Current solve isn't reliable enough. Currently it is not guaranteed that solve will
-   return all the solutions. The equations it solves. Or at least we should know when
-   it has not returned all the solutions. For example while evaluating imageset.
+
+3. The current solve is not reliable enough, it cannot guarantee that it has
+   found all the solutions. This can especially problematic in cases like
+   evaluating imageset where missing out solutions can lead to wrong results.
+   Moreover solve itself can output wrong result in tricky case like `y**w = z`.
+
 
 
 ## The Plan
 
 
 1. For the first issue I propose to return Set in cases we know the answer and
-   returning unevaluated Solve object in case solvers fail to get an answer or
+   an unevaluated Solve object in case solvers fail to get an answer or
    cannot guarantee that it has found all the solutions.
 
-   Though there was dissentment in past regarding returning set as a result of solve,
+   Though there was some dissentment in past regarding returning set as a result of solve,
    there were no objection in the resent discussions.
    The reasons for set to be appropriate output for solve are:
 
@@ -174,8 +177,8 @@ minimal=False, quick=False)`. We have to simplify it.
          Naturals
        * Intesection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
        * Finite sets can result from intersection of infinite sets.
-   - Things like S.Intergers - S.Naturals also needs to work. We will probably have to
-     implement a Set Difference class.
+   - Things like S.Intergers - S.Naturals also needs to work. We will have to
+     define a Set Difference class.
    - Better imageset evaluator, that will need a more reliable solve.
    - More general set to native type converters, they include Bool to Set and Set to Bool conversion
      for multidimentional sets and bools.
@@ -308,8 +311,6 @@ minimal=False, quick=False)`. We have to simplify it.
    a way that it will be aware of unsafe branches.
 
 
-
-
 ## Execution
 
 I plan to execute the project in three phases. After every phase we will have
@@ -348,7 +349,7 @@ In[]: soln.ind_vars
 Out[]: {x}
 
 In[]: soln.domain
-Out[]: Reals()
+Out[]: ℝ
 ```
 
 For multivariate solvers
@@ -360,7 +361,8 @@ In[]: soln.know_solutions
 Out[]: ImageSet(Lambda(c1, pi*c1/b), Integers)*Imageset(Lambda(c1, pi*c2))
 
 In[]: soln.domain
-Out[]: (-oo, oo) x (-oo, oo)
+Out[]: 2
+      ℝ
 
 In[]: soln.ind_vars
 Out[]: {x, y}
@@ -368,7 +370,6 @@ Out[]: {x, y}
 In[]: soln.parameters
 Out[]: {a, b}
 ```
-
 
 
 #### Set Infrastructure
@@ -385,7 +386,7 @@ Building the basic set infrastructure include
 
 - Usability options
    - Conversion to Relational
-   - Conversion to Dict
+   - Conversion to Dictionary
    - Extraction of Parameters and substituting it with some particular value
    - Conversion to lists
 
@@ -535,7 +536,7 @@ solutions might not be possible in general we can restric our domain to answer
 the question "Have we found all soltions?".
 
 Though the input_set parameter doesn't appear to very friendly.
-this parameter allows us to unambigiously represent various types of domains of
+It will allow us to unambiguously represent various types of domains of
 the variables. The axis is determined by the order in which variables appear in
 the variable list.
 
@@ -572,7 +573,7 @@ I plan to (other than being careful),
 * present the idea in non code form in wiki and documentation so that people
   not familiar with the code
   can point out the logical fallacies and come up with tricky test cases.
-* Whenever possible come up with formal prove of correctnes, or existing
+* Whenever possible come up with formal proof of correctness, or existing
   literature to back the implementation.
 
 
@@ -742,6 +743,7 @@ Relevant Issues/ Discussions and References
 1. [#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
 1. [#6547](https://github.com/sympy/sympy/issues/6547)  Cannot solve multivariate inequalities
 1. [#5464](https://github.com/sympy/sympy/issues/5464) solve(inequality) should have an option to return a set of intervals
+1. [Why Computer Algebra Systems Can't Solve Simple Equations](http://www.cs.berkeley.edu/~fateman/papers/y=z2w.pdf)
 1. [syntax for results of solve() and dsolve()](https://groups.google.com/forum/#!topic/sympy/QMr7dds8tSI), it is a very old thread (May 2009) and it mainly compares the output of solve() of Maple and Mathematica.
 1. [Add cardinality to sets #2995](https://github.com/sympy/sympy/issues/2995)
 1. [Review of Symbolic Solvers](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.44.9444&rep=rep1&type=pdf)
