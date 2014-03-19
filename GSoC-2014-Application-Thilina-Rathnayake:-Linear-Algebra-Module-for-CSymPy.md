@@ -36,7 +36,7 @@ Linear algebra is widely used by many professionals like statisticians, physicis
 
 ### Philosophy
 
-Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. So the only remaining choice is Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
+Currently there are various libraries available which have been specifically designed to perform Numerical Linear Algebraic algorithms. There are very fast numerical libraries like FLINT [3] which is written in C. Also there are C++ libraries like Linbox [4] and LELA [5]. FLINT, Linbox and LELA supports arbitrary precision calculations as well. Reusing these libraries will make a lot of sense rather than re-implementing them ourselves for several reasons. One serious advantage is that these libraries has been used for a considerable time and have proven their capabilities. Most of the bugs have been identified and fixed. Also, it is almost unlikely that our very own implementations (if we decide to do it) can beat them in performance (at least not in near future). So by using these existing libraries, we can very quickly have a well tested and high speed numerical linear algebra module in CSymPy. Although there are very compelling advantages in using a library we have to make sure that we don't sacrifice CSymPy's maintainability, extensibility or user-friendliness in doing so. To my knowledge both FLINT and LELA are released with GNU General public license which is incompatible with CSymPy's MIT license. We can use them as optional dependencies or we can go with Linbox. But Linbox has hard dependencies on Givaro [6] and fflas-ffpack [7].
 
 On the other hand, libraries for symbolic Linear algebraic algorithms are not that common. To my knowledge Maxima and GiNac are the only libraries which support this. Maxima is written in Lisp and GiNac is GPL licensed. So, CSymPy will have to provide symbolic linear algebraic algorithms itself. This project mainly hopes to address the issue of creating a symbolic linear algebra library for CSymPy. This will be very useful in PyDy and many other areas.
 
@@ -65,7 +65,15 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
 I plan to implement the module in separate phases as listed below.
 
 ### Phase #1
-This phase lays the foundation for all the other phases which follow. I wish to implement the structure of matrix class and the most basic operations which are in the heart of the module. 
+This phase lays the foundation for all the other phases which follow. I wish to implement the basic structure of matrix class and the most basic operations which are in the heart of the module.
+
+* Matrix structure
+
+Good design is as little design is as possible. So We should concentrate on keeping things as simple as possible. When thinking about a representation for a Matrix at first we need to think about how we are going to store the elements. Both SymPy and GiNac [8] follows a similar method. SymPy stores elements in a flat list and GiNac stores them as a vector. In CSymPy we can use a vector that stores the objects of type `Basic` to do this as well. Other two parameters needed are the row size and column size. If number of the rows is *m* and number of columns is *n*, then the (i, j)th entry of the Matrix will be the *(i*m + j)th* element of the vector (both i and j are indexed from zero).
+
+One might find that providing members to store determinant, rank or other fixed property of the Matrix would speed up certain user requests as we don't need to re-calculate them over and over again. In my opinion, that kind of an architecture will only benefit if we know for sure that matrix is immutable and in that case, We can derive an Immutable Matrix class from this base class adding those required members.
+
+* Matrix Addition, Multiplication and Transpose.
 
 ### Architecture
 ### API
@@ -90,3 +98,5 @@ This phase lays the foundation for all the other phases which follow. I wish to 
 [6] https://forge.imag.fr/projects/givaro
 
 [7] http://linalg.org/projects/fflas-ffpack
+
+[8] http://www.ginac.de/
