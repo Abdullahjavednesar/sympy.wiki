@@ -22,14 +22,14 @@ Hi everyone!,I am a first year Computer Science student at Indraprastha Institut
 <p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
 ## My contributions to SymPy community
 
-* (**Unmerged**) https://github.com/sympy/sympy_gamma/pull/32: <br>
+* (**Unmerged**) ``Implementing issue 22 of SymPyGamma11 <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
 Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
-* (**Unmerged**) https://github.com/sympy/sympy/pull/7303: <br>  **PATCH REQUIREMENT**<br>
+* (**Unmerged**) ``Fixing the issue #7010 by making the count_ops() function to work with logic functions also``<a href="https://github.com/sympy/sympy/pull/7303">#7303</a>: <br>  **PATCH REQUIREMENT**<br>
 Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
-* (**Rejected**) https://github.com/sympy/sympy/pull/7251: <br>
+* (**Rejected**) ``Rejected pull request of the issue #7010`` <a href="https://github.com/sympy/sympy/pull/7251">#7251</a>: <br>
 I closed this pull due to bad code quality but i learned how to run tests before commiting and debug it.
 
-* (**Merged**) https://github.com/sympy/sympy_gamma/pull/33: <br>
+* (**Merged**) ``Ordering factorint factors and making the SymPyGamma's arrows clickable`` <a href="https://github.com/sympy/sympy_gamma/pull/33">#33</a>: <br>
 fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
 
 # The Project
