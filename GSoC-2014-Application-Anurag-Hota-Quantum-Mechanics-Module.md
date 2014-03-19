@@ -1,0 +1,80 @@
+`**Still in Progress**`
+
+# About Me:
+* Name:Anurag Hota
+* University:Birla Institute Of Technology and Science,Pilani
+* Branch:B.E.Computer Science, M.Sc Physics
+* Email: ahota92@gmail.com
+* Github:anuraghota
+
+# Bio:
+I am a 3rd year undergraduate og BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics.
+
+# Programming Background:
+I am quite comfortable with Python as I have been using it for past 2 years. The other languages I am comfortable with are C and Java.
+Being a dualite in Physics, using SymPy for the physics module has been of great help and I am willing to expand it further and complete 
+the other incomplete modules. I am new to Git and I am still trying to understand its working.
+
+# Contributions To Sympy:
+I will make sure I will try to merge the unmerged issues soon.
+* 2978 - Time Dependent/Independent Perturbation - Expansion Of Phyics Quantum Module 
+
+* 2720 -eliminate() - An eliminate function- Pull request referencing it is 3005
+
+# Why This Project:
+Extending the Physics Quantum Mechanics module would be an important addition in SymPy which will help further in the extension of Nuclear Physics module
+as well as Advanced Quantum mechanics. I am quite acquainted with the Physics theories and thus would love to work in its extension.
+
+# Qualifications:
+Being a Physics dualite, i have completed formal course in Quantum Mechanics I, Quantum Mechanics II and currently studying the Nuclear Mechanics course.
+Alongwith this, i have completed Computational Physics etc which might help further.
+
+# Project Idea:
+## Abstract:
+### Dirac notation:
+Currently, in sympy.physics.quantum there is some code for symbolic Dirac notation. I would like to continue to improve this code by adding additional features from quantum mechanics and implement it. I am planning to complete the Perturbation Theory ( both time dependent and time independent) as well as the Scattering Theory (elastic Scattering) as well as the s-wave Scattering Theory.
+
+### Perturbation Theory/Scattering Theory:
+In sympy.physics.quantum module, there is no code related to Perturbation theory. I am planning to implement both time dependent/independent Perturbation Theory 
+and the Scattering Theory initially. Then, I am planning to make the Perturbation theory more general so that it can be used for other mathematical calculations
+for approximate solutions.
+
+## Classes:
+* Perturbation Class with
+    Methods like:
+    * Time_Independent_Perturbation
+    * Time_Dependent Perturbation
+* Scattering Class with
+    Methods like:
+    * Fermi_Golden_Rule
+    * Differential_Cross_Section
+    * Total_Cross_Section
+    * Lippman_Schwinger
+    * Elastic Scattering
+    * S_Wave_Scattering  etc.
+
+## Implementation:
+### Perturbation:
+Using the sympy.physics.module, I am planning to pass the perturbed term inside the class.
+This searches for the term 't' and categorises as time independent/dependent.
+### Time Independent Perturbation:
+My Task here would be to return the nth order correction for the perturbed energy term for time independent perturbation.
+### Time Dependent Perturbation:
+My task here would be to return the transition rate for the time dependent Perturbation as it is one important factor for further calculations.
+### Scattering Theory:
+My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the differential cross section/total cross section
+as well as the Fermi's Golden Rule, Coulomb Scattering , Lippmann Schwinger equation,Scattering Amplitude and attractive square well Scattering etc.
+
+
+## Prototype:
+## Timeline:
+This is a rough estimate of my activities in the GSoC period.Before the actual coding period starts off, I will make sure I prepare a more detailed description and methods to be used plus I will try to have a more closer insight on already implemented techniques related to it.
+
+### Community Bonding Period:
+Objectives-
+
+Go through the Quantum module more thoroughly and play around with it to get more comfortable,make a detailed description of all the classes and the methods for the entire module. Write a blog post about this. Will involve clearing doubts from mentors in this stage.
+
+### Week 1-2
+Objectives-
+Map the different classes, structure it. Start implementing the Time Independent Perturbation Theory 
