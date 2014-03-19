@@ -163,15 +163,8 @@ Various operations on series
 
 Reference[1] talks about how we can represent infinite series and how operations can be done on it.
 Infinite series are usually represented by a generating function or a formula of some sort. That's the advantage compared to truncated series. There is no need to store the coefficients, they can be generated on the fly.
-I'm planning to represent it using ordered term of (coeff, exponent) knows as “lazy evaluation” in the literature.
 
-**Sequence**
-
-We will need a sequence object to represent sequences. This is already implemented here: 
-[https://github.com/goodok/sympy/tree/sequences/sympy/sequences](https://github.com/goodok/sympy/tree/sequences/sympy/sequences). 
-However the code is old and does not play nice with current SymPy structure. I plan to re-implement it based on a similar model.
-
-**Formal Power Series**
+Keeping in mind multi-variable series and also the latest development in series module i.e. Lpoly1, I plan to store it in the form c*X**a where X**a is a monomial in several variables.
 
 Implementation of routines to find generating function for a given function
 Reference [2] and [3] give an algorithm to do so
@@ -185,12 +178,20 @@ summation(A(j) * f(x).diff(x, j)), (j, 0, k)) where A(j) is a rational function 
 (b) Set n=1 and form the DE.
 (c) Solve for A(j)'s in the DE. If all are rational then break, else increase n by 1
 ```
-Example:-
+Example(step by step):-
 ```
 >>> simpleDE(exp(x) * sin(x))
 … For n = 1, A(0) = 1+cot(x) which is not rational in x
 … Try n = 2, DE = 2*exp(x)*cos(x) + A(1)*(exp(x)*(sin x + cos x)) + A(0)*exp(x)*sin(x )
 … Solving we get A(0) = 2, A(1) = -2 which are rational in x
+```
+Example(from references):-
+```
+In[1] := simpleDE(((1+x)/(1-x))**n, x)
+Out[1] := 2*n*f(x) + (x-1)*(x+1)*f(x).diff(x, 1)
+
+In[2] := simpleDE(asin(x), x)
+Out[2] := x*f(x).diff(x, 1) + (x-1)*f(x).diff(x, 2)
 ```
 
 **2) Convert DE to RE**
@@ -201,16 +202,24 @@ f.diff(x, k) * x**j -> pochhammer(n+1-j, k) * a(n+k-j)
 ```
 This is proved in Reference[3]. I didn't understand the proof completely but I don't think it will affect my work.
 
+Examples(from references):
+```
+In[1] := DEtoRE(2*n*f(x) + (x-1)*(x+1)*f(x).diff(x, 1), x)
+Out[1] := k*a(k) + 2*n*a(k+1) - (k+2)*a(k+2)
+```
 **3) Solving RE**
 
-Solvers already has the rsolve routine to solve recurrences which makes the task easier.
-(still working on it, unsure if current rsolve can handle all cases, if not will need to implement it based on algorithm given in [1] and [2])
+First part is to recognize the recurrence equation.
+```
+(a) If RE has constant coefficients then subsituting b(n) = a(n)*n! does the work. The corresponding equation can then be solved with rsolve
+(b) If RE contains only one summand on the right hand then it's of hypergeometric type which has known hypergeometric series corresponding to it.
+```
 
 **4) Rational Algorithm**
 
 This is a kind of heuristic which finds a generating function and an infinite series for a rational function f. 
 
-Given f, we apply a partial fractional decomposition to separate into terms of form c/(x-a)**n. These terms can then be expanded separately using binomial theorem. SymPy already has the apart function which makes this task easy.
+Given f, we apply a partial fractional decomposition to separate into terms of form c/(x-a)**n. These terms can then be expanded separately using binomial theorem. SymPy already has the ```apart function``` which makes this task easy.
 
 **5) Asymptotic** 
 
@@ -222,14 +231,46 @@ Also I was thinking of having formalSeries made separately for special functions
 eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential integral functions etc, as well, it might be better to implement for them separately.(needs decision)
 
 **7) Operations on FPS**
-* Addition
-* Multiplication
+
+I am aware of the difficulties in doing much with formal power series as of now. Our summation algorithms are not that great which limits a few of the following functionalities. However we can still implement it knowing that the final answer will not be in the most simplified form.
+* Addition:
+Addition and subtraction is term-wise
+
+Examples:
+```
+>>> ps1 = FormalSeries(seq=(1, 2, 3), x)
+>>> ps2 = FormalSeries(seq=(2, 3, 4), x)
+>>> ps1 + ps2
+3 + 5*x + 7*x**2 + 3*x**3 + 5*x**4 + 7*x**5 + ...
+```
+* Multiplication:
+If the final form is of Summation(c(n)*x**n, (n, 0, oo)) then c(n) is given as:
+```
+c(n) = summation(a(i)*b(n-i), (i, 0, oo))
+where a(i) and b(i) are coefficients of ps1 and ps2
+```
 * Inverse
+```
+>>> ps1 = Summation(a(n)*x**n, (n, 0, oo))
+>>> ps1.invert()
+Summation(b(n)*x**n, (n, 0, oo))
+where b(n) = -Summation(a(i)*b(n-i), (i, 0, oo))/a(0)
+```
 * Shift
+* Differentiation and Integration
+```
+This is term-wise differentiation and integration
+```
 * Composition
 * Convolution
 
-**Examples:**
+There exists a closed formula for composition of two power series and also to find the coefficients.
+This link mentions them clearly: [http://en.wikipedia.org/wiki/Fa%C3%A0_di_Bruno%27s_formula](http://en.wikipedia.org/wiki/Fa%C3%A0_di_Bruno%27s_formula)
+
+These are the ones that the current summation algorithms won't be able to simplify but it's better to implement them nonetheless in my opinion.
+
+
+**Sample run:**
 ```
 >>> formalseries(exp(x)*sin(x), x, 0)
 … procedure simpleDE(exp(x)*sin(x)):
@@ -280,7 +321,8 @@ There are cases like exp(1/x + exp(-x**2) * (exp(a*x) - exp(b*x))  - exp(1/x)
 whose asymptotic expansion using the above algorithm will result in a complicated expansion.
 In such cases, it is better to terminate early in the recursion process. Coefficients need not be expanded completely. Also sometimes not expanding coefficients results in a more informative expansion.
 ```
-
+In[1] := exp(1/x + exp(-x**2) * (exp(a*x) - exp(b*x))  - exp(1/x)
+Out[1] := exp(1/x)*(exp(a*x) - exp(b*x))*exp(-x*x) + exp(1/x)/2*(exp(a*x) - exp(b*x))**2*exp(-x*x)**2 + O(exp(-x*x)**3)
 ```
 
 **3) Special functions**
@@ -315,3 +357,7 @@ Most of the references have pseudo-code given in their paper and I would refer t
 [4] "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
 
 [5] http://mathworld.wolfram.com/ 
+
+**Relevant group discussions and PR**
+* [Lpoly1 by pernici](https://github.com/sympy/sympy/pull/295)
+* [Series expansion discussion](https://groups.google.com/forum/#!searchin/sympy/avichal/sympy/o214NoJ7tJY/5pj3Mn9I3G4J)
