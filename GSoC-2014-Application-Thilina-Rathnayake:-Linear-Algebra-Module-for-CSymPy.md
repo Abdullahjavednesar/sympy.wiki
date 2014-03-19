@@ -71,9 +71,12 @@ This phase lays the foundation for all the other phases which follow. I wish to 
 
 Good design is as little design is as possible. So We should concentrate on keeping things as simple as possible. When thinking about a representation for a Matrix at first we need to think about how we are going to store the elements. Both SymPy and GiNac [8] follows a similar method. SymPy stores elements in a flat list and GiNac stores them as a vector. In CSymPy we can use a vector that stores the objects of type `Basic` to do this as well. The reason to go for `Basic` instead of `Symbol` is that we can support `Add`, `Mul`, `Function` and all the types which are derived from `Basic`. Other two parameters needed are the row size and the column size. If number of the rows is *m* and number of columns is *n*, then the (i, j)th entry of the Matrix will be the *(i*m + j)th* element of the vector (both i and j are indexed from zero).
 
-One might find that providing members to store determinant, rank or other fixed property of the Matrix would speed up certain user requests as we don't need to re-calculate them over and over again. In my opinion, that kind of an architecture will only benefit if we know for sure that matrix is immutable and in that case, We can derive an Immutable Matrix class from this base class adding those required members.
+One might find that providing members to store determinant, rank or other fixed properties of the Matrix would speed up certain user requests as we don't need to re-calculate them over and over again. In my opinion, that kind of an architecture would be only beneficial if we know for sure that matrix is immutable and in that case, We can derive an Immutable Matrix class from this base class adding those required members.
 
-* Matrix Addition, Multiplication and Transpose.
+* Matric Transpose, Addition and Multiplication.
+
+Transpose of a matrix involves swapping the *(i, j)th* element with the *(j, i)th* element. Addition of two
+matrices also is a trivial task. One has to add the the two corresponding vectors belonging to the matrices element wise and create a new Matrix with same dimensions and the new vector resulting from the addition. Additional concerns should be made when two or more matrices are involved. That is in cases like `A + B + C`. Normally, under the normal overloading of `+` this will first add `A` and `B` and store it's value in a temporary matrix `T`. Then `C` will be added to this `T` resulting in the final required result. We can avoid the creation of temporaries by using the ideas from here [9].
 
 ### Architecture
 ### API
@@ -100,3 +103,5 @@ One might find that providing members to store determinant, rank or other fixed 
 [7] http://linalg.org/projects/fflas-ffpack
 
 [8] http://www.ginac.de/
+
+[9] http://conradsanderson.id.au/misc/sanderson_templates_lecture_uqcomp7305.pdf
