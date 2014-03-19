@@ -50,6 +50,7 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
+   * Adding, deleting rows / columns
 * Matrix decomposition
 * Square matrices
    * Trace, Determinant and Inverse
@@ -121,17 +122,19 @@ SymPy currently uses Berkovitz algorithm which can be used with symbolic element
 
 * Solutions of the system **Ax = b**
 
-Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions.
+Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. I wish to follow the same algorithms.
 
 * Miscellaneous
 
+There are considerable number of algorithms which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
+
 # Architecture
 
-# Challenges
-
-### I
+I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain three members, a vector to store the elements, number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure.
 
 # Tentative Schedule
+
+To be updated.
 
 # References
 
