@@ -50,12 +50,12 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
+* Matrix decomposition
 * Square matrices
    * Trace, Determinant and Inverse
    * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
    * characteristic polynomial
    * Eigen values
-* Matrix decomposition
 * Solutions of the system **Ax = b**
 * Miscellaneous
 
@@ -88,14 +88,18 @@ TODO: Write a template of the Matrix Class
 
 ### Phase #2
 
-In phase two, I mainly wish to focus on developing square matrices and related algorithms. This is where the actual interesting and useful things are going to happen like inversion.
+In phase two, I mainly wish to focus on matrix decomposition and square matrices related algorithms. This is where the actual interesting and useful things are going to happen like inversion.
 
+* Matrix decomposition
 
-### Architecture
-### API
-### Advantages
+* Trace, Determinant and Inverse
 
-# Plan
+Trace of a square matrix is the sum of it's diagonal elements. So we have to sum up the elements of the form *i*n+ i* for i in [0, 1, ..., n-1].
+
+There are several ways to calculate the determinant. Currently SymPy uses three method to calculate the determinant. Bareiss algorithm, berkowitz algorithm and computation of the determinant by LU-decomposition.
+code is already there in SymPy so these can be easily implemented.
+
+SymPy uses multiple method when calculating inverses of the matrices also.
 
 # Tentative Schedule
 
