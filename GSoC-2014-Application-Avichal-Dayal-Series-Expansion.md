@@ -165,6 +165,7 @@ Reference[1] talks about how we can represent infinite series and how operations
 Infinite series are usually represented by a generating function or a formula of some sort. That's the advantage compared to truncated series. There is no need to store the coefficients, they can be generated on the fly.
 
 Keeping in mind multi-variable series and also the latest development in series module i.e. Lpoly1, I plan to store it in the form c*X**a where X**a is a monomial in several variables.
+See the wikipedia link which describes the same method to represent the generating functions: [Wikipedia link](http://en.wikipedia.org/wiki/Formal_power_series#Power_series_in_several_variables)
 
 Implementation of routines to find generating function for a given function
 Reference [2] and [3] give an algorithm to do so
