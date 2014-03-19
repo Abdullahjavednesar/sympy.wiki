@@ -135,9 +135,8 @@ There are considerable number of algorithms which are there in SymPy but I haven
 
 I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain three members, a vector to store the elements, number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure.
 
-In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently have a set of algorithms for Sparse matrices.
-
-# 
+In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices.
+ 
 # Tentative Schedule
 
 To be updated.
