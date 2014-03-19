@@ -22,6 +22,8 @@ Recently, I stopped using IDEs for development since they just make things compl
 
 I participated in last year's GSoC and got accepted by SymPy to develop a Diophantine equation module. I successfully completed the project. A Lot of information about the project can be found in my blog [2]. I enjoy solving problems using c++ and Python. I also have a little bit of interest in Data mining and have competed in a few competitions in Kaggle.
 
+I have taken an elementary linear algebra course module which covered most of the things in this proposal. I think it would provide me a good foundation to successfully finish this project.
+
 ### Patch Requirement
 
 I have made several PRs that are merged into the SymPy code base. [#2168](https://github.com/sympy/sympy/pull/2168) is my first PR for implementing the Diophantine equation module.
