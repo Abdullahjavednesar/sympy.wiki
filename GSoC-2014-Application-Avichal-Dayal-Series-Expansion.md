@@ -17,7 +17,7 @@ I have done coding in various high-level languages (C, C++, Python) with project
 
 I was introduced to the open source community by my college's open source development group and I am amazed by the open source community. I have used svn before and I have become familiar with git by participating in SymPy's workflow. I have been using Linux for two years now.
 
-I have taken relevant courses in Math like Linear and Abstract algebra.
+Math has been a strong point for me. I have taken relevant courses in Math like Linear and Abstract algebra and I am quite familiar with the concepts.
 
 ### Contribution:
 
@@ -86,7 +86,7 @@ Basic class structure for FormalSeries and Sequence
 * Week 2: 
 Implement periodical, formula and recurrence sequences
 * Week 3: 
-Add test-cases for FormalSeries with sequences.
+Add test-cases for FormalSeries with sequences
 * Week 4: 
 Implement SimpleDE and DE-to-RE algorithms
 * Week 5: 
@@ -159,18 +159,20 @@ Writes the infinite series in summation form
 Various operations on series
 ```
 
-**Representation of infinite series:**
+**Representation of infinite series (important):**
 
 Reference[1] talks about how we can represent infinite series and how operations can be done on it.
 Infinite series are usually represented by a generating function or a formula of some sort. That's the advantage compared to truncated series. There is no need to store the coefficients, they can be generated on the fly.
 
-Keeping in mind multi-variable series and also the latest development in series module i.e. Lpoly1, I plan to store it in the form c*X**a where X**a is a monomial in several variables.
+Keeping in mind multi-variable series and also the latest development in series module i.e. Lpoly1, I plan to store it in the form ```c*X**a where X**a is a monomial in several variables```.
 See the wikipedia link which describes the same method to represent the generating functions: [Wikipedia link](http://en.wikipedia.org/wiki/Formal_power_series#Power_series_in_several_variables)
+With this there is no other special structure introduced like generating function, sequence etc. 
+
 
 Implementation of routines to find generating function for a given function
 Reference [2] and [3] give an algorithm to do so
 
-**1) Finding DE of degree k**
+**1) Finding DE of degree k (simpleDE)**
 
 We need to find DE of the following form: 
 summation(A(j) * f(x).diff(x, j)), (j, 0, k)) where A(j) is a rational function in x.
@@ -213,7 +215,7 @@ Out[1] := k*a(k) + 2*n*a(k+1) - (k+2)*a(k+2)
 First part is to recognize the recurrence equation.
 ```
 (a) If RE has constant coefficients then subsituting b(n) = a(n)*n! does the work. The corresponding equation can then be solved with rsolve
-(b) If RE contains only one summand on the right hand then it's of hypergeometric type which has known hypergeometric series corresponding to it.
+(b) If RE contains only one summand on the right hand then it's of hypergeometric type which has known hypergeometric series corresponding to it. (reference [2] page-2)
 ```
 
 **4) Rational Algorithm**
@@ -229,11 +231,14 @@ At points other than zero: FormalSeries at points other than zero can be done by
 **6) Special functions** 
 
 Also I was thinking of having formalSeries made separately for special functions similar to what 
-eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential integral functions etc, as well, it might be better to implement for them separately.(needs decision)
+eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential integral functions etc, as well, it will be better to implement for them separately.
 
 **7) Operations on FPS**
 
-I am aware of the difficulties in doing much with formal power series as of now. Our summation algorithms are not that great which limits a few of the following functionalities. However we can still implement it knowing that the final answer will not be in the most simplified form.
+I am aware of the difficulties in doing much with formal power series as of now. Our summation algorithms are not that great which limits a few of the following functionalities. However we can still implement it although the final answer will not be in the most simplified form.
+
+Reference[6] i.e. the wikipedia article on formal power series mentions the formula for various operations on FPS. 
+
 * Addition:
 Addition and subtraction is term-wise
 
@@ -258,9 +263,12 @@ Summation(b(n)*x**n, (n, 0, oo))
 where b(n) = -Summation(a(i)*b(n-i), (i, 0, oo))/a(0)
 ```
 * Shift
-* Differentiation and Integration
-```
+* Differentiation and Integration:
 This is term-wise differentiation and integration
+```
+>>> ps1 = Summation(a(n)*x**n, (n, 0, oo))
+>>> ps1.diff(x, 1)
+Summation(a(n)*n*x**(n-1), (n, 0, oo))
 ```
 * Composition
 * Convolution
@@ -333,16 +341,13 @@ Relevant issue: [Issue 2958](http://code.google.com/p/sympy/issues/detail?id=295
 Quite a few special functions don't have their asymptotic as well as eval_nseries method implemented. I already implemented it for ```fresnel integrals``` and it won't take long for other functions.
 Also after this I think various test-cases will need to be added both to series and gruntz.
 In case expansion does not exist at infinity, functions need to be rewritten in terms of exponential functions.
-For this I would refer [5] as it has extensive information related to this.
 
-List of functions that don't have the ```_eval_nseries```, ```_eval_aseries``` methods implemented:
-* Bessel functions
-* Error functions
+TODO part of each file describes the not-implemented part thoroughly. Many functions don't have their ```_eval_nseries``` and ```_eval_aseries``` method implemented. Even if they are, they can be represented in a nicer way. This should be possible to do as already there is enough literature available on the net. I would refer various resources along with [5] for information regarding this.
 
 ***
 
 ### Notes
-I have no other plans in summer and I am would dedicate 40 hours a week to complete my work according to my timeline.
+I have no other plans in summer and I would dedicate 40 hours a week to complete my work according to my timeline.
 
 Most of the references have pseudo-code given in their paper and I would refer them for my help. I plan to be an active SymPy contributor after GSoC period and continue work on the series module in particular.
 
@@ -357,8 +362,11 @@ Most of the references have pseudo-code given in their paper and I would refer t
 
 [4] "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
 
-[5] http://mathworld.wolfram.com/ 
+[5] http://mathworld.wolfram.com/
+
+[6] [Wikipedia - formal power series](http://en.wikipedia.org/wiki/Formal_power_series)
 
 **Relevant group discussions and PR**
 * [Lpoly1 by pernici](https://github.com/sympy/sympy/pull/295)
-* [Series expansion discussion](https://groups.google.com/forum/#!searchin/sympy/avichal/sympy/o214NoJ7tJY/5pj3Mn9I3G4J)
+* [Series expansion project discussion](https://groups.google.com/d/topic/sympy/o214NoJ7tJY/discussion)
+* [Series - various definitions and discussion](https://groups.google.com/d/topic/sympy/SlWVsSpoN5k/discussion)
