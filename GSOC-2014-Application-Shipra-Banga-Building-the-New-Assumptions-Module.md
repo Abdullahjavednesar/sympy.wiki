@@ -179,21 +179,6 @@ def newask(proposition, assumptions=True, context=global_assumptions,
 
 I will hope to solve all these issues in my project . 
 
-Also another thing that I plan on is researching on better methods to replace the current methods of knowledge base representation and querying structures. I looked into the Mathematical Knowledge Management Literature and read papers on Interactive Theorem Proving , Deductions and Ontological Engineering . One suggested model that can be implemented :
-
-* Representation :  The knowledge base can be depicted in the form of simple conceptual graphs that depict relations between the entities involved.
-For instance, 
-
-A ----> Between----->B&C--->Belongs_to---->StraightLine D
-
-Here A,B,C,D are entities and Between and BelongsTo are the relationships.So our facts can be represented in this form.
-
-* Query Answering : Query answering involves  verifying whether an assertion is true in a particular situation. Within the conceptual graph model, this can be done  by taking  the projection of a graph representing a query on a graph representing a particular geometric scene.
-For instance here, If the Query is whether 3 points that are aligned exist , we can make a conceptual graph to represent this query and take a projection of this on our initial model.
-
-This is a very general and a theoretical idea and I will work hard on implementing this and integrating it with the current working after discussing it with my mentor.
-
-
 ### First Part : Improving the Scalability of The Module And Organisational Aspects
 
 * Organisation in Form Of Modules :
@@ -249,6 +234,23 @@ So, in order to address this mammoth task, lets start small!!
 * Also, simple replacements can be done in the entire code one by one instead of making the switch in one big step.
 
 I believe , step by step , if an issue is addressed any huge challenging task can be finished and thats what I plan to do .
+
+# Extended Research 
+
+Another thing that I plan on is researching on better methods to replace the current methods of knowledge base representation and querying structures. I looked into the Mathematical Knowledge Management Literature and read papers on Interactive Theorem Proving , Deductions and Ontological Engineering . One suggested model that can be implemented :
+
+* Representation :  The knowledge base can be depicted in the form of simple conceptual graphs that depict relations between the entities involved.
+For instance, 
+
+A ----> Between----->B&C--->Belongs_to---->StraightLine D
+
+Here A,B,C,D are entities and Between and BelongsTo are the relationships.So our facts can be represented in this form.
+
+* Query Answering : Query answering involves  verifying whether an assertion is true in a particular situation. Within the conceptual graph model, this can be done  by taking  the projection of a graph representing a query on a graph representing a particular geometric scene.
+For instance here, If the Query is whether 3 points that are aligned exist , we can make a conceptual graph to represent this query and take a projection of this on our initial model.
+
+This is a very general and a theoretical idea and I will work hard on implementing this and integrating it with the current working after discussing it with my mentor.
+
  
 # References  
 1. Tom Bachmann's Proposal
