@@ -73,15 +73,25 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
 
     class MatrixBase : public Basic {
     public:
+        MatrixBase(unsigned row, unsigned col);
         // These functions create a new instance of MatrixBase containing the result
         virtual RCP<const MatrixBase> add_matrix(const MatrixBase &other) const = 0;
         virtual RCP<const MatrixBase> mul_matrix(const MatrixBase &other) const = 0;
         virtual RCP<const MatrixBase> add_basic(const Basic &other) const = 0;
         virtual RCP<const MatrixBase> mul_basic(const Basic &other) const = 0;
 
-        // to get the values of row and col
+        // To get the values of row and col
         unsigned nrows();
         unsigned ncols();
+
+        // These should be implemented by the derived classes. If not applicable raise
+        // an exception
+        virtual unsigned rank() const = 0;
+        virtual RCP<const Basic> det() const = 0;
+        virtual RCP<const MatrixBase> inv() const = 0
+        :
+        :
+        // and many more..
 
     private:
         unsigned row;
@@ -90,6 +100,7 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
 
     class DenseMatrix: public MatrixBase {
     public:
+        
         // Should implement all the virtual methods from MatrixBase
         // and throw an exception if a method is not applicable.
         // add_matrix, mul_matrix will have to find the correct function
