@@ -32,7 +32,7 @@ Based on [Issue 6434](https://github.com/sympy/sympy/issues/6434) Xor and ITE wi
 Checks whether the formula is in [NNF](http://en.wikipedia.org/wiki/Negation_normal_form) `is_nnf(expr)` or converts formula to NNF `to_nnf(expr)`. Conversion to NNF will remove all forms of implications, Xor, ITE and push the negation down to the literals. Currently, `eliminate_implications` is called by almost every function (which will now internally call `to_nnf`) and hence no extra time is wasted or compatibility issues will be raised for conversion of the Xor, ITE, Not to And/Or and hence the automatic evaluation can be safely omitted.
 
 ### Logical Equivalence
-`is_equivalent(expr1, expr2, … )` returns if the given expressions are [logically equivalent](http://en.wikipedia.org/wiki/Logical_equivalence). This is different from Equivalent as it returns the results instead of wrapping the arguments with the Equivalent operator. Additionally overload `==` to return `is_equivalent` as, a formula in any of its equivalent forms, is still the same formula. To return the exact match i.e. value as well as form `is` can be used.
+`is_equivalent(expr1, expr2, … )` returns True if the given expressions are [logically equivalent](http://en.wikipedia.org/wiki/Logical_equivalence). This is different from Equivalent as it returns the results instead of wrapping the arguments with the Equivalent operator. Additionally overload `==` to return `is_equivalent` as, a formula in any of its equivalent forms, is still the same formula. To return the exact match i.e. value as well as form `is` can be used.
 
 ```python
 >>> Xor(a, b)
@@ -129,7 +129,7 @@ ForAll({X, Y}, And(F(X), G(X)))
 >>> Exists(X, Exists(Y, F(X) & G(X)))
 Exists({X, Y}, And(F(X), G(X)))
 ```
-The last two examples require some discussion. Even though the syntax of the evaluated expression looks quite unnatural, it is both short and conveys the fact that the order of the variables are not important. Even the constructor of the Quantifiers will have to allow input in both the forms i.e. `Exists(X, expr)` and `Exists({X, Y}, expr)` or a common `Exists({X}, expr)`. However these are details I'd rather tackle in the implementation phase and go for the form most entailed by the architecture.
+The last two examples require some discussion. Even though the syntax of the evaluated expression looks quite unnatural, it is both short and conveys the fact that the order of the variables is not important. Even the constructor of the Quantifiers will have to allow input in both the forms i.e. `Exists(X, expr)` and `Exists({X, Y}, expr)` or a common `Exists({X}, expr)`. However these are details I'd rather tackle in the implementation phase and go for the form most entailed by the architecture.
 
 ### Ground, Closed, Free, Bound
 `is_ground(expr)` returns whether the given formula is ground (does not contain variables).<br/>
@@ -243,7 +243,7 @@ False
 ```
 
 ### Entailment
-Returns whether a formula is entailed by (logical consequence) of a set of formulas `entails(formula, formula_set={})`. When the formula set is empty it returns the validity of the given formula. The entailment is found by negating the formula and adding it to the formula set followed by resolution. If resolution returns False then (and only then) the formula is entailed by the given set of formulas.
+Returns whether a formula is entailed by (logical consequence of) a set of formulas `entails(formula, formula_set={})`. When the formula set is empty it returns the validity of the given formula. The entailment is found by negating the formula and adding it to the formula set followed by resolution. If resolution returns False then (and only then) the formula is entailed by the given set of formulas.
 ```python
 >>> formula_set = {ForAll(X, F(X) >> (G(X) & H(X))), Exists(X, F(X) & I(X))}
 >>> formula = Exists(X, H(X) & I(X))
@@ -292,7 +292,7 @@ True
 ```
 
 ### Knowledge Base and Inference Engine
-Create a Knowledge Base capable of adding facts and clauses and querying those efficiently. The final idea is to create a inference engine for FoL which supports prolog style reasoning.
+Create a Knowledge Base capable of adding facts and clauses and querying those efficiently. The final idea is to create an inference engine for FoL which supports prolog style reasoning.
 ```python
 >>> KB = FoL_KB()
 >>> m, f, c1, c2 = constant('m f c1 c2')
@@ -316,7 +316,7 @@ As the name suggests, the period is for getting to know the community. However, 
 * List the modifications to be made to the core because of addition of the FoL module and find out if that would break compatibility.
 * Study the inference engine present in assumption system and work out the exact requirements and implementation details for the inference engine.
 
-I have divided the entire period into 5 parts of 2 - 3 - 3 - 4 - 1 weeks respectively. The timeline has been organized such that the tasks listed on 1 line would typically take about a week. I will be sending in a pull request once all the tasks on the particular line are over. Through testing and documentation at every point is implicitly implied.
+I have divided the entire period into 5 parts of 2 - 3 - 3 - 4 - 1 weeks respectively. The timeline has been organized such that the tasks listed on 1 line would typically take about a week. I will be sending in a pull request once all the tasks on the particular line are over. Thorough testing and documentation at every point is implicitly implied.
 
 ### WEEK 1-2:
 Start the program off with extensions to the propositional logic module.
@@ -324,7 +324,7 @@ Start the program off with extensions to the propositional logic module.
 * Convert to CNF/DNF, Small functions
 
 ### WEEK 3-5:
-Implement the basic class hierarchy of FoL. This will probably take more time than anticipated because of the integration of with SymPy core and assumption system. Additionally this will have to be built on top of the propositional module and all the existing functions will have to be extended to support FoL syntax and rules. The points in this part are not according to the week schedule and PRs will have to be sent once a minimum viable product is complete.
+Implement the basic class hierarchy of FoL. This will probably take more time than anticipated because of the integration with SymPy core and assumption system. Additionally this will have to be built on top of the propositional module and all the existing functions will have to be extended to support FoL syntax and rules. The points in this part are not according to the week schedule and PRs will have to be sent once a minimum viable product is obtained.
 * Terms
 * Predicates
 * Quantifiers
