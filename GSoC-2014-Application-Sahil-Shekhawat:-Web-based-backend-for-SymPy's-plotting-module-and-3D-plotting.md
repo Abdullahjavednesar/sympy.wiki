@@ -1,4 +1,40 @@
 **This proposal is still in progress.**
+## Myself
+### Personal Details
+**Name**: <a href="http://sahilshekhawat.wordpress.com/">Sahil Shekhawat</a>
+
+**University**: <a href="iiitd.ac.in">Indraprastha Institute of Information Technology</a>
+
+**Email**: sahilshekhawat01@gmail.com
+
+**Github**: <a href="https://github.com/sahilshekhawat">sahilshekhawat</a>
+
+**Profile**:<a href="https://home.iiitd.edu.in/~sahil13083">My University webpage</a>
+
+### Background
+
+Hi everyone!,I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop and design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Wolfram|Alpha's 3D plotting is not very nice, at-least not in the free version. You can  use their interactivity **CDF plugin** for browsers only in the pro version.
+
+### Coding skills
+<p>I have done coding mainly in Python and C. I have been using Python from the past 1 year and I like Python because being a Python Programmer, I can complete a task in 2 months which takes a year in C++ or Java and its Dynamic typed nature is fantastic.</p>
+<p>I started Web Development soon after starting Python using frameworks like Django hosted on Google App Engine in our Software Development club.Also, I started using GIT after being involved in SymPy community and now I can use it quite well and during that period I became familiar with the SymPyGamma's codebase and coding styles.</p>
+<p>I belong to the Churches of Emacs.I started using Emacs about 6 months back firstly,It took a lot of time to understand the core and practice the keys but now it feels pretty awesome.I barely need to exit it.</P>
+<p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
+
+## My contributions to SymPy community
+
+* (**Unmerged**) ``Implementing issue 22 of SymPyGamma11`` <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
+Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
+
+* (**Unmerged**) ``Fixing the issue #7010 by making the count_ops() function to work with logic functions also``<a href="https://github.com/sympy/sympy/pull/7303">#7303</a>: <br>  **PATCH REQUIREMENT**<br>
+Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
+
+* (**Rejected**) ``Rejected pull request of the issue #7010`` <a href="https://github.com/sympy/sympy/pull/7251">#7251</a>: <br>
+I closed this pull due to bad code quality but i learned how to run tests before commiting and debug it.
+
+* (**Merged**) ``Ordering factorint factors and making the SymPyGamma's arrows clickable`` <a href="https://github.com/sympy/sympy_gamma/pull/33">#33</a>: <br>
+fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
+
 # **The Project**
 ## Project Synopsis 
 Plotting module in SymPy is mainly based on <code>matplotlib</code> whose backend is **TkAGG**.Though Matplotlib's hooks which are into multiple backends works well for static images, they are  very cumbersome and unpredictable for more dynamic, interactive plots (for example, the animation toolkit still does not work with the MacOSX backend, and this is unlikely to improve any time soon). Also, SymPy's web-based sub-projects like Gamma and Live can not use it (They can if someone add matplotlib's support but then again interactivity issue will be there).<br>
@@ -91,41 +127,6 @@ My semester ends on 3 May. I plan to work as per the timeline though there might
 * Matplotlib on Google App Engine is experimental only and is not supported on development server which makes its development very slow because we cannot figure out the errors and uploading it everytime is just not feasible. For that i will write a script during community bonding period as a workaround to make it possible to detect error and test locally.
 * Google App Engine does not support interactivity feature of Matplotlib so making it change parameter will not be good and will use Three.js plot instead of matplotlib.
 
-## Myself
-### Personal Details
-**Name**: <a href="http://sahilshekhawat.wordpress.com/">Sahil Shekhawat</a>
-
-**University**: <a href="iiitd.ac.in">Indraprastha Institute of Information Technology</a>
-
-**Email**: sahilshekhawat01@gmail.com
-
-**Github**: <a href="https://github.com/sahilshekhawat">sahilshekhawat</a>
-
-**Profile**:<a href="https://home.iiitd.edu.in/~sahil13083">My University webpage</a>
-
-### Background
-
-Hi everyone!,I am a first year Computer Science student at Indraprastha Institute of Information Technology, Delhi, India. During my High School, I have extensively used Wolfram|Alpha and this is what excites me about **SymPyGamma**.The fact that,now I can develop and design it the way I always wanted the Wolfram|Alpha to work is the most Awesome part! Wolfram|Alpha's 3D plotting is not very nice, at-least not in the free version. You can  use their interactivity **CDF plugin** for browsers only in the pro version.
-
-### Coding skills
-<p>I have done coding mainly in Python and C. I have been using Python from the past 1 year and I like Python because being a Python Programmer, I can complete a task in 2 months which takes a year in C++ or Java and its Dynamic typed nature is fantastic.</p>
-<p>I started Web Development soon after starting Python using frameworks like Django hosted on Google App Engine in our Software Development club.Also, I started using GIT after being involved in SymPy community and now I can use it quite well and during that period I became familiar with the SymPyGamma's codebase and coding styles.</p>
-<p>I belong to the Churches of Emacs.I started using Emacs about 6 months back firstly,It took a lot of time to understand the core and practice the keys but now it feels pretty awesome.I barely need to exit it.</P>
-<p>I will mainly use JavaScript and Python during my project and I feel very comfortable with both, Due to my experience with Web Development.</p>
-
-## My contributions to SymPy community
-
-* (**Unmerged**) ``Implementing issue 22 of SymPyGamma11`` <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
-Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
-
-* (**Unmerged**) ``Fixing the issue #7010 by making the count_ops() function to work with logic functions also``<a href="https://github.com/sympy/sympy/pull/7303">#7303</a>: <br>  **PATCH REQUIREMENT**<br>
-Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
-
-* (**Rejected**) ``Rejected pull request of the issue #7010`` <a href="https://github.com/sympy/sympy/pull/7251">#7251</a>: <br>
-I closed this pull due to bad code quality but i learned how to run tests before commiting and debug it.
-
-* (**Merged**) ``Ordering factorint factors and making the SymPyGamma's arrows clickable`` <a href="https://github.com/sympy/sympy_gamma/pull/33">#33</a>: <br>
-fixed the <a href="https://github.com/sympy/sympy_gamma/issues/30">Issue 30</a> by ordering the fatorint factors and making the arrow in examples, clickable.The issue were very simple to fix but it exposed me to the code structure of SymPy Gamma.
 
 
 
