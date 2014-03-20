@@ -71,7 +71,7 @@ I wish to follow an architecture which is similar to what SymPy is having right 
 
 In the proposal I have given more emphasis to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices. Below is an approximate representation of the architecture.
 
-    class MatrixBase : public Basic {
+    class MatrixBase {
     public:
         MatrixBase(unsigned row, unsigned col);
 
@@ -182,10 +182,9 @@ There are numerous decompositions defined for Matrices [16]. If I finish the pro
 
 Trace of a square matrix is the sum of it's diagonal elements. So we have to sum up the elements of the form *i*n+ i* for i in [0, 1, ..., n-1].
 
-There are several ways to calculate the determinant. Currently SymPy uses three method to calculate the determinant. Bareiss algorithm, berkowitz algorithm and computation of the determinant by LU-decomposition.
-code is already there in SymPy so these can be easily implemented.
+There are several ways to calculate the determinant. Currently SymPy uses three methods to calculate the determinant. Bareiss algorithm, berkowitz algorithm and using LU-decomposition. Code is already there in SymPy so these can be easily implemented. Apart from these methods 
 
-SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating adjoint matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
+SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
@@ -249,4 +248,6 @@ To be updated.
 
 [16] http://www.ee.ic.ac.uk/hp/staff/dmb/matrix/decomp.html
 
-[15]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
+[17] http://www.cs.tamu.edu/media/12380/tamu-cs-tr-2005-11-4.pdf
+
+[17]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
