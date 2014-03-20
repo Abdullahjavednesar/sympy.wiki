@@ -447,9 +447,9 @@ Note: Spherical Harmonics will be opted only if there is some spare time left in
 # Timeline
 
 ##Community Bonding
-Looking through the code base and understanding the code flow. I do have a brief idea now, though it needs to be more clear. Getting used to `RCP` Memory Management and `GMP` functions for `Integer` and `Rationals`. It would be used during the `Complex` Module.
+Looking through the code base and understanding the code flow. I do have a brief idea now, though it needs to be more clear. Getting used to `RCP` Memory Management and `GMP` functions for `Integer` and `Rationals`. It would be used during the `Complex` Module. Also look into using some libraries for fast numeric evaluation of various functions.
 Getting the planned API's approved by the mentor. Re-iterate over the design if need be.
-Also discussing about the documentation for CSymPy. Currently there are no specific guidelines for a uniform documentation. Also using something like `Doxygen` might help.
+Also discuss about the documentation for CSymPy. Currently there are no specific guidelines for a uniform documentation, using something like `Doxygen` might help.
 
 ##Week 1
 Implementing the basic API for `tan`,`cot`,`sec`,`cosec`. Bringing them at par with the current implementation of `sin`,`cos`.
@@ -461,6 +461,7 @@ Port the [t.py](https://github.com/certik/sympy/blob/trig/t.py) into a c++ versi
 This should be roughly completed in a week. Add unit tests the next week. 
 Fix bugs if any.
 Send a PR after the unit tests are complete.
+Also with the help of mentor work on adding a python wrapper. Send a PR once that is done.
 
 ##Week 4
 Fix some loose threads (if any) from the unit tests.
@@ -472,7 +473,6 @@ Send a PR to check through the basic API for these functions.
 ##Week 5
 Implement the `Exponential` Module. Complete the basic API in a day or two. Mirror functions present in SymPy and implement them. Can be done in a week's time.
 Add basic unit tests, importantly for `rewriting_as_cos` etc. Also the eval can be implemented using a library. This will be looked into during the community bonding period.
-Also with the help of mentor work on adding a python wrapper.
 Send a PR.
 
 ##Week 6
@@ -492,7 +492,7 @@ Send a PR.
 
 ##Week 10
 `Zeta Function` Module. Implement the basic Zeta Functions `Riemann_Zeta` and `Dirichlet_eta`. If the implementation completes earlier than expected, look into some other functions in `zeta` module. There are a couple of more functions, which haven't been explicitly mentioned as a part of the proposal.
-Send a PR.
+Send a PR for reviewing.
 
 ##Week 11
 Implement the `Gamma Function` Module. This module is the biggest amongst the 3 special functions. 
@@ -500,14 +500,14 @@ Should be completed within a week though. Add appropriate unit tests for basic c
 Send a PR post completion.
 
 ##Week 12
-Implement the `Tensor` Functions Module. This is probably the smallest module amongst the 3 special functions. Should be over in less than a weeks time. If I'm able to squeeze in the 3 special modules pretty quick, it might give me some time to start working on basic `taylor_term`. There are a couple of libraries[9][10] which can be used as a base class. 
+Implement the `Tensor` Functions Module. This is probably the smallest module amongst the 3 special functions. Should be over in less than a weeks time. If I'm able to squeeze in the 3 special modules pretty quick, it might give me some time to start working on basic `taylor_term`. There are a couple of libraries[9][10] which can be used as a base class. Or as per the suggestion of Ondrej, work on implementing some more special functions. In such a scenario I've looked into Spherical Harmonics module.
 
 ##Week 13
 This is essentially a buffer week. In case there are some unimplemented definitions, or some TODO's, try to finish them off this week. Try and get the PR's merged in case they haven't.
 Polish the documentation.
 
 ##Post GSoC
-CSymPy is currently quite new and there are tons of features which can be added/refined to give even a better performance. I would certainly be more interested to look into some fast Data Structure implementations which could possibly help the speed up. Also prioritize and work towards features in which SymPy in general is lacking in speed. That being said, the possibilities are more than enough to keep any interested person occupied over a prolonged period of time. I happen to be an interested kind!
+CSymPy is currently quite new and there are tons of features which can be added/refined to give even a better performance. I would certainly be more interested to look into some fast Data Structure implementations which could possibly help the speed up. Also prioritize and work towards features in which SymPy in general is lacking in speed. That being said, the possibilities are more than enough to keep any interested person occupied over a prolonged period of time.
 
 # References
       
