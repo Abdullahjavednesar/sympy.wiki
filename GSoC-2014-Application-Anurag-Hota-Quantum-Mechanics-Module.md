@@ -173,3 +173,12 @@ Ensure all basic methods of Scattering Theory is in place. Check for different t
 ###Week 12-13:
 Objectives-
 Complete the documentation and finish off any pending work(If any).
+
+### Post GSoC:
+
+
+## References:
+* http://en.wikipedia.org/wiki/Perturbation_theory_(quantum_mechanics)
+* http://docs.sympy.org/latest/modules/physics/quantum/index.html
+* Modern Quantum Mechanics(2nd Edition) by J.J.Sakurai
+* http://www.tcm.phy.cam.ac.uk/~bds10/aqp/lec20-21_compressed.pdf
