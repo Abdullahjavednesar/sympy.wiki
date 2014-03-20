@@ -47,6 +47,7 @@ for approximate solutions.
 * `Scattering` Class with
     Methods like:
     * Fermi_Golden_Rule
+    * Optical_Theorem
     * Differential_Cross_Section
     * Total_Cross_Section
     * Lippmann_Schwinger
