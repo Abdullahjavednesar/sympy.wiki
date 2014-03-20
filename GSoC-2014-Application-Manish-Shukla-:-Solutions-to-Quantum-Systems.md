@@ -92,6 +92,23 @@ I want to add solutions to following systems
 * Week 13: Catch up time if needed else continue with stretch goal.
 * Week 14: Documentation and Evaluation
 
+## Implementation Details:
+
+
+
+## References
+### 1. Books :
+* Quantum Mechanics by Trilochan Pradhan
+* Concepts of Modern Physics by Arthur Beiser
+* Molecular Quantum Mechanics by Peter Atkins
+
+### 2. Research Papers and other sources.
+
+* http://ocw.mit.edu/courses/nuclear-engineering/22-02-introduction-to-applied-nuclear-physics-spring-2012/lecture-notes/MIT22_02S12_lec_ch6.pdf
+* http://www.nature.com/srep/2012/120911/srep00648/full/srep00648.html
+* http://arxiv.org/pdf/1306.4252v2.pdf
+
+
 
 
  
