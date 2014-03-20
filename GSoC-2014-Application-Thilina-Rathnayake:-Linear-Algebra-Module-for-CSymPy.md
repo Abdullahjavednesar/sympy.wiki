@@ -79,6 +79,10 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
         virtual RCP<const MatrixBase> add_basic(const Basic &other) const = 0;
         virtual RCP<const MatrixBase> mul_basic(const Basic &other) const = 0;
 
+        // to get the values of row and col
+        unsigned nrows();
+        unsigned ncols();
+
     private:
         unsigned row;
         unsigned col;
@@ -111,7 +115,7 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
     RCP<const DenseMatrix> add_sparse_dense(const SparseMatrix &A, const DenseMatrix &B);
 
 Last six functions are called by add_matrix and mul_matrix implementations in DenseMatrix and SparseMatrix
-according to the type (DenseMatrix or SparseMatrix) of `other`.
+according to the type (DenseMatrix or SparseMatrix) of `other`. There are several ways to do this. One can do this with `if` statements also by checking the type of `other`. I am going to simply use `if`s till we figure out a good way to do this.
 
 # Plan
 
@@ -178,7 +182,6 @@ Linear systems are solved in SymPy using several methods based on LU, LDL and Ch
 
 There are considerable number of algorithms which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
 
-# If time permits
 # Tentative Schedule
 
 To be updated.
