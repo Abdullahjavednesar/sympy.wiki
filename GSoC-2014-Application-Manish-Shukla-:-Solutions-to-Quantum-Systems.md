@@ -119,8 +119,9 @@ Solution of particle confined on ring
          >>> energy(-2,2.0,3.0)
          0.111111111111111*hbar**2
 
+## Commitments
 
-` 
+As I have no other commitments for the summer I will put up 40 hours or more if needed to meet the weekly deadlines. I will maintain a blog to show the progress of the project. I would love to continue on work indicated as future work in proposal after GSOC and would continue to contribute to sympy. 
 
 ## References
 ### 1. Books :
