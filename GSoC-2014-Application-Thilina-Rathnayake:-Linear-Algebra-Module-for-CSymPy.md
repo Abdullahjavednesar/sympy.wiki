@@ -182,9 +182,9 @@ There are numerous decompositions defined for Matrices [16]. If I finish the pro
 
 Trace of a square matrix is the sum of it's diagonal elements. So we have to sum up the elements of the form *i*n+ i* for i in [0, 1, ..., n-1].
 
-There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis lgorithm, Berkowitz algorithm and LU-decomposition. Code is already there in SymPy so these can be easily implemented.
+There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Code is already there in SymPy so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
 
-SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating adjugate matrix, Gaussian elimination and LU decomposition. Gaussian elimination uses elementary row operations.
+SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating ad-jugate matrix, Gaussian elimination and LU decomposition. Gaussian elimination uses elementary row operations.
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
@@ -192,7 +192,7 @@ Implementation is trivial, just need to check whether the Matrix satisfies the r
 
 * Characteristic polynomial
 
-Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)**. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy's current implementation can also be used as a reference.
+Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)** where *t* is any parameter. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy's current implementation can also be used as a reference.
 
 ### Phase #3
 
