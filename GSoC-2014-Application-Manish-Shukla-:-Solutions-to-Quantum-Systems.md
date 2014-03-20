@@ -13,3 +13,9 @@ As earlier mentioned I am dual degree student, my research topic for MS is Dynam
 
 ## Programming Experience
 I am comfortable with programming in(c,c++,python). I have used python for programming in domain of sciences like I have used python to implement Kirchhoff-Helmholtz integration for reconstruction of a hologram and have also implemented its parallel version in pyCUDA. I use Ubuntu 12.04 LTS and most preferred text editor is sublime text or vim. I am new to git and only understand its basic functionality.
+
+## Contribution:
+Open : [7308 - Implementation for wave function and energy for particle confined on a ring ](https://github.com/sympy/sympy/pull/7308)
+
+
+
