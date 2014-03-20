@@ -33,6 +33,22 @@ I am planning to implement all the functionalities of Linear Algebra. I am very 
 
 While going through the implementation I got to know that only “rotation of a matrix” is implemented. So I planned to work in this area which is very much interesting to work.
 
+# Contribution to sympy
+Currently I am working with the issue https://github.com/sympy/sympy/issues/6790 .   
+`>>> A = MatrixSymbol('A', 3, 3)`   
+`>>> Determinant(A)`   
+`Determinant(A)`  
+   
+Here the determinant of a matrix print itself. I as realized that no point in having a functionality like this, I am suggesting to result the process of finding the determinant of a nxn matrix. Following result is I am expecting to get for any nxn matrix from my implementation.   
+`>>>A=MatrixSymbol('A',1,1);`   
+`>>>Determinant(A);`   
+`A[0][0]`   
+
+`>>>B=MatrixSymbol('B',1,1);`    
+`>>>Determinant(A);`   
+`B[0][0]*B[1][1] - B[1][0]*B[0][1]`   
+
+pull request :
 
 # Implementation
 
@@ -313,6 +329,3 @@ Testing and final modifications
 Elementary linear Algebra 6th Edition by Ron Larson   
 Chapter 6: Linear Transformations   
 http://www.jetbrains.com/pycharm/features/
-
-
-
