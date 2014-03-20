@@ -4,7 +4,7 @@
 Plotting module in SymPy is mainly based on <code>matplotlib</code> whose backend is **TkAGG**.Though Matplotlib's hooks which are into multiple backends works well for static images, they are  very cumbersome and unpredictable for more dynamic, interactive plots (for example, the animation toolkit still does not work with the MacOSX backend, and this is unlikely to improve any time soon). Also, SymPy's web-based sub-projects like Gamma and Live can not use it (They can if someone add matplotlib's support but then again interactivity issue will be there).<br>
 
 To resolve this issue I propose a Web based backend for SymPy which will serve interactive plots to local users (who constitute about 99% of sympy's userbase) as well as to Gamma and Live. I will write this backend in Sympy itself so that it can further be developed to support D3.js for even the static plots<br>
-Also, I will integrate Javascript libraries Mathbox.js and dat.gui in Sympy for browser based 3D plotting. As, SymPy's code will include mathbox.js, it will not be dependent on anything like matplotlib which requires matplotlib to be installed locally (obviously)<br>
+Also, I will integrate Javascript libraries **Mathbox.js** and **dat.gui** in Sympy for browser based 3D plotting. As, SymPy's code will include mathbox.js, it will not be dependent on anything like matplotlib which requires matplotlib to be installed locally (obviously)<br>
 
 **Note: Goal is not to replace matplotlib but to provide a web based more interactive rich plotting options BUT this backend will also be easily extendible to D3.js and will have the future option to extend it to support it for interactive features in 2D plots also. I will myself work on it BUT it could NOT be included in this proposal due to time limitations**
 
@@ -14,19 +14,23 @@ Also, Mathbox.js already has what we need to render multivariable functions (cam
 
 ##Project Goals
 Mainly my project will have four main goals:<br>
-1. Create a Python backend which will interact with SymPy to create a Json file.<br>
-2. Use the JSON to create static HTML files which can directly be used by Gamma and Live to render plots.<br>
-3. Create a simple Server for local users to fetch the static files and render them in the browser.<br>
-4. Enable 3D plotting in SymPyGamma by using this backend.<br>
-Server will not run in the case of Gamma/Live, it is only for the local users.<br>
+**1. Create a Python backend which will interact with SymPy to create a Json file.**<br>
+An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
+**2. Use the JSON to create static HTML files which can directly be used by Gamma and Live to render plots.**<br>
+This will be handled by JS which will use JSON to create JS. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
+**3. Create a simple Server for local users to fetch the static files and render them in the browser.**<br>
+This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
+**4. Enable 3D plotting in SymPyGamma by using this backend.**<br>
+SymPyGamma doesnot support 3D plots. This will fix the issue.
+<br>
 
 ###Interactive Features which the 3D plots will support are:<br>
-1. Pan the plot and load another region<br> 
+1. Mouse based panning of plot like MATLAB<br> 
 For panning i want to use keyboard shortcuts along with mouse controls which will be same as **Mathematica** like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
 2. Change the particular equation to plot another 3D plot in the browser itself<br>
 This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
 3. Zooming the plot<br>
-Just mouse controls can also be used like <code>wheel</code> for zooming<br>.
+Just mouse controls can also be used like <code>wheel</code> for zooming<br>
 4. Rotate the plot with mouse, this is core function of Mathbox.js <br>
 5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 This is the most nicest thing about mathbox.js for reference see <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">Mathbox.js example</a>
