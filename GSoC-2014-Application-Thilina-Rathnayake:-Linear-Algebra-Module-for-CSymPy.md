@@ -55,7 +55,6 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
-   * Adding, deleting rows / columns
 * Matrix decomposition
 * Square matrices
    * Trace, Determinant and Inverse
@@ -184,7 +183,7 @@ Trace of a square matrix is the sum of it's diagonal elements. So we have to sum
 
 There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Bareis method is an extension of Gaussian elimination. If we have the *LU* factorization of a matrix, determinant of that Matrix is equal to the product of the determinants of **L** and **U**. Determinants of **L** and **U** can be calculated by the product of the diagonal entries. Code for these algorithms are already there in SymPy, so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
 
-Inverse ---
+SymPy uses several algorithms to find the inverse of a Matrix as well. These algorithms are based on Gaussian Elimination, LU decomposition and Adjoint matrix. We can port these algorithms to C++.
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
