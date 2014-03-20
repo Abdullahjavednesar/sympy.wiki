@@ -42,7 +42,8 @@ Plotting module in SymPy is mainly based on <code>matplotlib</code> whose backen
 To resolve this issue I propose a Web based backend for SymPy which will serve interactive plots to local users (who constitute about 99% of sympy's userbase) as well as to Gamma and Live. I will write this backend in Sympy itself so that it can further be developed to support D3.js for even the static plots<br>
 Also, I will integrate Javascript libraries **Mathbox.js** and **dat.gui** in Sympy for browser based 3D plotting. As, SymPy's code will include mathbox.js, it will not be dependent on anything like matplotlib which requires matplotlib to be installed locally (obviously)<br>
 
-**Note: Goal is not to replace matplotlib but to provide a web based more interactive rich plotting options BUT this backend will also be easily extendible to D3.js and will have the future option to extend it to support it for interactive features in 2D plots also. I will myself work on it BUT it could NOT be included in this proposal due to time limitations**
+**Note: Goal is not to replace matplotlib but to provide a web based more interactive rich plotting options and for that this backend will be easily extendible to D3.js by reusing the plotting codes from SymPyGamma
+to provide the support of D3.js to local users also.**
 
 ###Why Mathbox.js?
 Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between the plot and the user. All of it will be done client side.</br>
@@ -58,9 +59,14 @@ This will be based on JS which will use JSON to create Mathbox.js's Javascript. 
 **3. Create a simple Server for local users to fetch the static files and render them in the browser**<br>
 This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
 **4. Enable 3D plotting in SymPyGamma by using this backend**<br>
-SymPyGamma doesnot support 3D plots. This will fix the issue.
+SymPyGamma doesnot support 3D plots. This will fix that issue.
 <br>
-**5. Reusing already existing D3.js codes**<br>
+**5. To reuse D3.js codes from SymPyGamma and make it available for local user**<br>
+Gamma doesnot use plotting module, neither the evalf nor lambdify to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.
+
+###Disclaimer/Logistics: 
+I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to just add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a><br>
+Having said that, I don't have any problem to  start my project  **early** from 3rd MAY which will give me a 15 day headstart so that i can work on adding a full-fled support of D3.js in Sympy after completing my project early and to work on GUI of Gamma (we have to accept that it is obsolete) and static files of my project but still that will not be under my project. 
 
 ###Interactive Features which the 3D plots will support are:<br>
 1. Mouse based panning of plot like MATLAB<br>
