@@ -8,9 +8,38 @@ Email: hiraysushant@gmail.com
 
 Github/IRC: [sushant-hiray](https://github.com/sushant-hiray)
 
-## Bio
+Website: http://sushant-hiray.in/
 
-I am a third year undergraduate pursuing B.Tech. in Computer Science and Engineering at Indian Institute of Technology, Bombay. I have covered a wide range of subjects ranging from Data Structures and Algorithms, Object oriented programming, Operating systems, Computer Architecture. 
+I am a third year undergraduate pursuing B.Tech. in Computer Science and Engineering at [Indian Institute of Technology, Bombay](http://www.iitb.ac.in). My semester will complete in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
+
+## Personal Background
+I have been programming since over 3 years now. I have covered a wide range of subjects ranging from Data Structures and Algorithms, Object oriented programming, Operating systems, Computer Architecture as a part of my curriculum. I had taken an elementary Discrete Mathematics course module which covered most of the things in this proposal, particularly the various special functions targeted at the end. It would provide me a good foundation to successfully finish this project.
+ 
+#Programming Details
+
+##Platorm Details 
+I use Ubuntu 12.04 LTS as my primary work machine (my Laptop has this and so does my Digital Ocean droplet) . I am quite familiar with the concept of version control. I primarily favor using Git, though I use hg(when I contribute to Mozilla). I use Windows 8 to play games! I use Vim as my primary text editor because Vim is a language in itself. It is keyboard based so I save a lot of time while typing plus I can define any number of macros! Also the best thing about Vim is that it runs everywhere. Yes, it’s nice to have my favorite editor available when I SSH into a machine.
+
+##Programming Experience
+
+I am quite proficient in C, C++, Java and Python for programming. I am currently working on my Operating Systems Project to add functionality of Virtual Memory to an inhouse made OS. We are using C++ to build that and the codebase is quite extensive (running over 10K+ LOC)
+I've as well worked on C to create a small file sharing network as a part of our Networks course.
+I usually use python for developing in my leisure time. I built a small Hacker News Scraper.
+I've also played around python in making a twitter sentiment analysis system.
+I used Django for my Database Systems Project. A project management system.
+
+##Python and C++,  Sympy and CSympy!
+I have been using Python since over 3 years now and I have become quite proficient at it. Particularly using it for scripting and in my free time solving problems from Project Euler. I am particularly fond of Functional Programming. I miss having the lamda function in native c++. I've extensively used python for the list comprehensions.
+Also the other thing I love about python is the ease of file handling. Which is why I prefer python for any scripting job over c++!
+
+As far as C/C++ is concerned, I have been using it since over 3 years now! I started programming 3 years prior and I was lucky enough to be introduced to python and c++ almost at the same time.
+
+When I'm going to performance, the first and last choice is C/C++. I guess that sort off sums up the belief of CSympy and when I prefer using C++ over python! Also C++ offers a decent level of abstraction that doesn't hamper its performance in general.
+ 
+I was introduced to Sympy around the same time last year, when one of my senior was applying into GSoC. I was particularly new to open source then. I looked into Sympy and I was particularly drawn by the number theory module. During that time I looked into the primality testing function and had some good insights after discussing a particular proposal of improving it. 
+The one thing which struck me the most was using mix of algorithms for solving the same problem my considering which algorithms performed better in which range.
+
+This year when I looked into GSoC ideas I was particularly drawn by CSympy. I caught up with Ondrej in IRC and he helped me get started and since then we discussed quite a few ideas which could possibly improve the current performance.
 
 
 ## Contributions to CSympy
@@ -20,16 +49,19 @@ I've started working on CSympy quite recently and have helped fix a couple of sm
  PR 119: Merged https://github.com/certik/csympy/pull/119
 
 2. A minor fixing of links in documentation
- PR 120: Open https://github.com/certik/csympy/pull/120 
+ PR 120: Merged https://github.com/certik/csympy/pull/120 
  
 3. Working on Implementing DSW to check its performance wrt unordered_map in current implementation
  
+## Contributions to SymPy
+1. Added `taylor_term` for sec(x) in the `trignometric` module.
+  PR 7300: Merged https://github.com/sympy/sympy/pull/7300
 
 ## Project
 
 ### Project Abstract
 
-Currently there are very few functions implemented in CSympy[15]. I aim to extend the module of the elementary functions further, on the similar lines of Sympy and GMP.
+Currently there are very few functions implemented in CSympy[11]. I aim to extend the module of the elementary functions further, on the similar lines of Sympy.
 
 I expect to implement a certain subset of special functions which are already implemented in SymPy.
 Since CSymPy is particularly new, almost all the special functions have certain dependencies. To give this a more modular approach, I aim to develop the following modules:
@@ -37,16 +69,16 @@ Since CSymPy is particularly new, almost all the special functions have certain 
 * Exponential
 * Hyperbolic
 * Complex
-* Numbers
+* Special Numbers
 * Special Functions
 
 These modules as such are quite big in nature and have been refined for a long time in SymPy. I've mentioned specific additions for each module which will be implemented as a part of the GSoC Project.
 
 ### Why this Project?
-Currently there are various libraries available which have been specifically designed to perform High Speed Number Theory calculations . Most of them focus on numerical calculations rather than the symbolic calculations. This project is aimed towards building symbolic representation for some special functions which use various combinatorial number theory special numbers as a part of their representation.
+Currently there are various libraries available which have been specifically designed to perform High Speed Number Theory calculations . Most of them focus on numerical calculations rather than the symbolic manipulations. This project is aimed towards building symbolic representation for some special functions which use various special numbers from combinatorial number theory as a part of their representation.
 So this project involves adding symbolic capabilities to the existing fast evaluation of special functions.
 
-CSymPy has been primarily been designed to boost the performance of symbolic manipulation of long expressions for which SymPy in general takes more time to perform. This project will essentially act as a base platform from which adding new special functions will be quite easier. As by then most of the dependencies which occur would have been taken care of.
+CSymPy has been primarily been designed to boost the performance of symbolic manipulation of long expressions for which, SymPy, in general takes more time to perform. This project will essentially act as a base platform from which adding new special functions will be quite easier. As by then most of the dependencies which occur would have been taken care of.
 
 Also this project has a lot of scope to be extended further way beyond the GSoC time slot. Thus, this project will help to add quite a few capabilities to the current existing API of CSymPy.
 
@@ -72,7 +104,7 @@ The project details and the further implementation will give a more thorough ide
 
 ### Expected Additions (functions):
 
-* eval ( a basic eval using lookup tables[1][2], use some library for faster implementation)
+* eval ( a basic eval using lookup tables[1][2])
 * rewrite as exponential, and other trignometric symbols.
 * expand ( will be implemented after discussing with mentor)
 
@@ -109,7 +141,7 @@ Unimplemented.
 ##Complex Module
 
 ### Current Status
-Unimplemented
+Unimplemented. After an elaborate discussion[14], it was decided that Complex Module should be built on top of the existing Numbers module and use the existing GMP functions[15] for various manipulation. The functions are similar to the current implementation of SymPy.
 
 ###Expected Addition
 
@@ -124,7 +156,7 @@ Unimplemented
 Note: Handling of polar numbers will not be handled in current project
 
 
-##Numbers Module
+##Special Numbers Module
 After selecting the special functions the following special numbers lie in the dependency list and have to be implemented.
 * Factorial
 * Bernoulli
@@ -132,7 +164,7 @@ After selecting the special functions the following special numbers lie in the d
 
 ##Special Functions
 
-There are quite a few interesting functions which have been implemented in SymPy, I've looked through the functions and decided which ones to implement and thus in turn I had to implement the above said modules, to complete the dependency list.
+There are quite a few interesting functions which have been implemented in SymPy[12], I've looked through the functions and decided which ones to implement and thus in turn I had to implement the above said modules, to complete the dependency list.
 
 ### Zeta Function
 Expected Addition:
@@ -141,7 +173,7 @@ Expected Addition:
 
 ###Gamma Function
 Expected Addition:
-* Gamma
+* Gamma [13]
 * UpperGamma
 * LowerGamma
 
@@ -150,7 +182,12 @@ Expected Addition:
 * LeviCivita [4]
 * KroneckerDelta [5]
 
+### Spherical Harmonics
+Expected Addition:
+* Ynm
+* Znm
 
+Note: Spherical Harmonics will be opted only if there is some spare time left in the end. Relevant discussion about it[16]
 #Implementation Details
 
 ##Trignometric Module
@@ -196,6 +233,32 @@ Expected Addition:
           
       };
 
+##Complex Module
+      class Complex : public Number {
+public:
+    mpz_class real;
+    mpz_class imaginary;
+
+public:
+    Complex(rational r, rational im);
+    Complex(mpz_class r, mpz_class im);
+    virtual std::size_t __hash__() const;
+    virtual bool __eq__(const Basic &o) const;
+    virtual int compare(const Basic &o) const;
+    virtual std::string __str__() const;
+    RCP<const Complex> addcomplex(const Complex &other);
+    RCP<const Complex> subcomplex(const Complex &other);
+    RCP<const Complex> mulcomplex(const Complex &other);
+    RCP<const Basic> real();
+    RCP<const Basic> imaginary();
+    RCP<const Basic> arg();
+    RCP<const Basic> abs();
+    RCP<const Basic> eval();
+    RCP<const Complex> conjugate();
+}
+
+
+
 
 ##Hyperbolic Module
       class HB : public Function {
@@ -215,8 +278,8 @@ Expected Addition:
             RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
        };
 
-##Numbers Module
-      class Factorial: public function {
+##Special Numbers Module
+      class Factorial: public Function {
             private:
                   RCP<const Basic> arg_; // The 'arg' in tf(arg)
             public:
@@ -246,7 +309,7 @@ Expected Addition:
   
 ##Special Functions
 ### Zeta Function
-      class Zeta: public function {
+      class Zeta: public Function {
             private:
                   RCP<const Basic> arg_; // The 'arg' in tf(arg)
             public:
@@ -260,7 +323,7 @@ Expected Addition:
       };
       
 ### Dirichlet_eta Function
-      class Dirichlet_eta: public function {
+      class Dirichlet_eta: public Function {
             private:
                   RCP<const Basic> arg_; 
             public:
@@ -274,7 +337,7 @@ Expected Addition:
       };
       
 ### LeviCivita 
-      class LeviCivita: public function {
+      class LeviCivita: public Function {
             private:
                   umap_basic_int dict_;
             public:
@@ -287,7 +350,7 @@ Expected Addition:
 
 
 ### KroneckerDelta
-      class KroneckerDelta: public function {
+      class KroneckerDelta: public Function {
             private:
                   RCP<const Basic> arg_1_ , arg_2_; 
             public:
@@ -440,3 +503,15 @@ CSymPy is currently quite new and there are tons of features which can be added/
 [9] http://code.google.com/p/libtaylor/
 
 [10] https://ctaylor.codeplex.com/
+
+[11] https://github.com/certik/csympy/blob/master/src/functions.h
+
+[12] https://github.com/sympy/sympy/tree/master/sympy/functions/special
+
+[13] https://en.wikipedia.org/wiki/Gamma_function
+
+[14] https://github.com/certik/csympy/issues/47
+
+[15] https://gmplib.org/manual/Function-Index.html#Function-Index
+
+[16] https://groups.google.com/forum/#!topic/sympy/V1zGL4YM_kE
