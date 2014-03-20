@@ -98,5 +98,6 @@ Final Evaluation<br>
 
 
 ## Implementation Details
-
-  
+This required lot of math symbols so I have hosted my application here:
+https://drive.google.com/file/d/0B7wy_7tuiax7ZEpVNHdlUkU3d3c/edit?usp=sharing
+Have a look here. Thanks :)
