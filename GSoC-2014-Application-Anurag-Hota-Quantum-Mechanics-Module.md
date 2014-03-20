@@ -148,7 +148,7 @@ Objectives-
 
 Go through the Quantum module more thoroughly and play around with it to get more comfortable,make a detailed description of all the classes and the methods for the entire module. Write a blog post about this. Will involve clearing doubts from mentors in this stage.
 
-### Week 1
+### Week 1:
 Objectives-
 Map the different classes, structure it. Start off by extending the Quantum module with some basic function to be required for further use.This should take a couple of days.
 
@@ -175,7 +175,7 @@ Objectives-
 Complete the documentation and finish off any pending work(If any).
 
 ### Post GSoC:
-
+I will study the Advanced Quantum Mechanics more thoroughly and try to implement the remaining modules of Quantum Mechanics and Nuclear Physics.
 
 ## References:
 * http://en.wikipedia.org/wiki/Perturbation_theory_(quantum_mechanics)
