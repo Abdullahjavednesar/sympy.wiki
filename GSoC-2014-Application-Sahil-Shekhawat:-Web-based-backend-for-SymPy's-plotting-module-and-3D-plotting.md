@@ -50,23 +50,25 @@ Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL 
 Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc). Thus, Instead of writing our own basic functions (cameras, lights, canvas etc) in Three.js which are do not vary much, I will use Mathbox.js. Its main attraction is Shader.js which provides much nicer animations.
 
 ##Deliverables
-<a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**See what i wish to do!**</a><br> 
+<a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**SEE WHAT I WISH TO DO!**</a><br> 
 Mainly my project will have four main goals:<br>
 **1. Create a Python backend which will interact with SymPy to create a JSON**<br>
-An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
+  An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
 **2. Write JS which will use the JSON to create static HTML and those static HTML can directly be used by Gamma and Live to render plots**<br>
-This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
+  This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
 **3. Create a simple Server for local users to fetch the static files and render them in the browser**<br>
-This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
+  This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
 **4. Enable 3D plotting in SymPyGamma by using this backend**<br>
-SymPyGamma doesnot support 3D plots. This will fix that issue.
+  SymPyGamma doesnot support 3D plots. This will fix that issue.
 <br>
 **5. To reuse D3.js codes from SymPyGamma and make it available for local user**<br>
-Gamma doesnot use plotting module, neither the evalf nor lambdify to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.
+  Gamma doesnot use plotting module, neither the evalf nor lambdify to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.
 
 ###Disclaimer/Logistics: 
-I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to just add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a><br>
+I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a> for discussion of adding D3.js into Sympy<br>
 Having said that, I don't have any problem to  start my project  **early** from 3rd MAY which will give me a 15 day headstart so that i can work on adding a full-fled support of D3.js in Sympy after completing my project early and to work on GUI of Gamma (we have to accept that it is obsolete) and static files of my project but still that will not be under my project. 
+
+**After project i will cover the entire ground related to this work but in my proposal i can propose only limited things.**
 
 ###Interactive Features which the 3D plots will support are:<br>
 1. Mouse based panning of plot like MATLAB<br>
