@@ -1,9 +1,8 @@
-```This proposal is still in progress```
-
 ## About me
 ###Basic Information
 **Name**: Sudhanshu Mishra<br/>
 **Email**: mrsud94@gmail.com<br/>
+**University**: BITS Pilani, India<br/>
 **IRC**: debugger22<br/>
 **GitHub**: debugger22<br/>
 **Blog**: http://lifelesscode.blogspot.com<br/>
@@ -50,6 +49,8 @@ This is the discussion in the mailing list, that led to finalizing my GSoC proje
 ######Concepts of light rays, reflection, refraction, mirrors, lenses, optical path, Fermat's principle, etc.
 To derive one of the most fundamental principles in geometrical optics, it is appropriate to define a quantity called the optical path. The path ```d``` of a light ray in any medium is given by the product _velocity_ times _time_ i.e ```d=vt```.
 
+Reflection of paraxial rays by spherical mirrors and parabolic mirrors will be implemented.
+
 Results involving refraction using Prism(including thin prism), Lens Formula, Lens Makers' Formula will also be covered in this part. We can not go much into geometrical optics as it would require graphical representations of the diagram. Only generalized results would be implemented.
 
 It is common in Physics to describe fields in terms of variational principles. Perhaps the oldest variational principle in physics is Fermat's principle governing geometrical optics. It reduces to Snell's law of refraction for a special case. Refraction matrix, translation matrix, paraxial approximation and the cardinal points can be implemented using this.
@@ -57,12 +58,6 @@ It is common in Physics to describe fields in terms of variational principles. P
 The time ```T``` a point of the electromagnetic wave needs to cover a path between the points ```A``` and ```B``` is given by:<br/>
 ![Fermat's Principle](http://debugger22.github.io/images/sympy/fermatsprinciple.png)<br/>
 ```c``` is the speed of light in vacuum, ```ds``` an infinitesimal displacement along the ray, ```v = ds/dt``` the speed of light in a medium and ```n = c/v``` the refractive index of that medium.
-
-######Small Aberrations
-A quantity of considerable interest in classical optics is the _Strehl_ definition `S`, which is defined as the ratio of the light intensity at the maximum of the diffraction pattern to that of the same instrument without aberrations. i.e.
-
-![Strehl Ratio](http://debugger22.github.io/images/sympy/strehl_ratio.png)<br/>
-![Strehl Ratio Area](http://debugger22.github.io/images/sympy/strehl_ratio_area.png) is the area of the aperture.
 
 ####Wave Optics
 Partial differential equations are central to our understanding of physics. By using SymPy's PDE solvers we can demonstrate the similarities and differences between the various equations of wave optics.
@@ -84,7 +79,7 @@ Following are some topics which will be covered under wave optics:
 * Scattering and Dispersion
 
 ###Implementation
-**Note:** Prototype examples have been provided wherever necessary. These examples are just the prototypes.
+**Note:** Prototype examples have been provided wherever necessary. These examples are just the prototypes. API architecture may vary from the way it is shown here, it will be decided after discussing it with my mentor(s).
 
 ####General Optics
 I'll start with vector representation of rays, planes. Using vectors I'll introduce specular reflection in which the direction of a reflected ray is determined by the vector of incidence and the surface normal vector.Given an incident direction ```di```  from the surface to the light source and the surface normal direction ```dn```,  the specularly reflected direction ```ds``` will be:
@@ -98,6 +93,8 @@ I'll start with vector representation of rays, planes. Using vectors I'll introd
 >>> n = Vector(a, b, c)  #Normal vector to the plane
 >>> p = Plane(x0,y0,z0, normal=n)  #Equation of a plane
 >>> r2 = p.incident(r1)  #r2 will be the reflected ray
+>>> m = SphericalMirror(f = 10, type="concave") #A concave mirror situated at origin with principal axis as x-axis
+>>> r3 = m.incident(r1) #r3 will be the reflected ray
 ```
 Cartesian sign convention will be followed everywhere dealing with the rays.
 ######Fermat's Principle and Snell's Law
@@ -109,7 +106,7 @@ Cartesian sign convention will be followed everywhere dealing with the rays.
 >>> T = f.T  #Minimum time
 >>> S = f.S  #Optical path
 ```
-Similarly Snell's law will also take few parameters and compute others
+Similarly Snell's law will also take few parameters and compute others.
 
 ######Lens Maker's Formula
 ```
@@ -118,6 +115,21 @@ Similarly Snell's law will also take few parameters and compute others
 >>> P = mFormula.P  #Power of the lens
 ```
 Similarly thin lens equation will also be implemented.
+
+Optical systems, in general, are made up of a large number of refracting surfaces (as in a combination of lenses), and any ray can be traced through the system by using the Snell's law for a refracting surface. To obtain the position of the final image due to such a system, one has to calculate step by step the position of the image due to each surface. This process becomes complicated as the number of surfaces increase. We can solve this problem using **matrix method** in paraxial optics. This method indeed lends itself to direct use in computers for tracing rays through complicated optical systems. For full description please refer to page no. 68 of Ajoy Ghatak, _Optics, Tata McGraw-Hill Education, 2005_.
+
+######Waves and superposition
+A class for transverse waves can be crated by taking frequency and amplitude or other parameters as input and several operations can be done on it. This fundamental class will help in working on quantum optics in future. Other properties like phase angles, phase velocity, wave velocity, intensity, etc. will also be implemented.
+
+```
+>>> from sympy.physics.optics import *
+>>> w1 = TWave(f=100, a=0.0001)  #First Wave
+>>> w2 = TWave(f=200, a=0.001)  #Second Wave
+>>> #Superposition
+>>> w3 = w1 + w2    #Constructive Interference
+>>> w4 = w1 - w2    #Destructive Interference
+```
+We can also plot these waves using internal plotting module of SymPy. I'll also work on this if I get time.
 
 
 ###Timeline
@@ -133,8 +145,8 @@ Similarly thin lens equation will also be implemented.
 
 #####Week 2(May 27 - June 2)
 **Goal**: Adding more to Geometrical Optics
-* Addition of concepts like thin lens, lens formula, combination of thin lenses, prism
-* Introduction of spherical aberration (including 5th order) and chromatic aberration
+* Addition of concepts like thin lens, lens formula and prism
+* Solving problems of combination of thin lenses using matrix method described in implementation above
 
 #####Week 3(June 3 - June 9)
 **Goal**: Fix bugs, write docs and extensive tests
@@ -164,7 +176,7 @@ Similarly thin lens equation will also be implemented.
 * This period will include following work
     * Relations/results in Young's experiment (double source interference)
     * Fresnel's biprism method of interference
-* Write descriptive docs and extensive tests and bug fixes of any
+* Write descriptive docs and extensive tests and bug fixes if any
 
 ####Midterm Evaluation
 
