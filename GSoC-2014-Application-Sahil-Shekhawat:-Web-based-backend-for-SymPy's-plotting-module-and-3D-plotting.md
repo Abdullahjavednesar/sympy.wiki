@@ -23,10 +23,10 @@ Hi everyone!,I am a first year Computer Science student at Indraprastha Institut
 
 ## My contributions to SymPy community
 
-* (**Unmerged**) ``Implementing issue 22 of SymPyGamma11`` <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
+* (**Working On**) ``Implementing issue 22 of SymPyGamma11`` <a href="https://github.com/sympy/sympy_gamma/pull/32">#32</a>: <br>
 Adding the feature to download and share the entire result as IPython Notebook and storing that result as GIST for future reference.currently I am writing codes to interact with REST api of GITHUB so that not only we can store the results as GIST but also query them based on their input so that we can provide faster results and also provide suggestions to users which will improve their queries and our result set.
 
-* (**Unmerged**) ``Fixing the issue #7010 by making the count_ops() function to work with logic functions also``<a href="https://github.com/sympy/sympy/pull/7303">#7303</a>: <br>  **PATCH REQUIREMENT**<br>
+* (**Awaiting Merge**) ``Fixing the issue #7010 by making the count_ops() function to work with logic functions also``<a href="https://github.com/sympy/sympy/pull/7303">#7303</a>: <br>  **PATCH REQUIREMENT**<br>
 Adding the Logic functions to used as operations in <code>count_ops()</code> attribute.
 
 * (**Rejected**) ``Rejected pull request of the issue #7010`` <a href="https://github.com/sympy/sympy/pull/7251">#7251</a>: <br>
@@ -48,8 +48,8 @@ Also, I will integrate Javascript libraries **Mathbox.js** and **dat.gui** in Sy
 Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between the plot and the user. All of it will be done client side.</br>
 Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc). Thus, Instead of writing our own basic functions (cameras, lights, canvas etc) in Three.js which are do not vary much, I will use Mathbox.js. Its main attraction is Shader.js which provides much nicer animations.
 
-<object data=http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html width="600" height="400"> <embed src=http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html width="600" height="400"> </embed> ERROR </object>
 ##Project Goals
+<a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">See</a> what i wish to do!<br> 
 Mainly my project will have four main goals:<br>
 **1. Create a Python backend which will interact with SymPy to create a Json file.**<br>
 An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
