@@ -104,7 +104,10 @@ In the proposal I have given more emphasis to the algorithms for Dense matrices.
 
     class DenseMatrix: public MatrixBase {
     public:
-        
+        // Constructors
+        DenseMatrix(unsigned row, unsigned column)
+        DenseMatrix(unisgned row, unsigned column, std::vector<RCP<Basic>> &l)
+
         // Should implement all the virtual methods from MatrixBase
         // and throw an exception if a method is not applicable.
         // add_matrix, mul_matrix will have to find the correct function
@@ -115,6 +118,10 @@ In the proposal I have given more emphasis to the algorithms for Dense matrices.
 
     class SparseMatrix: public MatrixBase {
     public:
+        // Constructors
+        SparseMatrix(unsigned row, unsigned column)
+        SparseMatrix(unisgned row, unsigned column, std::map<std::pair<int, int>, RCP<Basic>> &l)
+
         // Should implement all the virtual methods from MatrixBase
         // and throw an exception if a method is not applicable.
         // add_matrix and mul_matrix will have to find the correct function
