@@ -51,15 +51,16 @@ Also, Mathbox.js already has what we need to render multivariable functions (cam
 ##Deliverables
 <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**See what i wish to do!**</a><br> 
 Mainly my project will have four main goals:<br>
-** *1. Create a Python backend which will interact with SymPy to create a JSON.**<br>
+**   1. Create a Python backend which will interact with SymPy to create a JSON.**<br>
 An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
-** *2. Use the JSON to create static HTML files which can directly be used by Gamma and Live to render plots.**<br>
+**   2. Write JS which will use the JSON to create static HTML and those static HTML can directly be used by Gamma and Live to render plots.**<br>
 This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
-** *3. Create a simple Server for local users to fetch the static files and render them in the browser.**<br>
+**   3. Create a simple Server for local users to fetch the static files and render them in the browser.**<br>
 This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
-** *4. Enable 3D plotting in SymPyGamma by using this backend.**<br>
+**   4. Enable 3D plotting in SymPyGamma by using this backend.**<br>
 SymPyGamma doesnot support 3D plots. This will fix the issue.
 <br>
+**   5. Reusing already existing D3.js codes
 
 ###Interactive Features which the 3D plots will support are:<br>
 1. Mouse based panning of plot like MATLAB<br>
@@ -72,10 +73,11 @@ Just mouse controls can also be used like <code>Mouse wheel or trackpad scrollin
 This is the most nicest thing about mathbox.js for reference see <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">Mathbox.js example</a>
 
 ##Demo
- [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
+**LINK**: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 
 ##Description (by Timeline)
+
 My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
 ###Community Bonding Period
   * Explore the current code base of plotting to become able to write backend for each part that can be plotted
