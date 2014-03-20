@@ -69,7 +69,7 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
 
 I wish to follow an architecture which is similar to what SymPy is having right now. There is a MatrixBase class that provides the most deep abstraction of a matrix. It will only contain two members number of rows and number of columns. It will provide virtual methods for operations and algorithms that we wish to implement. Any class that inherit the MatrixBase class should provide their own implementation of these algorithms and operations. This enables us to create separate classes for dense and sparse matrices and let them do their own implementation of the algorithms to suit their structure. Further, they will have to select the representation of data. I wish to use a vector for storing the elements of a dense matrix and a map for sparse matrices following what SymPy has done. Only the none-zero values will be stored in the map keyed by the pair *(i, j)* where *i* and *j* are the row and column number of the element respectively. if the key *(i, j)* is not found in the map value of the *(i, j)th* element of the matrix is zero.  
 
-In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices.
+In the proposal I have given more emphasize to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices. Below is an approximate representation of the architecture.
 
     class MatrixBase : public Basic {
     public:
@@ -104,15 +104,14 @@ In the proposal I have given more emphasize to the algorithms for Dense matrices
         std::map<std::pair<int, int>, RCP<Basic>> m;
     };
 
-    RCP<const DenseMatrix> mul_dense_dense(DenseMatrix, DenseMatrix);
-    RCP<const DenseMatrix> add_dense_dense(DenseMatrix, DenseMatrix);
-    RCP<const DenseMatrix> mul_dense_basic(DenseMatrix, Basic);
-    RCP<const DenseMatrix> add_dense_basic(DenseMatrix, Basic);
+    RCP<const DenseMatrix> mul_dense_dense(const DenseMatrix &A, const DenseMatrix &B);
+    RCP<const DenseMatrix> add_dense_dense(const DenseMatrix &A, const DenseMatrix &B);
+    RCP<const SparseMatrix> mul_sparse_sparse(const SparseMatrix &A, const SparseMatrix &B);
+    RCP<const SparseMatrix> add_sparse_sparse(const SparseMatrix &A, const SparseMatrix &B);
+    RCP<const DenseMatrix> add_sparse_dense(const SparseMatrix &A, const DenseMatrix &B);
 
-    RCP<const SparseMatrix> mul_sparse_sparse(SparseMatrix, SparseMatrix);
-    RCP<const SparseMatrix> add_sparse_sparse(SparseMatrix, SparseMatrix);
-    RCP<const SparseMatrix> mul_sparse_basic(SparseMatrix, Basic);
-    RCP<const SparseMatrix> mul_sparse_sparse(SparseMatrix, SparseMatrix);
+Last six functions are called by add_matrix and mul_matrix implementations in DenseMatrix and SparseMatrix
+according to the type (DenseMatrix or SparseMatrix) of `other`.
 
 # Plan
 
