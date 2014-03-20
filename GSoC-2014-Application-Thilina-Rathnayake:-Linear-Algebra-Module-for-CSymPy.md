@@ -182,7 +182,9 @@ There are numerous decompositions defined for Matrices [16]. If I finish the pro
 
 Trace of a square matrix is the sum of it's diagonal elements. So we have to sum up the elements of the form *i*n+ i* for i in [0, 1, ..., n-1].
 
-There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Code is already there in SymPy so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
+There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Bareis method is an extension of Gaussian elimination. If we have the *LU* factorization of a matrix, determinant of that Matrix is equal to the product of the determinants of **L** and **U**. Determinants of **L** and **U** can be calculated by the product of the diagonal entries. Code for these algorithms are already there in SymPy, so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
+
+Inverse ---
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
@@ -198,15 +200,14 @@ In this phase, I will focus on Eigen values / vectors and solving linear systems
 
 * Eigen values /  vectors
 
-SymPy currently uses Berkovitz algorithm which can be used with symbolic elements. So we only have to implement something similar in CSymPy.
 
 * Solutions of the system **Ax = b**
 
-Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. I wish to follow the same algorithms.
+Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. These things have come up before in the proposal and we only have to use the results from the decompositions. I wish to implement the same algorithms.
 
 * Miscellaneous
 
-There are considerable number of algorithms which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
+There are considerable number of algorithms /  which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
 
 # Tentative Schedule
 
