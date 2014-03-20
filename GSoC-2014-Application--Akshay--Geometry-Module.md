@@ -27,15 +27,18 @@ Most of my work has been on the Geometry module, so I am well acquainted with th
 * Distance method of the Ray returns wrong results [#2950](https://github.com/sympy/sympy/pull/2950)
 
 ###Issues reported:
-* Ray intersection problem [#2941](https://github.com/sympy/sympy/issues/2941)
+* Ray intersection problem [#2941](https://github.com/sympy/sympy/issues/2944) merged in [#2944](https://github.com/sympy/sympy/pull/2944)
+
+###Unmerged(Closed)
+* Extending the `is_parallel` method to more than two lines [#2843](https://github.com/sympy/sympy/pull/2843)
 
 ##Why this project
-Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities  present in a 3-D space.And note that currently there are no computational geometry libraries in PURE Python which support 3-D objects which I plan on implementing.This would help sympy in the long run if there are plans for implementing things like optics to sympy.physics and also in plotting of simple 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational algebraic geometry system. 
+Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities  present in a 3-D space. And note that currently there are no computational geometry libraries in PURE Python which support 3-D objects which I plan on implementing.This would help sympy in the long run if there are plans for implementing things like optics to sympy.physics and also in plotting of simple 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational algebraic geometry system. 
 
 # Project Idea
 ##Abstract
 ###3-Dimensional Geometry
-The current geometry module restricts the functionality of it's entities to a 2-dimensional space.I sould like to extend the 3-dimensional functionality to some of the currently supported entities like Point, Line, Segment, Ray and implement a separate class for Planes as they are an important part of 3-D. As the algorithms used for 2-D cannot be extended to include the 3-D functionality so all the algorithms should be implemented from scratch.
+The current geometry module restricts the functionality of it's entities to a 2-dimensional space.I would like to extend the 3-dimensional functionality to some of the currently supported entities like Point, Line, Segment, Ray and implement a separate class for Planes as they are an important part of 3-D. As the algorithms used for 2-D cannot be extended to include the 3-D functionality so all the algorithms should be implemented from scratch.
 
 ###Conics
 Currently the geometry module only supports 2 conics i.e Ellipse and Circle.So I would like to extend this to include Parabola and Hyperbola(including Rectangular Hyperbola) classes.
@@ -54,7 +57,6 @@ guaranteed and for these cases presently Sympy simply returns False.Instead of t
 * collinear
 * are_coplanar
 
-Apart from implementing the above classes I plan of adding some new methods to the existing classes and if necessary use better algorithms.
 
 ##Classes
 These are the classes I am planning on implementing
@@ -70,6 +72,7 @@ Existing classes which have to be changed
 * Entity
 * Utils
 * Curve
+* Ellipse
 
 ##Implementation
 ###Point
@@ -83,10 +86,10 @@ This class would support the general(linear and infinitely extending) planes.It 
 Distance between all the geometric entities and the plane and between two planes, Reflection of geometric entities by the plane, Angle between linear entities and the plane to name a few important ones.
 
 ###GeometryResult
-Consider the example of is_perpendicular method of a line, GeometryResult will contain a is_perpendicular method which will be triggered if a symbolic entity is encountered by the is_perpendicular method of the line and will return the result accordingly.
+Consider the example of is_perpendicular method of a line, `GeometryResult` will contain a `is_perpendicular` method which will be triggered if a symbolic entity is encountered by the is_perpendicular method of the line and will return the result accordingly.
 
 ###Hyperbola ,Rectangular Hyperbola and Parabola
-All the above classes will have a similar structure to that of the ellipse.After implementing these classes I should make sure that they integrate well with other classes, For example intersection method of line takes only ellipse into but now this should be extended to include these classes.
+All the above classes will have a similar structure to that of the ellipse.After implementing these classes I should make sure that they integrate well with other classes, For example intersection method of line takes only ellipse into  account but now this should be extended to include these entities.
 
 ###Changes in other existing classes
 As explained above to make the geometry module  a complete integrated package all the existing classes
@@ -125,6 +128,15 @@ like Ellipse, Entity, Curve, Utils have to be changed accordingly and tested.Apa
     >>>b = Line(Point(5,5,5),Point(-8,-6,-3))
     >>>a.intersection(b)
     Output: Point(-1.5, -0.5, 0.5)
+
+###Ray and Line Segments
+    >>>a = Segment(Point(1,2,3), Point(2,2,1)).intersection(Ray(Point(1,1,3), Point(3,5,2))
+    Output: Point(5/3, 2, 5/3)
+    >>>a = Ray(Point(1,2,3), Point(1,3,4))
+    >>>a.direction_vector
+    Output: [0,1,1]
+    >>>a.source
+    Output: Point(1,2,3)
 
 ###Plane
     >>>a = Plane(Point(1,-2,0),Point(3,1,4),Point(0,-1,2))
