@@ -1,31 +1,31 @@
 `**Still in Progress**`
 
-# About Me:
+## About Me:
 * Name: Anurag Hota
 * University :Birla Institute Of Technology and Science,Pilani
 * Branch:B.E.Computer Science, M.Sc Physics
 * Email: ahota92@gmail.com
 * Github: anuraghota
 
-# Bio:
+## Bio:
 I am a 3rd year undergraduate of BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics.
 
-# Programming Background:
+## Programming Background:
 I am quite comfortable with Python as I have been using it for past 2 years. The other languages I am comfortable with are C and Java.
 Being a dualite in Physics, using SymPy for the physics module has been of great help and I am willing to expand it further and complete 
 the other incomplete modules. I am new to Git and I am still trying to understand its working.
 
-# Contributions To Sympy:
+## Contributions To Sympy:
 I will make sure I will try to merge the unmerged issues soon.
 * `2978` - Time Dependent/Independent Perturbation - Expansion Of Physics Quantum Module 
 
 * `2720` -eliminate() - An eliminate function- Pull request referencing it is 3005
 
-# Why This Project:
+## Why This Project:
 Extending the Physics Quantum Mechanics module would be an important addition in SymPy which will help further in the extension of Nuclear Physics module
 as well as Advanced Quantum mechanics. I am quite acquainted with the Physics theories and thus would love to work in its extension.
 
-# Qualifications:
+## Qualifications:
 Being a Physics dualite, i have completed formal course in Quantum Mechanics I, Quantum Mechanics II and currently studying the Nuclear Mechanics course.
 Along with this, i have completed Computational Physics etc which might help further.
 
@@ -130,5 +130,6 @@ Implement the basic structure of `Scattering`.Implement the Scattering class wit
 Objectives-
 Ensure all basic methods of Scattering Theory is in place. Check for different test cases and ensure it works for all cases.
 
-Week 12-13:
+###Week 12-13:
+Objectives-
 Complete the documentation and finish off any pending work(If any).
