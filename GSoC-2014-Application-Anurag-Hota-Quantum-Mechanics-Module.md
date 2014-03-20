@@ -1,4 +1,3 @@
-
 ## About Me:
 * Name: Anurag Hota
 * University :Birla Institute Of Technology and Science,Pilani
@@ -57,8 +56,9 @@ for approximate solutions.
 ### Perturbation:
 Using the sympy.physics.module, I am planning to pass the perturbed term inside the class.
 This searches for the term 't' and categorizes as time independent/dependent.
+e.g. `Perturbation(2m,kx,1)` : Here the first term '2m' will be Ho ( unperturbed Hamiltonian to be passed for other use), 'kx' is the perturbed Hamiltonian. So it will check for term 't' in it and accordingly categorizes.Here it is time independent whereas `Perturbation(2m,kt,1)` would give time dependent Perturbation.
 ### Time Independent Perturbation:
-My Task here would be to return the nth order correction for the perturbed energy term for time independent perturbation.
+My Task here would be to return the nth order correction for the perturbed energy term for time independent perturbation. e.g. `Perturbation(2m,kx,1)` would return the 1st order energy correction term whereas `Perturbation(2m,kx,2)` would give the 2nd order energy correction term.
 ### Time Dependent Perturbation:
 My task here would be to return the transition rate for the time dependent Perturbation as it is one important factor for further calculations.
 ### Scattering Theory:
