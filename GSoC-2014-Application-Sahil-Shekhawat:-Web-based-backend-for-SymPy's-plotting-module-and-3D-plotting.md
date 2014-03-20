@@ -48,35 +48,34 @@ Also, I will integrate Javascript libraries **Mathbox.js** and **dat.gui** in Sy
 Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between the plot and the user. All of it will be done client side.</br>
 Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc). Thus, Instead of writing our own basic functions (cameras, lights, canvas etc) in Three.js which are do not vary much, I will use Mathbox.js. Its main attraction is Shader.js which provides much nicer animations.
 
-##Project Goals
-                                <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**See**</a> what i wish to do!<br> 
+##Deliverables
+<a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**See what i wish to do!**</a><br> 
 Mainly my project will have four main goals:<br>
-**1. Create a Python backend which will interact with SymPy to create a Json file.**<br>
+** *1. Create a Python backend which will interact with SymPy to create a JSON.**<br>
 An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
-**2. Use the JSON to create static HTML files which can directly be used by Gamma and Live to render plots.**<br>
-This will be handled by JS which will use JSON to create JS. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
-**3. Create a simple Server for local users to fetch the static files and render them in the browser.**<br>
+** *2. Use the JSON to create static HTML files which can directly be used by Gamma and Live to render plots.**<br>
+This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
+** *3. Create a simple Server for local users to fetch the static files and render them in the browser.**<br>
 This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.
-**4. Enable 3D plotting in SymPyGamma by using this backend.**<br>
+** *4. Enable 3D plotting in SymPyGamma by using this backend.**<br>
 SymPyGamma doesnot support 3D plots. This will fix the issue.
 <br>
 
 ###Interactive Features which the 3D plots will support are:<br>
-1. Mouse based panning of plot like MATLAB<br> 
-For panning i want to use keyboard shortcuts along with mouse controls which will be same as **Mathematica** like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
+1. Mouse based panning of plot like MATLAB<br>
+The users can simply pan the plot by using his mouse <code> Click and Drag </code>.
 2. Change the particular equation to plot another 3D plot in the browser itself<br>
 This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
 3. Zooming the plot<br>
-Just mouse controls can also be used like <code>wheel</code> for zooming<br>
-4. Rotate the plot with mouse, this is core function of Mathbox.js <br>
-5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
+Just mouse controls can also be used like <code>Mouse wheel or trackpad scrolling</code> for zooming<br>
+4. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 This is the most nicest thing about mathbox.js for reference see <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">Mathbox.js example</a>
 
 ##Demo
-see: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)
-I have created a Demo which is a plot of <code> cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. It seems to be hardcoded but i have only passed a variable with value cos(x)*cos(y)-cos(x-2*y) in the codes. It doesnot support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
+ [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
+I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 
-##Timeline
+##Description (by Timeline)
 My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
 ###Community Bonding Period
   * Explore the current code base of plotting to become able to write backend for each part that can be plotted
