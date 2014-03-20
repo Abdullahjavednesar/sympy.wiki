@@ -1,5 +1,4 @@
 
-
 ## About Me:
 * Name: Anurag Hota
 * University :Birla Institute Of Technology and Science,Pilani
@@ -19,7 +18,7 @@ the other incomplete modules. I am new to Git and I am still trying to understan
 I will make sure I will try to merge the unmerged issues soon.
 * `2978` - Time Dependent/Independent Perturbation - Expansion Of Physics Quantum Module 
 
-* `2720` -eliminate() - An eliminate function- Pull request referencing it is 3005
+* `2720` -eliminate() - An eliminate function- Pull request referencing it is `3005`
 
 ## Why This Project:
 Extending the Physics Quantum Mechanics module would be an important addition in SymPy which will help further in the extension of Nuclear Physics module
