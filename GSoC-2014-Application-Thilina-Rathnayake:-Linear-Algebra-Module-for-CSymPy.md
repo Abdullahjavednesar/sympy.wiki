@@ -185,6 +185,10 @@ There are several ways to calculate the determinant [17]. One way is the direct 
 
 SymPy uses several algorithms to find the inverse of a Matrix as well. These algorithms are based on Gaussian Elimination, LU decomposition and Adjoint matrix. We can port these algorithms to C++.
 
+### Phase #3
+
+Most of the work in this phase won't be that difficult due to the fact that determinants, inverse and Matrix decompositions have been implemented by now. So within this phase, it's likely that I will be able to work on miscellaneous algorithms which were not mentioned in this proposal. 
+
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
 Implementation is trivial, just need to check whether the Matrix satisfies the respective definitions. 
@@ -193,17 +197,14 @@ Implementation is trivial, just need to check whether the Matrix satisfies the r
 
 Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)** where *t* is any parameter. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [18]. 
 
-### Phase #3
-
-In this phase, I will focus on Eigen values / vectors and solving linear systems. These things are not going to be difficult since calculating determinants, Matrix decompositions have been implemented by now. So within this phase, it's likely that I will be able to work on miscellaneous algorithms which were not mentioned in this proposal. 
-
 * Eigen values /  vectors
 
-
+Eigen values of a square matrix **A** are the roots of it's characteristic polynomial. CSymPy currently
+doesn't have a solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that we can find Eigen values of a 2X2 Matrix. Since we are working with symbols most probably we have to deal with multi-variable quadratic equations which will make things even worse.
+ 
 * Solutions of the system **Ax = b**
 
-Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. These things have come up before in the proposal and we only have to use the results from the decompositions. I wish to implement the same algorithms.
-
+Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. These things have come up before in the proposal and we only have to use the results from the decompositions. I wish to implement the same algorithms in CSymPy.
 * Miscellaneous
 
 There are considerable number of algorithms /  which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
