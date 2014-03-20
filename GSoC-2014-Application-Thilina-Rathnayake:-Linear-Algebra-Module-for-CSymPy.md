@@ -75,7 +75,8 @@ In the proposal I have given more emphasis to the algorithms for Dense matrices.
     public:
         MatrixBase(unsigned row, unsigned col);
 
-        // These functions create a new instance of MatrixBase containing the result
+        // These functions create a new instance of either DenseMatrix or SparseMatrix
+        // and return a reference to the result
         virtual RCP<const MatrixBase> add_matrix(const MatrixBase &other) const = 0;
         virtual RCP<const MatrixBase> mul_matrix(const MatrixBase &other) const = 0;
         virtual RCP<const MatrixBase> add_basic(const Basic &other) const = 0;
