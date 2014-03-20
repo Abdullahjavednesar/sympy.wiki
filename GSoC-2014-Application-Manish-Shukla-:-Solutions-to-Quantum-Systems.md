@@ -5,7 +5,7 @@ I am Manish Kumar Shukla, a 3rd year undergraduate pursuing an Integrated Bachel
 
 **IRC:** Shukla
 
-**Github:** gamecoder2012
+**Github:** [gamecoder2012](https://github.com/gamecoder2012)
 
 ## Science background
 
