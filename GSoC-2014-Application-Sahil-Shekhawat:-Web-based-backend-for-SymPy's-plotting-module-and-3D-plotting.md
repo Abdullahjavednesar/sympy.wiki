@@ -48,6 +48,7 @@ Also, I will integrate Javascript libraries **Mathbox.js** and **dat.gui** in Sy
 Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between the plot and the user. All of it will be done client side.</br>
 Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc). Thus, Instead of writing our own basic functions (cameras, lights, canvas etc) in Three.js which are do not vary much, I will use Mathbox.js. Its main attraction is Shader.js which provides much nicer animations.
 
+<object data="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html" width="600" height="400"> <embed src="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html" width="600" height="400"> </embed> Error: Embedded data could not be displayed. </object>
 ##Project Goals
 Mainly my project will have four main goals:<br>
 **1. Create a Python backend which will interact with SymPy to create a Json file.**<br>
