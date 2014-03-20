@@ -33,7 +33,7 @@ A large variety of problems arising with arbitrary set of polynomials can be sol
 As par to the original algorithm, the S-polynomial of every pairs of polynomial in the basis should be calculated. To select the pairs intelligently, bruteforce gives nothing at all but Buchberger came up with two elimination criterion named product and chain but later investigation reveled that it can be further brings down while the algorithm is on the process too. These naive algorithms give the way of eliminating one S-polynomial at a time but later Faugere proposed a simultaneous elimination of S-polynomial which accelerated the speed even further under the name ```F4``` [2]. Even further this simultaneous reduction can be transformed in to computation of reduced echelon form problem. This gives advantage of a sparse matrix and techniques in numerical analysis will provide us the efficient way of handling (```F5```). Solving the min-rank problem for five 6x6 matrices and rank deficiency at least 2, Groebner basis calculation would yield 53 seconds in Buchberger and 1.3 seconds in F5. With 7x7 matrices yield 1000+ seconds and 6.4 seconds respectively[4].
 
 
-# Deliverables
+# Deliverables and Their Implementation
 
 ## Selection Criteria
 
