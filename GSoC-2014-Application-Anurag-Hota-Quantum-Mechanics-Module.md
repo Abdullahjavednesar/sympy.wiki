@@ -65,7 +65,7 @@ My task here would be to return the transition rate for the time dependent Pertu
 ### Scattering Theory:
 My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the `differential cross section`/`total cross section`.
 The `total cross section` can further be divided into `elastic`/`inelastic cross section`.
-I will try to implement a `divide()` method that would divide the total cross section into different terms.
+I will try to implement a `branch()` method that would branch the total cross section into different terms.
 The `differential cross section` can then be passed on to get the `classical differential cross section` which will depend on the `impact parameter` 'b' or 'θ'.
 Further, I will implement the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger` equation,`Scattering Amplitude` and attractive square well Scattering etc.
 
