@@ -1,14 +1,14 @@
 `**Still in Progress**`
 
 # About Me:
-* Name:Anurag Hota
-* University:Birla Institute Of Technology and Science,Pilani
+* Name: Anurag Hota
+* University :Birla Institute Of Technology and Science,Pilani
 * Branch:B.E.Computer Science, M.Sc Physics
 * Email: ahota92@gmail.com
-* Github:anuraghota
+* Github: anuraghota
 
 # Bio:
-I am a 3rd year undergraduate og BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics.
+I am a 3rd year undergraduate of BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics.
 
 # Programming Background:
 I am quite comfortable with Python as I have been using it for past 2 years. The other languages I am comfortable with are C and Java.
@@ -17,7 +17,7 @@ the other incomplete modules. I am new to Git and I am still trying to understan
 
 # Contributions To Sympy:
 I will make sure I will try to merge the unmerged issues soon.
-* `2978` - Time Dependent/Independent Perturbation - Expansion Of Phyics Quantum Module 
+* `2978` - Time Dependent/Independent Perturbation - Expansion Of Physics Quantum Module 
 
 * `2720` -eliminate() - An eliminate function- Pull request referencing it is 3005
 
@@ -27,7 +27,7 @@ as well as Advanced Quantum mechanics. I am quite acquainted with the Physics th
 
 # Qualifications:
 Being a Physics dualite, i have completed formal course in Quantum Mechanics I, Quantum Mechanics II and currently studying the Nuclear Mechanics course.
-Alongwith this, i have completed Computational Physics etc which might help further.
+Along with this, i have completed Computational Physics etc which might help further.
 
 # Project Idea:
 ## Abstract:
@@ -49,14 +49,14 @@ for approximate solutions.
     * Fermi_Golden_Rule
     * Differential_Cross_Section
     * Total_Cross_Section
-    * Lippman_Schwinger
+    * Lippmann_Schwinger
     * Elastic Scattering
     * S_Wave_Scattering  etc.
 
 ## Implementation:
 ### Perturbation:
 Using the sympy.physics.module, I am planning to pass the perturbed term inside the class.
-This searches for the term 't' and categorises as time independent/dependent.
+This searches for the term 't' and categorizes as time independent/dependent.
 ### Time Independent Perturbation:
 My Task here would be to return the nth order correction for the perturbed energy term for time independent perturbation.
 ### Time Dependent Perturbation:
@@ -67,7 +67,28 @@ as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger
 
 
 ## Prototype:
-`
+ ` >>> Perturbation(2m,kx,1)`
+
+
+          Time Independent:
+          First Order Correction:
+          <n|kx|n>
+          This checks if it is time independent and returns the nth( Here, 1) order correction for energy term.
+
+ `>>>Perturbation(2m,kx,2)`
+
+
+	Time Independent:
+	Second Order Correction:
+        This will return 2nd order energy correction term(time independent perturbation)
+
+
+  `>>>Perturbation(2m,kt,0)`
+
+
+		Time dependent:
+		Transition Rate:
+		This will return the transition rate for the time dependent perturbation.
 
 
 
@@ -77,7 +98,8 @@ as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger
 
 
 
-`
+
+
 ## Timeline:
 This is a rough estimate of my activities in the GSoC period.Before the actual coding period starts off, I will make sure I prepare a more detailed description and methods to be used plus I will try to have a more closer insight on already implemented techniques related to it.
 
@@ -110,4 +132,3 @@ Ensure all basic methods of Scattering Theory is in place. Check for different t
 
 Week 12-13:
 Complete the documentation and finish off any pending work(If any).
-
