@@ -49,7 +49,7 @@ Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL 
 Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc). Thus, Instead of writing our own basic functions (cameras, lights, canvas etc) in Three.js which are do not vary much, I will use Mathbox.js. Its main attraction is Shader.js which provides much nicer animations.
 
 ##Project Goals
-<a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">See</a> what i wish to do!<br> 
+                                <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**See**</a> what i wish to do!<br> 
 Mainly my project will have four main goals:<br>
 **1. Create a Python backend which will interact with SymPy to create a Json file.**<br>
 An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
@@ -71,6 +71,18 @@ Just mouse controls can also be used like <code>wheel</code> for zooming<br>
 4. Rotate the plot with mouse, this is core function of Mathbox.js <br>
 5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 This is the most nicest thing about mathbox.js for reference see <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">Mathbox.js example</a>
+
+##Demo
+see: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)
+I have created a Demo which is a plot of <code> cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. It seems to be hardcoded but i have only passed a variable with value cos(x)*cos(y)-cos(x-2*y) in the codes. It doesnot support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
+
+##Timeline
+My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
+###Community Bonding Period
+  * Explore the current code base of plotting to become able to write backend for each part that can be plotted
+
+### Week 1
+  * 
 
 ##Implementation of the Idea 
 ###1. Python base for the Three.js backend
@@ -110,23 +122,13 @@ the graph by providing the surface to the points by using <code>THREE.JSONLoader
 
 
 
-##Demos
-see: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)
-I have created a Demo which is a plot of <code> cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. It seems to be hardcoded but i have only passed a variable with value cos(x)*cos(y)-cos(x-2*y) in the codes. It doesnot support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
+
 
 Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
-##Timeline
-My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
-###Community Bonding Period
-  * Explore the current code base of plotting to become able to write backend for each part that can be plotted
 
-### Week 1
-  * 
 
-## Problems which will occur while implementing and how i will tackle them
-* Matplotlib on Google App Engine is experimental only and is not supported on development server which makes its development very slow because we cannot figure out the errors and uploading it everytime is just not feasible. For that i will write a script during community bonding period as a workaround to make it possible to detect error and test locally.
-* Google App Engine does not support interactivity feature of Matplotlib so making it change parameter will not be good and will use Three.js plot instead of matplotlib.
+
 
 
 
