@@ -168,10 +168,6 @@ Keeping in mind multi-variable series and also the latest development in series 
 See the wikipedia link which describes the same method to represent the generating functions: [Wikipedia link](http://en.wikipedia.org/wiki/Formal_power_series#Power_series_in_several_variables)
 With this there is no other special structure introduced like generating function, sequence etc. 
 
-
-Implementation of routines to find generating function for a given function
-Reference [2] and [3] give an algorithm to do so
-
 **1) Finding DE of degree k (simpleDE)**
 
 We need to find DE of the following form: 
