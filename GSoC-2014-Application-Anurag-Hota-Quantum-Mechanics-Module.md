@@ -91,11 +91,47 @@ as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger
 		This will return the transition rate for the time dependent perturbation.
 
 
+ ` >>> = Differential_Cross_Section(N,J)`
+
+              N/J
+              This will return the differential cross section with N being the No. of particles and J as the Incident flux.
+
+
+`>>>Total_Cross_Section(c)`
+             
+             This will return the total cross section with c being the differential cross section.
+
+
+`>>>Differential_Cross_Section_Classical()`
+         
+         (b/sin(θ))* abs(differentiate(b,θ))
+         This will return the classical differential cross section in terms of b(impact parameter) and theta.
+
+
+ `>>>Rutherford_Scattering(E) `
+
+           (k**2)/(16*(E**2)*(sin(theta/2)**4))
+           For Coulomb Scattering, V(r) follows a hyperbolic trajectory.This  will return the Rutherford formula for Scattering. 
+
+
+`>>>Partial_Wave_Scattering_Amplitude(l,k)`
+
+        (exp(2iδ(k)) - 1)/2ik
+         Returns the partial wave scattering amplitude. Here it is defined in terms of phase shifts.
 
 
 
+`>>>Optical_Theorem(σtot,k)`
+
+        Im(f(0)) = (k/4π)*σtot
+        Returns the Optical Theorem or the sum rule
+
+`>>>Fermi_Golden_Rule()`
+
+        Will return the Fermi_Golden_Rule for given k,k',V.
 
 
+These codes are just a rough prototype of the proposed module.With my work with the module, we can come up with better techniques. Further, we can improve the Scattering theory by adding Scattering methods like Scattering for atomic lattice etc.
 
 
 
