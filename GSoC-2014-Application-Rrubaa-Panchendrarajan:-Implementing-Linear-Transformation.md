@@ -48,7 +48,8 @@ Here the determinant of a matrix print itself. I as realized that no point in ha
 `>>>Determinant(A);`   
 `B[0][0]*B[1][1] - B[1][0]*B[0][1]`   
 
-pull request :
+pull request :   
+https://github.com/sympy/sympy/pull/7311
 
 # Implementation
 
