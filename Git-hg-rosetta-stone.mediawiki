@@ -109,6 +109,12 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg revert some_file
 | git checkout some_file
 |-
+| hg purge
+| git clean -fd
+|-
+| hg purge --all
+| git clean -fdx
+|-
 | [http://mercurial.selenic.com/wiki/Strip hg strip 2fccd4c]
 | git reset --hard 2fccd4c^
 |-
