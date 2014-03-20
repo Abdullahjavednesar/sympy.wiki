@@ -1,5 +1,5 @@
 ## Personal Details:
-I am Manish Kumar Shukla 3rd year undergraduate enrolled in dual degree program ( B.tech Computer Science + MS Computational Natural Sciences) at International Institute of Information Technology, Hyderabad.
+I am Manish Kumar Shukla, a 3rd year undergraduate pursuing an Integrated Bachelors in Computer Science and MS in Computational Natural Sciences at IIIT Hyderabad.
 
 **Email:** manish.shukla393@gmail.com
 
@@ -9,21 +9,22 @@ I am Manish Kumar Shukla 3rd year undergraduate enrolled in dual degree program 
 
 ## Science background
 
-As earlier mentioned I am dual degree student, my research topic for MS is Dynamics of quantum systems and its application in quantum computation ,  I have taken advanced courses in classical and quantum mechanics , wave theory and calculus. I have also completed a summer and a semester honours project where I looked at time evolution of various quantum systems. 
+I'm pursuing research in Dynamics of quantum systems and its application in quantum computation, for my Masters' Thesis. Thus, I have taken advanced courses in classical and quantum mechanics, wave dynamics and calculus.
+I have also completed a summer and a semester honours project wherein I looked at time evolution of various quantum systems.
 
 ## Programming Experience
-I am comfortable with programming in(c,c++,python). I have used python for programming in domain of sciences like I have used python to implement Kirchhoff-Helmholtz integration for reconstruction of a hologram and have also implemented its parallel version in pyCUDA. I use Ubuntu 12.04 LTS and most preferred text editor is sublime text or vim. I am new to git and only understand its basic functionality.
+I am comfortable programming in C,C++, and Python. I have used python for programming in the domain of Optics to implement Kirchhoff-Helmholtz integration for reconstruction of a hologram and I've also implemented its parallel version in pyCUDA. I use Ubuntu 12.04 LTS and my preferred text editor is Sublime Text or Vim. I am new to Git and only understand its basic functionality as yet.
 
 ## Contribution:
 Open : [7308 - Implementation for wave function and energy for particle confined on a ring ](https://github.com/sympy/sympy/pull/7308)
 
 
 ## Motivation for Project
-Not all quantum systems can be perfectly solved but those simple systems which can be solved are of immense importance in understanding quantum mechanics, solutions to complex systems can be built upon them. It would be great help to those in field of quantum mechanics if they can get solutions to the quantum system, could apply various operators on these solutions  and could plot them. The quantum module of sympy is still at basic level this contribution will add to its functionality.
+Not all quantum systems can be perfectly solved, but those simple systems which can be solved are of immense importance in understanding quantum mechanics. Solutions to complex systems can be built upon them. It would be of great help to those in field of quantum mechanics if they can get solutions to these quantum systems. They could then apply various operators on these solutions and also plot them. The quantum module of sympy is still at a basic level and this contribution will add to its functionality.
 
 ## Current status
 
-Basic solutions for infinite box , particle in a box , hydrogen atom and simple harmonic oscillator where ladder operators have also been implemented.
+Basic solutions for infinite box, particle in a box, hydrogen atom and simple harmonic oscillator with ladder operators been implemented.
 
 ## Proposal 
 I want to add solutions to following systems
@@ -59,42 +60,67 @@ I want to add solutions to following systems
 
 ## Timeline(Tentative) 
 ### Part 1 Time Independent Solutions
-* Week 1: Familiarize with the work already implemented and improvements in them.
-* Week 2: Solve and implement Particle in 2d and 3d box. 
+* Week 1: Familiarize myself with the work already implemented and make improvements in them, if any.
+* Week 2: Implement a module to solve particle in 2d and 3d box. 
 
           Deliverable: Wave function and Energy modules for particle in 2d and 3d box.
-* Week 3: Solve and implement particle in finite potential box and two boxes with a barrier in between them.  
+* Week 3: Implement a module to solve particle in finite potential box and two boxes with a barrier in between them.  
 
           Deliverable : Wave functions for outside and inside the box with finite potential and energy levels. Wave function and energy module for two boxes.
 
-* Week 4: Particle confined on circular plane and particle on surface of sphere
+* Week 4: Implement a module to solve particle confined on circular plane and particle on surface of sphere
 
          Deliverable : Wave function and Energy modules for these two systems.
-* Week 5: Angular solutions to hydrogen atom
- 
-         Deliverable : wave function with angular solutions dependent on quantum numbers n,m,l;
+* Week 5: Implement a module for angular solutions to hydrogen atom
+
+         Deliverable : Wave function with radial and angular solutions dependent on quantum numbers n,m,l;
 * Week 6: Documentation and Implementation of electron in a magnetic field.
 
 ### Part 2 Introducing Time dependency
-* Week 7: Free Particle and Particle in expanding box.
-* Week 8: Particle on expanding ring
-* Week 9: Particle on surface of expanding sphere
-* Week 10: Particle in time dependent potential
+* Week 7: Implement modules for free particle and particle in expanding box.
+* Week 8: Implement module for Particle on expanding ring
+* Week 9: Implement module for particle on surface of expanding sphere
+* Week 10: Implement module for particle in time dependent potential
 
-           Deliverable : modules for time evolution of wave functions for these system taking time as input to show the wave function at that time. 
+           Deliverable : Modules for time evolution of wave functions for these system taking time as input to show the wave function at that time. 
 
 ### Part 3: Operators and expectation value calculation
 
 * Week 11: Implementing angular momentum operator.
 * Week 12: Getting expectation value for these operators for systems implemented above( where ever valid)
            
-           Deliverable : module for applying angular momentum operator on wave functions and calculating expectation value for the operator.
-* Week 13: Catch up time if needed else continue with stretch goal.
-* Week 14: Documentation and Evaluation
+           Deliverable : Module for applying angular momentum operator on wave functions and calculating expectation value for the operator.
+* Week 13: Catch up time if needed. Else, continue with stretch goal.
+* Week 14: Documentation and Evaluation.
 
 ## Implementation Details:
 
+The major bottleneck in the design lies in solving quantum systems, for which one would require to analyze the Hamiltonian of respective systems and solve them using time dependent and time independent Schrodinger equation. Once the solutions are available in algebraic form I would implement them employing methods that already exist in sympy.
 
+## Prototype 
+Solution of particle confined on ring
+
+         >>> wavefunction(1,x)
+         sqrt(2)*exp(i*x)/(2*sqrt(pi))
+         >>> wavefunction(2,x)
+         sqrt(2)*exp(2*i*x)/(2*sqrt(pi))
+         >>> wavefunction(3,x)
+         sqrt(2)*exp(3*i*x)/(2*sqrt(pi))
+         >>> integrate(wavefunction(2, x)*wavefunction(-2, x), (x, 0, 2*pi))
+         1
+         >>> integrate(wavefunction(4, x)*wavefunction(-4, x), (x, 0, 2*pi))
+         1
+         >>> var("m,r")
+         (m, r)
+         >>> energy(1,m,r)
+         hbar**2/(2*m*r**2)
+         >>> energy(2,m,r)
+         2*hbar**2/(m*r**2)
+         >>> energy(-2,2.0,3.0)
+         0.111111111111111*hbar**2
+
+
+` 
 
 ## References
 ### 1. Books :
