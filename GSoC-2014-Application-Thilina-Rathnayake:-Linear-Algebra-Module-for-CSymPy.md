@@ -184,19 +184,17 @@ Trace of a square matrix is the sum of it's diagonal elements. So we have to sum
 
 There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Code is already there in SymPy so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
 
-SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating ad-jugate matrix, Gaussian elimination and LU decomposition. Gaussian elimination uses elementary row operations.
-
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
 Implementation is trivial, just need to check whether the Matrix satisfies the respective definitions. 
 
 * Characteristic polynomial
 
-Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)** where *t* is any parameter. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy's current implementation can also be used as a reference.
+Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)** where *t* is any parameter. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [18]. 
 
 ### Phase #3
 
-In this phase, I will focus on Eigen values / vectors and solving linear systems.
+In this phase, I will focus on Eigen values / vectors and solving linear systems. These things are not going to be difficult since calculating determinants, Matrix decompositions have been implemented by now. So within this phase, it's likely that I will be able to work on miscellaneous algorithms which were not mentioned in this proposal. 
 
 * Eigen values /  vectors
 
