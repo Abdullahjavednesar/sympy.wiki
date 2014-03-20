@@ -64,12 +64,6 @@ Mainly my project will have four main goals:<br>
 **5. To reuse D3.js codes from SymPyGamma and make it available for local user**<br>
   Gamma doesnot use plotting module, neither the evalf nor lambdify to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.
 
-###Disclaimer/Logistics: 
-I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a> for discussion of adding D3.js into Sympy<br>
-Having said that, I don't have any problem to  start my project  **early** from 3rd MAY which will give me a 15 day headstart so that i can work on adding a full-fled support of D3.js in Sympy after completing my project early and to work on GUI of Gamma (we have to accept that it is obsolete) and static files of my project but still that will not be under my project. 
-
-**After project i will cover the entire ground related to this work but in my proposal i can propose only limited things.**
-
 ###Interactive Features which the 3D plots will support are:<br>
 1. Mouse based panning of plot like MATLAB<br>
 The users can simply pan the plot by using his mouse <code> Click and Drag </code>.
@@ -79,6 +73,14 @@ This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issu
 Just mouse controls can also be used like <code>Mouse wheel or trackpad scrolling</code> for zooming<br>
 4. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
 This is the most nicest thing about mathbox.js for reference see <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">Mathbox.js example</a>
+
+
+###Disclaimer/Logistics: 
+I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a> for discussion of adding D3.js into Sympy<br>
+Having said that, I don't have any problem to  start my project  **early** from 3rd MAY which will give me a 15 day headstart so that i can work on adding a full-fled support of D3.js in Sympy after completing my project early and to work on GUI of Gamma (we have to accept that it is obsolete) and static files of my project but still that will not be under my project. 
+
+**After project i will cover the entire ground related to this work but in my proposal i can propose only limited things.**
+
 
 ##Demo
 **LINK**: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
