@@ -240,11 +240,11 @@ I believe , step by step , if an issue is addressed any huge challenging task ca
 Another thing that I plan on is researching on better methods to replace the current methods of knowledge base representation and querying structures. I looked into the Mathematical Knowledge Management Literature and read papers on Interactive Theorem Proving , Deductions and Ontological Engineering . One suggested model that can be implemented :
 
 * Representation :  The knowledge base can be depicted in the form of simple conceptual graphs that depict relations between the entities involved.
-For instance, 
+  For instance, 
 
-A ----> Between----->B&C--->Belongs_to---->StraightLine D
+  A ----> Between----->B&C--->Belongs_to---->StraightLine D
 
-Here A,B,C,D are entities and Between and BelongsTo are the relationships.So our facts can be represented in this form.
+  Here A,B,C,D are entities and Between and Belongsto are the relationships.So our facts can be represented in this form.
 
 * Query Answering : Query answering involves  verifying whether an assertion is true in a particular situation. Within the conceptual graph model, this can be done  by taking  the projection of a graph representing a query on a graph representing a particular geometric scene.
 For instance here, If the Query is whether 3 points that are aligned exist , we can make a conceptual graph to represent this query and take a projection of this on our initial model.
