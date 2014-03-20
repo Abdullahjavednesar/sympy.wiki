@@ -33,7 +33,7 @@ Most of my work has been on the Geometry module, so I am well acquainted with th
 * Extending the `is_parallel` method to more than two lines [#2843](https://github.com/sympy/sympy/pull/2843)
 
 ##Why this project
-Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities  present in a 3-D space. And note that currently there are no computational geometry libraries in PURE Python which support 3-D objects which I plan on implementing.This would help sympy in the long run if there are plans for implementing things like optics to sympy.physics and also in plotting of simple 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational algebraic geometry system. 
+Extending the Geometry module to 3 Dimensions would be a great addition to sympy as most of the complex geometric computations involves entities  present in a 3-D space. **And note that currently there are no computational geometry libraries in Pure Python which support 3-D** objects which I plan on implementing.This would help sympy in the long run if there are plans for implementing things like optics to sympy.physics and also in plotting of simple 3-D objects.And the classes like GeometryResult(explained in detail below) would increase the flexibility of the geometry module as a computational algebraic geometry system. 
 
 # Project Idea
 ##Abstract
@@ -77,13 +77,152 @@ Existing classes which have to be changed
 ##Implementation
 ###Point
 Currently the point class strictly supports points in 2-D. My task here would be to support 3-D points and implement all the methods currently in the point class for both 2-D and 3-D points as most of them cannot be generally extended to 3-D points. Apart from that some new methods specifically for 3-D points.
+###Class Structure 
+
+####Constructor Method:
+* `__new__`
+* `__hash__`
+* `__eq__`
+* `__lt__`
+* `__contains__`
+
+####Attributes:
+* x
+* y
+* z
+* length
+* direction_cosines
+* direction_ratios
+
+####Methods
+* is_collinear
+* is_concyclic
+* is_coplanar
+* distance
+* midpoint
+* intersection
+* rotate
+* translate
+* scale
+* transform
+* `__add__`
+* `__sub__`
+* `__mul__`
+* `__div__`
 
 ###Line
 My task here would be to extend the current line class to include lines , rays and segments in both 2-D and 3-D. Firstly the linearentity class should be changed to support both 2-D and 3-D linear entities, all of it's methods should be altered and new ones should be added. All the methods which are unique to lines, rays and segments should be added to their respective classes.This class should be extensively tested and should  integrate well with other classes and entities. 
+###Class Structure (Contains some important methods, just meant to give an idea about the class structure) 
+###LinearEntity(Base class for all Line, Segment, Ray)
+* Constructor Method: Currently it supports 2-D Lines and has to be changed to support 3-D entities
+
+####Attributes:
+* p1
+* p2
+* p3(Optional, If not mentioned z co-ordinate will be taken as 0 by default)
+* Slope(for 2-D lines)
+* Direction Cosines(for 3-D lines)
+* Coefficients for 2-D lines
+*Points
+
+####Methods:
+* is_concurrent: currently implemented taking into account only the permutations of 2-D entities should be extended to include all 2-D and 3-D entities.(Note that the algorithms of 2-D entities cannot be extended for 3-D entities hence both the algorithms should be jointly implemented and this applies for all the methods mentioned below)
+* is_parallel
+* is_perpendicular
+* angle_between
+* parallel_line
+* perpendicular_line
+* are_coplanar
+* Projection:of a point, Line , Ray, Segment(both 2-D and 3-D) onto a plane or another linear entity
+* intersection : of any entity with any other entity or plane or other geometrical entities like Ellipse, Hyperbola etc
+* arbitrary_point
+* random_point
+
+###Line
+* This inherits the `LinearEntity` class
+* Constructor method: This will undergo major changes as it currently supports 2-D lines
+
+####Methods:
+* plot_interval
+* equation (for 2-D and 3-D accordingly)
+* distance: shortest distance between line and point
+* skew_distance : shortest distance between two 3-D skew lines
+* `__hash__`
+* `__eq__`
+
+###Ray
+* This also inherits the `LinearEntity` class
+* Constructor method has to be implemented
+
+####Attributes:
+* source
+* x-direction
+* y-direction
+* Direction_vector in the case of a 3-D ray
+
+####Methods
+
+* Distance
+* Plot_interval
+* contains
+* `__eq__`
+* `__hash__`
+
+###Segment
+* This as well inherits the `LinearEntity` class
+* Constructor Method has to be implemented
+
+####Attributes
+
+* p1
+* p2
+* length
+* midpoint
+* positionvector
+
+####Methods
+* Distance
+* Plot_interval
+* contains
+* `__eq__`
+* `__hash__`
+* Perpendicular_bisector
 
 ###Plane
 This class would support the general(linear and infinitely extending) planes.It would involve all the functionalities like intersection between planes and also between all the other existing geometric entities, 
 Distance between all the geometric entities and the plane and between two planes, Reflection of geometric entities by the plane, Angle between linear entities and the plane to name a few important ones.
+
+###Class Structure
+
+####Constructor Method:
+* `__new__`
+* `__hash__`
+* `__eq__`
+* `__lt__`
+* `__contains__`
+
+####Attributes
+* normal_vector
+* p1
+* p2
+
+####methods
+* equation
+* projection
+* reflect
+* distance
+* translate
+* rotate
+* intersection_planes (intersection of 2 and 3 planes)
+* intersection (linear entities and conics)
+* equation (equation of a line perpendicular or parallel to the plane, equation of a plane parallel or perpendicular to this plane)
+* angle_between
+* arbitrary_point
+* arbitrary_line
+* Plot_interval
+* contains
+* `__eq__`
+* `__hash__`
 
 ###GeometryResult
 Consider the example of is_perpendicular method of a line, `GeometryResult` will contain a `is_perpendicular` method which will be triggered if a symbolic entity is encountered by the is_perpendicular method of the line and will return the result accordingly.
