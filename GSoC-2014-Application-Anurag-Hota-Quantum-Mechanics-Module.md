@@ -17,9 +17,9 @@ the other incomplete modules. I am new to Git and I am still trying to understan
 
 # Contributions To Sympy:
 I will make sure I will try to merge the unmerged issues soon.
-* 2978 - Time Dependent/Independent Perturbation - Expansion Of Phyics Quantum Module 
+* `2978` - Time Dependent/Independent Perturbation - Expansion Of Phyics Quantum Module 
 
-* 2720 -eliminate() - An eliminate function- Pull request referencing it is 3005
+* `2720` -eliminate() - An eliminate function- Pull request referencing it is 3005
 
 # Why This Project:
 Extending the Physics Quantum Mechanics module would be an important addition in SymPy which will help further in the extension of Nuclear Physics module
@@ -40,11 +40,11 @@ and the Scattering Theory initially. Then, I am planning to make the Perturbatio
 for approximate solutions.
 
 ## Classes:
-* Perturbation Class with
+* `Perturbation` Class with
     Methods like:
     * Time_Independent_Perturbation
     * Time_Dependent Perturbation
-* Scattering Class with
+* `Scattering` Class with
     Methods like:
     * Fermi_Golden_Rule
     * Differential_Cross_Section
@@ -62,11 +62,22 @@ My Task here would be to return the nth order correction for the perturbed energ
 ### Time Dependent Perturbation:
 My task here would be to return the transition rate for the time dependent Perturbation as it is one important factor for further calculations.
 ### Scattering Theory:
-My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the differential cross section/total cross section
-as well as the Fermi's Golden Rule, Coulomb Scattering , Lippmann Schwinger equation,Scattering Amplitude and attractive square well Scattering etc.
+My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the `differential cross section`/`total cross section`
+as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger` equation,`Scattering Amplitude` and attractive square well Scattering etc.
 
 
 ## Prototype:
+`
+
+
+
+
+
+
+
+
+
+`
 ## Timeline:
 This is a rough estimate of my activities in the GSoC period.Before the actual coding period starts off, I will make sure I prepare a more detailed description and methods to be used plus I will try to have a more closer insight on already implemented techniques related to it.
 
@@ -75,6 +86,28 @@ Objectives-
 
 Go through the Quantum module more thoroughly and play around with it to get more comfortable,make a detailed description of all the classes and the methods for the entire module. Write a blog post about this. Will involve clearing doubts from mentors in this stage.
 
-### Week 1-2
+### Week 1
 Objectives-
-Map the different classes, structure it. Start implementing the Time Independent Perturbation Theory 
+Map the different classes, structure it. Start off by extending the Quantum module with some basic function to be required for further use.This should take a couple of days.
+
+### Week 2-4:
+Objectives-
+Implement the basic structure of `Perturbation`.Implement the Perturbation class with different methods like `Time_Dependent_Perturbation` and `Time_Independent_Perturbation`.
+
+### Week 5-6:
+Objectives-
+Once all the basic functionalities of Perturbation are in place, Will try to make it more general and dynamic.
+Check for different format and types of test cases and ensure it works completely. 
+
+### Week 7-9:
+Objectives-
+Implement the basic structure of `Scattering`.Implement the Scattering class with different methods like `Fermi_Golden_Rule`,`Diff_Cross_Section`,`Lippmann_Schwinger`,
+`S_Wave_Scattering`,`Coulomb_Scattering`.
+
+### Week 10-11:
+Objectives-
+Ensure all basic methods of Scattering Theory is in place. Check for different test cases and ensure it works for all cases.
+
+Week 12-13:
+Complete the documentation and finish off any pending work(If any).
+
