@@ -311,7 +311,7 @@ Testing and final modifications
 
 ## Reference
 Elementary linear Algebra 6th Edition by Ron Larson   
-Chapter 6: Linear Transformations
+Chapter 6: Linear Transformations   
 http://www.jetbrains.com/pycharm/features/
 
 
