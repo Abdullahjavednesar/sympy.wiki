@@ -55,7 +55,6 @@ Most of the algorithms found in SymPy can be re-implemented in C++ so that they 
    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
    * Rank of a matrix
-   * Adding, deleting rows / columns
 * Matrix decomposition
 * Square matrices
    * Trace, Determinant and Inverse
@@ -71,7 +70,7 @@ I wish to follow an architecture which is similar to what SymPy is having right 
 
 In the proposal I have given more emphasis to the algorithms for Dense matrices. But I hope to implement the algorithms for Sparse matrices also. This won't be that hard since SymPy currently has a set of algorithms for Sparse matrices. Below is an approximate representation of the architecture.
 
-    class MatrixBase : public Basic {
+    class MatrixBase {
     public:
         MatrixBase(unsigned row, unsigned col);
 
