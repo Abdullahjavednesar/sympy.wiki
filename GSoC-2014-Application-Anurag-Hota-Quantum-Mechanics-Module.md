@@ -6,7 +6,7 @@
 * Github: anuraghota
 
 ## Bio:
-I am a 3rd year undergraduate of BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics.
+I am a 3rd year undergraduate of BITS Pilani,K.K.Birla Goa Campus,India pursuing dual degree in B.E. Computer Science and M.Sc.Physics. Being a Physics dualite, i have covered all major topics in Physics like Quantum Mechanics 1,Quantum Mechanics 2,Nuclear Physics, Computational Physics etc.
 
 ## Programming Background:
 I am quite comfortable with Python as I have been using it for past 2 years. The other languages I am comfortable with are C and Java.
