@@ -8,7 +8,7 @@ Email: hiraysushant@gmail.com
 
 Github/IRC: [sushant-hiray](https://github.com/sushant-hiray)
 
-Website: http://sushant-hiray.in/
+Website: [sushant-hiray.in](http://sushant-hiray.in/)
 
 I am a third year undergraduate pursuing B.Tech. in Computer Science and Engineering at [Indian Institute of Technology, Bombay](http://www.iitb.ac.in). My semester will complete in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
 
@@ -45,17 +45,15 @@ This year when I looked into GSoC ideas I was particularly drawn by CSympy. I ca
 ## Contributions to CSympy
 I've started working on CSympy quite recently and have helped fix a couple of small issues:
 
-1. Fixed a printing issue of symbols such as -1x by changing it to 
- PR 119: Merged https://github.com/certik/csympy/pull/119
+1. [PR 119](https://github.com/certik/csympy/pull/119): Merged:  Fixed a printing issue of symbols such as `-1x` by changing it to `-x`
 
-2. A minor fixing of links in documentation
- PR 120: Merged https://github.com/certik/csympy/pull/120 
+2. [PR 120](https://github.com/certik/csympy/pull/120 ): Merged:  A minor fixing of links in documentation
  
 3. Working on Implementing DSW to check its performance wrt unordered_map in current implementation
  
 ## Contributions to SymPy
-1. Added `taylor_term` for sec(x) in the `trignometric` module.
-  PR 7300: Merged https://github.com/sympy/sympy/pull/7300
+1.  [PR 7300](https://github.com/sympy/sympy/pull/7300): Merged:  Added `taylor_term` for `sec(x)` in the `trignometric` module.
+
 
 ## Project
 
@@ -235,27 +233,27 @@ Note: Spherical Harmonics will be opted only if there is some spare time left in
 
 ##Complex Module
       class Complex : public Number {
-public:
-    mpz_class real;
-    mpz_class imaginary;
+        private:
+            mpz_class real;
+            mpz_class imaginary;
 
-public:
-    Complex(rational r, rational im);
-    Complex(mpz_class r, mpz_class im);
-    virtual std::size_t __hash__() const;
-    virtual bool __eq__(const Basic &o) const;
-    virtual int compare(const Basic &o) const;
-    virtual std::string __str__() const;
-    RCP<const Complex> addcomplex(const Complex &other);
-    RCP<const Complex> subcomplex(const Complex &other);
-    RCP<const Complex> mulcomplex(const Complex &other);
-    RCP<const Basic> real();
-    RCP<const Basic> imaginary();
-    RCP<const Basic> arg();
-    RCP<const Basic> abs();
-    RCP<const Basic> eval();
-    RCP<const Complex> conjugate();
-}
+        public:
+            Complex(rational r, rational im);
+            Complex(mpz_class r, mpz_class im);
+            virtual std::size_t __hash__() const;
+            virtual bool __eq__(const Basic &o) const;
+            virtual int compare(const Basic &o) const;
+            virtual std::string __str__() const;
+            RCP<const Complex> addcomplex(const Complex &other);
+            RCP<const Complex> subcomplex(const Complex &other);
+            RCP<const Complex> mulcomplex(const Complex &other);
+            RCP<const Basic> real();
+            RCP<const Basic> imaginary();
+            RCP<const Basic> arg();
+            RCP<const Basic> abs();
+            RCP<const Basic> eval();
+            RCP<const Complex> conjugate();
+        }
 
 
 
@@ -416,7 +414,36 @@ public:
             RCP<const Basic> eval();
             RCP<const Basic> _eval_conjugate(): //needs a dependency of complex module
        };
- 
+
+
+### Spherical Harmonics 
+      class Ynm: public Function {
+            private:
+                  RCP<const Basic> n;
+                  RCP<const Basic> m;
+                  RCP<const Basic> theta;
+                  RCP<const Basic> phi;
+            public:
+                  Ynm(RCP<Basic> n, RCP<Basic> m, RCP<Basic> theta, RCP<Basic> phi);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  RCP<const Basic> eval(); 
+      }; 
+
+      class Znm: public Function {
+            private:
+                  RCP<const Basic> n;
+                  RCP<const Basic> m;
+                  RCP<const Basic> theta;
+                  RCP<const Basic> phi;
+            public:
+                  Znm(RCP<Basic> n, RCP<Basic> m, RCP<Basic> theta, RCP<Basic> phi);
+                  virtual std::size_t __hash__() const;
+                  virtual bool __eq__(const Basic &o) const;
+                  virtual std::string __str__() const;
+                  RCP<const Basic> eval(); 
+      }; 
 # Timeline
 
 ##Community Bonding
