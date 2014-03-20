@@ -12,7 +12,7 @@ Github: thilinarmtb
 
 IRC: thilinarmtb on freenode
 
-I am a 3rd year undergraduate of Computer Science and Engineering Department, University of Moratuwa. Currently I working as an intern for 6 months which is a compulsory part of my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
+I am a 3rd year undergraduate of Computer Science and Engineering Department, University of Moratuwa. Currently I am working as an intern for 6 months which is a compulsory part of my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I get selected. I will be able to work 40 hrs a week on the project.
 
 ### Personal Background
 
@@ -169,7 +169,14 @@ In phase two, I mainly wish to focus on matrix decomposition and square matrices
 
 * Matrix decompositions
 
-I wish to implement LU decomposition, LDL decomposition and Cholesky decomposition. Latter two are applicable only when Matrix is symmetric.
+In Matrix decompositions, a single Matrix is represented by a product of two or more simple forms so that they can be used to simplify certain calculations. For an example, the system **Ax = b** can be easily solved by decomposing *A* into two matrices **L** and **U** where **A = LU**. Here **L** is lower triangular and **U** is an upper triangular Matrix. Then the system **Ax = b** is equal to the system **L(Ux) = b**. This system can be easily solved by first solving the system **Ly = b** and then solving **Ux = y**. The latter two systems can by solved by back-substitution since **U** and **L** are triangular.
+
+During the summer, I wish to implement LU decomposition, LDL decomposition and Cholesky decomposition. 
+*LU* decomposition can only be applied to square matrices. Simplest *LU* decomposition algorithm is based on transforming a given square matrix **A**, in to an upper triangular matrix by using elementary row operations and then finding a lower triangular matrix by doing the same row operations in the same order on the identity matrix with the same dimensions as **A**. However there is another method used by SymPy for the *LU* decomposition called fraction-free *LU* decomposition [15]. The code is available in SymPy and the paper contains a pseudo code for the algorithm, so this can be implemented without running into any serious problems. 
+
+Cholesky decomposition can only be performed on a symmetric positive definite matrix **A**. **A** is decomposed into two matrices, **L** and **L*** where **L** is an triangular matrix with positive real diagonal entries and **L*** is it's conjugate transpose. Since complex numbers are not implemented in CSymPy, conjugate of a Matrix is equal to itself.
+
+There are numerous decompositions defined for Matrices [16]. If I finish the proposed work early, this is one of the areas I can come back and improve. 
 
 * Trace, Determinant and Inverse
 
@@ -237,5 +244,9 @@ To be updated.
 [13] http://www.cs.huji.ac.il/~omrif01/Strassen
 
 [14] http://hg.pynac.org/pynac/src/b7fe62bfb3a682773a7157d965deea2b85e3719c/ginac/matrix.cpp?at=default#cl-1091
+
+[15] W. Zhou & D.J. Jeffrey, "Fraction-free matrix factors: new forms for LU and QR factors". Frontiers in Computer Science in China, Vol 2, no. 1, pp. 67-80, 2008.
+
+[16] http://www.ee.ic.ac.uk/hp/staff/dmb/matrix/decomp.html
 
 [15]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
