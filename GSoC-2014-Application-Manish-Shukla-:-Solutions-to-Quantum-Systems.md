@@ -62,7 +62,7 @@ I want to add solutions to following systems
 * Week 1: Familiarize with the work already implemented and improvements in them.
 * Week 2: Solve and implement Particle in 2d and 3d box. 
 
-          Deliverable : Wave function and Energy modules for particle in 2d and 3d box.
+Deliverable Wave function and Energy modules for particle in 2d and 3d box.
 * Week 3: Solve and implement particle in finite potential box and two boxes with a barrier in between them.  
 
           Deliverable : Wave functions for outside and inside the box with finite potential and energy levels. Wave function and energy module for two boxes.
@@ -75,12 +75,14 @@ I want to add solutions to following systems
          Deliverable : wave function with angular solutions dependent on quantum numbers n,m,l;
 * Week 6: Documentation and Implementation of electron in a magnetic field.
 
-Part 2 Introducing Time dependency
+### Part 2 Introducing Time dependency
 * Week 7: Free Particle and Particle in expanding box.
 * Week 8: Particle on expanding ring
 * Week 9: Particle on surface of expanding sphere
 * Week 10: Particle in time dependent potential
-Part 3: Operators and expectation value calculation
+
+### Part 3: Operators and expectation value calculation
+
 * Week 11: Implementing angular momentum operator.
 * Week 12: Getting expectation value for these operators for systems implemented above( where ever valid)
 * Week 13: Catch up time if needed else continue with stretch goal.
