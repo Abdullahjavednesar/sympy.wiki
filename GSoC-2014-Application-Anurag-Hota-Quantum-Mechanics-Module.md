@@ -59,11 +59,15 @@ This searches for the term 't' and categorizes as time independent/dependent.
 e.g. `Perturbation(2m,kx,1)` : Here the first term '2m' will be Ho ( unperturbed Hamiltonian to be passed for other use), 'kx' is the perturbed Hamiltonian. So it will check for term 't' in it and accordingly categorizes.Here it is time independent whereas `Perturbation(2m,kt,1)` would give time dependent Perturbation.
 ### Time Independent Perturbation:
 My Task here would be to return the nth order correction for the perturbed energy term for time independent perturbation. e.g. `Perturbation(2m,kx,1)` would return the 1st order energy correction term whereas `Perturbation(2m,kx,2)` would give the 2nd order energy correction term.
+
 ### Time Dependent Perturbation:
-My task here would be to return the transition rate for the time dependent Perturbation as it is one important factor for further calculations.
+My task here would be to return the transition rate for the time dependent Perturbation as it is one important factor for further calculations.e.g. Passing `Perturbation(2m,kt,1)` would categorize into time dependent perturbation but here 1, would mean nothing and it will just return the transition rate.
 ### Scattering Theory:
-My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the `differential cross section`/`total cross section`
-as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger` equation,`Scattering Amplitude` and attractive square well Scattering etc.
+My task here would be implementing the scattering theory from both quantum/classical point of view, implementing the `differential cross section`/`total cross section`.
+The `total cross section` can further be divided into `elastic`/`inelastic cross section`.
+I will try to implement a `divide()` method that would divide the total cross section into different terms.
+The `differential cross section` can then be passed on to get the `classical differential cross section` which will depend on the `impact parameter` 'b' or 'θ'.
+Further, I will implement the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger` equation,`Scattering Amplitude` and attractive square well Scattering etc.
 
 
 ## Prototype:
@@ -110,7 +114,7 @@ as well as the `Fermi's Golden Rule`, `Coulomb Scattering` , `Lippmann Schwinger
 
  `>>>Rutherford_Scattering(E) `
 
-           (k**2)/(16*(E**2)*(sin(theta/2)**4))
+           (k**2)/(16*(E**2)*(sin(θ/2)**4))
            For Coulomb Scattering, V(r) follows a hyperbolic trajectory.This  will return the Rutherford formula for Scattering. 
 
 
