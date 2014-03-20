@@ -1,16 +1,29 @@
 **This proposal is still in progress.**
-# **The Project: Web based backend for plotting module and 3D plotting**
+# **The Project**
 ## Project Synopsis 
+Plotting module in SymPy is mainly based on <code>matplotlib</code> whose backend is **TkAGG**.Though Matplotlib's hooks into multiple backends work well for static images, but are cumbersome and unpredictable for more dynamic, interactive plots (for example, the animation toolkit still does not work with the MacOSX backend, and this is unlikely to improve any time soon). Also, SymPy's web-based sub-projects like Gamma and Live can not use it (They can if someone add matplotlib's support but then again interactivity issue will be there).<br>
 
-Plotting module in SymPy is mainly based on <code>matplotlib</code> whose backend is **TkAGG** which is very  slow (specially interactive features like panning in **3D plots**) and SymPy's web-based sub-projects like Gamma and Live can not use it. It works for 2D plots but for 3D plots it is very slow while using interactive features.<br>
-
-To resolve this issue I propose a Web based backend for SymPy which will serve to local users as well as to Gamma and Live. I will write this backend in Sympy itself so that this can further be used in any project and also the local users (who constitute about 99% of sympy's userbase) will be able to use it.<br>
-Also, I will integrate Mathbox.js in Sympy for browser based 3D plotting. As, SymPy's code will include mathbox.js, it will not be dependent on anything like matplotlib which requires matplotlib to be installed (obviously)<br>
+To resolve this issue I propose a Web based backend for SymPy which will serve interactive plots to local users as well as to Gamma and Live. I will write this backend in Sympy itself so that this can further be developed and also the local users (who constitute about 99% of sympy's userbase) can use it too.<br>
+Also, I will integrate Javascript libraries like Mathbox.js and dat.gui in Sympy for browser based 3D plotting. As, SymPy's code will include mathbox.js, it will not be dependent on anything like matplotlib which requires matplotlib to be installed locally(obviously)<br>
 
 ###Why Mathbox.js?
-Mathbox.js is written in  Three.js which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between Gamma and user. It is all done client side thus, its very fast.
+Mathbox.js is built on top of Three.js, which supports HTML5 Canvas2D and WebGL (if available),thus it is pretty fast on laptop and works on Andriod and Iphones and everything else with HTML5 canvas (All the O.S's and all the browsers, even IE7) .It also supports selecting individual objects in a 3D scene and moving them around which is useful for the interactive interface between the plot and the user. All of it will be done client side.</br>
+Also, Mathbox.js already has what we need to render multivariable functions (cameras, lights, canvas etc) that's why i am using Mathbox.js instead of Three.js. Although, i will not use it as it is.
 
 ##Project Goals
+1. Create a Python backend which will interact with SymPy and create a Json file.<br>
+SymPy already have what we 
+
+1. Pan the plot and load another region<br> 
+For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
+2. Change the particular equation to plot another 3D plot in the browser itself<br>
+This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
+3. Zooming the plot<br><br>
+Just mouse controls can also be used like <code>wheel</code> for zooming<br>.
+4. Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui.<br>
+This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.<br>
+5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
+  i. 
 ###1. Python base for the Three.js backend
 This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
 
@@ -31,15 +44,7 @@ Due to its present integration with Three.js i will write the sliders with dat.g
 This is the main reason that it **outperforms matplotlib**.
 
 After implementing the above the user will have the option to"<br>
-1. Pan the plot and load another region<br> 
-For panning i want to use keyboard shortcuts along with mouse controls which will be same as Mathematica like for example <code>Shift+Drag</code> to pan the image and <code>Ctrl+Drag</code> to zoom in/out.<br>
-2. Change the particular equation to plot another 3D plot in the browser itself<br>
-This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
-3. Zooming the plot<br><br>
-Just mouse controls can also be used like <code>wheel</code> for zooming<br>.
-4. Rotate the plot with mouse, this is the basic function of Three.js and will not use dat.gui.<br>
-This can be done by using <code>THREE.Vector</code> and <code>document.removeEventListener</code> functions. Three.js itself provide support for mouse gestures which i will integrate into SymPyGamma's module.<br>
-5. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
+
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
 ##Implementation of the Idea
