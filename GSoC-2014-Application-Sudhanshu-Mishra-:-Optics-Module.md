@@ -23,6 +23,9 @@ A few of my other projects can be seen at https://github.com/debugger22. I use x
 * [Removed useless argument, added tests for wigner.racah(), Fixed error for half integers](https://github.com/sympy/sympy/pull/2992) which fixed [Issue 2767](https://github.com/sympy/sympy/issues/2767)
 * [Added DFT matrix in physics matrices](https://github.com/sympy/sympy/pull/7278)
 
+######Open
+* [DocFix: Replaced import mpmath with import sympy.mpmath](https://github.com/sympy/sympy/pull/7312)
+
 ## The Idea
 ### Abstract
 After considering the traditional areas of application; mechanics, relativity and quantum mechanics, we can extend our examination to other areas of physics which would appear, from the literature, to be using computer algebra efficiently: optics, fluid mechanics, plasma physics  and other applications.
@@ -66,7 +69,10 @@ Following are some topics which will be covered under wave optics:
 
 * Classical Wave Equation, SHM
 * Superposition of waves
-* Complex wave and Fourier analysis
+
+>The essential characteristic of energy transport by waves is that waves obey the superposition principle. This means that two waves in the same spatial region can interfere, rearranging the energy in space in a pattern often quite different from that of
+either wave alone. Since light propagates as a wave, we will analyze this phenomenon.
+
 * Interference of two beams of lights
 * Fraunhofer Diffraction
 * Fresnel Diffraction
@@ -119,18 +125,34 @@ Similarly thin lens equation will also be implemented.
 Optical systems, in general, are made up of a large number of refracting surfaces (as in a combination of lenses), and any ray can be traced through the system by using the Snell's law for a refracting surface. To obtain the position of the final image due to such a system, one has to calculate step by step the position of the image due to each surface. This process becomes complicated as the number of surfaces increase. We can solve this problem using **matrix method** in paraxial optics. This method indeed lends itself to direct use in computers for tracing rays through complicated optical systems. For full description please refer to page no. 68 of Ajoy Ghatak, _Optics, Tata McGraw-Hill Education, 2005_.
 
 ######Waves and superposition
-A class for transverse waves can be crated by taking frequency and amplitude or other parameters as input and several operations can be done on it. This fundamental class will help in working on quantum optics in future. Other properties like phase angles, phase velocity, wave velocity, intensity, etc. will also be implemented.
+A class for transverse waves can be created by taking frequency and amplitude or other parameters as input and several operations can be done on it. This fundamental class will help in working on quantum optics in future. Other properties like phase angles, phase velocity, wave velocity, intensity, etc. will also be implemented.
+
+The mathematical problem is: How do we find the wavefunction for the combined wave resulting from interference of two or more waves?
+
+We can consider two harmonic transverse waves of the same frequency and wavelength, both moving along the x-axis, but differing in phase by the angle δ. The wavefunctions are the expressions describing the E-fields. We will assume the fields to oscillate in the y-direction, so by E we mean the y-component of E. We have for the two waves:
+
+* ```E1(x, t) = E01 * cos(k*x - ω*t)```
+* ```E2(x, t) = E02 * cos(k*x - ω*t + δ)```
+
+The superposition of these waves will result in another harmonic wave with the same
+frequency and wavelength, moving in the x-direction, so ```E = E1 + E2``` must have the form ```E(x, t) = E0 * cos(k*x - ω*t + φ)```. Our problem is to find the constants ```E0``` and ```φ``` in terms of the amplitudes of the original waves and the phase difference ```δ```. To solve this problem we can use **Euler's theorem**. For complete description please see reference #9.
 
 ```
 >>> from sympy.physics.optics import *
->>> w1 = TWave(f=100, a=0.0001)  #First Wave
->>> w2 = TWave(f=200, a=0.001)  #Second Wave
+>>> w1 = TWave(f=100, a=0.001)  #First Wave
+>>> w2 = TWave(f=100, a=0.0001)  #Second Wave
 >>> #Superposition
 >>> w3 = w1 + w2    #Constructive Interference
 >>> w4 = w1 - w2    #Destructive Interference
 ```
 We can also plot these waves using internal plotting module of SymPy. I'll also work on this if I get time.
 
+######Interference
+Consider this diagram. This diagram shows a basic setup of Young's double slit experiment popularly known as YDSE.
+
+![YDSE](http://www.physicsmynd.com/wp-content/uploads/2010/12/ysde.2.c2.jpg)<br/>
+
+Assuming ```S1``` and ```S2``` as two slits and ```OD``` at x-axis and ```OP``` at y-axis, ```O``` being origin, we can implement results for interference patterns.
 
 ###Timeline
 #####Community Bonding Period(April 21 - May 19)
@@ -159,17 +181,12 @@ We can also plot these waves using internal plotting module of SymPy. I'll also 
 * During this week I'll write code for classical wave equation and simple harmonic motion
 * Introduction of properties like phase angles, phase velocity, wave velocity, amplitude, intensity, frequency and wavelength
 
-#####Week 5(June 17 - June 23)
+#####Week 5 - Week 6(June 17 - June 30)
 **Goal**: Superposition of waves
 * This period will include following work
     * Addition of SHMs along the same line and right angles
-    * Vector additions of amplitudes
-    * Superposition of two/many waves
-
-#####Week 6(June 24 - June 30)
-**Goal**: Complex wave and Fourier analysis
-* During this period I'll write code to represent complex waves
-* Code to represent complex waves as Fourier series and analysis of the same as discussed in the theory
+    * Superposition of two/many waves as discussed in the implementation
+    * Write docs and tests for implementations done so far
 
 #####Week 7(July 1 - July 7)
 **Goal**: Add interference of two beams of lights
@@ -216,13 +233,15 @@ We can also plot these waves using internal plotting module of SymPy. I'll also 
 * In case of errors, I'll fix them simultaneously. 
 
 #####Post GSoC
-Post GSoC I'll be studying quantum optics and its application and usage in a CAS like SymPy. If it happens to be worthy, I'll write code for them.
+Post GSoC I'll be studying quantum optics and its application and usage in a CAS like SymPy. If it happens to be worthy, I'll add it also. Beside optics I can't think of anything specific as of now but I'll keep on fixing bugs, helping other people in merging their PRs in SymPy.
 
 ###References
-* W. Brouwer, _Matrix Methods in Optical Instrument Design_, Benjamin(1963)
-* E. L. O'Neill, _Introduction to Statistical Optics_
-* F. A. Jenkins, H. E. White, _Fundamentals of Optics_, McGRAW-HILL
-* Max Born, Emil Wolf, _Principles of Optics_, Cambridge University Press
-* https://en.wikipedia.org/wiki/Fermat%27s_principle
-* https://en.wikipedia.org/wiki/Fresnel_integral
-* [Uses Made of Computer Algebra in Physics](http://www.sciencedirect.com/science/article/pii/S0747717108800508)
+1. W. Brouwer, _Matrix Methods in Optical Instrument Design_, Benjamin(1963)
+2. E. L. O'Neill, _Introduction to Statistical Optics_
+3. Ajoy Ghatak, _Optics, Tata McGraw-Hill Education, 2005_
+4. F. A. Jenkins, H. E. White, _Fundamentals of Optics_, McGRAW-HILL
+5. Max Born, Emil Wolf, _Principles of Optics_, Cambridge University Press
+6. https://en.wikipedia.org/wiki/Fermat%27s_principle
+7. https://en.wikipedia.org/wiki/Fresnel_integral
+8. [Uses Made of Computer Algebra in Physics](http://www.sciencedirect.com/science/article/pii/S0747717108800508)
+9. [Superposition of Harmonic Waves](http://www.phy.duke.edu/~lee/P54/Notes/wavop1.pdf)
