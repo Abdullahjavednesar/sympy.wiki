@@ -277,6 +277,7 @@ I will also customize dat.gui for the SymPyGamma look and feel.<br>
 Gamma plots 2D plots nicely but local users cannot use it and for it i want to integrate their support into Sympy itself as my backend and Gamma's plotting have the same **philosophy**. See for example <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L5">Gamma's JSON</a>.<br>
 To integrate mathbox.js into Gamma i will send the the static files as result card from <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L283"> here </a>. Server will not be activated for Gamma and for that i will write a functions <code>Gamma</code> which will prevent the server from starting when <code>gamma=True</code> and all the 3D plots in gamma will have  **gamma=True**
 
+##Further Scope
 ###1. Vector Calculus
 Standard vector calculus operators in three dimensions. Includes coordinate transformations between orthogonal coordinate systems by simply using the .vector function of mathbox as: (taken from mathbox's examples)
 ```
