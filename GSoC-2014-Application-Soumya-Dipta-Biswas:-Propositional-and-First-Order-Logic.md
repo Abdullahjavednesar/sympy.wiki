@@ -67,6 +67,9 @@ While the solver could have been my entire field of concentration, I do not wish
 **All SAT:**<br/>
 The All SAT finds all the models for a given formula. The macro solution to the problem is to write a function which calls the SAT solver as many number of times as the number of models. However this procedure completely ignores the benefit gained from clause learning, as it restarts the SAT procedure. The micro translation of the same procedure is the blocking clause method. Whenever, the SAT solver finds a solution, it adds the solution to the list of solutions, but treats the incident as a conflict and adds the negation of the decision literals to the set of clauses. This results in the solver returning all models for the formula. Even after optimizations, there exist better algorithms for finding all SAT and [this paper](www.cs.technion.ac.il/users/orna/All_SAT_reachability_thesis.ps.gz) describes a memory efficient SAT procedure to find all solutions (though I am still working on understanding its implementation).
 
+**Minimal Unsatisfiable Subset:**<br/>
+The minimal unsatisfiable subset is a set of clauses which become satisfiable if any of the clauses from it is removed. This set can provide insight into why the clause is unsatisfiable i.e. what combination of clauses are causing the mutual conflict thereby making the entire formula inconsistent. The popular algorithms for finding this minimal unsatisfiable core are either [resolution based](http://arxiv.org/pdf/cs.LO/0605085.pdf) or [clause selector variable based](http://sun.iwu.edu/~mliffito/publications/jar_liffiton_CAMUS.pdf). The former seems to work better for single MUC while the latter for all minimal subsets. The iterative SAT solver [optimization](http://fmcad10.iaik.tugraz.at/Papers/papers/11Session10/030Nadel.pdf) is already going to be implemented as a part of the All SAT procedure and can be reused here. This is a rather recent addition and I'd have to do a comprehensive study of the methods during the community bonding period to understand what methods (and their subsequent optimizations) will best suit the needs.
+
 **SAT Benchmarks:**<br/>
 The most important aspect of the solver is speed (after correctness ofcourse). Benchmarking the solver with a mix and match of various features is critical. There are many aspects which govern the speed of the solver. While Tseitin dramatically reduces the cnf encoding time, it increases the number of variables and clauses which slows down SAT. Tuning the variables associated with SAT (VSIDS decay, clause management policy, etc.) is going to be necessary for optimizing the performance. Additionally, testing whether the Semantic Tableaux still performs better than the new SAT solver is also going to be important.
 
@@ -346,6 +349,7 @@ The last part is completely dedicated to the SAT solver. I plan to finish all th
 * All SAT
 * Search with restarts
 * Learned clause management
+* Minimal Unsatisfiability Subsets
 
 ### WEEK 13:
 The last week would focus on finishing left over work in the form of testing, bug fixing and documentation and getting the PRs merged to the master.
