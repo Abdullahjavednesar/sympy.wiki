@@ -51,13 +51,13 @@ Also, Mathbox.js already has what we need to render multivariable functions (cam
 
 ##Deliverables
 <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**SEE WHAT I WISH TO DO!**</a><br> 
-Mainly my project will have four main goals:<br>
+Mainly my project will have five main goals:<br>
 
 1. Create a Python backend which will interact with SymPy to create a JSON<br>
-  An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
+  An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though my python script will create json instead of JS, but this is my **Motivation** for this project.<br>
 
 2. Write JS which will use the JSON to create static HTML and those static HTML can directly be used by Gamma and Live to render plots<br>
-  This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration in Three.js.<br>
+  This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration with Three.js. <br>
 
 3. Create a simple Server for local users to fetch the static files and render them in the browser<br>
   This will not be much difficult, see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server</a>, for example.Server will not run in the case of Gamma/Live, it is only for the local users.<br>
@@ -89,18 +89,10 @@ Having said that, I don't have any problem to  start my project  **early** from 
 ##Demo
 **LINK**: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
+Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
-##Description (by Timeline)
-
-My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
-###Community Bonding Period
-  * Explore the current code base of plotting to become able to write backend for each part that can be plotted
-
-### Week 1
-  * 
-
-##Implementation of the Idea 
-###1. Python base for the Three.js backend
+##Implementational Details
+###1. Python based backend which will create JSON
 This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
 
 ###2.Json ( link between Python and Javascript ) 
@@ -123,6 +115,14 @@ After implementing the above the user will have the option to"<br>
 
 6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
+##Timeline
+My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
+###Community Bonding Period
+  * Explore the current code base of plotting to become able to write backend for each part that can be plotted
+
+### Week 1
+  * 
+
 
 Project will be in the following parts.
 1. Three.js Frontend.
@@ -135,31 +135,10 @@ SymPy is very good in plotting and thus we don't need to configure Three.js to p
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
 the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
 
+##Reference
 
-
-
-
-Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
-
-
-
-
-
-
-
-
-##References
-1. https://developers.google.com/appengine/docs/python/tools/libraries27#matplotlib
-2. http://code.activestate.com/recipes/578393-gae-matplotlib-demo/
-  This is the workaround for the unsupported matplotlib support on app engine for webapp2.
-3. http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage
-  A nice demo for the usage of dat.gui. I haven't used dat.gui in my own demo because this link is very good
-  demo in its own to show what i intend to do.
-4. https://github.com/unconed/ShaderGraph.js
-  Shading library to let the user see the graph more clearly.
-5. https://github.com/unconed/MathBox.js/
-  This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
-6. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file
-  This discussion shows that how can we send the points from the Sympy to Three.js as Json.
-7. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk
-  This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D                                                plotting.
+1. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file This discussion shows that how can we send the points from the Sympy to Three.js as Json.
+2. http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage A nice demo for the usage of dat.gui. I haven't used dat.gui in my own demo because this link is very good demo in its own to show what i intend to do.
+3. https://github.com/unconed/ShaderGraph.js Shading library to let the user see the graph more clearly.
+4.https://github.com/unconed/MathBox.js/ This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
+5. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D plotting.
