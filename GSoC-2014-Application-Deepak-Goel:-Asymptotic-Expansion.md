@@ -57,9 +57,13 @@ Nested Expansion is already supported in MAPLE package. The implementation follo
 NF( 0,1,-1/L(0)+zinv0(zexp0(1/L(0)))/L(0) – zexp1(1/L(0))/L(0) +     zexp1(1/L(0))*zinv0(zexp0(1/L(0)))/L(0) + zexp0(1/L(0)) )
 
 ## Contribution
+
 https://github.com/sympy/sympy/pull/7316
+
 https://github.com/sympy/sympy/pull/
+
 https://github.com/sympy/sympy/pull/
+
 
 ## Sources
 1.	"Symbolic Asymptotics" – John R. Shackell
