@@ -200,18 +200,43 @@ Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI
 * Eigen values /  vectors
 
 Eigen values of a square matrix **A** are the roots of it's characteristic polynomial. CSymPy currently
-doesn't have a solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that we can find Eigen values of a 2X2 Matrix. Since we are working with symbols most probably we have to deal with multi-variable quadratic equations which will make things even worse.
+doesn't have an equation solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that we can find Eigen values of a 2X2 Matrix. Since we are working with symbols most probably we have to deal with multi-variable quadratic equations which will make things even worse.
  
 * Solutions of the system **Ax = b**
 
 Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. These things have come up before in the proposal and we only have to use the results from the decompositions. I wish to implement the same algorithms in CSymPy.
+
 * Miscellaneous
 
 There are considerable number of algorithms /  which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
 
 # Tentative Schedule
 
-To be updated.
+This is only a loose sketch of what I wish to follow during the summer.
+
+* Week 1
+    * Matrix structure
+* Week 2 - 3
+    * Scalar multiplication and transpose
+    * Addition and Multiplication of two matrices
+    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
+    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
+    * Rank of a matrix
+* Week 4-5
+    * Matrix decomposition: Mainly LU, LDL and Cholesky. if I finish these early, I can implement several other decompositions.
+* Week 6
+    * Trace, Determinant and Inverse
+* Week 7
+    * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
+    * Characteristic polynomial
+* Week 9
+   * Eigen values: I'll have to implement solutions for Quadratic equations.
+* Week 10
+   * Solutions of the system **Ax = b**
+* Week 11-12
+   * Implement some specialized algorithms for the SparseMatrix class.
+* Week 13-14
+   * Miscellaneous
 
 # References
 
@@ -249,4 +274,4 @@ To be updated.
 
 [17] http://www.cs.tamu.edu/media/12380/tamu-cs-tr-2005-11-4.pdf
 
-[17]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
+[18]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
