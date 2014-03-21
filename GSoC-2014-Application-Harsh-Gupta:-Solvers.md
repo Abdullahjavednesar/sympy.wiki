@@ -16,7 +16,7 @@
 ### Personal Background
 
 Hello, I am Harsh Gupta a second year undergraduate student at IIT
-Kharagpur, India pursuing a degree in Mathematics and Computing.
+Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.
 I work on Ubuntu 12.04 LTS with vim as my primary text editor. I love vim it for it's power and flexibility.
 I'm proficient in C and Python. I like Python because it easily lets me convert
 my ideas into code.
@@ -158,7 +158,7 @@ We have following major problems with solve:
 
        * tell that {2n + 1| n in ℕ} ∪ {2n | n in ℕ} is same as ℕ
 
-       * Intesection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
+       * {2n + 1| n in ℕ} ∩ {2n | n in ℕ} is ∅
 
        * Finite sets can result from intersection of infinite sets.
 
@@ -522,8 +522,8 @@ The new solvers will have a unified public interface as
 `solve(<expressions>, <ordered tuple of variables>, input_set=<domain of variables>)`
 with no additional flags or parameter.
 The input set defines the domain of variables we using. Because getting all
-solutions might not be possible in general, we can restric our domain to answer
-the question "Have we found all soltions?".
+solutions might not be possible in general, we can restrict our domain to answer
+the question "Have we found all solutions?".
 
 Though the input_set parameter doesn't appear to very friendly.
 It will allow us to unambiguously represent various types of domains of
