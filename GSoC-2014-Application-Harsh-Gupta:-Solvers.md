@@ -8,7 +8,7 @@
 
 **email**           :   gupta.harsh96@gmail.com
 
-**IRC Handle**      :   hargup
+**IRC Handle**      :   hargup at freenode.net
 
 **github username** :   [hargup](https://github.com/hargup)
 
@@ -62,7 +62,7 @@ is working on Set Expressions at [#2721](https://github.com/sympy/sympy/pull/272
 
 * (**Merged**) `Fixed imageset for Interval` [#2723](https://github.com/sympy/sympy/pull/2723)
 It was my longest running PR and it lead to a lot of discussion on finding singularities,
-completeness of algorithms and on the robustness of solvers. The function `sympy.calculus.singularities` was added in this PR.
+completeness of algorithms and on the robustness of solvers. The function `sympy.calculus.singularities` was also added in this PR.
 
 * (**Merged**) `Implemented inequation solver for continuous functions with finite number of solutions` [#2736](https://github.com/sympy/sympy/pull/2736)
 
@@ -91,26 +91,6 @@ solver.
 It is a high priority issue in our bug tracker with a milestone for 8.0 release,
 so the project the import for long term growth of sympy.
 
-<!--
-Solvers are directly relavent to a modules like
-- Geometry: finding intersection of curves, finding tangent lines between
-  tangents and the curve
-- huerisch:
--->
-<!--
-Write a Stronger Motivations section
--->
-
-
-<!--
-Symbolic solvers are of intrinsic value. Solvers are directly relevant to
-- They are intrinsic value
-- They can be used in plotting modules, finding the asymptotes and
-  singularities.
-- In calculus module; maxima/minima and other stuff
-- Geometry module i.e., finding the intersection of two curves.
-- Set module
--->
 
 We have following major problems with solve:
 
@@ -171,12 +151,15 @@ minimal=False, quick=False)`. We have to simplify it.
      work. Some of these techniques are discussed in this draft by Richard Fateman
      http://www.cs.berkeley.edu/~fateman/papers/sets.pdf. After the implementation sympy should be able to:
 
-       * tell about the equality of set {2*n | n in Natural}, {2*m| m in Naturals}
-         and {2*k + 4| k in Intersection(Natural, Interval(-3, oo))}
-       * tell that Union({2n + 1| n in Naturals},{2n | n in Naturals}) is same as
-         Naturals
+       * tell about the equality of set {2*n | n in ℕ}, {2*m| m in ℕ}
+         and {2*k + 4| k in ℤ ∩ [1, ∞)}
+
+       * tell that {2n + 1| n in ℕ} ∪ {2n | n in ℕ} is same as ℕ
+
        * Intesection({2n + 1| n in Naturals},{2n | n in Naturals}) is EmptySet()
+
        * Finite sets can result from intersection of infinite sets.
+
    - Things like S.Intergers - S.Naturals also needs to work. We will have to
      define a Set Difference class.
    - Better imageset evaluator, that will need a more reliable solve.
@@ -276,7 +259,7 @@ minimal=False, quick=False)`. We have to simplify it.
    `solve(<expression>, <variables>, input_set=<domain of variables>)`
 
 
-3. To tackle this problem I did and audit of the current solvers at https://github.com/sympy/sympy/wiki/solvers.
+3. To tackle this problem I did an audit of the current solvers at https://github.com/sympy/sympy/wiki/solvers.
    Unfortunately I couldn't complete the whole it.
    But the audit for univariate equations is complete, and hopefully I understand how
    it works. To summarize how it works,
