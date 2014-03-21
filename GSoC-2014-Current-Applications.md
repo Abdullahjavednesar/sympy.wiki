@@ -11,7 +11,7 @@ Project Proposals:
 * [[GSoC 2014 Application Harsh Gupta: Solvers]]
 * [GSoC 2014 Application: Jim Crist, Linearization Routines for Equations of Motion](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
 * [[GSoC 2014 Application Sahil Shekhawat: Web based backend for SymPy's plotting module and 3D plotting]]
-* [GSOC 2014 Application Shipra Banga New Assumptions ] (https://github.com/sympy/sympy/wiki/GSOC-2014-Application-Shipra-Banga-Building-the-New-Assumptions-Module)
+* [GSoC 2014 Application Shipra Banga New Assumptions ] (https://github.com/sympy/sympy/wiki/GSOC-2014-Application-Shipra-Banga-Building-the-New-Assumptions-Module)
 * [GSoC 2014 Application Soumya Dipta Biswas: Propositional and First Order Logic](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Soumya-Dipta-Biswas:-Propositional-and-First-Order-Logic)
 * [GSoC 2014 Application Sushant Hiray: Extending Elementary Functions for CSymPy](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Sushant-Hiray:-Extending-Elementary-Functions-CSymPy)
 * [[GSoC 2014 Application Thilina Rathnayake Linear Algebra Module for CSymPy]]
