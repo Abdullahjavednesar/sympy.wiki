@@ -1,10 +1,11 @@
-Short description: The project proposal would be to expand the solution engine to include two of these important features. 
+**Short description**: The project proposal would be to expand the solution engine to include two of these important features. 
 
 1.Solving system of Ordinary Differential Equations 
 
 2.Solving non classifiable second order Ordinary Differential Equation using Maximal Symmetry Groups
 
-**## Theory**
+## **Theory**
+
 1) Solving system of Ordinary Differential Equations
 
 System of ODEs are required in various fields of science like in the study of electricity which require solving electrical systems, study of mechanical bodies behavior, population biology and many more. These system of ODEs are classified as linear and non-linear just like in single ODEs.
@@ -63,7 +64,7 @@ where Ax and Ay represents partial differentiation of A(x, y) with respect to x 
 The solution of differential equation is determined by substituting the value of canonical variables u and v in terms of actual variables x and y into the solution of `v = C1 + C2*u` of v''(u) = 0.
 
  
-**## Implementation**
+## **Implementation**
 In implementation,with a detailed discussion of topics described in theory every steps, each types of equation is considered which I will be formulating in Summer.
 
 **Solving system of Ordinary Differential Equations**
@@ -394,7 +395,7 @@ The basic constraint equation that need to be satisfied to solve a second order 
 
 The procedure of solution can be divided into two parts based on the value of D of the equation discussed in theory.
 
-Case 1: D != 0
+**Case 1: D != 0**
 
 In this case the equations by which we find the transfer function u = σ (x, y) and v = ρ(x, y) are
 
@@ -429,7 +430,7 @@ where B2 = b and C2 = -a
 Substituting the value of B2 and C2 in first two equation will generate Janet base for σ and ρ.
  
 
-Case 2: D = 0
+**Case 2: D = 0**
 
 The transfer function u = σ (x, y) and v = ρ(x, y) is obtained from
 
@@ -547,7 +548,7 @@ Tentative timeline for the project is as follows
 * Implement lie group symmetry method for remaining ODEs.
 * If the time permits I will began working on the implementation of lie group symmetry method for remaining ODEs
 
-References
+**References**
 Polyanin, A. D. and Zaitsev, V. F., Handbook of Exact Solutions for Ordinary Differential Equations
 Polyanin, A. D., Systems of Ordinary Differential Equations
 F. Schwarz, Sankt Augustin,Solving Second Order Ordinary Differential Equations with Maximal Symmetry Group
@@ -556,7 +557,7 @@ F. Schwarz, Canonical form transformation of second order differential equations
 Contribution to sympy
 Support for non homogeneous euler equation: https://github.com/sympy/sympy/pull/7290 
 
-Contact Information
+**Contact Information**
 
 Name: Kundan Kumar
 
@@ -567,7 +568,7 @@ IRC: KD_MOE
 Github: KDMOE
 
  
-University Info
+**University Info**
 University: Indian Institute of Technology BHU, Varanasi
 
 Major: Electrical Engineering
@@ -578,7 +579,7 @@ Expected Graduation Date: June 2015
 
 Degree: B.Tech degree
 
-Background and Programming skills
+**Background and Programming skills**
 I have been programming since last 3 years with principle languages on C, C++ and Python. I have learned subjects, on my own and as part of my syllabus, including Numerical Analysis, Algebra, Data Structures and Algorithms, Design and Analysis of Algorithms, Operating System, Linear Optimization theory. Beside this I have also solved problems on Spoj and CodeChef. My field of interest is in implementation of Mathematical models in real life problems. I have implemented Newton-Raphson method to solve quantities of electrical grid network and Mason Gain Formula to calculate transfer function. I have also knowledge of parsing web pages using python.
 
 I use Ubuntu 12.04 Precise Pangolin 64-bit and code in its terminal and text editor. I have been using git since last one month and have acquired enough expertise to carry out this project.
