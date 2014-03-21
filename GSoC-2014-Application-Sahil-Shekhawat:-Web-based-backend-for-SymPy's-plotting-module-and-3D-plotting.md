@@ -66,7 +66,7 @@ Mainly my project will have five main goals:<br>
   SymPyGamma doesnot support 3D plots. This will fix that issue.<br>
 
 5. To reuse D3.js codes from SymPyGamma and make it available for local user<br>
-  Gamma doesnot use plotting module, neither the evalf nor lambdify to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.<br>
+  Gamma doesnot use plotting module, neither the <code>evalf</code> nor <code>lambdify</code> to plot but still is able to plot basic functions. I want to add this support of Gamma into Sympy itself for local users. Though it is just a small step but it will open door to full-fled development of D3.js into Sympy.<br>
 
 ###Interactive Features which the 3D plots will support are:<br>
 1. Mouse based panning of plot like MATLAB<br>
@@ -114,7 +114,7 @@ To setup a scene i will simply call mathbox. Values of its properties will be pr
 
 ###3. JavaScript part
 JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. </br>
-<code>mathbox
+<code>mathbox</code><br>
 .viewport({
   type: 'cartesian',
   range: [[-3, 3], [-3, 3]],
