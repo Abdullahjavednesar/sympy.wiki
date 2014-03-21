@@ -107,7 +107,7 @@ This will be the standard base which will create JSON. I will break out mathbox.
 Data sent will also include camera, light, scene along with the points thought most of which can be changed client side. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseSeries</code> and <code>Plot</code> classes of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot)
 
 ###2.Json (link between Python and Javascript )
-To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code> ,so that we can iterate through it with <code>$.each</code>. For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
+To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code> ,so that we can iterate through it with <code>$.each</code> but i can also use <code>THREE.JsonLoader</code> for that. i still have to decide between the two.For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
 
 To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Various function that will be defined additional to mathbox.js will handle all the possible cases and give user what he wants , also, Any of its value can also be set by the user itself. **The advantage of using JS rather than Python is that we don't need to do recalculations like stefan's <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in-ipyhton/">blog</a> code at the expenses of reduces plotting capabilities**
 
@@ -189,27 +189,15 @@ This is the main reason that it **outperforms matplotlib**.
 They can change certain parameters without recalculations but for changing some parameters recalculations will be required.<br>
 I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
-###6. Integarting D3.js based plotting from Gamma into Sympy.
-Gamma plots 2D plots nicely but local users cannot use it and for it i want to integrate their support into Sympy itself as my backend and Gamma's plotting have the same **philosophy**.
+###6. Integarting D3.js based plotting from Gamma into Sympy and Mathbox.js into Gamma.
+Gamma plots 2D plots nicely but local users cannot use it and for it i want to integrate their support into Sympy itself as my backend and Gamma's plotting have the same **philosophy**. See for example <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L5">Gamma's JSON</a>.<br>
+To integrate mathbox.js into Gamma i will send the the static files as result card from <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L283"> here </a>. Server will not be activated for Gamma and for that i will write a functions <code>Gamma</code> which will prevent the server from starting when <code>gamma=True</code> and all the 3D plots in gamma will have  **gamma=True**
+
+ 
 ##Timeline
-My semester ends on 3 May and i will start the project "early" from 4 May itself because there is so much to cover and by starting early i can finish more which will help in further development of web-based plotting.
-###Community Bonding Period
-  * Explore the current code base of plotting to become able to write backend for each part that can be plotted
-
+My semester ends on 3 May and i can start the project "early" from 4 May itself. There is so much to cover and by starting early i can finish more which will help in further development of web-based plotting. This way i can also explore plotting module more and get familiar with it.
 ### Week 1
-  * 
-
-
-Project will be in the following parts.
-1. Three.js Frontend.
-  a. Main Three.js script ( to read Json)
-  b. Mouse Movements
-  c. Keyboard Shorcuts
-  d. Integrating Dat.gui 
-2. Backend to link with SymPy ( Script to write Json for every part ,e.g. lighting, camera, points. etc.)
-SymPy is very good in plotting and thus we don't need to configure Three.js to plot from scratch. SymPy 
-will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
-the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
+  *  
 
 ##Further Scope
 
@@ -228,10 +216,10 @@ Standard vector calculus operators in three dimensions. Includes coordinate tran
   size: .07,                         // Size of the arrowhead relative to the stage
 })
 ``` 
-Can be developed to include ```DotProduct, CrossProduct,ScalarTripleProduct, CoordinatesToCartesian conversion and vice-versa, JacobianDeterminant, JacobianMatrix``` etc,visualisations. Can be done similarly by generating JSON and using mathbox.js
+Can be developed to include <code>DotProduct, <code>CrossProduct</code>,<code>ScalarTripleProduct</code>, <code>CoordinatesToCartesian conversion and vice-versa</code>, <code>JacobianDeterminant</code>, <code>JacobianMatrix</code> etc,visualisations. Can be done similarly by generating JSON and using mathbox.js
 
 ###2. Bézier curve
-Something for PyDy-viz, which can be developed for their use. (mathbox.js's example)
+Something for PyDy-viz, this can be developed for their use. (mathbox.js's example)
 ```
 .bezier({
   n: 64,                         // Number of points
@@ -253,4 +241,4 @@ Something for PyDy-viz, which can be developed for their use. (mathbox.js's exam
 4. https://github.com/unconed/MathBox.js/ This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
 5. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D plotting.
 6. http://stackoverflow.com/questions/4935632/how-to-parse-json-in-javascript The discussion about parsing JSON in JavaScript
-7.
+7. http://bokeh.pydata.org/ My philosophy is quite similar to Bokeh.
