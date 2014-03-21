@@ -1,4 +1,7 @@
 **This proposal is still in progress.**
+
+**CLARIFICATION** The backend will not be a separate one,  i am calling it the backend due to separate server and use of JS (calculations still done by Sympy). I will break mathbox.js a bit so that it will support SurfaceOver2DRangeSeries, Parametric3DLineSeries and ParametricSurfaceSeries**
+
 ## Myself
 ### Personal Details
 **Name**: <a href="http://sahilshekhawat.wordpress.com/">Sahil Shekhawat</a>
@@ -53,8 +56,8 @@ Also, Mathbox.js already has what we need to render multivariable functions (cam
 <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**SEE WHAT I WISH TO DO!**</a><br> 
 Mainly my project will have five main goals:<br>
 
-1. Create a Python backend which will interact with SymPy to create a JSON<br>
-  An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though my python script will create json instead of JS, but this is my **Motivation** for this project.<br>
+1. Create a Python backend (a small script actually) which will interact with SymPy to create a JSON for mathbox.js<br>
+  An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in-ipyhton/">here</a> by stefan though my python script will create json instead of JS, but this is my **Motivation** for this project.<br>
 
 2. Write JS which will use the JSON to create static HTML and those static HTML can directly be used by Gamma and Live to render plots<br>
   This will be based on JS which will use JSON to create Mathbox.js's Javascript. I will integrate dat.gui to change parameters interactively and client side due to its present integration with Three.js. <br>
@@ -92,31 +95,24 @@ Having said that, I don't have any problem to  start my project  **early** from 
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
+
 ##Implementational Details
-###1. Python based backend which will create JSON.
-This will be the standard base which will create JSON about
-Parts of this backend will take care of particular things which are:
+###1. Python based backend which will create JSON. 
+This will be the standard base which will create JSON. I will break out mathbox.js's <code> expression </code> which by default take Javascript functions like <code> Math.sin(x) or Math.cos(x) </code> and customize it to use Sympy (Numpy arrays seems like a good choice, the Gamma way). Basically, the idea is to implement a  **SymPyGama** like approach into 3D plotting too. This way ,like Gamma, not everything which can be plotted by sympy will be able to plotted into 3D too **BUT** following functions will be (these are the basic ones which sympy support for 3D plotting):
 ```
-1. Canvas.py **==>**  will handle camera, axes and the lights
-2. 
-3. 
+1. 3D plots of functions in two variables.    ==> SurfaceOver2DRangeSeries
+2. 3D line plots of parametric variable.      ==> Parametric3DLineSeries
+3. 3D surface plots of parametric equations.  ==> ParametricSurfaceSeries
 ```
-This will support following plots:
-```
-1. 3D plots of functions in two variables.
-2. 3D line plots of parametric variable.
-3. 3D surface plots of parametric equations.
-```
- 
-This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
+Data sent will also include camera, light, scene along with the points thought most of which can be changed client side. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseSeries</code> and <code>Plot</code> classes of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot)
 
 ###2.Json (link between Python and Javascript )
 To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code> ,so that we can iterate through it with <code>$.each</code>. For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
 
-To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Any of its value can also be set by the user itself. The advantage of using JS rather than Python is that we don't need to do recalculations.
+To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Various function that will be defined additional to mathbox.js will handle all the possible cases and give user what he wants , also, Any of its value can also be set by the user itself. **The advantage of using JS rather than Python is that we don't need to do recalculations like stefan's <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in-ipyhton/">blog</a> code at the expenses of reduces plotting capabilities**
 
 ###3. JavaScript part
-JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. Following code  <br>
+JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. Following code shows a possible way **BUT I WILL NOT USE JavaScript FUNCTIONS BUT SymPy's**<br>
 ```
 mathbox
 .viewport({
@@ -171,7 +167,9 @@ mathbox
 .curve({
   id: 'my-curve',
   domain: [-3, 3],
-  expression: function (x) { return [Math.sin(x)*2, Math.cos(x)*2]; },
+  expression: function (x) { return [Math.sin(x)*2, Math.cos(x)*2]; }, //This will be change by array 
+                                                                      //points in a syntax which will 
+                                                                      //adhere to mathbox.js's 
   line: true,
   points: true,
   lineWidth: 1,
@@ -182,19 +180,19 @@ mathbox
 I want to point out the issue of time limit imposed by App engine on Live and Gamma. This is the main reason that i am not using python to create JavaScript directly because then this will not be usable for them. We could have used AJAX magic but this is a nice solution.
 
 ###4. Rendering JavaScript locally
-I will use browser to render the javascript generated locally, (if the user wants it as he can always choose matplotlib plots ) due to their dynamic nature and the JS library that makes it possible.I will write a server script which will pass the static files containing the sliders to the browser. These sliders will be used to change the parameters which users can define according to their will.
-**Note**: This server will be small and will be used only locally. Gamma and Live will not use it.
+I will use browser to render the javascript generated locally, **(if the user wants it as he can always choose matplotlib plots)** due to their dynamic nature and the JS library that makes it possible.I will write a server script which will pass the static files containing the sliders to the browser. These sliders will be used to change the parameters which users can define according to their will.
+**Note**: This server will be small and will be used only locally. Gamma and Live will not use it. For reference see PyDy-viz's <a href="https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py">server<a>
 
 ###5. Interating dat.gui into the Three.js
-Due to its present integration with Three.js i will write the sliders with dat.gui . this is an awesome library which directly plays with the Three.js to change it parameters which changes the plot Client Side,
+Due to its present integration with Three.js i will write the sliders with dat.gui . This is an awesome library which directly plays with the Three.js to change it parameters which changes the plot Client Side,
 This is the main reason that it **outperforms matplotlib**.
+They can change certain parameters without recalculations but for changing some parameters recalculations will be required.<br>
+I will also customize dat.gui for the SymPyGamma look and feel.<br>
 
-After implementing the above the user will have the option to"<br>
-
-6.I will also customize dat.gui for the SymPyGamma look and feel.<br>
-
+###6. Integarting D3.js based plotting from Gamma into Sympy.
+Gamma plots 2D plots nicely but local users cannot use it and for it i want to integrate their support into Sympy itself as my backend and Gamma's plotting have the same **philosophy**.
 ##Timeline
-My semester ends on 3 May. I plan to work as per the timeline though there might be some uncertainties.
+My semester ends on 3 May and i will start the project "early" from 4 May itself because there is so much to cover and by starting early i can finish more which will help in further development of web-based plotting.
 ###Community Bonding Period
   * Explore the current code base of plotting to become able to write backend for each part that can be plotted
 
