@@ -1,5 +1,3 @@
-# Revive continuous representations and analytical solutions to QM systems.
-
 ## Stas Kelvich
 PhD Student in MEPhI, Moscow, Russia. Working on theoretical accounting of coulomb corrections in the theory of intense laser-matter interaction.
 
