@@ -4,7 +4,7 @@ Short description: The project proposal would be to expand the solution engine t
 
 2.Solving non classifiable second order Ordinary Differential Equation using Maximal Symmetry Groups
 
-Theory
+**## Theory**
 1) Solving system of Ordinary Differential Equations
 
 System of ODEs are required in various fields of science like in the study of electricity which require solving electrical systems, study of mechanical bodies behavior, population biology and many more. These system of ODEs are classified as linear and non-linear just like in single ODEs.
@@ -63,10 +63,10 @@ where Ax and Ay represents partial differentiation of A(x, y) with respect to x 
 The solution of differential equation is determined by substituting the value of canonical variables u and v in terms of actual variables x and y into the solution of `v = C1 + C2*u` of v''(u) = 0.
 
  
-Implementation
+**## Implementation**
 In implementation,with a detailed discussion of topics described in theory every steps, each types of equation is considered which I will be formulating in Summer.
 
-Solving system of Ordinary Differential Equations
+**Solving system of Ordinary Differential Equations**
 
 As mentioned in the theory the system of equation is divided into two parts linear type and non-linear type. Here I am dividing and elaborating the equation according to their implementation.
 
@@ -388,7 +388,7 @@ where Fn = Fn(t, t*x'(t) – x, t*y'(t) – y, t*z'(t) – z)
 
  
 
-Solving non classifiable second order ODE Using Maximal Symmetry Groups
+**Solving non classifiable second order ODE Using Maximal Symmetry Groups**
 
 The basic constraint equation that need to be satisfied to solve a second order ODE using maximal symmetry group has been mentioned in theory. Here, the further requirement and procedure is discussed.
 
@@ -485,7 +485,7 @@ The value of u = σ(x,y) and v = ρ(x,y) obtained is substituted into the above 
 Simplification of resultant equation gives the solution.
 
 
-Timeline
+**## Timeline**
 Tentative timeline for the project is as follows
 
 1. Pre-Gsoc (Now - 18 May 2014)
@@ -539,6 +539,7 @@ Contribution to sympy
 Support for non homogeneous euler equation: https://github.com/sympy/sympy/pull/7290 
 
 Contact Information
+
 Name: Kundan Kumar
 
 Email: kundankumar18581@gmail.com
