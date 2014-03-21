@@ -115,7 +115,8 @@ We have following major problems with solve:
    `solve(f, *symbols, dict=False, set=False, exclude=(), check=True,
    numerical=True, minimal=False, warning=False, simplify=True,
    force=False, rational=True, manual=False, implicit=False,
-   minimal=False, quick=False)`. We have to simplify input API.
+   minimal=False, quick=False)`
+   We have to simplify input API.
 
 
 3. The current solve is not reliable enough, it cannot guarantee that it has
