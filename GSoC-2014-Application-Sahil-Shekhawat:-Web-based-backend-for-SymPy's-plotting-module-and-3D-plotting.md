@@ -230,11 +230,12 @@ Standard vector calculus operators in three dimensions. Includes coordinate tran
   size: .07,                         // Size of the arrowhead relative to the stage
 })
 ``` 
-Can be developed to include <code>DotProduct, CrossProduct,ScalarTripleProduct, CoordinatesToCartesian conversion and vice-versa, JacobianDeterminant, JacobianMatrix,</code> etc,visualisations. Can be done similarly by generating JSON and using mathbox.js
+Can be developed to include ```DotProduct, CrossProduct,ScalarTripleProduct, CoordinatesToCartesian conversion and vice-versa, JacobianDeterminant, JacobianMatrix``` etc,visualisations. Can be done similarly by generating JSON and using mathbox.js
 
 ###2. Bézier curve
 Something for PyDy-viz, which can be developed for their use. (mathbox.js's example)
-```.bezier({
+```
+.bezier({
   n: 64,                         // Number of points
   domain: [0, 1],                // Domain, expressed in interpolation space
   data: null,                    // Array of control points, each an array of 2 or 3 elements
