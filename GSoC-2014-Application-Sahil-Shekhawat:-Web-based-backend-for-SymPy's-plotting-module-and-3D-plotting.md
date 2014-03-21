@@ -52,6 +52,7 @@ Also, Mathbox.js already has what we need to render multivariable functions (cam
 ##Deliverables
 <a href="http://acko.net/files/mathbox/MathBox.js/examples/Intersections.html">**SEE WHAT I WISH TO DO!**</a><br> 
 Mainly my project will have four main goals:<br>
+
 1. Create a Python backend which will interact with SymPy to create a JSON<br>
   An example of how it will be done is <a href="http://blog.krastanov.org/2013/05/14/sympy-plots-with-d3-in- ipyhton/">here</a> by stefan though i will write json instead of JS, but this is my **Motivation** for this project.<br>
 
