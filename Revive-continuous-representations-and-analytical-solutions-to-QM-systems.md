@@ -34,23 +34,25 @@ I've joined SymPy project near the proposals deadline, so i want also fix other 
 ## Current state:
 There is open PR573 with big discussion in it. According to Tomo blog [1] such things possible:
 Here is an example python session with notes on the output:
-    Here is an example python session with notes on the output:
-    >>> from sympy.physics.quantum import *
-    >>> from sympy.physics.quantum.piab import *
-    >>> wf = represent(PIABKet())
-    >>> wf
-    Wavefunction(2**(1/2)*(1/L)**(1/2)*sin(pi*n*x_1/L), (x_1, 0, L))
-    >>> wf.norm
-    1
-    We get a particle-in-the-box Wavefunction when it is represented and it’s properly normalized.
-    >>> represent(XOp()*PIABKet())
-    Wavefunction(2**(1/2)*x_2*(1/L)**(1/2)*sin(pi*n*x_2/L), x_2)
-    We now get a wavefunction with an extra factor of x!
-    >>> represent(PxOp()*PIABKet(), basis=XKet)
-    Wavefunction(-2**(1/2)*hbar*I*pi*n*(1/L)**(1/2)*cos(pi*n*x_2/L)/L, x_2)
-    The PxOp actually takes the derivative of the wavefunction correctly! (Momentum operators in the position basis are differential operators).
-    >>> represent(PIABBra()*XOp()*PIABKet(), basis=XKet)
-    0
+```
+Here is an example python session with notes on the output:
+>>> from sympy.physics.quantum import *
+>>> from sympy.physics.quantum.piab import *
+>>> wf = represent(PIABKet())
+>>> wf
+Wavefunction(2**(1/2)*(1/L)**(1/2)*sin(pi*n*x_1/L), (x_1, 0, L))
+>>> wf.norm
+1
+We get a particle-in-the-box Wavefunction when it is represented and it’s properly normalized.
+>>> represent(XOp()*PIABKet())
+Wavefunction(2**(1/2)*x_2*(1/L)**(1/2)*sin(pi*n*x_2/L), x_2)
+We now get a wavefunction with an extra factor of x!
+>>> represent(PxOp()*PIABKet(), basis=XKet)
+Wavefunction(-2**(1/2)*hbar*I*pi*n*(1/L)**(1/2)*cos(pi*n*x_2/L)/L, x_2)
+The PxOp actually takes the derivative of the wavefunction correctly! (Momentum operators in the position basis are differential operators).
+>>> represent(PIABBra()*XOp()*PIABKet(), basis=XKet)
+0
+```
 
 ## Project plan:
 This project depends on lots of code that is not maintained now, so this plan is very approximate.
