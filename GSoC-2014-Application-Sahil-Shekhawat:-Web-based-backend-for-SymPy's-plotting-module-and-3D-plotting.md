@@ -80,7 +80,7 @@ This is the most nicest thing about mathbox.js for reference see <a href="http:/
 
 
 ###Disclaimer/Logistics: 
-I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to add the present support of D3.js on Gamma into Sympy. See<a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a> for discussion of adding D3.js into Sympy<br>
+I will not be able to extend the backend for D3.js in my project due to time limitations. I propose to add the present support of D3.js on Gamma into Sympy. See <a href="https://groups.google.com/forum/#!searchin/sympy/plotting$20module/sympy/q3kOnJfRXdw/JAEL6AyJnZQJ">here</a> for discussion of adding D3.js into Sympy<br>
 Having said that, I don't have any problem to  start my project  **early** from 3rd MAY which will give me a 15 day headstart so that i can work on adding a full-fled support of D3.js in Sympy after completing my project early and to work on GUI of Gamma (we have to accept that it is obsolete) and static files of my project but still that will not be under my project. 
 
 **After project i will cover the entire ground related to this work but in my proposal i can propose only limited things.**
@@ -94,6 +94,7 @@ Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if th
 
 ##Implementational Details
 ###1. Python based backend which will create JSON.
+This will be the standard base which will create JSON about
 Parts of this backend will take care of particular things which are:
 ```
 1. Canvas.py **==>**  will handle camera, axes and the lights
@@ -212,6 +213,39 @@ SymPy is very good in plotting and thus we don't need to configure Three.js to p
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
 the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
 
+##Further Scope
+
+###1. Vector Calculus
+Standard vector calculus operators in three dimensions. Includes coordinate transformations between orthogonal coordinate systems by simply using the .vector function of mathbox as: (taken from mathbox's examples)
+```
+.vector({
+  n: 1,                              // Number of vectors
+  data: null,                        // Array of alternating start and end points,
+                                     // each an array of 2 or 3 elements
+  expression: function (i, end) {    // Live expression for start/end points.
+    return 0;                        // Return single value or array of 2/3 elements.
+  },
+  line: true,                        // Whether to draw vector lines
+  arrow: true,                       // Whether to draw arrowheads
+  size: .07,                         // Size of the arrowhead relative to the stage
+})
+``` 
+Can be developed to include <code>DotProduct, CrossProduct,ScalarTripleProduct, CoordinatesToCartesian conversion and vice-versa, JacobianDeterminant, JacobianMatrix,</code> etc,visualisations. Can be done similarly by generating JSON and using mathbox.js
+
+###2. Bézier curve
+Something for PyDy-viz, which can be developed for their use. (mathbox.js's example)
+```.bezier({
+  n: 64,                         // Number of points
+  domain: [0, 1],                // Domain, expressed in interpolation space
+  data: null,                    // Array of control points, each an array of 2 or 3 elements
+  order: 3,                      // Order of bezier curve (1-3)
+  expression: function (x, i) {  // Live expression for data points.
+    return 0;                    // Return single value or array of 2/3 elements.
+  },
+  points: false,                 // Whether to draw points
+  line: true,                    // Whether to draw lines
+})
+``` 
 ##References
 
 1. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file This discussion shows that how can we send the points from the Sympy to Three.js as Json.
