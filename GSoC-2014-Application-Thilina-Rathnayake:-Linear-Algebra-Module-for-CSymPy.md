@@ -200,7 +200,7 @@ Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI
 * Eigen values /  vectors
 
 Eigen values of a square matrix **A** are the roots of it's characteristic polynomial. CSymPy currently
-doesn't have an equation solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that we can find Eigen values of a 2X2 Matrix. Since we are working with symbols most probably we have to deal with multi-variable quadratic equations which will make things even worse.
+doesn't have an equation solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that, we can find Eigen values of a 2X2 Matrix.
  
 * Solutions of the system **Ax = b**
 
@@ -230,13 +230,15 @@ This is only a loose sketch of what I wish to follow during the summer.
     * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
     * Characteristic polynomial
 * Week 9
-   * Eigen values: I'll have to implement solutions for Quadratic equations.
+   * Eigen values and vectors
 * Week 10
    * Solutions of the system **Ax = b**
 * Week 11-12
    * Implement some specialized algorithms for the SparseMatrix class.
 * Week 13-14
    * Miscellaneous
+
+Tests will be carried out separately for each algorithm along with their implementation.
 
 # References
 
