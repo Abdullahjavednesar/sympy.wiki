@@ -490,44 +490,62 @@ Tentative timeline for the project is as follows
 
 1. Pre-Gsoc (Now - 18 May 2014)
 
-Familarization with current code base -sympy with the help of mentor and sympy community.
-Study project related material.
-Preparation of detailed plan for Summer of Code.
+* Familarization with current code base -sympy with the help of mentor and sympy community.
+* Study project related material.
+* Preparation of detailed plan for Summer of Code.
+
 2. Week 1-2 (19 May – 2 June)
-Kick start the development process
-Implement Linear system of two equation for system of first order ODEs
-Implement the same for system of second order ODEs
-Each imlementation will include a PR.
+
+* Kick start the development process
+* Implement Linear system of two equation for system of first order ODEs
+* Implement the same for system of second order ODEs
+* Each imlementation will include a PR.
+
 3. Week 3  (3 June – 10 June)
-Implement Linear system of three or more ODEs equation.
-Each one will correspond with PR
+
+* Implement Linear system of three or more ODEs equation.
+* Each one will correspond with PR
+
 4. Week 4-5  (10 June – 24 June)
-Implementation of non linear system of two ODEs equations for first order ODE.
-Implementation of the same for three or more ODEs equations.
-Each algorithm will include sending of PR.
+
+* Implementation of non linear system of two ODEs equations for first order ODE.
+* Implementation of the same for three or more ODEs equations.
+* Each algorithm will include sending of PR.
+
 5. Midterm  (25 June – 27 June)
-Demonstration of all implemented methods.
-Fix bugs if any
+
+* Demonstration of all implemented methods.
+* Fix bugs if any
+
 6. Week 6-8  (28 June – 12 July)
-Implement non linear system of ODEs equation for first order.
-Implement the same for second order.
-Write improved tests, documentation and fix bugs that may arise.
+
+* Implement non linear system of ODEs equation for first order.
+* Implement the same for second order.
+* Write improved tests, documentation and fix bugs that may arise.
+
 7. Week 9-11  (13 July – 3 August)
-Implement second order ODEs solver engine using Maximal symmetry group following all the algorithmic procedure.
-Include all the documentation regarding its implementation
-It includes sending of PR
+
+* Implement second order ODEs solver engine using Maximal symmetry group following all the algorithmic procedure.
+* Include all the documentation regarding its implementation
+* It includes sending of PR
+
 8. Week 12  (3 August – 10 August)
-Bug Fixing
-Documentation correction
-Code consolidation
+
+* Bug Fixing
+* Documentation correction
+* Code consolidation
+
 9. Pencils down (11 August – 17 August)
-Final evaluation
-Community feedback and review
-Code Submission
+
+* Final evaluation
+* Community feedback and review
+* Code Submission
+
 10. Post-GSOC
-Stay and contribute to sympy.
-Implement lie group symmetry method for remaining ODEs.
-If the time permits I will began working on the implementation of lie group symmetry method for remaining ODEs
+
+* Stay and contribute to sympy.
+* Implement lie group symmetry method for remaining ODEs.
+* If the time permits I will began working on the implementation of lie group symmetry method for remaining ODEs
 
 References
 Polyanin, A. D. and Zaitsev, V. F., Handbook of Exact Solutions for Ordinary Differential Equations
