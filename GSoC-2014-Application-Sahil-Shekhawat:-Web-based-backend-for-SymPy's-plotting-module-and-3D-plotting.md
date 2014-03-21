@@ -92,6 +92,7 @@ Having said that, I don't have any problem to  start my project  **early** from 
 ##Demo
 **LINK**: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
 **SOURCE CODE**: [Demo's_github_repo](github.com/sahilshekhawat/GSOC-Demo-Improving-SymPyGamma)<br>
+The main plotting file which is doing the magic is <a href="https://github.com/sahilshekhawat/GSOC-Demo-Improving-SymPyGamma/blob/master/static/js/plotter.js">here</a><br>
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
@@ -317,3 +318,4 @@ Something for PyDy-viz, this can be developed for their use. (mathbox.js's examp
 5. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D plotting.
 6. http://stackoverflow.com/questions/4935632/how-to-parse-json-in-javascript The discussion about parsing JSON in JavaScript
 7. http://bokeh.pydata.org/ My philosophy is quite similar to Bokeh.
+8. https://github.com/pydy/pydy-viz/blob/master/pydy_viz/server.py PyDy-viz's server, reference for my server.
