@@ -124,3 +124,6 @@ After that, the LQR controller will be designed and for the grand finale – Kal
 Estimated completion time may be different – LTI systems may be delivered faster. However, its documentation should be finished and all functionalities should have their unit tests.  The time gained can be utilised during the controllers phase of the project, which, due to the complication level, may take longer than estimated.
 
 The Google Summer of Code will be my priority this summer therefore I am willing to work on it as a full-time job (40h/week).
+
+Contributions to SymPy:
+[https://github.com/sympy/sympy/pull/7304](https://github.com/sympy/sympy/pull/7304)
