@@ -95,25 +95,27 @@ Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if th
 ##Implementational Details
 ###1. Python based backend which will create JSON.
 Parts of this backend will take care of particular things which are:
+```
 1. Canvas.py **==>**  will handle camera, axes and the lights
-2. Range.py  **==>**  Will calculate the range of the plots and apply appropriate range and zoom (scale)
+2. 
 3. 
-
+```
 This will support following plots:
+```
 1. 3D plots of functions in two variables.
 2. 3D line plots of parametric variable.
 3. 3D surface plots of parametric equations.
-
+```
  
 This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
 
 ###2.Json (link between Python and Javascript )
-To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code>.So that we can iterate through it with <code>$.each</code>. For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
-****
+To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code> ,so that we can iterate through it with <code>$.each</code>. For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
+
 To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Any of its value can also be set by the user itself. The advantage of using JS rather than Python is that we don't need to do recalculations.
 
 ###3. JavaScript part
-JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. <br>
+JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. Following code  <br>
 ```
 mathbox
 .viewport({
