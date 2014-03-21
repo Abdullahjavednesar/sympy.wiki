@@ -62,9 +62,6 @@ https://github.com/sympy/sympy/pull/7316
 
 https://github.com/sympy/sympy/pull/7317
 
-https://github.com/sympy/sympy/pull/
-
-
 ## Sources
 1.	"Symbolic Asymptotics" – John R. Shackell
 2.	"On computing limits in a symbolic manipulation world" – Dominik Gruntz
