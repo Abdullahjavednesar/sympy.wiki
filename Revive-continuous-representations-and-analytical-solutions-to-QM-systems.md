@@ -1,10 +1,7 @@
 ## Stas Kelvich
 PhD Student in MEPhI, Moscow, Russia. Working on theoretical accounting of coulomb corrections in the theory of intense laser-matter interaction.
-
-kelvich@theor.mephi.ru
-
+stanconn@gmail.com
 github.com/kelvich
-
 skype: stas.kelvich
  
  
