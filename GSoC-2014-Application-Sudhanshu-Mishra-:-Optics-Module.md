@@ -75,6 +75,21 @@ either wave alone. Since light propagates as a wave, we will analyze this phenom
 
 * Interference of two beams of lights
 * Fraunhofer Diffraction
+
+> *By Single Slit*
+We can calculate properties of Fraunhofer diffraction pattern produced by an infinitely long slit, of width b. A plane wave is 
+assumed to fall normally on the slit, and we wish to calculate the intensity distribution on the focal plane of lens L.
+
+![fraunhofer single slit a](http://debugger22.github.io/images/sympy/fraunhofer_single_slit.png)<br/>
+
+> We can assume that the slit consists of a large number of equally spaced point sources and that each point on the slit is a source of Huygens’ secondary wavelets which interfere with the wavelets emanating from other points. Let the point sources be at ```A1```, ```A2```, ```A3```, . . ., and let the distance between two consecutive points be ```Δ```. hence ```b = (n-1)*Δ```.
+
+![fraunhofer single slit a](http://debugger22.github.io/images/sympy/fraunhofer_single_slit_b.png)<br/>
+
+> We will now calculate the resultant field produced by these n sources at point P, with P being an arbitrary point (on the focal plane of the lens) receiving parallel rays making an angle q with the normal to the slit.
+
+> For an incident plane wave, points ```A1```, ```A2```,... are in phase, and, therefore, the additional path traversed by the disturbance emanating from point ```A2``` will be ```A2A2'```, where ```A2'``` is the foot of the perpendicular drawn from ```A1``` on ```A2B2```. This follows from the fact that the optical paths ```A1B1P``` and ```A2'B2P``` are the same. If the diffracted rays make an angle q with the normal to the slit, then the path difference is ```A2A2' = Δ*sin(θ)``` and the corresponding phase difference ```φ = (2π/λ)*Δ*sin(θ)```.
+
 * Fresnel Diffraction
 
     > Fresnel integrals, S(x) and C(x), are two transcendental functions that are used in optics, which are closely related to the error function (erf). They arise in the description of far field Fresnel diffraction phenomena, and are defined through the following integral representations:
@@ -153,6 +168,14 @@ Consider this diagram. This diagram shows a basic setup of Young's double slit e
 ![YDSE](http://www.physicsmynd.com/wp-content/uploads/2010/12/ysde.2.c2.jpg)<br/>
 
 Assuming ```S1``` and ```S2``` as two slits and ```OD``` at x-axis and ```OP``` at y-axis, ```O``` being origin, we can implement results for interference patterns.
+
+######Fraunhofer Diffraction
+As discussed in the theory we can very easily implement this.
+```
+>>> from sympy.physics.optics import *
+>>> diffraction_angle = fraunhofer_diffraction(width=10**(-6), lambda = 10**(-9), D = 0.01, y = 0.02)
+```
+
 
 ###Timeline
 #####Community Bonding Period(April 21 - May 19)
