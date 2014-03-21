@@ -12,7 +12,7 @@ Github: thilinarmtb
 
 IRC: thilinarmtb on freenode
 
-I am a 3rd year undergraduate of Computer Science and Engineering Department, University of Moratuwa. Currently I working as an intern for 6 months which is a compulsory part of my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I am selected. I will be able to work 40 hrs a week on the project.
+I am a 3rd year undergraduate of Computer Science and Engineering Department, University of Moratuwa. Currently I am working as an intern for 6 months which is a compulsory part of my degree. This will end in late April leaving me enough time to get ready for my GSoC project If I get selected. I will be able to work 40 hrs a week on the project.
 
 ### Personal Background
 
@@ -168,16 +168,26 @@ In phase two, I mainly wish to focus on matrix decomposition and square matrices
 
 * Matrix decompositions
 
-I wish to implement LU decomposition, LDL decomposition and Cholesky decomposition. Latter two are applicable only when Matrix is symmetric.
+In Matrix decompositions, a single Matrix is represented by a product of two or more simple forms so that they can be used to simplify certain calculations. For an example, the system **Ax = b** can be easily solved by decomposing *A* into two matrices **L** and **U** where **A = LU**. Here **L** is lower triangular and **U** is an upper triangular Matrix. Then the system **Ax = b** is equal to the system **L(Ux) = b**. This system can be easily solved by first solving the system **Ly = b** and then solving **Ux = y**. The latter two systems can by solved by back-substitution since **U** and **L** are triangular.
+
+During the summer, I wish to implement LU decomposition, LDL decomposition and Cholesky decomposition. 
+*LU* decomposition can only be applied to square matrices. Simplest *LU* decomposition algorithm is based on transforming a given square matrix **A**, in to an upper triangular matrix by using elementary row operations and then finding a lower triangular matrix by doing the same row operations in the same order on the identity matrix with the same dimensions as **A**. However there is another method used by SymPy for the *LU* decomposition called fraction-free *LU* decomposition [15]. The code is available in SymPy and the paper contains a pseudo code for the algorithm, so this can be implemented without running into any serious problems. 
+
+Cholesky decomposition can only be performed on a symmetric positive definite matrix **A**. **A** is decomposed into two matrices, **L** and **L*** where **L** is an triangular matrix with positive real diagonal entries and **L*** is it's conjugate transpose. Since complex numbers are not implemented in CSymPy, conjugate of a Matrix is equal to itself.
+
+There are numerous decompositions defined for Matrices [16]. If I finish the proposed work early, this is one of the areas I can come back and improve. 
 
 * Trace, Determinant and Inverse
 
 Trace of a square matrix is the sum of it's diagonal elements. So we have to sum up the elements of the form *i*n+ i* for i in [0, 1, ..., n-1].
 
-There are several ways to calculate the determinant. Currently SymPy uses three method to calculate the determinant. Bareiss algorithm, berkowitz algorithm and computation of the determinant by LU-decomposition.
-code is already there in SymPy so these can be easily implemented.
+There are several ways to calculate the determinant [17]. One way is the direct application of the algebraic definition, that is summing up the product of all the possible permutations with the appropriate sign. More efficient way of doing this is to calculate the determinant recursively using cofactors and minors. Also, one can calculate the determinant by transforming the Matrix into a triangular Matrix and calculating the product of the diagonal elements. Currently SymPy uses three methods to calculate the determinant. Bareis algorithm, Berkowitz algorithm and LU-decomposition. Bareis method is an extension of Gaussian elimination. If we have the *LU* factorization of a matrix, determinant of that Matrix is equal to the product of the determinants of **L** and **U**. Determinants of **L** and **U** can be calculated by the product of the diagonal entries. Code for these algorithms are already there in SymPy, so these can be easily implemented. GiNaC calculates some heuristics to decide which algorithm to be used. We can make use of this too. 
 
-SymPy uses three methods when calculating inverses of the matrices as well. Currently the inverse can be found by calculating adjoint matrix, Gaussian elimination and LU decomposition. These can be easily coded in C++.
+SymPy uses several algorithms to find the inverse of a Matrix as well. These algorithms are based on Gaussian Elimination, LU decomposition and Adjoint matrix. We can port these algorithms to C++.
+
+### Phase #3
+
+Most of the work in this phase won't be that difficult due to the fact that determinants, inverse and Matrix decompositions have been implemented by now. So within this phase, it's likely that I will be able to work on miscellaneous algorithms which were not mentioned in this proposal. 
 
 * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
 
@@ -185,27 +195,50 @@ Implementation is trivial, just need to check whether the Matrix satisfies the r
 
 * Characteristic polynomial
 
-Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [15]. SymPy's current implementation can also be used as a reference.
-
-### Phase #3
-
-In this phase, I will focus on Eigen values / vectors and solving linear systems.
+Characteristic polynomial of a Matrix **A** is given by the determinant of **(tI-A)** where *t* is any parameter. Characteristic polynomial can be easily calculated by using the Berkovitz algorithm found in the paper [18]. 
 
 * Eigen values /  vectors
 
-SymPy currently uses Berkovitz algorithm which can be used with symbolic elements. So we only have to implement something similar in CSymPy.
-
+Eigen values of a square matrix **A** are the roots of it's characteristic polynomial. CSymPy currently
+doesn't have an equation solver. But it won't be that hard to implement a solver for quadratic case. If we succeed in doing that, we can find Eigen values of a 2X2 Matrix.
+ 
 * Solutions of the system **Ax = b**
 
-Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. I wish to follow the same algorithms.
+Linear systems are solved in SymPy using several methods based on LU, LDL and Cholesky decompositions. These things have come up before in the proposal and we only have to use the results from the decompositions. I wish to implement the same algorithms in CSymPy.
 
 * Miscellaneous
 
-There are considerable number of algorithms which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
+There are considerable number of algorithms /  which are there in SymPy but I haven't mentioned here. I think they can be selected to be implemented in the module according to their usage after discussing with my mentor and the community.
 
 # Tentative Schedule
 
-To be updated.
+This is only a loose sketch of what I wish to follow during the summer.
+
+* Week 1
+    * Matrix structure
+* Week 2 - 3
+    * Scalar multiplication and transpose
+    * Addition and Multiplication of two matrices
+    * Elementary row operations: Adding two rows, multiply a row by a scalar and interchange two rows.
+    * Sub-matrix: Obtained by removing a set of the rows and columns of the original matrix
+    * Rank of a matrix
+* Week 4-5
+    * Matrix decomposition: Mainly LU, LDL and Cholesky. if I finish these early, I can implement several other decompositions.
+* Week 6
+    * Trace, Determinant and Inverse
+* Week 7
+    * Checks for identifying Symmetric / Skew symmetric matrices, identity matrices, orthogonal matrices, triangular matrices
+    * Characteristic polynomial
+* Week 9
+   * Eigen values and vectors
+* Week 10
+   * Solutions of the system **Ax = b**
+* Week 11-12
+   * Implement some specialized algorithms for the SparseMatrix class.
+* Week 13-14
+   * Miscellaneous
+
+Tests will be carried out separately for each algorithm along with their implementation.
 
 # References
 
@@ -237,4 +270,10 @@ To be updated.
 
 [14] http://hg.pynac.org/pynac/src/b7fe62bfb3a682773a7157d965deea2b85e3719c/ginac/matrix.cpp?at=default#cl-1091
 
-[15]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
+[15] W. Zhou & D.J. Jeffrey, "Fraction-free matrix factors: new forms for LU and QR factors". Frontiers in Computer Science in China, Vol 2, no. 1, pp. 67-80, 2008.
+
+[16] http://www.ee.ic.ac.uk/hp/staff/dmb/matrix/decomp.html
+
+[17] http://www.cs.tamu.edu/media/12380/tamu-cs-tr-2005-11-4.pdf
+
+[18]  S.J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, ACM, Information Processing Letters 18, 1984, pp. 147-150
