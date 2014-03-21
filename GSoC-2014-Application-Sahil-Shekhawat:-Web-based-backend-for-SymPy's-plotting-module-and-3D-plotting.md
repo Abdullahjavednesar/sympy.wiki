@@ -113,8 +113,9 @@ To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (j
 To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Any of its value can also be set by the user itself. The advantage of using JS rather than Python is that we don't need to do recalculations.
 
 ###3. JavaScript part
-JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. </br>
-<code>mathbox</code><br>
+JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. <br>
+```
+mathbox
 .viewport({
   type: 'cartesian',
   range: [[-3, 3], [-3, 3]],
@@ -172,7 +173,7 @@ JavaScript which will use the json created by python to render the plot will cal
   points: true,
   lineWidth: 1,
 })
-</code>
+```
 <br>
 
 I want to point out the issue of time limit imposed by App engine on Live and Gamma. This is the main reason that i am not using python to create JavaScript directly because then this will not be usable for them. We could have used AJAX magic but this is a nice solution.
