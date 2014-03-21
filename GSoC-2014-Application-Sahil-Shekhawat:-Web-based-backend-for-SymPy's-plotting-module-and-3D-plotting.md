@@ -98,61 +98,61 @@ Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if th
 ##Timeline
 My semester ends on 3 May and i can start the project "early" from 4 May itself. There is so much to cover and by starting early i can finish more which will help in further development of web-based plotting. This way i can also explore plotting module more and get familiar with it. I will send one Pull Request per Week including my week's long work.
 
-###Week 1
+###Week 1<br>
 * Write python script to create JSON data from SurfaceOver2DRangeSeries, Parametric3DLineSeries and ParametricSurfaceSeries classes.
 * Add parameter browser=False to enable browser based plotting.
-* Send Pull Request including the JSON gereating script
-###Week 2
+* Send Pull Request including the JSON gereating script<br>
+###Week 2<br>
 * Write JavaScript to parse JSON and set other parmeters which are function specific.
 * Start writing Mathbox.js based JavaScript codes which will plot the data received from SymPy
-* Send Pull Request including the JSON parser and some mathbox codes.
-###Week 3
+* Send Pull Request including the JSON parser and some mathbox codes.<br>
+###Week 3<br>
 * Finish JavaScript codes based on Mathbox.js
 * Fix the errors and bugs to include all three types of 3D plots.
-* Send Pull Request including the Javascript code.
-###Week 4
+* Send Pull Request including the Javascript code.<br>
+###Week 4<br>
 * Write Static files and widgets
 * Write the Server to render the static files into browser
-* Send Pull Request including the sever and the static files.
-###Week 5
+* Send Pull Request including the sever and the static files.<br>
+###Week 5<br>
 * Write JavaScript for the mouse based gestures in Three.js which will support zooming and panning
-* Send Pull Request including JS code for mouse gestures.
-###Week 6
+* Send Pull Request including JS code for mouse gestures.<br>
+###Week 6<br>
 *Implement dat.gui into the JavaScript code.
 * Integrate the sympy to change parameters interactively.( will use plot class)
-* Send Pull Request including the implementation of dat.gui and sympy integartion for interactivity.
+* Send Pull Request including the implementation of dat.gui and sympy integartion for interactivity.<br>
 
-###Mid-Term Evaluation
+###Mid-Term Evaluation<br>
 
-###Week 7
+###Week 7<br>
 * Finish Documentation for the new plotting option.
 * Write tests for server and plotting to ensure completeness.
-* Send Pull Request including documentation anted tests
-###Week 8
+* Send Pull Request including documentation anted tests<br>
+###Week 8<br>
 * Implement Shader.js animations into the plots for better details without more density which may be slow.
 * Try to find more bugs and extra time for some problem which may occur.
-* Send a Pull Request including shader.js support.
-###Week 9
+* Send a Pull Request including shader.js support.<br>
+###Week 9<br>
 * Implement the Mathbox.js integration from Sympy into Gamma so that it can plot 3D plots.
-* Send a Pull Request into SymPyGamma for 3D plotting.
-###Week 10
+* Send a Pull Request into SymPyGamma for 3D plotting.<br>
+###Week 10<br>
 * Implementing D3.js from the Gamma into Sympy on the base created.
 * Write python and Javascript codes for the same.
-* Send a Pull Request adding support of D3.js into sympy
-###Week 11
+* Send a Pull Request adding support of D3.js into sympy<br>
+###Week 11<br>
 * Finish the D3.js integration into Sympy.
 * Fix any related bug.
-* Will send a pull request including week's progress.
-###Week 12
+* Will send a pull request including week's progress.<br>
+###Week 12<br>
 * Make sure the code is bug free and follows Sympy coding style.
 * Fix bugs in tests, documentation and codes.
-* Send a PR with week's progress.
-###Week 13
+* Send a PR with week's progress.<br>
+###Week 13<br>
 * Buffer period for any unexpected problem.
 * Will complete the entire project by this time
-* Start working on further development including full-fleg support of D3.js and Mathbox.js in Sympy but they will not be included in project.
+* Start working on further development including full-fleg support of D3.js and Mathbox.js in Sympy but they will not be included in project.<br>
 
-###Final evaluations
+###Final evaluations<br>
 
 
 ##Implementational Details
