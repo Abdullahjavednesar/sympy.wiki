@@ -126,4 +126,4 @@ Estimated completion time may be different – LTI systems may be delivered fast
 The Google Summer of Code will be my priority this summer therefore I am willing to work on it as a full-time job (40h/week).
 
 Contributions to SymPy:
-[https://github.com/sympy/sympy/pull/7304](https://github.com/sympy/sympy/pull/7304)
+* [https://github.com/sympy/sympy/pull/7304](https://github.com/sympy/sympy/pull/7304)
