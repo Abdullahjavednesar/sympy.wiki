@@ -72,7 +72,7 @@ Mainly my project will have five main goals:<br>
 1. Mouse based panning of plot like MATLAB<br>
 The users can simply pan the plot by using his mouse <code> Click and Drag </code>.
 2. Change the particular equation to plot another 3D plot in the browser itself<br>
-This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
+As, the user can't see two plots simultaneously, he will have an option to load another plot right into the browser.This is also an existing SympyGamma <a href="https://github.com/sympy/sympy/issues/6512">issue</a><br>
 3. Zooming the plot<br>
 Just mouse controls can also be used like <code>Mouse wheel or trackpad scrolling</code> for zooming<br>
 4. See the graph better by Animation of flat surface to show its intersection with the plot for better clarity using <a href="https://github.com/unconed/ShaderGraph.js">ShaderGraph.js</a> [4].<br>
@@ -88,23 +88,97 @@ Having said that, I don't have any problem to  start my project  **early** from 
 
 ##Demo
 **LINK**: [gsoc-demo-improving-sympygamma.appspot.com](gsoc-demo-improving-sympygamma.appspot.com)<br>
+**SOURCE CODE**: [Demo's_github_repo](github.com/sahilshekhawat/GSOC-Demo-Improving-SymPyGamma)<br>
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
 ##Implementational Details
-###1. Python based backend which will create JSON
+###1. Python based backend which will create JSON.
+Parts of this backend will take care of particular things which are:
+1. Canvas.py **==>**  will handle camera, axes and the lights
+2. Range.py  **==>**  Will calculate the range of the plots and apply appropriate range and zoom (scale)
+3. 
+
+This will support following plots:
+1. 3D plots of functions in two variables.
+2. 3D line plots of parametric variable.
+3. 3D surface plots of parametric equations.
+
+ 
 This python base will be the main body for the backend. It will create all the data which is necessary for plotting. Entire data set will be written which includes camera, light, scene and points generator. They all will be separate and will create separate json's so that when a user demand a change in any one of them only that part will need to recalculate which will be faster. This base will use <code>BaseBackend</code> of the SymPy's plotting module. User will also be able to change the segment's density (more density means more sharper plot) 
 
-###2.Json ( link between Python and Javascript ) 
-Python base will create a Json which will be specific to SymPy  by using Sympy's <code>BaseBackend</code> ( base class of sympy's plotting). This Json file will server as the feeder for JavaScript backend. For reference see what mathics have (see there discussionn <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
+###2.Json (link between Python and Javascript )
+To parse JSON in JavaScript i will use jquery's <code>$.getJSON(url, function (json))</code>.So that we can iterate through it with <code>$.each</code>. For reference see what mathics have (see there discussion <a href="https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk">here</a>)</br>
+****
+To setup a scene i will simply call mathbox. Values of its properties will be provided by the JSON. Any of its value can also be set by the user itself. The advantage of using JS rather than Python is that we don't need to do recalculations.
 
 ###3. JavaScript part
-I will further write javascript which will use the json created by python to render the plot. This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is that the local users can also render the nice Three.js plots (see next part). and other project can also use the codes as it is.</br>
+JavaScript which will use the json created by python to render the plot will call <code>mathbox</code> object from Mathbox.js .This will be entirely separate from the main SymPy's code-base and Json will be the only link between sympy and JavaScript. The advantage to write the JavaScript into sympy itself is to reduce recalculations. </br>
+<code>mathbox
+.viewport({
+  type: 'cartesian',
+  range: [[-3, 3], [-3, 3]],
+  scale: [1, 1],
+})
+.transition(300)
+.axis({
+  id: 'x-axis',
+  axis: 0,
+  color: 0xffffff,
+  ticks: 6,
+  lineWidth: 1,
+  size: .025,
+  labels: true,
+})
+.axis({
+  id: 'y-axis',
+  axis: 1,
+  color: 0xffffff,
+  ticks: 6,
+  lineWidth: 1,
+  size: .025,
+  labels: true,
+  zero: false,
+})
+.axis({
+  id: 'z-axis',
+  axis: 2,
+  color: 0xffffff,
+  ticks: 6,
+  lineWidth: 1,
+  size: .025,
+  zero: false,
+  labels: true,
+})
+.grid({
+  id: 'my-grid',
+  axis: [0, 2],
+  color: 0xffffff,
+  lineWidth: 1,
+})
+.curve({
+  id: 'my-curve',
+  domain: [-5, 5],
+  expression: function (x) { return Math.cos(x); },
+  line: true,
+  points: true,
+  lineWidth: 1,
+})
+.curve({
+  id: 'my-curve',
+  domain: [-3, 3],
+  expression: function (x) { return [Math.sin(x)*2, Math.cos(x)*2]; },
+  line: true,
+  points: true,
+  lineWidth: 1,
+})
+</code>
+<br>
 
-I want to point out the issue of time limit imposed by App engine on Live and Gamma. This is the main reason that i am not using python to create JavaScript directly because this will be problematic for them.
+I want to point out the issue of time limit imposed by App engine on Live and Gamma. This is the main reason that i am not using python to create JavaScript directly because then this will not be usable for them. We could have used AJAX magic but this is a nice solution.
 
 ###4. Rendering JavaScript locally
-I will use browser to render the javascript generated locally, (if the user wants it as he can always choose matplotlib plots ) due to their dynamic nature and the JS library that makes it possible. To do so I will write a server script which will pass the static files containing the sliders to the browser. These sliders will be used to change the parameters which users can define according to their will.
+I will use browser to render the javascript generated locally, (if the user wants it as he can always choose matplotlib plots ) due to their dynamic nature and the JS library that makes it possible.I will write a server script which will pass the static files containing the sliders to the browser. These sliders will be used to change the parameters which users can define according to their will.
 **Note**: This server will be small and will be used only locally. Gamma and Live will not use it.
 
 ###5. Interating dat.gui into the Three.js
@@ -135,10 +209,12 @@ SymPy is very good in plotting and thus we don't need to configure Three.js to p
 will provide us the points of the plots which will be given to Three.js as JSON and Three.js will render
 the graph by providing the surface to the points by using <code>THREE.JSONLoader</code> function of the Three.js. [6]<br>
 
-##Reference
+##References
 
 1. http://stackoverflow.com/questions/15362177/reading-an-array-of-points-from-a-json-file This discussion shows that how can we send the points from the Sympy to Three.js as Json.
 2. http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage A nice demo for the usage of dat.gui. I haven't used dat.gui in my own demo because this link is very good demo in its own to show what i intend to do.
 3. https://github.com/unconed/ShaderGraph.js Shading library to let the user see the graph more clearly.
-4.https://github.com/unconed/MathBox.js/ This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
+4. https://github.com/unconed/MathBox.js/ This is a nice example of what i wish to achieve. It uses Shader.js and Three.js.
 5. https://groups.google.com/forum/#!topic/mathics-devel/r71v18mwwSk This discussion of the Mathics developers is where i started from.Its nice and show how they started 3D plotting.
+6. http://stackoverflow.com/questions/4935632/how-to-parse-json-in-javascript The discussion about parsing JSON in JavaScript
+7.
