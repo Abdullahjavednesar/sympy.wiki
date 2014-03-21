@@ -60,7 +60,7 @@ NF( 0,1,-1/L(0)+zinv0(zexp0(1/L(0)))/L(0) – zexp1(1/L(0))/L(0) +     zexp1(1/L
 
 https://github.com/sympy/sympy/pull/7316
 
-https://github.com/sympy/sympy/pull/
+https://github.com/sympy/sympy/pull/7317
 
 https://github.com/sympy/sympy/pull/
 
