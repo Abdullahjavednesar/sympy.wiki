@@ -12,27 +12,25 @@
 
 **github username** :   [hargup](https://github.com/hargup)
 
+
 ### Personal Background
 
-Hello, I am Harsh Gupta I am a second year undergraduate student at IIT
+Hello, I am Harsh Gupta a second year undergraduate student at IIT
 Kharagpur, India pursuing a degree in Mathematics and Computing.
 I work on Ubuntu 12.04 LTS with vim as my primary text editor. I love vim it for it's power and flexibility.
 I'm proficient in C and Python. I like Python because it easily lets me convert
 my ideas into code.
 
-<!--
-Write about python background
--->
-
 
 ## Contributions to Sympy
 
-I first tried to contribute in February 2013 and started working on Issue 3223
+I first tried to contribute in February 2013 and started working on Issue 
+[#6322](https://github.com/sympy/sympy/issues/6322)
 at [#1793](https://github.com/sympy/sympy/pull/1793) but abandoned the work
 primarily due to lack of confidence and some other reasons.
 
-Then I started working again on Sympy in October-November 2013 and heres a list
-of merged and unmerged contributions in chronological order:
+Then I started working again on Sympy in October-November 2013 and here is a list
+of all the merged and unmerged contributions in chronological order:
 
 * (**Merged**) `Integrals.transforms: Fix for issue 2486` [#2498](https://github.com/sympy/sympy/pull/2498)
 Caught and raised an `IntegralTransformError` in case `hyperexpand` raised
@@ -49,7 +47,7 @@ but this PR lead to further fixes #2611 and #2649.
 
 * (**Rejected**) `Return NaN for tan and cot at infinity` [#2667](https://github.com/sympy/sympy/pull/2667)
 `tan(oo)` and `cot(oo)` returns an evaluated object which sometimes leads to
-wrong results like evaluating `limit(tan(x)/x, x, oo)` to zero. So I proposed
+wrong results like evaluating `limit(tan(x)/x, x, oo)` returns zero. So I proposed
 that we return NaN for `cot(oo)` and `tan(oo)` but a wrong fix should not be
 an answer to wrong result.
 
@@ -61,13 +59,14 @@ expressions will be more useful. [Matthew Rocklin](https://github.com/mrocklin)
 is working on Set Expressions at [#2721](https://github.com/sympy/sympy/pull/2721)
 
 * (**Merged**) `Fixed imageset for Interval` [#2723](https://github.com/sympy/sympy/pull/2723)
+The evaluation of imageset was correct only for the cases when the function was
+monotonic in both positive and negative reals. This PR fixed it.
 It was my longest running PR and it lead to a lot of discussion on finding singularities,
 completeness of algorithms and on the robustness of solvers. The function `sympy.calculus.singularities` was also added in this PR.
 
 * (**Merged**) `Implemented inequation solver for continuous functions with finite number of solutions` [#2736](https://github.com/sympy/sympy/pull/2736)
 
 * (**Merged**) `Add reference of module solvers.inequalities in documentation.` [#2746](https://github.com/sympy/sympy/pull/2746)
-
 
 * (**Closed**) `Implemented function to find the points of discontinuities of an univariate real function.` [#2753](https://github.com/sympy/sympy/pull/2753)
 This was moved to PR 2723
@@ -84,10 +83,9 @@ This was moved to PR 2723
 
 ## The Problem and Motivations
 
-Solving equations and system of equations is crucial feature of a Computer
-Algebra System.
-As mentioned in the ideas page we have reasonably powerful
-solver.
+Solving equations and system of equations is a crucial feature of Computer
+Algebra Systems.
+As mentioned in the ideas page we have reasonably powerful but messy equations solvers.
 It is a high priority issue in our bug tracker with a milestone for 8.0 release,
 so the project the import for long term growth of sympy.
 
@@ -96,34 +94,37 @@ We have following major problems with solve:
 
 1. We don't have a consistent output for various types of solutions
 
-We need to return a lot of types of solutions consistently:
-* single solution : ` x == 1`
-* Multiple solutions: `x**2 == 1`
-* No Solution: `x**2 + 1 == 0; x is real`
-* Interval of solution: `floor(x) == 0`
-* Infinitely many solutions: `sin(x) == 0`
-* Multivariate functions with point solutions `x**2 + y**2 == 0`
-* Multivariate functions with non point solution `x**2 + y**2 == 1`
-* System of equations `x + y == 1` and `x - y == 0`
-* Relational `x > 0`
-* And the most important case "We don't Know"
+   We need to return a lot of types of solutions consistently:
+   * single solution : ` x == 1`
+   * Multiple solutions: `x**2 == 1`
+   * No Solution: `x**2 + 1 == 0; x is real`
+   * Interval of solution: `floor(x) == 0`
+   * Infinitely many solutions: `sin(x) == 0`
+   * Multivariate functions with point solutions `x**2 + y**2 == 0`
+   * Multivariate functions with non point solution `x**2 + y**2 == 1`
+   * System of equations `x + y == 1` and `x - y == 0`
+   * Relational `x > 0`
+   * And the most important case "We don't Know"
 
-And currently we don't do it right.
 
-2. The input API is also a mess, there are a lot of parameter. Thanks to Aaron here is the list of current
-   parameters
-`solve(f, *symbols, dict=False, set=False, exclude=(), check=True,
-numerical=True, minimal=False, warning=False, simplify=True,
-force=False, rational=True, manual=False, implicit=False,
-minimal=False, quick=False)`. We have to simplify it.
+2. The input API is also a mess, there are a lot of parameter. Many of them
+   are not needed and they makes it hard for the user and the developers to
+   work on solvers.
+
+   Thanks to Aaron here is the list of current parameters
+   `solve(f, *symbols, dict=False, set=False, exclude=(), check=True,
+   numerical=True, minimal=False, warning=False, simplify=True,
+   force=False, rational=True, manual=False, implicit=False,
+   minimal=False, quick=False)`. We have to simplify input API.
 
 
 3. The current solve is not reliable enough, it cannot guarantee that it has
    found all the solutions. This can especially problematic in cases like
    evaluating imageset where missing out solutions can lead to wrong results.
-   Moreover solve itself can output wrong result in tricky case like `y**w = z`.
-
-
+   Moreover solve itself can output wrong result in tricky case like solving `y**w = z` for `y`.
+   The answer isn't simply `y = z**(1/w)`. See the Professor Fateman's paper 
+   [Why Computer Algebra Systems Can't Solve Simple Equations](http://www.cs.berkeley.edu/~fateman/papers/y=z2w.pdf) 
+   for more information.
 
 ## The Plan
 
@@ -132,7 +133,7 @@ minimal=False, quick=False)`. We have to simplify it.
    an unevaluated Solve object in case solvers fail to get an answer or
    cannot guarantee that it has found all the solutions.
 
-   Though there was some dissentment in past regarding returning set as a result of solve,
+   Though there was some disagreement in past regarding returning set as a result of solve,
    there were no objection in the resent discussions.
    The reasons for set to be appropriate output for solve are:
 
@@ -184,8 +185,6 @@ minimal=False, quick=False)`. We have to simplify it.
        like cos, exp, ....
 
    We won't be able to support such output with our new output API
-   assert solve(x - exp(x), x, implicit=True) == [exp(x)]
-
 
    `force=True (default is False)`
        make positive all symbols without assumptions regarding sign.
@@ -260,9 +259,9 @@ minimal=False, quick=False)`. We have to simplify it.
 
 
 3. To tackle this problem I did an audit of the current solvers at https://github.com/sympy/sympy/wiki/solvers.
-   Unfortunately I couldn't complete the whole it.
+   Unfortunately I couldn't complete the whole of it.
    But the audit for univariate equations is complete, and hopefully I understand how
-   it works. To summarize how it works,
+   it works. Here's the summary
 
    1. If the function is a polynomial, we use various polynomial solving
       algorithms implemented in the polynomials module.
@@ -278,21 +277,20 @@ minimal=False, quick=False)`. We have to simplify it.
       and `g(x)` are positive. And the above steps are repeated.
 
 
-   We have a possibility of loosing a solution:
+   We have the possibility of loosing a solution:
 
    - if we get `f(x)*g(x)` in some intermediate stage and the solution of `f(x)` is known but
      the solution of `g(x)` is not know.
    - In simplification process where we force certain assumptions upon the
-     expressions and variables for example while solving `log(f(x)) + log(g(x))` we
+     expressions and variables. For example while solving `log(f(x)) + log(g(x))` we
      force the assumption that both `f(x)` and `g(x)` are positive and we loose
      solutions in other domain.
    - In case all the function is not injective and all the branches of the inverse
      function are not implemented. Ex: `cos(x) == 0` is inverted to `x == acos(0)`.
      for x in `[0, 2*pi]` and all other branches of inverse of cos are neglected.
 
-   To make sure we don't lose a solution the code will have to written in such
+   To make sure we don't lose a solution, the code will have to be written in such
    a way that it will be aware of unsafe branches.
-
 
 ## Execution
 
@@ -303,14 +301,11 @@ something that can be directly merged into the code base.
 
 #### Unevaluated Solve Class
 
-The solve function will return an unevaluated solve object in case
-it is not sure that it has found all the solutions. The result will be an
-unevaluated object even if we have some solutions.
+I plan to return set as a solution if and only if it is guaranteed that solve
+will return all the solutions for the given function in the given domain. For
+every other case an unevaluated solve object will be returned, including the
+cases where solve has found some solutions.
 
-
-An unevaluated solve class will be needed when sympy fails to find all the
-solutions of the equation or cannot guarantee that it has found all the
-solutions.
 
 ```
 
@@ -501,7 +496,7 @@ In[]: unit_disk = imageset(Lambda((r, theta), (r * cos(theta), r * sin(theta))),
 In[]: unit_disk.parameters
 Out[]: {r, theta}
 
-In[]: unit_disk.subs({r: 1})  # Currently subs does do anything on the imageset
+In[]: unit_disk.subs({r: 1})  # Currently subs doesn't do anything on the imageset
 {(cos(θ), sin(θ)) |  θ ∊ [0, 2⋅π]}
 
 ```
@@ -509,24 +504,24 @@ In[]: unit_disk.subs({r: 1})  # Currently subs does do anything on the imageset
 **Assumptions and Sets**
 
 The assumption system and the set module are closely tied. Assumptions can answer questions like
-if k is in N, is k*(k+1)/2 in N?
+if `k` is in ℕ, is `k*(k+1)/2` in ℕ ?
 This will clearly help in resolving some of the set operations. Likewise
-algorithms in Set can be used in assumptions. I will try to implement to
+algorithms in Set can be used in assumptions. I will try to
 provide a clean interface to go back and forth between set and assumptions.
-Unfortunately it is not entirely clear at this point of time how that can be
-done. Some of the ideas are discussed here https://github.com/sympy/sympy/pull/2948#issuecomment-35789746 and on the mailing list https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk.
-
+Unfortunately it is not entirely clear at this point of time how this can be
+done. Some of the ideas are discussed here https://github.com/sympy/sympy/pull/2948#issuecomment-35789746 
+and on the mailing list https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk.
 
 ### 2. Rewriting the current solvers to return set and splitting of various solvers
 
 This is the most important and challenging part of the project.
 
-Both the input API and the output API of current solvers is going to changed.
+Both the input API and the output API of current solvers is going to be changed.
 The new solvers will have a unified public interface as
 `solve(<expressions>, <ordered tuple of variables>, input_set=<domain of variables>)`
-with no other flags or parameter.
+with no additional flags or parameter.
 The input set defines the domain of variables we using. Because getting all
-solutions might not be possible in general we can restric our domain to answer
+solutions might not be possible in general, we can restric our domain to answer
 the question "Have we found all soltions?".
 
 Though the input_set parameter doesn't appear to very friendly.
@@ -551,6 +546,7 @@ In[]: solve(f(x, y), (x, y), unit_disk)
 The output API will be a set of the solution in case we are sure we have found
 all the solutions. In case we are not sure it will return an unevaluated solve
 object.
+
 Properties of the unevaluated solve object are mentioned above.
 
 We will be breaking up and modularising the solvers horizontally across domains, i.e., Integers,
@@ -558,9 +554,9 @@ Reals and Complexes. Then we will be breaking up them vertically across various
 types of functions; polynomials, pure trigonometric and hyperbolic equations,
 piecewise functions, transcendental equations, misc equations; multivariate polynomials.
 
-While doing this part we will have to be very careful that we know when we
-might lose a solution, and we don't implement any *wrong* algorithm.
-Ensuring mathematical correctness can turn out to be a challenge. To do that
+While doing this part we will have to be very careful to sure that we know when we
+might lose a solution. Also we should be care to not implement any *wrong* algorithm.
+Ensuring mathematical correctness can turn out to be a challenge. To help out that
 I plan to (other than being careful),
 * take regular feedback from the community on the implementation. (it should be
   done anyway)
@@ -570,27 +566,12 @@ I plan to (other than being careful),
 * Whenever possible come up with formal proof of correctness, or existing
   literature to back the implementation.
 
-
-<!---
-After we have build the basic set infrastructure, we will be ready to improve the
-current solvers. The first task in this sub task will be identifying different
-solvers and sperating them. The task of identifying different solvers is
-partially completed in the audit I did on solvers. If the answer to this question is
-negative we will return an unevaluated solution object and we will return
-set as a solution if and only if have found all the solutions in the give
-domain.
--->
-
-<!---
-**TODO**: write some examples
--->
-
-
-### 3. Implementing new algorithms and further improving the solvers and benchmarking
+### 3. Implementing new algorithms
 
 #### Singularities
-In some areas it is important we know what are the critical points of
-a functions. For example while evaluating imageset for a internal, the
+
+In some areas it is important that we know what are the critical points of
+a functions. For example while evaluating imageset for an interval, the current
 algorithm is correct only if the given function is continuous in the given
 Interval. Finding singularities is also important in plotting as by that we will
 be able to cut the graph it reaches very large values. For example
@@ -628,11 +609,12 @@ Using the polynomial formulas for higher degree polynomials returns deeply
 nested radicals, which are seldom usable. It is necessary that we simplify them
 and reduce the depth of nesting.
 
-Our current work is an implementation of these papers
+Our current denesting code is an implementation of these papers
 [http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf](http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf) *excluding the last two sections
 [Simplifying Square Roots of Square Roots by Denesting](http://www.cybertester.com/data/denest.pdf)
 
-I propose to implement the remaining sections of the **This** paper and then
+I propose to implement the remaining sections of the first paper mentioned
+above and then
 I plan to implement denesting of Ramanujan's Nested Radicals. And if time
 permits I'll try to implement root denesting algorithm from the work of R. Zippel
 and S. Landau
@@ -656,11 +638,9 @@ Out[]:
       3            3
 ```
 
-
-
 ## Timeline (tentative)
 
-#### Community Bonding period (21st April - 19th May) and Week 1 and 2 and 3
+#### Community Bonding period (21st April - 19th May) and Week 1, 2 and 3
 
 My summer vacation will start from 25th of April and I can start coding right
 away. As I mentioned in the Execution part I have divided the project into
@@ -681,7 +661,7 @@ and then making it return a set.
 
 Since we are changing both the input API and the output API we should expect
 to break to a lot of existing code.
-It is important that I fix them before my code
+It is essential that I fix them before my code
 can be merged. Here a list of test failures if solve raises
 a `NotImplementedError` for every call https://gist.github.com/hargup/9468786.
 
@@ -701,7 +681,6 @@ I have no major plans for summer and I will contribute full time for 40 - 50
 hours a week. My college restart in mid July but I will still be able to
 contribute full time since there will be no exams or tests.
 
-
 How do I fit in?
 -----------------
 
@@ -720,7 +699,6 @@ Though there are some loose ends like I don't have a very clear idea of how
 multivariate solvers work and I don't claim to have read all the papers
 I mentioned in the citation but I can fill these gaps in the pre gsoc period,
 and many other details can be worked out during the coding period.
-
 
 Relevant Issues/ Discussions and References
 ---------------------------------------------
