@@ -129,7 +129,7 @@ My semester ends on 3 May and i can start the project "early" from 4 May itself.
 
 ###Week 6<br>
 
-*Implement dat.gui into the JavaScript code.
+* Implement dat.gui into the JavaScript code.
 * Integrate the sympy to change parameters interactively.( will use plot class)
 * Send Pull Request including the implementation of dat.gui and sympy integartion for interactivity.<br>
 
