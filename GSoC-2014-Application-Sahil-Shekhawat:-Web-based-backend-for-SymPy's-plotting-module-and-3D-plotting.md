@@ -95,6 +95,65 @@ Having said that, I don't have any problem to  start my project  **early** from 
 I have created a Demo which is a plot of <code>cos(x)*cos(y)-cos(x-2*y)</code> using Three.js and dat.gui. The function is hard-coded with value <code>cos(x)*cos(y)-cos(x-2*y)</code> in the codes but it can also be passed by a form. It does not support any interactivity feature yet. It is just 100 lines of code and was written overnight. The purpose of doing this was to show i have the basic knowledge and experience to pursue this idea. Even though I have just scratched the surface, still it gives a nice idea about the project.<br>
 Note: I have also used Detector.js provided by "mrdoob/Three.js" to detect if the user have WebGL or not.<br>
 
+##Timeline
+My semester ends on 3 May and i can start the project "early" from 4 May itself. There is so much to cover and by starting early i can finish more which will help in further development of web-based plotting. This way i can also explore plotting module more and get familiar with it. I will send one Pull Request per Week including my week's long work.
+
+###Week 1
+* Write python script to create JSON data from SurfaceOver2DRangeSeries, Parametric3DLineSeries and ParametricSurfaceSeries classes.
+* Add parameter browser=False to enable browser based plotting.
+* Send Pull Request including the JSON gereating script
+###Week 2
+* Write JavaScript to parse JSON and set other parmeters which are function specific.
+* Start writing Mathbox.js based JavaScript codes which will plot the data received from SymPy
+* Send Pull Request including the JSON parser and some mathbox codes.
+###Week 3
+* Finish JavaScript codes based on Mathbox.js
+* Fix the errors and bugs to include all three types of 3D plots.
+* Send Pull Request including the Javascript code.
+###Week 4
+* Write Static files and widgets
+* Write the Server to render the static files into browser
+* Send Pull Request including the sever and the static files.
+###Week 5
+* Write JavaScript for the mouse based gestures in Three.js which will support zooming and panning
+* Send Pull Request including JS code for mouse gestures.
+###Week 6
+*Implement dat.gui into the JavaScript code.
+* Integrate the sympy to change parameters interactively.( will use plot class)
+* Send Pull Request including the implementation of dat.gui and sympy integartion for interactivity.
+
+###Mid-Term Evaluation
+
+###Week 7
+* Finish Documentation for the new plotting option.
+* Write tests for server and plotting to ensure completeness.
+* Send Pull Request including documentation anted tests
+###Week 8
+* Implement Shader.js animations into the plots for better details without more density which may be slow.
+* Try to find more bugs and extra time for some problem which may occur.
+* Send a Pull Request including shader.js support.
+###Week 9
+* Implement the Mathbox.js integration from Sympy into Gamma so that it can plot 3D plots.
+* Send a Pull Request into SymPyGamma for 3D plotting.
+###Week 10
+* Implementing D3.js from the Gamma into Sympy on the base created.
+* Write python and Javascript codes for the same.
+* Send a Pull Request adding support of D3.js into sympy
+###Week 11
+* Finish the D3.js integration into Sympy.
+* Fix any related bug.
+* Will send a pull request including week's progress.
+###Week 12
+* Make sure the code is bug free and follows Sympy coding style.
+* Fix bugs in tests, documentation and codes.
+* Send a PR with week's progress.
+###Week 13
+* Buffer period for any unexpected problem.
+* Will complete the entire project by this time
+* Start working on further development including full-fleg support of D3.js and Mathbox.js in Sympy but they will not be included in project.
+
+###Final evaluations
+
 
 ##Implementational Details
 ###1. Python based backend which will create JSON. 
@@ -192,14 +251,6 @@ I will also customize dat.gui for the SymPyGamma look and feel.<br>
 ###6. Integarting D3.js based plotting from Gamma into Sympy and Mathbox.js into Gamma.
 Gamma plots 2D plots nicely but local users cannot use it and for it i want to integrate their support into Sympy itself as my backend and Gamma's plotting have the same **philosophy**. See for example <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L5">Gamma's JSON</a>.<br>
 To integrate mathbox.js into Gamma i will send the the static files as result card from <a href="https://github.com/sympy/sympy_gamma/blob/master/app/logic/resultsets.py#L283"> here </a>. Server will not be activated for Gamma and for that i will write a functions <code>Gamma</code> which will prevent the server from starting when <code>gamma=True</code> and all the 3D plots in gamma will have  **gamma=True**
-
- 
-##Timeline
-My semester ends on 3 May and i can start the project "early" from 4 May itself. There is so much to cover and by starting early i can finish more which will help in further development of web-based plotting. This way i can also explore plotting module more and get familiar with it.
-### Week 1
-  *  
-
-##Further Scope
 
 ###1. Vector Calculus
 Standard vector calculus operators in three dimensions. Includes coordinate transformations between orthogonal coordinate systems by simply using the .vector function of mathbox as: (taken from mathbox's examples)
