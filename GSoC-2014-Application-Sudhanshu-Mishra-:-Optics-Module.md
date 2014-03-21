@@ -169,13 +169,22 @@ Consider this diagram. This diagram shows a basic setup of Young's double slit e
 
 Assuming ```S1``` and ```S2``` as two slits and ```OD``` at x-axis and ```OP``` at y-axis, ```O``` being origin, we can implement results for interference patterns.
 
+Application of Fresnel's biprism method of interference is also similar to YDSE.
+
 ######Fraunhofer Diffraction
 As discussed in the theory we can very easily implement this.
 ```
 >>> from sympy.physics.optics import *
 >>> diffraction_angle = fraunhofer_diffraction(width=10**(-6), lambda = 10**(-9), D = 0.01, y = 0.02)
 ```
+ 
+Similarly two slit and N-slit diffraction can be implemented. For more details please see Pg. No. 267 and 269 of reference #3.
 
+I am not adding implementation details of Fresnel's diffraction because it is also similar to it. Although we can discuss exact API architecture in comments later.
+
+Fresnel's integrals was already added 2 years back in SymPy(PR). So I'll just connect it with solving diffraction problem using Fresnel's Integrals.
+
+Cauchy's equation and Sellmeier's equation are very easy to implement and require no descriptive implementation details beside API can be discussed later in comments according to the preference of my mentor.
 
 ###Timeline
 #####Community Bonding Period(April 21 - May 19)
