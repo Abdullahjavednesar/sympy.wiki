@@ -349,7 +349,7 @@ The last part is completely dedicated to the SAT solver. I plan to finish all th
 * All SAT
 * Search with restarts
 * Learned clause management
-* Minimal Unsatisfiability Subsets
+* Minimal Unsatisfiable Subsets
 
 ### WEEK 13:
 The last week would focus on finishing left over work in the form of testing, bug fixing and documentation and getting the PRs merged to the master.
