@@ -77,7 +77,7 @@ Both *SymPy* and *Sage* are cost free open source CASes written entirely in Pyth
 
 One of the differences between SymPy and Sage is the fact that Sage comes with a GUI - the Notebook graphical interface. This Notebook is useful because it allows you to write and run code, display 2d and 3d plots and organize and share your work. The Notebook is run by typing *notebook()* after you cd into the Sage directory and run *./sage*.
 The *notebook()* command starts the Sage notebook and opens your default browser to view it.
-However, SymPy can use plotting as well, by installing Pyglet.
+However, SymPy can use plotting as well, by installing Pyglet or matplotlib.
 
 ------------------------
 Operating System Support
@@ -1254,7 +1254,7 @@ Plotting
 
 **SymPy**
 
-Pyglet is required to use the plotting function of SymPy in 2d and 3d. Here is an example:
+Pyglet or matplotlib are required to use the plotting function of SymPy in 2d and 3d. Here is an example using pyglet:
 
 ::
 
@@ -1264,7 +1264,20 @@ Pyglet is required to use the plotting function of SymPy in 2d and 3d. Here is a
     [0]: -x*y + sin(10*x)*cos(5*y), 'mode=cartesian'
 
 .. image:: plot.png
-   :alt: Output of the plotting example
+   :alt: Sympy output of the 3-d plotting example using pyglet
+
+And the same example using matplotlib (though with finer sampling):
+
+::
+
+    >>> from sympy import symbols, cos, sin
+    >>> from sympy.plotting import plot3d
+    >>> x, y = symbols('x y')
+    >>> plot3d(sin(x*10)*cos(y*5) - x*y, (x, -1, 1), (y, -1, 1),
+               nb_of_points_x=100, nb_of_points_y=100)
+
+.. image:: https://raw.githubusercontent.com/wiki/MOBle/sympy/plot3d_matplotlib.png
+   :alt: Sympy output of the 3-d plotting example using matplotlib
 
 **Sage**
 
