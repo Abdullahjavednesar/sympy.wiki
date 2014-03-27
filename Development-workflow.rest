@@ -871,7 +871,7 @@ After that, git will drop you back into your editor for every commit you want to
 and into the shell for every commit you wanted to edit::
 
     $ (Change the commit in any way you like.)
-    $ git commit --amend "your new message"
+    $ git commit --amend -m "your new message"
     $ git rebase --continue
 
 For commits that you want to edit, it will stop. You can then do::
