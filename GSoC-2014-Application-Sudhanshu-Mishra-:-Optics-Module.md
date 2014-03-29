@@ -267,6 +267,8 @@ Cauchy's equation and Sellmeier's equation are very easy to implement and requir
 #####Post GSoC
 Post GSoC I'll be studying quantum optics and its application and usage in a CAS like SymPy. If it happens to be worthy, I'll add it also. Beside optics I can't think of anything specific as of now but I'll keep on fixing bugs, helping other people in merging their PRs in SymPy.
 
+**This idea struck me after the deadline of the proposal.** I can also work on generating SVG of reflection/refraction phenomenon implemented throughout the summer although I'll have to do some research on this for wave optics.
+
 ###References
 1. W. Brouwer, _Matrix Methods in Optical Instrument Design_, Benjamin(1963)
 2. E. L. O'Neill, _Introduction to Statistical Optics_
