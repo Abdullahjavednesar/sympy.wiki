@@ -2,10 +2,6 @@
  Development workflow
 ======================
 
-.. epigraph:: Talk is cheap. Show me the code.
-
-    -- Linus Torvalds [1]_
-
 .. contents::
 ..
     1  Introduction
