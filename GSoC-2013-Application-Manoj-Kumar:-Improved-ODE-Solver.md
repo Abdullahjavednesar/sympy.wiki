@@ -7,16 +7,16 @@ This proposal has some minor details omitted / changed. For a more upto-date ver
 
 **IRC** : ManojKumar
 
-**Github** : Manoj-Kumar-S
+**Github** : MechCoder
 
 **Blog** : [http://manojbits.wordpress.com/](http://manojbits.wordpress.com/)
 
 # Background and Programming Skills
 I am Manoj Kumar, a Mechanical sophomore enrolled in Birla Institute of Technology and Science- Pilani, Goa. My fields of interests include Graphical User Interfacing (using PyQt4 primarily), Fluid Mechanics and Applied Thermodynamics. My first tryst with python came in my freshman year, where I tried rewriting the programming assignments given in C, in python. From then on, I've used python for all my mechanical projects as well, the most important of them being
 
-1. [https://github.com/Manoj-Kumar-S/Thermo](https://github.com/Manoj-Kumar-S/Thermo) - This is a script that outputs other properties of steam when Temperature and Pressure are given.
+1. [https://github.com/MechCoder/Thermo](https://github.com/Manoj-Kumar-S/Thermo) - This is a script that outputs other properties of steam when Temperature and Pressure are given.
 
-2. [https://github.com/Manoj-Kumar-S/Rk4-Polynomials](https://github.com/Manoj-Kumar-S/Rk4-Polynomials) - A script to find the solutions to a differential equation at a particular point **numerically** . 
+2. [https://github.com/MechCoder/Rk4-Polynomials](https://github.com/MechCoder/Rk4-Polynomials) - A script to find the solutions to a differential equation at a particular point **numerically** . 
 
 A few of my other projects can be seen at [https://github.com/Manoj-Kumar-S](https://github.com/Manoj-Kumar-S) and my blog [http://manojbits.wordpress.com/](http://manojbits.wordpress.com/) where I put up posts on them regularly. I work on a Ubuntu 12.04 machine using gedit / geany as my principal text editor. I've also been using git seriously for around a year right now, and I believe I have mastered the basics.
 
