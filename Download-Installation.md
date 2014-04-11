@@ -1,12 +1,10 @@
 # Download and Installation
 
 ## [[All downloads|http://code.google.com/p/sympy/downloads/list]]
-## sadf
 
-## ## Latest release
-## 
-## Download the latest tar.gz from the [[featured
-## downloads|http://code.google.com/p/sympy/downloads/list?q=label:Featured]].
+## Latest release
+
+Download the latest tar.gz from the [[featured downloads|http://code.google.com/p/sympy/downloads/list?q=label:Featured]].
 
 ## Extract the archive, on unix systems (Linux, BSD, Mac OS X, Cygwin, etc.) this
 ## can be done with the command:
