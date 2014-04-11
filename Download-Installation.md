@@ -11,7 +11,8 @@
 ## Extract the archive, on unix systems (Linux, BSD, Mac OS X, Cygwin, etc.) this
 ## can be done with the command:
 
-## ```
+## 
+```
 tar xzf sympy-*.tar.gz
 ```
 
