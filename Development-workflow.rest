@@ -403,12 +403,14 @@ Code modification
 
 ...
 
-...
-
-...
-
 Do not forget that all new functionality should be tested, and all new methods, functions, and classes should have doctests showing how to use them.
 
+Keep in mind, doctests are *not* tests. Think of them as examples that happen to be tested. Some key differences:
+
+- write doctests to be informative; write regular tests to check for regressions and corner cases. 
+- doctests can be changed at any time; regular tests should not be changed.
+
+In particular, we should be able o change or delete any doctest at any time if it makes the docstring better to understand.
 
 Be sure that all tests of SymPy_ pass
 -------------------------------------
