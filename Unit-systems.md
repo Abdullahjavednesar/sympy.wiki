@@ -34,7 +34,8 @@ Several systems have to be defined:
 * SI
 * Planck system
 * computer science system
-* astronomical (with ua, earth mass, solar radius, etc.)
+* astronomical system (with ua, earth mass, solar radius, etc.)
+* imperial system
 
 ### Dimensional analysis
 
