@@ -5,6 +5,8 @@ PyPy.
 
 ## Major changes
 
+* New module ``calculus.finite_diff`` for generating finite difference formulae approximating derivatives of arbitrary order on arbitrarily spaced grids.
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
