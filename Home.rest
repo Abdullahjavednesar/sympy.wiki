@@ -146,6 +146,7 @@ Development
 
 * [[Getting The Bleeding Edge]] -- how to get the latest development version of sympy
 * [[Development workflow]] -- how to send a patch
+* [[Deprecating policy]] -- deprecating an existing method/function/class
 * [[Writing documentation]] -- how to write docstrings, tutorials etc.
 * [[Running tests]] -- how to test the code and examples in documentation
 * [[git hg rosetta stone]] -- direct translation of hg commands to git
