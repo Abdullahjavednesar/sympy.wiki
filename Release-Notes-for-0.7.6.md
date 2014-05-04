@@ -11,6 +11,8 @@ PyPy.
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
 
+* The `subset()` method in `sympy.core.sets` is marked as being deprecated and will be removed in a future release ([issue](https://github.com/sympy/sympy/issues/7460)). Instead, the `is_subset()` method should be used.
+
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
