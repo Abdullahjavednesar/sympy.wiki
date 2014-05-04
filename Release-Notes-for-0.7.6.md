@@ -19,3 +19,8 @@ PyPy.
 * Lambdify now has a kwarg `use_array`, which will use numpy.array instead of numpy.matrix for matrices
 * Use `with evaluate(False)` context manager to control automatic evaluation.  E.g. `with evaluate(False): x + x` is actually `x + x`, not `2*x`
 * IndexedBase and Indexed are changed to be commutative by default
+* Changes in `sympy.core.sets`:
+   
+  * `is_subset()`: The `is_subset()` method deprecates the `subset()` method.  `self.is_subset(other)` checks if `self` is a subset of `other`. This is different from `self.subset(other)`, which checked if `other` is a subset of `self`.
+  * `is_superset()`: A new method `is_superset()` method is now available. `self.is_superset(other)` checks if `self` is a superset of `other`.
+  * `powerset()`: A new method `powerset()` has been added to find the power set of a set.
