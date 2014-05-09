@@ -24,3 +24,6 @@ PyPy.
   * `is_subset()`: The `is_subset()` method deprecates the `subset()` method.  `self.is_subset(other)` checks if `self` is a subset of `other`. This is different from `self.subset(other)`, which checked if `other` is a subset of `self`.
   * `is_superset()`: A new method `is_superset()` method is now available. `self.is_superset(other)` checks if `self` is a superset of `other`.
   * `powerset()`: A new method `powerset()` has been added to find the power set of a set.
+* Changes in `sympy.plot.plot_implicit`:
+  * The `plot_implicit` function now also allows explicitly specifying the symbols to plot on the X and Y axes. If not specified, the symbols will be assigned in the order they are sorted.
+  * The `plot_implicit` function also allows axes labels for the plot to be specified.
