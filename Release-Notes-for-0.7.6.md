@@ -19,10 +19,12 @@ PyPy.
 * Lambdify now has a kwarg `use_array`, which will use numpy.array instead of numpy.matrix for matrices
 * Use `with evaluate(False)` context manager to control automatic evaluation.  E.g. `with evaluate(False): x + x` is actually `x + x`, not `2*x`
 * IndexedBase and Indexed are changed to be commutative by default
-* Changes in `sympy.core.sets`:
+* `sympy.core.sets` moved to `sympy.sets`
+* Changes in `sympy.sets`:
    
   * `is_subset()`: The `is_subset()` method deprecates the `subset()` method.  `self.is_subset(other)` checks if `self` is a subset of `other`. This is different from `self.subset(other)`, which checked if `other` is a subset of `self`.
   * `is_superset()`: A new method `is_superset()` method is now available. `self.is_superset(other)` checks if `self` is a superset of `other`.
+  * `is_proper_subset` and `is_proper_superset`: Two new methods allow checking if one set is the proper subset and proper superset of another respectively. For eg. `self.is_proper_subset(other)` and `self.is_proper_superset(other)` checks if `self` is the proper subset of `other` and if `self` is the proper superset of `other` respectively. 
   * `powerset()`: A new method `powerset()` has been added to find the power set of a set.
 * Changes in `sympy.plot.plot_implicit`:
   * The `plot_implicit` function now also allows explicitly specifying the symbols to plot on the X and Y axes. If not specified, the symbols will be assigned in the order they are sorted.
