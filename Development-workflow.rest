@@ -410,7 +410,7 @@ Keep in mind, doctests are *not* tests. Think of them as examples that happen to
 - write doctests to be informative; write regular tests to check for regressions and corner cases. 
 - doctests can be changed at any time; regular tests should not be changed.
 
-In particular, we should be able o change or delete any doctest at any time if it makes the docstring better to understand.
+In particular, we should be able to change or delete any doctest at any time if it makes the docstring better to understand.
 
 Be sure that all tests of SymPy_ pass
 -------------------------------------
