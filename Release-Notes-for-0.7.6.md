@@ -9,6 +9,8 @@ PyPy.
 
 * New module ```physics.optics``` for symbolic computations related to optics. 
 
+* ```geometry``` module now supports 3D geometry.
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
