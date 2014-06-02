@@ -9,12 +9,19 @@ Week 3-
 **Overall high-level goals for the project**
 
 1) Implementation of a basic Vector framework 
+
 2) Implementation of the Del operator
+
 3) Conversion to and from coordinate systems other than Cartesian
+
 4) Having an API for doing vector math in different coordinate systems.
+
 5) Computation of vector integrals over lines/surfaces/volumes.
+
 6) Implementation of Coordinate System class, along with a Point class
+
 7) Implementation of time-dependent functionality - time symbol, ReferenceFrames, moving Point
+
 8) Implementation of LaTeX functionality
 
 
