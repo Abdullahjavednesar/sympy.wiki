@@ -90,3 +90,13 @@ _orient\_and\_locate\_new()_
 _dcm(CoordSysRect other)_
 
 _express\_coordinates(Point p)_
+
+### Point
+
+Denotes a stationary point in 3D space. Will be extended later by MovingPoint.
+
+**Methods**
+
+_position\_wrt(CoordSysRect/Point other)_
+
+_locate\_new(self, name, position)_
