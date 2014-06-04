@@ -1,4 +1,4 @@
-**Concrete, immediate goals for immediate week**
+## **Concrete, immediate goals for immediate week**
 
 Week 3-
 
@@ -6,7 +6,7 @@ Week 3-
 2. Draw the complete UML diagram for over-all design of the vector module.
 3. Push a PR with unit tests for basic functionality
 
-**Overall high-level goals for the project**
+## **Overall high-level goals for the project**
 
 1) Implementation of a basic Vector framework 
 
@@ -25,7 +25,7 @@ Week 3-
 8) Implementation of LaTeX functionality
 
 
-**Rough timeline of implementation of the high-level goals**
+## **Rough timeline of implementation of the high-level goals**
 
 _Week 3 - Week 4_
 
@@ -50,3 +50,43 @@ _Week 8-10_
 _Week 11-13_
 
 1. Implement vector integrals.
+
+## **Basic Class Structure (WIP)**
+
+### CoordSysRect
+
+**Attributes**
+
+_BaseVectors's i, j, k_
+
+_BaseScalar's x, y, z_
+
+_Point origin_
+
+- Every CoordSysRect will be assigned a Point instance to act as its origin. This prevents the CoordSysRect from having to have translational properties, but at the same time provides an API for the notion of an 'origin'.
+
+**Methods**
+
+_base\_scalars()_
+
+_base\_vectors()_
+
+_variable\_map(CoordSysRect other)_
+
+- Returns a dict. Expresses coordinate variables of this frame in terms of those of 'other'.
+
+- This method will be used in the re-expression of scalar functions in different systems	
+
+_orient\_new_
+
+- Same as physics.vector.ReferenceFrame.orientnew
+
+_locate\_new(newname, position, variable_names=None, vector_names=None)_
+
+- The new frame will not be re-oriented, its origin will just have the user-defined position wrt this CoordSysRect's origin's position.
+
+_orient\_and\_locate\_new()_
+
+_dcm(CoordSysRect other)_
+
+_express\_coordinates(Point p)_
