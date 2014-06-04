@@ -53,6 +53,36 @@ _Week 11-13_
 
 ## **Basic Class Structure (WIP)**
 
+### Vector(Expr)
+
+**Attributes**
+
+_components_
+
+- Maps each BaseVector to relevant measure number, in the vector's expression
+
+**Methods**
+
+_dot_
+
+_cross_
+
+_normalize_
+
+_magnitude_
+
+_express(CoordSysRect system, variable=False)_
+
+- If variables is true, any coordinate variables in the vector's expression are also re-expressed in 'system'.
+
+### BaseVector(Vector, Dummy)
+
+instances of type R.i. The 'components' property would just
+
+**Attributes**
+
+system
+
 ### CoordSysRect
 
 **Attributes**
