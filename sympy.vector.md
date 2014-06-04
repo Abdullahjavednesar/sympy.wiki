@@ -51,27 +51,27 @@ _Week 11-13_
 
 1. Implement vector integrals.
 
-## **Basic Class Structure (WIP)**
+## **Basic Class Structure (User-visible properties and methods)(WIP)**
 
 ### Vector(Expr)
 
 **Attributes**
 
-_components_
+_1) components_
 
 - Maps each BaseVector to relevant measure number, in the vector's expression
 
 **Methods**
 
-_dot_
+_1) dot_
 
-_cross_
+_2) cross_
 
-_normalize_
+_3) normalize_
 
-_magnitude_
+_4) magnitude_
 
-_express(CoordSysRect system, variable=False)_
+_5) express(CoordSysRect system, variable=False)_
 
 - If variables is true, any coordinate variables in the vector's expression are also re-expressed in 'system'.
 
@@ -81,45 +81,45 @@ instances of type R.i. The 'components' property would just
 
 **Attributes**
 
-system
+_1) system_
 
 ### CoordSysRect
 
 **Attributes**
 
-_BaseVectors's i, j, k_
+_1, 2 and 3) BaseVectors's i, j, k_
 
-_BaseScalar's x, y, z_
+_4, 5 and 6) BaseScalar's x, y, z_
 
-_Point origin_
+_7) Point origin_
 
 - Every CoordSysRect will be assigned a Point instance to act as its origin. This prevents the CoordSysRect from having to have translational properties, but at the same time provides an API for the notion of an 'origin'.
 
 **Methods**
 
-_base\_scalars()_
+_1) base\_scalars()_
 
-_base\_vectors()_
+_2) base\_vectors()_
 
-_variable\_map(CoordSysRect other)_
+_3) variable\_map(CoordSysRect other)_
 
 - Returns a dict. Expresses coordinate variables of this frame in terms of those of 'other'.
 
 - This method will be used in the re-expression of scalar functions in different systems	
 
-_orient\_new_
+_4) orient\_new_
 
 - Same as physics.vector.ReferenceFrame.orientnew
 
-_locate\_new(newname, position, variable_names=None, vector_names=None)_
+_5) locate\_new(newname, position, variable_names=None, vector_names=None)_
 
 - The new frame will not be re-oriented, its origin will just have the user-defined position wrt this CoordSysRect's origin's position.
 
-_orient\_and\_locate\_new()_
+_6) orient\_and\_locate\_new()_
 
-_dcm(CoordSysRect other)_
+_7) dcm(CoordSysRect other)_
 
-_express\_coordinates(Point p)_
+_8) express\_coordinates(Point p)_
 
 ### Point
 
@@ -127,6 +127,6 @@ Denotes a stationary point in 3D space. Will be extended later by MovingPoint.
 
 **Methods**
 
-_position\_wrt(CoordSysRect/Point other)_
+_1) position\_wrt(CoordSysRect/Point other)_
 
-_locate\_new(self, name, position)_
+_2) locate\_new(self, name, position)_
