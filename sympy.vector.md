@@ -133,7 +133,7 @@ _2) locate\_new(self, name, position)_
 
 ## Mock SymPy sessions using the new vector module
 
-1) _OABC is any quadrilateral in 3D space. P is the midpoint of OA, Q is the midpoint of AB, R is the midpoint of BC and S is the midpoint of OC. Prove that PQ is parallel to SR_
+1) **_OABC is any quadrilateral in 3D space. P is the midpoint of OA, Q is the midpoint of AB, R is the midpoint of BC and S is the midpoint of OC. Prove that PQ is parallel to SR_**
 
     #Define a coordinate system
     >>> Sys = CoordSysRect('Sys')
@@ -160,7 +160,7 @@ _2) locate\_new(self, name, position)_
     >>> PQ.cross(SR) == Vector.Zero
     True
 
-2) _Using the module without a CoordSysRect class_
+2) **_Using the module without a CoordSysRect class_**
 
 (Not sure of how to name them, but in this demo, (x, y, z) are the coordinate variables and (i, j, k) are the basis vectors)
 
@@ -176,7 +176,7 @@ _2) locate\_new(self, name, position)_
     >>> v ^ i
     (-x)*k + 3*z**2*j
 
-3) _Vector simplification_
+3) **_Vector simplification_**
 
     >>> from sympy import *
     >>> from sympy.vector import *
@@ -188,7 +188,7 @@ _2) locate\_new(self, name, position)_
     >>> trigsimp(vect) == simplify(vect)
     True
 
-4) _Do the following vectors form a basis for R^3: {(2,-3,1), (4,1,1), (0,-7,1)}?_
+4) **_Do the following vectors form a basis for R^3: {(2,-3,1), (4,1,1), (0,-7,1)}?_**
 
 To check if the vectors can form a basis, we check if the 3 conventional basis vectors can be expressed in terms of the
 given vectors.
@@ -210,7 +210,7 @@ Now check if R.i = x*b1 + y*b2 + z*b3n returns a valid solution. If yes, do the 
 solve returned None. Hence, solution does not exist.
 Therefore, the given vectors cannot define a basis for R^3.
 
-5) _The Del operator_
+5) **_The Del operator_**
 
 Define two vector fields randomly
 
