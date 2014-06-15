@@ -8,6 +8,8 @@ In both modules, the matching acts on the whole expression, not on subexpression
 
 The idea about a new pattern matching is to provide matching on subtrees, enabling more options to be available on wildcards (such as optionality, types allowed to be matched, assumptions on wildcard, filtering conditions, information on whether it has to be o node or a subset of a node's children).
 
+Strictly speaking, there should be a generalization of subtree searches, as one may be interested to match `x` and `y` in `f(x, y, z)` disregarding `z`, so maybe a tuple `(x, y)` can represent the matched expression (losing info about `f` and `z`).
+
 Unification is not needed, most cases involve an expression without wilds, and rules to rewrite it or find subexpressions.
 
 There should be minimal mathematical sensitive behavior, provided by the canonicalization of the pattern. For example the pattern `w+x` should match `x+y` yielding `{w: y}`, even if the order is not the same. It is better to avoid all complications derived by the mathematically-sensitive pattern matcher in SymPy's core, that means, `w1*z` matched against the expression `y` should return `{}` (no match), and not expressions such as `{w1: y/z}`. The only mathematical sensitive operations should be the canonicalizations of the pattern and the expression, after that only structural matching should happen.
