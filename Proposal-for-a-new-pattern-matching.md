@@ -14,6 +14,15 @@ There should be minimal mathematical sensitive behavior, provided by the canonic
 
 For a mathematically sensitive pattern matcher, there should be support to construct advanced patterns, such as `OR` expressions along the pattern tree.
 
+## Pattern uses
+
+Patterns can be used to:
+
+* match the wildcards to a subtree in the expression.
+* extract subexpressions.
+* replace the pattern by another expression (possibly containing the wilds).
+* pattern dispatching of functions (i.e. define a function to be dispatched according to matching expressions).
+
 # Proposals
 
 ## Wildcard objects
@@ -54,4 +63,40 @@ WildSequence would work in this case:
 ```
 >>> replace(u*o*conjugate(u*o), {ws*conjugate(ws): abs(ws)**2})
 abs(u*o)**2
+```
+
+### Multiple patterns
+
+A list of pattern could be provided:
+
+```
+>>> match(f(x), [f(wn1), wn2(wn1)])
+{wn1: x}
+>>> match(g(x), [f(wn1), wn2(wn1)])
+{wn1: x, wn2: g(x)}
+```
+
+### Or conditions
+
+Proposal: `PatternOr` function, creates many possible matching patterns, splitting the pattern at the node it is found:
+
+```
+>>> match(f(x), [PatternOr(f(wn1), g(wn1))])
+{wn1: x}
+```
+
+### Optional wilds
+
+Wilds that need to be matched:
+
+```
+>>> match(f(x), f(wn1, wn2), optional=(wn2,))
+{wn1: x, wn2: None}
+```
+
+### Default values for unmatched wilds
+
+```
+>>> match(f(x), f(wn1, wn2), default={wn2: S.Zero})
+{wn1: x, wn2: 0}
 ```
