@@ -22,8 +22,16 @@ Patterns can be used to:
 
 * match the wildcards to a subtree in the expression.
 * extract subexpressions.
-* replace the pattern by another expression (possibly containing the wilds).
+* rewrite rules: replace the pattern by another expression (possibly containing the wilds).
 * pattern dispatching of functions (i.e. define a function to be dispatched according to matching expressions).
+
+## Behaviour
+
+Pattern matching should never raise any error. The `unify` module `rewriterule` raises an error if the rewrite rule did not apply. A better behaviour is to just return the expression unmodified. Maybe there could be two functions, e.g. `rewrite` and `rewrite_with_counter`. The second would return the modified expression and the number of replacement events.
+
+There should also be support to go to the next match, in case a pattern can be matched in many different ways.
+
+There should also be support for exhaustive replacement, meaning a replacement rule applying recursively until the expression is no longer affected by it.
 
 # Proposals
 
