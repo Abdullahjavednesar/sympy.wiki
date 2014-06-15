@@ -31,6 +31,7 @@ PyPy.
   * `is_proper_subset` and `is_proper_superset`: Two new methods allow checking if one set is the proper subset and proper superset of another respectively. For eg. `self.is_proper_subset(other)` and `self.is_proper_superset(other)` checks if `self` is the proper subset of `other` and if `self` is the proper superset of `other` respectively.
   * `is_disjoint()`: A new method for checking if two sets are disjoint.
   * `powerset()`: A new method `powerset()` has been added to find the power set of a set.
+  * The cardinality of a `ProductSet` can be found using the `len()` function.
 * Changes in `sympy.plot.plot_implicit`:
   * The `plot_implicit` function now also allows explicitly specifying the symbols to plot on the X and Y axes. If not specified, the symbols will be assigned in the order they are sorted.
   * The `plot_implicit` function also allows axes labels for the plot to be specified.
