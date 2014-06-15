@@ -121,3 +121,23 @@ TODO: decide how to distinguish subtypes and exact type matches.
 >>> match(f(x), wn1, typeis={wn1: Symbol})
 {wn1: x}
 ```
+
+### Pattern dispatch
+
+Using decorators to define a function `f` to be dispatched according to pattern matching rules:
+
+```
+@patterndispatch(g(wn1))
+def f(expr, matches):
+    ...
+
+@patterndispatch(wn1)
+def f(expr, matches):
+    ...
+```
+
+So
+```
+>>> f(g(x))  # calls first function, with expr=g(x) and matches={wn1: x}
+>>> f(3)     # calls second function, with expr=3 and matches={wn1: 3}
+```
