@@ -110,3 +110,14 @@ Wilds that need to be matched:
 >>> match(f(x), f(wn1, wn2), default={wn2: S.Zero})
 {wn1: x, wn2: 0}
 ```
+
+### Type wilds can match
+
+TODO: decide how to distinguish subtypes and exact type matches.
+
+```
+>>> match(f(x), wn1, typeis={wn1: Function})
+{wn1: f(x)}
+>>> match(f(x), wn1, typeis={wn1: Symbol})
+{wn1: x}
+```
