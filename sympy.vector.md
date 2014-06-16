@@ -1,10 +1,7 @@
-## **Concrete, immediate goals for immediate week**
+## Goals for Week 5
 
-Week 3-
-
-1. Write up mock SymPy sessions/code snippets for different specific use cases of the vector module.
-2. Draw the complete UML diagram for over-all design of the vector module.
-3. Push a PR with unit tests for basic functionality
+1. Write unit tests for CoordSysRect
+2. Start implementing CoordSysRect
 
 ## **Overall high-level goals for the project**
 
