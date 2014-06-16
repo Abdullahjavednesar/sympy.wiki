@@ -11,11 +11,15 @@ PyPy.
 
 * ```geometry``` module now supports 3D geometry.
 
+* Support for series expansions at a point other then 0 or oo.  See PR [#2427](https://github.com/sympy/sympy/pull/2427).
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
 
 * The `subset()` method in `sympy.core.sets` is marked as being deprecated and will be removed in a future release ([issue](https://github.com/sympy/sympy/issues/7460)). Instead, the `is_subset()` method should be used.
+
+* Previously, if you compute the series expansion at a point other than 0, the result will be shifted to 0.  Now SymPy returns the usual series expansion, see PR [#2427](https://github.com/sympy/sympy/pull/2427).
 
 ## Minor changes
 
