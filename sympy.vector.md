@@ -157,6 +157,8 @@ _2) locate\_new(self, name, position)_
     >>> PQ.cross(SR) == Vector.Zero
     True
 
+Jason: This (`A = O.locatenew('A', locate_type='vect', locate_amount=[a1*Sys.x + a2*Sys.y + a3*Sys.z]`) is a really heavy api. What is the locate_type kwarg for? It'd be nice if this was more like the current api and simpler.
+
 2) **_Using the module without a CoordSysRect class_**
 
 (Not sure of how to name them, but in this demo, (x, y, z) are the coordinate variables and (i, j, k) are the basis vectors)
@@ -172,6 +174,8 @@ _2) locate\_new(self, name, position)_
     k
     >>> v ^ i
     (-x)*k + 3*z**2*j
+
+Jason: I'm not a big fan of overloading the bitwise or (^) python symbol for these operations. The current vectors do it and the algebraic geometry module uses it for wedge I think (but that's the same mathematical notation). Also, do you think it is a good idea to "reserve" i,j,k for unit vectors?
 
 3) **_Vector simplification_**
 
