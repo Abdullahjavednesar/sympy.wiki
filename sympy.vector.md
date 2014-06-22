@@ -116,7 +116,6 @@ _6) orient\_and\_locate\_new()_
 
 _7) dcm(CoordSysRect other)_
 
-_8) express\_coordinates(Point p)_
 
 ### Point
 
@@ -127,6 +126,10 @@ Denotes a stationary point in 3D space. Will be extended later by MovingPoint.
 _1) position\_wrt(CoordSysRect/Point other)_
 
 _2) locate\_new(self, name, position)_
+
+_3) express\_coordinates(CoordSysRect R)_
+
+Would return the coordinates of this Point as a tuple, wrt coordinate system R
 
 ## Mock SymPy sessions using the new vector module
 
