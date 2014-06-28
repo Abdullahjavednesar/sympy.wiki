@@ -141,3 +141,44 @@ So
 >>> f(g(x))  # calls first function, with expr=g(x) and matches={wn1: x}
 >>> f(3)     # calls second function, with expr=3 and matches={wn1: 3}
 ```
+
+## Some examples from Mathics
+
+Mathics is an open-source clone of Mathematica (Mathics is GPL, unfortunately). In any case, Mathics implements the rewrite capabilities and predicate dispatch of Mathematica.
+
+Mathics' code is open source and available on github for review: https://github.com/poeschko/mathics
+
+Unfortunately, being GPL, it's code cannot be copied into SymPy, it has to be rewritten from scratch.
+
+Predicate dispatch example:
+```
+In[1]:= f[x_] = 1
+Out[1]= 1
+
+In[2]:= f[x_Integer] = 2
+Out[2]= 2
+
+In[3]:= f[x_Integer] = 3 /; x> 5
+Out[3]= 3 /; x > 5
+
+In[4]:= Definition[f]
+Out[4]= f[x_Integer] /; x > 5 = 3
+        
+        f[x_Integer] = 2
+        
+        f[x_] = 1
+```
+
+Here, `f` has been defined three times. In the definition of `f`, the matching set is sorted to allow more specialized matches to have priority over less specialized ones.
+
+Note the attribute `orderless`, which is used to mark the expression heads as having orderless parameters. Some matching examples:
+```
+In[5]:= f[a, b] /. f[b, a] -> {{a}, {b}}
+Out[5]= f[a, b]
+
+In[6]:= SetAttributes[f, Orderless]
+
+In[7]:= f[a, b] /. f[b, a] -> {{a}, {b}}
+Out[7]= {{a}, {b}}
+```
+Input number `5` has not been muched, because `f[a, b] != f[b, a]`. In input number `7`, `f` has been marked as `Orderless`, so that `f[a, b] == f[b, a]`. The orderless attribute is a bit a problem for SymPy, as the operator's orderlessness may depend on the parameter types. Wolfram Mathematica uses, for example, two distinct operators to denote multiplication and matrix multiplication, and the matrix multiplication is clearly not orderless. SymPy uses the same operator for both (`*`), so the match is more complicated.
