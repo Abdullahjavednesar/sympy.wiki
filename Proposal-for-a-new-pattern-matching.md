@@ -150,6 +150,10 @@ Mathics' code is open source and available on github for review: https://github.
 
 Unfortunately, being GPL, it's code cannot be copied into SymPy, it has to be rewritten from scratch.
 
+### Predicate dispatch
+
+By `predicate dispatch` it is meant a `pattern dispatch` endowed of conditions.
+
 Predicate dispatch example:
 ```
 In[1]:= f[x_] = 1
@@ -170,6 +174,48 @@ Out[4]= f[x_Integer] /; x > 5 = 3
 ```
 
 Here, `f` has been defined three times. In the definition of `f`, the matching set is sorted to allow more specialized matches to have priority over less specialized ones.
+
+It is possible to see how this dispatching selects the correct function:
+```
+In[8]:= f[3/2]
+Out[8]= 1
+
+In[9]:= f[2]
+Out[9]= 2
+
+In[10]:= f[7]
+Out[10]= 3
+```
+
+#### Predicate dispatching ambiguities
+
+An example of ambiguous definition:
+```
+In[11]:= g[x_, y_Integer] = 1
+Out[11]= 1
+
+In[12]:= g[x_Integer, y_] = 2
+Out[12]= 2
+```
+
+how it is evaluated:
+```
+In[13]:= g[3/2, 1]
+Out[13]= 1
+
+In[14]:= g[1, 3/2]
+Out[14]= 2
+```
+
+This case is ambiguous, it is set to the last definition:
+```
+In[15]:= g[1, 1]
+Out[15]= 2
+```
+
+In general, it is better to raise an exception when trying to call a function with an ambiguous dispatch.
+
+### Orderless attribute
 
 Note the attribute `orderless`, which is used to mark the expression heads as having orderless parameters. Some matching examples:
 ```
