@@ -1,53 +1,37 @@
-## Goals for Week 5
-
-1. Write unit tests for CoordSysRect
-2. Start implementing CoordSysRect
-
-## **Overall high-level goals for the project**
-
-1) Implementation of a basic Vector framework 
-
-2) Implementation of the Del operator
-
-3) Conversion to and from coordinate systems other than Cartesian
-
-4) Having an API for doing vector math in different coordinate systems.
-
-5) Computation of vector integrals over lines/surfaces/volumes.
-
-6) Implementation of Coordinate System class, along with a Point class
-
-7) Implementation of time-dependent functionality - time symbol, ReferenceFrames, moving Point
-
-8) Implementation of LaTeX functionality
-
-
-## **Rough timeline of implementation of the high-level goals**
-
-_Week 3 - Week 4_
-
-1. Design overall class/function structure, with unit tests for the core framework
-2. Complete goals 1 and 2 (send a PR)
-
-_Week 5 - Week 6_
-
-1. Implement 6 - stationary CoordSysRect and Point classes. Should support initialization of new systems by origin translation as well as re-orientation.
-2. Test the above framework
+## **Rough timeline of second half of GSoC**
 
 _(Mid-Term Evaluation)_
 
 _Week 7_
 
-1. Complete objective 3, write documentation
+1. Get the First PR (including CoordSysRect and Point) merged.
+2. Implement caching for the module, using SymPy's existing systems, or with new code, in a new PR.
+3. Start writing documentation.
 
-_Week 8-10_
+_Week 8_
 
-1. Implement goal 7.
+1. Send a documentation PR
+2. Implement functionality to convert cartesian vectors to other coordinate systems.
 
-_Week 11-13_
+_Week 9_
 
-1. Implement vector integrals.
+1. Get docs + caching PRs merged.
+2. Send PR with coordinate system conversion functionality.
+3. Start implementing dyadics.
 
+_Week 10_
+
+1. Send PR for Dyadics.
+2. Start writing docs for coordinate systems functionality and dyadics.
+
+_Week 11_
+
+1. Get Dyadics code merged, documentation included.
+2. Start implementing time functionality.
+
+_Week 12 and 13_
+
+Finish off time functionality with documentation
 ## **Basic Class Structure (User-visible properties and methods)(WIP)**
 
 ### Vector(Expr)
