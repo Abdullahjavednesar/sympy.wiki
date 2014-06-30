@@ -13,6 +13,9 @@ PyPy.
 
 * Support for series expansions at a point other then 0 or oo.  See PR [#2427](https://github.com/sympy/sympy/pull/2427).
 
+* Rules for the intersection of integer ImageSets were added. See PR[#7587]. We can
+now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊ ℤ}` and `{2⋅m | m ∊ ℤ} ∩ {2⋅n + 1 | n ∊ ℤ} = ∅ `
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
