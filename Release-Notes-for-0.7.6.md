@@ -43,3 +43,4 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
   * The `plot_implicit` function now also allows explicitly specifying the symbols to plot on the X and Y axes. If not specified, the symbols will be assigned in the order they are sorted.
   * The `plot_implicit` function also allows axes labels for the plot to be specified.
 * rules for simplification of ImageSet were added PR[#7625](https://github.com/sympy/sympy/pull/7625). As a result `{x | x ∊ ℤ}` now simplifies to `ℤ` and `{sin(n) | n ∊ {tan(m) | m ∊ ℤ}}` automatically simplifies to `{sin(tan(m)) | m ∊ ℤ}`
+* coth(0) now returns Complex Infinity. See [#7634](https://github.com/sympy/sympy/pull/7634)
