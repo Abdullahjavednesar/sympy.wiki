@@ -1,4 +1,4 @@
-This is based off of [this comment](https://github.com/sympy/sympy/pull/2095#issuecomment-17747753) in **PR 2095**.
+This is based off of [this comment](https://github.com/sympy/sympy/pull/2095#issuecomment-17747753) in **PR 2095**. See also [this mailing list discussion](https://groups.google.com/d/msg/sympy/pyzfmCq_thI/UwFLv_RDX2IJ).
 
 What should the invariant for SymPy functions regarding `args` be?  The basic invariant is `expr == expr.func(*expr.args)`.  However, there are some questions about leaf nodes.
 
