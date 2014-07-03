@@ -187,6 +187,24 @@ In[10]:= f[7]
 Out[10]= 3
 ```
 
+#### Mathematica documentation
+
+Mathematica stores information about predicate dispatching in a list, which can be retrieved by the `DownValues` command:
+
+http://reference.wolfram.com/mathematica/ref/DownValues.html
+
+Technically, one could use a more advanced data structure to store pattern expressions in order to have a more efficient predicate dispatching mechanism, like Tries or DAGs, but a simple list would be a good start.
+
+Other information about the definition mechanism in Mathematica:
+
+http://reference.wolfram.com/mathematica/tutorial/ManipulatingValueLists.html
+
+How the ordering of definitions works in Mathematica:
+
+http://reference.wolfram.com/mathematica/tutorial/TheOrderingOfDefinitions.html
+
+The point is, the set of all possible predicate dispatches is a partially ordered set, i.e. for some pairs there is a clearly defined order of priority, for other pairs there is none. In case of ambiguities there can be various solutions, such as either using the first or last defined pattern, or raising an error when calling an ambiguous pattern.
+
 #### Predicate dispatching ambiguities
 
 An example of ambiguous definition:
@@ -250,3 +268,18 @@ In Mathics there is support to generate subsets and subranges lazily, as found i
 https://github.com/poeschko/Mathics/blob/master/mathics/core/util.py
 
 Unfortunately this is GPL-licensed. In calculating subsets, it emerges the problem of commutative/noncommutative arguments, the subset generator should take care of which elements cannot commute and respect their order.
+
+### Typed patterns
+
+In SymPy patterns nodes a classes. This is more complicated with respect to Mathematica, as there are issues with class inheritance. A subclass shall match its parent, but in case its parent's constructor accepts different parameters, strange things may happen. Consider the example:
+
+```
+class A(Basic):
+    def __new__(cls, a):
+        return Basic.__new__(cls, a)
+
+class B(A):
+    def __new__(cls):
+        return Basic.__new__(cls)
+```
+What would happen if `B()` has to match `A(2)`, or vice versa?
