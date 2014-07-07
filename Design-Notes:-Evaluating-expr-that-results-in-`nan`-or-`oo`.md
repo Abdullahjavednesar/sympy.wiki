@@ -1,3 +1,5 @@
+*These are notes on possible solutions to a problem I'm having in evaluating expressions in `sympy.physics.mechanics`. They are here for review by the community, and possible suggestions.*
+
 # The Problem:
 
 When evaluating symbolic expressions at points, sometimes the result is `nan` or `oo` unless the expression is fully simplified:
@@ -68,4 +70,8 @@ In `mechanics` the sub_dict is almost always composed of `{dynamicsymbol: value}
 Similar to above (check if `nan`, then apply select rule to sub-expression). Instead of applying `limit`, perturb from the sub_dict value by epsilon (some small value), then check if `expr.subs(sub_dict_plus_epsilon) == expr.subs(sub_dict_minus_epsilon)` within some specified tolerance. 
 
 This is probably a bad way to do it, because (if I understand correctly) mathematically we'd need to check all possible paths to the setpoint. For example, suppose we have some expression `f(x, y, z)`, with a setpoint `setpoint=[a, b, c]` that we'd like to evaluate it at. If we have `epsilon=1e-10`, then we'd need to check all possible combinations of `[a +/- epsilon, b +/- epsilon, c +/- epsilon]`. Also, this is more numerical, and may not be proper for sympy.
+
+The benefit is that for we wouldn't have to traverse the expression for each key in the sub_dict, as this could be evaluated for all keys at the same time.
+
+Note that I'm not sure if this is numerically/mathematically correct. In my mind it makes sense, but my preliminary research hasn't turned up any algorithms for calculating limits numerically.
 
