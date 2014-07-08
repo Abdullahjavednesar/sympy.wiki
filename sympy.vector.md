@@ -1,3 +1,18 @@
+##Rough sketch of Rotator classes
+
+    N = CoordSysCartesian('N')
+    R = BodyRotator(q1, q2, q3, '123')
+    A = N.orient_new('A', R)
+    R.change_angle(angle2=q4)
+    B = N.orient_new('B', R) #Same as orient_new('Body', [q1, q4, q3], '123')
+    R2 = AxisRotator(q1, N.i)
+    C = N.orient_new(R2)
+    R2.rotate_further(-q2)
+    R2.change_axis(N.j)
+    D = N.orient_new(R2) #Would rotate the new frame by q1-q2 around N.j
+    R3 = CustomRotator(...some ImmutableMatrix...)
+    E = N.orient_new(R3) #Would directly orient wrt the matrix entered
+
 ## **Rough timeline of second half of GSoC**
 
 _(Mid-Term Evaluation)_
