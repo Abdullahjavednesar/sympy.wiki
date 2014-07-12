@@ -24,6 +24,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Addition of generalized linearization methods to `physics.mechanics`.
 
+* Use an LRU cache by default instead of an unbounded one. See PR [#7464] (https://github.com/sympy/sympy/pull/7464).  Control cache size by the environment variable `SYMPY_CACHE_SIZE` (default is 500).  `SYMPY_CACHE_SIZE=None` restores the unbounded cache.
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
