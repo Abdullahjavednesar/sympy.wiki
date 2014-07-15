@@ -36,6 +36,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * In `physics.mechanics`, `KanesMethod.linearize` has a new interface. Old code should be changed to use this instead. See docstring for information.
 
+* `physics.gaussopt` has been moved to `physics.optics.gaussopt`. You can still import it from the previous location but it may result in a deprecation warning.
+
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
