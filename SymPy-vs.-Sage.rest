@@ -106,9 +106,9 @@ Functionality
 +----------+----------+------------+-----------------------------------+---------------------------------------------------------------------------+
 |          | Formula  | Arbitrary  |             Calculus              |                                            Solvers                        |
 |  System  |          |            +-------------+---------------------+-----------+--------------+-----------------------+------------------------+
-|          | editor   | precision  | Integration |Integral transforms* | Equations | Inequalities | Diophantine equations | Differential equations |
+|          | editor   | precision  | Integration |Integral transforms  | Equations | Inequalities | Diophantine equations | Differential equations |
 +----------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
-|  SymPy   |    No    |    Yes     |    Yes      |        No           |   Yes     |     Yes      |          No           |           Yes          |
+|  SymPy   |    No    |    Yes     |    Yes      |        Yes          |   Yes     |     Yes      |          Yes          |           Yes          |
 +----------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
 |  Sage    |    Yes   |    Yes     |    Yes      |        Yes          |   Yes     |     Yes      |          No           |           Yes          |
 +----------+----------+------------+-------------+---------------------+-----------+--------------+-----------------------+------------------------+
@@ -116,14 +116,16 @@ Functionality
 +----------+-----------------------+---------+---------+--------------+----------+---------+
 |          |        Solvers        | Graph   | Number  | Quantifier   | Boolean  |         |
 |  System  +-----------------------+         |         |              |          | Tensors |
-|          | Recurrence relations  | theory  | theory  | elimination  | algebra  |         |
+|          | Recurrence relations  | theory* | theory  | elimination  | algebra  |         |
 +----------+-----------------------+---------+---------+--------------+----------+---------+
 |  SymPy   |          Yes          |   No    |   Yes   |     No       |   Yes    |   Yes   |
 +----------+-----------------------+---------+---------+--------------+----------+---------+
 |  Sage    |          Yes          |   Yes   |   Yes   |     Yes      |   Yes    |   Yes   |
 +----------+-----------------------+---------+---------+--------------+----------+---------+
 
-\* Will be available in SymPy 0.7.2
+\* It is recommended that people use NetworkX_ for Graph Theory.
+
+.. _NetworkX: https://networkx.github.io
 
 '''''''''''''''''''''''''
 Some syntax differences
