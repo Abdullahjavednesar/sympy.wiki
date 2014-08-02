@@ -46,7 +46,7 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 * IndexedBase and Indexed are changed to be commutative by default
 * `sympy.core.sets` moved to `sympy.sets`
 * Changes in `sympy.sets`:
-   
+  * Infinite `Range` is now allowed. See PR [#7741](https://github.com/sympy/sympy/pull/7741)
   * `is_subset()`: The `is_subset()` method deprecates the `subset()` method.  `self.is_subset(other)` checks if `self` is a subset of `other`. This is different from `self.subset(other)`, which checked if `other` is a subset of `self`.
   * `is_superset()`: A new method `is_superset()` method is now available. `self.is_superset(other)` checks if `self` is a superset of `other`.
   * `is_proper_subset` and `is_proper_superset`: Two new methods allow checking if one set is the proper subset and proper superset of another respectively. For eg. `self.is_proper_subset(other)` and `self.is_proper_superset(other)` checks if `self` is the proper subset of `other` and if `self` is the proper superset of `other` respectively.
