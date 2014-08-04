@@ -26,6 +26,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Use an LRU cache by default instead of an unbounded one. See PR [#7464] (https://github.com/sympy/sympy/pull/7464).  Control cache size by the environment variable `SYMPY_CACHE_SIZE` (default is 500).  `SYMPY_CACHE_SIZE=None` restores the unbounded cache.
 
+* Added `fastcache` as an optional dependency.  Requires v0.4 or newer.  Control via `SYMPY_CACHE_SIZE`.  May result in significant speedup. See PR [#7737] (https://github.com/sympy/sympy/pull/7737).
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
