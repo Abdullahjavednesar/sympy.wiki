@@ -28,6 +28,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Added `fastcache` as an optional dependency.  Requires v0.4 or newer.  Control via `SYMPY_CACHE_SIZE`.  May result in significant speedup. See PR [#7737] (https://github.com/sympy/sympy/pull/7737).
 
+* New experimental module `physics.unitsystems` for computation with dimensions, units and quantities gathered into systems. This opens the way to dimensional analysis and better quantity calculus. The old module `physics.units` will stay available until the new one reaches a mature state. See PR [#2628](https://github.com/sympy/sympy/pull/2628).
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
@@ -39,8 +41,6 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 * In `physics.mechanics`, `KanesMethod.linearize` has a new interface. Old code should be changed to use this instead. See docstring for information.
 
 * `physics.gaussopt` has been moved to `physics.optics.gaussopt`. You can still import it from the previous location but it may result in a deprecation warning.
-
-* New experimental module `physics.unitsystems` for computation with dimensions, units and quantities gathered into systems. This opens the way to dimensional analysis and better quantity calculus. The old module `physics.units` will stay available until the new one reaches a mature state. See PR [#2628](https://github.com/sympy/sympy/pull/2628).
 
 ## Minor changes
 
