@@ -42,6 +42,9 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * `physics.gaussopt` has been moved to `physics.optics.gaussopt`. You can still import it from the previous location but it may result in a deprecation warning.
 
+* This is the last release with the bundled [mpmath library](http://mpmath.org/). In the next release you will have to install this library from the official site.
+
+
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
