@@ -49,6 +49,7 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
 * Lambdify now has a kwarg `use_array`, which will use numpy.array instead of numpy.matrix for matrices
+* Lambdify can now use `numexpr` by specifying `modules='numexpr'`
 * Use `with evaluate(False)` context manager to control automatic evaluation.  E.g. `with evaluate(False): x + x` is actually `x + x`, not `2*x`
 * IndexedBase and Indexed are changed to be commutative by default
 * `sympy.core.sets` moved to `sympy.sets`
