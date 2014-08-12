@@ -66,7 +66,7 @@ Operations with units can be tricky so several check could be added (or helpers 
 
 * Parse Quantity argument like "10 m".
 * Define time systems (like hour/minutes/seconds), calendars.
-* Add angles be added to MKS(A).
+* Add angles be added to MKS(A) [LevyLeblond98].
 * Improve access to units and dimensions in systems:
     * find by name or symbol ;
     * allow string argument ;
@@ -101,5 +101,6 @@ For some historical discussions you can take a look at:
 * [deBoer79] [J. de Boer, _Group properties of quantities and units_](http://ajp.aapt.org/resource/1/ajpias/v47/i9/p818_s1) Am. J. of Phys. 47, 9 (1979): 818.
 * [deBoer95] [J. de Boer, _On the History of Quantity Calculus and the International System_](http://iopscience.iop.org/0026-1394/31/6/001), Metrologia, vol. 31, nᵒ 6, p. 405‑429, janv. 1995.
 * [LevyLeblond77] [J.-M. Lévy-Leblond, _On the Conceptual Nature of the Physical Constants_](<http://link.springer.com/article/10.1007%2FBF02748049>), La Rivista Del Nuovo Cimento 7, no. 2 (1977): 187-214.
+* [LevyLeblond98] [J.-M. Lévy-Leblond, _Dimensional angles and universal constants_](), American Journal of Physics, vol. 66, nᵒ 9, p. 814‑815, sept. 1998.
 * [Petty01] [G. W. Petty, _Automated computation and consistency checking of physical dimensions and units in scientific programs_](http://onlinelibrary.wiley.com/doi/10.1002/spe.401/abstract), Software: Practice and Experience, vol. 31, nᵒ 11, p. 1067–1076, 2001.
 * [NIST] [_NIST reference on constants, units and uncertainties_](<http://physics.nist.gov/cuu/Units/introduction.html>).
