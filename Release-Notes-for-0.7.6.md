@@ -44,11 +44,12 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * This is the last release with the bundled [mpmath library](http://mpmath.org/). In the next release you will have to install this library from the official site.
 
+* Previously `lambdify` would convert `Matrix` to `numpy.matrix` by default. This behavior is being deprecated, and will be completely phased out with the release of 0.7.7. To use the new behavior now set the `default_array` kwarg to True. If lambdify will be used frequently it is recommended to wrap it with a `partial` as so: `lambdify = functools.partial(lambdify, default_array=True)`. For more information see [#7853](https://github.com/sympy/sympy/issues/7853) and the `lambdify` doc string.
+
 
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
-* Lambdify now has a kwarg `use_array`, which will use numpy.array instead of numpy.matrix for matrices
 * Lambdify can now use `numexpr` by specifying `modules='numexpr'`
 * Use `with evaluate(False)` context manager to control automatic evaluation.  E.g. `with evaluate(False): x + x` is actually `x + x`, not `2*x`
 * IndexedBase and Indexed are changed to be commutative by default
