@@ -50,6 +50,7 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * `Set.complement` doesn't exists as an attribute anymore. Now we have a method `Set.complement(<universal_set>)` which complements the given universal set.
 
+* Removed is_finite assumption (see [#7891](https://github.com/sympy/sympy/pull/7891)).  Use instead a combination of "is_bounded and is_nonzero" assumptions.
 
 ## Minor changes
 
