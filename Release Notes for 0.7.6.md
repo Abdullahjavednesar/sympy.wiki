@@ -58,6 +58,10 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Removed is_infinitesimal assumption (see [#7995](https://github.com/sympy/sympy/pull/7995)).
 
+* Removed is_real property for Sets, use set.is_subset(Reals) instead (see [#7996](https://github.com/sympy/sympy/pull/7996)).
+
+* For generic symbol `x` (SymPy's symbols are not bounded by default), inequalities with `oo` now not evaluated (as we did before, i.e. `x < oo` was True).  See [#7861](https://github.com/sympy/sympy/pull/7861).
+
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
