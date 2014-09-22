@@ -56,6 +56,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Removed is_finite assumption (see [#7891](https://github.com/sympy/sympy/pull/7891)).  Use instead a combination of "is_bounded and is_nonzero" assumptions.
 
+* is_bounded and is_unbounded assumptions were renamed to is_finite and is_infinite (see [#7947](https://github.com/sympy/sympy/pull/7947)).
+
 * Removed is_infinitesimal assumption (see [#7995](https://github.com/sympy/sympy/pull/7995)).
 
 * Removed is_real property for Sets, use set.is_subset(Reals) instead (see [#7996](https://github.com/sympy/sympy/pull/7996)).
