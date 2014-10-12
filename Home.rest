@@ -144,6 +144,7 @@ GHOP 2007
 Development
 ==========
 
+* [[Introduction to Contributing]] -- how to get started as a contributor
 * [[Getting The Bleeding Edge]] -- how to get the latest development version of sympy
 * [[Development workflow]] -- how to send a patch
 * [[Deprecating policy]] -- deprecating an existing method/function/class
