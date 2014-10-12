@@ -67,6 +67,25 @@ also be found in the following:
   [[Maxima|SymPy vs. Maxima]], [[Sage|SymPy vs. Sage]],
   [[Yacas|SymPy vs. Yacas]]
 
+Development
+===========
+
+* [[Introduction to Contributing]] -- how to get started as a contributor
+* [[Getting The Bleeding Edge]] -- how to get the latest development version of sympy
+* [[Development workflow]] -- how to send a patch
+* [[Deprecating policy]] -- deprecating an existing method/function/class
+* [[Writing documentation]] -- how to write docstrings, tutorials etc.
+* [[Running tests]] -- how to test the code and examples in documentation
+* [[git hg rosetta stone]] -- direct translation of hg commands to git
+* [[Pushing patches]] -- Guide for people who get push access to the official git repo
+* [[SymPy in the news]] -- SymPy in the News and Blogs
+* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
+* [[Related software]] -- projects related to SymPy
+* [[Sage Symbench]] -- Symbolic benchmarks
+* [[buildbot]] -- SymPy buildbot
+* [[Windows development using git]] -- SymPy on Windows
+* [[Debugging]] -- useful when debugging more complex parts of SymPy
+
 Projects / Ideas
 ================
 
@@ -139,27 +158,6 @@ GCI 2011
 GHOP 2007
 ---------
 * [[GHOP 2007]] -- Landing page for students who participated in Google Highly Open Participation contest 2007 with SymPy
-
-
-Development
-==========
-
-* [[Introduction to Contributing]] -- how to get started as a contributor
-* [[Getting The Bleeding Edge]] -- how to get the latest development version of sympy
-* [[Development workflow]] -- how to send a patch
-* [[Deprecating policy]] -- deprecating an existing method/function/class
-* [[Writing documentation]] -- how to write docstrings, tutorials etc.
-* [[Running tests]] -- how to test the code and examples in documentation
-* [[git hg rosetta stone]] -- direct translation of hg commands to git
-* [[Pushing patches]] -- Guide for people who get push access to the official git repo
-* [[SymPy in the news]] -- SymPy in the News and Blogs
-* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
-* [[Related software]] -- projects related to SymPy
-* [[Sage Symbench]] -- Symbolic benchmarks
-* [[buildbot]] -- SymPy buildbot
-* [[Windows development using git]] -- SymPy on Windows
-* [[Debugging]] -- useful when debugging more complex parts of SymPy
-
 
 Moving from google wiki
 =======================
