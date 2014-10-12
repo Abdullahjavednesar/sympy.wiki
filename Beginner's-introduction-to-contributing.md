@@ -21,7 +21,7 @@ Setup your development environment
 
 We use the [Git](http://git-scm.com) version control system to track the software [changes over time](https://github.com/sympy/sympy/commits/master) and to effectively manage [contributions from many different authors](https://github.com/sympy/sympy/network). We also utilize Github, a web interface to Git, extensively and use it for communication, issue tracking, merging patches (i.e. Pull Requests), etc.
 
-You will need to read through the [Development Workflow] page and follow the instructions to setup your development environment before making a contribution. It is easiest for us if you make use of Github's "Pull Request" system for sending in patches and code contributions.
+You will need to read through the [[Development Workflow]] page and follow the instructions to setup your development environment before making a contribution. It is easiest for us if you make use of Github's "Pull Request" system for sending in patches and code contributions.
 
 Join our mailing list
 =====================
