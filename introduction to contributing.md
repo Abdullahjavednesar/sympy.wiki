@@ -68,7 +68,7 @@ Both of these end up displayed on the documentation website:
 SymPy Websites
 --------------
 
-We have three websites: sympy.org, live.sympy.org, sympygamma.com. The first is our primary web presence and is a "static" website. The last two are interactive web applications where you can use SymPy without installing it and they run on servers provided by the Google App Engine.
+We have three websites: [sympy.org](http://sympy.org/en/index.html), [live.sympy.org](http://live.sympy.org/), [sympygamma.com](http://www.sympygamma.com/). The first is our primary web presence and is a "static" website. The last two are interactive web applications where you can use SymPy without installing it and they run on servers provided by the Google App Engine.
 
 1. Edit the files for the main SymPy website: https://github.com/sympy/sympy.github.com and check out the issue tracker for the website: https://github.com/sympy/sympy.github.com/issues.
 2. Both SymPy Live and SymPy Gamma have their own repositories: https://github.com/sympy/sympy-live https://github.com/sympy/sympy_gamma and issue trackers. If you'd like to contribute to those websites, start there.
