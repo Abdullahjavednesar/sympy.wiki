@@ -1,4 +1,4 @@
-SymPy is created and maintained by a large group of contributors and we'd love for you to be one too! Getting started in a well-oiled large and complex machine like SymPy can be daunting for new contributors. This page is exists to give tips for new contributors to get started.
+SymPy is created and maintained by a large group of contributors and we'd love you to be one too! Getting started in a well-oiled large and complex machine like SymPy can be daunting for new contributors. This page exists to give tips for new contributors to get started.
 
 Get familiar using the software
 ================================
