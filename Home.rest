@@ -52,7 +52,7 @@ you can see both the [[development|http://docs.sympy.org/dev/index.html]] and
 the [[latest stable|http://docs.sympy.org/]] versions docs).  The full change
 log can be viewed [[here|Change Log]].
 
-The issue tracker is located at [[http://code.google.com/p/sympy/issues/list]].
+The issue tracker is located at [[http://github.com/sympy/sympy/issues]].
 
 The best place to begin is the [[Tutorial]]. A lot of useful information can
 also be found in the following:
