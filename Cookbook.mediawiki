@@ -8,6 +8,7 @@ Some more elaborate SymPy examples and recipes.
 * [[SciPy2008 examples|future presentation examples]]
 * [[Playing with SymPy design in C]]
 * [[Ray transfer matrix calculations]] - solve problems from geometrical optics easily
+* [[Preview equation system in LaTeX]]
 * (add yours)
 
 ===Recipes that need review===
