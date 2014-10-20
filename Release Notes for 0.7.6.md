@@ -50,7 +50,7 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * This is the last release with the bundled [mpmath library](http://mpmath.org/). In the next release you will have to install this library from the official site.
 
-* Previously `lambdify` would convert `Matrix` to `numpy.matrix` by default. This behavior is being deprecated, and will be completely phased out with the release of 0.7.7. To use the new behavior now set the `default_array` kwarg to True. If lambdify will be used frequently it is recommended to wrap it with a `partial` as so: `lambdify = functools.partial(lambdify, default_array=True)`. For more information see [#7853](https://github.com/sympy/sympy/issues/7853) and the `lambdify` doc string.
+* Previously `lambdify` would convert `Matrix` to `numpy.matrix` by default. This behavior is being deprecated, and will be completely phased out with the release of 0.7.7. To use the new behavior now set the modules kwarg to `[{'ImmutableMatrix': numpy.array}, 'numpy']`. If lambdify will be used frequently it is recommended to wrap it with a `partial` as so: `lambdify = functools.partial(lambdify, modules=[{'ImmutableMatrix': numpy.array}, 'numpy'])`. For more information see [#7853](https://github.com/sympy/sympy/issues/7853) and the `lambdify` doc string.
 
 * `Set.complement` doesn't exists as an attribute anymore. Now we have a method `Set.complement(<universal_set>)` which complements the given universal set.
 
