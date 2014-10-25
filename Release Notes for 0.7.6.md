@@ -89,3 +89,4 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 * dioptre is added to `physics.units` [#7782](https://github.com/sympy/sympy/pull/7782)
 * `replace` now respects commutativity [#7752](https://github.com/sympy/sympy/pull/7752)
 * The CCodePrinter gracefully handles Symbols which have string representations that match C reserved words. [#8199](https://github.com/sympy/sympy/pull/8199)
+* `limit` function now returns an unevaluated Limit instance if it can't compute given limit, see [#8213](https://github.com/sympy/sympy/pull/8213)
