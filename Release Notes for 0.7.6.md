@@ -38,6 +38,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * `CodeGen` now generates code for Octave and Matlab from SymPy expressions.  This is supported by a new CodePrinter with interface `octave_code`.  For example `octave_code(Matrix([[x**2, sin(pi*x*y), ceiling(x)]]))` gives the string `[x.^2 sin(pi*x.*y) ceil(x)]`.
 
+* New general 3D vector package at `sympy.vector`. This package provides a 3D vector object with the Del, gradient, divergence, curl, and operators. It supports arbitrary rotations of Cartesian coordinate systems and arbitrary locations of points.
+
 ## Backwards compatibility breaks and deprecations
 
 * All usage of inequalities (`>`, `>=`, `<`, `<=`) on SymPy objects will now return SymPy's `S.true` or `S.false` singletons instead of Python's `True` or `False` singletons.  Code that checks for, e.g., `(a < b) is True` should be changed to `(a < b) == True` or `(a < b) == S.true`.  Use of `is` is not recommended here.
