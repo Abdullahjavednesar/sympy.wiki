@@ -607,12 +607,14 @@ Markdown is supported in the description, so you can embed images or use preform
 You can switch to the `Commits` tab to ensure that the correct set of changes is being sent.
 And review the diff of all changes by switching to the `Files Changed`.
 
+Enter a brief title and in the description refer to the issue addressed. If there isn't an issue, one should be created so even if the pull request gets closed there is a reference to it in the issues. (If possible, please refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed.) 
+
 Once you’ve entered the title and description, made any necessary customizations to the commit
 range, and reviewed the commits and file changes to be sent, press the `Send pull request` button.
 
 The pull request is sent immediately. You’re taken to the main pull request discussion and review
 page. Additionally, all repository collaborators and followers will see an event in their dashboard.
-
+h
 That's all.
 
 See also `Updating your pull request`_
