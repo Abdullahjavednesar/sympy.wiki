@@ -7,7 +7,7 @@ PyPy.
 
 * New module ``calculus.finite_diff`` for generating finite difference formulae approximating derivatives of arbitrary order on arbitrarily spaced grids.
 
-* New module ```physics.optics``` for symbolic computations related to optics. 
+* New module ```physics.optics``` for symbolic computations related to optics.
 
 * ```geometry``` module now supports 3D geometry.
 
@@ -94,3 +94,107 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 * `replace` now respects commutativity [#7752](https://github.com/sympy/sympy/pull/7752)
 * The CCodePrinter gracefully handles Symbols which have string representations that match C reserved words. [#8199](https://github.com/sympy/sympy/pull/8199)
 * `limit` function now returns an unevaluated Limit instance if it can't compute given limit, see [#8213](https://github.com/sympy/sympy/pull/8213)
+
+
+## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 92 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 62 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+- Rajat Aggarwal*
+- Alkiviadis G. Akritas
+- Akshay
+- Fawaz Alazemi*
+- Faisal Anees*
+- Kunal Arora*
+- Maciej Baranski*
+- Sambuddha Basu*
+- Ralph Bean*
+- Soumya Dipta Biswas*
+- Leonid Blouvshtein*
+- Francesco Bonazzi
+- Raoul Bourquin
+- Peter Brady*
+- carstimon*
+- Ondřej Čertík
+- Sarwar Chahal*
+- Abhinav Chanda*
+- John Connor*
+- Jim Crist*
+- Björn Dahlgren
+- Avichal Dayal
+- Hamish Dickson*
+- Comer Duncan
+- Harold Erbin
+- Lennart Fricke*
+- Michael Gallaspy*
+- Henry Gebhardt*
+- Brian E. Granger
+- Benjamin Gudehus*
+- Harsh Gupta
+- Pierre Haessig*
+- Venkatesh Halli*
+- Randy Heydon
+- Sushant Hiray*
+- Thomas Hisch
+- immerrr*
+- Roman Inflianskas*
+- Mihai A. Ionescu*
+- Saurabh Jha
+- Sachin Joglekar
+- Robert Johansson*
+- Stas Kelvich*
+- Sergey B Kirpichev
+- Stefan Krastanov
+- Kundan Kumar*
+- David Li
+- Ben Lucato*
+- ck Lux*
+- Colin B. Macdonald*
+- Ambar Mehrotra*
+- Aaron Meurer
+- Peleg Michaeli*
+- Sudhanshu Mishra*
+- Jason Moore
+- Marcus Näslund*
+- Zamrath Nizam*
+- Clemens Novak*
+- Duane Nykamp*
+- Dhruvesh Vijay Parikh*
+- Mario Pernici
+- Patrick Poitras
+- Raj*
+- Thilina Rathnayake
+- Timothy Reluga
+- richierichrawr*
+- Julien Rioux
+- Matthew Rocklin
+- Juan Luis Cano Rodríguez*
+- Rajath S
+- Amit Saha
+- Dammina Sahabandu*
+- David P. Sanders*
+- Vlad Seghete*
+- Mridul Seth*
+- sevaader*
+- Zeel Shah*
+- Aditya Shah*
+- Anurag Sharma*
+- shashank-agg*
+- Sahil Shekhawat*
+- Mark Shoulson*
+- Shukla*
+- John V. Siratt*
+- Chris Smith
+- Craig A. Stoudt*
+- Kalevi Suominen*
+- Kaushik Varanasi*
+- Sean Vig
+- Nathan Woods*
+- Chai Wah Wu*
+- zsc347*
