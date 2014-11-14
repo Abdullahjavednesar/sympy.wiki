@@ -36,6 +36,10 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * New `Contains` class to represent the relation "is an element of" (see PR [#7989](https://github.com/sympy/sympy/pull/7989)).
 
+* The code generation tools (code printers, `codegen`, `autowrap`, and `ufuncify`) have been updated to support a wider variety of constructs, and do so in a more robust way. Major changes include added support for matrices as inputs/outputs, and more robust handling of conditional (`Piecewise`) statements.
+
+* `ufuncify` now uses a backend that generates actual `numpy.ufuncs` by default through the use of the `numpy` C api. This allows broadcasting on *all* arguments. The previous `cython` and `f2py` backends are still accessible through the use of the `backend` kwarg.
+
 * `CodeGen` now generates code for Octave and Matlab from SymPy expressions.  This is supported by a new CodePrinter with interface `octave_code`.  For example `octave_code(Matrix([[x**2, sin(pi*x*y), ceiling(x)]]))` gives the string `[x.^2 sin(pi*x.*y) ceil(x)]`.
 
 * New general 3D vector package at `sympy.vector`. This package provides a 3D vector object with the Del, gradient, divergence, curl, and operators. It supports arbitrary rotations of Cartesian coordinate systems and arbitrary locations of points.
