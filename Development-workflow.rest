@@ -491,14 +491,13 @@ Writing commit messages
 
 There are only two formatting rules for commit messages
 
-- All lines should be 78 characters of less.  This is so they can be easily
-  read in terminals, which don't automatically line wrap things.
+- There should be a single line summary of 71 characters or less which allows
+  the one-line form of the log to display the summary without wrapping. A
+  common convention is to not end the summary with a ``.``.
 
-- There should be a single line with a summary, then an empty line, followed
-  by (optional) additional details.  A common convention is to not end the
-  first line with a ``.``, but all additional lines should (this convention
-  probably exists to save an extra character to make it easier to fit the
-  first line summary in 78 characters).
+- Additional details can be given after the summary. Make sure to leave a
+  blank line after the summary and to keep all lines to 78 characters or less
+  so they can be easily be read in terminals which don't automatically wrap lines.
 
 Here is an example commit message (from the commit
 `[bf0e81e12a2f75711c30f0788daf4e58f72b2a41
@@ -553,7 +552,7 @@ Some things to note about this commit message:
   paragraphs should be written in plain English. Commit messages are intended
   for human readers, both for people who will be reviewing your code right
   now, and for people who might come across your commit in the future while
-  researching some change in the code. Sometimes, bulleted lists are a good
+  researching some change in the code. Sometimes, bullet lists are a good
   format to convey the changes of a commit.
 
 - Last, there is an example.  It is nice to give a concrete example in commits
