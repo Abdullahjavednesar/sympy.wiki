@@ -163,6 +163,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg resolve -a -m
 | git add -u
 |-
+| hg root
+| git rev-parse --show-toplevel
+|-
 | hg glog
 | git log --graph --all --decorate # or: git log --graph --all;
 |-
