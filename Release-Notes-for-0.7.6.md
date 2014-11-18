@@ -70,7 +70,7 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * Removed is_real property for Sets, use set.is_subset(Reals) instead (see [#7996](https://github.com/sympy/sympy/pull/7996)).
 
-* For generic symbol `x` (SymPy's symbols are not bounded by default), inequalities with `oo` now not evaluated (as we did before, i.e. `x < oo` was True).  See [#7861](https://github.com/sympy/sympy/pull/7861).
+* For generic symbol `x` (SymPy's symbols are not bounded by default), inequalities with `oo` are no longer evaluated as they were before, e.g. `x < oo` no longer evaluates to True).  See [#7861](https://github.com/sympy/sympy/pull/7861).
 
 * `CodeGen` has been refactored to make it easier to add other languages.  The main high-level tool is still `utilities.codegen.codegen`.  But if you previously used the `Routine` class directly, note its `__init__` behaviour has changed; the new `utilities.codegen.make_routine` is recommended instead and by default retains the previous C/Fortran behaviour.  If needed, you can still instantiate `Routine` directly; it only does minimal sanity checking on its inputs.  See [#8082](https://github.com/sympy/sympy/pull/8082).
 
