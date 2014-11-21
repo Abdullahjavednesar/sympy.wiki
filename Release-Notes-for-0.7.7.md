@@ -12,7 +12,7 @@ PyPy.
 
 ## Minor changes
 
-* roots_cubic will no longer raise an error when the sign of certain expressions is unknonw. It will return a generally valid solution instead.
+* roots_cubic will no longer raise an error when the sign of certain expressions is unknown. It will return a generally valid solution instead.
 
 * Relational.canonical will put a Relational into canonical form which is
 useful for testing whether two Relationals are trivially the same.
