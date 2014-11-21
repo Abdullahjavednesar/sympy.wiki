@@ -8,7 +8,8 @@ PyPy.
 *
 ## Backwards compatibility breaks and deprecations
 
-*
+* The dup_inner_subresultants and dmp_inner_subresultants now only return 2 arguments instead of 3. Only those building their own routines from these very low-level functions need to be [[aware of this|https://github.com/sympy/sympy/pull/7526]].
+
 ## Minor changes
 
 * roots_cubic will no longer raise an error when the sign of certain expressions is unknonw. It will return a generally valid solution instead.
