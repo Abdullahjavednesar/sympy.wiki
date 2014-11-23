@@ -74,6 +74,8 @@ now do things like `{2⋅m | m ∊ ℤ} ∩ {3⋅n | n ∊ ℤ} = {6⋅t | t ∊
 
 * `CodeGen` has been refactored to make it easier to add other languages.  The main high-level tool is still `utilities.codegen.codegen`.  But if you previously used the `Routine` class directly, note its `__init__` behaviour has changed; the new `utilities.codegen.make_routine` is recommended instead and by default retains the previous C/Fortran behaviour.  If needed, you can still instantiate `Routine` directly; it only does minimal sanity checking on its inputs.  See [#8082](https://github.com/sympy/sympy/pull/8082).
 
+* `FiniteSet([1, 2, 3, 4])` syntax not supported anymore, use `FiniteSet(1, 2, 3, 4)` instead  See [#7622](https://github.com/sympy/sympy/pull/7622).
+
 ## Minor changes
 
 * Updated the parsing module to allow sympification of lambda statements to their SymPy equivalent.
