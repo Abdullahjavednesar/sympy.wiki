@@ -1,12 +1,12 @@
-# GSoC 2014 Project Ideas
+# GSoC 2015 Project Ideas
 
 **Note: This page has not yet been updated to remove those ideas that have
 already been implemented.  Please ask on our mailing list if you are
 unsure.**
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2014. For more information on how to apply, see
-[[GSoC-2014-Application-Template]].
+Code 2015. For more information on how to apply, see
+[[GSoC-2015-Application-Template]].
 
 This is for inspiration, you can apply with
 something completely different if you like. The best project for you is one
@@ -21,7 +21,7 @@ within the scope of our project.
 
 Even if you want to do an idea listed here, you should still contact us on our
 mailing list and discuss it with us.  Also take a look at our
-[[application template|gsoc-2014-application-template]].
+[[application template|gsoc-2015-application-template]].
 
 **Please always ask on our [mailing list](http://groups.google.com/group/sympy)
 about these ideas to get the latest information about what is implemented and
@@ -527,7 +527,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 ### Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)
 
-* See https://pydy.org/gsoc_2014_ideas
+* See https://pydy.org/gsoc_2015_ideas
 
 ## Detailed subprojects in CSymPy
 
@@ -646,7 +646,7 @@ way, we will know about it.
 
 Their is 2 ideas in the
 [Theano GSoC
-ideas list](https://github.com/nouiz/Theano/wiki/Gsoc2014) that are of interest to SymPy user's. 1) Lower Theano
+ideas list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to SymPy user's. 1) Lower Theano
 overhead (significant for scalars) and 2) generate dynamic
 libraries. They are interesting to SymPy user's via the SymPy -> Theano bridge that allow to compile a SymPy graph for faster execution. If you are interested in them, contact them.
 
