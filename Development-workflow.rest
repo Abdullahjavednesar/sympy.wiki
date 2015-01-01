@@ -12,13 +12,14 @@
       3.3  Python 3
     4  Workflow process
       4.1  Create your environment
-        4.1.1  Install git
-        4.1.2  Install other software
-        4.1.3  Basic git settings
-        4.1.4  Advanced tuning
-        4.1.5  Create GitHub account
-        4.1.6  Cloning SymPy
-        4.1.7  Set up SSH keys
+        4.1.1  Install mpmath
+        4.1.2  Install git
+        4.1.3  Install other software
+        4.1.4  Basic git settings
+        4.1.5  Advanced tuning
+        4.1.6  Create GitHub account
+        4.1.7  Cloning SymPy
+        4.1.8  Set up SSH keys
       4.2  Create separated branch
       4.3  Code modification
       4.4  Be sure that all tests of SymPy_ pass
@@ -212,6 +213,11 @@ Create your environment
 -----------------------
 
 Creating of environment is once-only.
+
+Install mpmath
+~~~~~~~~~~~~~~
+
+SymPy has a hard dependency on the `mpmath <http://mpmath.org/>`_ library (version >= 0.19). You should install it first, please refer to the mpmath `installation guide <https://github.com/fredrik-johansson/mpmath#1-download--installation>`_.
 
 Install git
 ~~~~~~~~~~~
