@@ -507,7 +507,7 @@ There are only two formatting rules for commit messages
 
 Here is an example commit message (from the commit
 `[bf0e81e12a2f75711c30f0788daf4e58f72b2a41
-<https://github.com/sympy/sympy/commit/bf0e81e12a2f75711c30f0788daf4e58f72b2a41)>`_,
+<https://github.com/sympy/sympy/commit/bf0e81e12a2f75711c30f0788daf4e58f72b2a41>`_,
 which is part of the SymPy history)::
 
     integrals: Improved speed of heurisch() and revised tests
