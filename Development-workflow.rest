@@ -506,7 +506,7 @@ There are only two formatting rules for commit messages
   so they can be easily be read in terminals which don't automatically wrap lines.
 
 Here is an example commit message (from the commit
-`[bf0e81e12a2f75711c30f0788daf4e58f72b2a41
+`[bf0e81e12a2f75711c30f0788daf4e58f72b2a41]
 <https://github.com/sympy/sympy/commit/bf0e81e12a2f75711c30f0788daf4e58f72b2a41>`_,
 which is part of the SymPy history)::
 
