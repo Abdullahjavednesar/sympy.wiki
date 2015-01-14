@@ -146,7 +146,7 @@ Points
    :members:
 
 Lines
-~~~~~
+~~~~~~
 
 .. module:: sympy.geometry.line
 
