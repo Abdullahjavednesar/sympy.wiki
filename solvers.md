@@ -15,7 +15,7 @@ Any univariate polynomial up to degree four can be solved by sympy. It is known 
 ### Pure hyperbolic or Pure trigonometric Equations
 
 They are basically solved by converting the expression into polynomials with
-suitable generator. Hyperbolics are rewriten in terms of exponentials and
+suitable generator. Hyperbolics are rewritten in terms of exponentials and
 trigonometric functions are written in terms of tan. Then if the expression is
 a rational expression in tan with a single generator, it is solved as an univariate 
 rational.
@@ -33,7 +33,7 @@ to rational function of exponentials with imaginary powers.
 
 #### Possible improvement in solving Pure trig equations
 
-It's a great idea to convert the trigometric expression to rational in tan, but
+It's a great idea to convert the trigonometric expression to rational in tan, but
 further converting them to `f(e**(I*x)` form can be avoided. For example sympy
 cannot solve `sin(3*x) + sin(6*x)` though it can solve `sin(x) + sin(2*x)`.
 A possibly reason is that the degree of the converted `f(exp(a*I*x))` gets too
@@ -47,7 +47,7 @@ common divisor of `a_1, a_2, a_3, ...`. This can be solved using polynomial
 solving techniques. This can be easily isolated to a single function 
 `_solve_trig` or `_trig_solve`.
 
-### Trancedentals equations (`_tsolve`)
+### Transcendent equations (`_tsolve`)
 
 First the functions is tried to inverted using the inverse attribute associated with the various functions and the `_invert`
 
@@ -55,7 +55,7 @@ If a total inversion is successful then the rhs is the solutions explain then th
 
 if the expression if of form f(x)**g(x) then the only solution is where f(x) == 0 and g(x) != 0 at the same place. (This is step is complete). It is then converted to form g(x)*log(f(x))
 
-After all this we try to recognize a lambert pattern in the equations and use
+After all this we try to recognize a Lambert pattern in the equations and use
 `_solve_lambert` in to solve it.
 
 As the last resort all the symbols are posified and the solving algo is tried again.
@@ -66,7 +66,7 @@ Return tuple (i, d) where ``i`` is independent of ``symbols`` and ``d``
 contains symbols. ``i`` and ``d`` are obtained after recursively using
 algebraic inversion until an uninvertible ``d`` remains. If there are no
 free symbols then ``d`` will be zero. Some (but not necessarily all, because
-extrageneous roots might have evolved in the process of inversion),
+extraneous roots might have evolved in the process of inversion),
 solutions to the expression ``i - d`` will be related to the solutions of
 the original expression.
 
