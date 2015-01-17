@@ -568,10 +568,10 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 Please contact the SymPy list (or Ondřej Čertík) for
 questions about the CSymPy related topics.
 
-### Implement More Elementary Functions
+### Port SymPy's new Assumptions to C++
 
-* **Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h).
-* **Idea**: Implement more elementary functions. See the SymPy's [implementation](https://github.com/sympy/sympy/tree/master/sympy/functions) for ideas.
+* **Status**: Assumptions are not currently implemented in CSymPy.
+* **Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within CSymPy. Fast SAT solvers like [pycoast](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
 * **Difficulty**: medium
 
 ### Implement Fast Series Expansion
