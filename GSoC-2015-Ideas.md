@@ -571,7 +571,7 @@ questions about the CSymPy related topics.
 ### Port SymPy's new Assumptions to C++
 
 * **Status**: Assumptions are not currently implemented in CSymPy.
-* **Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within CSymPy. Fast SAT solvers like [pycoast](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
+* **Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within CSymPy. Fast SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
 * **Difficulty**: medium
 
 ### Implement Fast Series Expansion
