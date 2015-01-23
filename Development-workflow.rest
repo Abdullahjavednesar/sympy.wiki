@@ -395,7 +395,7 @@ Now activate the Python 2.7 environment::
 
   $ source activate sympy-dev-py27
 
-Note that on Windows `source` is not required in the command. And run the SymPy tests::
+Note that on Windows ``source`` is not required in the command. And run the SymPy tests::
 
   (sympy-dev-py27)$ bin/test 
 
