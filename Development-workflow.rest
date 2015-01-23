@@ -921,6 +921,12 @@ review process: manually running tests and using sympy-bot. Whichever option
 you choose, you should also make sure that the committed code complies with
 the [[Writing documentation]] guidelines.
 
+In the Discussion section, you can add a comment at the end of the list, or you can click on individual lines of code and add a comment there.
+Note that line comments tend to become invisible as amendments to the pull request change or remove the lines. The comments are not lost, just a mouse click away, but will not be readily visible anymore.
+
+When discussing patches, be polite and stick to the point of the patch.
+GitHub has published `an excellent set of guidelines for pull requests <https://github.com/blog/1943-how-to-write-the-perfect-pull-request>`_; it is recommended reading for reviewers as well as coders.
+
 Manual testing
 --------------
 If you prefer to test code manually, you will first have to set up your
