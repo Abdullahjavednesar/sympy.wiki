@@ -804,26 +804,6 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 
-* Matthew Rocklin (mrocklin) (Step-by-step expression manipulation)
-
-* Stefan Krastanov (Krastanov) (plotting module, maybe diffgeom module)
-
-* Sean Vig (seanv775)
-
-* Mateusz Paprocki (mattpap)
-
-* Jason Moore (moorepants) (sympy.physics.vector, sympy.physics.mechanics, vector calculus package, PyDy)
-
-* Ondřej Čertík (certik)
-
-* Chetna Gupta (chetna) (Risch Algorithm, Integration Module, Karr Algorithm)
-
-* Christopher Dembia (chrisdembia) (PyDy)
-
-* Oliver Lee (oliverlee) (PyDy)
-
-* Luke Peterson (luke) (PyDy)
-
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
 <!--  LocalWords:  Duarte da Mota Kolokolnikov Onur Kiymaz Seref Karr Dominik
