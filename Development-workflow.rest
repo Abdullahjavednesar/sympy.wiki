@@ -411,8 +411,8 @@ You can also install SymPy into the environment if you wish (so you can use the 
 
 If you prefer virtualenv, the process is similar, except the switch between Python 2 and 3 isn't as simple.
 
-Create separated branch
------------------------
+Create a separate branch
+------------------------
 
 Typically, you will create a new branch to begin work on a new issue. Also pull request related with them.
 
@@ -599,16 +599,6 @@ Some things to note about this commit message:
 Note that you may feel free to use Unicode characters in commit messages, such
 as output from the SymPy Unicode pretty printer.
 
-Other things to do in commit messages:
-
-- If the bug fixes an issue, reference that issue in the message (with a string like
-  ``closes #123``, see `this <https://help.github.com/articles/closing-issues-via-commit-messages>`_
-  for exact syntax reference). Also
-  reference any pull requests or mailing list messages with links. This will
-  make it easier to find related discussions about the commit in the
-  future. You do not need to add a reference to the pull request that contains
-  the commit. That can be found from the git log.
-
 Try to avoid short commit messages, like "Fix", and commit messages that give
 no context, like "Found the bug".  When in doubt, a longer commit message is
 probably better than a short one.
@@ -643,10 +633,14 @@ Markdown is supported in the description, so you can embed images or use preform
 You can switch to the `Commits` tab to ensure that the correct set of changes is being sent.
 And review the diff of all changes by switching to the `Files Changed`.
 
-Enter a brief title and in the description refer to the issue addressed. If there isn't an issue, one should be created so even if the pull request gets closed there is a reference to it in the issues. (If possible, please refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed.) 
+Enter a brief title and in the description refer to the issue addressed or any related issues using references like "#1234" -- those references automatically create links that help in the review of the pull request. 
 
-Once you’ve entered the title and description, made any necessary customizations to the commit
-range, and reviewed the commits and file changes to be sent, press the `Send pull request` button.
+* If there isn't an issue, one should be created so even if the pull request gets closed there is a reference to it in the issues. 
+* Refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed. This also allows reviewers to easily jump back and forth between the issue and your proposed changes.
+
+Once you’ve entered the title and description, customized the commit
+range, and reviewed the commits and file changes to be sent,
+press the `Send pull request` button.
 
 The pull request is sent immediately. You’re taken to the main pull request discussion and review
 page. Additionally, all repository collaborators and followers will see an event in their dashboard.
