@@ -526,14 +526,17 @@ and choose the changes you want in the resulting interface.
 Writing commit messages
 -----------------------
 
+The commit message has two parts: a title (first line) and the body. The two
+are separated by a blank line.
+
 There are only two formatting rules for commit messages
 
 - There should be a single line summary of 71 characters or less which allows
   the one-line form of the log to display the summary without wrapping. A
-  common convention is to not end the summary with a ``.``.
+  common convention is to not end the summary with a period (full stop).
 
-- Additional details can be given after the summary. Make sure to leave a
-  blank line after the summary and to keep all lines to 78 characters or less
+- Additional details can be given after the summary. **Make sure to leave a
+  blank line after the summary** and to keep all lines to 78 characters or less
   so they can be easily be read in terminals which don't automatically wrap lines.
 
 Here is an example commit message (from the commit
