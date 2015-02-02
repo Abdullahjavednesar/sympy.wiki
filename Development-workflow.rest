@@ -636,7 +636,7 @@ And review the diff of all changes by switching to the `Files Changed`.
 Enter a brief title and in the description refer to the issue addressed or any related issues using references like "#1234" -- those references automatically create links that help in the review of the pull request. 
 
 * If there isn't an issue, one should be created so even if the pull request gets closed there is a reference to it in the issues. 
-* Refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed. This also allows reviewers to easily jump back and forth between the issue and your proposed changes.
+* If possible, refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed.
 
 Once you’ve entered the title and description, customized the commit
 range, and reviewed the commits and file changes to be sent,
