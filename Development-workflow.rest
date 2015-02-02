@@ -27,7 +27,7 @@
       4.6  Writing commit messages
       4.7  Create a patch file or pull request for GitHub
       4.8  Updating your pull request
-      4.9  Synchronization with master `sympy/sympy`.
+      4.9  Synchronization with master `sympy/sympy`
         4.9.1  Merging
         4.9.2  Rebasing
         4.9.3  Changing of commit messages
@@ -669,8 +669,8 @@ the `-f` (force) option to the push command for it to work::
 
 You don't need to do this if you merge, which is the recommended way.
 
-Synchronization with master `sympy/sympy`.
-------------------------------------------
+Synchronization with master `sympy/sympy`
+-----------------------------------------
 
 Sometimes, you may need to merge your branch with the upstream master. Usually
 you don't need to do this, but you may need to if
