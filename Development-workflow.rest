@@ -26,11 +26,12 @@
       4.5  Commit the changes
       4.6  Writing commit messages
       4.7  Create a patch file or pull request for GitHub
-      4.8  Updating your pull request
-      4.9  Synchronization with master `sympy/sympy`
-        4.9.1  Merging
-        4.9.2  Rebasing
-        4.9.3  Changing of commit messages
+      4.8  Writing pull request title and description
+      4.9  Updating your pull request
+      4.10  Synchronization with master `sympy/sympy`
+        4.10.1  Merging
+        4.10.2  Rebasing
+        4.10.3  Changing of commit messages
     5  Reviewing patches
       5.1  Manual testing
       5.2  Sympy-bot
@@ -622,42 +623,57 @@ Select branch, and press the `Pull Request` button.
 
     [[img/dev-guide-pull-1-2.png]]
 
-After pressing the `Pull Request` button, you are presented with a preview page where you can
-enter a title and optional description, see exactly what commits will be included when the pull
-request is sent, and also see who the pull request will be sent to:
+After pressing the `Pull Request` button, you are presented with a preview page containing
+* a textbox for the **title**
+* a textbox for the **description**, also referred to as the opening paragraph (OP)
+* the commits that are included
 
     [[img/dev-guide-pull-2.png]]
 
-If you’re sending from a topic branch, the title is pre-filled based on the name of the branch.
-Markdown is supported in the description, so you can embed images or use preformatted text blocks.
+The title and description may already have been pre-filled but they can be changed (see 
+`Writing pull request title and description`_). 
+Markdown is supported in the description, so you
+can embed images or use preformatted text blocks.
 
     [[img/dev-guide-pull-3.png]]
 
-You can switch to the `Commits` tab to ensure that the correct set of changes is being sent.
-And review the diff of all changes by switching to the `Files Changed`.
+You can double check that you are committing the right changes by
+* switching to the `Commits` tab to see which commits are included (sometimes unintended commits can be caught this way)
+* switching to the `Files Changed` tab to review the diff of all changes
 
-Enter a brief title and in the description refer to the issue addressed or any related issues using references like "#1234" -- those references automatically create links that help in the review of the pull request. 
+When you are ready, press the `Send pull request` button. The pull request is sent immediately and 
+you’re taken to the main pull request discussion and review page. Additionally, all repository collaborators and followers will see an event in their dashboard.
 
-* If there isn't an issue, one should be created so even if the pull request gets closed there is a reference to it in the issues. 
-* If possible, refer to the issue number `in such a way <https://help.github.com/articles/closing-issues-via-commit-messages>`_, e.g. "fixes #1234", that the issue gets closed when the pull request gets committed.
-
-Once you’ve entered the title and description, customized the commit
-range, and reviewed the commits and file changes to be sent,
-press the `Send pull request` button.
-
-The pull request is sent immediately. You’re taken to the main pull request discussion and review
-page. Additionally, all repository collaborators and followers will see an event in their dashboard.
-h
-That's all.
+If there isn't an issue that the pull request addresses, one should be created so even if the 
+pull request gets closed there is a redundant reference to it in the issues.
 
 See also `Updating your pull request`_
 
+Writing pull request title and description
+------------------------------------------
+
+You might feel that all your documentation work is done if you have made good commit messages.
+But a good title and description will help in the review process.
+
+The title should be brief but descriptive.
+ 
+* **don't** write "fixes #1234" there; such references are more useful in the description section.
+* **do** include the prefix "[WIP]" if you aren't ready to have the pull request merged and remove the prefix when you *are* ready
+
+The description is a good place to 
+
+* show what you have done, perhaps comparing output from master with the output after your changes
+* refer to the issue that was addressed like "#1234"; that format will automatically create a link to the corresponding issue or pull request, e.g. "This is similar to the problem in issue #1234...". This format also works in the discussion section of the pull request.
+* use phrases like "closes #1234" or "fixed #1234" (or similar that `follow the auto-close syntax <https://help.github.com/articles/closing-issues-via-commit-messages>`_) then those other issues or pull requests will be closed when your pull request is merged. Note: this syntax does not work in the discussion of the pull request.
+
+See also `github's own guidelines for pull requests <https://github.com/blog/1943-how-to-write-the-perfect-pull-request>`_
 
 Updating your pull request
 --------------------------
 
-If after a time you need to make changes in pull request then the best way is to add a new commit
-in you local repository and simply repeat push command::
+If you need to make changes to a pull request there is no need to close it.
+The best way to make a change is to add a new commit in you local repository
+and simply repeat push command::
 
     $ git commit
     $ git push github 1234_sequences
