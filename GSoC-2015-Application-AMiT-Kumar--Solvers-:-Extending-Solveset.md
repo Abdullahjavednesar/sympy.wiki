@@ -129,10 +129,15 @@ And also other solvers as mentioned on ideas page like 'Equations solvable by La
 I would love to get feedback from the community before presenting my proposal.
 
 Cheers!
+
 AMiT Kumar
+
 3rd Year Undergrad
+
 Delhi Technological University
+
 www.iamit.in
+
 -----------------
 
 
