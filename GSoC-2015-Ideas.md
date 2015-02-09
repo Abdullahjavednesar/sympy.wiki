@@ -803,6 +803,7 @@ If you are willing to mentor, please add yourself here.  In parentheses, put
 your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
+* Mateusz Paprocki (mattpap)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
