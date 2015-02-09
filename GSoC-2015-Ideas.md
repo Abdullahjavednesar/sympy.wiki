@@ -806,6 +806,7 @@ your link-id from http://www.google-melange.com.
 * Mateusz Paprocki (mattpap)
 * Jim Crist (jcrist)
 * Ondřej Čertík (certik)
+* Tim Lahey (tjlahey)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
