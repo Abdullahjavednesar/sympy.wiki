@@ -804,6 +804,7 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Mateusz Paprocki (mattpap)
+* Jim Crist (jcrist)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
