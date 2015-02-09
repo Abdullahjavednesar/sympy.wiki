@@ -1,9 +1,38 @@
 This is based on the
-[Google Summer of Code 2013 application](GSoC-2013-Organization-Application)
+[Google Summer of Code 2014 application](GSoC-2014-Organization-Application)
 for SymPy to be an organization.
 
 NOTE: Do not use any markup in this document. We have to copy-paste the text
 to the application. All URLs should be in plain text.
+
+**If you chose "veteran" in the checkbox, please summarize your involvement in
+  Google Summer of Code and the successes and challenges of your
+  participation. Please also list your pass/fail rate for each year.**
+
+**Why is your organization applying to participate in Google Summer of Code
+  2015? What do you hope to gain by participating?**
+
+**How many potential mentors do you have for this year's program? What
+  criteria did you use to select them?***
+
+**What is your plan for dealing with disappearing students?**
+
+**What is your plan for dealing with disappearing mentors?**
+
+**What steps will you take to encourage students to interact with your
+  project's community before and during the program?**
+
+**What will you do to encourage your accepted students to stick with the
+  project after Google Summer of Code concludes?**
+
+**Are you an established or larger organization who would like to vouch for a
+  new organization applying this year? If so, please list their name(s)
+  here.** *NOTE: This question is optional*
+
+**Is there anything else we should know or you'd like to tell us that doesn't
+  fit anywhere else on the application?** *NOTE: This question is optional*
+
+## BELOW IS LAST YEAR'S APPLICATION. PLEASE INTEGRATE IT INTO THIS YEAR'S QUESTIONS AND DELETE
 
 **Why is your organization applying to participate in Google Summer of Code
 2014? What do you hope to gain by participating?**
