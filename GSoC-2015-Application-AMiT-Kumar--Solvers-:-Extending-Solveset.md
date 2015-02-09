@@ -82,7 +82,11 @@ Fix Issue #8783 , #8777, #8613, #8252.
 **Caught and Fixed**.
 * [Issue #8853](https://github.com/sympy/sympy/issues/8853) : floor(x - S.Half).is_even returns True for negative even 'x'
 
-## The Project
+# The Project
+
+### Why this Project?
+TODO
+
 My Project Introduction Mail ( Pasted from [SymPy Mailing List](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk) )
 **Starting point for My application submission**
 -----------------
@@ -92,39 +96,43 @@ I am AMiT Kumar, I would be GSoC Applicant to SymPy this year. I have been follo
 I would like to work on Solvers as Mentioned on the Ideas Page. Last year Harsh Gupta did a very good job by Rewriting the Univariate solvers (solveset.py), I have gone through his work. After having conversation with him and digging into solveset, I got to know there is still a lot of work which needs to be done.
 
 I could see a couple of entry points on the Ideas page:
-https://github.com/sympy/sympy/issues/8725  (I have Merged a PR for this)
-https://github.com/sympy/sympy/issues/8711  (Replace all internal solve() calls with solveset() ): TODO
+* https://github.com/sympy/sympy/issues/8725  (I have Merged a PR for this)
+* https://github.com/sympy/sympy/issues/8711  (Replace all internal solve() calls with solveset() ): TODO
 
 Things, I would like to implement in solveset includes:
 
-Multivariate Equation solving:
+### Multivariate Equation solving:
 
-I think for solving multivariate equations, the order of variables should be given as input, so that we don't need to have a dict as output and we can return Set, as if we automatically detect variables, we need to output the dict of results.
-Multivariate functions with non point solution: (solvemv)
+For solving multivariate equations, the order of variables should be given as input, so that we don't need to have a dict as output and we can return Set, as if we automatically detect variables, we need to output the dict of results.
+
+#### Multivariate functions with non point solution: (solvemv)
 ```python
 In [0] solveset((x - 1)*(y - 2), (x, y))
-Out[1] {{1, arbitrary}, {arbitrary, 2}}
+Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
 ```
-or we may return:
-`Out[1] {{1, (-oo, oo)}, {(-oo, oo), 2}}`
 
-Multivariate functions with point solutions: (solvemv)
+#### Multivariate functions with point solutions: (solvemv)
 ```python
 In [0] solveset(x**2 + y**2, (x, y))
-Out[1] {0, 0}
+Out[1] {(1/2, 1/2)}  # FinteSet set of ordered tuple.
 ```
-Solve System of Equation: (solvesys)
+### Solve System of Equation: (solvesys)
 (For system of Equation, we can have this): 
 ```python
 In [0] solveset([x + y == 1, x - y == 0], (x,y))
-Out[1] {{1/2, 1/2}}
+Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 ```
-For inequality solver (or for solvers in general) we also need to extend singularities module (though useful in general), so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
-inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It is related to the next point below. 
-All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
-We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
-Complex set Infrastructure is also not there (though I see a WIP PR for that), and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-And also other solvers as mentioned on ideas page like 'Equations solvable by LambertW function' also needs to work.
+* For inequality solver (or for solvers in general) we also need to extend singularities module (though useful in general), so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+
+* inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It is related to the next point below. 
+
+* All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
+
+* We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
+
+* Complex set Infrastructure is also not there (though I see a WIP PR for that), and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
+
+* And also other solvers as mentioned on ideas page like 'Equations solvable by LambertW function' also needs to work.
 
 I would love to get feedback from the community before presenting my proposal.
 
@@ -153,4 +161,4 @@ TODO
 * I plan to actively maintain my code and do Bug-fixing/Reviewing in SymPy even after my GSoC time period is over.
 
 ## References
-TODO
+* Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
