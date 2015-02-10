@@ -210,7 +210,7 @@ that can be done both for discrete groups and for Lie groups.
     is plenty of work remaining to do.  Contact Aaron Meurer for more
     information. There was also work done in 2013, which hasn't been
     completely merged yet. A good place to start would be to look at finishing
-    this work: https://github.com/sympy/sympy/pulls/cheatiiit.
+    this work: https://github.com/sympy/sympy/pulls/cheatiiit. See https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some more details on this project (nothing has changed since that email thread). 
 
   * **Idea** The Risch algorithm is a complete algorithm to integrate any
     elementary function.  Given an elementary function, it will either produce
@@ -224,7 +224,7 @@ that can be done both for discrete groups and for Lie groups.
     will be beneficial, as you will be starting from the middle of a
     project. Take a look at the first chapter of Bronstein's book (you should
     be able to read it for free via Google Books) and see how much of that you
-    already know.  If you are unsure, discuss this with Aaron Meurer.
+    already know.  If you are unsure, discuss this with Aaron Meurer (asmeurer).
 
 
 ### Ordinary Differential Equations
