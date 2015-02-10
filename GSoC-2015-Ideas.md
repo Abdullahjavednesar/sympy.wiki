@@ -808,6 +808,7 @@ your link-id from http://www.google-melange.com.
 * Ondřej Čertík (certik)
 * Tim Lahey (tjlahey)
 * Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
+* Harsh Gupta (hargup) - solvers
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
