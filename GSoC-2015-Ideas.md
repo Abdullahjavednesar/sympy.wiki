@@ -807,6 +807,7 @@ your link-id from http://www.google-melange.com.
 * Jim Crist (jcrist)
 * Ondřej Čertík (certik)
 * Tim Lahey (tjlahey)
+* Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
