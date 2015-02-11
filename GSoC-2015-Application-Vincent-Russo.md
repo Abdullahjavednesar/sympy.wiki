@@ -33,6 +33,9 @@ Thanks to Aaron Meurer for posting his 2010 GSoC application, on which much of t
 
 ### Sources
 [1] Quantum computation and quantum information. M. Nielsen and I. Chuang. Cambridge University Press. (2010).
+
 [2] Lecture Notes on Quantum Information. John Watrous. University of Waterloo 2011. 
+
 [3]  
+
 [4]
