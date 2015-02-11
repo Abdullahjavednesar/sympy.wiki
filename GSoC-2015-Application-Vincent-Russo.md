@@ -7,6 +7,8 @@ Phone: Will be given to mentor upon request, not preferred.
 
 Website: https://cs.uwaterloo.ca/~vrusso/
 
+Blog: http://vprusso.github.io/blog/ (I intend to blog on my experience while working on GSoC. This will optimistically be useful for consolidating what I'm doing / have done and also for the sake of posterity for future GSoC projects, especially those revolving around the quantum module). 
+
 ## Synopsis
 
 My proposal is to improve the quantum module in SymPy. Specifically I intend to add functionality that would be useful for someone interested in learning about and performing computations pertaining to quantum information and quantum computation. 
