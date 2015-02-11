@@ -9,6 +9,15 @@ Website: https://cs.uwaterloo.ca/~vrusso/
 
 ## Synopsis
 
+My proposal is to improve the quantum module in SymPy. Specifically I intend to add functionality that would be useful for someone interested in learning about and performing computations pertaining to quantum information and quantum computation. 
+
+## Deliverables
+In this section I will discuss what I have since contributed, and what I intend to provide in the GSoC program.
+
+### Current Deliverables
+Thus far, I have added functionality for calculating other quantities of interest for quantum information theory. These quantities include the Bures metric, Bures angle.... (fill in as I add).
+
+### Summer Deliverables
 
 ## Biographical Information
 I am a third year PhD student at the University of Waterloo majoring in computer science in the quantum information program. My background in quantum information and quantum computation is extensive, and I feel I have a firm grasp on how to guide the implementation of functions useful for a quantum information theorist to use. 
