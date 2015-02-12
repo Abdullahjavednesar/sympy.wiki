@@ -159,9 +159,6 @@ participate in design discussions. In the past, we have even had members of
 the user community be active in certain projects that were exciting new
 developments, leading to things like pull requests against students' code.
 
-**How many potential mentors do you have for this year's program? What
-  criteria did you use to select them?***
-
 **What is your plan for dealing with disappearing students?**
 
 To begin with, we will try to pick students who will not disappear.  We
