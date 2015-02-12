@@ -810,6 +810,7 @@ your link-id from http://www.google-melange.com.
 * Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
 * Harsh Gupta (hargup) - solvers
 * David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
+* Sean Vig (flacjacket)
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
