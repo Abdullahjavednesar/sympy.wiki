@@ -74,9 +74,13 @@ For almost all of the projects, it is almost certain that they would have
 never been coded if it were not for the Google Summer of Code program, because
 they were implemented by students who otherwise either would not have known
 about SymPy or else wouldn't be able to dedicate their summer to working on it
-without the stipend.  The rest of the community would not have been able to
-implement the project themselves in most cases, due to lack of time, and, in
-most cases, lack of knowledge required to implement the project.
+without the stipend.  Many projects require the full summer of full time work
+to bring to a usable state, making them difficult for the existing community
+to implement.  SymPy is also special in that many projects that have been
+implemented require advanced knowledge in math and related fields well beyond
+the scope of traditional computer science and Python programming, in most
+cases the rest of the community would not have been able to implement the
+project themselves.
 
 **Why is your organization applying to participate in Google Summer of Code
   2015? What do you hope to gain by participating?**
@@ -132,6 +136,8 @@ stick with that student and help him or her to complete his project.
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
 
+TODO: still 15?
+
 In particular, fifteen people have push access to the main SymPy repository at
 the time of writing this text. Those are people that have already proven to be
 part of the SymPy community and proven that they can be trusted. This is an
@@ -161,16 +167,17 @@ developments, leading to things like pull requests against students' code.
 
 **What is your plan for dealing with disappearing students?**
 
-To begin with, we will try to pick students who will not disappear.  We
-require all students to have submitted at least one patch that passes review
-and is pushed into the code base to be accepted.  This will show that they are
-dedicated, because they must be willing to learn the code base enough to try
-fixing part of it, and be willing to stick around for the review process.  It
-will also help prevent us from accepting students who are unable to complete
-the project by ensuring that they are competent enough to submit at least one
-patch.  The patch submission process requires that the student communicate
-with the community in the review process, especially since first patches tend
-to require work before they can go in, so this will help us to determine the
+To begin with, we structure our application to try to pick students who will 
+not disappear.  We require all students to have submitted at least one patch
+that passes review and is pushed into the code base in order to be considered.
+This will show that they are dedicated, because they must be willing to learn
+the code base enough to try fixing part of it, and be willing to stick around
+for the review process.  It will also help prevent us from accepting students
+who are unable to complete the project by ensuring that they are competent
+enough to learn the basics of git and work within our prefered workflow.  The
+patch submission process requires that the student communicate with the
+community in the review process, especially since first patches tend to
+require work before they can go in.  This will also help us to determine the
 student's level of communication.  As was mentioned before, we have found a
 strong correlation between level of open communication with the community and
 success and permanence of a student.
