@@ -1,17 +1,17 @@
 ## About Me
 
-### Personal Details
+### Basic Information
 **Name**: AMiT Kumar
 
-**University**: Delhi Technological University, India
+**University**: [Delhi Technological University, India](http://dce.edu/)
 
 **Email**: dtu.amit@gmail.com
 
-**Github/IRC**: **aktech**
+**Github/IRC**: [aktech](https://github.com/aktech/sympy)
 
 **Website**: [iamit.in](http://iamit.in/)
 
-**Blog**: [blog.iamit.in/](http://iamit.in/blog)
+**Blog**: [blog.iamit.in](http://iamit.in/blog)
 
 ## Personal Background
 I am a 3rd year undergraduate pursuing Bachelor of Technology in **Mathematics and Computing** Engineering at Delhi Technological University, India. I have been a consistent admirer of Mathematics since my high school, and have taken courses in Computer Science including Data Structures and Algorithm Design and Analysis as well as higher Mathematics including Abstract Algebra, Linear Algebra, Real Analysis, Discrete Mathematics, Advanced Engineering Mathematics - I,II & III in my Graduation. 
@@ -67,25 +67,27 @@ Fix Issue #8783 , #8777, #8613, #8252.
  
 * **(UnMerged)**  TODO
 
-#### Documentation
-* **(Merged)** [PR #8846](https://github.com/sympy/sympy/pull/8846) : Add Sphinx docs for `solveset` Closes #8725  
+* **(Merged)** [**Documentation**] [PR #8846](https://github.com/sympy/sympy/pull/8846) : Add Sphinx docs for `solveset` Closes #8725  
 
 
-#### Issue/Bugs Reported:
+### Issue/Bugs Reported:
 * [Issue #8783](https://github.com/sympy/sympy/issues/8783) : `solve(x < oo)` and `solve(x > -oo)` returns `False`,
 **Caught and Fixed**.
 * [Issue #8777](https://github.com/sympy/sympy/issues/8777) : `And(x > 2,x < oo).as_set()` returns `EmptySet()` ,
 **Caught and Fixed**.
 * [Issue #8716](https://github.com/sympy/sympy/issues/8716) : `solve(x, sqrt(x**2))` returns None.
-* [Issue #8715](https://github.com/sympy/sympy/issues/8715) : solve returns solution for inequality `(x + 1/x > -2 + 1/x)` making denominator `0`.
-* [Issue #8666](https://github.com/sympy/sympy/issues/8666) : Solve returns a set of solution which does not satisfies the given Equation.
-**Caught and Fixed**.
+* [Issue #8715](https://github.com/sympy/sympy/issues/8715) : `solve(x + 1/x > -2 + 1/x)` inequality returns solution  making denominator `0`.
 * [Issue #8853](https://github.com/sympy/sympy/issues/8853) : floor(x - S.Half).is_even returns True for negative even 'x'
+* [Issue #8666](https://github.com/sympy/sympy/issues/8666) : `solve(Eq(x**2 - 1/(x**2 - 4), 4 - 1/(x**2 - 4)))` returns a set of solution for Equation making denominator `0`. **Caught and Fixed**.
 
 # The Project
 
 ### Why this Project?
-TODO
+Here is a brief Overview.
+> *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
+
+Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` becomes as powerful as `solve`. It is also a milestone for 0.8 release. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
+I, on my part have to extend the solveset module to support solving Multivariate and System of Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
 
 My Project Introduction Mail ( Pasted from [SymPy Mailing List](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk) )
 **Starting point for My application submission**
@@ -101,27 +103,38 @@ I could see a couple of entry points on the Ideas page:
 
 Things, I would like to implement in solveset includes:
 
-### Multivariate Equation solving:
+#### I Multivariate Equation solving:
 
 For solving multivariate equations, the order of variables should be given as input, so that we don't need to have a dict as output and we can return Set, as if we automatically detect variables, we need to output the dict of results.
 
-#### Multivariate functions with non point solution: (solvemv)
+#### 1. Multivariate functions with non point solution: (solvemv)
 ```python
 In [0] solveset((x - 1)*(y - 2), (x, y))
 Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
 ```
 
-#### Multivariate functions with point solutions: (solvemv)
+#### 2. Multivariate functions with point solutions: (solvemv)
 ```python
 In [0] solveset(x**2 + y**2, (x, y))
 Out[1] {(1/2, 1/2)}  # FinteSet set of ordered tuple.
 ```
-### Solve System of Equation: (solvesys)
+#### II. Solve System of Equation: (solvesys)
 (For system of Equation, we can have this): 
 ```python
 In [0] solveset([x + y == 1, x - y == 0], (x,y))
 Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 ```
+
+#### III. 'Equations solvable by LambertW function'
+```python
+In [0]: solveset(x + log(x))
+Out[0]: {LambertW(1)}
+
+```
+
+#### IV. Complex Set(Plane) Infrastructure
+TODO
+
 * For inequality solver (or for solvers in general) we also need to extend singularities module (though useful in general), so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
 
 * inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It is related to the next point below. 
@@ -132,19 +145,8 @@ Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 
 * Complex set Infrastructure is also not there (though I see a WIP PR for that), and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
 
-* And also other solvers as mentioned on ideas page like 'Equations solvable by LambertW function' also needs to work.
 
 I would love to get feedback from the community before presenting my proposal.
-
-Cheers!
-
-AMiT Kumar
-
-3rd Year Undergrad
-
-Delhi Technological University
-
-www.iamit.in
 
 -----------------
 
