@@ -9,33 +9,77 @@ to the application. All URLs should be in plain text.
   Google Summer of Code and the successes and challenges of your
   participation. Please also list your pass/fail rate for each year.**
 
+The SymPy project participated in 2007 under the umbrellas of the Python
+Software Foundation, Portland State University, and the Space Telescope
+Science Institute.  We had five students in total.  All five projects were
+successful. All the projects details can be found here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2007-Report]]
+
+In 2008, we participated under the umbrella of the Python Software Foundation
+and we got one student, who was successful. All details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2008-Report]]
+
+In 2009, we participated under the umbrella of the Python Software Foundation
+and Portland State University, for a total of five students. All but one were
+successful.  Details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2009-Report]]
+
+In 2010, we participated under the umbrella of the Python Software Foundation
+and Portland State University.  There were five students, all of whom were
+successful in their projects.  The details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2010-Report]]
+
+In 2011, we participated as an official mentoring organization for the first
+time. We mentored nine students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2011-Report]]
+
+In 2012, we participated as an official mentoring organization for the second
+time. We mentored six students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/GSoC-2012-Report]]
+
+In 2013, we participated as an official mentoring organization for the third
+time. We mentored seven students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]]
+
+In 2014, we participated as an official mentoring organization for the fourth
+time. We mentored ten students, all of whom were successful in their
+projects. The details are here:
+
+[[https://github.com/sympy/sympy/wiki/gsoc-2014-report]]
+
+A total of 47 out of 48 GSoC projects (46 out of 47 students) were successful,
+and they incredibly boosted SymPy's development. Some of the students who did
+this program have continued developing for SymPy after the program ended,
+again helping to boost the program.  Not only are these students sticking
+around and writing code, but many have come back as mentors, both for the
+Google Summer of Code and Google Code-in programs. For example, the current
+SymPy project leader (Aaron Meurer) participated in 2009 and 2010.  In 2011,
+Ondřej Čertík, the founder and leader of the project, asked him to step up and
+be the leader of the project. Aaron would have never have heard of the project
+and would not be doing any work at all for open source were it not for the
+Google Summer of Code program.  Last year, four of the ten mentors were
+previous GSoC students.
+
+For almost all of the projects, it is almost certain that they would have
+never been coded if it were not for the Google Summer of Code program, because
+they were implemented by students who otherwise either would not have known
+about SymPy or else wouldn't be able to dedicate their summer to working on it
+without the stipend.  The rest of the community would not have been able to
+implement the project themselves in most cases, due to lack of time, and, in
+most cases, lack of knowledge required to implement the project.
+
 **Why is your organization applying to participate in Google Summer of Code
   2015? What do you hope to gain by participating?**
-
-**How many potential mentors do you have for this year's program? What
-  criteria did you use to select them?***
-
-**What is your plan for dealing with disappearing students?**
-
-**What is your plan for dealing with disappearing mentors?**
-
-**What steps will you take to encourage students to interact with your
-  project's community before and during the program?**
-
-**What will you do to encourage your accepted students to stick with the
-  project after Google Summer of Code concludes?**
-
-**Are you an established or larger organization who would like to vouch for a
-  new organization applying this year? If so, please list their name(s)
-  here.** *NOTE: This question is optional*
-
-**Is there anything else we should know or you'd like to tell us that doesn't
-  fit anywhere else on the application?** *NOTE: This question is optional*
-
-## BELOW IS LAST YEAR'S APPLICATION. PLEASE INTEGRATE IT INTO THIS YEAR'S QUESTIONS AND DELETE
-
-**Why is your organization applying to participate in Google Summer of Code
-2014? What do you hope to gain by participating?**
 
 From previous experiences, we've found that GSoC is an effective way to get
 students involved in the project, by coding on a specific task with a finite
@@ -44,12 +88,14 @@ timeline.
 It will be beneficial for the project and the students, who will get the
 chance to write code for an open source project (and get paid for it).
 
-Our participation from the past three years as an official mentoring
-organization has been very successful.  A full reports are available at
+Our participation from the past four years as an official mentoring
+organization has been very successful, totaling 32 projects with a 100% pass
+rate.  A full reports are available at
 [[https://github.com/sympy/sympy/wiki/gsoc-2011-report]],
-[[https://github.com/sympy/sympy/wiki/gsoc-2012-report]], and
-[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]]. We received boosts
-to many parts of our code base as a result.
+[[https://github.com/sympy/sympy/wiki/gsoc-2012-report]],
+[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]], and
+[[https://github.com/sympy/sympy/wiki/gsoc-2014-report]]. We received boosts to
+many parts of our code base as a result.
 
 Almost all of these projects would have never happened without GSoC, as our
 active community members would not have the time to do this work.  Or, as is
@@ -57,6 +103,8 @@ more often the case, they would not have the background knowledge to do the
 projects.  Due to the highly technical nature of SymPy, many projects require
 an advanced knowledge in some mathematical area to complete. GSoC gives us the
 opportunity to find people capable of completing such projects.
+
+TODO: is it still 6 out of 15?
 
 At the time of this writing, half of the core developers with push access to
 the main development repo originated as GSoC students (6 out of 15), including
@@ -69,7 +117,7 @@ criteria did you use to select them?**
 <!-- Make sure to update this number before submitting -->
 
 We currently have 9 mentors signed up (see the bottom of our ideas page,
-[[https://github.com/sympy/sympy/wiki/gsoc-2014-ideas]]). They have been
+[[https://github.com/sympy/sympy/wiki/gsoc-2015-ideas]]). They have been
 chosen from members of the community who have shown themselves to be committed
 to the development of SymPy.  This means that they will be familiar both with
 the code base and with git, so they will be able to help the students
@@ -110,6 +158,9 @@ will serve to "mentor" the students in that they will follow their work and
 participate in design discussions. In the past, we have even had members of
 the user community be active in certain projects that were exciting new
 developments, leading to things like pull requests against students' code.
+
+**How many potential mentors do you have for this year's program? What
+  criteria did you use to select them?***
 
 **What is your plan for dealing with disappearing students?**
 
@@ -208,17 +259,16 @@ As shown by the past years of our experience with GSoC, this model seems to
 work very well for us.
 
 **What steps will you take to encourage students to interact with your
-project's community before and during the program?**
-
+  project's community before and during the program?**
 
 We require all applicants to submit a patch to the project that gets reviewed
 and pushed in (see
-[[https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Template]] for a
+[[https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template]] for a
 full list of our requirements).  We do not require that this be a particularly
 complicated patch.  In fact, we will reference to them the easy to fix issues
 in our tracker:
 
-[[http://code.google.com/p/sympy/issues/list?q=label:EasyToFix]]
+[[https://github.com/sympy/sympy/issues?q=is%3Aopen+is%3Aissue+label%3A%22Easy+to+Fix%22]]
 
 This is so that we can make sure that they can submit a patch and use git (if
 they can't we teach them at this stage) and also so that we have some
@@ -251,7 +301,7 @@ resulted in a huge increase in the number of students who stuck around after
 the program.
 
 **What will you do to encourage your accepted students to stick with the
-project after Google Summer of Code concludes?**
+  project after Google Summer of Code concludes?**
 
 This year we plan to require each student to spend at least 10% or more of
 their time in reviewing other people's pull requests (PRs) (most of these will
@@ -271,8 +321,6 @@ We have found that the most effective way to get students hooked in is to
 directly encourage them to post and discuss issues on our public mailing list
 and to publicly help other people (not just other GSoC students but anybody
 who needs help).
-
-<!-- We need to either fix planet by the deadline or remove this -->
 
 After the program is over, the students already have their blogs, which are
 synchronized with [[http://planet.sympy.org/]], and usually if they blogged
@@ -302,8 +350,16 @@ getting paid, and stick around later and contribute more," as opposed to
 "getting paid, while contributing to open source, and move on after the job is
 finished."
 
-**Are you a new organization who has a Googler or other organization to vouch
-  for you? If so, please list their name(s) here.** (not required)
+**Are you an established or larger organization who would like to vouch for a
+  new organization applying this year? If so, please list their name(s)
+  here.** *NOTE: This question is optional*
+
+**Is there anything else we should know or you'd like to tell us that doesn't
+  fit anywhere else on the application?** *NOTE: This question is optional*
+
+<!-- Anything we should put here? -->
+
+## BELOW IS LAST YEAR'S APPLICATION. PLEASE INTEGRATE IT INTO THIS YEAR'S QUESTIONS AND DELETE
 
 **Are you an established or larger organization who would like to vouch for a
   new organization applying this year? If so, please list their name(s)
@@ -327,88 +383,13 @@ student, and two of our students last year had projects closely related to the
 mechanics module and were mentored by PyDy contributors, as with help from
 Jason.
 
-**If you chose "veteran" in the organization profile dropdown, please
-  summarize your involvement and the successes and challenges of your
-  participation. Please also list your pass/fail rate for each year.**
-
-The SymPy project participated in 2007 under the umbrellas of the Python
-Software Foundation, Portland State University, and the Space Telescope
-Science Institute.  We had five students in total.  All five projects were
-successful. All the projects details can be found here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2007-Report]]
-
-In 2008, we participated under the umbrella of the Python Software Foundation
-and we got one student, who was successful. All details are here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2008-Report]]
-
-In 2009, we participated under the umbrella of the Python Software Foundation
-and Portland State University, for a total of five students. All but one were
-successful.  Details are here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2009-Report]]
-
-In 2010, we participated under the umbrella of the Python Software Foundation
-and Portland State University.  There were five students, all of whom were
-successful in their projects.  The details are here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2010-Report]]
-
-In 2011, we participated as an official mentoring organization for the first
-time. We mentored nine students, all of whom were successful in their
-projects. The details are here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2011-Report]]
-
-In 2012, we participated as an official mentoring organization for the second
-time. We mentored six students, all of whom were successful in their
-projects. The details are here:
-
-[[https://github.com/sympy/sympy/wiki/GSoC-2012-Report]]
-
-In 2013, we participated as an official mentoring organization for the third
-time. We mentored seven students, all of whom were successful in their
-projects. The details are here:
-
-[[https://github.com/sympy/sympy/wiki/gsoc-2013-report]]
-
-A total of 37 out of 38 GSoC projects (36 out of 37 students) were successful,
-and they incredibly boosted SymPy's development. Some of the students who did
-this program have continued developing for SymPy after the program ended,
-again helping to boost the program.  Not only are these students sticking
-around and writing code, but many have come back as mentors, both for the
-Google Summer of Code and Google Code-in programs. For example, the current
-SymPy project leader (Aaron Meurer) participated in 2009 and 2010.  In 2011,
-Ondřej Čertík, the founder and leader of the project, asked him to step up and
-be the leader of the project. Aaron would have never have heard of the project
-and would not be doing any work at all for open source were it not for the
-Google Summer of Code program.  Last year, five of the seven mentors were
-previous GSoC students.
-
-For almost all of the projects, it is almost certain that they would have
-never been coded if it were not for the Google Summer of Code program, because
-they were implemented by students who otherwise either would not have known
-about SymPy or else wouldn't be able to dedicate their summer to working on it
-without the stipend.  The rest of the community would not have been able to
-implement the project themselves in most cases, due to lack of time, and, in
-most cases, lack of knowledge required to implement the project.
-
-**If you are a new organization, have you applied in the past? If so, for what
-  year(s)?** (not required)
-
-**Is there anything else we should know or you'd like to tell us that doesn't
-fit anywhere else on the application?** (not required)
-
-<!-- Anything we should put here? -->
-
 # Links (This is not part of the application)
 
-- [[GSoC-2014-Ideas]] -- Ideas for Google Summer of Code projects
-- [[GSoC-2014-Application-Template]] -- The template for student applications
+- [[GSoC-2015-Ideas]] -- Ideas for Google Summer of Code projects
+- [[GSoC-2015-Application-Template]] -- The template for student applications
   for Google Summer of Code.
-- [[GSoC-2014-Current-Applications]] -- A list of active proposals.
-- [[GSoC-2013-Report]] -- Report for the GSoC 2013
+- [[GSoC-2015-Current-Applications]] -- A list of active proposals.
+- [[GSoC-2014-Report]] -- Report for the GSoC 2014
 - [[GSoC-Previous-Applications]] -- Some examples of successful Google Summer
   of Code applications from the past.
 
