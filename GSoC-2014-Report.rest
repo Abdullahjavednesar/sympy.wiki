@@ -1,0 +1,76 @@
+GSoC 2014 Report
+================
+
+
+Accepted Students
+-----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Proposal
+     - Student
+     - GitHub login
+     - Mentor
+     - Application
+     - Blog
+   * - Geometry Module
+     - Akshay Narasimha
+     - `akshayah3 <https://github.com/akshayah3>`_
+     - Stefan Krastanov
+     - [[GSoC 2014 Application  Akshay  Geometry Module]]
+     - http://geekpy.blogspot.com/
+   * - Improving equation solvers
+     - Harsh Gupta
+     - `hargup <https://github.com/hargup>`_
+     - Matthew Rocklin, Sergey Kirpichev
+     - [[GSoC 2014 Application Harsh Gupta: Solvers]]
+     - https://hargup.github.io/
+   * - Linearization Routines for Equations of Motion
+     - Jim Crist
+     - `jcrist <https://github.com/jcrist>`_
+     - Oliver, Luke Peterson
+     - 
+     - http://jcrist.github.io/blog.html
+   * - Optics Module
+     - Sudhanshu Mishra
+     - `debugger22 <https://github.com/debugger22>`_
+     - Ondřej Čertík, Sean Vig
+     - [[GSoC 2014 Application Sudhanshu Mishra : Optics Module]]
+     - http://blog.sudhanshumishra.in/
+   * - Implementation of Propositional and First Order Logic in SymPy
+     - Soumya Dipta Biswas
+     - `SDB1323 <https://github.com/SDB1323>`_
+     - Aaron Meurer
+     - [[GSoC 2014 Application Soumya Dipta Biswas: Propositional and First Order Logic]]
+     - http://blog.s-d-b.com/
+   * - sympy.vector Module
+     - Sachin Joglekar
+     - `srjoglekar246 <https://github.com/srjoglekar246>`_
+     - Jason Moore
+     - 
+     - https://codesachin.wordpress.com/
+   * - Implementation of system of ODEs and Improvement of ODEs solving Engine
+     - Kundan Kumar
+     - `KDMOE <https://github.com/KDMOE>`_
+     - Tim Lahey, Sean Vig
+     - 
+     - https://kundankumar185.wordpress.com/
+   * - Extending Elementary Functions in CSymPy
+     - Sushant Hiray
+     - `sushant-hiray <https://github.com/sushant-hiray>`_
+     - Ondřej Čertík
+     - [[GSoC 2014 Application Sushant Hiray: Extending Elementary Functions CSymPy]]
+     - https://sushant-hiray.me/posts/
+   * - Linear Algebra Module for CSymPy
+     - Thilina Rathnayake
+     - `thilinarmtb <https://github.com/thilinarmtb>`_
+     - Ondřej Čertík
+     - [[GSoC 2014 Application Thilina Rathnayake: Linear Algebra Module for CSymPy]]
+     - https://thilinaatsympy.wordpress.com/
+   * - Series Expansion
+     - Avichal Dayal
+     - `avichaldayal <https://github.com/avichaldayal>`_
+     - Stefan Krastanov, Sergey B Kirpichev
+     - [[GSoC 2014 Application Avichal Dayal Series Expansion]]
+     - http://gsocblog.blogspot.com/
