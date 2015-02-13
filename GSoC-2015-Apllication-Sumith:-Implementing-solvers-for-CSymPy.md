@@ -25,11 +25,14 @@ Developed a complete game(2K+LOC) of Sudoku using C++ with gtkmm library for GUI
 
 ##Contribution to CSympy
 CSymPy is the first open source project I contributed to and with th help of the great community I have contributed in the following ways:
+
 1. [PR 385](https://github.com/sympy/csympy/pull/385): (Merged) Fixed a printing issue where (3/2)^(1/3) was printed as 3/2^(1/3) prior to the fix and added the necessary for this.
+
 2. [Issue 399](https://github.com/sympy/csympy/issues/399): (Discussion) Initiated the discussion on automatic porting script for SymPy to CSymPy as done in projects such as OpenCV.
 
 ##Contribution to SymPy
 SymPy has a very interesting codebase which I started exploring parallel to that of CSymPy's and this exploration led to:
+
 1. [PR 8962](https://github.com/sympy/sympy/pull/8962): (WIP) Implementing columnspace of a given matrix,a feature currently unimplemented in SymPy.
 
 #The Project
