@@ -70,7 +70,7 @@ Fix Issue #8783 , #8777, #8613, #8252.
 * **(Merged)** [**Documentation**] [PR #8846](https://github.com/sympy/sympy/pull/8846) : Add Sphinx docs for `solveset` Closes #8725  
 
 
-### Issue/Bugs Reported:
+## Issue/Bugs Reported:
 * [Issue #8783](https://github.com/sympy/sympy/issues/8783) : `solve(x < oo)` and `solve(x > -oo)` returns `False`,
 **Caught and Fixed**.
 * [Issue #8777](https://github.com/sympy/sympy/issues/8777) : `And(x > 2,x < oo).as_set()` returns `EmptySet()` ,
@@ -82,7 +82,7 @@ Fix Issue #8783 , #8777, #8613, #8252.
 
 # The Project
 
-### Why this Project?
+## Why this Project?
 Here is a brief Overview.
 > *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
 
@@ -103,48 +103,121 @@ I could see a couple of entry points on the Ideas page:
 
 Things, I would like to implement in solveset includes:
 
-#### I Multivariate Equation solving:
+### I. Multivariate Equation solving:
 
-For solving multivariate equations, the order of variables should be given as input, so that we don't need to have a dict as output and we can return Set, as if we automatically detect variables, we need to output the dict of results.
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can return Product Set.
 
-#### 1. Multivariate functions with non point solution: (solvemv)
+* We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
+
+1). Multivariate functions with non point solution: (solvemv)
 ```python
 In [0] solveset((x - 1)*(y - 2), (x, y))
 Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
 ```
 
-#### 2. Multivariate functions with point solutions: (solvemv)
+2). Multivariate functions with point solutions: (solvemv)
 ```python
 In [0] solveset(x**2 + y**2, (x, y))
 Out[1] {(1/2, 1/2)}  # FinteSet set of ordered tuple.
 ```
-#### II. Solve System of Equation: (solvesys)
+### II. Solve System of Equation: (solvesys)
 (For system of Equation, we can have this): 
 ```python
 In [0] solveset([x + y == 1, x - y == 0], (x,y))
 Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 ```
 
-#### III. 'Equations solvable by LambertW function'
+### III. 'Equations solvable by LambertW function'
 ```python
 In [0]: solveset(x + log(x))
 Out[0]: {LambertW(1)}
 
 ```
 
-#### IV. Complex Set(Plane) Infrastructure
+### IV. Complex Set(Plane) Infrastructure
+* Complex set Infrastructure is also not there (though I see a WIP PR for that), and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
 TODO
 
-* For inequality solver (or for solvers in general) we also need to extend singularities module (though useful in general), so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+
+### V. Implementing new Algorithms
+
+** In `sympy.calculus` **
+
+#### 1. Singularities
+> In general, a singularity is a point at which an equation, surface, etc., blows up or becomes degenerate. Singularities are often also called singular points.
+
+Def: TODO
+Example:  TODO
+
+* Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+
+#### 2. General Methods in Differential Calculus
+
+* `is_monotonic`
+
+**A monotonic function is a function which is either entirely nonincreasing or nondecreasing.**
+
+```python
+In [1]: (log(x)).is_monotonic
+Out[1]: True
+
+In [1]: ((x - 1)**2).is_monotonic
+Out[1]: False
+```
+
+* `is_increasing ` TODO
+
+**A function f(x) increases on an interval I if f(b)>=f(a) for all b>a, where a,b in I.**
+```python
+In [1]: Eq.is_increasing
+Out[1]: True
+
+In [1]: Eq.is_increasing
+Out[1]: False
+```
+
+
+* `is_strictly_increasing` TODO
+
+**If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
+
+```python
+In [1]: Eq.is_strictly_increasing
+Out[1]: True
+
+In [1]: Eq.is_strictly_increasing
+Out[1]: False
+```
+
+* `is_decreasing` TODO
+
+**A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
+
+```python
+In [1]: Eq.is_decreasing
+Out[1]: True
+
+In [1]: Eq.is_decreasing
+Out[1]: False
+```
+
+* `is_strictly_decreasing` TODO
+
+**If f(b)<f(a) for all b>a, the function is said to be strictly decreasing.**
+
+```python
+In [1]: Eq.is_strictly_decreasing
+Out[1]: True
+
+In [1]: Eq.is_strictly_decreasing
+Out[1]: False
+```
+
+-----------------
 
 * inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It is related to the next point below. 
 
 * All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
-
-* We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
-
-* Complex set Infrastructure is also not there (though I see a WIP PR for that), and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-
 
 I would love to get feedback from the community before presenting my proposal.
 
@@ -163,4 +236,7 @@ TODO
 * I plan to actively maintain my code and do Bug-fixing/Reviewing in SymPy even after my GSoC time period is over.
 
 ## References
-* Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
+* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
+* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
