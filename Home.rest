@@ -176,13 +176,12 @@ and looking for the pages starting with "old wiki". When these are updated, the
 header should be changed and the file moved to remove the "old wiki"
 designation.
 
-License
+License [[SymPy|http://sympy.org]]
 =======
 
 Unless stated otherwise, everything on this wiki is licensed under the same
-terms as SymPy, i.e. [[modified
-BSD|http://www.opensource.org/licenses/bsd-license.php]] license. This is so
-that we can take anything from here and add it to the SymPy tarball as a
+terms as SymPy, i.e. [[modified BSD|http://www.opensource.org/licenses/bsd-license.php]] license. 
+This is so that we can take anything from here and add it to the SymPy tarball as a
 documentation. See [[License choice]] for the motivation and discussion behind
 that choice.
 
