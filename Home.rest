@@ -180,8 +180,8 @@ License
 =======
 
 Unless stated otherwise, everything on this wiki is licensed under the same
-terms as SymPy, i.e. [modified
-BSD](http://www.opensource.org/licenses/bsd-license.php) license. This is so
+terms as SymPy, i.e. [[modified
+BSD|http://www.opensource.org/licenses/bsd-license.php]] license. This is so
 that we can take anything from here and add it to the SymPy tarball as a
 documentation. See [[License choice]] for the motivation and discussion behind
 that choice.
