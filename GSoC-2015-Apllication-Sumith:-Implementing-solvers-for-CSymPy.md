@@ -43,8 +43,17 @@ Solving equations are at the core of computer algebra and having a fast and robu
 ##Implementation details
 
 ##Timeline
+
 ###Community Bonding
-###Week 1
-###Week 1
-###Week 1
-###Week 1
+
+###Week 1-4
+
+###Week 5-8
+
+###Week 9-12
+
+###Week 13 
+
+###Post GSoC
+
+##References
