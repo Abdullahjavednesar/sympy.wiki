@@ -86,7 +86,7 @@ Fix Issue #8783 , #8777, #8613, #8252.
 Here is a brief Overview.
 > *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
 
-Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` becomes as powerful as `solve`. It is also a milestone for 0.8 release. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
+Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` fixes all the mess around `solve`. It is also a milestone for 0.8 release. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
 I, on my part have to extend the solveset module to support solving Multivariate and System of Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
 
 My Project Introduction Mail ( Pasted from [SymPy Mailing List](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk) )
