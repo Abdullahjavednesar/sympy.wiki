@@ -5,8 +5,8 @@ for SymPy to be an organization.
 NOTE: Do not use any markup in this document. We have to copy-paste the text
 to the application. All URLs should be in plain text.
 
-If you want to add a comment or a TODO, use an html comment ( `<!-- like this -->` so
-that it doesn't accidentally end up in the final application)
+If you want to add a comment or a TODO, use an html comment (`<!-- like this -->`) so
+that it doesn't accidentally end up in the final application.
 
 **If you chose "veteran" in the checkbox, please summarize your involvement in
   Google Summer of Code and the successes and challenges of your
