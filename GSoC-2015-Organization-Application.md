@@ -67,7 +67,7 @@ SymPy project leader (Aaron Meurer) participated in 2009 and 2010.  In 2011,
 Ondřej Čertík, the founder and leader of the project, asked him to step up and
 be the leader of the project. Aaron would have never have heard of the project
 and would not be doing any work at all for open source were it not for the
-Google Summer of Code program.  Last year, four of the ten mentors were
+Google Summer of Code program.  Last year, five of the ten mentors were
 previous GSoC students.
 
 For almost all of the projects, it is almost certain that they would have
