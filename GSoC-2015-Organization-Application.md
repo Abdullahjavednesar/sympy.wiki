@@ -167,14 +167,14 @@ developments, leading to things like pull requests against students' code.
 
 **What is your plan for dealing with disappearing students?**
 
-To begin with, we structure our application to try to pick students who will 
+To begin with, we structure our application to try to pick students who will
 not disappear.  We require all students to have submitted at least one patch
 that passes review and is pushed into the code base in order to be considered.
 This will show that they are dedicated, because they must be willing to learn
 the code base enough to try fixing part of it, and be willing to stick around
 for the review process.  It will also help prevent us from accepting students
 who are unable to complete the project by ensuring that they are competent
-enough to learn the basics of git and work within our prefered workflow.  The
+enough to learn the basics of git and work within our preferred workflow.  The
 patch submission process requires that the student communicate with the
 community in the review process, especially since first patches tend to
 require work before they can go in.  This will also help us to determine the
@@ -313,7 +313,7 @@ invariably be from other GSoC students, since they tend to be the most active
 contributors during the summer time). That way, they will become more
 integrated in our community and hopefully more likely to stay after the GSoC
 is over. Historically, students that were active in our PR queue were more
-likely to stay afterwards.
+likely to stay afterwords.
 
 Making sure that the accepted students stick around has been the most
 important thing for us (besides their actually finishing their projects),
