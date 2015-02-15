@@ -57,7 +57,7 @@ projects. The details are here:
 
 [[https://github.com/sympy/sympy/wiki/gsoc-2014-report]]
 
-A total of 47 out of 48 GSoC projects (46 out of 47 students) were successful,
+A total of 47 out of 48 GSoC projects (44 out of 45 students) were successful,
 and they incredibly boosted SymPy's development. Some of the students who did
 this program have continued developing for SymPy after the program ended,
 again helping to boost the program.  Not only are these students sticking
