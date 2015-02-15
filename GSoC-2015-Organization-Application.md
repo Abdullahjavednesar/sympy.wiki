@@ -81,9 +81,9 @@ without the stipend.  Many projects require the full summer of full time work
 to bring to a usable state, making them difficult for the existing community
 to implement.  SymPy is also special in that many projects that have been
 implemented require advanced knowledge in math and related fields well beyond
-the scope of traditional computer science and Python programming, in most
+the scope of traditional computer science and Python programming.  In many
 cases the rest of the community would not have been able to implement the
-project themselves.
+project at all.
 
 **Why is your organization applying to participate in Google Summer of Code
   2015? What do you hope to gain by participating?**
@@ -111,12 +111,10 @@ projects.  Due to the highly technical nature of SymPy, many projects require
 an advanced knowledge in some mathematical area to complete. GSoC gives us the
 opportunity to find people capable of completing such projects.
 
-TODO: is it still 6 out of 15?
-
 At the time of this writing, half of the core developers with push access to
-the main development repo originated as GSoC students (6 out of 15), including
-the lead developer.  Without this program, it is unlikely that any of them
-would have ever joined the project.
+the main development repo originated as GSoC students (14 out of 30),
+including the lead developer.  Without this program, it is unlikely that any
+of them would have ever joined the project.
 
 **How many potential mentors do you have for this year's program? What
 criteria did you use to select them?**
@@ -139,16 +137,15 @@ stick with that student and help him or her to complete his project.
 <!-- If anyone knows where to get a public link with a list of these people,
 add it here. -->
 
-TODO: still 15?
 
-In particular, fifteen people have push access to the main SymPy repository at
-the time of writing this text. Those are people that have already proven to be
-part of the SymPy community and proven that they can be trusted. This is an
-obvious pool of people to choose from. However, in the past, we also had
-excellent experience when we choose a mentor from outside this pool, for
-example a university professor familiar with the field of the project. In that
-case, we assigned a backup mentor from the above pool, so that the student can
-work with both and has a guidance as how to write his code and get it in.
+In particular, 30 have push access to the main SymPy repository at the time of
+writing this text. Those are people that have already proven to be part of the
+SymPy community and proven that they can be trusted. This is an obvious pool
+of people to choose from. However, in the past, we also had excellent
+experience when we choose a mentor from outside this pool, for example a
+university professor familiar with the field of the project. In that case, we
+assigned a backup mentor from the above pool, so that the student can work
+with both and has a guidance as how to write his code and get it in.
 
 In 2011, we made a big push for students to be active in the community, so
 that instead of just talking with their mentors directly, they ask questions
