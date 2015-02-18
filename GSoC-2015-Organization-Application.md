@@ -362,8 +362,8 @@ things, though often they will still sometimes submit bug reports or patches.
 We will try to accept students who are likely to become regular contributors
 to the community after the program ends, because that will benefit SymPy the
 most.  But we do realize that people can become interested in other things, so
-while we do not require this of students (if it were even possible to require
-such a thing), we let them know that our expectation, as well as the
+we do not require this of students (if it were even possible to require such a
+thing), but we do let them know that our expectation, as well as the
 expectation of the GSoC program, is to "contribute to open source, while
 getting paid, and stick around later and contribute more," as opposed to
 "getting paid, while contributing to open source, and move on after the job is
