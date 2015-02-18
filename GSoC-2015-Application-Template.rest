@@ -21,8 +21,7 @@ Things to do
 * You will need to create an account on GitHub and send a patch.  See below.
 
 * If you need help with anything, ask on the `SymPy list
-  <http://groups.google.com/group/sympy>`_ or our IRC channel (`#sympy on
-  Freenode <irc://irc.freenode.net/sympy>`_) or Gitter
+  <http://groups.google.com/group/sympy>`_ or Gitter
   (https://gitter.im/sympy/sympy) (don't be afraid if you don't
   know git for example. We'll teach you everything that is needed, the only
   required thing from you is enthusiasm and willingness to learn new things).
@@ -68,14 +67,12 @@ You the person
 
 * Short bio / overview of your background
 
-* How can we contact you (email, IRC handle, GitHub username, Google Code
-  username, etc.)?  This information will help us associate all of your
-  various usernames with you.
+* How can we contact you (email, GitHub username, etc.)?  This information
+  will help us associate all of your various usernames with you.
 
   - Email
-  - IRC Handle
   - GitHub username
-  - Google Code usernames
+  - Any other user name you want us to know about
 
 Also, please use your full real name in your Melange profile, so that it
 appears in the proposal list.
