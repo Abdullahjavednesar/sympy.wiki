@@ -145,7 +145,7 @@ with the primary mentor as an active contributor.
 
 In 2011, we made a big push for students to be active in the community, so
 that instead of just talking with their mentors directly, they ask questions
-on the public mailing list or IRC channel, where even if the mentor is the
+on the public mailing list or Gitter chat, where even if the mentor is the
 only one to answer, everyone will see and have a chance to comment.  We found
 that this led to a huge increase in involvement after the program. Five of the
 nine students from 2011 are still active in the community a year later, and
@@ -181,7 +181,7 @@ success and permanence of a student.
 We require each student to start a blog, if they don't already have one, and
 to blog once a week about their progress.  We will additionally require that
 the mentors and the students meet at least once a week, by whatever method is
-best for the two of them (email, the mailing list, IRC, etc., though we
+best for the two of them (email, the mailing list, Gitter, etc., though we
 encourage those methods that are public to the community).  However, we will
 also try to get the students to stay in touch with the entire community
 through the mailing list.
@@ -284,20 +284,28 @@ try to get them involved in our community.  If we find that a student cannot
 do these fundamental things, then he or she will not be accepted to the
 program, even if their work and application are otherwise high quality.
 
+In recent years, the patch requirement has become more of a bare minimum than
+a requirement. The increasing popularity of Google Summer of Code and our
+limited number of mentors generally makes the program competitive, so that the
+best students, who we end up accepting, typically go beyond these base
+requirements.
+
 During the program, they need to blog once a week about their progress and are
 encouraged to become active members of our community.  The mentors will also
 have a meeting with the students regularly (once a week) to monitor their
 progress.  We will leave this up to the mentor and the student to schedule,
-because they may have problematic schedules to synchronize, but we will
-encourage them to do any meeting publicly, such as on our logged public IRC
-channel, so that it is public to the entire community.  If it is more
-accessible to the mentor and student to meet in over some other medium (e.g.,
-over phone or in person), we will ask them to provide minutes of the meeting
-somehow (for example, on the student's blog).
+because they may have problematic schedules to synchronize, not to mention
+that they are often in distant timezones, but we will encourage them to do any
+meeting publicly, such as on our logged public chat room on Gitter, so that it is
+public to the entire community.  If it is more accessible to the mentor and
+student to meet in over some other medium (e.g., over phone or in person), we
+will ask them to provide minutes of the meeting somehow (for example, on the
+student's blog). Public meetings are highly preferred, however, as it makes it
+easier for the org admins to notice if a student or mentor has disappeared.
 
 In general, we will try to teach the students that it is better to do things
 publicly.  For example, we will encourage them to ask questions on our mailing
-list or IRC channel rather than over a private email or private IRC chat.
+list or Gitter chat rather than over a private email or private chat.
 Even if the mentor is the only person who responds to the question, the whole
 community will be involved.  This will teach the student good habits about
 interaction in open source.  In the past, we have found that it is those
