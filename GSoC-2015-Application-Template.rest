@@ -166,10 +166,9 @@ patch and get it pushed into our current master. To do this:
   from our `easy to fix issues list
   <http://code.google.com/p/sympy/issues/list?q=label:EasyToFix>`_. Aside from
   the issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from
-  the command line with the following: ``grep -r -H "TODO"`` . You could also
-  search for NotImplementedErrors and XFAILs).  You could also play with SymPy
-  and find something that needs fixing or that could be implemented, and do
-  it.
+  the command line with ``git grep "TODO"`` . You could also search for
+  NotImplementedErrors and XFAILs).  You could also play with SymPy and find
+  something that needs fixing or that could be implemented, and do it.
 
 * Your patch must be code-related, not documentation. If your project will use
   a language other than Python (e.g., JavaScript), you should submit patches
