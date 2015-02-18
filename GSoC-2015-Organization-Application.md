@@ -134,18 +134,14 @@ meets the above qualifications wants to mentor a particular student, we will
 let him/her, because that person is the most likely to be the best person to
 stick with that student and help him or her to complete his project.
 
-<!-- If anyone knows where to get a public link with a list of these people,
-add it here. -->
-
-
-In particular, 30 have push access to the main SymPy repository at the time of
-writing this text. Those are people that have already proven to be part of the
-SymPy community and proven that they can be trusted. This is an obvious pool
-of people to choose from. However, in the past, we also had excellent
-experience when we choose a mentor from outside this pool, for example a
-university professor familiar with the field of the project. In that case, we
-assigned a backup mentor from the above pool, so that the student can work
-with both and has a guidance as how to write his code and get it in.
+We require all our mentors to be active contributors with push access to the
+repo. Those are people that have already proven to be part of the SymPy
+community and proven that they can be trusted. This is an obvious pool of
+people to choose from. In the past, we had mentors from outside this pool, for
+example a university professor familiar with the field of the
+project. However, such mentors tend to be poorer, because they are not active
+in the community.  We would only choose such mentors to be secondary mentors,
+with the primary mentor as an active contributor.
 
 In 2011, we made a big push for students to be active in the community, so
 that instead of just talking with their mentors directly, they ask questions
