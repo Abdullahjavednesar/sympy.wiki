@@ -195,15 +195,19 @@ that work, so that the mentor and the community can start reviewing it, and so
 that it can be pushed in as soon as it is ready, so that it doesn't grow
 stale.
 
-If, despite these things, a student disappears, or does not work up to his or
-her potential, the mentor and the SymPy organization admins will try to sit
-down with the student in an IRC conversation or via some other medium to try
-to see what is holding him or her back and how he or she can be brought back
-on track.  If necessary, we may need to adjust the goals as originally stated
-in the student's application, because it is better for a student to do a
-reduced amount of work than to do nothing at all.  If the student stops being
-responsive, we will require him/her to report daily on what work he or she
-did, or suffer failure.
+These two things (the blog and pushing often) will allow us to notice when
+students have disappeared sooner, so that we can take action and hopefully
+remedy the situation so that the student does not fail. If a student
+disappears or does not work up to his or her potential, the mentor and the
+SymPy organization admins will try to sit down with the student in an IRC
+conversation or via some other medium to try to see what is holding him or her
+back and how he or she can be brought back on track.  If necessary, we may
+need to adjust the goals as originally stated in the student's application,
+because it is better for a student to do a reduced amount of work than to do
+nothing at all.  If the student stops being responsive, we will require
+him/her to report daily on what work he or she did, or suffer failure. We have
+done these things in the past, and it has helped students who would otherwise
+have failed to complete enough work that we can satisfactorily pass them.
 
 If that doesn't help, then before failing him or her, we will raise the issue
 among all the mentors.  In the past it was discussed with the Python Software
@@ -221,7 +225,9 @@ We believe that it should not come as an honest surprise to the student if he
 or she is ultimately failed.
 
 From the students that SymPy had so far, one project had to be ended at
-midterm, and we followed the above procedure in that case.
+midterm, and we followed the above procedure in that case. Other projects
+started to decline after the midterm, but we were able to turn them around
+before the final.
 
 **What is your plan for dealing with disappearing mentors?**
 
