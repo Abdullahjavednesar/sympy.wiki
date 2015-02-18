@@ -199,15 +199,16 @@ These two things (the blog and pushing often) will allow us to notice when
 students have disappeared sooner, so that we can take action and hopefully
 remedy the situation so that the student does not fail. If a student
 disappears or does not work up to his or her potential, the mentor and the
-SymPy organization admins will try to sit down with the student in an IRC
-conversation or via some other medium to try to see what is holding him or her
-back and how he or she can be brought back on track.  If necessary, we may
-need to adjust the goals as originally stated in the student's application,
-because it is better for a student to do a reduced amount of work than to do
-nothing at all.  If the student stops being responsive, we will require
-him/her to report daily on what work he or she did, or suffer failure. We have
-done these things in the past, and it has helped students who would otherwise
-have failed to complete enough work that we can satisfactorily pass them.
+SymPy organization admins will try to sit down with the student in a Google
+hangout conversation or via some other medium to try to see what is holding
+him or her back and how he or she can be brought back on track.  If necessary,
+we may need to adjust the goals as originally stated in the student's
+application, because it is better for a student to do a reduced amount of work
+than to do nothing at all.  If the student stops being responsive, we will
+require him/her to report daily on what work he or she did, or suffer
+failure. We have done these things in the past, and it has helped students who
+would otherwise have failed to complete enough work that we can satisfactorily
+pass them.
 
 If that doesn't help, then before failing him or her, we will raise the issue
 among all the mentors.  In the past it was discussed with the Python Software
@@ -241,15 +242,18 @@ how reliable they are. We will be more cautious with new mentors, being sure
 to always pair them with a more seasoned mentor.
 
 Furthermore, we encourage students to interact with the whole community, and
-ask the whole community for help (i.e., on the IRC channel or on the mailing
-list) if they have a problem, rather than asking just one person.  This will
-help them to become better members of the community and will also make it
-easier for the whole community to monitor their progress, as well as increase
-the chance of the students to stick around after the GSoC is over.  Hopefully,
-in the unlikely case that a mentor disappears or even if he or she has to
-become less available for a little while, it will not be a huge issue for this
-reason.  Additionally, in the past, exceptional GSoC students have helped each
-other out, though obviously we will not rely on this happening.
+ask the whole community for help (i.e., on the Gitter chat room or on the
+mailing list) if they have a problem, rather than asking just one person.
+This will help them to become better members of the community and will also
+make it easier for the whole community to monitor their progress, as well as
+increase the chance of the students to stick around after the GSoC is over.
+It will also make it easier as an org admin to notice if a student or mentor
+has disappeared, because we will see that there has been no communication from
+them. Hopefully, in the unlikely case that a mentor disappears or even if he
+or she has to become less available for a little while, it will not be a huge
+issue for this reason.  Additionally, in the past, exceptional GSoC students
+have helped each other out, though obviously we will not rely on this
+happening.
 
 We will also make sure to not request or assign too many slots. For example,
 if we have ten mentors, then we should not request ten slots, because that
@@ -259,7 +263,8 @@ disappears. It would be better to only request five slots in that case.
 If, given the above, there is still some problem, both of the admins, Aaron
 Meurer (the current project leader) and Ondřej Čertík (the former project
 leader) are ready to step up and become a mentor or co-mentor for any project
-if needed.
+if needed.  This has happened in the past, and we were able to mentor the
+student to success (we also will not allow these people to mentor any more).
 
 As shown by the past years of our experience with GSoC, this model seems to
 work very well for us.
