@@ -60,9 +60,9 @@ You should include the following information in your proposal:
 You the person
 ^^^^^^^^^^^^^^
 
-Please put this information at the top of your proposal.
+**Please put this information at the top of your proposal.**
 
-* Name
+* Your full name
 
 * University / current enrollment
 
@@ -76,6 +76,9 @@ Please put this information at the top of your proposal.
   - IRC Handle
   - GitHub username
   - Google Code usernames
+
+Also, please use your full real name in your Melange profile, so that it
+appears in the proposal list.
 
 You the programmer
 ^^^^^^^^^^^^^^^^^^
