@@ -17,9 +17,10 @@ My proposal is to improve the quantum module in SymPy. Specifically I intend to 
 In this section I will discuss what I have since contributed, and what I intend to provide in the GSoC program.
 
 ### Current Deliverables
-Thus far, I have added functionality for calculating other quantities of interest for quantum information theory. These quantities include the Bures metric, Bures angle.... (fill in as I add).
+Thus far, I have added functionality for calculating other quantities of interest for quantum information theory. These quantities include the Bures metric, Bures angle.... (fill in as I add). This has allowed me to satisfy the submission of a patch (requirement) for the SymPy GSoC program. Furthermore, I've also attempted to add functionality for other types of operators generally found in the literature on quantum computation. This includes functionality for projective operators, .... etc. 
 
 ### Summer Deliverables
+
 
 ## Biographical Information
 I am a third year PhD student at the University of Waterloo majoring in computer science in the quantum information program. My background in quantum information and quantum computation is extensive, and I feel I have a firm grasp on how to guide the implementation of functions useful for a quantum information theorist to use. 
