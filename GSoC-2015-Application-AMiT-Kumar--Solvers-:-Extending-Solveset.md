@@ -1,3 +1,5 @@
+**Note: This is a starting point for my application.**
+
 ## About Me
 
 ### Basic Information
@@ -141,7 +143,7 @@ TODO
 
 ### V. Implementing new Algorithms
 
-** In `sympy.calculus` **
+In `sympy.calculus`
 
 #### 1. Singularities
 > In general, a singularity is a point at which an equation, surface, etc., blows up or becomes degenerate. Singularities are often also called singular points.
@@ -154,6 +156,10 @@ Example:  TODO
 #### 2. General Methods in Differential Calculus
 
 * `is_monotonic`
+* `is_increasing ` TODO
+* `is_strictly_increasing` TODO
+* `is_decreasing` TODO
+* `is_strictly_decreasing` TODO
 
 **A monotonic function is a function which is either entirely nonincreasing or nondecreasing.**
 
@@ -165,7 +171,7 @@ In [1]: ((x - 1)**2).is_monotonic
 Out[1]: False
 ```
 
-* `is_increasing ` TODO
+
 
 **A function f(x) increases on an interval I if f(b)>=f(a) for all b>a, where a,b in I.**
 ```python
@@ -177,7 +183,7 @@ Out[1]: False
 ```
 
 
-* `is_strictly_increasing` TODO
+
 
 **If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
 
@@ -189,7 +195,7 @@ In [1]: Eq.is_strictly_increasing
 Out[1]: False
 ```
 
-* `is_decreasing` TODO
+
 
 **A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
 
@@ -200,8 +206,6 @@ Out[1]: True
 In [1]: Eq.is_decreasing
 Out[1]: False
 ```
-
-* `is_strictly_decreasing` TODO
 
 **If f(b)<f(a) for all b>a, the function is said to be strictly decreasing.**
 
