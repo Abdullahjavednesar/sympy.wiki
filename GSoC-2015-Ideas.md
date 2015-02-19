@@ -817,6 +817,7 @@ your link-id from http://www.google-melange.com.
 * Sean Vig (flacjacket)
 * Jason Moore (moorepants) - physics.vector, physics.mechanics, PyDy
 * Gilbert Gede (gilbertgede) - physics.vector, physics.mechanics, PyDy
+* Sachin Joglekar (srjoglekar246) - sympy.vector, physics.vector
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
