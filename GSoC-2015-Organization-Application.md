@@ -205,8 +205,8 @@ him or her back and how he or she can be brought back on track.  If necessary,
 we may need to adjust the goals as originally stated in the student's
 application, because it is better for a student to do a reduced amount of work
 than to do nothing at all.  If the student stops being responsive, we will
-require him/her to report daily on what work he or she did, or suffer
-failure. We have done these things in the past, and it has helped students who
+require him/her to report daily on what work he or she did, and also setup a concrete plan that the student must complete otherwise he or she will be failed. 
+We have done these things in the past, and it has helped students who
 would otherwise have failed to complete enough work that we can satisfactorily
 pass them.
 
