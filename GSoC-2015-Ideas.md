@@ -588,6 +588,10 @@ questions about the CSymPy related topics.
 
 ## Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
+### Code Generation
+
+Code generation needs to support more backends, e.g. numba, python, javascript, etc. We also need better support for vectorizing (ufuncifying) sequences of expressions that use a common cse() call. 
+
 ### SymPy subprojects related to GUIs and user interaction
 
 #### SymPy Live and SymPy Gamma (on Google App Engine)
