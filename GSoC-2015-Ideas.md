@@ -808,15 +808,15 @@ your link-id from http://www.google-melange.com.
 
 * Aaron Meurer (asmeurer)
 * Mateusz Paprocki (mattpap)
-* Jim Crist (jcrist) [physics.vector, physics.mechanics, PyDy]
+* Jim Crist (jcrist) - code generation, physics.vector, physics.mechanics, PyDy
 * Ondřej Čertík (certik)
 * Tim Lahey (tjlahey)
 * Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
 * Harsh Gupta (hargup) - solvers
 * David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
 * Sean Vig (flacjacket)
-* Jason Moore (moorepants) [physics.vector, physics.mechanics, PyDy]
-* Gilbert Gede [physics.vector, physics.mechanics, PyDy]
+* Jason Moore (moorepants) - physics.vector, physics.mechanics, PyDy
+* Gilbert Gede (gilbertgede) - physics.vector, physics.mechanics, PyDy
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
