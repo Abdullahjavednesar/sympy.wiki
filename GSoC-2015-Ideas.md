@@ -559,7 +559,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 
 ### Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)
 
-* See https://pydy.org/gsoc_2015_ideas
+* See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
 
 ## Detailed subprojects in CSymPy
 
