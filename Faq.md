@@ -81,7 +81,7 @@ This makes the code much clearer.
 
 ## How good is SymPy's performance?
 
-SymPy is efficient enough for interactive use as an advanced calculator. SymPy is written entirely in Python, and the speed seems comparable to Maxima. Mathematica and Maple are faster, and if speed is important for your application, use our very fast C++ version: [[CSymPy|https://github.com/sympy/csympy]], which is a subset of SymPy, can seamlessly convert expressions to and from SymPy and is roughly as fast as Mathematica or Maple. The goal of CSymPy is to be the fastest CAS, it's a work in progress.
+SymPy is efficient enough for interactive use as an advanced calculator. SymPy is written entirely in Python, and the speed seems comparable to Maxima. Mathematica and Maple are faster, and if speed is important for your application, use our very fast C++ version: [[CSymPy|https://github.com/sympy/csympy]], which is a subset of SymPy, can seamlessly convert expressions to and from SymPy and is roughly as fast as Mathematica or Maple. The goal of CSymPy is to be the fastest CAS (when used together with SymPy), it's a work in progress.
 
 ## Where is SymPy going to? What are the nearest plans?
 
