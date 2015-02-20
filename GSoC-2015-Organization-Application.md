@@ -121,7 +121,7 @@ criteria did you use to select them?**
 
 <!-- Make sure to update this number before submitting -->
 
-We currently have 9 mentors signed up (see the bottom of our ideas page,
+We currently have 12 mentors signed up (see the bottom of our ideas page,
 [[https://github.com/sympy/sympy/wiki/gsoc-2015-ideas]]). They have been
 chosen from members of the community who have shown themselves to be committed
 to the development of SymPy.  This means that they will be familiar both with
