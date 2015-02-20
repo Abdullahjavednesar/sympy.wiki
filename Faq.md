@@ -8,7 +8,7 @@
 * How do I turn off caching?
 * Is there a method to get a list with all symbols in an expression?
 * How can I make my editor highlight trailing whitespace red?
-* How to connect to our IRC channel?
+* How to connect to our Gitter channel?
 * Why doesn't changing one variable change another that depends it?
 * When I copy and paste an expression during interactive work, why do I get a different answer?
 * How can I get SymPy to not change what I enter?
@@ -174,30 +174,11 @@ match WhitespaceEOL /\s\+\%#\@<!$/
 
 Alternately, use `M-x customize-variable show-trailing-whitespace`.
 
-## How to connect to our IRC channel?
+## How to connect to our Gitter channel?
 
-We are at #sympy at FreeNode ([irc://irc.freenode.net/sympy](irc://irc.freenode.net/sympy)).
+Our Gitter channel is at https://gitter.im/sympy/sympy, just click on the link and connect using GitHub.
 
-To connect there, just start some irc program. Ondrej uses XChat (but you can use any other irc client):
-
-http://www.xchat.org/
-
-if you use Ubuntu or Debian, just do:
-
-```bash
-apt-get install xchat
-```
-
-Start it, it will ask you to select a nick (select some) and connect
-to a network, connect to "FreeNode" (select it from the list) and then
-after you connect, type
-
-```irc
-/join #sympy
-```
-
-and that's it. If you have any troubles, please ask on our [[mailinglist|http://groups.google.com/group/sympy]].
-
+For reference, we used to use IRC, at #sympy at FreeNode ([irc://irc.freenode.net/sympy](irc://irc.freenode.net/sympy)), but we do not anymore.
 
 ## Why doesn't changing one variable change another that depends it?
 
