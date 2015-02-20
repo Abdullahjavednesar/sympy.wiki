@@ -3,16 +3,11 @@
 ## About Me
 
 ### Basic Information
-**Name**: AMiT Kumar
-
-**University**: [Delhi Technological University, India](http://dce.edu/)
-
-**Email**: dtu.amit@gmail.com
-
-**Github/IRC**: [aktech](https://github.com/aktech/sympy)
-
-**Website**: [iamit.in](http://iamit.in/)
-
+**Name**: AMiT Kumar <br/>
+**Email**: dtu.amit@gmail.com <br/>
+**University**: Delhi Technological University, India <br/>
+**Github/IRC**: [aktech](https://github.com/aktech/sympy) <br/>
+**Website**: [iamit.in](http://iamit.in/) <br/>
 **Blog**: [blog.iamit.in](http://iamit.in/blog)
 
 ## Personal Background
@@ -56,23 +51,17 @@ There is some discussion needed to handle some cases, i.e. disallow oo as soluti
 Fix Issue #8783 , #8777, #8613, #8252.
 
 * **(Merged)** [PR #8835](https://github.com/sympy/sympy/pull/8835) : Add Interval convenience Methods, such as 
-```python
->>> Interval.Ropen(0, 1)
-[0, 1)
->>> Interval.Lopen(0, 1)
-(0, 1]
->>> Interval.open(0, 1)
-(0, 1)
-```
+`Interval.Ropen(0, 1)` : [0, 1) `Interval.Lopen(0, 1)` : (0, 1] `Interval.open(0, 1)` : (0, 1) : This was suggested by Chris.
 
 * **(Merged)** [PR #8519](https://github.com/sympy/sympy/pull/8846) : Fix floor(x -/+ S.Half).is_even for negative even x & Fix is_positive for gamma. Closes #8519 
- 
-* **(UnMerged)**  TODO
 
-* **(Merged)** [**Documentation**] [PR #8846](https://github.com/sympy/sympy/pull/8846) : Add Sphinx docs for `solveset` Closes #8725  
+* **(Merged)** [PR #8846](https://github.com/sympy/sympy/pull/8846) : Add Sphinx docs for `solveset` Closes #8725  
 
+* **(Merged)** [PR #9013](https://github.com/sympy/sympy/pull/9013): Remove C from sympy.solvers for non-cylic imports, This was in continuation of Joachim's effort to remove C.
+* **(Merged)** [PR #9008](https://github.com/sympy/sympy/pull/9008): Extend Catalan number to negative numbers
+* **(Merged)** [PR #8976](https://github.com/sympy/sympy/pull/8976): Fix `solve_univariate_inequality` to handle infinity : This was an improvement for my previous attempt at improving handling of infinity for inequalities, which was the culprit for wrong results in `as_set` as well.
 
-## Issue/Bugs Reported:
+### Bugs/Issues reported:
 * [Issue #8783](https://github.com/sympy/sympy/issues/8783) : `solve(x < oo)` and `solve(x > -oo)` returns `False`,
 **Caught and Fixed**.
 * [Issue #8777](https://github.com/sympy/sympy/issues/8777) : `And(x > 2,x < oo).as_set()` returns `EmptySet()` ,
@@ -182,9 +171,6 @@ In [1]: Eq.is_increasing
 Out[1]: False
 ```
 
-
-
-
 **If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
 
 ```python
@@ -194,8 +180,6 @@ Out[1]: True
 In [1]: Eq.is_strictly_increasing
 Out[1]: False
 ```
-
-
 
 **A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
 
