@@ -1,9 +1,5 @@
 # GSoC 2015 Project Ideas
 
-**Note: This page has not yet been updated to remove those ideas that have
-already been implemented.  Please ask on our mailing list if you are
-unsure.**
-
 This is the list of ideas for students wishing to apply for Google Summer of
 Code 2015. For more information on how to apply, see
 [[GSoC-2015-Application-Template]].
