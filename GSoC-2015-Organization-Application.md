@@ -373,17 +373,6 @@ finished."
   new organization applying this year? If so, please list their name(s)
   here.** *NOTE: This question is optional*
 
-**Is there anything else we should know or you'd like to tell us that doesn't
-  fit anywhere else on the application?** *NOTE: This question is optional*
-
-<!-- Anything we should put here? -->
-
-## BELOW IS LAST YEAR'S APPLICATION. PLEASE INTEGRATE IT INTO THIS YEAR'S QUESTIONS AND DELETE
-
-**Are you an established or larger organization who would like to vouch for a
-  new organization applying this year? If so, please list their name(s)
-  here.** (not required)
-
 We'd like to vouch for the PyDy project (http://pydy.org). The PyDy project
 aims to build the tools needed to derive, simulate, and visualize multibody
 dynamic systems (i.e. robots, musculoskeletal models, vehicles, machinery,
@@ -399,6 +388,13 @@ program and maintain a quality project.
 PyDy participated in GSoC last year under the umbrella of the PSF. Jason
 Moore and Chris Dembia, their org admins, did an excellent job of mentoring their
 students: two of SymPy students and one PSF student.
+
+**Is there anything else we should know or you'd like to tell us that doesn't
+  fit anywhere else on the application?** *NOTE: This question is optional*
+
+<!-- Anything we should put here? -->
+
+## BELOW IS LAST YEAR'S APPLICATION. PLEASE INTEGRATE IT INTO THIS YEAR'S QUESTIONS AND DELETE
 
 # Links (This is not part of the application)
 
