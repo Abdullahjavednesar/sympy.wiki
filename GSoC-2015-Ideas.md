@@ -42,41 +42,61 @@ accepted. All of them are equally good and your chances depend on the quality
 of your application. As already said, you can very well submit your own idea
 not listed here.
 
+
 ## Table of Contents
 
-* High Priority
-    * Assumptions
-* Detailed Projects: Mathematics
-    * Solvers
-    * Group theory
-    * Risch algorithm for symbolic integration
-    * Ordinary Differential Equations
-    * Series expansions
-    * Cylindrical algebraic decomposition
-    * Polynomials module
-        * Efficient Groebner bases and their applications
-        * Multivariate polynomials and factorization
-        * Univariate polynomials over algebraic domains
-    * Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
-    * Linear Algebra: Tensor core
-    * Step*by*step Expression Manipulation
-* Detailed subprojects in Physics
-    * Symbolic quantum mechanics (sympy.physics.quantum)
-        * Abstract Dirac notation
-        * Implement All Known Analytical Solutions to Quantum Mechanical Systems
-        * Position and momentum basis functions
-        * Symbolic quantum computing
-        * Second quantization capabilities
-    * Symbolic classical mechanics in SymPy (sympy.physics.mechanics)
-* Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
-    * SymPy subprojects related to GUIs and user interaction
-        * SymPy Live and SymPy Gamma (on Google App Engine)
-    * Parsing
-    * Improve the plotting module
-    * Benchmarks
-* Other Related Projets
-* Ideas
+<!-- Generate the TOC below with (https://github.com/thlorenz/doctoc):
 
+doctoc.js --title " " GSoC-2015-Ideas.md
+
+-->
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+ 
+
+- [High Priority](#high-priority)
+  - [Assumptions](#assumptions)
+- [Detailed Projects: Mathematics](#detailed-projects-mathematics)
+  - [Solvers](#solvers)
+  - [Group theory](#group-theory)
+  - [Risch algorithm for symbolic integration](#risch-algorithm-for-symbolic-integration)
+  - [Ordinary Differential Equations](#ordinary-differential-equations)
+  - [Series expansions](#series-expansions)
+  - [Cylindrical algebraic decomposition](#cylindrical-algebraic-decomposition)
+  - [Polynomials module](#polynomials-module)
+    - [Efficient Groebner bases and their applications](#efficient-groebner-bases-and-their-applications)
+    - [Multivariate polynomials and factorization](#multivariate-polynomials-and-factorization)
+    - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
+  - [Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation](#concrete-module-implement-karr-algorithm-a-decision-procedure-for-symbolic-summation)
+  - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
+  - [Step-by-step Expression Visualization](#step-by-step-expression-visualization)
+    - [A Strategy for step-by-step](#a-strategy-for-step-by-step)
+- [Detailed subprojects in Physics](#detailed-subprojects-in-physics)
+  - [Symbolic quantum mechanics (sympy.physics.quantum)](#symbolic-quantum-mechanics-sympyphysicsquantum)
+    - [Abstract Dirac notation](#abstract-dirac-notation)
+    - [Implement All Known Analytical Solutions to Quantum Mechanical Systems](#implement-all-known-analytical-solutions-to-quantum-mechanical-systems)
+    - [Position and momentum basis functions](#position-and-momentum-basis-functions)
+    - [Symbolic quantum computing](#symbolic-quantum-computing)
+    - [Second quantization capabilities](#second-quantization-capabilities)
+  - [Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)](#symbolic-vector-calculus-and-classical-mechanics-in-sympy-sympyphysicsvector-and-sympyphysicsmechanics)
+- [Detailed subprojects in CSymPy](#detailed-subprojects-in-csympy)
+  - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
+  - [Implement Fast Series Expansion](#implement-fast-series-expansion)
+  - [Improve Python wrappers](#improve-python-wrappers)
+- [Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics](#detailed-subprojects-in-computer-science-infrastructure-guis-and-graphics)
+  - [Code Generation](#code-generation)
+  - [SymPy subprojects related to GUIs and user interaction](#sympy-subprojects-related-to-guis-and-user-interaction)
+    - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
+  - [Parsing](#parsing)
+  - [Improve the plotting module](#improve-the-plotting-module)
+  - [Benchmarks](#benchmarks)
+- [Other Related Projets](#other-related-projets)
+- [Ideas](#ideas)
+- [Non-Ideas](#non-ideas)
+- [Potential Mentors](#potential-mentors)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## High Priority
 
