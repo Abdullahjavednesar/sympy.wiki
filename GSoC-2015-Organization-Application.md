@@ -397,10 +397,8 @@ and, we'd like to vouch for their ability to mentor students under the GSoC
 program and maintain a quality project.
 
 PyDy participated in GSoC last year under the umbrella of the PSF. Jason
-Moore, in particular, their org admin, did an excellent job of mentoring their
-student, and two of our students last year had projects closely related to the
-mechanics module and were mentored by PyDy contributors, as with help from
-Jason.
+Moore and Chris Dembia, their org admins, did an excellent job of mentoring their
+students: two of SymPy students and one PSF student.
 
 # Links (This is not part of the application)
 
