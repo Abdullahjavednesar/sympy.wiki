@@ -80,9 +80,8 @@ y = Symbol('y')
 This makes the code much clearer.
 
 ## How good is SymPy's performance?
-SymPy is efficient enough for interactive use as an advanced calculator. The order-of-magnitude time to evaluate a simple algebraic operation (say, multiplying two small polynomials) is around 1/1000 of a second. Operations like limits and symbolic integration are generally much slower.
 
-SymPy is written entirely in Python. Compared to CASes written in compiled languages (including Mathematica, Maple and Maxima), SymPy is generally at least an order of magnitude (10x) slower: This is partly due to the overhead of Python, and partly because SymPy in many cases only implements the most basic algorithm. Nonetheless, experimentation has shown that that symbolic computations can be done nearly as efficiently in Python as in compiled languages by using the right data structures and designing the code to minimize various Python overheads. The [[sympycore|http://code.google.com/p/sympycore/]] project is currently attempting to redesign SymPy's internals to provide better performance, and the results are promising so far. See [[sympycore wiki: PerformanceHistory|http://code.google.com/p/sympycore/wiki/PerformanceHistory]] and [[sympycore wiki: Performance|http://code.google.com/p/sympycore/wiki/Performance]] for more details.
+SymPy is efficient enough for interactive use as an advanced calculator. SymPy is written entirely in Python, and the speed seems comparable to Maxima. Mathematica and Maple are faster, and if speed is important for your application, use our very fast C++ version: [[CSymPy|https://github.com/sympy/csympy]], which is a subset of SymPy, can seamlessly convert expressions to and from SymPy and is roughly as fast as Mathematica or Maple. The goal of CSymPy is to be the fastest CAS, it's a work in progress.
 
 ## Where is SymPy going to? What are the nearest plans?
 
