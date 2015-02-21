@@ -582,7 +582,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 [CSymPy](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
 
 Please contact the SymPy list (or Ondřej Čertík) for
-questions about the CSymPy related topics.
+questions about the CSymPy related topics. You can also ask on CSymPy's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
 
 ### Port SymPy's new Assumptions to C++
 
@@ -595,6 +595,17 @@ questions about the CSymPy related topics.
 * **Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h). They can differentiate themselves, but series expansion is not implemented yet.
 * **Idea**: Implement fast series expansion by following the similar design in SymPy. Add the `.taylor_term()` method that efficiently returns the n-th Taylor term. Then implement general machinery that uses this to return a series expansion
 * **Difficulty**: medium
+
+### Port SymPy's fast sparse polynomials to C++
+
+* **Status**: Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
+* **Idea**: The polynomials should support more operations and allow seamless conversion to and from CSymPy's symbolic expression. The sparse polys in SymPy use a tuple of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a dictionary (hashtable) where you simply store the coefficients, so `3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse representation.
+The exponents however can be packed into one integer, e.g. if each requires 8 bits, then you need total of 24 bits and you can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So you pack them into one integer, that's called Kronecker substitution, and then you use just that integer as the key in the hashtable, so everything becomes much faster. Also, multiplying two monomials then just becomes adding the ints of exponents, etc. Of course, if the exponents are too large to be packed, then the code needs to notice this and raise an exception, the user then needs to use the tuple representation (std::vector<int> in C++, though std::array is faster, as std::vector is allocating on heap, so Piranha implements its own fast small vector that uses static allocation).
+The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all CSymPy integers, it should speed things up considerably.
+The hashtable should be tailored for this purpose, so [Piranha](https://github.com/bluescarni/piranha/) stores the values directly in the array (if there is only one value in a bucket), only if there is more values in a bucket, it uses a linked list I think. Also, there is a trick to use a 1:1 hash function, Piranha uses that.
+finally, we also need polynomials with rational coefficients and probably rational exponents as well, etc.
+* **Difficulty**: medium
+
 
 ### Improve Python wrappers
 
