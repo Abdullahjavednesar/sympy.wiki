@@ -18,7 +18,7 @@ I have about 5 months of experience with Git/Github and work on Ubuntu 14.04 and
 
 #Contributions to SymPy
 
-I starting following the SymPy community in December and made my first PR in January. Since then, I worked on a number of bug fixes and continue to follow the day to day developments. 
+I started following the SymPy community in December and made my first PR in January. Since then, I worked on a number of bug fixes and continue to follow the day to day developments. 
 
 ##Merged PRs
 
@@ -58,3 +58,66 @@ I starting following the SymPy community in December and made my first PR in Jan
 * Issue [#8928](https://github.com/sympy/sympy/issues/8928) **default_sort_key puts x before sqrt(x)**
    
    Resulted in PR [#8950](https://github.com/sympy/sympy/pull/8950). **WIP**
+
+
+#Project Idea
+
+##Introduction
+I wish to work on improving the PDE solver module created by Manoj Kumar in 2013 via this [PR](https://github.com/sympy/sympy/pull/1970). I chose this project because of my familiarity with the topic and also because this module has not developed with the rest of SymPy. I would like to extend it's functionality by implementing 2 methods. 
+
+####Method of Characteristics
+
+Currently, the Partial Differential Equations solver in SymPy is capable of finding the general solutions of 1st Order Linear and semi-linear PDEs of a certain type. For example :
+
+```python
+>>> f = Function('f')
+>>> u = f(x, y)
+>>> eq=Eq(x*u.diff(x)-y*u.diff(y))
+>>> pdsolve(eq)
+f(x, y) == F(x*y)
+```
+
+It solves semi-linear problems too of a certain complexity
+
+
+```python
+>>> f = Function('f')
+>>> u = f(x, y)
+>>> eq=Eq((x**2)*u.diff(x)+x*u.diff(y)-u)
+>>> pdsolve(eq)
+f(x, y) == F(y - log(x))*exp(-1/x)
+```
+
+However, it is not able to solve questions like these belonging to the same class of PDEs :
+
+
+```python
+>>> f = Function('f')
+>>> u = f(x, y)
+>>> eq=Eq((x+y)*u.diff(x)+x*u.diff(y))
+>>> pdsolve(eq)
+NotImplementedError...
+>>> eq=Eq(u.diff(x)+x*u.diff(y)-sin(u))
+NotImplementedError...
+>>>  eq=Eq(u.diff(x)+x*u.diff(y)-u**2)
+NotImplementedError...
+```
+
+Apart from these examples , Quasilinear PDEs are not solved at all :
+
+
+```python
+>>> f = Function('f')
+>>> u = f(x, y)
+>>> eq=Eq(u*u.diff(x))
+>>> pdsolve(eq)
+NotImplementedError...
+```
+Method of Characteristics can be used to solve these and more complex 1st order PDEs. 
+
+####Classification of 2nd order PDEs
+
+After being able to solve the 1st order PDEs, I would like to implement the classification of 2nd order PDEs. Classification is important because the general theory and the methods of solution apply only to a given class of equations. The classification will serve as the bedrock for the future endeavor of solving the 2nd order PDEs. 
+
+
+##Theory
