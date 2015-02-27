@@ -52,7 +52,9 @@ I starting following the SymPy community in December and made my first PR in Jan
 ##Issues :
 
 * Issue [](https://github.com/sympy/sympy/issues/8887) **Suggested `TWave` modification**
+   
    Resulted in PRs [#8895](https://github.com/sympy/sympy/pull/8908) and [#8895](https://github.com/sympy/sympy/issues/8895)
 
 * Issue [#8928](https://github.com/sympy/sympy/issues/8928) **default_sort_key puts x before sqrt(x)**
+   
    Resulted in PR [#8950](https://github.com/sympy/sympy/pull/8950). **WIP**
