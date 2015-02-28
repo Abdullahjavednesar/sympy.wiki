@@ -153,11 +153,8 @@ Thus, rewriting our quasi-linear equation `a*ux + b*uy = c` as `(a,b,c).(ux,uy,-
 
 The solution of the quasi-linear equation can thus be expressed by the description of the tangent plane in terms of the slope of this surface: 
 
-`dz/dx=c/a` 
+`dz/dx=c/a`    and    `dz/dy=c/b`. 
 
-and 
-
-`dz/dy=c/b`. 
 
 These are 2 coupled ODEs which can be solved to get two arbitrary constants of integration from which a general solution can be obtained by invoking a general functional relation between the two constants.
 
