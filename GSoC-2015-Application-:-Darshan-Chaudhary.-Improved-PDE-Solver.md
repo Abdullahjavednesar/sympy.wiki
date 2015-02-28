@@ -75,20 +75,13 @@ Currently, the Partial Differential Equations solver in SymPy is capable of find
 >>> eq=Eq(x*u.diff(x)-y*u.diff(y))
 >>> pdsolve(eq)
 f(x, y) == F(x*y)
-```
-
-It solves semi-linear problems too of a certain complexity
-
-
-```python
->>> f = Function('f')
->>> u = f(x, y)
+>>> #More complex problems are well handled too. 
 >>> eq=Eq((x**2)*u.diff(x)+x*u.diff(y)-u)
 >>> pdsolve(eq)
 f(x, y) == F(y - log(x))*exp(-1/x)
 ```
 
-However, it is not able to solve questions like these belonging to the same class of PDEs :
+However, it is not able to solve Semi-linear problems :
 
 
 ```python
@@ -103,7 +96,7 @@ NotImplementedError...
 NotImplementedError...
 ```
 
-Apart from these examples , Quasilinear PDEs are not solved at all :
+Quasilinear PDEs are also not solved at all :
 
 
 ```python
@@ -113,7 +106,7 @@ Apart from these examples , Quasilinear PDEs are not solved at all :
 >>> pdsolve(eq)
 NotImplementedError...
 ```
-Method of Characteristics can be used to solve these and more complex 1st order PDEs. 
+Method of Characteristics can be used to both the above categories of 1st order PDEs. 
 
 ####Classification of 2nd order PDEs
 
@@ -121,3 +114,81 @@ After being able to solve the 1st order PDEs, I would like to implement the clas
 
 
 ##Theory
+
+####Method of Characteristics
+
+The general form of a 1st order partial differential equations solution to `u(x,y)` having 2 independent variables `x` and `y` is: 
+`f(x,y,du/dx, du/dy)=0'
+
+The classification is as follows :
+**Linear** :
+`a(x,y)du/dx + b(x,y)du/dy = c(x,y)u` where `a,b,c` are suitable functions. 
+These can be solved presently. 
+
+**Semi-linear** :
+`a(x,y)du/dx + b(x,y)du/dy = c(x,y,u)` where `a,b,c` are suitable functions. 
+Cannot be solved presently. 
+
+**Quasi-Linear** :
+`a(x,y,u)du/dx + b(x,y,u)du/dy = c(x,y,u)` where `a,b,c` are suitable functions. 
+Cannot be solved presently.
+
+The general solution to the above problems can be found using the Method of Characteristics. 
+
+Solution for the general equation :
+
+`a(x,y,u)du/dx + b(x,y,u)du/dy = c(x,y,u)` or, simply written as `a*ux + b*uy = c`.
+
+Since we are dealing with 2 independent variables, the solution `u=u(x,y)` is represented as a surface in 3D space as `z=u(x,y)`. The surface `u(x,y)-z=0` has a normal vector `(ux,uy,-1)` on every point. 
+
+Thus, rewriting our quasi-linear equation a*ux + b*uy = c` as `(a,b,c).(ux,uy,-1)=0` we assert that the vectors `(a,b,c)` and `(ux,uy,-1)` are orthogonal. Thus, the solution surface `z=u(x,y)` has `(a,b,c)` as it's tangent everywhere. 
+
+The solution of the quasi-linear equation can thus be expressed by the description of the tangent plane in terms of the slope of this surface: 
+`dz/dx=c/a` and `dz/dy=c/b`. These are 2 coupled ODEs which can be solved to get two arbitrary constants of integration from which a general solution can be obtained by invoking a general functional relation between the two constants.
+
+We also have `dy/dx = b/a` defining the family of curves sitting on the solution surface called the *characteristic curves*. 
+
+
+####Classification of 2nd order PDEs
+
+We have the general form of the 2nd order PDE as:
+
+`Auxx + Buxy + Cuyy + Dux + Euy + Fu + G = 0` where `A, B, C, D, E, F, G` are functions of `x` and `y`. 
+
+Now, in the region `D`, the PDE will be either **Hyperbolic**, **Parabolic** or **Elliptic**.
+The classification is as follows :
+```
+B**2 (x, y) − 4A(x, y)C(x, y) > 0 at (x, y) =⇒ PDE is hyperbolic at (x, y)
+B**2 (x, y) − 4A(x, y)C(x, y) = 0 at (x, y) =⇒ PDE is parabolic at (x, y)
+B**2 (x, y) − 4A(x, y)C(x, y) < 0 at (x, y) =⇒ PDE is elliptic at (x, y)
+```
+This can be extended to more than two variables.
+
+##Implementation
+
+####Method of Characteristics
+
+I will work thru an example to show I intend to implement the method in SymPy. 
+Taking `2*y*ux + u*uy = 2y*u^2`
+
+Here, we have `a = 2*y`, `b = u`, `c = 2y*u^2`. Thus, the ODEs we are are :
+`du/dy = 2y*u^2 / u`. This is a simple seperable ODE which can be solved by the current ODE solver in SymPy. We get `u=A*e^(y^2))` where `A` is the constant of integration.
+
+Similarly, for the 2nd equation, `dy/dx = u/2*y` which is equivalent to `dy/dx = A*e^(y^2))/2*y`. 
+This again is the case of separable ODE solvable in SymPy.
+We get `Ax + e^(−y^2) = B` where `B` is another constant of integration. The general solution is expressed by writing `A = F (B)`. Which gives the solution as:
+`u(x,y) = e^(y^2)*F((1+x*u)*e^(-y^2))`. 
+
+Thus, the method of characteristics reduces the PDE to a simple system of ODE which can be handled with the now robust ODE solver in SymPy. 
+
+####Classification of 2nd order PDEs
+
+Taking an example of the wave equation,`uxx − uyy = 0`, here `A = -1, B = 0, C = 1` and `B^2 − 4AC = 4 > 0`. Hence, it is of hyperbolic type.
+
+For `ux = uyy` (Heat equation),  `A = −1, B = 0, C = 0. B^2 − 4AC = 0`. Thus, it is
+of parabolic type.
+
+Also, for the Tricomi equation, `uxx + x*uyy = 0`,  `B^2 − 4AC = −4x`. Thus, the given PDE is hyperbolic for `x < 0` and elliptic for `x > 0`.
+
+#Timeline
+TODO
