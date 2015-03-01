@@ -20,7 +20,7 @@ I have about 5 months of experience with Git/Github and work on Ubuntu 14.04 wit
 
 #Contributions to SymPy
 
-I started following the SymPy community in December and made my first PR in January. Since then, I have worked on a number of bug fixes mostly with Jason Moore ([@moorepants])(https://github.com/moorepants). 
+I started following the SymPy community in December and made my first PR in January. Since then, I have worked on a number of bug fixes mostly with Jason Moore ([@moorepants](https://github.com/moorepants)).
 
 ##Merged PRs
 
