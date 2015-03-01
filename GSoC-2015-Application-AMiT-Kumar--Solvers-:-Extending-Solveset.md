@@ -89,7 +89,7 @@ My Project Introduction Mail (from [SymPy Mailing List](https://groups.google.co
 
 ## The Plan
 
-The Current solve needs to be broken into various sub-modules, to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems and multivariate equations, transcendental by rewriting the solvers for these in the new `solveset`.
+The Current solve needs to be broken into various sub-modules to return set & to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems and multivariate equations, transcendental by rewriting the solvers for these in the new `solveset`.
 
 The Problem Sets that can be incorporated within different sub-modules: 
 
