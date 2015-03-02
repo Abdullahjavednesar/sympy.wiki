@@ -80,6 +80,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
     - [Symbolic quantum computing](#symbolic-quantum-computing)
     - [Second quantization capabilities](#second-quantization-capabilities)
   - [Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)](#symbolic-vector-calculus-and-classical-mechanics-in-sympy-sympyphysicsvector-and-sympyphysicsmechanics)
+- [Projects for vector package](#projects-for-vector-package)
 - [Detailed subprojects in CSymPy](#detailed-subprojects-in-csympy)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
@@ -576,6 +577,23 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
 ### Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)
 
 * See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
+
+## Projects for vector package
+
+The original roadmap for [the vector package](https://github.com/sympy/sympy/tree/master/sympy/vector) dealt with the ideas expressed in the following projects. Any other ideas are welcome.
+A pull request for the documentation is [here](https://github.com/sympy/sympy/pull/7860).
+
+### Implementation of multiple types of coordinate systems
+
+* **Status**: sympy.vector currently deals only with Cartesian(rectangular) coordinate systems. The basic architecture for coordinate systems and vectors, as well as their interaction is ready.
+* **Idea**: The idea is to have a proper class system for coordinate systems, with a class like `CoordinateSystem` abstracting the common architectural elements for all types of systems. This class would have subclasses like `CartesianCoordinateSystem`, `SphericalCoordinateSystem`, etc. that implement the relevant functionality. We would probably need to modify the `Vector` class structure too, to allow for different vector behaviours in different systems - for example, vectors in spherical systems add differently than vectors in rectangular coordinate systems.
+* **Difficulty**: medium
+
+### Implementation of vector integration
+
+* **Status**: sympy.vector supports vector derivatives, but not proper functionality for vector integration - over lines, surfaces etc..
+* **Idea**: The idea is to build proper helper functions and class structure to support vector integration over lines, surfaces and volumes. For help, Prasoon's [PR](https://github.com/sympy/sympy/pull/2208) with his work in GSoC 2013 can be taken as a starting point.
+* **Difficulty**: medium
 
 ## Detailed subprojects in CSymPy
 
