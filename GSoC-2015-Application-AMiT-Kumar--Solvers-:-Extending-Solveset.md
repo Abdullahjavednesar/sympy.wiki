@@ -1,6 +1,6 @@
-## About Me
+# About Me
 
-### Basic Information
+## Basic Information
 **Name**: AMiT Kumar
 
 **Email**: dtu.amit@gmail.com
@@ -12,7 +12,7 @@
 **Website/Blog**: [iamit.in](http://iamit.in/) | [blog.iamit.in](http://iamit.in/blog)
 
 ## Personal Background
-I am a 3rd year undergraduate pursuing Bachelor of Technology in **Mathematics and Computing** Engineering at Delhi Technological University, India. I have been a consistent admirer of Mathematics since my high school, and have taken courses in Computer Science including Data Structures and Algorithm Design and Analysis as well as higher Mathematics including Abstract Algebra, Linear Algebra, Real Analysis, Discrete Mathematics, Advanced Engineering Mathematics - I,II & III in my Graduation. 
+I am a 3rd year undergraduate pursuing Bachelor of Technology in **Mathematics and Computing** Engineering at Delhi Technological University, India. I have been a consistent admirer of Mathematics since my high school, and have taken courses in Higher Mathematics including Abstract Algebra, Linear Algebra, Real Analysis, Discrete Mathematics, Advanced Engineering Mathematics - I,II & III as well as in Computer Science including Data Structures and Algorithm Design & Analysis in my Graduation. 
 
 ## Programming Details
 I work on Ubuntu 14.04 LTS machine with Sublime text 3 as my primary text editor because of it's user-friendliness and quick learning curve. I am very much familiar with version control system and been using Git(command line) and Github for quite some time now. I have been programming for over 3 years now, I started with C/C++ and then learnt some Object Oriented Concepts and tried Java and Python. I switched to **Python** over an year ago due to the fact that there is little difference between Pseudo Code and Python code, which makes the life of a Programmer much easier.
@@ -20,7 +20,7 @@ I work on Ubuntu 14.04 LTS machine with Sublime text 3 as my primary text editor
 Favorite Features of Python: Extended unpacking (Python 3) & Zipping/unzipping of iterables. 
 In SymPy my Favorite feature is the Solvers & Integral Modules, since it implements the things which are often pretty tough doing Manually, that's the prime reason I am extremely Interested in the Solvers Module. 
 
-## Contributions to SymPy
+# Contributions to SymPy
 I started playing with SymPy in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community.
 
 * **(Merged)** [PR #8647](https://github.com/sympy/sympy/pull/8647) : `Fix sign Error in Unrad Function in Solvers` `unrad` is used to simplify radicals, it had a minor sign error, for some type of Equations like: `(root(x + 1, 5) - root(x, 3))` which returned wrong answer. It was quite easy to fix. Fix Issue #8622.
@@ -78,40 +78,43 @@ Fix Issue #8783 , #8777, #8613, #8252.
 
 ## Brief Overview
 
-> *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
+*SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
 
-Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` fixes all the mess around `solve`. It is also a milestone for 0.8 release. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
-I, on my part have to extend the solveset module to support solving Multivariate and System of Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
+Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` fixes all the mess around `solve`. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
+I, on my part have to extend the solveset module to support solving Multivariate and System of Equations and Transcendental Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
 
 My Project Introduction Mail (from [SymPy Mailing List](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk) )
 
 ## Starting Point for My Application 
 
-## The Plan
+# The Plan
 
-The Current solve needs to be broken into various sub-modules to return set & to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems and multivariate equations, transcendental by rewriting the solvers for these in the new `solveset`.
+The Current solve needs to be broken into various sub-modules, to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems and multivariate equations, transcendental by rewriting the solvers for these in the new `solveset`.
 
-The Problem Sets that can be incorporated within different sub-modules: 
+The Problem Sets that can be incorporated at once: 
 
 * Linear systems
+
 * Single Multivariate Equations
-* Transcendental Equations<br/>
+
+* Transcendental Equations
+
 * Misc Equations
 
 
+
 1. Multivariate Equation solving:
+  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
 
-  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can return Product Set.
+2. Linear System of Equation:
+  * The Linear system of Equation is comparatively easier to tackle.
 
-2. Solve System of Equation: (solvesys)
-
-
-3. 'Equations solvable by LambertW function'
+3. Transcendental Equations
+  * A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
 
 4. Complex Set(Plane) Infrastructure
-  * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-  TODO
-
+  * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to            implement to support various other kinds of solutions.
+    TODO
 
 5. Implementing new Algorithms
    (In `sympy.calculus`)
@@ -119,21 +122,24 @@ The Problem Sets that can be incorporated within different sub-modules:
   * Singularities
   * General Methods in Differential Calculus
 
------------------------------
-  * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
-
-  * Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
-
-  * inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It is related to the next point below. 
-
-  * All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
 
 
------------------
+* We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
-## Execution
+* Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
 
-#### I. Multivariate Equation solving:
+* Inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
+
+* All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
+
+
+# Execution
+
+#### I. Complex Set(Plane) Infrastructure
+* Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
+TODO
+
+#### II. Multivariate Equation solving:
 
 * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can return Product Set.
 
@@ -143,16 +149,24 @@ In [0] solveset((x - 1)*(y - 2), (x, y))
 Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
 ```
 
-2). Multivariate functions with point solutions: (solvemv)
+2). Multivariate functions with point solutions:
+
 ```python
-In [0] solveset(x**2 + y**2, (x, y))
-Out[1] {(1/2, 1/2)}  # FinteSet set of ordered tuple.
+In []: solveset(x**2 + y**2, (x, y))
+Out[]: {(1/2, 1/2)}  # FinteSet set of ordered tuple.
+```
+
+3) System of Multivariate Equations.
+
+```python
+In []: solve([x**2 + 2*y - 9, 2*x - y - 1 ], (x, y))
+Out[]: {(-2 + sqrt(15), -5 + 2*sqrt(15)), (-sqrt(15) - 2, -2*sqrt(15) - 5)}   # FinteSet set of ordered tuple.
 ```
 
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
 
-#### II. Solving Linear Systems: (solvesys)
+#### III. Solving Linear Systems: 
 
 (For system of Equation, we can have this): 
 ```python
@@ -160,19 +174,17 @@ In [0] solveset([x + y == 1, x - y == 0], (x,y))
 Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 ```
 
-#### III. 'Solving Transcedental Equations'
+#### IV. 'Solving Transcedental Equations'
 (Equations solvable by LambertW function)
 
 ```python
-In [0]: solveset(x + log(x))
-Out[0]: {LambertW(1)}
+In []: solveset(x + log(x))
+Out[]: {LambertW(1)}
+
+In []: solveset(x + exp(x**2), x)
+Out[]: I*sqrt(LambertW(-2)/2)
 
 ```
-
-#### IV. Complex Set(Plane) Infrastructure
-* Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-TODO
-
 
 #### V. Implementing new Algorithms
 
@@ -248,7 +260,6 @@ Out[1]: False
 -----------------
 
 ## Timeline
-
 TODO
 
 #### Any Plans/Commitment (During GSoC)
@@ -259,7 +270,7 @@ TODO
 * Sympy is pretty close to my Interests as well as my Academics, I am looking forward for a long term association with Sympy Community.
 * I plan to actively maintain my code and do Bug-fixing/Reviewing in SymPy even after my GSoC time period is over.
 
-## References
+# References
 * [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
 * [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
 * [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
