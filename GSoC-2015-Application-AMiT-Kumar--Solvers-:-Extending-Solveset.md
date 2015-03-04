@@ -183,7 +183,7 @@ In []: solveset(x + log(x))
 Out[]: {LambertW(1)}
 
 In []: solveset(x + exp(x**2), x)
-Out[]: I*sqrt(LambertW(-2)/2)
+Out[]: {I*sqrt(LambertW(-2)/2)}
 
 ```
 
