@@ -54,16 +54,16 @@ Assuming `dy/dx = Phi(x,y)`.
 
 1.  Get infinitesimials xi and eta that fit the linearized symmetry condition through different heruristics:  
   
-   ![](http://www.sciweavers.org/tex2img.php?eq=%5Ceta_%7Bx%7D%20%2B%20%28%20%5Ceta_%7By%7D%20-%20%5Cxi_%7Bx%7D%20%29%20%5CPhi%20-%20%5Cxi_%7By%7D%20%5CPhi%5E2%20-%20%5Cxi%20%5CPhi_%7Bx%7D%20-%20%5Ceta%20%5CPhi_%7By%7D%20%3D%200&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)  
+   ![](https://github.com/mihir-w/Hello-World/blob/master/images/1condition.jpg)  
   
 2.  Get cannonical co-ordinates r and s by solving the following equations:  
   
-   ![](http://www.sciweavers.org/tex2img.php?eq=%5Cxi%20%5Cfrac%7B%5Cpartial%20r%7D%7B%5Cpartial%20x%7D%20%2B%20%5Ceta%20%5Cfrac%7B%5Cpartial%20r%7D%7B%5Cpartial%20y%7D%20%3D%200&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)  
-![](http://www.sciweavers.org/tex2img.php?eq=%5Cxi%20%5Cfrac%7B%20%5Cpartial%20s%20%7D%7B%5Cpartial%20x%7D%20%2B%20%5Ceta%20%5Cfrac%7B%5Cpartial%20s%7D%7B%5Cpartial%20y%7D%20%3D%200%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)  
+   ![](https://github.com/mihir-w/Hello-World/blob/master/images/1rcanonical.jpg)  
+![](https://github.com/mihir-w/Hello-World/blob/master/images/1scanonical.jpg)  
   
 3.  Substitute the cannonical co-ordinates into the following equation. Solve the variable separable differential formed.  
   
-   ![](http://www.sciweavers.org/tex2img.php?eq=%5Cfrac%7Bds%7D%7Bdr%7D%20%3D%20%5Cfrac%7Bs_%7Bx%7D%20%2B%20h%28x%2C%20y%29s_%7By%7D%7D%7Br_%7Bx%7D%20%2B%20h%28x%2C%20y%29r_%7By%7D%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)  
+   ![](https://github.com/mihir-w/Hello-World/blob/master/images/1separable.jpg)  
   
 4.  Substitute back the original co-ordinates to get the final solution.  
 
@@ -72,7 +72,7 @@ Assuming `dy/dx = Phi(x,y)`.
 For second order differential equations, the flow of algorithm remains same but the theory behind it changes.  
 *   The symmetry condition changes:  
   
-   ![](http://www.sciweavers.org/tex2img.php?eq=%5Cbegin%7Bfalign%2A%7D%0A%26%20%282y_%7B1%7D%20%5Ceta_%7Byy_%7B1%7D%7D%20%2B%202%20%5Ceta_%7Bxy_%7B1%7D%7D%20-%203y_%7B1%7D%20%5Cxi_%7By%7D%20-%202%20%5Cxi_%7Bx%7D%20-%202y_%7B1%7D%20%5Cxi_%7Bxy_%7B1%7D%7D%20%2B%20%5Ceta_%7By%7D%20-%202y_%7B1%7D%5E2%20%5Cxi_%7Byy_%7B1%7D%7D%29%20%20%5CPhi%20%26%20%5C%5C%0A%26%20%2B%20%28-y_%7B1%7D%20%5Ceta_%7By%7D%20%2B%20y_%7B1%7D%5E2%20%5Cxi_%7By%7D%20%2B%20y_%7B1%7D%20%5Cxi_%7Bx%7D%20-%20%5Ceta_%7Bx%7D%20%29%20%5CPhi_%7By_%7B1%7D%7D%20%2B%20%5Ceta_%7Bxx%7D%20%2B%20%5Ceta_%7Byy%7Dy_%7B1%7D%5E2%20%2B%20%28y_%7B1%7D%20%5Ceta_%7By_%7B1%7D%7D%20-%20y_%7B1%7D%5E2%20%5Cxi_%7By_%7B1%7D%7D%20-%20%5Ceta%29%20%5CPhi_%7By%7D%20%26%20%5C%5C%0A%26%20%2B%20%28%20%5Ceta_%7By_%7B1%7Dy_%7B1%7D%7D%20-%20y_%7B1%7D%20%5Cxi_%7By_%7B1%7Dy_%7B1%7D%7D%20-%202%20%5Cxi_%7By_%7B1%7D%7D%20%29%20%5CPhi%5E2%20%2B%20%28%20%5Ceta_%7By_%7B1%7D%7D%20-%20y_%7B1%7D%20%5Cxi_%7By_%7B1%7D%7D%20-%20%5Cxi%20%29%20%5CPhi_%7Bx%7D%20-%20y_%7B1%7D%5E3%20%5Cxi_%7Byy%7D%20%26%20%5C%5C%0A%26%20-%202%20y_%7B1%7D%5E2%20%5Cxi_%7Byx%7D%20%2B%202y_%7B1%7D%20%5Ceta_%7Byx%7D%20-%20y_%7B1%7D%20%5Cxi_%7Bxx%7D%20%3D%200%0A%5Cend%7Bfalign%2A%7D%20%26%20%5C%5C&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)  
+   ![](https://github.com/mihir-w/Hello-World/blob/master/images/2condition.jpg)  
   
 *   Heuristics change. The nature of xi and eta functions has changed. They are a function of 3 variables rather than 2. `xi{x,y,y1}` and `eta{x,y,y1}`. Heuristics of the first order have to be rewritten to accommodate additional variable and the changed symmetry condition.  
 
