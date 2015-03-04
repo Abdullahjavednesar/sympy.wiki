@@ -5,7 +5,7 @@
 
 **Email**: dtu.amit@gmail.com
 
-**University**: Delhi Technological University, India
+**University**: [Delhi Technological University, India](http://dce.edu)
 
 **Github/IRC**: [aktech](https://github.com/aktech/sympy)
 
@@ -108,6 +108,7 @@ The Problem Sets that can be incorporated at once:
 
 2. Linear System of Equation:
   * The Linear system of Equation is comparatively easier to tackle.
+  * TODO (More Details)
 
 3. Transcendental Equations
   * A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
@@ -260,7 +261,58 @@ Out[1]: False
 -----------------
 
 ## Timeline
-TODO
+I will have my exams till the 3rd week of May, thereafter I will start right away. My college restarts on the second week of August, So I will have no problem in contributing full time during this period.
+
+#### Community Bonding Period & Week 1 & 2
+* Create Complex Set (Plane) Class.
+* Add Methods for Intersection and Union
+* Write tests.
+* Submit the first PR.
+
+#### Week 3
+Implement
+* sets to Boolean & 
+* Boolean to set Transformations for multivariate sets and Boolean.
+* Write tests.
+* Submit a PR.
+
+#### Week 4 & 5
+Start working on
+* Multivariate Equation solver in `solveset`
+  * Single Multivariate Equation
+  * System of Multivariate Equation
+
+#### Week 6
+* Start working on solving system of Equations in solveset.
+* Submit a combined PR for Multivariate and system of equation solver. 
+
+#### Week 7 & 8
+* Implement Equations solver by LambertW function.
+* Submit a PR.
+
+#### Week 9
+Since `solveset` is still in sandbox mode, to finally help it end up as a default solver in the sympy.solvers, we need to replace all `solve` internal calls with `solveset`. There over 400 `solve` calls currently, thanks to Harsh for finding [this](https://gist.github.com/hargup/9468786).
+* Relevant Issue: [#8711](https://github.com/sympy/sympy/issues/8711)
+* Submit a PR.
+
+#### Week 10 & 11
+* Creating a Singularity Finder.
+* Submit a PR.
+
+#### Week 12
+* Work on Creating General Differential Calculus Methods
+  * `is_monotonic`
+  * `is_increasing ` 
+  * `is_strictly_increasing `
+  * `is_decreasing `
+  * `is_strictly_decreasing `
+
+
+#### Week 13
+* Buffer Period.
+* Fix Bugs.
+* Report Issue for further work on solvers.
+
 
 #### Any Plans/Commitment (During GSoC)
 * I have no major commitments for this summer and I am positive that I will be able to contribute for about 40-50 hours a week for the project. This project at will form the core of all my working and learning throughout the Summer.
