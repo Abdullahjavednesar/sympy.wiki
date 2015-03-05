@@ -116,7 +116,7 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | git clean -fdx
 |-
 | [http://mercurial.selenic.com/wiki/Strip hg strip 2fccd4c]
-| git reset --hard 2fccd4c^
+| git reset --hard 2fccd4c^ (on a normal repository)<br/>git reset --soft 2fccd4c^ (on a bare repository)
 |-
 | hg export 
 | git format-patch
