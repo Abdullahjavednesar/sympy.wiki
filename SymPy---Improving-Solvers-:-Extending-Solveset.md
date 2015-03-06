@@ -104,17 +104,17 @@ The Problem Sets that can be incorporated at once:
 
 
 1. Multivariate Equation solving:
-  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
+  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can have a consistent output by using Product Set.
 
 2. Linear System of Equation:
-  * The Linear system of Equation is comparatively easier to tackle.
+  * Solving Linear system is a mess in the current solve(), we have lots of function for handling linear systems, we need to generalize linear system, by Implementing a General Linear solver.
   * TODO (More Details)
 
 3. Transcendental Equations
-  * A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
+  * A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of LambertW is implemented, which is one of the reasons for loss of Solutions.
 
 4. Complex Set(Plane) Infrastructure
-  * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to            implement to support various other kinds of solutions.
+  * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
     TODO
 
 5. Implementing new Algorithms
@@ -324,9 +324,10 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * I plan to actively maintain my code and do Bug-fixing/Reviewing in SymPy even after my GSoC time period is over.
 
 # References
-* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [1] GSoC 2015 [Solvers Mailing List Discussion](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
 * [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
-* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
-* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
-* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
-* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
+* [3] GSoC 2014 [Solvers Mailing List Discussion](https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk)
+* [4] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
+* [5] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
+* [6] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
+* [7] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
