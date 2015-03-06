@@ -125,6 +125,7 @@ The Problem Sets that can be incorporated at once:
 
 
 
+* We need to have support for solving for non-Symbols entities as well like functions.
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
 * Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
