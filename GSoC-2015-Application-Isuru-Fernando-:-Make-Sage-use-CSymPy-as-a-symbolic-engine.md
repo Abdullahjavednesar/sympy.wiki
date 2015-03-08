@@ -1,0 +1,38 @@
+# About Me
+
+## Basic Information : 
+
+Name : Isuru Fernando
+
+Email : isuru.11@cse.mrt.ac.lk
+
+Github : isuruf
+
+## Personal Background : 
+
+I am a 3rd year undergraduate of Department of Computer Science and Engineering at University of Moratuwa. I am currently doing a 6 month internship at WSO2 Inc, an open source organization also involved in this year's Google Summer of Code and will complete it in mid April.
+
+I have been programming for about 3 years now. I started with C and have used Java and Mathematica for programming competitions and undergraduate courses. Thilina introduced me to CSymPy last July, and have been contributing to CSymPy ever since. I learned a lot from contributing to CSymPy including C++ and Python which I had used occasionally. The operating system I use is Ubuntu 14.04 and use gedit as the editor to code for CSymPy.
+
+## Patch Requirement
+
+I have made 29 Pull Requests out of which 28 were merged. See [here](https://github.com/sympy/csympy/pulls?q=is%3Apr+author%3Aisuruf+is%3Aclosed). Among them include Cwrappers, ntheory, cmake, expand, type_code, benchmarks, travis and python wrappers.
+
+# Project: CSymPy - Make Sage use CSymPy as a symbolic engine
+
+## Introduction
+
+Sage uses Pynac as its main symbolic engine and also uses SymPy and Maxima for symbolic manipulation. The goal of this project is to integrate CSymPy into Sage.
+
+Goals
+* Make an optional spkg package for CSymPy
+  * Update cmake spkg package
+  * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage
+  * Implement `csympy_converter` in Sage to convert from Sage to CSymPy
+
+* Implement a Py_number class to handle arbitrary python objects
+  Py_number class would inherit from Number and would store a python object. Basic operators would use the Python operators using Python/C API after converting the other to a pyobject.
+
+* Implement missing methods in CSymPy that are in Pynac.
+
+* If series_expansion methods are added to CSymPy by the end of GSoC, make Sage use it instead of Maxima's methods
