@@ -1,5 +1,6 @@
 # Books
-* http://www.nostarch.com/doingmathwithpython
+* [Instant SymPy Starter](https://www.safaribooksonline.com/library/view/instant-sympy-starter/9781782163626/)
+* [Doing Math with Python](http://www.nostarch.com/doingmathwithpython)
 
 # Tutorials
 * http://byumcl.bitbucket.org/bootcamp2013/labs/sympy.html#
