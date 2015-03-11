@@ -63,6 +63,8 @@ also be found in the following:
 * [[Presentations]] -- Slides, tutorials and posters from conferences
 * [[SymPy Papers]] -- Academic and white papers written about or using SymPy.
 * [[External SymPy Media, Tutorials, and Presentations]] -- Learning materials written by others.
+* [[SymPy in the news]] -- SymPy in the News and Blogs
+* [[Related software]] -- projects related to SymPy
 * Comparison to popular CAS's -- [[Axiom|SymPy vs. Axiom]],
   [[Magma|SymPy vs. Magma]], [[Maple|SymPy vs. Maple]],
   [[Mathematica|SymPy vs. Mathematica]], [[Matlab|SymPy vs. Matlab]],
@@ -74,19 +76,17 @@ Development
 
 * [[Introduction to Contributing]] -- how to get started as a contributor
 * [[Getting The Bleeding Edge]] -- how to get the latest development version of sympy
-* [[Development workflow]] -- how to send a patch
-* [[Deprecating policy]] -- deprecating an existing method/function/class
-* [[Writing documentation]] -- how to write docstrings, tutorials etc.
 * [[Running tests]] -- how to test the code and examples in documentation
-* [[git hg rosetta stone]] -- direct translation of hg commands to git
+* [[Debugging]] -- useful when debugging more complex parts of SymPy
+* [[Development workflow]] -- how to send a patch
+* [[Windows development using git]] -- SymPy on Windows
 * [[Pushing patches]] -- Guide for people who get push access to the official git repo
-* [[SymPy in the news]] -- SymPy in the News and Blogs
-* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
-* [[Related software]] -- projects related to SymPy
+* [[Writing documentation]] -- how to write docstrings, tutorials etc.
+* [[Deprecating policy]] -- deprecating an existing method/function/class
+* [[git hg rosetta stone]] -- direct translation of hg commands to git
 * [[Sage Symbench]] -- Symbolic benchmarks
 * [[buildbot]] -- SymPy buildbot
-* [[Windows development using git]] -- SymPy on Windows
-* [[Debugging]] -- useful when debugging more complex parts of SymPy
+* [[Contributors|http://docs.sympy.org/dev/aboutus.html]] -- list of all contributors and sponsors of SymPy
 
 Projects / Ideas
 ================
