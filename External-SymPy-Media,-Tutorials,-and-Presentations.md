@@ -4,6 +4,6 @@
 
 # Tutorials
 * [sympy: Symbolic Mathematics in Python](http://byumcl.bitbucket.org/bootcamp2013/labs/sympy.html) Written by Spencer Lyon (5/8/13) for the BYU MCL Bootcamp
-* https://www.youtube.com/watch?v=br5NPhAtO18
-* https://www.youtube.com/watch?v=ZBjlQFiLFyU
-* https://www.youtube.com/watch?v=EDRYocM3fAU
+* [101 Introduction to Sympy](https://www.youtube.com/watch?v=br5NPhAtO18) Video
+* [102 Printing mathematical symbols in Sympy](https://www.youtube.com/watch?v=ZBjlQFiLFyU) Video
+* [103 Derivatives and partial derivatives](https://www.youtube.com/watch?v=EDRYocM3fAU) Video
