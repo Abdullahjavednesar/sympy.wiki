@@ -61,6 +61,7 @@ also be found in the following:
 * [[Quick examples]] -- This page shows example commands for doing common calculations in SymPy
 * [[Cookbook]] -- Various recipes
 * [[Presentations]] -- Slides, tutorials and posters from conferences
+* [[External SymPy Media, Tutorials, and Presentations]] -- Learning materials written by others.
 * Comparison to popular CAS's -- [[Axiom|SymPy vs. Axiom]],
   [[Magma|SymPy vs. Magma]], [[Maple|SymPy vs. Maple]],
   [[Mathematica|SymPy vs. Mathematica]], [[Matlab|SymPy vs. Matlab]],
