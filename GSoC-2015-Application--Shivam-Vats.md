@@ -3,50 +3,92 @@
 ##Contact Information
 
 ***Name*** : Shivam Vats  
-***University*** : Indian Institute of Technology, Kharagpur  
+***University*** : [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/)  
 ***email-id*** : shivamvats.iitkgp@gmail.com  
-***github username*** : shivamvats   
+***github username*** : [shivamhzb](https://github.com/shivamvats)
 
 ##Personal Information
+
 My name is Shivam Vats, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I use Ubuntu 14.04 LTS on my workstation and Vim (with some really cool extensions) as my primary text editor. I've been using Winpdb for debugging for some time now, and think it's really awesome. I've been coding in C and C++ for over 3 years and in Python for over a year and am proficient in all three of them now. 
 
-I have had a fairly decent exposure to various topics in Maths, with courses taken including those in Linear Algebra, Computational Number Theory, Probability and Statistics, Discrete Mathematics, ODE and PDE besides familiarity with real and complex analysis and abstract algebra.
+I have a decent exposure to various topics in Maths, with courses taken including those in Linear Algebra, Computational Number Theory, Probability and Statistics, Discrete Mathematics, ODE and PDE. I am also familiar with real and complex analysis and abstract algebra.
 
 
 #The Project  
 ##Motivation
-Currently CSympy lacks the ability to represent a series and compute the series expansion of a function. Series expansion and series manipulation is of fundamental importance in dealing with many mathematical operations like, integration, solving differential equations, function approximation, etc.
 
-Though a closed form for any series is always helpful for manipulations, in many cases it is not possible. In such situations we usually do series manipulations with only a part of the series (say till powers of `n`). Thus, effectively we get polynomials to deal with. It is for this reason, that a decent polynomial arithmetic capability is a prerequisite for series expansion.  
+###Series-expansion
+
+Series expansion and series manipulation are of fundamental importance to dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
+`exp (x) = 1 + x/1! + x^2/2! + x^3/3! + x^4/4! ...`
+
+We can get as close to the actual value as we want, by simply considering more terms of the expansion. Most advanced algorithms for computation of limits, including Grutz<sup>[4]</sup> (that Sympy uses), make heavy use of series expansion.
+
+Further, applications are in solving differential equations, partial differential equations (**give example/expand), integration, and others.
+
+The goal of CSymPy is to be have a speed comparable or better than other CAS, including Mathematica, Ginac and Maple. However, currently it lacks the ability to represent a series and compute the series expansion of a function. As already explained, for CSymPy to be able to compete with or replace other CAS, it has to have a robust and fast series module.
+
+For many common functions like `exp(x)`, `sin(x)`, `log(1+x)`, we have a formula, which gives us as many terms of the series as we want. For example, the above exponential function can be written as:
+**Formula for exp(x)**
+
+Even though the final series is infinite, manipulations of such series is easy as we only need to deal with the formulas. However, such a closed form is not always possible. In such situations, when we have to manipulate two infinite series, we can deal with only a part of the series. So, depending on the accuracy we want, we operate on polynomials of some chosen degree `n`. For example:  
+`p(x) = a0 + a1*x + a2*x**2 + ..... + an*x**n`
+
+By doing so, we are effectively converting the problem to one of polynomial arithmetic. This brings us to a pre-requisite for series expansion- a Polynomial module.
+
+###Polynomials
+
+A polynomial is an expression consisting of variables (or indeterminates) and coefficients, where the variable can have only non-negative integer exponents. eg:  
+`p(x) = x**2 + 2*x + 1`
+
+A polynomial module is the backbone of any CAS. It finds application in solving equations, factorization, series expansion, mechanics, Physics, and so on. Sympy's current `poly` module is quite robust and extensive and hence should serve as a model for CSymPy too. However it suffers from two issues:
+
+1. Polynomial representation is predominantly dense: A sparse representation will be faster and more efficient than a dense one, especially for multivariate polynomials. Even for polynomials of small degrees, sparse representation give comparable speed[5]. 
+2. Lack of fast algorithms for polynomial multiplication: Kronecker's substitution trick give much faster performance. It packs the coefficients of the polynomial into a large enough integer. Then, polynomial multiplication is simply integer multiplication. After multiplying, the integer can be unpacked to get back the coefficients. Consider the problem of squaring `p = 34*x**3 + 56*x**2 + 78*x + 90`. The result is this polynomial: 
+`1156*x**6 + 3808*x**5 + 8440*x**4 + 14856*x**3 + 16164*x**2 + 14040*x + 8100` 
+Now take p evaluated at x= 10**5 and square this integer to get 1156038080844014856161641404008100. The coefficients can be easily read off from the integer (by modulo operation).
+```
+expr = (2*x + 1)**1000
+R.dup_mul(expr, expr)   #Sympy's univariate multiplication, using Karatsuba
+1.30838489532
+R.kronecker_mul(expr, expr)   # Kronecker substitution
+0.579982995987
+```
+See [Kronecker](https://github.com/shivamvats/sympy/commit/99b1fa5fecccb7a46b19d0863b4e8f3315f555da) for code.
+The timings are with an unoptimised Kronecker substitution implementation, but does manage to show how 'slow' Sympy's current implementation is.
+
+Hence, a combination of sparse representation and Kronecker substitution should give the faster possible result in CSymPy[6].
 
 ##The Plan
-The first thing to do would be to get polynomials working as soon as possible, as series expansion (even if tested on Sympy) would not be possible without it.
 
-Hence, I'd need to first work on polynomials. I plan to divide my project into three phases. At the end of each phase, we'll have something that can be merged into the code base. 
-* Extend polynomial capabilities by implementing sparse Kronecker substitution.  
-* Using sparse representation, implement Series class in Sympy  
-* Port it to C++  
-Depending on how much time is left, I also wish to write Python wrappers for polynomials and series expansion.  
+I plan to divide my project into three phases. At the end of each phase, we'll have something that can be merged into the code base. 
 
-###Extending polynomial capabilities
-CSymPy's polynomials must be fast and should be compatible with Sympy. Polynomials can be represented in two ways- 
+###I
+
+I'll start by implementing a basic fast polynomial module in CSymPy. There are two ways to store polynomials:
 
 * Dense representation: Storing an array of all the coefficients even if it is zero.
 * Sparse representation: Storing the coefficients and powers in a dictionary or hashtable. eg. 3x^5y^2z^3+x as {(5, 2, 3): 3, (1, 0, 0):1}.
 
-The sparse representation easily outperforms the dense one for large powers and performs well even for short/dense polynomials. Hence, I propose to implement a fast sparse polynomial module.
+The polynomial module will have the following features/operations:
+1. A class based extensible structure compatible with Sympy
+2. Use of sparse representation
+3. Fast basic operations including addition, subtraction, multiplication, division
 
 ####Implementation Details
-There are two common ways implement sparse polynomials-
-* The tuple representation using `std::vector` or `std::array`.
-* Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable.
+
+There are two common ways implement sparse multivariate polynomials-
+* The tuple representation using `std::vector` or `std::array` where we have a map in which the `vector`/`array` stores the powers of the variables and an `int` or `rational` stores the coefficient.
+* Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable. So, multiplying two monomials means, the final key is got by adding the keys of the operands. For example, if we have a monomial `3x^5y^2z^3`, we can use 502030 as its key in the hashtable that maps (5,2,3) with (3).
 
 There will be two layers of implementation:
-* The interface or slow layer: To make `Polynomials` work with Sympy, it needs to use `RCP` and hence will  be subclassed from `Basic`. Further, this will use `std::vector`. A prototype is implemented [here]  (https://github.com/sympy/csympy/pull/406). This layer will be considerably slow due to overhead of `RCP` and because `std::vector` uses heap allocation. Thus, I'll implement a faster `vector` that will use static allocation. See [this](https://github.com/bluescarni/piranha/blob/master/src/static_vector.hpp) for reference.
+* The interface layer: CSymPy uses [`Teuchos::RCP`](http://trilinos.org/docs/dev/packages/teuchos/doc/html/RefCountPtrBeginnersGuideSAND.pdf) smart pointer for reference counting. To make `Polynomials` work with Sympy, it needs to use `RCP` and hence will  be subclassed from `Basic`. Further, this will use `std::vector` to store the exponents. [I have implemented a prototype](https://github.com/sympy/csympy/pull/406). The prototype will form the visible layer of polynomials. However, it is currently slow due to overhead of `RCP`. To extend it to multivariate polynomials, it needs to use `std::vector`. However, `std::vector` allocates memory on the heap and is hence slow.  
 
-* The fast layer: This layer will basically be a wrapper around a hashtable implemented using Kronecker  substitution. It will use a fast integer implementation that will smartly switch between machine `int` and `mpz`. Consequently, it will be much faster. [See](https://github.com/certik/piranha/tree/intmpz).  
+A faster `vector` that will uses static allocation will solve this issue. See [Piranha's static vector](https://github.com/bluescarni/piranha/blob/master/src/static_vector.hpp) for reference.
+
+* The fast layer: This layer will basically be a wrapper around a hashtable implemented using Kronecker  substitution. It will use a fast integer implementation that will smartly switch between machine `int` and `mpz`. Consequently, it will be much faster. [Implementation of smart integer class](https://github.com/certik/piranha/tree/intmpz).  
        
-One possible issue with Kronecker substitution is that the exponents may be too large to be packed  in `__int64` or `__int128`. In those cases, an exception will be raised and the user will need to use the slower tuple/vector implementation.
+One possible issue with Kronecker substitution is that the exponents may be too large to be packed  in `__int64` or `__int128` or there might be an overflow due to operations. In those cases, an exception will be raised and the user will need to use the vector implementation.
 
 ###Implement Series class in Sympy
 I plan to use [this](https://github.com/avichaldayal/sympy/commit/1ae792fb3ea4e73409cb4e389c232441aead344f) as a starting point. This needs to be modified to use sparse representation. 
@@ -114,3 +156,6 @@ My summer vacation starts on 29th April and I can start coding right away.
 1. http://www.cs.berkeley.edu/~fateman/papers/polysbyGMP.pdf
 2. https://groups.google.com/forum/#!searchin/sympy/series/sympy/hiRuIHa8ImA/JLOBsMr9yUcJ  
 3. http://link.springer.com/chapter/10.1007%2F978-3-319-02297-0_8#page-1: Contains definitions and algorithm for multiplication of DMP (Distributed Multivariate Polynomials)
+4. http://www.cybertester.com/data/gruntz.pdf
+5. https://mattpap.github.io/masters-thesis/html/src/conclusions.html#polynomial-arithmetics
+6. https://groups.google.com/forum/#!topic/sympy/TVEp72mZ3Uo
