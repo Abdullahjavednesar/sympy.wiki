@@ -1,0 +1,358 @@
+Abstract
+========
+Sympy currently lacks a proper structure for handling and manipulating
+series. All the series related functionality is defined as methods in
+\|Expr\|. I plan to give the series package a concrete structure for
+future development and improvement. I plan to do the following over the
+summer.
+
+-  Sequence classes for defining sequences of coefficients.
+
+-  Classes to represent series in general.
+
+-  Implement ‘Formal Power Series’, using this class as base.
+
+-  Computing limits of sequences.
+
+About Me
+========
+
+The Student
+-----------
+
+    Name
+        Sartaj Singh
+
+    e-mail
+        ` <mailto:singhsartaj94@gmail.com>`__
+
+    IRC
+        `TODO <TODO>`__
+
+    Github
+        https://github.com/leosartaj
+
+The Institute
+-------------
+
+    University
+        Indian Institute of Technology (BHU), Varanasi
+
+    Major
+        Mathematics and Computing
+
+    Year
+        Sophomore
+
+    Degree
+        Integrated Masters Degree
+
+Programming Experience and Mathematical Background
+--------------------------------------------------
+
+TODO
+
+Contributions
+-------------
+
+TODO
+
+The Project
+===========
+
+In this section I will detail my vision for how the API will look and
+how the code will be structured. I expect this structure to be
+considerably enhanced under the guidance of my mentor.
+
+Sequences
+---------
+
+For the purpose of defining coefficients, I plan to implement Sequence
+based Classes inspired from sequences branch by Alexander U. Gudchenko.
+A \|Sequence\| will be finite or infinite *lazily* evaluated list.
+Coefficients will only be evaluated when required. Coefficients
+evaluated once will be saved in an internal \|dictionary\|.
+
+Sequences based on formula
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To define coefficients based on a particular formula, a special
+\|SeqFormula\| class will be implemented.
+
+.. code:: python
+
+      >>> SeqFormula(n*(n+1), (n, 0, oo))
+      [0, 2, 6, 12, 20, ...]
+
+Periodical Sequences
+~~~~~~~~~~~~~~~~~~~~
+
+Similar to sequences based on formulas, sequences can also be defined
+periodically, such as
+
+.. code:: python
+
+      >>> SeqPer((1, 3, 8), (n, 0, oo))
+      [1, 3, 8, 1, 3, ...]
+
+Sequences from a function
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sequences can also be generated using functions.
+
+.. code:: python
+
+      >>> SeqFunc(lambda n: n*(n+1), (n, 0, oo))
+      [0, 2, 6, 12, 20, ...]
+
+Containment
+~~~~~~~~~~~
+
+All the above sequences can be generated using \|Sequence\| class.
+
+.. code:: python
+
+      >>> Sequence(function=lambda n: n*(n+1), bounds=(n, 0, oo))
+      [0, 2, 6, 12, 20, ...]
+      >>> Sequence(formula=n*(n+1), bounds=(n, 0, oo))
+      [0, 2, 6, 12, 20, ...]
+      >>> Sequence(periodical=(1, 3, 8), bounds=(n, 0, oo))
+      [1, 3, 8, 1, 3, ...]
+
+Methods
+~~~~~~~
+
+The \|coeff\| method can be used for getting a coefficient for a
+particular n.
+
+.. code:: python
+
+      >>> per = Sequence(periodical=(1, 3, 8), bounds=(n, 0, oo))
+      >>> per.coeff(7)
+      1
+      >>> fun = Sequence(function=lambda n: n*(n+1), bounds=(n, 0, oo))
+      >>> fun.coeff(7)
+      56
+      >>> form = Sequence(formula=n*(n+1), bounds=(n, 0, oo))
+      >>> form.coeff(n-1) # supports symbolic coefficients
+      n*(n-1)
+
+Operations
+~~~~~~~~~~
+
+Addition, Subtraction, Multiplication will be defined element-wise.
+
+.. code:: python
+
+      >>> a = Sequence(formula=n**2, bounds=(n, 0, oo))
+      >>> b = Sequence(formula=n, bounds=(n, 0, oo))
+      >>> a + b
+      [0, 2, 6, 12, 20, ...]
+      >>> a - b
+      [0, 0, 2, 6, 12, ...]
+      >>> a * b
+      [0, 8, 27, 64, 125, ...]
+
+Cauchy-Product can also be implemented, where
+
+.. math:: cn =\sum\limits_{k=0}^n a_k b_{n-k}
+
+SeriesData class
+----------------
+
+This class will represent series. All other series will use
+\|SeriesData\| to represent a series. Internally \|SeriesData\| class
+will use \|Sequence\| objects to define a series. Series expansion of
+\|exp(x)\| can be modeled using *sequences*.
+
+.. code:: python
+
+      >>> an = Sequence(formula=1/factorial(n)), bounds=(n, 0, oo))
+      >>> xn = Sequence(formula=x**n), bounds=(n, 0, oo))
+      >>> terms = a * b
+      >>> terms.coeff(n)
+      x**n/factorial(n)
+      >>> terms
+      [1, x, x**2/2, x**3/6, x**4/24, ...]
+
+In general \|SeriesData\| just zips the two sequences together over
+*multiplication*. For constructing a series from known coefficients.
+
+.. code:: python
+
+      >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo)) # coefficients
+      >>> xn = Sequence(formula=x**n, bounds=(n, 0, oo)) # powers of x
+      >>> SeriesData(an, xn) # expansion of exp(x)
+      Sum(x**n/factorial(n), (n, 0, oo))
+      >>> yn = Sequence(formula=sin(n*x), bounds=(n, 0, oo))
+      >>> SeriesData(an, yn) # some arbitrary series
+      Sum(sin(n*x)/factorial(n), (n, 0, oo))
+
+This \|class\| can further have methods for generating *term* for a
+particular n, giving *truncated* or *infinite* series.
+
+SeriesX class
+-------------
+
+This class will represent series in *x*.
+
+.. code:: python
+
+      >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo)) # coefficients
+      >>> SeriesX(an, x, 0) # expansion of exp(x) about 0
+      Sum(x**n/factorial(n), (n, 0, oo))
+      >>> SeriesX(an, x, 1) # expansion of exp(x) about 1
+      Sum((e*(x-1)**n)/factorial(n), (n, 0, oo))
+
+Methods and Operations
+~~~~~~~~~~~~~~~~~~~~~~
+
+-  Addition, subtraction will be term-wise
+
+   .. code:: python
+
+             >>> an = Sequence(formula=n**2, bounds=(n, 0, oo))
+             >>> bn = Sequence(formula=n, bounds=(n, 0, oo))
+             >>> s1 = SeriesX(an, x)
+             >>> s2 = SeriesX(bn, x)
+             >>> s1 + s2
+             Sum((n**2 + n)*x**n, (n, 0, oo))
+             >>> s1 - s2
+             Sum((n**2 - n)*x**n, (n, 0, oo))
+           
+
+-  Differentiation and integration will also be term-wise
+
+   .. code:: python
+
+             >>> an = Sequence(formula=n, bounds=(n, 0, oo))
+             >>> s1 = SeriesX(an, x)
+             >>> s1.diff(x)
+             Sum(n**2*x**(n-1), (n, 0, oo))
+             >>> integrate(s1, x)
+             Sum((n/(n+1))*x**(n+1), (n, 0, oo))
+           
+
+-  | Multiplication
+   | TODO
+
+-  | Series raised to power
+   | TODO
+
+-  | Inverse
+   | TODO
+
+-  | Composition
+   | TODO
+
+Formal Power Series
+-------------------
+
+Formal Power Series will allow returning infinite series expansions in
+the form of
+
+.. math:: \sum\limits_{n=0}^\infty a_n x^n
+
+Currently Mathematica and others have this routine. Sympy should have it
+too.
+
+.. code:: python
+
+      >>> FormalPowerSeries(exp(x), x, 0)
+      Sum(x**n/factorial(n), (n, 0, oo))
+      >>> FormalPowerSeries(sin(x), x, 0)
+      Sum(((-1)**n * x**(2*n+1))/factorial(2*n+1), (n, 0, oo))
+
+Algorithm details
+~~~~~~~~~~~~~~~~~
+
+Algorithm used for computing *FPS* is described in detail in papers.
+
+Rational Algorithm
+    | 
+    | TODO
+
+Find a Simple DE
+    | 
+    | For the algorithm to work, a *simple* DE of form
+
+    .. math:: f^n(x) + \sum\limits_{k=0}^{n-1} A_{k} f^k(x)
+
+    is to be obtained. DE can be obtained by following steps:
+
+        #. Set n := 1
+
+        #. Form the DE and solve for all :math:`A_{n}`
+
+        #. if all :math:`A_{n}` are rational stop, else increase n and
+           repeat steps.
+
+        #. If no solution is found for a suitable *n*\ (papers suggest
+           4), stop
+
+    .. code:: python
+
+              >>> simpleDE(exp(x), x)
+              -f(x) + Derivative(f(x), x)
+              >>> simpleDE(erf(x), x)
+              Derivative(f(x), x, x) + 2*x*Derivative(f(x), x)
+            
+
+Forming Corresponding RE
+    #. This can be achieved by the substitution
+
+       .. math:: x^j * f^k(x) \to pochhammer(n+1-j, k) * a(n+k-j)
+
+    #. In the case, where all the coefficients of DE are constants,
+       substitute
+
+       .. math:: a(n) \to b(n) * n!
+
+       This substitution is equivalent to
+
+       .. math:: f^k(x) \to b(n+k)
+
+    Example:
+
+    .. code:: python
+
+              >>> DE = simpleDE(exp(x), x)
+              >>> a = Function("a")
+              >>> DEtoRE(DE, a(n))
+              (n + 1) * a(n + 1) - a(n)
+            
+
+Solving the RE
+    | 
+    | The RE obtained, can be solved using \|rsolve\| routine, already
+      implemented in sympy using initial conditions.
+
+    TODO
+
+To solve for any general point :math:`x_0` other than 0, following
+routine can be used
+
+    :math:` x \to y + x_0 `
+
+    :math:`{\mintinline{python}|FormalPowerSeries(f(y+x0), y, 0)|}`
+
+    :math:` y \to x - x_0 `
+
+Limits of Sequences
+-------------------
+
+Algorithm for computing limits of sequences is explained in the paper.
+TODO
+
+Timeline
+========
+
+TODO
+
+References
+==========
+- *sequences* https://github.com/goodok/sympy/tree/sequences
+- *convolution* http://en.wikipedia.org/wiki/Cauchy_product 
+- “Formal Power Series” by Dominik Gruntz and Wolfram Koepf 
+- “Power Series in Computer Algebra” by Wolfram Koepf 
+- “Computing Limits of Sequences” by Manuel Kauers
