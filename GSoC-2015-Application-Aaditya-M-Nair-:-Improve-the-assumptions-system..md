@@ -10,8 +10,7 @@
 ## Personal Background
 I am a 2nd Year undergraduate pursuing  Bachelor of Technology and MS _(By Research)_ in **Computer Science** at
 International Institute of Information Technology, Hyderabad. During this time I have taken courses like
-Mathematics-I (), Mathematics-II and Mathematics-III.
-as well as other computer oriented courses like Data Structures, Algorithms and Structured Software Analysis and Design
+Mathematics-I (Set Theory, Combinatorics, Introductory Graph Theory), Mathematics-II(Basic Matrices and Determinants, Jacobians, Gaussian Elimination) and Mathematics-III(Probability Theory, Complex Algebra) as well as other computer oriented courses like Data Structures, Algorithms and Structured Software Analysis and Design
 
 ## Programming Experience
 I work on a Fedora 21 machine. I prefer using VIM as my primary text-editor due to availability of Keyboard based
@@ -60,11 +59,29 @@ True
 ```
 
 ## Plan of Execution
-1. Remove incompatibilities between the old and new assumptions. Presently, adding assumptions the new way doesn't affect the same change in the old ones.
-This project aims to correct that.
+1. Remove incompatibilities between the old and new assumptions. Presently, adding assumptions the new way doesn't affect the same change in the old ones. For e.g.
+```python
+>>> x = Symbol('x', positive=True) #defined in old assumption system
+>>> ask(Q.positive(x)) # returns None in new assumptions system.
  
-2. TODO
+```
+This project aims to correct that by adding a compatibility layer between the old and the new assumptions.
+ 
+2. Adding a set of features to the new assumptions so that defining assumptions for symbols is an easier task.
+For e.g., if we were to define 3 different assumptions for 3 different variables, instead of, 
+```python
+>>> facts = Q.positive(x)&Q.real(x)&Q.commutative(x)
+>>> facts &= Q.positive(y)&Q.real(y)&Q.commutative(y)
+>>> facts &= Q.positive(z)&Q.real(z)&Q.commutative(z) 
+```
+we could do something as
+```python
+>>> factset =  Q.positive & Q.real & Q.commutative
+>>> facts=factset.apply(x, y, z)
+```
 
+3. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
+ 
 ## Timeline
 1. TODO
 
