@@ -54,7 +54,7 @@ SymPy doesn't have any feature implementing some quantum error correction code. 
 #### 3. Solovay-Kitaev theorem
 This is a fundamental universality theorem that allows us to perform an arbitrary single-qubit gate using only gates from a predefined set, with a fixed precision. Implementing a function to perform this operation in SymPy would be a very nice feature.
 
-### 4. Circuit Plotting
+#### 4. Circuit Plotting
 This is an important feature of the quantum computing module, as it allows us to better visualize the algorithm's flow. 
 TODO
 
