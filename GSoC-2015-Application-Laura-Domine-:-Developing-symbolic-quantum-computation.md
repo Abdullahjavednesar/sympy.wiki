@@ -1,0 +1,69 @@
+
+
+## Basic information
+Name : Laura Domine
+
+E-mail : temigo@gmx.com
+
+University : Ecole Polytechnique, Palaiseau, France
+
+GitHub : Temigo
+
+## Personal Background
+I am a first year student at the Ecole Polytechnique, Palaiseau, France (we're admitted here after two or three years of undergraduate studies in Science). During those undergraduate studies, I've been following courses both in maths and physics (Linear Algebra, Analysis, etc), as well as in Computer Science. 
+
+Although I will take my first official Quantum Mechanics course this spring, I have already studied it on my own and successfully completed two school projects (a quantum computer emulation and quantum neural networks simulation) dealing with quantum computing. Yes, I'm really passionate about this stuff ! As a matter of fact, I was surprised to see that they look very close to the SymPy quantum computing library (which I didn't knew at the time), but obviously were less developed (and written in Caml Light). Therefore I am enthusiastic to contribute to SymPy's pythonic quantum library !
+
+## Programming details
+I work on a Ubuntu 14.04 machine. I used to code with gedit, but since I've discovered PyCharm editor, I stick to it. I really like  its intelligent features such as code completion, powerful refactoring, and "go to declaration".
+
+I have been programming since high school. I started with a bit of C/C++, tried some Java, even played a bit with assembly, but I quickly dived into Python, which is my favorite language. It unites elegance and pseudo-code-feel together with intelligent structures, such as dictionaries. My sole regret so far is that it's outperformed by C/C++ in speed ! But I guess that it is the price to pay. I have also worked a lot with Caml Light at undergraduate school.
+
+In addition, I have learned to use Git since January 2015, and even if I'm far from being experienced, I think it won't be a problem to use it.
+
+Having worked with Maple at school and having hugely distasted it, it was a wonderful experience to discover SymPy. Its most remarkable feature so far, which struck me at first, was its perfect integration in Python : being able to use it in any Python code is an incredible freedom. A powerful library inside a powerful language ! It's also the first CAS I ever see which dares to offer a quantum computing environment. (Others usually have sparse plugins, nothing really developed) As I love this field, it could only appeal to me !
+
+## Contributions to SymPy
+Since I discovered SymPy only at the beginning of March 2015, I couldn't contribute a lot until now. However, I managed to do a first pull request on matrices, implementing a variant of Bareiss's fraction-free algorithm to compute determinants. Of course, I'll try to do some more before the deadline.
+
+* (Under Review) [matrices: Implemented Sparse Fraction Free Algorithm](https://github.com/sympy/sympy/pull/9133)
+
+In addition, I plan to use SymPy as a first-choice CAS during the next years, and therefore to contribute regularly in the future.
+
+## Project : Developing symbolic quantum computation
+### Abstract
+The integrated quantum computing library of SymPy can be a great advantage over other CAS. Therefore, it should be further developed. Since many years, there are some important features that SymPy is lacking and that are waiting to be implemented. I wish I could help to make these at last part of SymPy.
+
+For the moment, I plan to develop those directions :
+- Implementation of other algorithms
+- Quantum error correction
+- Solovay-Kitaev theorem
+- Circuit plotting
+
+(still reflecting on this, feedback is welcome !)
+
+### Plan of Execution
+#### 1. Implementation of other algorithms
+Although the most popular quantum algorithms are already implemented in SymPy (Grover and Shor's algorithms, for instance), it lacks more simple algorithms, which could be a nice first step into the field for students. I was specifically thinking of Deutsch, Deutsch-Josza and Simon's algorithms. 
+
+As these shouldn't take much time, I could go further and implement some other well-known algorithms, though a bit more complex ones, such as the Shor discrete logarithm algorithm or Ambainis's algorithm solving the element distinctness problem. It could provide a useful overview of quantum algorithms, at different complexity levels. For exemple Simon's algorithms, Shor's algorithm and the discrete logarithm algorithm are specific cases of the hidden subgroup problem. Ambaini's algorithm is based on a quantum walk which is a quite different framework from all other algorithms.
+
+#### 2. Quantum error correction
+SymPy doesn't have any feature implementing some quantum error correction code. However, there already exists some well-known codes. I plan to first work on Shor's code and Steane's code. Maybe then I'll move on more general and complex codes (CSS codes and stabilizer codes).
+
+#### 3. Solovay-Kitaev theorem
+This is a fundamental universality theorem that allows us to perform an arbitrary single-qubit gate using only gates from a predefined set, with a fixed precision. Implementing a function to perform this operation in SymPy would be a very nice feature.
+
+### 4. Circuit Plotting
+This is an important feature of the quantum computing module, as it allows us to better visualize the algorithm's flow. 
+TODO
+
+### Timeline
+TODO Coming soon...
+
+## Other commitments (during GSoC)
+I will have courses and exams until the 4th of July, thus I think that I will be able to spend around 20h/week during this period on the project. I intend to work mainly on theoretical aspects of the project during this time. For this reason, courses will also be useful to my project, since I'll follow a Quantum Mechanics course. After this, I have nothing special except one or two weeks of vacation in August, and I plan to work at least 40h/week on it. I will be updating a blog during the GSoC, to report progress and get feedback from the community.
+
+## References
+* Quantum Computation and Quantum Information. Michael A. Nielsen and Isaac L. Chuang. 2011. Cambridge University Press.
+* Quantum Computer Science: An Introduction. David Mermin. 2007
