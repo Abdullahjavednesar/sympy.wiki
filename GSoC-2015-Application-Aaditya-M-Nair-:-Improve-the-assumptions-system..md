@@ -60,30 +60,33 @@ True
 
 ## Plan of Execution
 1. Remove incompatibilities between the old and new assumptions. Presently, adding assumptions the new way doesn't affect the same change in the old ones. For e.g.
-```python
->>> x = Symbol('x', positive=True) #defined in old assumption system
->>> ask(Q.positive(x)) # returns None in new assumptions system.
- 
-```
+    ```python
+    >>> x = Symbol('x', positive=True) #defined in old assumption system
+    >>> ask(Q.positive(x)) # returns None in new assumptions system.
+    ```
 This project aims to correct that by adding a compatibility layer between the old and the new assumptions.
  
 2. Adding a set of features to the new assumptions so that defining assumptions for symbols is an easier task.
 For e.g., if we were to define 3 different assumptions for 3 different variables, instead of, 
-```python
->>> facts = Q.positive(x)&Q.real(x)&Q.commutative(x)
->>> facts &= Q.positive(y)&Q.real(y)&Q.commutative(y)
->>> facts &= Q.positive(z)&Q.real(z)&Q.commutative(z) 
-```
-we could do something as
-```python
->>> factset =  Q.positive & Q.real & Q.commutative
->>> facts=factset.apply(x, y, z)
-```
+    ```python
+    >>> facts = Q.positive(x)&Q.real(x)&Q.commutative(x)
+    >>> facts &= Q.positive(y)&Q.real(y)&Q.commutative(y)
+    >>> facts &= Q.positive(z)&Q.real(z)&Q.commutative(z) 
+    ```
+    we could do something as
+    ```python
+    >>> factset =  Q.positive & Q.real & Q.commutative
+    >>> facts=factset.apply(x, y, z)
+    ```
 
-3. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
+3. The present assumptions system creates a lot of bugs like [#8873](https://github.com/sympy/sympy/issues/8873) which are fixed through non-desirable hacks. The new system will provide a better and elegant solutions to them.
+
+4. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
  
 ## Timeline
 1. TODO
 
 ## Other Commitments _(During GSoC)_
-1. I will have my semester finals till 7th of May. After that I am to start a research project for my course. Still, I will be able to devote at-least 20 hours per week for this project.
+
+I will have my semester finals till 7th of May. After that I am to start a research project for my course.
+This research is only intended as an introduction to the field and will only last at-most 8 weeks. Hence, during the research, I will be able to devote around 20 hours per week, after which I can contribute much more.
