@@ -4,7 +4,7 @@
 
 Name : Isuru Fernando
 
-Email : isuru.11@cse.mrt.ac.lk
+Email : isuruf@gmail.com
 
 Github : isuruf
 
@@ -27,12 +27,15 @@ Sage uses Pynac as its main symbolic engine and also uses SymPy and Maxima for s
 Goals
 * Make an optional spkg package for CSymPy
   * Update cmake spkg package
-  * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage
-  * Implement `csympy_converter` in Sage to convert from Sage to CSymPy
+  * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
 
-* Implement a Py_number class to handle arbitrary python objects
-  Py_number class would inherit from Number and would store a python object. Basic operators would use the Python operators using Python/C API after converting the other to a pyobject.
+* Implement `csympy_converter` in Sage to convert from Sage/Pynac to CSymPy.
+
+  Pynac uses sage's `Integer` class, `Rational` class etc. which uses GMP under the hood. Since CSymPy also uses GMP for `CSymPy::Integer`s, `CSymPy::Rational`s, `CSymPy::Complex` etc, conversion would copy the GMP type and vise versa.
+
+* Implement a `PyNumber` class to handle python objects of type `CommutativeRingElement`
+
+  `PyNumber` class would inherit from Number and would store a python object. Basic operators would use the Python operators using Python/C API after converting the other to a pyobject. 
 
 * Implement missing methods in CSymPy that are in Pynac.
-
-* If series_expansion methods are added to CSymPy by the end of GSoC, make Sage use it instead of Maxima's methods
+  * Infinities
