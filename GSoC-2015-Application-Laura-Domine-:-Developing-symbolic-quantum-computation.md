@@ -62,7 +62,7 @@ TODO
 TODO Coming soon...
 
 ## Other commitments (during GSoC)
-I will have courses and exams until the 4th of July, thus I think that I will be able to spend around 20h/week during this period on the project. I intend to work mainly on theoretical aspects of the project during this time. For this reason, courses will also be useful to my project, since I'll follow a Quantum Mechanics course. After this, I have nothing special except one or two weeks of vacation in August, and I plan to work at least 40h/week on it. I will be updating a blog during the GSoC, to report progress and get feedback from the community.
+I will have courses and exams until the 4th of July, thus I think that I will be able to spend around 20h/week during this period on the project. I intend to work mainly on theoretical aspects of the project and easily implemented stuff during this time. For this reason, courses will also be useful to my project, since I'll follow a Quantum Mechanics course. After this, I have nothing special except one or two weeks of vacation in August, and I plan to work at least 40h/week on it. I will be updating a blog during the GSoC, to report progress and get feedback from the community.
 
 ## References
 * Quantum Computation and Quantum Information. Michael A. Nielsen and Isaac L. Chuang. 2011. Cambridge University Press.
