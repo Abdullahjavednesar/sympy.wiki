@@ -37,5 +37,7 @@ Goals
 
   `PyNumber` class would inherit from Number and would store a python object. Basic operators would use the Python operators using Python/C API after converting the other to a pyobject. 
 
+* Improve the `CSymPy::FunctionWrapper` class to handle Sage's `BuiltInFunction`s
+
 * Implement missing methods in CSymPy that are in Pynac.
   * Infinities
