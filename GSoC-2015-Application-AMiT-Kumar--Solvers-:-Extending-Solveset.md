@@ -81,15 +81,11 @@ Fix Issue #8783 , #8777, #8613, #8252.
 *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
 
 Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` fixes all the mess around `solve`. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
-I, on my part have to extend the solveset module to support solving Multivariate and System of Equations and Transcendental Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
-
-My Project Introduction Mail (from [SymPy Mailing List](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk) )
-
-## Starting Point for My Application 
+I, on my part have to extend the solveset module to support solving Multivariate, System of Equations and Transcendental Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
 
 # The Plan
 
-The Current solve needs to be broken into various sub-modules, to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems and multivariate equations, transcendental by rewriting the solvers for these in the new `solveset`.
+The Current solve needs to be broken into various sub-modules, to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems, multivariate equations & transcendental by rewriting the solvers for these in the new `solveset`.
 
 The Problem Sets that can be incorporated at once: 
 
@@ -104,18 +100,46 @@ The Problem Sets that can be incorporated at once:
 
 
 1. Multivariate Equation solving:
-  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can have a consistent output by using Product Set.
+  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
 
 2. Linear System of Equation:
-  * Solving Linear system is a mess in the current solve(), we have lots of function for handling linear systems, we need to generalize linear system, by Implementing a General Linear solver.
-  * TODO (More Details)
+  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
+
+  - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system,     here is a list of functions in current `solvers` used to solve linear systems:
+    * `minsolve_linear_system`
+    * `solve_linear_system`
+    * `solve_linear_system_LU`
+  - and these are some helper functions (which should have been encapsulated):
+    * `det_minor`
+    * `det_quick`
+    * `inv_quick`
+    * `det_perm`
+  - We need to implement a General Linear System Solver in the `solveset` with the convenience of Input in the form of          either a Matrix or a List of Equations. (A convenience method to convert List of Equations into Matrix would be useful.)
 
 3. Transcendental Equations
-  * A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of LambertW is implemented, which is one of the reasons for loss of Solutions.
+  - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
 
-4. Complex Set(Plane) Infrastructure
-  * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-    TODO
+  - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
+    collects most of the facts about the LambertW function. I plan to implement the LambertW solver using this as reference.
+
+4. Complex Sets:
+
+  - In `solveset` we have two functions `solveset_real` and `solveset_complex` for finding the solution in Real and Complex domains respectively, but we don't have Complex Sets to represent regions in Complex domain.
+
+  - As of know we don't have a function to compute the domain of an function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/(x - 3)` which should be ℂ - {3}.
+
+  - With the Introduction of `solveset` an important problem of representing infinite solution has been solved to some          extent, but still there are some issues with ImageSet Union, due to which a lot of simpler results are not displayed        properly. This needs to be fixed.
+```
+In [18]: solveset(sin(3*x))
+Out[18]: 
+                                        ⎧        2⋅π        ⎫   ⎧        2⋅π  
+{2⋅n⋅π | n ∊ ℤ} ∪ {2⋅n⋅π + π | n ∊ ℤ} ∪ ⎨2⋅n⋅π - ─── | n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π + ─── |
+                                        ⎩         3         ⎭   ⎩         3   
+
+      ⎫   ⎧        π        ⎫   ⎧        π        ⎫
+ n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π - ─ | n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π + ─ | n ∊ ℤ⎬
+      ⎭   ⎩        3        ⎭   ⎩        3        ⎭
+```
 
 5. Implementing new Algorithms
    (In `sympy.calculus`)
@@ -128,7 +152,7 @@ The Problem Sets that can be incorporated at once:
 * We need to have support for solving for non-Symbols entities as well like functions.
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
-* Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+* Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
 
 * Inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
 
@@ -137,10 +161,20 @@ The Problem Sets that can be incorporated at once:
 
 # Execution
 
-#### I. Complex Set(Plane) Infrastructure
+#### I. Build Required Set Infrastructure
 * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
-TODO
 
+* TODO: Complex Set Examples
+
+* Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
+
+```
+In[]: (x**2 + y**2 < 1).as_set(r, theta)
+Out[]: {(r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ [0, 1] × [0, 2⋅π]}
+
+In[]: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
+Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
+```
 #### II. Multivariate Equation solving:
 
 * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can return Product Set.
@@ -272,7 +306,7 @@ I will have my exams till the 3rd week of May, thereafter I will start right awa
 
 #### Week 3
 Implement
-* sets to Boolean & 
+* Sets to Boolean & 
 * Boolean to set Transformations for multivariate sets and Boolean.
 * Write tests.
 * Submit a PR.
@@ -324,10 +358,9 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * I plan to actively maintain my code and do Bug-fixing/Reviewing in SymPy even after my GSoC time period is over.
 
 # References
-* [1] GSoC 2015 [Solvers Mailing List Discussion](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
 * [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
-* [3] GSoC 2014 [Solvers Mailing List Discussion](https://groups.google.com/forum/#!topic/sympy/Oyz8SkR2fRk)
-* [4] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
-* [5] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
-* [6] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
-* [7] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
+* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
+* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
+* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
+* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
