@@ -26,9 +26,12 @@ In addition, I have learned to use Git since January 2015, and even if I'm far f
 Having worked with Maple at school and having hugely distasted it, it was a wonderful experience to discover SymPy. Its most remarkable feature so far, which struck me at first, was its perfect integration in Python : being able to use it in any Python code is an incredible freedom. A powerful library inside a powerful language ! It's also the first CAS I ever see which dares to offer a quantum computing environment. (Others usually have sparse plugins, nothing really developed) As I love this field, it could only appeal to me !
 
 ## Contributions to SymPy
-Since I discovered SymPy only at the beginning of March 2015, I couldn't contribute a lot until now. However, I managed to do a first pull request on matrices, implementing a variant of Bareiss's fraction-free algorithm to compute determinants. Of course, I'll try to do some more before the deadline.
+Since I discovered SymPy only at the beginning of March 2015, I couldn't contribute a lot until now. However, I managed to do a first pull request on matrices, implementing a variant of Bareiss's fraction-free algorithm to compute determinants, and an other one concerning Grover's algorithm. Of course, I'll try to do some more before the deadline.
 
 * (Under Review) [matrices: Implemented Sparse Fraction Free Algorithm](https://github.com/sympy/sympy/pull/9133)
+* (Under Review) [physics.quantum: Implemented _represent_ZGate in Grover's algorithm](https://github.com/sympy/sympy/pull/9137) 
+
+Playing around with SymPy, I also opened issue [#9136](https://github.com/sympy/sympy/issues/9136) regarding `IntQubit`.
 
 In addition, I plan to use SymPy as a first-choice CAS during the next years, and therefore to contribute regularly in the future.
 
