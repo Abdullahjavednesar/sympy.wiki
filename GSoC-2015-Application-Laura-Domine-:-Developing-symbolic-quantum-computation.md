@@ -3,7 +3,7 @@
 ## Basic information
 Name : Laura Domine
 
-E-mail : temigo@gmx.com
+E-mail : temigo [at] gmx [dot] com
 
 University : Ecole Polytechnique, Palaiseau, France
 
