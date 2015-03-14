@@ -19,7 +19,7 @@ As a matter of fact, I was surprised to see that they look very close to the Sym
 ## Programming details
 I work on a Ubuntu 14.04 machine. I used to code with gedit, but since I've discovered PyCharm editor, I stick to it. I really like  its intelligent features such as code completion, powerful refactoring, and "go to declaration".
 
-I have been programming since high school (so, seven years ago). I started with a bit of C/C++, tried some Java, even played a bit with assembly, but I quickly dived into Python, which is my favorite language. It unites elegance and pseudo-code-feel together with intelligent structures, such as dictionaries. My sole regret so far is that it's outperformed by C/C++ in speed ! But I guess that it is the price to pay. I have also worked a lot with Caml Light at undergraduate school.
+I have been programming since high school (so, seven years ago). I started with a bit of C/C++, tried some Java, even played a bit with assembly, but I quickly dived into Python, which is my favorite language. It unites elegance and pseudo-code-feel together with clever structures, such as dictionaries. My sole regret so far is that it's outperformed by C/C++ in speed ! But I guess that it is the price to pay. I have also worked a lot with Caml Light at undergraduate school.
 
 In addition, I have learned to use Git since January 2015, and even if I'm far from being experienced, it won't be a problem to use it.
 
@@ -81,7 +81,7 @@ The goal will be to pass all Qasm tests (see [1] and [2]), and hopefully to have
 TODO Coming soon...
 
 ## Other commitments (during GSoC)
-I will have courses and exams until the 4th of July, thus I think that I will be able to spend around 20h/week during this period on SymPy. I intend to work mainly on theoretical aspects of the project and easily implemented stuff during this time. For this reason, courses will also be useful to my project, since I'll follow a Quantum Mechanics course. After this, I have nothing special except one or two weeks of vacation in August, and I plan to work at least 40h/week on it. 
+I will have courses and exams until the 4th of July, thus I think that I will be able to spend around 20h/week during this period on SymPy. I will begin to work on the project as soon as possible, not waiting for the official beginning. I intend to work mainly on theoretical aspects of the project and easily implemented stuff during this time. For this reason, courses will also be useful to my project, since I'll follow a Quantum Mechanics course. After this, I have nothing special except one or two weeks of vacation in August, and I plan to work at least 40h/week on it. 
 
 I will be updating a blog during the GSoC, to report progress and get feedback from the community.
 
