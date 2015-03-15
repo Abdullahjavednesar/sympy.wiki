@@ -1,4 +1,4 @@
-The Idea
+# The Idea
 
 The ability to think probabilistically is a fundamental component of scientific literacy. Modelling uncertainty with PDF and PMF's (Probability Mass Functions and Probability Distribution Functions) can be quite useful in study of various parts of Physics (Quantum Mechanics specially). Many of the phenomenons which occur in Physics involve analysis of probabilistic distributions.
 
