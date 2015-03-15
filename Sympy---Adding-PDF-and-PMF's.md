@@ -6,7 +6,7 @@ Analyzing such type of data can be truly useful in many ways and here sympy can 
 
 Here's some rough plan:
 
-1. Implementing PDF's and PMF's which could give correspoinding P(x) and f(x) values.
+1. Implementing PDF's and PMF's which could give corresponding P(x) and f(x) values.
 
 2. Returning Marginal PDF's from joint distributions.
 
