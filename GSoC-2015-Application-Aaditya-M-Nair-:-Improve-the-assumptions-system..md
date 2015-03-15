@@ -65,13 +65,15 @@ True
     >>> ask(Q.positive(x)) # returns None in new assumptions system.
     ```
 This project aims to correct that by adding a compatibility layer between the old and the new assumptions.
+
+2. Since we ultimately want to shift to the new assumptions system. Make a few core components ( `symbol`, `Add`, `Mul`, etc ) use the new assumptions system and expand gradually.
  
-2. Adding a set of features to the new assumptions so that defining assumptions for symbols is an easier task.
+3. Adding a set of features to the new assumptions so that defining assumptions for symbols is an easier task.
 For e.g., if we were to define 3 different assumptions for 3 different variables, instead of, 
     ```python
-    >>> facts = Q.positive(x)&Q.real(x)&Q.commutative(x)
-    >>> facts &= Q.positive(y)&Q.real(y)&Q.commutative(y)
-    >>> facts &= Q.positive(z)&Q.real(z)&Q.commutative(z) 
+    >>> facts  = Q.positive(x) & Q.real(x) & Q.commutative(x)
+    >>> facts &= Q.positive(y) & Q.real(y) & Q.commutative(y)
+    >>> facts &= Q.positive(z) & Q.real(z) & Q.commutative(z) 
     ```
     we could do something as
     ```python
@@ -79,12 +81,37 @@ For e.g., if we were to define 3 different assumptions for 3 different variables
     >>> facts=factset.apply(x, y, z)
     ```
 
-3. The present assumptions system creates a lot of bugs like [#8873](https://github.com/sympy/sympy/issues/8873) which are fixed through non-desirable hacks. The new system will provide a better and elegant solutions to them.
+4. The present assumptions system creates a lot of bugs like [#8873](https://github.com/sympy/sympy/issues/8873) which are fixed through non-desirable hacks. The new system will provide a better and elegant solutions to them.
 
-4. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
+5. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
  
 ## Timeline
-1. TODO
++ **Week-1**
+    * Extend `ask()` to recognize assumptions made in the old assumptions system.
+
++ **Week-2**
+    * Make the old system access assumptions defined using the new assumptions system for a symbol.
+
++ **Week-3 -- Week-4**
+    * Port some core functions ( `Add`, `Mul`, `Pow`, etc ) to use the new assumptions system.
+
++ **Week-5**
+    * Extend `ask()` to accept expressions containing the above core functions.
+
++ **Week-6**
+    * Catch-Up week.
+
++ **Week-7**
+    * Extend new assumptions to all core functions.
+
++ **Week-8 -- Week-9**
+    * Implement various features (like `factset`) for the assumptions.
+
++ **Week-10**
+    * Solve issues like [#8873](https://github.com/sympy/sympy/issues/8873) caused due to old assumptions.
+
++ **Week-11 -- On-wards**
+    * Documentation and various bug-fixes.
 
 ## Other Commitments _(During GSoC)_
 
