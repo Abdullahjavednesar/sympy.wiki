@@ -252,7 +252,7 @@ not implemented. Maybe support for using Lie groups to help solve ODEs.  See
 [the ODE docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the
 [current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py)
 for information on what methods are currently implemented.  Also, there is
-no support currently for solving systems of ODEs.  You also might want to
+limited support for solving systems of ODEs.  You also might want to
 look at
 [Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
