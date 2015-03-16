@@ -63,6 +63,8 @@ The present assumptions system creates a lot of bugs like [#8873](https://github
 ## Plan of Execution
 1. Start by removing old-assumptions from the `Symbol` class.
 
+@moorepants: My guess is that removing the old assumptions is the last thing to do. In fact, it will have to happen in later releases to give a good long deprecation cycle.
+
 2. Make a few core components ( `Add`, `Mul`, etc ) use the new assumptions system and test them. Expand gradually upwards from that.
  
 3. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
