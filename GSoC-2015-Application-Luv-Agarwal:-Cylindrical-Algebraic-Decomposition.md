@@ -169,20 +169,20 @@ proj^(k+1)(A) = proj(proj^k(A)).
 ```
 
 ii) Partial CAD to perform quantifier elimination:
-
+```
     a) After the construction of children of the cell try to determine the truth value of children 
     Function: `evaltv`
     
-    b) Try to determine the truth value of cell if a) is successful. If it is determined then
-try to determine the truth value of as many ancestors as possible dropping the
+    b) Try to determine the truth value of cell if a) is successful. If it is determined
+then try to determine the truth value of as many ancestors as possible dropping the 
 subtree of the cell whose truth value is determined.
     Function: `prptv`
 
-    b) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will
+    c) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will
 choose cells such that it will result in `dropping of more subtrees`. For example we can
 choose cells based on their level (extension level), type of cell (sector or section), et al.
     Function: `choose`
-
+```
 ### FUNCTIONS:
 TODO
 
