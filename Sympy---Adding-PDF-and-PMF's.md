@@ -6,7 +6,7 @@ Analyzing such type of data can be truly useful in many ways and here sympy can 
 
 Here's some rough plan:
 
-1. Implementing PDF's and PMF's which could give corresponding P(x) and f(x) values.
+1. Implementing PDF's and PMF's which could give corresponding expected value and its varience.
 
 2. Returning Marginal PDF's from joint distributions.
 
@@ -15,3 +15,38 @@ Here's some rough plan:
 4. Conditioning on PDF's and PMF's.
 
 5. Enable plotting of PDF's and PMF's.
+
+## Motivation
+
+### Exponential Distribution
+
+Let's say we have distribution of lifetime of a particle given by the following PDF:
+
+![PDF](http://quicklatex.com/cache3/ql_0b3bdea23d45cce8ab64b5d056a51e1d_l3.png)
+
+And we might be interested in knowing its CDF which can be computed as follows:
+
+![CDF](http://quicklatex.com/cache3/ql_6e25726916eb04710200611657fa6e70_l3.png)
+
+We might also be interested in its Expected value or its variance which also has a nice formula:
+
+![Exp](http://quicklatex.com/cache3/ql_4b18ff64673d14c1079e0413d916cc78_l3.png)
+
+and
+
+![var](http://quicklatex.com/cache3/ql_7380578b8583a2c5ed1a6bcd49c99e27_l3.png).  
+   
+
+### Stick-Breaking Example
+
+Let's say we are given a joint distribution composed of two variables and wish to derive from it distribution of one of the random variables:
+
+![joint](http://quicklatex.com/cache3/ql_f31ae7782c4009b7dc37512f8e08090b_l3.png)
+
+We can proceed as follows:
+
+![marginal](http://quicklatex.com/cache3/ql_e7238fab9f87a318b69e73e6c1b8863e_l3.png)
+
+Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in sympy can prove to be very fruitful.
+
+[The last example is adopted from stick breaking example. In this example, one is equally likely to break a stick of given length **l** at any point. Let's mark it **x**. Then we break the stick again from what is left of stick of length **x** at any point. Let's mark it **y**. Now we wish to know what's the expected value of **y** that is what is the length left over after we break the stick at two randomly selected points one at a time. Notice the answer would be **1/4** as predicted from expected value of marginal distribution of **y** calculated above.]
