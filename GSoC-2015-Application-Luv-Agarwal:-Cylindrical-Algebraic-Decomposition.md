@@ -62,7 +62,10 @@ Now I will now explain the algorithms in some more detail in following way:
 
 **1**. CAD in two parts:
 
-    1.1 a general CAD algorithm assuming all algebraic numbers are rational numbers so that I can represent all the numbers exactly in numerical form and don't have to deal with algebraic number manipulations which will help focus more on understanding the principles of the algorithm.
+    1.1 a general CAD algorithm assuming all algebraic numbers are rational
+numbers so that I can represent all the numbers exactly in numerical
+form and don't have to deal with algebraic number manipulations which
+will help focus more on understanding the principles of the algorithm.
 
     1.2 workout for removing the assumption in 1.1
 
@@ -77,9 +80,12 @@ Input: a set of polynomials in r variables.<br/>
 Output: r-dimensional <i>cells</i> each represented by <i>sample point</i> and <i>definition</i><br/>
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis (to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis
+(to make sure that each polynomial doesn't have a repeated root)
 
-2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
+2. Apply projection operator iteratively r-1 times so that we end up with
+projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where
+proj^(k+1)(A) = proj(proj^k(A)).
 
 3. Start from proj^(r-1)(A).
     Let the roots of these polynomials be a[1], a[2], ..., a[n]
@@ -117,9 +123,12 @@ Output: r-dimensional <i>cells</i> each represented by <i>sample point</i> and <
 ### 1.2 workout for removing assumption: (lines having leading '+' are added in above algorithm)
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis(to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis
+(to make sure that each polynomial doesn't have a repeated root)
 
-2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
+2. Apply projection operator iteratively r-1 times so that we end up with
+projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where
+proj^(k+1)(A) = proj(proj^k(A)).
 
 3. Start from proj^(r-1)(A).
     Let the roots of these polynomials be a[1], a[2], ..., a[n]
@@ -164,10 +173,14 @@ ii) Partial CAD to perform quantifier elimination:
     a) After the construction of children of the cell try to determine the truth value of children 
     Function: `evaltv`
     
-    b) Try to determine the truth value of cell if a) is successful. If it is determined then try to determine the truth value of as many ancestors as possible dropping the subtree of the cell whose truth value is determined.
+    b) Try to determine the truth value of cell if a) is successful. If it is determined then
+try to determine the truth value of as many ancestors as possible dropping the
+subtree of the cell whose truth value is determined.
     Function: `prptv`
 
-    b) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level (extension level), type of cell (sector or section), et al.
+    b) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will
+choose cells such that it will result in `dropping of more subtrees`. For example we can
+choose cells based on their level (extension level), type of cell (sector or section), et al.
     Function: `choose`
 
 ### FUNCTIONS:
