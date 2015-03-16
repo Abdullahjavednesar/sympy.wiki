@@ -21,7 +21,7 @@ Favorite Features of Python: Extended unpacking (Python 3) & Zipping/unzipping o
 In SymPy my Favorite feature is the Solvers & Integral Modules, since it implements the things which are often pretty tough doing Manually, that's the prime reason I am extremely Interested in the Solvers Module. 
 
 # Contributions to SymPy
-I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community, under the guidance of Christopher Smith (**@smichr**).
+I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community, under the guidance of Christopher Smith (**@smichr**). I have made 19 Pull Requests out of which 16 were merged.
 
 * **(Merged)** [PR #8647](https://github.com/sympy/sympy/pull/8647) : `Fix sign Error in Unrad Function in Solvers` `unrad` is used to simplify radicals, it had a minor sign error, for some type of Equations like: `(root(x + 1, 5) - root(x, 3))` which returned wrong answer. It was quite easy to fix. Fix Issue #8622.
 
@@ -64,6 +64,8 @@ Fix Issue #8783 , #8777, #8613, #8252.
 
 * **(Merged)** [PR #8976](https://github.com/sympy/sympy/pull/8976): Fix `solve_univariate_inequality` to handle infinity : This was an improvement for my previous attempt at improving handling of infinity for inequalities, which was the culprit for wrong results in `as_set` as well.
 
+* **(Unmerged)** [PR #9148](https://github.com/sympy/sympy/pull/9148): `ln(n) should be nonnegative for a positive integer n` , Fixes #9116
+
 ### Bugs/issues reported:
 * [Issue #8783](https://github.com/sympy/sympy/issues/8783) : `solve(x < oo)` and `solve(x > -oo)` returns `False`,
 **Caught and Fixed**.
@@ -81,12 +83,106 @@ Fix Issue #8783 , #8777, #8613, #8252.
 *SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
 
 Last year, Harsh Gupta, did a Google Summer of Code project to improve Solvers. Instead of making changes in the current `solve` function a new submodule named `solveset` was written. The goal of writing solveset was to eventually replace solve, by the time `solveset` fixes all the mess around `solve`. Harsh rewrote the univariate solver, and built the basic Set infrastructure to support the solutions returned for solveset.
-I, on my part have to extend the solveset module to support solving Multivariate, System of Equations and Transcendental Equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
+I, on my part have to extend the solveset module to support solving System of Equations, Transcendental Equations and Multivariate equations. The solveset is still in the sandbox, I need to make it fully functional, since, solvers are central to any Computer Algebra System.
 
 # The Plan
 
-The Current solve needs to be broken into various sub-modules, to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems, multivariate equations & transcendental by rewriting the solvers for these in the new `solveset`.
+The Current solve needs to be broken into various sub-modules (sub-hints, described below), to make the code more robust, modular, and approachable for developers, moving in lines of the new API, as developed in `solveset`. Currently the new API is implemented for univarate Equations (single equation, single variable) only, we need to incorporate it for linear systems, multivariate equations & transcendental by rewriting the solvers for these in the new `solveset`.
 
+
+### Basic Idea 
+
+Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** , this was pointed by Aaron in this [thread](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J). This is basically a system which will help to make an equation solvable by performing some transformation on the Equation(s), for example:
+
+* If we have an Equation given as:
+
+![Equation](https://github.com/aktech/sandbox/blob/master/fx.png?raw=true)
+
+* We have to solve for f(x) = 0, then f(x) can be **Rewritten** as:
+
+![fgx](https://github.com/aktech/sandbox/blob/master/fgx.png?raw=true)
+
+* where `g(x)` is:
+
+![gx](https://github.com/aktech/sandbox/blob/master/gx.png?raw=true)
+
+* `g(x)` replaced by a dummy variabe `t` : 
+
+![ft](https://github.com/aktech/sandbox/blob/master/ft.png?raw=true)
+
+* solving `f(t)` as a polynomial (quadratic here) and finding it's roots
+
+![ftfactor](https://github.com/aktech/sandbox/blob/master/ftfactor.png?raw=true)
+
+* Now `f(x)` has been broken into two simple functions, i.e. `f(x)` has been **Decomposed** into two simple equations:
+
+![fxfactor](https://github.com/aktech/sandbox/blob/master/fxfactor.png?raw=true)
+
+* Written as product of two functions `h(x)` and `g(x)`:
+
+![fhk](https://github.com/aktech/sandbox/blob/master/fhk.png?raw=true)
+
+* Solving for the two simple functions, separately:
+
+![hk](https://github.com/aktech/sandbox/blob/master/hk.png?raw=true)
+
+* We get the solution as:
+
+![solx](https://github.com/aktech/sandbox/blob/master/solx.png?raw=true)
+
+The Methods used for solving various classes of Equations, can be encapsulated inside a **Hint System** , the idea of hint system is similar to the one used in `ODE` Module, the goal is to enhance convenience to add new solvers without disturbing others, for example the hints used above would use `LambertW` and `Polynomial(quadratic)` methods of hint system.
+
+**Example**
+```python
+primaryhint = [
+    "univariate",
+    "multivariate",
+    "single_eq",
+    "multiple_eq"
+    ]
+
+
+subhints = [
+    'solve_linear_system'
+    'linear_trig',
+    'polynomial',
+    'transcendental',
+    'piecewise',
+    'relational'
+    'solve_lambertw'
+    'miscellaneous'
+    'and a few more'
+    ]
+```
+* The Framework of Rewriting and decomposition described above would help to convert the equation into classifiable form, for example the `f(x)` described above, when converted to `h(x)*k(x)` will then be analyzed with respect to `h(x)` and `g(x)` to find out the hints used to solve the comparatively simpler equations, this process would be repeated until the given equation is trivially solved.
+
+```python
+def classify_solver(f, symbols=None):
+    """
+    Clasifies the input equation(s)/function(s) to solve for, into possible
+    hints such as linear, univariate, multivariate, etc.
+    """
+    hints = []
+   
+   # Methods to classify Equations
+```
+```python
+def solveset(f, symbol=None):
+    
+    if eq_type == 'linear':
+        solve_linear(f, symbol)
+  
+    if eq_type == 'linear_system':
+        solve_linear_system(f, symbol)
+
+    if eq_type == 'polynomial'
+        solve_as_poly(f, symbol)
+    .
+    .
+    . and so on
+
+```
+--------------------------
 The Problem Sets that can be incorporated at once: 
 
 * Linear systems
@@ -104,7 +200,7 @@ The Problem Sets that can be incorporated at once:
 
   - We need to implement Complex Sets, Since as of know we don't have a function to compute the domain of an function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/x` which should be ℂ - {0}.
 
-  - With the Introduction of `solveset` an important problem of representing infinite solution has been solved to some          extent, but still there are some issues with ImageSet Union, due to which a lot of simpler results are not displayed        properly. This needs to be fixed.
+  - With the Introduction of `solveset` an important problem of representing infinite solution has been solved to some          extent, but still there are some issues with ImageSet Union, due to which a lot of simpler results are not displayed        properly. This needs to be figured out to get better ImageSet Union.
 ```
 In [18]: solveset(sin(3*x))
 Out[18]: 
@@ -117,7 +213,7 @@ Out[18]:
       ⎭   ⎩        3        ⎭   ⎩        3        ⎭
 ```
 #### 2. Linear System of Equation:
-  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
+  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convenient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
 
   - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system,     here is a list of functions in current `solvers` used to solve linear systems:
     * `minsolve_linear_system`
@@ -133,24 +229,32 @@ Out[18]:
 
 
 #### 3. Transcendental Equations
-  - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
+  - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented in old `solve`, which is one of the reasons for loss of Solutions. `solveset` doesn't support this as of yet.
 
   - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
     collects most of the facts about the LambertW function. I plan to implement the LambertW solver using this as reference.
 
 
 #### 4. Multivariate Equation solving:
-  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
+* we need to be very specific about the problem set we are 
+going to tackle for 'Multivariate Functions' in the solveset.
+Here are the cases where we encounter Multivariate Functions:
+ - System of Multivariate Equations
+ - Multivariate Single Equation with Point solution.
+ - Multivariate Single Equation with non-point solution.
+ - Multivariate inequalities (requires CAD), will be addressed in the API with `NotImplementedError`. 
+
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of (variable and value) and, we can have a consistent output by using Product Set.
 
 
 #### 5. Implementing new Algorithms
    (In `sympy.calculus`)
 
   * Singularities
-    Singularities module would be useful in general, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+    - Singularities module would be useful in general, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
 
   * General Methods in Differential Calculus
-  Some General convenience methods will be implemented. 
+    - Some General convenience methods will be implemented, to check if a function is monotonic, increasing or decreasing.
 
 
 #### Few other TODO:
@@ -159,7 +263,7 @@ Out[18]:
 
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
-* Inequality solver in solveset currently uses inequalities.py (whic is dependent on solvers.py) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
+* Inequality solver in solveset currently uses inequalities.py (which is dependent on solvers.py) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
 
 * All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
 
@@ -241,12 +345,13 @@ TODO
 * `is_monotonic`
 
 **A monotonic function is a function which is either entirely nonincreasing or nondecreasing.**
+Note: Domain should be specified in all these methods in the API.
 
 ```python
-In [1]: (log(x)).is_monotonic
+In [1]: (log(x)).is_monotonic(domain)
 Out[1]: True
 
-In [1]: ((x - 1)**2).is_monotonic
+In [1]: ((x - 1)**2).is_monotonic(domain)
 Out[1]: False
 ```
 
@@ -303,18 +408,21 @@ Out[1]: False
 ## Timeline
 I will have my exams till the 3rd week of May, thereafter I will start right away. My college restarts on the second week of August, So I will have no problem in contributing full time during this period.
 
-#### Community Bonding Period & Week 1 & 2
+#### Community Bonding Period & Week 1
 * Create Complex Set (Plane) Class.
 * Add Methods for Intersection and Union
 * Write tests.
 * Submit the first PR.
 
-#### Week 3
+#### Week 2
 Implement
 * Sets to Boolean & 
 * Boolean to set Transformations for multivariate sets and Boolean.
 * Write tests.
 * Submit a PR.
+
+#### Week 3
+Work on Creating the Basic structure for Rewriting and Decomposition Framework. 
 
 #### Week 4 & 5
 Start working on
@@ -323,11 +431,11 @@ Start working on
   * System of Multivariate Equation
 
 #### Week 6
-* Start working on solving system of Equations in solveset.
+* Start working on creating a General Linear System solver in `solveset`.
 * Submit a combined PR for Multivariate and system of equation solver. 
 
 #### Week 7 & 8
-* Implement Equations solver by LambertW function.
+* Implement Transcendental Equations solver using LambertW function.
 * Submit a PR.
 
 #### Week 9
