@@ -98,35 +98,11 @@ The Problem Sets that can be incorporated at once:
 * Misc Equations
 
 
-
-1. Multivariate Equation solving:
-  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
-
-2. Linear System of Equation:
-  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
-
-  - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system,     here is a list of functions in current `solvers` used to solve linear systems:
-    * `minsolve_linear_system`
-    * `solve_linear_system`
-    * `solve_linear_system_LU`
-  - and these are some helper functions (which should have been encapsulated):
-    * `det_minor`
-    * `det_quick`
-    * `inv_quick`
-    * `det_perm`
-  - We need to implement a General Linear System Solver in the `solveset` with the convenience of Input in the form of          either a Matrix or a List of Equations. (A convenience method to convert List of Equations into Matrix would be useful.)
-
-3. Transcendental Equations
-  - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
-
-  - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
-    collects most of the facts about the LambertW function. I plan to implement the LambertW solver using this as reference.
-
-4. Complex Sets:
+#### 1. Complex Sets:
 
   - In `solveset` we have two functions `solveset_real` and `solveset_complex` for finding the solution in Real and Complex domains respectively, but we don't have Complex Sets to represent regions in Complex domain.
 
-  - As of know we don't have a function to compute the domain of an function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/(x - 3)` which should be ℂ - {3}.
+  - We need to implement Complex Sets, Since as of know we don't have a function to compute the domain of an function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/x` which should be ℂ - {0}.
 
   - With the Introduction of `solveset` an important problem of representing infinite solution has been solved to some          extent, but still there are some issues with ImageSet Union, due to which a lot of simpler results are not displayed        properly. This needs to be fixed.
 ```
@@ -140,21 +116,50 @@ Out[18]:
  n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π - ─ | n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π + ─ | n ∊ ℤ⎬
       ⎭   ⎩        3        ⎭   ⎩        3        ⎭
 ```
+#### 2. Linear System of Equation:
+  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
 
-5. Implementing new Algorithms
+  - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system,     here is a list of functions in current `solvers` used to solve linear systems:
+    * `minsolve_linear_system`
+    * `solve_linear_system`
+    * `solve_linear_system_LU`
+  - and these are some helper functions (which should have been encapsulated):
+    * `det_minor`
+    * `det_quick`
+    * `inv_quick`
+    * `det_perm`
+
+  - We need to implement a General Linear System Solver in the `solveset` with the convenience of Input in the form of          either a Matrix or a List of Equations. (A convenience method to convert List of Equations into Matrix would be useful.)
+
+
+#### 3. Transcendental Equations
+  - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented, which is one of the reasons for loss of Solutions.
+
+  - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
+    collects most of the facts about the LambertW function. I plan to implement the LambertW solver using this as reference.
+
+
+#### 4. Multivariate Equation solving:
+  * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of variable and value and, we can have a consistent output by using Product Set.
+
+
+#### 5. Implementing new Algorithms
    (In `sympy.calculus`)
 
   * Singularities
+    Singularities module would be useful in general, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
+
   * General Methods in Differential Calculus
+  Some General convenience methods will be implemented. 
 
 
+#### Few other TODO:
 
 * We need to have support for solving for non-Symbols entities as well like functions.
+
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
-* Also for inequality solver (or for solvers in general), singularities module would be useful, so as to prevent getting wrong results, caused due to incorrect simplification of expression, as we saw in this issue: https://github.com/sympy/sympy/issues/8715 , Example: `x + 1/x > -2 + 1/x`  this inequality is written as expr = expr. lhs - expr.rhs , which cancels 1/x and gives wrong result, by including singular point in the solution.
-
-* Inequality solver in solveset currently uses inequalities.py (dependent on solve) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
+* Inequality solver in solveset currently uses inequalities.py (whic is dependent on solvers.py) (some discussion here: https://groups.google.com/forum/#!topic/sympy/Yp5NqrXmp2U). It should rather use solveset. 
 
 * All internal solve() calls needs to be replaced with `solveset()` , this is very important for bringing out the solveset from sandbox to eventually replace solve().   (we need to consider the output API (return type) also while replacing).
 
