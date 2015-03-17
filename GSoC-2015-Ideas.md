@@ -4,6 +4,8 @@ This is the list of ideas for students wishing to apply for Google Summer of
 Code 2015. For more information on how to apply, see
 [[GSoC-2015-Application-Template]].
 
+See [[GSoC-2015-Student-Instructions]] for applying instructions.
+
 This is for inspiration, you can apply with
 something completely different if you like. The best project for you is one
 you are interested in, and are knowledgeable about.  That way, you will be the
