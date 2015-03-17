@@ -33,7 +33,7 @@ I am also a great fan of Physics and spent a great deal of time studying Quantum
 
 The ability to think probabilistically is a fundamental component of scientific literacy. Modelling uncertainty with PDF and PMF's (Probability Mass Functions and Probability Distribution Functions) can be quite useful in study of various parts of Physics and Maths. Many of the phenomenons which occur in Physics involve analysis of probabilistic distributions.
 
-Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful. Take for instance the distribution of a lifetime of a particle given by a certain function symbolically. We might want to infer many things from it. Let's say we might want to draw the cumulative distribution function, or distribution given a constraints, etc.
+Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful.
 
 Here's some rough plan:
 
