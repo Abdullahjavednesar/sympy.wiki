@@ -1,5 +1,5 @@
 - [[GSoC 2015 : Finitely presented groups in Sympy]]
-- [[GSoC 2015 Application Shivam Vats]]
+- [[GSoC 2015 Application  Shivam Vats]]
 - [[GSoC 2015 Application : Darshan Chaudhary Improved PDE Solver]]
 - [[GSoC 2015 Application Aaditya M Nair : Improve the assumptions system.]]
 - [[GSoC 2015 Application AMiT Kumar  Solvers : Extending Solveset]]
