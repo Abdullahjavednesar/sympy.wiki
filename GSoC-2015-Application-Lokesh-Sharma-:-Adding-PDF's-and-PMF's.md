@@ -33,11 +33,11 @@ I am also a great fan of Physics and spent a great deal of time studying Quantum
 
 The ability to think probabilistically is a fundamental component of scientific literacy. Modelling uncertainty with PDF and PMF's (Probability Mass Functions and Probability Distribution Functions) can be quite useful in study of various parts of Physics and Maths. Many of the phenomenons which occur in Physics involve analysis of probabilistic distributions.
 
-Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful.
+Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful. 
 
 Here's some rough plan:
 
-1. Implementing PDF's and PMF's which could give corresponding expected value and its varience.
+1. Implementing PDF's and PMF's which could give corresponding expected value and its variance.
 
 2. Returning Marginal PDF's from joint distributions.
 
