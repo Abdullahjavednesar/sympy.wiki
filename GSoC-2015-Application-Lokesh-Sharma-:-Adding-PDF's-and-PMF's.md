@@ -93,6 +93,6 @@ Now we have the PDF of **Y** and its simple enough to find its expected value li
 
 ### Inference
 
-Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in [Sympy](www.sympy.org/) can prove to be very fruitful. These situations are ever occurring and can be modeled computationally in a very nice manner.
+Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in [Sympy](www.sympy.org/) can prove to be very fruitful. These situations are ever occurring and can be modeled computationally in a very nice manner. Further, the laws which govern PDF's and PMF's are well formulated, discrete and nicely captured in mathematical form and hence easy to implement. And thanks to current symbolic implementation in [Sympy](www.sympy.org), it can inherit these features so that most of work is already accomplished.
 
 
