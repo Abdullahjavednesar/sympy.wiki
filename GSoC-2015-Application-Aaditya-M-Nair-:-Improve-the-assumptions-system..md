@@ -61,9 +61,7 @@ True
 The present assumptions system creates a lot of bugs like [#8873](https://github.com/sympy/sympy/issues/8873) which are fixed through non-desirable hacks. The new system will provide a better and elegant solutions to them
 
 ## Plan of Execution
-1. Start by removing old-assumptions from the `Symbol` class.
-
-@moorepants: My guess is that removing the old assumptions is the last thing to do. In fact, it will have to happen in later releases to give a good long deprecation cycle.
+1. Start by updating `ask()` to read the old-style assumptions. Change the `Symbol` class to use new-assumptions.
 
 2. Make a few core components ( `Add`, `Mul`, etc ) use the new assumptions system and test them. Expand gradually upwards from that.
  
@@ -71,7 +69,7 @@ The present assumptions system creates a lot of bugs like [#8873](https://github
  
 ## Timeline
 + **Week-1 -- Week-2**
-    * Remove old-assumptions from `Symbol` class. Add tests for them.
+    * Update `ask()` so that it reads the old-style assumptions from a `symbol`.
     * Prepare `symbol` class to accept new assumptions.
 
 + **Week-3 -- Week-4**
