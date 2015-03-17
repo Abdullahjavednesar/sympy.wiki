@@ -7,6 +7,8 @@ This year SymPy applicants will need to submit to one or more umbrella organizat
 - lmonade: CSymPy projects. Ask @certik about details.
 - Portland State University: CSymPy projects. Ask @certik about details.
 
+These are the steps to follow for applying to GSoC with SymPy:
+
 1. Review our ideas page to see if you find a project that is interesting to you.
 2. Go through our [[Introduction to Contributing]] page to see how to get started developing SymPy.
 3. Submit at least one patch to SymPy.
