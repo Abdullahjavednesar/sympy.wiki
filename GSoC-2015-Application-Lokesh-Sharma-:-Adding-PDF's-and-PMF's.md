@@ -35,7 +35,7 @@ The ability to think probabilistically is a fundamental component of scientific 
 
 Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful. It can prove to be very useful to abstract many useful information if a platform exist for manipulation of these PDF's and PMF's.
 
-Here's some rough plan:
+Here's some rough plan to implement the platform for manipulation of PDF's and PMF's:
 
 1. Implementing PDF's and PMF's which could give corresponding expected value and its variance.
 
