@@ -2,8 +2,8 @@ This year SymPy applicants will need to submit to one or more umbrella organizat
 
 - PSF: Any SymPy related project.
 - NumFOCUS: Any SymPy related project.
-- Sage: Any SymPy related project, but those that specifically support Sage and SageMathCloud are more likely to suceed.
-- SciRuby: CSymPy wrappers. Ask @certik about details.
+- Sage: Any SymPy related project, but those that specifically support Sage and SageMathCloud are more likely to suceed (more details at: http://wiki.sagemath.org/GSoC/2015#SymPy and http://wiki.sagemath.org/GSoC/2015#Make_Sage_use_CSymPy_as_the_symbolic_engine).
+- SciRuby: CSymPy wrappers (more details at: https://github.com/SciRuby/sciruby/wiki/Google-Summer-of-Code-2015-Ideas#ruby-bindings-to-the-csympy-c-symbolic-library). Ask @certik about details.
 - lmonade: CSymPy projects. Ask @certik about details.
 - Portland State University: CSymPy projects. Ask @certik about details.
 
