@@ -1,37 +1,29 @@
 # GSoC 2015 Project Ideas
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2015. For more information on how to apply, see the [[GSoC 2015 Student Instructions]].
+Code 2015. For more information on how to apply, see the [[GSoC 2015 Student
+Instructions]]. This list is here for inspiration and to give students an idea
+of what directions may be good for SymPy.
 
-This list is for inspiration and to give students an idea of what SymPy needs most. You can apply with
-something completely different if you like. The best project for you is one
-you are interested in, and are knowledgeable about.  That way, you will be the
-most successful in your project and have the most fun doing it, while we will
-be the most confident in your commitment and your ability to complete it.
-
-If you do want to suggest your own idea, please discuss it with us first, so
-we can determine if it is already been implemented, if it is enough work to
-constitute a Summer's worth of coding, if it is not too much work, and if it is
-within the scope of our project.
-
-Even if you want to do an idea listed here, you should still contact us on our
-mailing list and discuss it with us.  Also take a look at our
-[[application template|gsoc-2015-application-template]].
-
-**Please always ask on our [mailing list](http://groups.google.com/group/sympy)
-about these ideas to get the latest information about what is implemented and
-what exactly has to be done.**
+If you want to pusue an idea listed here, you should contact us on our [mailing
+list](http://groups.google.com/group/sympy) and discuss it. **Be sure to always
+ask about these ideas to get the latest information about what is implemented
+and what exactly has to be done.**
 
 The list is organized as follows:
 
  1. "High Priority" - projects that are considered important in our roadmap.
- 2. "Detailed Projects: Mathematics" - well developed ideas of interest for us, however they
- do not block the release of the next major version of SymPy. These require deep understanding
- of the mathematics in question.
- 3. "Detailed Projects: Physics" - well developed ideas of interest for us, however they
- do not block the release of the next major version of SymPy. A number of well developed modules dealing with classical and quantum physics are being developed as part of SymPy.
- 4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" - well developed ideas of interest for us, however they
- do not block the release of the next major version of SymPy. These projects do not necessitate deep understanding of math. Nonetheless they are just as challenging.
+ 2. "Detailed Projects: Mathematics" - well developed ideas of interest for us,
+ however they do not block the release of the next major version of SymPy.
+ These require deep understanding of the mathematics in question.
+ 3. "Detailed Projects: Physics" - well developed ideas of interest for us,
+ however they do not block the release of the next major version of SymPy. A
+ number of well developed modules dealing with classical and quantum physics
+ are being developed as part of SymPy.
+ 4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" -
+ well developed ideas of interest for us, however they do not block the release
+ of the next major version of SymPy. These projects do not necessitate deep
+ understanding of math. Nonetheless they are just as challenging.
  5. "Ideas" - list in a "brainstorming" style that has _many_ nice project
  ideas. Each "Detailed Projects" entry was born in this list. Read it carefully
  as the most interesting projects may come from there.
@@ -41,6 +33,19 @@ accepted. All of them are equally good and your chances depend on the quality
 of your application. As already said, you can very well submit your own idea
 not listed here.
 
+## Submitting Your Own Idea
+
+You can apply with something completely different if you like. The best project
+for you is one you are interested in, and are knowledgeable about.  That way,
+you will be the most successful in your project and have the most fun doing it,
+while we will be the most confident in your commitment and your ability to
+complete it.
+
+If you do want to suggest your own idea, please [discuss
+it](http://groups.google.com/group/sympy) with us first, so we can determine if
+it is already been implemented, if it is enough work to constitute a Summer's
+worth of coding, if it is not too much work, and if it is within the scope of
+our project.
 
 ## Table of Contents
 
