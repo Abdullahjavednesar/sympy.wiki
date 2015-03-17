@@ -1,7 +1,7 @@
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2015. For more information on how to apply, see the [[GSoC 2015 Student
-Instructions]]. This list is here for inspiration and to give students an idea
-of what directions may be good for SymPy.
+Code 2015. For more information on how to apply, see the
+[[GSoC 2015 Student Instructions]]. This list is here for inspiration and to
+give students an idea of what directions may be good for SymPy.
 
 If you want to pusue an idea listed here, you should contact us on our [mailing
 list](http://groups.google.com/group/sympy) and discuss it. **Be sure to always
