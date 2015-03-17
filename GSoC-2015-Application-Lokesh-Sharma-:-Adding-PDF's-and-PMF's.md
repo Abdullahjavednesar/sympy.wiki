@@ -31,9 +31,9 @@ I am also a great fan of Physics and spent a great deal of time studying Quantum
 
 # The Idea
 
-The ability to think probabilistically is a fundamental component of scientific literacy. Modelling uncertainty with PDF and PMF's (Probability Mass Functions and Probability Distribution Functions) can be quite useful in study of various parts of Physics (Quantum Mechanics specially). Many of the phenomenons which occur in Physics involve analysis of probabilistic distributions.
+The ability to think probabilistically is a fundamental component of scientific literacy. Modelling uncertainty with PDF and PMF's (Probability Mass Functions and Probability Distribution Functions) can be quite useful in study of various parts of Physics and Maths. Many of the phenomenons which occur in Physics involve analysis of probabilistic distributions.
 
-Analyzing such type of data can be truly useful in many ways and here sympy can prove to be very useful. Take for instance the distribution of a lifetime of a particle given by a certain function symbolically. We might want to infer many things from it. Let's say we might want to draw the cumulative distribution function, or distribution given a constraints, etc.
+Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful. Take for instance the distribution of a lifetime of a particle given by a certain function symbolically. We might want to infer many things from it. Let's say we might want to draw the cumulative distribution function, or distribution given a constraints, etc.
 
 Here's some rough plan:
 
@@ -41,11 +41,13 @@ Here's some rough plan:
 
 2. Returning Marginal PDF's from joint distributions.
 
-3. Making Derived Distributions.
+3. Finding covariance and correlation of two or more given random variable
 
-4. Conditioning on PDF's and PMF's.
+4. Creating Derived Distributions.
 
-5. Enable plotting of PDF's and PMF's.
+5. Conditioning on PDF's and PMF's.
+
+6. Enable plotting of PDF's and PMF's.
 
 ## Motivation
 
@@ -70,15 +72,27 @@ and
 
 ### Stick-Breaking Example
 
-Let's say we are given a joint distribution composed of two variables and wish to derive from it distribution of one of the random variables:
+Let's say we are given a joint distribution composed of two variables:
 
 ![joint](http://quicklatex.com/cache3/ql_f31ae7782c4009b7dc37512f8e08090b_l3.png)
 
+And suppose we need to find the expected value of **Y** in this distribution.
+
 We can proceed as follows:
+
+First we need to find the Marginal PDF of Y from above joint PDF:
 
 ![marginal](http://quicklatex.com/cache3/ql_e7238fab9f87a318b69e73e6c1b8863e_l3.png)
 
-Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in sympy can prove to be very fruitful.
+Now we have the PDF of **Y** and its simple enough to find its expected value like done below:
 
-[The last example is adopted from stick breaking example. In this example, one is equally likely to break a stick of given length **l** at any point. Let's mark it **x**. Then we break the stick again from what is left of stick of length **x** at any point. Let's mark it **y**. Now we wish to know what's the expected value of **y** that is what is the length left over after we break the stick at two randomly selected points one at a time. Notice the answer would be **1/4** as predicted from expected value of marginal distribution of **y** calculated above.]
+![Exp](http://quicklatex.com/cache3/ql_2d54b82818e3b00d4c2a94e94a1b6661_l3.png)
+
+**[**The last example is adopted from stick breaking example. In this example, one is equally likely to break a stick of given length **l** at any point. Let's mark it **x**. Then we break the stick again from what is left of stick of length **x** at any point. Let's mark it **y**. Now we wish to know what's the expected value of **y** that is what is the length left over after we break the stick at two randomly selected points one at a time. Notice the answer would be **1/4** as predicted from expected value of marginal distribution of **y** calculated above.**]**
+
+
+### Inference
+
+Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in [Sympy](www.sympy.org/) can prove to be very fruitful. These situations are ever occurring and can be modeled computationally in a very nice manner.
+
 
