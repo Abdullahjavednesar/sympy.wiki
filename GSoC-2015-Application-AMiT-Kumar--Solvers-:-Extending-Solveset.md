@@ -306,6 +306,9 @@ Out[]: {(1/2, 1/2)}  # FinteSet set of ordered tuple.
 ```python
 In []: solve([x**2 + 2*y - 9, 2*x - y - 1 ], (x, y))
 Out[]: {(-2 + sqrt(15), -5 + 2*sqrt(15)), (-sqrt(15) - 2, -2*sqrt(15) - 5)}   # FinteSet set of ordered tuple.
+
+In []: solveset([1/x + y - 1, 2*y + x -3], (x, y)])
+Out[]: {(-1, 2), (2, 1/2)}
 ```
 
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
@@ -317,6 +320,9 @@ Out[]: {(-2 + sqrt(15), -5 + 2*sqrt(15)), (-sqrt(15) - 2, -2*sqrt(15) - 5)}   # 
 ```python
 In [0] solveset([x + y == 1, x - y == 0], (x,y))
 Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
+
+In []: solveset([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x, y, z))
+Out[]: {(1, -2, -2)}
 ```
 
 #### IV. 'Solving Transcedental Equations'
@@ -342,7 +348,8 @@ TODO
 
 #### 2. General Methods in Differential Calculus
 
-* `is_monotonic`
+
+* `is_monotonic()`
 
 **A monotonic function is a function which is either entirely nonincreasing or nondecreasing.**
 Note: Domain should be specified in all these methods in the API.
@@ -355,51 +362,51 @@ In [1]: ((x - 1)**2).is_monotonic(domain)
 Out[1]: False
 ```
 
-* `is_increasing ` TODO
+* `is_increasing() ` TODO
 
 **A function f(x) increases on an interval I if f(b)>=f(a) for all b>a, where a,b in I.**
 ```python
-In [1]: Eq.is_increasing
+In [1]: Eq.is_increasing()
 Out[1]: True
 
-In [1]: Eq.is_increasing
+In [1]: Eq.is_increasing()
 Out[1]: False
 ```
 
 
-* `is_strictly_increasing` TODO
+* `is_strictly_increasing()` TODO
 
 **If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
 
 ```python
-In [1]: Eq.is_strictly_increasing
+In [1]: Eq.is_strictly_increasing()
 Out[1]: True
 
-In [1]: Eq.is_strictly_increasing
+In [1]: Eq.is_strictly_increasing()
 Out[1]: False
 ```
 
-* `is_decreasing` TODO
+* `is_decreasing()` TODO
 
 **A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
 
 ```python
-In [1]: Eq.is_decreasing
+In [1]: Eq.is_decreasing()
 Out[1]: True
 
-In [1]: Eq.is_decreasing
+In [1]: Eq.is_decreasing()
 Out[1]: False
 ```
 
-* `is_strictly_decreasing` TODO
+* `is_strictly_decreasing()` TODO
 
 **If f(b)<f(a) for all b>a, the function is said to be strictly decreasing.**
 
 ```python
-In [1]: Eq.is_strictly_decreasing
+In [1]: Eq.is_strictly_decreasing()
 Out[1]: True
 
-In [1]: Eq.is_strictly_decreasing
+In [1]: Eq.is_strictly_decreasing()
 Out[1]: False
 ```
 
@@ -449,11 +456,11 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 
 #### Week 12
 * Work on Creating General Differential Calculus Methods
-  * `is_monotonic`
-  * `is_increasing ` 
-  * `is_strictly_increasing `
-  * `is_decreasing `
-  * `is_strictly_decreasing `
+  * `is_monotonic()`
+  * `is_increasing ()` 
+  * `is_strictly_increasing() `
+  * `is_decreasing ()`
+  * `is_strictly_decreasing() `
 
 
 #### Week 13
