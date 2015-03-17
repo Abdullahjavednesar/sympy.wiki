@@ -857,7 +857,7 @@ your link-id from http://www.google-melange.com.
 * Mateusz Paprocki (mattpap)
 * Jim Crist (jcrist) - code generation, physics.vector, physics.mechanics, PyDy
 * Ondřej Čertík (certik)
-* Tim Lahey (tjlahey)
+* Tim Lahey (tjlahey) - ODEs (except Lie groups), PDEs, sympy.vector (including vector calculus)
 * Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
 * Harsh Gupta (hargup) - solvers
 * David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
