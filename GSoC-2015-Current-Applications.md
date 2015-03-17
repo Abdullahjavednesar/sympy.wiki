@@ -2,7 +2,7 @@
 - [[GSoC 2015 Application Shivam Vats]]
 - [[GSoC 2015 Application : Darshan Chaudhary Improved PDE Solver]]
 - [[GSoC 2015 Application Aaditya M Nair : Improve the assumptions system.]]
-- [[GSoC 2015 Application AMiT Kumar Solvers : Extending Solveset]]
+- [[GSoC 2015 Application AMiT Kumar  Solvers : Extending Solveset]]
 - [[GSoC 2015 Application Isuru Fernando : Make Sage use CSymPy as a symbolic engine]]
 - [[GSoC 2015 Application Laura Domine : Developing symbolic quantum computation]]
 - [[GSoC 2015 Application Lokesh Sharma : Adding PDF's and PMF's]]
