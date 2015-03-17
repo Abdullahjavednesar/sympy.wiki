@@ -1,12 +1,9 @@
 # GSoC 2015 Project Ideas
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2015. For more information on how to apply, see
-[[GSoC-2015-Application-Template]].
+Code 2015. For more information on how to apply, see the [[GSoC 2015 Student Instructions]].
 
-See [[GSoC-2015-Student-Instructions]] for applying instructions.
-
-This is for inspiration, you can apply with
+This list is for inspiration and to give students an idea of what SymPy needs most. You can apply with
 something completely different if you like. The best project for you is one
 you are interested in, and are knowledgeable about.  That way, you will be the
 most successful in your project and have the most fun doing it, while we will
