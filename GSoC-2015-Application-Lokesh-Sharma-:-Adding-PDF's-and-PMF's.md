@@ -18,7 +18,7 @@ Contact Info:
 ## Background and Programming Skills
 I am first year undergraduate perusing Bachelors in Computer Science & Engineering. I am passionate about Artificial Intelligence and Data Science. I love the idea of making use of computation in solving real life problems. 
 
-I have taken courses that aims at making use of computers to model real life scenarios, creating a simulation and solving them. I am involved with Mozilla as its Student Ambassador. I am into competitive programming to some extent and have been given the role of Campus Ambassador of [HackerEarth](https://www.hackerearth.com/) in our university. 
+I have taken courses that aims at making use of computers to model real life scenarios, creating a simulation and solving them. I am involved with [Mozilla](https://www.mozilla.org/en-US/) as its Student Ambassador. I am into competitive programming to some extent and have been given the role of Campus Ambassador of [HackerEarth](https://www.hackerearth.com/) in our university. 
 
 I am also a great fan of Physics and spent a great deal of time studying Quantum Physics and Particle Physics to a certain depth. Because of my involvement in Physics, I was invited by [Adventures Of The Mind](http://www.adventuresofthemind.org/) for a week summit.
 
