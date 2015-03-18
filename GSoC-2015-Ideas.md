@@ -99,7 +99,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
     - [Position and momentum basis functions](#position-and-momentum-basis-functions)
     - [Symbolic quantum computing](#symbolic-quantum-computing)
     - [Second quantization capabilities](#second-quantization-capabilities)
-  - [Symbolic vector calculus and classical mechanics in SymPy (sympy.physics.vector and sympy.physics.mechanics)](#symbolic-vector-calculus-and-classical-mechanics-in-sympy-sympyphysicsvector-and-sympyphysicsmechanics)
+  - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
 - [Projects for vector package](#projects-for-vector-package)
 - [Detailed subprojects in CSymPy](#detailed-subprojects-in-csympy)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
@@ -593,7 +593,7 @@ algorithm, gate+circuit simplification using genetic algorithms, etc.
        R).
 * **Rating**: (hard)
 
-## Symbolic Classical Mechanics in SymPy
+## Symbolic Classical Mechanics
 
 The classical mechanics package is tightly coupled with the PyDy project which
 adds numeric and visualization capabilities to the mechanics package. All of
