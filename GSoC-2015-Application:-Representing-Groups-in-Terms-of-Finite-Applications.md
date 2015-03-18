@@ -20,7 +20,7 @@ Given symbolic generators and relations, I will first generate the free group fo
 
 ###Example Use
 ```
->> a, b = symbols('a b')
+>> a, b = symbols('a b', commutative=False)
 >> G = PresentationGroup([a, b], [a**2, b**4, b*a*b*a])
 >> D = DihedralGroup(4)
 >> H = G.permutation_rep()
