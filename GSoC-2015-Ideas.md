@@ -45,6 +45,24 @@ it is already been implemented, if it is enough work to constitute a Summer's
 worth of coding, if it is not too much work, and if it is within the scope of
 our project.
 
+# Potential Mentors
+
+If you are willing to mentor, please add yourself here.  In parentheses, put
+your link-id from http://www.google-melange.com.
+
+* Aaron Meurer (asmeurer)
+* Mateusz Paprocki (mattpap)
+* Jim Crist (jcrist) - code generation, physics.vector, physics.mechanics, PyDy
+* Ondřej Čertík (certik)
+* Tim Lahey (tjlahey) - ODEs (except Lie groups), PDEs, sympy.vector (including vector calculus)
+* Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
+* Harsh Gupta (hargup) - solvers
+* David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
+* Sean Vig (flacjacket)
+* Jason Moore (moorepants) - physics.vector, physics.mechanics, PyDy
+* Gilbert Gede (gilbertgede) - physics.vector, physics.mechanics, PyDy
+* Sachin Joglekar (srjoglekar246) - sympy.vector, physics.vector
+
 # Table of Contents
 
 <!-- Generate the TOC below with (https://github.com/thlorenz/doctoc):
@@ -97,7 +115,6 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 - [Other Related Projets](#other-related-projets)
 - [Ideas](#ideas)
 - [Non-Ideas](#non-ideas)
-- [Potential Mentors](#potential-mentors)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -847,24 +864,6 @@ decided do not belong in SymPy.  Among these are:
   solving things symbolically. There are already many libraries for solving
   problems numerically ([NumPy](http://www.numpy.org/),
   [SciPy](http://www.scipy.org/), ...).
-
-# Potential Mentors
-
-If you are willing to mentor, please add yourself here.  In parentheses, put
-your link-id from http://www.google-melange.com.
-
-* Aaron Meurer (asmeurer)
-* Mateusz Paprocki (mattpap)
-* Jim Crist (jcrist) - code generation, physics.vector, physics.mechanics, PyDy
-* Ondřej Čertík (certik)
-* Tim Lahey (tjlahey) - ODEs (except Lie groups), PDEs, sympy.vector (including vector calculus)
-* Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
-* Harsh Gupta (hargup) - solvers
-* David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
-* Sean Vig (flacjacket)
-* Jason Moore (moorepants) - physics.vector, physics.mechanics, PyDy
-* Gilbert Gede (gilbertgede) - physics.vector, physics.mechanics, PyDy
-* Sachin Joglekar (srjoglekar246) - sympy.vector, physics.vector
 
 <!--  LocalWords:  GSoC GUIs iOS Andriod sqrt sumit José Debeerst Cheb Terrab
  -->
