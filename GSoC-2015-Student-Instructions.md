@@ -10,7 +10,7 @@ This year SymPy applicants will need to submit to one or more umbrella organizat
 These are the steps to follow for applying to GSoC with SymPy:
 
 1. Join the [SymPy mailing list](https://groups.google.com/group/sympy) and introduce yourself. Not only do we get to know you, but you can use the mailing list to get feedback on project ideas and get help as you start working with the code base.
-2. Review our ideas page to see if you find a project that is interesting to you.
+2. Review our [[ideas page|GSoC 2015 Ideas Page]] to see if you find a project that is interesting to you.
 3. Go through our [[Introduction to Contributing]] page to see how to get started developing SymPy.
 4. You will need to create an account on GitHub and submit at least one patch to SymPy.
 5. Develop your application. We suggest putting your application on the SymPy wiki for reviewing. This lets people who aren't in Melange review your application, and it also is much easier to read things in the wiki than in Melange. However, please remember that you **MUST SUBMIT YOUR APPLICATION IN MELANGE**. It is not possible to accept you if you do not do this.
