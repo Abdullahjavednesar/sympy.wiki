@@ -21,7 +21,7 @@ Favorite Features of Python: Extended unpacking (Python 3) & Zipping/unzipping o
 In SymPy my Favorite feature is the Solvers & Integral Modules, since it implements the things which are often pretty tough doing Manually, that's the prime reason I am extremely Interested in the Solvers Module. 
 
 # Contributions to SymPy
-I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community, under the guidance of Christopher Smith (**@smichr**). I have made 19 Pull Requests out of which 16 were merged.
+I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community, under the guidance of Christopher Smith (**@smichr**). I have made 19 Pull Requests out of which 17 were merged.
 
 * **(Merged)** [PR #8647](https://github.com/sympy/sympy/pull/8647) : `Fix sign Error in Unrad Function in Solvers` `unrad` is used to simplify radicals, it had a minor sign error, for some type of Equations like: `(root(x + 1, 5) - root(x, 3))` which returned wrong answer. It was quite easy to fix. Fix Issue #8622.
 
@@ -64,7 +64,7 @@ Fix Issue #8783 , #8777, #8613, #8252.
 
 * **(Merged)** [PR #8976](https://github.com/sympy/sympy/pull/8976): Fix `solve_univariate_inequality` to handle infinity : This was an improvement for my previous attempt at improving handling of infinity for inequalities, which was the culprit for wrong results in `as_set` as well.
 
-* **(Unmerged)** [PR #9148](https://github.com/sympy/sympy/pull/9148): `ln(n) should be nonnegative for a positive integer n` , Fixes #9116
+* **(Merged)** [PR #9148](https://github.com/sympy/sympy/pull/9148): `ln(n) should be nonnegative for a positive integer n` , Fixes #9116
 
 ### Bugs/issues reported:
 * [Issue #8783](https://github.com/sympy/sympy/issues/8783) : `solve(x < oo)` and `solve(x > -oo)` returns `False`,
@@ -98,7 +98,7 @@ Solving Equations in a Computer Algebra System is quite a General thing, there a
 
 ![Equation](https://github.com/aktech/sandbox/blob/master/fx.png?raw=true)
 
-* We have to solve for f(x) = 0, then f(x) can be **Rewritten** as:
+* We have to solve for f(x) = 0, then f(x) can be **Decomposed** as:
 
 ![fgx](https://github.com/aktech/sandbox/blob/master/fgx.png?raw=true)
 
@@ -114,7 +114,7 @@ Solving Equations in a Computer Algebra System is quite a General thing, there a
 
 ![ftfactor](https://github.com/aktech/sandbox/blob/master/ftfactor.png?raw=true)
 
-* Now `f(x)` has been broken into two simple functions, i.e. `f(x)` has been **Decomposed** into two simple equations:
+* Now `f(x)` has been broken into two simple functions, i.e. `f(x)` has been **Rewritten** as product of two simple equations:
 
 ![fxfactor](https://github.com/aktech/sandbox/blob/master/fxfactor.png?raw=true)
 
