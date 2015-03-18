@@ -15,6 +15,19 @@ In general, there are three approaches to representing groups for the purposes o
 <p>
 Algebra is the area of maths that I have focused on throughout my degree including many modules focusing on groups and their properties. I think that groups are very exciting objects to work with and it would be hugely beneficial to have the structures available to allow us to work with them in SymPy. In addition to this, if there was some focus on Galois groups, this may allow the solving module to improve solving of polynomial equations with order greater than 4 through the use of Galois Theory. I find problems such as finding normal subgroups or character tables quite interesting computationally and I feel that I would enjoy working on this problem.
  
+##**How?**
+<br>
+Given symbolic generators and relations, I will first generate the free group for these generators and then take the quotient by the relations. This is the same as the procedure used in GAP [ [1] ](https://github.com/sympy/sympy/wiki/GSoC-2015-Application:-Representing-Groups-in-Terms-of-Finite-Applications#References). I will implement the Todd-Coxeter algorithm as described in Handbook of Computational Group Theory [ [2] ] (https://github.com/sympy/sympy/wiki/GSoC-2015-Application:-Representing-Groups-in-Terms-of-Finite-Applications#References) for coset enumeration. As described in the book, this can enable us to convert to permutation representation.
+
+###Example Use
+```
+>> a, b = symbols('a b')
+>> G = PresentationGroup([a, b], [a**2, b**4, b*a*b*a])
+>> D = DihedralGroup(4)
+>> H = G.permutation_rep()
+>> H == D
+True
+```
 
 ##**Estimated Schedule**
 
@@ -27,44 +40,45 @@ Algebra is the area of maths that I have focused on throughout my degree includi
 **Week one**
 <br>
 * Gathering of all necessary research and detailed pseudocode plan of initial implementations
-* Begin coding for class to represent groups in terms of relations and generators
+* Begin coding for `FreeGroup` class to compute the free group of given generators
 
 
-**Weeks Two to Four**
+**Weeks Two to Three**
 <br>
 * Continued work on class, creating and running tests
-* Aim to have submitted pull request for this code at the end of week four
+* Aim to have submitted pull request for this code at the end of week three
 
-**Weeks Five and Six**
+**Weeks Four to Five**
+<br>
+* Implement class to represent groups represented by finite presentations
+* Write tests
+* Submit pull request at end of week five
+
+**Weeks Six and Seven**
 <br>
 * Implement Todd-Coxeter algorithm
-* Aim to submit pull request for this at the end of week six
+* Aim to submit pull request for this at the end of week seven
 
-**Weeks Seven and Eight**
+**Weeks Eight and Nine**
 <br>
 * Investigate and implement conversion from finite presentation group to permutation group
-* Aim to submit pull request for this at the end of week eight
+* Aim to submit pull request for this at the end of week nine
 
-**Weeks Eight to Ten**
+**Weeks Nine to Eleven**
 <br>
 * Investigate and implement calculation of normal subgroups
-* Aim to submit pull request at the end of week ten
-
-**Week Eleven**
-<br>
-* Investigate and begin to implement calculation of Galois Groups
+* Aim to submit pull request at the end of week eleven
 
 **Week Twelve**
 <br>
 * Slightly reduced amount of work time due to holiday
-* Continue implementation of calculation of Galois Groups with aim to submit pull request at end of week
+* Begin implementation of computation of Galois Groups
 
 **Week Thirteen**
 <br>
+* Finish Galois Groups
 * Do any necessary tidying up of the code
 * Ensure all tests working
-* Possible overflow time
-
 
 
 #**Personal Background**
@@ -115,3 +129,8 @@ Expected Graduation: July 2016
 * I feel that Python’s list comprehension is an excellent example of this as it allows a list to be constructed in such a simple, concise and intuitive way;
 * The dynamic nature of the language allows for much more flexible working than something like C;
 * I enjoy using Python as a problem-solving language as it allows me to experiment with various methods easily and without having to worry about some of the more technical aspects;
+
+#**References**
+[1] - [http://www.gap-system.org/Manuals/doc/ref/chap47.html](http://www.gap-system.org/Manuals/doc/ref/chap47.html)
+<br>
+[2] - Holt, D., Eick, B. and O'Brien, E. (2005). Handbook of computational group theory. Boca Raton: Chapman & Hall/CRC.
