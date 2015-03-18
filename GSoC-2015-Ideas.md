@@ -16,7 +16,7 @@ The list is organized as follows:
  These require deep understanding of the mathematics in question.
  3. "Detailed Projects: Physics" - well developed ideas of interest for us,
  however they do not block the release of the next major version of SymPy. A
- number of well developed modules dealing with classical and quantum physics
+ number of well developed modules dealing with classical physics
  are being developed as part of SymPy.
  4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" -
  well developed ideas of interest for us, however they do not block the release
