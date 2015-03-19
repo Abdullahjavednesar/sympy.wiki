@@ -62,8 +62,59 @@ The present assumptions system creates a lot of bugs like [#8873](https://github
 
 ## Plan of Execution
 1. Start by updating `ask()` to read the old-style assumptions. Change the `Symbol` class to use new-assumptions.
+    ##### Presently:
+    ```python
+    >>> ask(Q.real(Symbol('x', real=True)))
+    None
+    ```
 
-2. Make a few core components ( `Add`, `Mul`, etc ) use the new assumptions system and test them. Expand gradually upwards from that.
+    ##### After the project:
+    ```python
+    >>> ask(Q.real(Symbol('x', real=True)))
+    None
+    ```
+   + This involves directly updating the `global_assumptions`. when new `Symbol` is created.
+ 
+       i.e. when the following symbol is created:
+       ```python
+       >>> x = Symbol('x', real=True)
+       ```
+  
+       the following call is made internally:
+       ```python
+       global_assumptions &= Q.real(x)
+       ``` 
+
+   + All calls to `x.is_<attribute>` will be equivalent to `ask(Q.<attribute>(x), context=global_assumptions)`
+  
+  
+2. Make a few core components ( `Add`, `Mul`, etc ) use the new assumptions system and test them.
+   ##### Presently these classes use old assumptions:
+   ```python
+   def _eval_is_imaginary(self):
+        rv = _fuzzy_group(a.is_imaginary for a in self.args)
+        if rv is False:
+            return rv
+        iargs = [a*S.ImaginaryUnit for a in self.args]
+        r = _fuzzy_group(a.is_real for a in iargs)
+        if r:
+            s = self.func(*iargs, evaluate=False)
+            return fuzzy_not(s.is_zero)
+   ```
+
+   ##### These will be more like:
+   ```python
+   def _eval_is_imaginary(self):
+        rv = _fuzzy_group(ask(Q.imaginary(a)) for a in self.args)
+        if rv is False:
+            return rv
+        iargs = [a*S.ImaginaryUnit for a in self.args]
+        r = _fuzzy_group(ask(Q.real(a)) for a in iargs)
+        if r:
+            s = self.func(*iargs, evaluate=False)
+            return fuzzy_not(ask(Q.zero(s)))
+   ``` 
+4. Once those functions are tested. Update to new assumptions on other core operations (`sub`, `mod`, etc.).
  
 3. The assumptions system has, in many places, missing or incomplete documentation. Mostly, I believe that not enough examples are provided in the doc-strings. These examples could be added to make the code more easily understandable.
  
@@ -93,4 +144,4 @@ The present assumptions system creates a lot of bugs like [#8873](https://github
 ## Other Commitments _(During GSoC)_
 
 I will have my semester finals till 7th of May. After that I am to start a research project for my course.
-This research is only intended as an introduction to the field and will only last at-most 8 weeks. Hence, during the research, I will be able to devote around 20 hours per week, after which I can contribute much more.
+This research is only intended as an introduction to the field and will only last at-most 8 weeks. Hence, during the research, I will be able to devote around 35 hours per week, after which I can contribute much more.
