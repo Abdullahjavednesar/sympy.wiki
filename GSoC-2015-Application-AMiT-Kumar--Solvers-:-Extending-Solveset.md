@@ -418,17 +418,10 @@ I will have my exams till the 3rd week of May, thereafter I will start right awa
 #### Community Bonding Period & Week 1
 * Create Complex Set (Plane) Class.
 * Add Methods for Intersection and Union
-* Write tests.
+* Sets to Boolean & Boolean to set Transformations for multivariate sets.
 * Submit the first PR.
 
-#### Week 2
-Implement
-* Sets to Boolean & 
-* Boolean to set Transformations for multivariate sets and Boolean.
-* Write tests.
-* Submit a PR.
-
-#### Week 3 & 4
+#### Week 2, 3 & 4
 Work on 
 * Creating the Basic structure for Rewriting and Decomposition Framework.
 * Create solver classification function and helper functions.
