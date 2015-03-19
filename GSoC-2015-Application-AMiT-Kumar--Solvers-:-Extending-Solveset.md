@@ -428,10 +428,12 @@ Implement
 * Write tests.
 * Submit a PR.
 
-#### Week 3
-Work on Creating the Basic structure for Rewriting and Decomposition Framework. 
+#### Week 3 & 4
+Work on 
+* Creating the Basic structure for Rewriting and Decomposition Framework.
+* Create solver classification function and helper functions.
 
-#### Week 4 & 5
+#### Week 5
 Start working on
 * Multivariate Equation solver in `solveset`
   * Single Multivariate Equation
