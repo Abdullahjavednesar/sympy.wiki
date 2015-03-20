@@ -7,6 +7,8 @@
 
 **University:** Columbia University, freshman
 
+**Timezone:** Eastern Standard Time
+
 **Contact Info:**
 
 * Email: wx2161@columbia.edu
