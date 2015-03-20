@@ -1,5 +1,5 @@
 # Title
-### Sympy: Extending SymPy Stats Module
+### SymPy: Extending SymPy Stats Module
 
 # About Me
 ### Basic Information
