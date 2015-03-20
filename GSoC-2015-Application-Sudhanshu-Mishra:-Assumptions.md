@@ -17,7 +17,7 @@
 **Email**: mrsud94@gmail.com<br/>
 **University**: BITS Pilani, India<br/>
 **Gitter/IRC**: debugger22<br/>
-**GitHub**: debugger22<br/>
+**GitHub**: [debugger22](http://github.com/debugger22)<br/>
 **Blog**: http://blog.sudhanshumishra.in<br/>
 
 ---
@@ -33,6 +33,8 @@ I've created 53 pull requests out of which 41 have been merged. You can see all 
 This project aims to pick up the work started by [Aaron](https://github.com/asmeurer) of replacing old assumption system with the new one. Although this is a lot of work and might not complete in the summer, I'll be working on it as long as it takes to complete. Since it will change the API, I think it's good to ship it before 1.0.
 
 I saw this project on ideas page and I find it necessary and challenging. I also have a lot of things for the headstart which have already been done by Aaron. For e.g. [#2508](https://github.com/sympy/sympy/pull/2508) and [#7925](https://github.com/sympy/sympy/pull/7925)
+
+[Here's](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4) the link to the topic on mailing list.
 
 **TODO**
 
