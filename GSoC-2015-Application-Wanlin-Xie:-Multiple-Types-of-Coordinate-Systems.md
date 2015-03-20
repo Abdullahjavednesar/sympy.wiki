@@ -1,9 +1,12 @@
-#Title#
-#SymPy - Implementing Multiple Types of Coordinate Systems##  
+#Title
+##SymPy - Implementing Multiple Types of Coordinate Systems
 
-#About Me#
+#About Me
 
 Name: Wanlin Xie
+
 University: Columbia University, freshman
+
 Bio: 
+
 
