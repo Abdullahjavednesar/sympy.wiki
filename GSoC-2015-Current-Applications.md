@@ -11,3 +11,4 @@
 - [[GSoC 2015 Application Sartaj Singh: Improving the series package and limits in SymPy]]
 - [[GSoC 2015 Application Vincent Russo]]
 - [[GSoC 2015 Application: Representing Groups in Terms of Finite Applications]]
+- [[GSoC 2015 Application Wanlin Xie: Multiple Types of Coordinate Systems]]
