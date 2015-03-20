@@ -1,5 +1,5 @@
 # Title
-### Sympy - Adding PDF's and PMF's
+### Extending Stats Module
 
 # About Me
 ### Basic Information
@@ -35,19 +35,17 @@ The ability to think probabilistically is a fundamental component of scientific 
 
 Analyzing such type of data can be truly useful in many ways and here [Sympy](www.sympy.org/) can prove to be very useful. It can prove to be very useful to abstract many useful information if a platform exist for manipulation of these PDF's and PMF's.
 
-Here's some rough plan to implement the platform for manipulation of PDF's and PMF's:
+Sympy already has a 'Stat' module which perform these functions and here are the things it currently doesn't have and I plan to implement those:
 
-1. Implementing PDF's and PMF's which could give corresponding expected value and its variance.
+1. To find PDF of sum of two random variables with their given PDF's.
 
 2. Returning Marginal PDF's from joint distributions.
 
-3. Finding covariance and correlation of two or more given random variable
+3. Finding covariance and correlation between two or more given random variables.
 
 4. Creating Derived Distributions.
 
-5. Conditioning on PDF's and PMF's.
-
-6. Enable plotting of PDF's and PMF's.
+5. Enable plotting of PDF's and PMF's.
 
 ## Motivation
 
@@ -91,7 +89,7 @@ Now we have the PDF of **Y** and its simple enough to find its expected value li
 **[**The last example is adopted from stick breaking example. In this example, one is equally likely to break a stick of given length **l** at any point. Let's mark it **x**. Then we break the stick again from what is left of stick of length **x** at any point. Let's mark it **y**. Now we wish to know what's the expected value of **y** that is what is the length left over after we break the stick at two randomly selected points one at a time. Notice the answer would be **1/4** as predicted from expected value of marginal distribution of **y** calculated above.**]**
 
 
-### Inference
+### Conclusion
 
 Examples like these keep occurring in physics and maths where we might need to deal with uncertainties and having these tools in [Sympy](www.sympy.org/) can prove to be very fruitful. These situations are ever occurring and can be modeled computationally in a very nice manner. Further, the laws which govern PDF's and PMF's are well formulated, discrete and nicely captured in mathematical form and hence easy to implement. And thanks to current symbolic implementation in [Sympy](www.sympy.org), it can inherit these features so that most of work is already accomplished.
 
