@@ -10,10 +10,15 @@ Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree
 
 **University**      :   [International institute of Information Technology - Hyderabad](http://iiit.ac.in)
 
-**email**           :   agarwal.iiit@gmail.com
+**Email**           :   agarwal.iiit@gmail.com
 
-**github username** :   [luviiit](https://github.com/luviiit)
- 
+**Github Username** :   [luviiit](https://github.com/luviiit)
+
+**Contact Number**  :   8143125149
+
+**Time Zone**       :   IST (UTC+05:30)
+
+**Blog**            :   http://luvagarwal.blogspot.in/
 
 ## Contributions to SymPy
 
@@ -56,16 +61,13 @@ The project comprise of implementation of following things:
 
 ### ALGORITHMS
 
-Given n polynomials in r variables, the objective of CAD algorithm is to divide complete r dimensional space in cells such that each of the n polynomials is <i><b>invariant<b></i> on each cell. In other words each input polynomial has the same sign over complete cell and therefore each cell can be denoted by a sample point which can be used to calculate the sign of each polynomial over every point in that cell.
+Given n polynomials in r variables, the objective of CAD algorithm is to divide complete r dimensional space in cells such that each of the n polynomials is <i><b>invariant</b></i> on each cell. In other words each input polynomial has the same sign over complete cell and therefore each cell can be denoted by a sample point which can be used to calculate the sign of each polynomial over every point in that cell.
 
 Now I will now explain the algorithms in some more detail in following way:
 
 **1**. CAD in two parts:
 
-    1.1 a general CAD algorithm assuming all algebraic numbers are rational
-numbers so that I can represent all the numbers exactly in numerical
-form and don't have to deal with algebraic number manipulations which
-will help focus more on understanding the principles of the algorithm.
+    1.1 a general CAD algorithm assuming all algebraic numbers are rational numbers so that I can represent all the numbers exactly in numerical form and don't have to deal with algebraic number manipulations which will help focus more on understanding the principles of the algorithm.
 
     1.2 workout for removing the assumption in 1.1
 
@@ -80,12 +82,9 @@ Input: a set of polynomials in r variables.<br/>
 Output: r-dimensional <i>cells</i> each represented by <i>sample point</i> and <i>definition</i><br/>
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis
-(to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis (to make sure that each polynomial doesn't have a repeated root)
 
-2. Apply projection operator iteratively r-1 times so that we end up with
-projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where
-proj^(k+1)(A) = proj(proj^k(A)).
+2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
 
 3. Start from proj^(r-1)(A).
     Let the roots of these polynomials be a[1], a[2], ..., a[n]
@@ -111,7 +110,7 @@ proj^(k+1)(A) = proj(proj^k(A)).
             A = A(cell) # substitute the cell into A
                         # Now A is polynomial in variable x[level]
             A = basis(A)
-            r = roots(A)
+            r = isolate_roots(A)
             cells_new.extend([cell.append(root) for root in r])
         cells = cells_new
         now define all these new cells using define
@@ -123,12 +122,9 @@ proj^(k+1)(A) = proj(proj^k(A)).
 ### 1.2 workout for removing assumption: (lines having leading '+' are added in above algorithm)
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis
-(to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis(to make sure that each polynomial doesn't have a repeated root)
 
-2. Apply projection operator iteratively r-1 times so that we end up with
-projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where
-proj^(k+1)(A) = proj(proj^k(A)).
+2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
 
 3. Start from proj^(r-1)(A).
     Let the roots of these polynomials be a[1], a[2], ..., a[n]
@@ -142,6 +138,7 @@ proj^(k+1)(A) = proj(proj^k(A)).
 
 4. Now define each cell using define_base.
 
+
 5. Extension phase:
 
     level = 1
@@ -153,14 +150,14 @@ proj^(k+1)(A) = proj(proj^k(A)).
         # cells = [(b[1][1], .., b[1][level]), (b[2][1], .., b[2][level]), ..., (b[m][1], .., b[m][level])]
         for cell in cells:
 +           # cell = (b<sub>i,1</sub>, .., b<sub>i,level</sub>)
-+           alpha, B[1], B[2], ..., B[level] = simple(cell)
++           α, B[1], B[2], ..., B[level] = simple(cell)
 +           # B's are the polynomials over Q
-+           # alpha is an algebraic number represented by an polynomial over Q and an isolating interval such that B[j](alpha) = b[i][j]
++           # α is an algebraic number represented by an polynomial over Q and an isolating interval such that B[j](α) = b[i][j]
             A = A(cell) # substitute the cell into A
                         # Now A is polynomial in variable x[level]
-+           # Now A is a polynomial over Q(alpha)
++           # Now A is a polynomial over Q(α)
             A = basis(A)
-            r = roots(A)
+            r = isolate_roots(A, extension=α)
             cells_new.extend([cell.append(root) for root in r])
         cells = cells_new
         now define all these new cells using define
@@ -169,35 +166,154 @@ proj^(k+1)(A) = proj(proj^k(A)).
 ```
 
 ii) Partial CAD to perform quantifier elimination:
-```
+
     a) After the construction of children of the cell try to determine the truth value of children 
     Function: `evaltv`
     
-    b) Try to determine the truth value of cell if a) is successful. If it is determined
-then try to determine the truth value of as many ancestors as possible dropping the 
-subtree of the cell whose truth value is determined.
+    b) Try to determine the truth value of cell if a) is successful. If it is determined then try to determine the truth value of as many ancestors as possible dropping the subtree of the cell whose truth value is determined.
     Function: `prptv`
 
-    c) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will
-choose cells such that it will result in `dropping of more subtrees`. For example we can
-choose cells based on their level (extension level), type of cell (sector or section), et al.
+    b) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level (extension level), type of cell (sector or section), et al.
     Function: `choose`
-```
+
 ### FUNCTIONS:
-TODO
+
+### proj
+
+![p1](https://cloud.githubusercontent.com/assets/7158765/6762510/912044d6-cf87-11e4-9b70-ba09a0bc4a87.png)
+
+![p2](https://cloud.githubusercontent.com/assets/7158765/6762509/911f6746-cf87-11e4-909d-fab3098bb736.png)
+
+![proj2_new](https://cloud.githubusercontent.com/assets/7158765/6762508/911638c4-cf87-11e4-8a49-df862908ee59.png)
+
+
+1. Collin's original projection operator is the union of PROJ1 and PROJ2
+    
+2. Hong's improved projection operator is the union of PROJ1 and PROJ2*
+
+As both Collin's and Hong's projection operators are complete but the Hong's operator is more efficient so I will implement Hong's operator.
+
+
+### simple
+
+Input: α and β both represented in form of a polynomial and an isolating interval
+
+Output: γ, fnew, gnew where γ represented in form of polynomial and an isolating interval; fnew and gnew are polynomials over `Q` such that fnew(γ) = α and gnew(γ) = β
+
+```
+>>> out = simple(f, g, f_interval, g_interval)
+>>> out
+(h, h_interval, fnew, gnew)
+
+```
+
+Algorithm: (from a paper by Loos)
+
+```
+1. r = resultant(f.subs({x: x-t*y}), g.subs({x: y}), y)
+2. calculate least t (say t1) such that gcd(r, r.diff(x)) is of degree = 0.
+   Set h = r(x, t1)
+3. by repeated bisection of f_interval and g_interval construct h_interval such that
+h_interval = f_interval + t1*g_interval and h_interval is an isolating interval for h representing γ.
+4. b = gcd(f(γ - t1*x), g(x), extension=γ) # γ is the root represented by h and h_interval
+5. gnew = -(trailing coefficient of b)
+   fnew = x - t1*gnew
+```
+
+
+### normal
+
+Input: A polynomial over Q(α) and an isolating interval representing a root β
+Output: A polynomial over Q and an isolating interval representing a 
+
+```
+>>> normalize_roots(f, f_interval)
+(fnew, fnew_interval)
+```
+
+Algorithm:
+**TODO**
+
+
+### basis
+**TODO**
+
+
+### sqf_list
+Already implemented - `sqf_list`
+Extra additions: None
+
+```
+>>> a = sqrt(2)
+>>> sqf_list(x**2+2*a*x+a**2, extension=True)
+(1, [(x + sqrt(2), 2)])
+```
+
+
+### isolate_roots
+
+Input: list of squarefree polynomials over Q(α)
+Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials
+
+
+```
+>>> isolate_roots([x-sqrt(2), x+1], extension=sqrt(2))
+(((-3/2, -1/2), (1, 3/2)), (1, 0))
+>>> # _[1] is the mapping of _[0] in the input polynomials
+```
+
+Helper functions: `refine_root` (doesn't work for polynomials over algebraic numbers)
+
+```
+>>> refine_root(x-1, 0, 2)
+(1, 1)
+
+>>> refine_root(x-sqrt(2), 0, 2)
+PolynomialError: can't refine a root of a multivariate polynomial
+```
+
+Implementation details: **TODO**
+
+
+### count_roots
+
+Input: a polynomial over Q(α) and an isolating interval
+Output: number of roots of the polynomial in the given interval
+
+Already implemented as `count_roots` but doesn't work on polynomials over algebraic numbers
+
+todo: make `count_roots` work for polynomials over algebraic numbers.
+
+
+### define_base
+**TODO**
+
+
+### define
+**TODO**
+
+
+### choose
+**TODO**
+
+
+### evaluate_child or evaltv
+**TODO**
+
+
+### evaluate_and_drop or prptv
+**TODO**
+
 
 ## API
 
-- cylindrical algebraic decomposition
-
 ```
->>> cylindrically_decompose(x**2 + y**2 < 1, {x, y})
+>>> cylindrically_decompose(x**2 + y**2 < 1, [x, y])
 And(-1 < x, x < 1, -sqrt(-x**2 + 1) < y, y < sqrt(x**2 - 1))
 
->>> cylindrically_decompose(x**2 + y**2 > 1, {x, y})
+>>> cylindrically_decompose(x**2 + y**2 > 1, [x, y])
 Or(And(Or(y < -sqrt(-x**2 + 1), y > sqrt(-x**2 + 1)), x <= 1, x >= -1), x < -1, x > 1)
-
 ```
 
 ## tentative timeline
-TODO
+**TODO**
