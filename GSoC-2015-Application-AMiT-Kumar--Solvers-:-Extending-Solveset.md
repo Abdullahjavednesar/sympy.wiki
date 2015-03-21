@@ -20,8 +20,10 @@ I work on Ubuntu 14.04 LTS machine with Sublime text 3 as my primary text editor
 Favorite Features of Python: Extended unpacking (Python 3) & Zipping/unzipping of iterables. 
 In SymPy my Favorite feature is the Solvers & Integral Modules, since it implements the things which are often pretty tough doing Manually, that's the prime reason I am extremely Interested in the Solvers Module. 
 
+I also own a copy of Mathematica 10 & Maple 18, which will help me in comparing the results obtained through my implementations in SymPy to ensure correctness.
+
 # Contributions to SymPy
-I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community, under the guidance of Christopher Smith (**@smichr**). I have made 19 Pull Requests out of which 17 were merged.
+I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community. I have made 19 Pull Requests out of which 17 were merged.
 
 * **(Merged)** [PR #8647](https://github.com/sympy/sympy/pull/8647) : `Fix sign Error in Unrad Function in Solvers` `unrad` is used to simplify radicals, it had a minor sign error, for some type of Equations like: `(root(x + 1, 5) - root(x, 3))` which returned wrong answer. It was quite easy to fix. Fix Issue #8622.
 
@@ -198,7 +200,16 @@ The Problem Sets that can be incorporated at once:
 
   - In `solveset` we have two functions `solveset_real` and `solveset_complex` for finding the solution in Real and Complex domains respectively, but we don't have Complex Sets to represent regions in Complex domain.
 
-  - We need to implement Complex Sets, Since as of know we don't have a function to compute the domain of an function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/x` which should be ℂ - {0}.
+Currently, it returns real solution only, for equations like these.
+```
+In []: z = symbols('z', real=False)
+
+In []: solveset(Abs(z) > 1)
+Out[]: (-oo, oo)
+```
+
+
+  - We need to implement Complex Sets, Since as of know we don't have a function to compute the domain of a function, this is indeed would be a very useful feature, and not having a Complex Set Infrastructure is a blocking issue in this regard. We need to answer Questions like domain of `1/x` which should be ℂ - {0}.
 
   - With the Introduction of `solveset` an important problem of representing infinite solution has been solved to some          extent, but still there are some issues with ImageSet Union, due to which a lot of simpler results are not displayed        properly. This needs to be figured out to get better ImageSet Union.
 ```
@@ -234,9 +245,49 @@ Out[18]:
   - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
     collects most of the facts about the LambertW function. I plan to implement the LambertW solver using this as reference.
 
+  - Below are my notes on Brief Overview of the LambertW Function:
+     * The LambertW Function is defined to be the multivalued inverse of the function:
+        ![](https://github.com/aktech/sandbox/blob/master/fxlw.gif?raw=true)
+     
+     * That is:
+
+        ![](https://github.com/aktech/sandbox/blob/master/finv.gif?raw=true)
+
+        ![](https://github.com/aktech/sandbox/blob/master/xlw.gif?raw=true)
+
+     * Denoting `LambertW(x)` with `W(x)` Replacing x -> `W(z)`, we get:
+     
+        ![](https://github.com/aktech/sandbox/blob/master/zw.gif?raw=true)
+        
+    * Which can be simplified to get this general result:
+    
+       ![](https://github.com/aktech/sandbox/blob/master/lwsome.gif?raw=true)
+       
+       The above result is very useful in solving equations.
+       
+    * Real branches of LambertW function:
+      - If x is real then for `-1/e <= x < 0` there are two possible values of W(x) (or `LambertW(x)`):
+      We denote the branch satisfying: `-1 <= W(x)` by W<sub>0</sub>(x) known as **Principal branch**
+      - & the branch satisfying `W(x) <= -1` by W<sub>-1</sub>(x)  (**See Graph**)
+        
+        ![](https://github.com/aktech/sandbox/blob/master/Diagram_of_the_real_branches_of_the_Lambert_W_function.png?raw=true)
+    * **Summary**
+
+      In General the solution of the Equation `x*exp(x) = a` is `W(a)` or `LambertW(a)` , a variety of equations can be solved in terms of the same transcendental function.
+      Below are some examples:
+
+      * **Problem|Solution**
+
+      ![](https://github.com/aktech/sandbox/blob/master/lw1.gif?raw=true)
+      
+      ![](https://github.com/aktech/sandbox/blob/master/lw2.gif?raw=true)
+      
+      ![](https://github.com/aktech/sandbox/blob/master/lw3.gif?raw=true)
+      
+      
 
 #### 4. Multivariate Equation solving:
-* we need to be very specific about the problem set we are 
+* We need to be very specific about the problem set we are 
 going to tackle for 'Multivariate Functions' in the solveset.
 Here are the cases where we encounter Multivariate Functions:
  - System of Multivariate Equations
@@ -274,6 +325,14 @@ Here are the cases where we encounter Multivariate Functions:
 * Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
 
 * TODO: Complex Set Examples
+
+* Return Solution in Complex Plane:
+
+```
+In []: solveset(Abs(z) > 1)  # For non-real z
+Out[]: (r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ (1, oo) × [0, 2⋅π]}  # z belongs to this region
+
+```
 
 * Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
 
@@ -324,6 +383,8 @@ Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
 In []: solveset([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x, y, z))
 Out[]: {(1, -2, -2)}
 ```
+
+TODO: eq_to_matrix() method.
 
 #### IV. 'Solving Transcedental Equations'
 (Equations solvable by LambertW function)
@@ -479,3 +540,5 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
 * [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
 * [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
+* [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
+* [8] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
