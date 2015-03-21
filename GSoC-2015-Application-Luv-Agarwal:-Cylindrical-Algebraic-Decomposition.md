@@ -224,6 +224,7 @@ h_interval = f_interval + t1*g_interval and h_interval is an isolating interval 
 ### normal
 
 Input: A polynomial over Q(α) and an isolating interval representing a root β
+
 Output: A polynomial over Q and an isolating interval representing a 
 
 ```
@@ -240,7 +241,7 @@ Algorithm:
 
 
 ### sqf_list
-Already implemented - `sqf_list`
+Already implemented - `sqf_list` <br/>
 Extra additions: None
 
 ```
@@ -253,6 +254,7 @@ Extra additions: None
 ### isolate_roots
 
 Input: list of squarefree polynomials over Q(α)
+
 Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials
 
 
@@ -278,6 +280,7 @@ Implementation details: **TODO**
 ### count_roots
 
 Input: a polynomial over Q(α) and an isolating interval
+
 Output: number of roots of the polynomial in the given interval
 
 Already implemented as `count_roots` but doesn't work on polynomials over algebraic numbers
