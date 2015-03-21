@@ -22,7 +22,11 @@ I have made 29 Pull Requests out of which 28 were merged. See [here](https://git
 
 ## Introduction
 
-Sage uses Pynac as its main symbolic engine and also uses SymPy and Maxima for symbolic manipulation. The goal of this project is to integrate CSymPy into Sage.
+Sage uses Pynac as its main symbolic engine and also uses SymPy and Maxima for symbolic manipulation. The goal of this project is to integrate CSymPy into Sage. CSymPy is a fast symbolic manipulation library written in C++. It depends only on GMP library for integer arithmetic (Optionally Arb library for arbitrary precision evaluations) and uses cmake as its build tool.
+
+The reason for including CSymPy in Sage is that it is much faster than what is already there at Sage. Several benchmarks from http://wiki.sagemath.org/symbench are run on CSymPy and compared against Sage and SymPy. See, https://gist.github.com/isuruf/157103ec8ff862799a7c. TODO:Add a graph. As seen from the timings CSymPy is 6 times or more faster in all of the benchmarks tested. 
+
+A big long term goal for CSymPy is to become the default symbolic manipulation engine of Sage. Currently, CSymPy lacks some of the functionality of Pynac.
 
 Goals
 * Make an optional spkg package for CSymPy
