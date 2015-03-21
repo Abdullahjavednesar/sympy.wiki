@@ -273,7 +273,9 @@ Helper functions: `refine_root` (doesn't work for polynomials over algebraic num
 PolynomialError: can't refine a root of a multivariate polynomial
 ```
 
-Implementation details: **TODO**
+Implementation details:
+
+using `dup_isolate_real_roots_sqf` (which currently doesn't work for polynomials over algebraic numbers) isolate the roots of the given squarefree polynomials to the accuracy that no interval overlaps.
 
 
 ### count_roots
