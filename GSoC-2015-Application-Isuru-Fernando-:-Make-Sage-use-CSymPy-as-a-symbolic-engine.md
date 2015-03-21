@@ -62,7 +62,11 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
 
 
 
-Goals
+
+## TimeLine :
+
+TODO: rearrange into 12 weeks.
+ 
 * Make an optional spkg package for CSymPy
   * Update cmake spkg package
   * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
