@@ -257,10 +257,9 @@ Input: list of squarefree polynomials over Q(α)
 
 Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials
 
-
 ```
->>> isolate_roots([x-sqrt(2), x+1], extension=sqrt(2))
-(((-3/2, -1/2), (1, 3/2)), (1, 0))
+>>> isolate_roots([x**2 - sqrt(2), x - 4], extension=sqrt(2))
+(((-3/2, -1), (1, 3/2), (3, 5)), (0, 0, 1))
 >>> # _[1] is the mapping of _[0] in the input polynomials
 ```
 
