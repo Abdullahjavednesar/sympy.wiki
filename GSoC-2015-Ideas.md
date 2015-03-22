@@ -669,7 +669,7 @@ SymPy needs more benchmarks. It also needs an automated system to run them
 someone adds some code that slows things down in an unexpected
 way, we will know about it.
 
-# Other Related Projets
+# Other Related Projects
 
 Their is 2 ideas in the
 [Theano GSoC
