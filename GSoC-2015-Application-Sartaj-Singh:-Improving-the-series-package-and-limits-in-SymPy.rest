@@ -1,5 +1,3 @@
-Abstract
-========
 Sympy currently lacks a proper structure for handling and manipulating
 series. All the series related functionality is defined as methods in
 \|Expr\|. I plan to give the series package a concrete structure for
@@ -10,7 +8,8 @@ summer.
 
 -  Classes to represent series in general.
 
--  Implement ‘Formal Power Series’, using this class as base.
+-  Implement ‘Formal Power Series’, using the above implemented
+   structure.
 
 -  Computing limits of sequences.
 
@@ -25,9 +24,6 @@ The Student
 
     e-mail
         ` <mailto:singhsartaj94@gmail.com>`__
-
-    IRC
-        `TODO <TODO>`__
 
     Github
         https://github.com/leosartaj
@@ -50,12 +46,128 @@ The Institute
 Programming Experience and Mathematical Background
 --------------------------------------------------
 
-TODO
+I have been programming from last two years, and from the past one year
+in python. Apart from python I have experience in C, javascript, PHP.
+For version control, I have been using git. I work on Arch Linux(rolling
+release rocks!) with *vim* as my primary editor. I like vim because its
+fast and productive. My favorite python feature is list comprehensions,
+simply because they are *beautiful*. I have completed courses on basic
+mathematical methods, series expansions.
+
+I love recurrence relations
+
+.. code:: python
+
+      >>> y = Function('y')
+      >>> rsolve(y(n) - 2*y(n-1), y(n))
+      >>> C0*2**n
+
+My Projects
+-----------
+
+    PyChat
+        - A simple asynchronous chat client, based on *Twisted*\ .
+
+    Sub
+        - Simple command line tool for downloading subtitles.
+
+    autosign
+        - Adds signature to files
+
+    PyCross
+        - Single/multiplayer TicTacToe game. Single player is based on
+        *minimax*\  algorithm and *Monte Carlo*\  Simulation.
+
+All of my projects (including others) can be found on my
+`github <https://github.com/leosartaj>`__ page.
 
 Contributions
 -------------
 
-TODO
+I started playing with sympy in January and made my first contribution
+in February. I have been constantly contributing and learning from the
+community ever since.
+
+Merged PR’s
+~~~~~~~~~~~
+
+-  `8985 <https://github.com/sympy/sympy/pull/8985>`__,
+   `9039 <https://github.com/sympy/sympy/pull/9039>`__ - Removed
+   ``92 lvert`` (not supported by ``matplotlib``) in favor of
+   ``92 left |`` from latex(Abs)
+
+-  `9105 <https://github.com/sympy/sympy/pull/9105>`__ - Fixed
+   \|exp(x).taylor\ :sub:`t`\ erm\| method, it raised \|TypeError\|
+   error when called (uncached).
+
+-  `9139 <https://github.com/sympy/sympy/pull/9139>`__ - \|factorial(n)
+   >= 1\|, now returns \|True\| for a *nonnegative* integer \|n\|.
+
+-  `9156 <https://github.com/sympy/sympy/pull/9156>`__ -
+   \|Fibonacci(n).limit(n, oo)\| and \|Lucas(n).limit(n, oo)\| returns
+   \|oo\| rather than \|Fibonacci(oo)\| and \|Lucas(oo)\|, consistent
+   with factorial and others.
+
+Unmerged PR’s
+~~~~~~~~~~~~~
+
+-  `9036 <https://github.com/sympy/sympy/pull/9036>`__ - **[WIP]** Fixed
+   \|LambertW\| to give series expansion at x=0
+
+-  `9038 <https://github.com/sympy/sympy/pull/9038>`__ - **[WIP]**
+   zero=True assumption was ignored in Limit, earlier.
+
+-  `9050 <https://github.com/sympy/sympy/pull/9050>`__ - **[WIP]**
+   Implemented Fourier sine/cosine series expansion.
+
+-  `8729 <https://github.com/sympy/sympy/pull/8729>`__ - Earlier
+   \|nan.is\ :sub:`r`\ ational()\| returned \|True\|, fixed it to return
+   \|False\|. Review is **completed**.
+
+-  `9142 <https://github.com/sympy/sympy/pull/9142>`__ - Implemented
+   stieltjes constants. Review is **completed**.
+
+-  `9075 <https://github.com/sympy/sympy/pull/9075>`__ - Earlier
+   following limit returned incorrectly,
+
+   .. code:: python
+
+             >>> ex = (6**(n+1)+n+1)/(6**n+n)
+             >>> ex.limit(n, oo)
+             1
+           
+
+   Fixed it to return \|6\| (expected result)
+
+   .. code:: python
+
+             >>> ex.limit(n, oo)
+             6
+           
+
+Issues/Bugs Caught
+~~~~~~~~~~~~~~~~~~
+
+-  `9104 <https://github.com/sympy/sympy/issue/9104>`__ -
+   \|exp(x).taylor\ :sub:`t`\ erm(n, x)\| returned \|TypeError\|.
+   **Caught** and **Fixed** the bug.
+
+-  `9077 <https://github.com/sympy/sympy/issue/9077>`__ - Fourier
+   sine/cosine implementation. Sympy should have an implementation of
+   the same. Issued a pull request to address the same.
+
+My Motivation
+-------------
+
+Maths has always fascinated me. I have taken up courses on series in
+school and college. Series greatly improve the interpretation of a
+function. How a seemingly complex function can be simplified using
+series is what fascinates me the most.
+
+.. code:: python
+
+      >>> series(cos(4*acos(x))
+      1-8x**2+8x**4 # simple polynomial
 
 The Project
 ===========
@@ -189,20 +301,23 @@ In general \|SeriesData\| just zips the two sequences together over
       Sum(sin(n*x)/factorial(n), (n, 0, oo))
 
 This \|class\| can further have methods for generating *term* for a
-particular n, giving *truncated* or *infinite* series.
+particular n, giving *truncated* or *infinite* series. Further, more
+classes can be formed which represent series in \|x\|, \|sin(x)\| and
+\|cos(x)\| (Fourier series), etc
 
 SeriesX class
 -------------
 
-This class will represent series in *x*.
+This class will represent series in *x* and can be used to model various
+series based on powers of x.
 
-.. code:: python
+Taylor Series
+    .. code:: python
 
-      >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo)) # coefficients
-      >>> SeriesX(an, x, 0) # expansion of exp(x) about 0
-      Sum(x**n/factorial(n), (n, 0, oo))
-      >>> SeriesX(an, x, 1) # expansion of exp(x) about 1
-      Sum((e*(x-1)**n)/factorial(n), (n, 0, oo))
+              >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo))
+              >>> SeriesX(an, x, a)
+              Sum((e**a*(x-a)**n)/factorial(n), (n, 0, oo))
+            
 
 Methods and Operations
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -233,17 +348,9 @@ Methods and Operations
              Sum((n/(n+1))*x**(n+1), (n, 0, oo))
            
 
--  | Multiplication
-   | TODO
-
--  | Series raised to power
-   | TODO
-
--  | Inverse
-   | TODO
-
--  | Composition
-   | TODO
+-  | Division, raised to power, inverse, composition
+   | The formulas of computing these series are quite involved. I would
+     have to discuss with my mentor regarding their implementation.
 
 Formal Power Series
 -------------------
@@ -254,7 +361,9 @@ the form of
 .. math:: \sum\limits_{n=0}^\infty a_n x^n
 
 Currently Mathematica and others have this routine. Sympy should have it
-too.
+too. Last year some work was done on implementation of Formal Power
+Series. Some part of the implementation is done and works correctly. I
+plan to integrate it with this system and complete the implementation.
 
 .. code:: python
 
@@ -266,11 +375,8 @@ too.
 Algorithm details
 ~~~~~~~~~~~~~~~~~
 
-Algorithm used for computing *FPS* is described in detail in papers.
-
-Rational Algorithm
-    | 
-    | TODO
+Algorithm used for computing *Formal Power Series* is described in
+detail in papers.
 
 Find a Simple DE
     | 
@@ -327,8 +433,6 @@ Solving the RE
     | The RE obtained, can be solved using \|rsolve\| routine, already
       implemented in sympy using initial conditions.
 
-    TODO
-
 To solve for any general point :math:`x_0` other than 0, following
 routine can be used
 
@@ -341,18 +445,117 @@ routine can be used
 Limits of Sequences
 -------------------
 
-Algorithm for computing limits of sequences is explained in the paper.
+Implementing this algorithm will allow computing limits of
+series/summations, which are *not* currently computed by sympy. This
+will improve the range of admissible functions of which limit can be
+computed. Algorithm for computing limits of sequences is explained in
+the paper.
+
+Applicability Criteria
+~~~~~~~~~~~~~~~~~~~~~~
+
+This algorithm can be applied if the following conditions are fulfilled
+
+-  Applies on expressions of the form :math:`p_{n}/q_{n}` where
+   :math:`p_{n}, q_{n} \to oo` when :math:`n \to oo`
+
+-  :math:`q_{n}` should be asymptotically *strictly* monotonous
+
+-  terms are built from rational functions, indefinite sums and
+   indefinite products over an indeterminate n, called
+   :math:`\Pi\Sigma-expressions`
+
+Algorithm Details
+~~~~~~~~~~~~~~~~~
+
+Difference operator, :math:`\Delta` is defined as
+
+.. math:: \Delta a_{n} = a_{n+1} - a_{n}
+
+Also, if
+
+.. math:: \lim_{n \to oo}p_{n}/q_{n} = 0
+
+ then :math:`q_{n} \succ p_{n}` or :math:`q_{n}` is the dominant term
+
+-  Check for the applicability criteria as described in the above
+   section.
+
+-  Use the difference operator on the numerator and denominator.
+
+-  Find the *dominant* term of the numerator and the denominator. Drop
+   all other terms.
+
+-  Keep on doing recursively, until limit converges to a value.
+
+Implementation
+~~~~~~~~~~~~~~
+
 TODO
 
-Timeline
+Road-map
 ========
 
-TODO
+I will not be available for two separate days in June. Apart from this I
+have no prior commitments. I have been following Sympy’s mailing list
+discussions for a while now and have looked at some of the codebase. My
+classes end in April, although I have no problem in starting my project
+*early*. I will be able to devote 40-45 hrs a week.
+
+Community Bonding Period
+------------------------
+
+-  Discuss the project with my mentor in further detail.
+
+-  Get more acquainted with Sympy’s codebase
+
+-  Read the below listed references in further detail.
+
+Coding Period
+-------------
+
+-  Implement Sequence classes (First week of June)
+
+-  Operations on sequences (Second week of June)
+
+-  SeriesData and SeriesX classes (Third week of June)
+
+-  Operations on SeriesX (Last week of June)
+
+-  Implement Formal Power Series (Mid July)
+
+-  TODO
+
+-  TODO
+
+-  One buffer week for any unexpected delays (or more enhancements)
 
 References
-==========
-- *sequences* https://github.com/goodok/sympy/tree/sequences
-- *convolution* http://en.wikipedia.org/wiki/Cauchy_product 
-- “Formal Power Series” by Dominik Gruntz and Wolfram Koepf 
-- “Power Series in Computer Algebra” by Wolfram Koepf 
-- “Computing Limits of Sequences” by Manuel Kauers
+=========
+* Sartaj Singh, ``PyChat``
+  https://github.com/leosartaj/PyChat 
+* ``Twisted``
+  https://twistedmatrix.com 
+* Sartaj Singh, ``sub``
+  https://github.com/leosartaj/sub 
+* Sartaj Singh, ``autosign``
+  https://github.com/leosartaj/autosign 
+* Sartaj Singh, ``PyCross``
+  https://github.com/leosartaj/PyCross 
+* *Minimax*
+  http://en.wikipedia.org/wiki/Minimax 
+* *Monte-Carlo*
+  http://en.wikipedia.org/wiki/Monte_Carlo_method 
+* Alexander U. Gudchenko, ``sequences``
+  https://github.com/goodok/sympy/tree/sequences 
+* *convolution*
+  http://en.wikipedia.org/wiki/Cauchy_product 
+* *Taylor/Maclaurin Series*
+  http://en.wikipedia.org/wiki/Taylor_series 
+* Avichal Dayal, ``#7846``
+  https://github.com/sympy/sympy/pull/7846 
+* Avichal Dayal, ``#7618``
+  https://github.com/sympy/sympy/pull/7618 
+* Dominik Gruntz and Wolfram Koepf, *Formal Power Series* 
+* Wolfram Koepf, *Power Series in Computer Algebra*
+* Manuel Kauers, *Computing Limits of Sequences*
