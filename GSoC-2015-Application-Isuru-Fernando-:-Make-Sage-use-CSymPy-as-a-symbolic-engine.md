@@ -8,11 +8,15 @@ Email : isuruf@gmail.com
 
 Github : isuruf
 
+Timezone : UTC + 0530
+
+University : University of Moratuwa, Sri Lanka
+
 ## Personal Background : 
 
 I am a 3rd year undergraduate of Department of Computer Science and Engineering at University of Moratuwa. I am currently doing a 6 month internship at WSO2 Inc, an open source organization also involved in this year's Google Summer of Code and will complete it in mid April.
 
-I have been programming for about 3 years now. I started with C and have used Java and Mathematica for programming competitions and undergraduate courses. Thilina introduced me to CSymPy last July, and I have been contributing to CSymPy ever since. I learned a lot from contributing to CSymPy including C++ and Python which I had used occasionally and learnt Cython as well. The operating system I use is Ubuntu 14.04 and use gedit as the editor to code for CSymPy.
+I have been programming for about 3 years now. I started with C and have used Java and Mathematica for programming competitions and undergraduate courses. Thilina introduced me to CSymPy last July, and I have been contributing to CSymPy ever since. I learned a lot from contributing to CSymPy including C++ and Python which I had used occasionally and learnt Cython as well. The operating system I use is Ubuntu 14.04 and use gedit as the editor to code for CSymPy and now use PyCharm to edit code for Sage. I have been using sage for 4 months now.
 
 ## Patch Requirement
 
@@ -56,32 +60,24 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
 
 
 
+## TimeLine
 
+* Week 1 - Community bonding and update cmake spkg package
 
+* Week 2 - Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
 
+* Week 3, 4 - `csympy_converter` in Sage to convert from Sage/Pynac to CSymPy.
 
+* Week 5 - Make sure CSymPy builds on all fully supported operating systems.
 
+* Week 6 - Mid Evaluations
 
+* Week 6, 7 - Implement `PyNumber` class to handle python objects of type `CommutativeRingElement`
 
-## TimeLine :
+* Week 8 - Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
 
-TODO: rearrange into 12 weeks.
- 
-* Make an optional spkg package for CSymPy
-  * Update cmake spkg package
-  * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
+* Week 9, 10 - Modify Function to return a CSymPy object optionally. 
 
-* Implement `csympy_converter` in Sage to convert from Sage/Pynac to CSymPy.
+* Week 11 - Implement some missing methods in CSymPy. `as_real_imag`, `free_symbols`
 
-  Pynac uses sage's `Integer` class, `Rational` class etc. which uses GMP under the hood. Since CSymPy also uses GMP for `CSymPy::Integer`s, `CSymPy::Rational`s, `CSymPy::Complex` etc, conversion would copy the GMP type and vise versa.
-
-* Implement a `PyNumber` class to handle python objects of type `CommutativeRingElement`
-
-  `PyNumber` class would inherit from Number and would store a python object. Basic operators would use the Python operators using Python/C API after converting the other to a pyobject. 
-
-* Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
-
-* Implement missing methods in CSymPy that are in Pynac.
-  * Infinities
-  * as_real_imag
-  * free_symbols
+* Week 12 - Finish
