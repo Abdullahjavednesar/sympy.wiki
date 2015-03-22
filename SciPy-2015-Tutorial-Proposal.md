@@ -54,4 +54,4 @@ Fill this in.
 > the tutorial notes, slides, exercise files, and IPython notebooks, even if
 > they are preliminary.
 
-Fill this in.
+Last year's version of this tutorial is at https://github.com/asmeurer/scipy-2014-tutorial. This tutorial will be updated for 2015.
