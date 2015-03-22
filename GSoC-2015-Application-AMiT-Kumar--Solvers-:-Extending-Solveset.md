@@ -327,12 +327,7 @@ Here are the cases where we encounter Multivariate Functions:
 * TODO: Complex Set Examples
 
 * Return Solution in Complex Plane:
-
-```
-In []: solveset(Abs(z) > 1)  # For non-real z
-Out[]: (r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ (1, oo) × [0, 2⋅π]}  # z belongs to this region
-
-```
+TODO
 
 * Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
 
@@ -384,7 +379,26 @@ In []: solveset([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x,
 Out[]: {(1, -2, -2)}
 ```
 
-TODO: eq_to_matrix() method.
+* Method to convert system of Equations to Matrix Form:
+
+```python
+In []: A, b = eq_to_matrix([3*x + 2*y - z ==  1, 2*x - 2*y + 4*z == -2, -x + (1/2)*y - z == 0], [x, y, z])
+
+In []: A
+Out[4]: 
+Matrix([
+[3, 2, -1],
+[2, -2, 4],
+[-1, 1/2, -1]])
+
+In []: b
+Out[8]: 
+Matrix([
+[1],
+[-2],
+[0]])
+
+```
 
 #### IV. 'Solving Transcedental Equations'
 (Equations solvable by LambertW function)
@@ -541,4 +555,7 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
 * [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
 * [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
-* [8] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
+* [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
+* [9] [Convert from a system of linear equations to a matrix](https://groups.google.com/forum/#!topic/sympy/Wqs1OhTBexg/discussion)
+* [10] [MathWorks: Convert set of linear equations to matrix form](http://in.mathworks.com/help/symbolic/equationstomatrix.html)
+* [10] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
