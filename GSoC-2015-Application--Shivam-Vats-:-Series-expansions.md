@@ -15,6 +15,39 @@ My mathematical background is sufficient for the project, with relevant courses 
 
 I also have interest in robotics and work on the software and artificial intelligence aspects of the autonomous ground vehicle team of my college.
 
+#Contributions
+
+I was introduced to Sympy in October, 2014 and have been contributing ever since. Here is a list of all the merged and unmerged pull requests in chronological order.
+
+###Sympy
+* (**Merged**) `Corrected as_leading_term in hyperbolic functions (fixes #8455 )` [#8456](https://github.com/sympy/sympy/pull/8456). Caught the bug while working on issue [#8369](https://github.com/sympy/sympy/issues/8369)
+
+* (**Merged**) `Fixes simplification of more than two summations` [#8608](https://github.com/sympy/sympy/pull/8608)
+
+* (**Merged**) `Added sech and csch under ReciprocalHyperbolic class` [#8401](https://github.com/sympy/sympy/pull/8401). Despite being my first pull request, it is my most important contribution to Sympy. I was introduced to the Sympy workflow while working on this PR and hence it probably took a much longer time than it should have. It refactored the hyperbolic functions to create a ReciprocalHyperbolicFunction class and then added sech and csch to it. I also caught and raised [#8421](https://github.com/sympy/sympy/issues/8421) while working on it.
+
+* (**Unmerged**) `Added is_even and is_odd methods to Min and Max` [#8646](https://github.com/sympy/sympy/pull/8646). This was made redundant by a better patch [#8652](https://github.com/sympy/sympy/pull/8652)
+
+* (**Merged**) `Added line_color option to plot_implicit` [#8693](https://github.com/sympy/sympy/pull/8693). I almost read the whole of plotting code while working on this. I compiled and posted a list of possible improvements to the plotting module at [Improving the plotting module](https://groups.google.com/forum/#!searchin/sympy/shivam/sympy/Glqr3xn8qmE/cMbl4cRhaoMJ).
+
+* (**Unmerged**) `Modified default range to interpret the assumptions of free_vars` [#8701](https://github.com/sympy/sympy/pull/8701). This was an attempt to integrate assumptions with plotting, with a hack. However, the hack was not good enough and wrong in some sense.
+
+###CSymPy
+
+I liked the idea of having a fast C++ library and started working on CSymPy in December, 2014
+
+* (**Merged**) ` Fixed typos in documentation` [#349](https://github.com/sympy/csympy/pull/349) A minor doc fix.
+
+* (**Merged**) ` Fixed wrong printing of pow when base is Mul` [#359](https://github.com/sympy/csympy/pull/359). 
+
+* (**Merged**) ` Added the method `symbols` [#361](https://github.com/sympy/csympy/pull/361). Ported the code of `symbols` from Sympy to CSymPy's wrappers. It led to a discussion on the best way to test Python wrappers.
+
+* (**Merged**)  `Allows expand to work with pow instances with negative powers` [#373](https://github.com/sympy/csympy/pull/373)
+
+* (**Unmerged**) ` [WIP] Implementation of the basic structure of Polynomial class` [#406](https://github.com/sympy/csympy/pull/406). It is an initial structure of the proposed Polynomial class. 
+
+
+
 #The Project  
 
 My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with Mathematica, Maple and Ginac. The new Series class in Sympy will improve series expansion by  factor of 10.
