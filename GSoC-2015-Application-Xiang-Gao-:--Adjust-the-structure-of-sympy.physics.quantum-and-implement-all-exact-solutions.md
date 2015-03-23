@@ -5,20 +5,21 @@ I'm a 1st year graduate student on computational chemistry at University of Flor
 
 ## Contact Information
 
-***Name:*** Xiang Gao
+**Name:** Xiang Gao
 
-***Email:*** qasdfgtyuiop@gmail.com
+**Email:** qasdfgtyuiop@gmail.com
 
-***GitHub:*** zasdfgbnm 
+**GitHub:** zasdfgbnm 
 
 ##  Programming Background and Environment
 
-***Language:*** very familiar with C and C++; familiar with python, php, java, HTML, javascript, LaTeX, Fortran, etc.
+**Language:** very familiar with C and C++; familiar with python, php, java, HTML, javascript, LaTeX, Fortran, etc.
 
-***System:*** Now using Mac OS X. Familiar with the usage of Linux; have a little basic knowledge in Linux kernel. Have experience in developing a simple (very simple) character device drive. Familiar with Windows
+**System:** Now using Mac OS X. Familiar with the usage of Linux; have a little basic knowledge in Linux kernel. Have experience in developing a simple (very simple) character device drive. Familiar with Windows
 
-***Editor:*** Vim
+**Editor:** Vim
 
+# Detailed Description of Ideas
 The relationship of wavefunction, bra, ket, operator, Hilbert space, and second quantization are not dealt in a good way. For example, in sympy.physics.hydrogen, sympy.physics.qho_1d, and sympy.physics.sho, the wavefunctions and energy levels are defined, however there is no corresponding object of class Ket is defined. It is impossible for me to get the corresponding Ket object of the eigenstates of these systems. Another example is that, it is impossible for me to do the following calculation: |a> is in space A, |b> is in space B, I want to deal with states in the direct product space and calculate the partial trace. Another example is, in Configuration Interaction and Coupled Cluster theory in theoretical chemistry, creation and annihilation operator is used to populate electrons of a molecule to excited state, there are a lot of algebra in this area on second quantization, but sympy don’t support it yet.
 
 ## Ways of Improvement: 
