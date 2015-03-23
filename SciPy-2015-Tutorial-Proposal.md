@@ -22,10 +22,14 @@ lecturer, is a certified Software Carpentry instructor, and lead several
 scientific computing workshops including tutorials at PyCon and SciPy in the
 past.
 
+## Aaron Meurer
+
+Aaron is the lead developer of SymPy. He works at Continuum Analytics on Anaconda and the conda package manager. He has co-taught tutorials on SymPy as previous SciPy conferences (2011, 2013, and 2014).
+
 # A list of prerequisite skills expected of attendees
 > so that participants can chose level appropriate tutorials.
 
-Fill this in.
+The tutorial will only assume a knowledge of Python. No prior knowledge of SymPy or other Python libraries is required, although it is suggested that attendees be familiar with the IPython notebook. A mathematical knowledge of calculus is recommended.
 
 # A description of the tutorial
 > suitable for posting on the SciPy website for attendees to view. It should
