@@ -89,7 +89,7 @@ Input: a set of polynomials in r variables.<br/>
 Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and a <i>definition</i><br/>
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis (to make sure that each polynomial doesn't have a repeated root and each of them are prime relative to each other)
+1. compute the coarsest squarefree basis of input polynomials using basis
 
 2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
 
@@ -129,7 +129,7 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
 ### 1.2 workout for removing assumption: (lines having leading '+' are added in above algorithm)
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis(to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis
 
 2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
 
@@ -144,7 +144,6 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
     Now each cell is a one-dimensional point.
 
 4. Now define each cell using define_base.
-
 
 5. Extension phase:
 
@@ -238,22 +237,7 @@ Algorithm:
 TODO
 
 
-##### 4. basis
-TODO
-
-
-##### 5. sqf_list
-Already implemented - `sqf_list`<br/>
-Extra additions: None<br/>
-
-```
->>> a = sqrt(2)
->>> sqf_list(x**2+2*a*x+a**2, extension=True)
-(1, [(x + sqrt(2), 2)])
-```
-
-
-##### 6. isolate_roots
+##### 4. isolate_roots
 
 Input: list of squarefree polynomials over Q(α)<br/>
 Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials<br/>
@@ -286,7 +270,7 @@ To workout this error we can either change the number on rhs to `a.convert(1)` o
 NotImplementedError:
 ```
 
-##### 7. count_roots
+##### 5. count_roots
 
 Input: a polynomial over Q(α) and an interval<br/>
 Output: number of roots of the polynomial in the given interval<br/>
@@ -302,15 +286,13 @@ Current status:
 0
 ```
 
-##### 8. define_base
+##### 6. define_base
 TODO
 
-
-##### 9. define
+##### 7. define
 TODO
 
-
-##### 10. choose
+##### 8. choose
 
 Input: D (CAD tree)<br/>
 Output: return a cell c<br/>
@@ -318,20 +300,20 @@ Output: return a cell c<br/>
 Algorithm: TODO
 
 
-##### 11. signg
+##### 9. signg
 Input: square free polynomials and cells with isolating intervals in increasing order.<br/>
 Output: a 2-d array of of size <b>no of cells</b> by <b>input polynomials</b> in which index <b>i</b> by <b>j</b> gives the sign of jth polynomial over ith cell <br/>
 
 Algorithm: TODO
 
-##### 12. signj
+##### 10. signj
 Input: projection polynomials of kth level and cells at that level<br/>
 Output: sign of each projection polynomial over each cell represented in a form of a 2-d array<br/>
 
 Algorithm: TODO
 
 
-##### 13. evaltv
+##### 11. evaltv
 
 Input: A , F\_qf, r, k, Proj<sup>r - k</sup>(A), cell at level k-1<br/>
 Output: This algorithm tries to computes the truth value of F\_qf over each cell (children).<br/>
@@ -366,7 +348,7 @@ for cell in children:<br/>
     F_qf -> Or(And(known, known), known, Gt(x\*y + y\*\*2\*z, 0))<br/>
 ```
 
-##### 14. prptv
+##### 12. prptv
 
 Input: D (partial CAD tree), a cell c of level k, k, f (number of free variables), quantifier (if any) on variable x<sub>k+1</sub> <br/>
 Output: determine the truth value of cell c and as many ancestors as possible and drop the subtree of the cell whose truth value has been determined.<br/>
