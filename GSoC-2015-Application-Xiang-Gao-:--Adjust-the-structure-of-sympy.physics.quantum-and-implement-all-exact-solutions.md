@@ -108,7 +108,28 @@ Should output the result of the partial trace
 
 
 # Timeline
-TODO
+
+## Community Bonding period
+* Make myself familiar with sympy, being able to write code with sympy as fast as a developer of sympy.
+
+## Week 1-2
+* 
+
+## Week 2
+* 
+
+## Week 3
+*
+
+## Week 4
+*
+
+## Week 5
+* 
+   
+###Week 13
+* cleaning codes.
+
 
 # Future work
 
