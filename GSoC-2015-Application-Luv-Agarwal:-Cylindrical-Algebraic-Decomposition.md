@@ -333,18 +333,16 @@ Algorithm: TODO
 
 ##### 13. evaltv
 
-Usage: After the construction of children of the cell try to determine the truth value of F\_qf on as many children as possible
-
-Input: A , F\_qf, r, k, Proj<sup>r - k</sup>(A), children of a cell at level k<br/>
+Input: A , F\_qf, r, k, Proj<sup>r - k</sup>(A), cell at level k-1<br/>
 Output: This algorithm tries to computes the truth value of F\_qf over each cell (children).<br/>
 
-This algorithm uses the following result (for more details -> Theorem 2.7 in reference [2]) to determine the truth value of F\_qf:<br/>
+This algorithm uses the following result (from Theorem 2.7 in reference [2]) to determine the truth value of F\_qf:<br/>
 A<sup>(k)</sup> ⊆ Proj<sup>r - k</sup>(A) where `k` is the level of children cells, A<sup>(k)</sup> is the set of polynomials from A which are build only from variables in {r<sub>1</sub>, r<sub>2</sub>, ..., r<sub>k</sub>}<br/>
-So what it does is it computes the sign of Proj<sup>r - k</sup>(A) using `signj (10th function)` and then using the above result tries to calculate the truth value of F\_qf.<br/>
+So what it does is it computes the sign of Proj<sup>r - k</sup>(A) using `signj` and then using the above result tries to calculate the truth value of F\_qf.<br/>
 
 **To make it more clear I will take an arbitrary example and simultaneously explain the algorithm as follows:**
 
-Let `F_qf` be `Or(And(x*y + y > 0, x**2 - 3*x + 2 > 0), x + y**3 < 0, y + y**2*z < 0) and`<br/>
+Let `F_qf` be `Or(And(x*y + y > 0, x**2 - 3*x + 2 > 0), x + y**3 < 0, y + y**2*z < 0) and`
 variable order as [x, y, z] then<br/>
 A = [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3, y + y\*\*2\*z]<br/>
 r = 3<br/>
@@ -359,13 +357,14 @@ Let input `k = 2`<br/>
 From the above result we know that A<sup>(2)</sup> ⊆ Proj<sup>r - k</sup>(A).<br/>
 
 Now we determine the sign of each polynomial in Proj<sup>r - k</sup>(A) over all children using `signj`.
-Now we have sign of each polynomial in Proj<sup>r - k</sup>(A) over each cell. So by above result we have sign of each polynomial in A<sup>(2)</sup> i.e. [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3] over each cell<br/>
+So by above result we have sign of each polynomial in A<sup>(2)</sup> i.e. [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3] over each children<br/>
 
+Finally:
+```
 for cell in children:<br/>
     # try to determine the truth value of F\_qf by substituting the sign of known Polynomials<br/>
-    Or(And(known, known), known, Gt(x\*y + y\*\*2\*z, 0))<br/>
-
-If the truth value of F_qf on some cell can be determined then there is no need to build tree on that cell.
+    F_qf -> Or(And(known, known), known, Gt(x\*y + y\*\*2\*z, 0))<br/>
+```
 
 ##### 14. prptv
 
