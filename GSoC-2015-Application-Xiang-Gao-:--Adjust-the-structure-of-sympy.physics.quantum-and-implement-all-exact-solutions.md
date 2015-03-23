@@ -20,13 +20,12 @@ I'm a 1st year graduate student on computational chemistry at University of Flor
 # Detailed Description of Ideas
 The relationship of wavefunction, bra, ket, operator, Hilbert space, and second quantization are not dealt in a systematic enough way. For example, in sympy.physics.hydrogen, sympy.physics.qho_1d, and sympy.physics.sho, the wavefunctions and energy levels are defined, however there is no corresponding object of class Ket is defined. It is impossible for me to get the corresponding Ket object of the eigenstates of these systems. Another example is that, it is impossible for me to do the following calculation: |a> is in space A, |b> is in space B, I want to deal with states in the direct product space and calculate the partial trace. Another example is, in Configuration Interaction and Coupled Cluster theory in theoretical chemistry, creation and annihilation operator is used to populate electrons of a molecule to excited state, there are a lot of algebra in this area on second quantization, but sympy don’t support it yet.
 
-## Adjust the structure of sympy.physics.quantum: 
-### 1. Proposed Change of structure
+## 1. Proposed adjustment of the structure of sympy.physics.quantum
 1. Modify the class HilbertSpace to take a string parameter to denote different spaces.
 2. When a Ket is initialized, two parameters must be given: one is the Hilbert space that this Ket is in another is can be a string or a Symbol. If the Ket is initialized with a string, the behavior of this Ket is similar to numbers (the members in sympy.core.numbers) in sympy. If the Ket is initialized with a Symbol, the behavior will be similar to a symbol (the members in sympy.core.symbol) in sympy.
 3. Override the operator “in” in python, so that whether a Ket belongs to a space can be tested by: “myket in myspace”
 
-#### Sample Code 1
+### Sample Code 1
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
@@ -46,12 +45,12 @@ Error: undefined operation
 
 
 
-### 2. Implement well known operators, eigenstates, etc
+## 2. Implement well known operators, eigenstates, etc
 1. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
 2. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 
-#### Sample code 2:
+### Sample code 2:
 ```
 >>>h1 = HilbertSpace(“H1”)  # Hilbert space of particle 1
 >>>sp1 = Space3D(h1)
@@ -80,12 +79,12 @@ should output direct product of h1 and h2
 Should output Clebsch-Gordan coefficient
 ```
 
-### 3. Implement operations of density matrix
+## 3. Implement operations of density matrix
 1. Implement partial trace and trace.
 2. Implement test for pure state or not
 3. Implement von Neumann entropy
 
-#### Sample code 4:
+### Sample code 4:
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
@@ -98,11 +97,11 @@ Should output the trace
 Should output the result of the partial trace
 ```
 
-### 4. Implement time evolution of both time-independent and time-dependent Hamiltonian
+## 4. Implement time evolution of both time-independent and time-dependent Hamiltonian
 1. Implement time evolution for time-independent Hamiltonian
 2. Implement time evolution for time-dependent Hamiltonian
 
-### 5. Implement perturbation theory
+## 5. Implement perturbation theory
 1. Implement time-independent perturbation theory
 2. Implement time-dependent perturbation theory
 
