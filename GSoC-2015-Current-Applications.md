@@ -12,4 +12,4 @@
 - [[GSoC 2015 Application Vincent Russo]]
 - [[GSoC 2015 Application: Representing Groups in Terms of Finite Applications]]
 - [[GSoC 2015 Application Wanlin Xie: Multiple Types of Coordinate Systems]]
-- [[GSoC 2015 Application Xiang Gao : Implement all exact solutions and adjust the structure of sympy.physics.quantum]]
+- [[GSoC 2015 Application Xiang Gao : Adjust the structure of sympy.physics.quantum and implement all exact solutions]]
