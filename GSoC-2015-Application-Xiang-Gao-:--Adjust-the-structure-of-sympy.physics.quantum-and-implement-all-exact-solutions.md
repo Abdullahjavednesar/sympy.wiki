@@ -1,5 +1,3 @@
-# TODO: this is just a start. I've just pasted my idea here without following the template. I will making it follow the template and easier to read soon
-
 # About me
 I'm a 1st year graduate student on computational chemistry at University of Florida. I received my bachelor of science in physics and bachelor of engineering in computer science and technology at University of Science and Technology of China in 2014.
 
