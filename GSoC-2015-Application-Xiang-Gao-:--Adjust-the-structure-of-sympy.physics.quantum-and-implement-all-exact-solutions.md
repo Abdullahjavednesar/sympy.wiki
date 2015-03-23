@@ -80,7 +80,7 @@ should output direct product of h1 and h2
 Should output Clebsch-Gordan coefficient
 ```
 
-### Implement operations of density matrix
+### 3. Implement operations of density matrix
 1. Implement partial trace and trace.
 2. Implement test for pure state or not
 3. Implement von Neumann entropy
