@@ -47,8 +47,8 @@ Error: undefined operation
 
 
 ### 2. Implement well known operators, eigenstates, etc
-3. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
-6. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
+1. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
+2. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 
 #### Sample code 2:
@@ -80,8 +80,10 @@ should output direct product of h1 and h2
 Should output Clebsch-Gordan coefficient
 ```
 
-### Implement operations of hilbert spaces
+### Implement operations of density matrix
 1. Implement partial trace and trace.
+2. Implement test for pure state or not
+3. Implement von Neumann entropy
 
 #### Sample code 4:
 ```
