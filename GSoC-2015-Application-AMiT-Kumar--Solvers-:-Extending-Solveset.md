@@ -322,12 +322,30 @@ Here are the cases where we encounter Multivariate Functions:
 # Execution
 
 #### I. Build Required Set Infrastructure
-* Complex set Infrastructure is also not there, and yes we also need to see what other set capabilities we need to implement to support various other kinds of solutions.
 
-* TODO: Complex Set Examples
+* Complex set Infrastructure to represent solution in Complex Plane:
+ 
+This is how Complex Interval/Complex Sets/Complex Plane would look like.
 
-* Return Solution in Complex Plane:
-TODO
+* In Rectangular Form (Cartesian Form)
+(Second arg contains product of Iota & Interval)
+Args are Interval of `x` and `y` respectively for `x + I*y`
+
+```
+In []: unit_square = ComplexInterval(Interval(-0.5, 0.5), I*Interval(-0.5, 0.5))
+
+In []: 0.25*I in unit_square
+Out[]: True 
+```
+
+* In Polar Form (Args are Range of r and theta respectively)
+
+```
+In[]: unit_disk = ComplexInterval(Interval(0,1), Interval(0, 2*S.pi))
+
+In []: 0.5*I in unit_disk
+Out[]: True
+```
 
 * Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
 
@@ -340,9 +358,10 @@ Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 ```
 #### II. Multivariate Equation solving:
 
-* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value and, we can return Product Set.
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value
+* We can return consistent Set output using Product Set.
 
-1). Multivariate functions with non point solution: (solvemv)
+1). Multivariate functions with non point solution:
 ```python
 In [0] solveset((x - 1)*(y - 2), (x, y))
 Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
@@ -370,16 +389,20 @@ Out[]: {(-1, 2), (2, 1/2)}
 
 #### III. Solving Linear Systems: 
 
+* Here also the order of variables should be given as input.
+* Return type is the FiniteSet of ordered tuple.
+
 (For system of Equation, we can have this): 
 ```python
 In [0] solveset([x + y == 1, x - y == 0], (x,y))
-Out[1] {(1/2, 1/2)}   # FinteSet set of ordered tuple.
+Out[1] {(1/2, 1/2)}   # FinteSet of ordered tuple.
 
 In []: solveset([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x, y, z))
 Out[]: {(1, -2, -2)}
 ```
 
 * Method to convert system of Equations to Matrix Form:
+(Convenience Method)
 
 ```python
 In []: A, b = eq_to_matrix([3*x + 2*y - z ==  1, 2*x - 2*y + 4*z == -2, -x + (1/2)*y - z == 0], [x, y, z])
@@ -403,6 +426,7 @@ Matrix([
 #### IV. 'Solving Transcedental Equations'
 (Equations solvable by LambertW function)
 
+
 ```python
 In []: solveset(x + log(x))
 Out[]: {LambertW(1)}
@@ -417,9 +441,29 @@ Out[]: {I*sqrt(LambertW(-2)/2)}
 In `sympy.calculus`
 
 #### 1. Singularities
+
 > In general, a singularity is a point at which an equation, surface, etc., blows up or becomes degenerate. Singularities are often also called singular points.
 
-TODO
+`Singularities` function is dependent on the `solve`.
+
+Arguments:
+* Function
+* Variable
+* Range (optional)
+
+```
+In[]: singularities(1/(x - 1), x)
+Out[]: {1}
+
+In[]: singularities(ln(x)/(x**2 - 1), x)
+Out[]: {-1, 0, 1}
+
+In[]: singularities(tan(x), x, Interval(0, 2*S.pi))
+Out[]: {π/2, 3π/2}
+
+In []: singularities((x - 1)/sin(x - 2))
+Out[]: {2}
+```
 
 #### 2. General Methods in Differential Calculus
 
@@ -439,12 +483,14 @@ Out[1]: False
 
 * `is_increasing() ` TODO
 
+`fn` : some function
+
 **A function f(x) increases on an interval I if f(b)>=f(a) for all b>a, where a,b in I.**
 ```python
-In [1]: Eq.is_increasing()
+In [1]: fn.is_increasing()
 Out[1]: True
 
-In [1]: Eq.is_increasing()
+In [1]: fn.is_increasing()
 Out[1]: False
 ```
 
@@ -454,10 +500,10 @@ Out[1]: False
 **If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
 
 ```python
-In [1]: Eq.is_strictly_increasing()
+In [1]: Eq.fn_strictly_increasing()
 Out[1]: True
 
-In [1]: Eq.is_strictly_increasing()
+In [1]: Eq.fn_strictly_increasing()
 Out[1]: False
 ```
 
@@ -466,10 +512,10 @@ Out[1]: False
 **A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
 
 ```python
-In [1]: Eq.is_decreasing()
+In [1]: fn.is_decreasing()
 Out[1]: True
 
-In [1]: Eq.is_decreasing()
+In [1]: fn.is_decreasing()
 Out[1]: False
 ```
 
@@ -478,17 +524,17 @@ Out[1]: False
 **If f(b)<f(a) for all b>a, the function is said to be strictly decreasing.**
 
 ```python
-In [1]: Eq.is_strictly_decreasing()
+In [1]: fn.is_strictly_decreasing()
 Out[1]: True
 
-In [1]: Eq.is_strictly_decreasing()
+In [1]: fn.is_strictly_decreasing()
 Out[1]: False
 ```
 
 -----------------
 
 ## Timeline
-I will have my exams till the 3rd week of May, thereafter I will start right away. My college restarts on the second week of August, So I will have no problem in contributing full time during this period.
+I will have my exams till 3rd week of May, thereafter I will start right away. As far as Community bonding is concerned, I already have been working with SymPy for around 4 months now, So I am quite familiar with the Development Workflow. My college will restarts on the second week of August, So I will have no problem in contributing full time during this period.
 
 #### Community Bonding Period & Week 1
 * Create Complex Set (Plane) Class.
@@ -559,3 +605,5 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [9] [Convert from a system of linear equations to a matrix](https://groups.google.com/forum/#!topic/sympy/Wqs1OhTBexg/discussion)
 * [10] [MathWorks: Convert set of linear equations to matrix form](http://in.mathworks.com/help/symbolic/equationstomatrix.html)
 * [10] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
+* [11] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
+* [12] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
