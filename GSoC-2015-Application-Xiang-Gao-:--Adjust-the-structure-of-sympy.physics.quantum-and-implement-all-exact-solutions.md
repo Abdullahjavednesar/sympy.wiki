@@ -47,7 +47,7 @@ Error: undefined operation
 
 ## 2. Implement well known operators, eigenstates, etc
 1. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
-2. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
+2. Implement useful exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 
 ### Sample code 2:
@@ -112,22 +112,30 @@ Should output the result of the partial trace
 * Make myself familiar with sympy, being able to write code with sympy as fast as a developer of sympy.
 
 ## Week 1-2
-* 
+* Implement the proposed adjustment to sympy
 
-## Week 2
-* 
-
-## Week 3
-*
-
-## Week 4
-*
+## Week 3-4
+* Implement Space1D,Space3D,AngularMomentum
 
 ## Week 5
-* 
-   
-###Week 13
+* Implement Hydrogen like atom and harmonic oscillator in the new proposed structure
+
+## Week 6
+* Implement free particles and particles in a box
+
+## Week 7
+* Implement quantum 3D-rigid rotor (linear, spherical, symmetric top)
+
+## Week 8-9
+* Implement time evolution
+
+## Week 10-11
+* Implement perturbation theory
+
+## Week 12-13
 * cleaning codes.
+* improve documents and comments.
+* bugfixes.
 
 
 # Future work
