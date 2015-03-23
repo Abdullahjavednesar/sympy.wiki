@@ -28,8 +28,7 @@ The relationship of wavefunction, bra, ket, operator, Hilbert space, and second 
 3. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
 4. Override the operator “in” in python, so that whether a Ket belongs to a space can be tested by: “myket in myspace”
 5. Implement partial trace and trace.
-6. Implement all exact solutions in quantum mechanics (and if possible, quantum field theory) as classes in package sympy.physics.quantum.ExcatSolutions.
-7. Implement second quantization.
+6. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 ## Expected Result:
 ### Sample Code 1
@@ -93,7 +92,13 @@ Should output the trace
 Should output the result of the partial trace
 ```
 
-### Sample code 5:
+# Timeline
+TODO
+
+# Future work
+
+Implement second quantization, quantum field theory.
+## Sample code for second quantization:
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>ket1 = Space3D(h1).pxpypz_ket()
