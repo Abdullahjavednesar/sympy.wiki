@@ -6,6 +6,7 @@
 **University** : [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/)  
 **email-id** : shivamvats.iitkgp@gmail.com  
 **github username** : [shivamvats](https://github.com/shivamvats)
+**Time-zone** : UTC + 5:30
 
 ##Personal Information
 
@@ -69,6 +70,23 @@ Series expansion and series manipulation are of fundamental importance to dealin
 We can get as close to the actual value as we want, by simply considering more terms of the expansion. Most advanced algorithms for computation of limits, including Gruntz[4] (that Sympy uses), make heavy use of series expansion. Projects such as PyDy need very fast trigonometric calculations and series expansions. A slow series expansion, written in Python, will always be a speed bottleneck for it. A much faster solution is to implement optimal algorithms in C++ and then use Python wrappers for use with PyDy, which is what I (and CSymPy in general) am proposing.
 
 Further, applications are in solving differential equations, partial differential equations, integration, and others.
+
+#####Why series expansion in CSymPy
+
+Following is the benchmark tests for CSymPy vs Sympy on some of the benchmarks from http://wiki.sagemath.org/symbench:
+
+```
+                                                                              Factor:
+Time for R1      CSymPy :      0.00066423 s      SymPy  :      0.14357901 s   216.15857459  
+Time for R2      CSymPy :      0.02706814 s      SymPy  :      0.09750199 s   3.60209419635 
+Time for R3      CSymPy :      0.00001597 s      SymPy  :      0.00000811 s   0.507827175955
+Time for R5      CSymPy :      0.00000691 s      SymPy  :      0.00002003 s   2.8986975398  
+Time for S1      CSymPy :      0.01834798 s      SymPy  :      2.52634192 s   137.690466198 
+Time for S2      CSymPy :      0.02388787 s      SymPy  :      9.31213713 s   389.827018064 
+Time for S3      CSymPy :      0.02070594 s      SymPy  :      1.58386302 s   76.4931715247 
+                      
+```
+CSymPy clearly outperforms Sympy in all the tests by large margins[10], except R3. 
 
 The goal of CSymPy is to be have a speed comparable or better than other CAS, including Mathematica, Ginac and Maple. All of them have robust Series and Polynomial modules. For CSymPy to be able to compete with or replace them, it has to have a robust and fast series module. A big goal of CSymPy is to replace Pynac in Sage[8]. However, compared to GiNaC, CSymPy is missing specialized polynomial manipulation and series expansion and pattern matching. My proposal will greatly further CSymPy's candidature to replace Pynac. 
 
@@ -192,7 +210,7 @@ Series expansion in Sympy suffers from the following issues:
 CPU times: user 2.75 s, sys: 50.4 ms, total: 2.8 s
 Wall time: 4.1 s
 ```
-It takes 4 seconds!  
+It takes 4 seconds for just 10 terms!  
 ```
 In [89]: t1 = clock()
     ...: h = exp(x).series(x, 0, 10)
@@ -202,27 +220,7 @@ In [89]: t1 = clock()
 Out[89]: 0.5608868598937988
 ```
 Now, 0.56s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
-3. Series expansions are stored as sum of core objects      
-```
-In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
-In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
-In [50]: t1 = clock()
-    ...: b = rs_mul(q,q,y,101)     #Sparse multiplication
-    ...: t2 =clock()
-    ...: t2-t1
-    ...: 
-Out[50]: 0.0010459423065185547
-```
-```
-In [56]: p = exp(y**2).series(y, 0, 100)  #Series of exp(y**2) stored as a core object
-In [57]: t1 = clock()
-    ...: a = expand(p*p) 
-    ...: t2 =clock()
-    ...: t2-t1
-    ...: 
-Out[53]: 0.0587308406829834    
-```
-Manipulation over core objects is slow by a factor of 50. This, of course is a slightly sparse series, however sparse multiplication will still be faster with dense series.      
+3. Series expansions are stored as sum of core objects        
 4. Core has to deal with order    
 
 I propose the following solutions to these issues:  
@@ -294,9 +292,30 @@ f = FormalPowerSeries(x**2 + 2*x + 1, prec=3)
 ```
 * Implement sparse representation for series, on top of polynomial rings in `ring_series` using a dictionary. For univariate monomials the key is just the exponent of the monomial.(**Do we need Kronecker's trick for use as dict key in Sympy?**) Kronecker's substitution trick will further speed it up.
 * A class based approach is superior as it provides more flexibility and type safety. The user knows beforehand what type of series to expect. This also solves [4] as the core need not bother about printing and handling the order of the series.
+```
+In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
+In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
+In [50]: t1 = clock()
+    ...: b = rs_mul(q,q,y,101)     #Sparse multiplication
+    ...: t2 =clock()
+    ...: t2-t1
+    ...: 
+Out[50]: 0.0010459423065185547
+```
+```
+In [56]: p = exp(y**2).series(y, 0, 100)  #Series of exp(y**2) stored as a core object
+In [57]: t1 = clock()
+    ...: a = expand(p*p) 
+    ...: t2 =clock()
+    ...: t2-t1
+    ...: 
+Out[53]: 0.0587308406829834    
+```
+Manipulation over core objects is slow by a factor of 50. This, of course is a slightly sparse series, however sparse multiplication will still be faster with dense series.    
 * Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
 
 Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
+
 1. Add the series of the following functions: `sin, cos, tan`  
                                               `sinh, cosh, tanh`
                                               `lambert`  
@@ -311,9 +330,18 @@ One issue with `nseries` is that given a nested function, you never know how man
 2. Start with 'n' terms in the innermost part and output whatever ordered expansion you get. This method would be much faster than the 1st one but there is no guarantee you'd get the requested order.
 
 ###Phase III
-By the time I reach this phase of my project, I'll already have implemented a fast polynomial module in CSymPy and figured out the right approach to implement class based series expansion. In this phase I will
-* Port the Series representation to C++: This should be more or less straightforward.
-* Write Python wrappers for series expansion: We want CSymPy to be used in as many languages as possible. Further, we also want it to work seamlessly with Sympy. Hence, I will write Python wrappers that will make it work with Sympy. 
+
+By the time I reach this phase of my project, I'll already have implemented a fast polynomial module in CSymPy and figured out the right approach to implement class based series expansion. 
+
+####Port series expansion to C++
+
+The series class written in Phase II will serve as a model for CSymPy too. It is much easier to experiment with code structure in Python. However, I will also make use of the speed benefit of working in  C++
+
+* In Python, we are forced to use Python dicationary and list to store sparse series. In C++, there is  no such restriction. Series will be stored in a fast hashtable
+
+####Write Python wrappers
+
+Write Python wrappers for series expansion: We want CSymPy to be used in as many languages as possible. Further, we also want it to work seamlessly with Sympy. Hence, I will write Python wrappers that will make it work with Sympy
 
 ##Timeline
 
@@ -356,3 +384,4 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 7. https://mattpap.github.io/masters-thesis/html/src/internals.html
 8. https://groups.google.com/forum/#!topic/sage-gsoc/WbmAJAaGlhs
 9. http://arxiv.org/pdf/0712.4046.pdf?origin=publication_detail
+10. https://github.com/sympy/csympy/pull/374
