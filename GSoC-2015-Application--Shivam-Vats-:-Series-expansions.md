@@ -46,8 +46,6 @@ I liked the idea of having a fast C++ library and started working on CSymPy in D
 
 * (**Unmerged**) ` [WIP] Implementation of the basic structure of Polynomial class` [#406](https://github.com/sympy/csympy/pull/406). It is an initial structure of the proposed Polynomial class. 
 
-
-
 #The Project  
 
 My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with Mathematica, Maple and Ginac. The new Series class in Sympy will improve series expansion by  factor of 10.
