@@ -13,20 +13,23 @@ The relationship of wavefunction, bra, ket, operator, Hilbert space, and second 
 
 ## Expected Result:
 ### Sample Code 1
-`h1 = HilbertSpace(“H1”)
+```
+h1 = HilbertSpace(“H1”)
 h2 = HilbertSpace(“H2”)
 myket1 = Ket(h1,’a’)
-`myket2 = Ket(h2,’b’)`
-`myket1 in h1`
-`# should get True`
-`myket2 in h1`
-`# should get False`
-`myket1*myket2 in h1*h2 #direct product`
-`# should output True`
-`myket1*myket1`
-`# should get Error: undefined operation`
-`myket1+myket2`
-`# should get Error: undefined operation`
+myket2 = Ket(h2,’b’)
+myket1 in h1
+# should get True
+myket2 in h1
+# should get False
+myket1*myket2 in h1*h2 #direct product
+# should output True
+myket1*myket1
+# should get Error: undefined operation
+myket1+myket2
+# should get Error: undefined operation
+```
+
 
 Sample code 2:
 >>>h1 = HilbertSpace(“H1”)  # Hilbert space of particle 1
