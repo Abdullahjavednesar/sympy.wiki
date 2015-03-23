@@ -5,7 +5,7 @@
 **Name** : Shivam Vats  
 **University** : [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/)  
 **email-id** : shivamvats.iitkgp@gmail.com  
-**github username** : [shivamvats](https://github.com/shivamvats)
+**github username** : [shivamvats](https://github.com/shivamvats)      
 **Time-zone** : UTC + 5:30
 
 ##Personal Information
@@ -345,6 +345,8 @@ Write Python wrappers for series expansion: We want CSymPy to be used in as many
 
 ##Timeline
 
+* Note : I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
+
 My summer vacation starts on 29th April and I can start coding right away.
 
 ###Community Bonding and Week 1 & 2
@@ -373,6 +375,15 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 * Finish and pending tasks
 * Benchmark the implementation against existing systems
 * Buffer period
+
+###Post GSoC
+There will still be a lot of work left, especially in CSymPy's polynomial module. I would like to continue my work on it. I would also help by fixing bugs and reviewing pull requests to Sympy and CSymPy.
+ 
+##How I fit in
+
+I have been involved with the Sympy community for over 6 months and with CSymPy for over 4 months. During this period I have worked on a wide variety of issues and a number of my patches have been accepted. Hence, I am very much familiar with the code and community guidelines. On a number of occasions, whenever I have needed help on issues, the community has been very forthcoming. Consequently, I am familiar with a number of modules and the challenges in building an efficient new code structure.
+
+My project will build entire modules for series expansion and polynomials from scratch in CSymPy. My work in Sympy is also more of a code structure design and optimization problem. While doing so, my experience with Sympy and CSymPy code will complement my proficiency in C++ and Python. I don't claim to have to have covered all the loose ends, given that part of the project is also to identify and implement the most efficient series class structure. But I do have a clear understanding of what the requirements are and have spent time in designing initial code structures. More than anything else, I want to read and learn new things, as and when they come up.
 
 ####References
 1. http://www.cs.berkeley.edu/~fateman/papers/polysbyGMP.pdf
