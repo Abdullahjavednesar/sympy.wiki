@@ -26,7 +26,7 @@ The relationship of wavefunction, bra, ket, operator, Hilbert space, and second 
 2. When a Ket is initialized, two parameters must be given: one is the Hilbert space that this Ket is in another is can be a string or a Symbol. If the Ket is initialized with a string, the behavior of this Ket is similar to numbers (the members in sympy.core.numbers) in sympy. If the Ket is initialized with a Symbol, the behavior will be similar to a symbol (the members in sympy.core.symbol) in sympy.
 3. Override the operator “in” in python, so that whether a Ket belongs to a space can be tested by: “myket in myspace”
 
-### Sample Code 1
+#### Sample Code 1
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
@@ -46,12 +46,12 @@ Error: undefined operation
 
 
 
-## 2. Implement well known operators, eigenstates, etc
+### 2. Implement well known operators, eigenstates, etc
 3. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
 6. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 
-### Sample code 2:
+#### Sample code 2:
 ```
 >>>h1 = HilbertSpace(“H1”)  # Hilbert space of particle 1
 >>>sp1 = Space3D(h1)
@@ -67,7 +67,7 @@ Should output the wave function with variable x,y,z of coherent state of quantum
 Error, incompatible space
 ```
 
-### Sample code 3:
+#### Sample code 3:
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
@@ -80,9 +80,10 @@ should output direct product of h1 and h2
 Should output Clebsch-Gordan coefficient
 ```
 
-5. Implement partial trace and trace.
+### Implement operations of hilbert spaces
+1. Implement partial trace and trace.
 
-### Sample code 4:
+#### Sample code 4:
 ```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
