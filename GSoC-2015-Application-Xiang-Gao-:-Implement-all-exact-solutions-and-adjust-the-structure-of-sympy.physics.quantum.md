@@ -11,22 +11,22 @@ The relationship of wavefunction, bra, ket, operator, Hilbert space, and second 
 6. Implement all exact solutions in quantum mechanics (and if possible, quantum field theory) as classes in package sympy.physics.quantum.ExcatSolutions.
 7. Implement second quantization.
 
-Expected Result:
-Sample Code 1
->>>h1 = HilbertSpace(“H1”)
->>>h2 = HilbertSpace(“H2”)
->>>myket1 = Ket(h1,’a’)
->>>myket2 = Ket(h2,’b’)
->>>myket1 in h1
-True
->>>myket2 in h1
-False
->>>myket1*myket2 in h1*h2 #direct product
-True
->>>myket1*myket1
-Error: undefined operation
->>>myket1+myket2
-Error: undefined operation
+## Expected Result:
+### Sample Code 1
+`h1 = HilbertSpace(“H1”)`
+`h2 = HilbertSpace(“H2”)`
+`myket1 = Ket(h1,’a’)`
+`myket2 = Ket(h2,’b’)`
+`myket1 in h1`
+`# should get True`
+`myket2 in h1`
+`# should get False`
+`myket1*myket2 in h1*h2 #direct product`
+`# should output True`
+`myket1*myket1`
+`# should get Error: undefined operation`
+`myket1+myket2`
+`# should get Error: undefined operation`
 
 Sample code 2:
 >>>h1 = HilbertSpace(“H1”)  # Hilbert space of particle 1
