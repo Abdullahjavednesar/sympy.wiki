@@ -14,24 +14,25 @@ The relationship of wavefunction, bra, ket, operator, Hilbert space, and second 
 ## Expected Result:
 ### Sample Code 1
 ```
-h1 = HilbertSpace(“H1”)
-h2 = HilbertSpace(“H2”)
-myket1 = Ket(h1,’a’)
-myket2 = Ket(h2,’b’)
-myket1 in h1
-# should get True
-myket2 in h1
-# should get False
-myket1*myket2 in h1*h2 #direct product
-# should output True
-myket1*myket1
-# should get Error: undefined operation
-myket1+myket2
-# should get Error: undefined operation
+>>>h1 = HilbertSpace(“H1”)
+>>>h2 = HilbertSpace(“H2”)
+>>>myket1 = Ket(h1,’a’)
+>>>myket2 = Ket(h2,’b’)
+>>>myket1 in h1
+True
+>>>myket2 in h1
+False
+>>>myket1*myket2 in h1*h2 #direct product
+True
+>>>myket1*myket1
+Error: undefined operation
+>>>myket1+myket2
+Error: undefined operation
 ```
 
 
-Sample code 2:
+### Sample code 2:
+```
 >>>h1 = HilbertSpace(“H1”)  # Hilbert space of particle 1
 >>>sp1 = Space3D(h1)
 >>>hydrogen1 = HydrogenLike(h1)
@@ -44,8 +45,10 @@ Should output the wave function with variable r,theta,phi here
 Should output the wave function with variable x,y,z of coherent state of quantum harmonic oscillator.
 >>> sp1.r_theta_phi_bra*ho2.coherent_state(n=0,l=0,m=0)
 Error, incompatible space
+```
 
-Sample code 3:
+### Sample code 3:
+```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
 >>>a1 = AngularMomentum(h1)
@@ -55,8 +58,10 @@ Sample code 3:
 should output direct product of h1 and h2
 >>>(a1.eigenbra(j=1/2,m=1/2)*a2.eigenbra(j=3,m=0)) * total_L.eigenket(j=3/2,m=1/2)
 Should output Clebsch-Gordan coefficient
+```
 
-Sample code 4:
+### Sample code 4:
+```
 >>>h1 = HilbertSpace(“H1”)
 >>>h2 = HilbertSpace(“H2”)
 >>>h3 = HilbertSpace(“H3”)
@@ -66,8 +71,10 @@ Sample code 4:
 Should output the trace
 >>>density_matrix.trace(h1,h2)
 Should output the result of the partial trace
+```
 
-Sample code 5:
+### Sample code 5:
+```
 >>>h1 = HilbertSpace(“H1”)
 >>>ket1 = Space3D(h1).pxpypz_ket()
 >>>sq = SecondQuantization(h1)
@@ -82,3 +89,4 @@ express h in second quantization form
 FockSpace(H1)
 >>>sq.vacuum_bra*sq.create_bra(ket1)*sq.create_bra(ket1)*h2*sq.annihilate_ket(ket1)*sq.vacuum_ket
 apply wick’s theorem to do calculation
+```
