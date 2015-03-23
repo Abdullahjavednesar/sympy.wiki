@@ -21,8 +21,10 @@ I'm a 1st year graduate student on computational chemistry at University of Flor
 The relationship of wavefunction, bra, ket, operator, Hilbert space, and second quantization are not dealt in a systematic enough way. For example, in sympy.physics.hydrogen, sympy.physics.qho_1d, and sympy.physics.sho, the wavefunctions and energy levels are defined, however there is no corresponding object of class Ket is defined. It is impossible for me to get the corresponding Ket object of the eigenstates of these systems. Another example is that, it is impossible for me to do the following calculation: |a> is in space A, |b> is in space B, I want to deal with states in the direct product space and calculate the partial trace. Another example is, in Configuration Interaction and Coupled Cluster theory in theoretical chemistry, creation and annihilation operator is used to populate electrons of a molecule to excited state, there are a lot of algebra in this area on second quantization, but sympy don’t support it yet.
 
 ## Adjust the structure of sympy.physics.quantum: 
+### 1. Proposed Change of structure
 1. Modify the class HilbertSpace to take a string parameter to denote different spaces.
 2. When a Ket is initialized, two parameters must be given: one is the Hilbert space that this Ket is in another is can be a string or a Symbol. If the Ket is initialized with a string, the behavior of this Ket is similar to numbers (the members in sympy.core.numbers) in sympy. If the Ket is initialized with a Symbol, the behavior will be similar to a symbol (the members in sympy.core.symbol) in sympy.
+3. Override the operator “in” in python, so that whether a Ket belongs to a space can be tested by: “myket in myspace”
 
 ### Sample Code 1
 ```
@@ -42,9 +44,10 @@ Error: undefined operation
 Error: undefined operation
 ```
 
+
+
+## 2. Implement well known operators, eigenstates, etc
 3. Implement |x>, |p>, operator x, operator p, in the class sympy.physics.quantum.Space1D; implement |xyz>, |rθφ>, |pxpypz> and operators in the class sympy.physics.quantum.Space3D. The constructor of class Space1D and class Space3D takes the Hilbert space as its parameter. Implement angular momentums as sympy.physics.quantum.AngularMomentum.
-4. Override the operator “in” in python, so that whether a Ket belongs to a space can be tested by: “myket in myspace”
-5. Implement partial trace and trace.
 6. Implement all exact solutions in quantum mechanics as classes in package sympy.physics.quantum.ExcatSolutions.
 
 
@@ -76,6 +79,8 @@ should output direct product of h1 and h2
 >>>(a1.eigenbra(j=1/2,m=1/2)*a2.eigenbra(j=3,m=0)) * total_L.eigenket(j=3/2,m=1/2)
 Should output Clebsch-Gordan coefficient
 ```
+
+5. Implement partial trace and trace.
 
 ### Sample code 4:
 ```
