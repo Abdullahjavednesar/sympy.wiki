@@ -14,8 +14,6 @@ Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree
 
 **Github Username** :   [luviiit](https://github.com/luviiit)
 
-**Contact Number**  :   8143125149
-
 **Time Zone**       :   IST (UTC+05:30)
 
 **Blog**            :   http://luvagarwal.blogspot.in/
@@ -29,10 +27,20 @@ Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree
 
 ## Motivations and Overview
 
-Some terms used later:
+Some terms and variables used later:
 
 - CAD - Cylindrical Algebraic Decomposition
 - Projection | Projection operator - A component of CAD algorithm.
+- CAD tree - the tree data-structure used by CAD algorithm
+- cell - a node of CAD tree
+- level of a cell- height of a cell in CAD tree
+- F - input formula. For ex. `ForAll((x), And(x**2 - y > 0, x*y < 1))` 
+- F\_qf - quantfier free standard formula of F. For above example its value is `And(x**2 - y > 0, x*y - 1 < 0)`
+- A - list of polynomials occuring in F. For above example its value is `[x**2 - y, x*y - 1]`
+- B - coarsest square free basis of A
+- k - level
+- truth value of a cell - it means the truth value of F\_qf on this cell
+- candidate cell - cell whose truth value is not determined
 
 Solving real multivariable polynomial systems is a crucial feature for a Computer Algebra System in a long term. Currently, we don't have support for handling such systems.
 
@@ -49,21 +57,21 @@ CAD algorithm is the best algorithm known till date to deal with real polynomial
 As Wolfram states
 "As The primary method used by the Wolfram Language for solving real polynomial systems and real quantifier elimination is the CAD algorithm. There are, however, simpler methods applicable in special cases."
 
-In Wolfram language CAD implementation uses the Collins-Hong algorithm (Partial CAD as mentioned above) with <i>Brown-McCallum projection operator</i> for a special condition - `if set of input polynomials is a well-oriented set` and <i>Hong projection operator in general</i>. While contruncting CAD, we need to deal with plenty of algebraic number computations (computationally intensive) which can sometimes be omitted by using Strzebonski's genealogy-based  method using validated numerics backed up by exact algebraic number.
+In Wolfram language CAD implementation uses the Collins-Hong algorithm (Partial CAD as mentioned above) with <i>Brown-McCallum projection operator</i> for a special condition - `if set of input polynomials is a well-oriented set` and <i>Hong projection operator in general</i>. While contruncting CAD, we need to deal with plenty of algebraic number computations (computationally intensive) which can sometimes be omitted by using Strzebonski's genealogy-based  method using validated numerics backed up by exact algebraic number. 
 
 ## PROJECT PLAN
 
 The project comprise of implementation of following things:
 
-1. Cylindrical Algebraic Decomposition with Hong's improved projection operator.
-2. Hong's partial CAD derived from complete CAD^ to perform quantifier elimination.
+1. Cylindrical Algebraic Decomposition with Hong's improved projection operator. (reference[1] and [3])
+2. Hong's partial CAD derived from complete CAD^ to perform quantifier elimination. (reference [2])
 3. A platform to solve real polynomial inequalities using CAD.
 
 ### ALGORITHMS
 
-Given n polynomials in r variables, the objective of CAD algorithm is to divide complete r dimensional space in cells such that each of the n polynomials is <i><b>invariant</b></i> on each cell. In other words each input polynomial has the same sign over complete cell and therefore each cell can be denoted by a sample point which can be used to calculate the sign of each polynomial over every point in that cell.
+Given n polynomials in r variables, the objective of CAD algorithm is to divide complete r dimensional space in <b>cells</b> such that each of the n polynomials is <b>invariant</b> on each cell. In other words each input polynomial has the same sign over complete cell and therefore each cell can be denoted by a sample point (and a definition) which can be used to calculate the sign of each polynomial over every point in that cell.
 
-Now I will now explain the algorithms in some more detail in following way:
+Now I will explain the algorithms in some more detail in following way:
 
 **1**. CAD in two parts:
 
@@ -75,14 +83,13 @@ Now I will now explain the algorithms in some more detail in following way:
 
 **3**. Inequalities solving
 
-
 ### 1.1 General CAD algorithm with assumption
 
 Input: a set of polynomials in r variables.<br/>
-Output: r-dimensional <i>cells</i> each represented by <i>sample point</i> and <i>definition</i><br/>
+Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and a <i>definition</i><br/>
 
 ```
-1. compute the coarsest squarefree basis of input polynomials using basis (to make sure that each polynomial doesn't have a repeated root)
+1. compute the coarsest squarefree basis of input polynomials using basis (to make sure that each polynomial doesn't have a repeated root and each of them are prime relative to each other)
 
 2. Apply projection operator iteratively r-1 times so that we end up with projection polynomials (proj(A), proj^2(A), ... proj^(r-1)(A)) where proj^(k+1)(A) = proj(proj^k(A)).
 
@@ -167,18 +174,18 @@ Output: r-dimensional <i>cells</i> each represented by <i>sample point</i> and <
 
 ii) Partial CAD to perform quantifier elimination:
 
-    a) After the construction of children of the cell try to determine the truth value of children 
+    a) After the construction of children of the cell try to determine the truth value of F\_qf on as many children as possible
     Function: `evaltv`
     
     b) Try to determine the truth value of cell if a) is successful. If it is determined then try to determine the truth value of as many ancestors as possible dropping the subtree of the cell whose truth value is determined.
     Function: `prptv`
 
-    b) Intead of simply running `bfs` (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level (extension level), type of cell (sector or section), et al.
+    b) Intead of simply running `bfs` over the CAD tree (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level, type of cell (sector or section), et al.
     Function: `choose`
 
 ### FUNCTIONS:
 
-### proj
+##### 1. proj
 
 ![p1](https://cloud.githubusercontent.com/assets/7158765/6762510/912044d6-cf87-11e4-9b70-ba09a0bc4a87.png)
 
@@ -193,21 +200,17 @@ ii) Partial CAD to perform quantifier elimination:
 
 As both Collin's and Hong's projection operators are complete but the Hong's operator is more efficient so I will implement Hong's operator.
 
+##### 2. simple
 
-### simple
-
-Input: α and β both represented in form of a polynomial and an isolating interval
-
-Output: γ, fnew, gnew where γ represented in form of polynomial and an isolating interval; fnew and gnew are polynomials over `Q` such that fnew(γ) = α and gnew(γ) = β
+Input: α and β both represented in form of a polynomial and an isolating interval<br/>
+Output: γ, fnew, gnew where γ represented in form of polynomial and an isolating interval; fnew and gnew are polynomials over `Q` such that fnew(γ) = α and gnew(γ) = β.<br/>
 
 ```
->>> out = simple(f, g, f_interval, g_interval)
->>> out
-(h, h_interval, fnew, gnew)
-
+>>> simple(f, g, f_interval, g_interval)
+>>> (h, h_interval, fnew, gnew)
 ```
 
-Algorithm: (from a paper by Loos)
+Algorithm: (from reference [4])
 
 ```
 1. r = resultant(f.subs({x: x-t*y}), g.subs({x: y}), y)
@@ -221,11 +224,10 @@ h_interval = f_interval + t1*g_interval and h_interval is an isolating interval 
 ```
 
 
-### normal
+##### 3. normal
 
-Input: A polynomial over Q(α) and an isolating interval representing a root β
-
-Output: A polynomial over Q and an isolating interval representing a 
+Input: a polynomial over Q(α) and an isolating interval representing a root β<br/>
+Output: a polynomial over Q and an isolating interval representing β<br/>
 
 ```
 >>> normalize_roots(f, f_interval)
@@ -233,16 +235,16 @@ Output: A polynomial over Q and an isolating interval representing a
 ```
 
 Algorithm:
-**TODO**
+TODO
 
 
-### basis
-**TODO**
+##### 4. basis
+TODO
 
 
-### sqf_list
-Already implemented - `sqf_list` <br/>
-Extra additions: None
+##### 5. sqf_list
+Already implemented - `sqf_list`<br/>
+Extra additions: None<br/>
 
 ```
 >>> a = sqrt(2)
@@ -251,63 +253,151 @@ Extra additions: None
 ```
 
 
-### isolate_roots
+##### 6. isolate_roots
 
-Input: list of squarefree polynomials over Q(α)
+Input: list of squarefree polynomials over Q(α)<br/>
+Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials<br/>
 
-Output: list of Interval's containing the roots and a mapping which maps these intervals to the corresponding polynomials
 
 ```
->>> isolate_roots([x**2 - sqrt(2), x - 4], extension=sqrt(2))
-(((-3/2, -1), (1, 3/2), (3, 5)), (0, 0, 1))
+>>> isolate_roots([x-sqrt(2), x+1], extension=sqrt(2))
+[((-3/2, -1/2), (1, 3/2)), (1, 0)]
 >>> # _[1] is the mapping of _[0] in the input polynomials
 ```
 
-Helper functions: `refine_root` (doesn't work for polynomials over algebraic numbers)
-
+Algorithm:
 ```
->>> refine_root(x-1, 0, 2)
-(1, 1)
+using `dup_isolate_real_roots_sqf` (currently raises DomainError for AlgebraicField) isolate the roots of the given squarefree polynomials to the accuracy that no interval overlaps.
+```
+For making `dup_isolate_real_roots_sqf` work for algebraic field following features (and possibly others) need to be added in AlgebraicField:
 
->>> refine_root(x-sqrt(2), 0, 2)
-PolynomialError: can't refine a root of a multivariate polynomial
+1. inequalities: current status is as follows:
+```
+>>> a.convert(sqrt(2)) > 1
+UnificationFailed: can't unify ANP([1, 0], [1, 0, -2], QQ) with 1
+```
+To workout this error we can either change the number on rhs to `a.convert(1)` or change accordingly in `__lt__` of `ANP`. Which one is better?
+
+
+2. `a.log`: not implemented
+```
+>>> a  = AlgebraicField(QQ, sqrt(2))
+>>> a.log(2, 2)
+NotImplementedError:
 ```
 
-Implementation details:
+##### 7. count_roots
 
-using `dup_isolate_real_roots_sqf` (which currently doesn't work for polynomials over algebraic numbers) isolate the roots of the given squarefree polynomials to the accuracy that no interval overlaps.
+Input: a polynomial over Q(α) and an interval<br/>
+Output: number of roots of the polynomial in the given interval<br/>
 
-
-### count_roots
-
-Input: a polynomial over Q(α) and an isolating interval
-
-Output: number of roots of the polynomial in the given interval
-
-Already implemented as `count_roots` but doesn't work on polynomials over algebraic numbers
+Already implemented as `count_roots`
 
 todo: make `count_roots` work for polynomials over algebraic numbers.
 
+Current status:
+```
+>>> a = Poly(x**2-sqrt(2), extension=sqrt(2))
+>>> a.count_roots(0, 10)
+0
+```
 
-### define_base
-**TODO**
-
-
-### define
-**TODO**
-
-
-### choose
-**TODO**
+##### 8. define_base
+TODO
 
 
-### evaluate_child or evaltv
-**TODO**
+##### 9. define
+TODO
 
 
-### evaluate_and_drop or prptv
-**TODO**
+##### 10. choose
 
+Input: D (CAD tree)<br/>
+Output: return a cell c<br/>
+
+Algorithm: TODO
+
+
+##### 11. signg
+Input: square free polynomials and cells with isolating intervals in increasing order.<br/>
+Output: a 2-d array of of size <b>no of cells</b> by <b>input polynomials</b> in which index <b>i</b> by <b>j</b> gives the sign of jth polynomial over ith cell <br/>
+
+Algorithm: TODO
+
+##### 12. signj
+Input: projection polynomials of kth level and cells at that level<br/>
+Output: sign of each projection polynomial over each cell represented in a form of a 2-d array<br/>
+
+Algorithm: TODO
+
+
+##### 13. evaltv
+
+Usage: After the construction of children of the cell try to determine the truth value of F\_qf on as many children as possible
+
+Input: A , F\_qf, r, k, Proj<sup>r - k</sup>(A), children of a cell at level k<br/>
+Output: This algorithm tries to computes the truth value of F\_qf over each cell (children).<br/>
+
+This algorithm uses the following result (for more details -> Theorem 2.7 in reference [2]) to determine the truth value of F\_qf:<br/>
+A<sup>(k)</sup> ⊆ Proj<sup>r - k</sup>(A) where `k` is the level of children cells, A<sup>(k)</sup> is the set of polynomials from A which are build only from variables in {r<sub>1</sub>, r<sub>2</sub>, ..., r<sub>k</sub>}<br/>
+So what it does is it computes the sign of Proj<sup>r - k</sup>(A) using `signj (10th function)` and then using the above result tries to calculate the truth value of F\_qf.<br/>
+
+**To make it more clear I will take an arbitrary example and simultaneously explain the algorithm as follows:**
+
+Let `F_qf` be `Or(And(x*y + y > 0, x**2 - 3*x + 2 > 0), x + y**3 < 0, y + y**2*z < 0) and`<br/>
+variable order as [x, y, z] then<br/>
+A = [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3, y + y\*\*2\*z]<br/>
+r = 3<br/>
+
+Now as per the definition of A<sup>(k)</sup>:<br/>
+A<sup>(1)</sup> = [x\*\*2 - 3\*x + 2]<br/>
+A<sup>(2)</sup> = [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3]<br/>
+A<sup>(3)</sup> = [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3, y + y\*\*2\*z]<br/>
+
+Let input `k = 2`<br/>
+
+From the above result we know that A<sup>(2)</sup> ⊆ Proj<sup>r - k</sup>(A).<br/>
+
+Now we determine the sign of each polynomial in Proj<sup>r - k</sup>(A) over all children using `signj`.
+Now we have sign of each polynomial in Proj<sup>r - k</sup>(A) over each cell. So by above result we have sign of each polynomial in A<sup>(2)</sup> i.e. [x\*y + y, x\*\*2 - 3\*x + 2, x + y\*\*3] over each cell<br/>
+
+for cell in children:<br/>
+    # try to determine the truth value of F\_qf by substituting the sign of known Polynomials<br/>
+    Or(And(known, known), known, Gt(x\*y + y\*\*2\*z, 0))<br/>
+
+If the truth value of F_qf on some cell can be determined then there is no need to build tree on that cell.
+
+##### 14. prptv
+
+Input: D (partial CAD tree), a cell c of level k, k, f (number of free variables), quantifier (if any) on variable x<sub>k+1</sub> <br/>
+Output: determine the truth value of cell c and as many ancestors as possible and drop the subtree of the cell whose truth value has been determined.<br/>
+
+Algorithm:
+```
+1. c' = c; k = level of c
+2. if k < 0:
+       return
+3. if k >= f:
+       if quantifier == Exists and at least a single child of c' has truth value == True:
+           c'.truthvalue = True
+       elif quantifier == ForAll and at least a single child  of c' has truth value == False:
+           c'.truthvalue = False
+       else:
+           return
+   else: # below free variable space
+       if truth value of every child of c' is True:
+           c'.truthvalue = True
+       elif truth value of every child of c' is False:
+           c'.truthvalue = False
+       else:
+           return
+   # drop the subtree of c'
+   c'.children = None
+   k -= 1
+   c' = c'.parent
+   # recursively call the same function
+   prptv(D, c', k, f, ...)
+```
 
 ## API
 
@@ -321,3 +411,12 @@ Or(And(Or(y < -sqrt(-x**2 + 1), y > sqrt(-x**2 + 1)), x <= 1, x >= -1), x < -1, 
 
 ## tentative timeline
 **TODO**
+
+
+## References
+[1]: Quantifier Elimination for Real Closed Fields by Cylindrical Algebraic Decomposition by George E. collins<br/>
+[2]: Partial Cylindrical Algebraic Decomposition by George E. Collins and Hoon Hong<br/>
+[3]: An Improvement of the Projection Operator in Cylindrical Algebraic Decomposition by Hoon Hong<br/>
+[4]: Loos, R. G. K., and Collins G. E. Resultant Algorithms for Exact Arithmetic on Algebraic Numbers<br/>
+[5]: Cylindrical Algebraic Decomposition using validated numerics by Adam W. Strzebonski<br/>
+
