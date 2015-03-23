@@ -62,6 +62,19 @@ I love recurrence relations
       >>> rsolve(y(n) - 2*y(n-1), y(n))
       >>> C0*2**n
 
+My Motivation
+-------------
+
+Maths has always fascinated me. I have taken up courses on series in
+school and college. Series greatly improve the interpretation of a
+function. How a seemingly complex function can be simplified using
+series is what fascinates me the most.
+
+.. code:: python
+
+      >>> series(cos(4*acos(x))
+      1-8x**2+8x**4 # simple polynomial
+
 My Projects
 -----------
 
@@ -103,6 +116,9 @@ Merged PR’s
 -  `9139 <https://github.com/sympy/sympy/pull/9139>`__ - \|factorial(n)
    >= 1\|, now returns \|True\| for a *nonnegative* integer \|n\|.
 
+-  `9142 <https://github.com/sympy/sympy/pull/9142>`__ - Implemented
+   stieltjes constants.
+
 -  `9156 <https://github.com/sympy/sympy/pull/9156>`__ -
    \|Fibonacci(n).limit(n, oo)\| and \|Lucas(n).limit(n, oo)\| returns
    \|oo\| rather than \|Fibonacci(oo)\| and \|Lucas(oo)\|, consistent
@@ -115,17 +131,15 @@ Unmerged PR’s
    \|LambertW\| to give series expansion at x=0
 
 -  `9038 <https://github.com/sympy/sympy/pull/9038>`__ - **[WIP]**
-   zero=True assumption was ignored in Limit, earlier.
+   zero=True assumption was ignored in Limit. First approach was not
+   good. Working on a new approach to tackle the bug.
 
 -  `9050 <https://github.com/sympy/sympy/pull/9050>`__ - **[WIP]**
    Implemented Fourier sine/cosine series expansion.
 
 -  `8729 <https://github.com/sympy/sympy/pull/8729>`__ - Earlier
    \|nan.is\ :sub:`r`\ ational()\| returned \|True\|, fixed it to return
-   \|False\|. Review is **completed**.
-
--  `9142 <https://github.com/sympy/sympy/pull/9142>`__ - Implemented
-   stieltjes constants. Review is **completed**.
+   \|False\|.
 
 -  `9075 <https://github.com/sympy/sympy/pull/9075>`__ - Earlier
    following limit returned incorrectly,
@@ -155,19 +169,6 @@ Issues/Bugs Caught
 -  `9077 <https://github.com/sympy/sympy/issue/9077>`__ - Fourier
    sine/cosine implementation. Sympy should have an implementation of
    the same. Issued a pull request to address the same.
-
-My Motivation
--------------
-
-Maths has always fascinated me. I have taken up courses on series in
-school and college. Series greatly improve the interpretation of a
-function. How a seemingly complex function can be simplified using
-series is what fascinates me the most.
-
-.. code:: python
-
-      >>> series(cos(4*acos(x))
-      1-8x**2+8x**4 # simple polynomial
 
 The Project
 ===========
@@ -438,7 +439,7 @@ routine can be used
 
     :math:` x \to y + x_0 `
 
-    :math:`{\mintinline{python}|FormalPowerSeries(f(y+x0), y, 0)|}`
+    :math:` {\mintinline{python}|FormalPowerSeries(f(y+x0), y, 0)|} `
 
     :math:` y \to x - x_0 `
 
@@ -457,7 +458,7 @@ Applicability Criteria
 This algorithm can be applied if the following conditions are fulfilled
 
 -  Applies on expressions of the form :math:`p_{n}/q_{n}` where
-   :math:`p_{n}, q_{n} \to oo` when :math:`n \to oo`
+   :math:`p_{n}, q_{n} \to \infty` when :math:`n \to \infty`
 
 -  :math:`q_{n}` should be asymptotically *strictly* monotonous
 
@@ -491,7 +492,31 @@ Also, if
 Implementation
 ~~~~~~~~~~~~~~
 
-TODO
+-  **Difference Operator** For this a new function can be implemented
+   for finding the delta of an expression
+
+   .. code:: python
+
+             >>> difference(n*2**n)
+             (n+2)*2**n
+             >>> difference(Sum(n*2**n, (n, 0, m)))
+             (m+1)*2**(m+1)
+           
+
+-  **Dominant Term** A simple function that computes the limit at
+   infinity will do the trick
+
+   .. code:: python
+
+             >>> dominant(n, n**2)
+             n**2 # dominant term
+           
+
+   This process is similar to finding the maximum number from a list of
+   numbers, and can be done in a similar fashion.
+
+-  **Integrating into Limit** This algorithm can then be used inside
+   \|Limit\| for finding the applicable limits.
 
 Road-map
 ========
@@ -520,13 +545,11 @@ Coding Period
 
 -  SeriesData and SeriesX classes (Third week of June)
 
--  Operations on SeriesX (Last week of June)
+-  Operations on SeriesX (First week of July)
 
--  Implement Formal Power Series (Mid July)
+-  Implement Formal Power Series (Third week of July)
 
--  TODO
-
--  TODO
+-  Limits of Sequences (Second week of August)
 
 -  One buffer week for any unexpected delays (or more enhancements)
 
