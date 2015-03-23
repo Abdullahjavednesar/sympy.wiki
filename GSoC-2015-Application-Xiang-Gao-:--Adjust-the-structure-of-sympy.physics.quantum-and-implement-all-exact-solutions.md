@@ -98,6 +98,15 @@ Should output the trace
 Should output the result of the partial trace
 ```
 
+### 4. Implement time evolution of both time-independent and time-dependent Hamiltonian
+1. Implement time evolution for time-independent Hamiltonian
+2. Implement time evolution for time-dependent Hamiltonian
+
+### 5. Implement perturbation theory
+1. Implement time-independent perturbation theory
+2. Implement time-dependent perturbation theory
+
+
 # Timeline
 TODO
 
