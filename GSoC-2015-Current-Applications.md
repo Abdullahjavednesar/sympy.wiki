@@ -13,3 +13,4 @@
 - [[GSoC 2015 Application: Representing Groups in Terms of Finite Applications]]
 - [[GSoC 2015 Application Wanlin Xie: Multiple Types of Coordinate Systems]]
 - [[GSoC 2015 Application Xiang Gao :  Adjust the structure of sympy.physics.quantum and implement all exact solutions]]
+- [[GSOC 2015 Application: Param Singh Improving Sympy's plotting module by adding Mayavi and d3.js backends]]
