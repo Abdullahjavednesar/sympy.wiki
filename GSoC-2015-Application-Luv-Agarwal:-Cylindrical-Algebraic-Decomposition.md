@@ -411,18 +411,18 @@ TODO
 * design and implement `choose` with an efficient structure for arrangement of the cells so that it will be able to return the best possible cell without comparing all cells everytime it is called.
 
 **week 4 - week 5**
-* define_base, define
+* implement `define_base`, `define`
 
 **week 6 - week 7**
 * use above implementations in function: `cylindrically_decompose`, add test cases, bug fixes. Submit a PR with working `cylindrically_decompose`.
 
 **week 8 - week 9**
-* signg, signj, evaltv, prptv and few other small functions
+* implement `signg`, `signj`, `evaltv`, `prptv` and few other small functions
 
 **week 10 - week 11**
 * use these above implemeted functions to implement
    - `resolve`
-   - `solve`.
+   - `solve`
 Submit a PR.
    
 **week 12 - week 13**
