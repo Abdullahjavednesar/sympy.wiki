@@ -39,7 +39,7 @@ Some terms and variables used later:
 - A - list of polynomials occuring in F. For above example its value is `[x**2 - y, x*y - 1]`
 - B - coarsest square free basis of A
 - k - level
-- truth value of a cell - it means the truth value of F\_qf on this cell
+- truth value of a cell - truth value of F\_qf on this cell
 - candidate cell - cell whose truth value is not determined
 
 Solving real multivariable polynomial systems is a crucial feature for a Computer Algebra System in a long term. Currently, we don't have support for handling such systems.
@@ -382,6 +382,7 @@ Algorithm:
 
 ## API
 
+Cylindrical Algebraic Decomposition: cylindrically_decompose
 ```
 >>> cylindrically_decompose(x**2 + y**2 < 1, [x, y])
 And(-1 < x, x < 1, -sqrt(-x**2 + 1) < y, y < sqrt(x**2 - 1))
@@ -390,9 +391,44 @@ And(-1 < x, x < 1, -sqrt(-x**2 + 1) < y, y < sqrt(x**2 - 1))
 Or(And(Or(y < -sqrt(-x**2 + 1), y > sqrt(-x**2 + 1)), x <= 1, x >= -1), x < -1, x > 1)
 ```
 
-## tentative timeline
-**TODO**
+Quantifier Elimination: `resolve`
+TODO
 
+Inequalies solving: `solve`
+TODO
+
+
+## Timeline
+
+**community bonding period and week 1**
+* implement `proj`, `isolate_roots`, `basis`, `count_roots`. Submit a PR.
+
+**week 2**
+* implement `simple`, `normal`
+
+**week 3**
+* implement a `cell` class, add test cases for above functions
+* design and implement `choose` with an efficient structure for arrangement of the cells so that it will be able to return the best possible cell without comparing all cells everytime it is called.
+
+**week 4 - week 5**
+* define_base, define
+
+**week 6 - week 7**
+* use above implementations in function: `cylindrically_decompose`, add test cases, bug fixes. Submit a PR with working `cylindrically_decompose`.
+
+**week 8 - week 9**
+* signg, signj, evaltv, prptv and few other small functions
+
+**week 10 - week 11**
+* use these above implemeted functions to implement
+   - `resolve`
+   - `solve`.
+Submit a PR.
+   
+**week 12 - week 13**
+* add complete tests, bug fixes, complete documentation with working of the algorithm
+
+If I am able to complete the work before time (which I guess) then I will start work on using validated numerics to avoid some algebraic number computations (reference [5]).
 
 ## References
 [1]: Quantifier Elimination for Real Closed Fields by Cylindrical Algebraic Decomposition by George E. collins<br/>
