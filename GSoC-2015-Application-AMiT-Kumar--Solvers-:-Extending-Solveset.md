@@ -94,7 +94,7 @@ The Current solve needs to be broken into various sub-modules (sub-hints, descri
 
 ### Basic Idea 
 
-Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** [[13]](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J) , accompanied with the **Hint System**. The Framework of Rewriting and Decomposition will help to make an equation solvable by performing some transformation on the Equation(s), for example:
+Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** [ [13] ](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J) , accompanied with the **Hint System**. The Framework of Rewriting and Decomposition will help to make an equation solvable by performing some transformation on the Equation(s), for example:
 
 * If we have an Equation given as:
 
