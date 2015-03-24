@@ -94,7 +94,7 @@ The Current solve needs to be broken into various sub-modules (sub-hints, descri
 
 ### Basic Idea 
 
-Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** , this was pointed by Aaron in this [thread](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J). This is basically a system which will help to make an equation solvable by performing some transformation on the Equation(s), for example:
+Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** [[13]](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J) , accompanied with the **Hint System**. The Framework of Rewriting and Decomposition will help to make an equation solvable by performing some transformation on the Equation(s), for example:
 
 * If we have an Equation given as:
 
@@ -200,7 +200,7 @@ The Problem Sets that can be incorporated at once:
 
   - In `solveset` we have two functions `solveset_real` and `solveset_complex` for finding the solution in Real and Complex domains respectively, but we don't have Complex Sets to represent regions in Complex domain.
 
-Currently, it returns real solution only, for equations like these.
+Currently, it returns only real solution, for equations like these.
 ```
 In []: z = symbols('z', real=False)
 
@@ -287,15 +287,19 @@ Out[18]:
       
 
 #### 4. Multivariate Equation solving:
+
+* As of now solveset doesn't support solving equations for more than one variable, the support for Multivariate Equations and Multivariate System of Equations needs to be added
+
 * We need to be very specific about the problem set we are 
 going to tackle for 'Multivariate Functions' in the solveset.
 Here are the cases where we encounter Multivariate Functions:
+
  - System of Multivariate Equations
  - Multivariate Single Equation with Point solution.
  - Multivariate Single Equation with non-point solution.
  - Multivariate inequalities (requires CAD), will be addressed in the API with `NotImplementedError`. 
 
-* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return        dict of (variable and value) and, we can have a consistent output by using Product Set.
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of (variable and value) and, we can have a consistent output by using Product Set.
 
 
 #### 5. Implementing new Algorithms
@@ -323,8 +327,13 @@ Here are the cases where we encounter Multivariate Functions:
 
 #### I. Build Required Set Infrastructure
 
-* Complex set Infrastructure to represent solution in Complex Plane:
+Complex set Infrastructure to represent solution in Complex Plane:
  
+* There are two ways to represent Complex Interval, namely **Rectangular Form** & **Polar Form**:
+   - `Z = {z ∈ ℂ | z = r*exp(iθ), r ∈ [r], θ ∈ [θ]}` 
+   - `Z = {z ∈ ℂ | z = x + I*y, x ∈ [Re(z)], y ∈ [Im(z)]}`
+
+
 This is how Complex Interval/Complex Sets/Complex Plane would look like.
 
 * In Rectangular Form (Cartesian Form)
@@ -336,6 +345,11 @@ In []: unit_square = ComplexInterval(Interval(-0.5, 0.5), I*Interval(-0.5, 0.5))
 
 In []: 0.25*I in unit_square
 Out[]: True 
+
+In []: a = 2 + 3*I
+
+In []: a in unit_square
+Out[]: False
 ```
 
 * In Polar Form (Args are Range of r and theta respectively)
@@ -345,6 +359,11 @@ In[]: unit_disk = ComplexInterval(Interval(0,1), Interval(0, 2*S.pi))
 
 In []: 0.5*I in unit_disk
 Out[]: True
+
+In []: a = 1 + 2*I
+
+In []: a in unit_circle
+Out[]: False
 ```
 
 * Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
@@ -359,7 +378,7 @@ Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 #### II. Multivariate Equation solving:
 
 * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value
-* We can return consistent Set output using Product Set.
+* We can return consistent Set output using `ProductSet`.
 
 1). Multivariate functions with non point solution:
 ```python
@@ -423,7 +442,7 @@ Matrix([
 
 ```
 
-#### IV. 'Solving Transcedental Equations'
+#### IV. 'Solving Transcendental Equations'
 (Equations solvable by LambertW function)
 
 
@@ -434,13 +453,36 @@ Out[]: {LambertW(1)}
 In []: solveset(x + exp(x**2), x)
 Out[]: {I*sqrt(LambertW(-2)/2)}
 
+In []: solveset(2**x - 5*x, x)
+Out[]:-LambertW(-ln(2)/5)/ln(2))
+```
+
+To solve equations involving exponents, the trick is to get the variables all on the right side, and then manipulate the right side until the equation pattern matches to `a = b*exp(b)`, & then apply LambertW on both sides.
+
+* An Illustration of solving the Equation `x + exp(x**2) = 0` by hand so that it can be used in Heuristics:
+
+```python
+x + exp(x**2) = 0
+1 = -x*exp(-x**2)
+
+Squaring both sides
+1 = (x**2)*(exp(-2*x**2))
+
+Multiply by -2 on both sides
+-2 = (-2*x**2)*(exp(-2*x**2))
+
+Taking LambertW on both sides:
+LambertW(-2) = LambertW((-2*x**2)*(exp(-2*x**2)))
+LambertW(-2) = -2*x**2
+
+x = I*sqrt(LambertW(-2)/2)  # Answer!
 ```
 
 #### V. Implementing new Algorithms
 
 In `sympy.calculus`
 
-#### 1. Singularities
+##### 1. Singularities
 
 > In general, a singularity is a point at which an equation, surface, etc., blows up or becomes degenerate. Singularities are often also called singular points.
 
@@ -452,82 +494,83 @@ Arguments:
 * Range (optional)
 
 ```
-In[]: singularities(1/(x - 1), x)
+In []: singularities(1/(x - 1), x)
 Out[]: {1}
 
-In[]: singularities(ln(x)/(x**2 - 1), x)
+In []: singularities(ln(x)/(x**2 - 1), x)
 Out[]: {-1, 0, 1}
 
-In[]: singularities(tan(x), x, Interval(0, 2*S.pi))
+In []: singularities(tan(x), x, Interval(0, 2*S.pi))
 Out[]: {π/2, 3π/2}
 
 In []: singularities((x - 1)/sin(x - 2))
 Out[]: {2}
 ```
 
-#### 2. General Methods in Differential Calculus
+##### 2. General Methods in Differential Calculus
 
 
 * `is_monotonic()`
 
-**A monotonic function is a function which is either entirely nonincreasing or nondecreasing.**
+**A monotonic function is a function which is either entirely nonincreasing or nondecreasing.** <br />
 Note: Domain should be specified in all these methods in the API.
 
 ```python
-In [1]: (log(x)).is_monotonic(domain)
+In [1]: (log(x)).is_monotonic(Interval(0, oo))
 Out[1]: True
 
-In [1]: ((x - 1)**2).is_monotonic(domain)
+In []: fn = ((x - 1)**2)
+
+In []: fn.is_monotonic(Interval(-oo, oo))
+Out[]: False
+```
+
+* `is_increasing() `
+
+
+**A function `f(x)` increases on an interval I if `f(b) >= f(a)` for all `b > a`, where `a, b` in I.**
+```python
+In [1]: (sin(x)).is_increasing(Interval(0, S.pi/2))
+Out[1]: True
+
+In [1]: (sin(x)).is_increasing(Interval(S.pi/2, S.pi))
 Out[1]: False
 ```
 
-* `is_increasing() ` TODO
 
-`fn` : some function
+* `is_strictly_increasing()`
 
-**A function f(x) increases on an interval I if f(b)>=f(a) for all b>a, where a,b in I.**
+**If `f(b) > f(a)` for all `b > a`, the function is said to be strictly increasing.**
+
 ```python
-In [1]: fn.is_increasing()
+In [1]: (x**3).is_strictly_increasing(Interval(0, oo))
 Out[1]: True
 
-In [1]: fn.is_increasing()
+In [1]: (S(2))is_strictly_increasing(Interval(0, oo))
 Out[1]: False
 ```
 
+* `is_decreasing()`
 
-* `is_strictly_increasing()` TODO
-
-**If f(b)>f(a) for all b>a, the function is said to be strictly increasing.**
-
-```python
-In [1]: Eq.fn_strictly_increasing()
-Out[1]: True
-
-In [1]: Eq.fn_strictly_increasing()
-Out[1]: False
-```
-
-* `is_decreasing()` TODO
-
-**A function f(x) decreases on an interval I if f(b)<=f(a) for all b>a, where a,b in I.**
+**A function `f(x)` decreases on an interval I if `f(b) <= f(a)` for all `b > a`, where `a, b` in I.**
 
 ```python
-In [1]: fn.is_decreasing()
+In [1]: (cos(x)).is_decreasing(Interval(0, S.pi))
 Out[1]: True
 
-In [1]: fn.is_decreasing()
+In [1]: cos(x).is_decreasing(Interval(S.pi, 2*S.pi))
 Out[1]: False
 ```
 
 * `is_strictly_decreasing()` TODO
 
-**If f(b)<f(a) for all b>a, the function is said to be strictly decreasing.**
+**If `f(b) < f(a)` for all `b > a`, the function is said to be strictly decreasing.**
 
 ```python
-In [1]: fn.is_strictly_decreasing()
+In [1]: (Abs(x)).is_strictly_decreasing(Interval(-10, 0))
 Out[1]: True
 
-In [1]: fn.is_strictly_decreasing()
+In [1]: (Abs(x)).is_strictly_decreasing(Interval(0, 5)
 Out[1]: False
 ```
 
@@ -607,3 +650,4 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [10] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
 * [11] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
 * [12] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
+* [13] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
