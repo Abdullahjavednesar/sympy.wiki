@@ -428,7 +428,7 @@ Submit a PR.
 **week 12 - week 13**
 * add complete tests, bug fixes, complete documentation with working of the algorithm
 
-If I am able to complete the work before time (which I guess) then I will start work on using validated numerics to avoid some algebraic number computations (reference [5]).
+If I am able to complete the work before time then I will start work on using validated numerics to avoid some algebraic number computations (reference [5]).
 
 ## References
 [1]: Quantifier Elimination for Real Closed Fields by Cylindrical Algebraic Decomposition by George E. collins<br/>
