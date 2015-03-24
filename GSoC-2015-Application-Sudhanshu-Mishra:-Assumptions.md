@@ -19,6 +19,8 @@
 **Gitter/IRC**: debugger22<br/>
 **GitHub**: [debugger22](http://github.com/debugger22)<br/>
 **Blog**: http://blog.sudhanshumishra.in<br/>
+**Timezone**: IST (UTC +5:30)<br/>
+**RSS Feed**: http://blog.sudhanshumishra.in/feeds/posts/default/-/sympy<br/>
 
 ---
 
@@ -32,9 +34,14 @@ I've created 53 pull requests out of which 41 have been merged. You can see all 
 
 This project aims to pick up the work started by [Aaron](https://github.com/asmeurer) of replacing old assumption system with the new one. Although this is a lot of work and might not complete in the summer, I'll be working on it as long as it takes to complete. Since it will change the API, I think it's good to ship it before 1.0.
 
-I saw this project on ideas page and I find it necessary and challenging. I also have a lot of things for the headstart which have already been done by Aaron. For e.g. [#2508](https://github.com/sympy/sympy/pull/2508) and [#7925](https://github.com/sympy/sympy/pull/7925)
+I saw this project on ideas page and I find it necessary and challenging. I also have a lot of things for the headstart which have already been done by Aaron. For e.g. ref. [8] and ref. [9].
 
 [Here's](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4) the link to the topic on mailing list.
+
+After reading a bit about various implementations of new assumptions, it's evident that the handler system won't scale. ATM, it's best to go with `sathandlers`(#2508). One major drawback with `satask` is that this implementation is slow and it has to be modified.
+
+To overcome this, Aaron suggested a tiered handler system. Handlers are fast but on the other hand SAT solvers are powerful but unfortunately slow. We should have a system which should start from handlers and eventually go to SAT solver till it finds the answer. You can read ref. [1] to know more about why handlers are not sufficient.
+
 
 **TODO**
 
@@ -42,14 +49,30 @@ I saw this project on ideas page and I find it necessary and challenging. I also
 
 ### Execution
 
-I'll start with making new assumptions read old assumptions.
+* Identify inconsistencies between old and new assumptions and eliminate them by having a consensus over them mainly by discussing on the mailing list. See ref. [6] and [7] for instance.
 
-For example:
-```
->>> n = Symbol('n', integer=True)
->>> ask(Q.integer(n))
-True
-```
+  This won't be as easy as it sounds. The effect of these changes will break the code wherever they have been used. We'll have to make changes at all those places including the test suite.
+
+  Considering the pace at which decisions are taken in open source communities, I'll also be working on other aspects of my project along with this.
+
+
+* Making new assumptions read old assumptions.
+
+    For example:
+    ```
+    >>> n = Symbol('n', integer=True)
+    >>> ask(Q.integer(n))
+    True
+    ```
+  This can be done by storing the assumptions in `global_assumptions` so that it becomes available to the new assumptions.
+
+* Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made. 
+
+* Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
+
+* Once the new assumption is ready to handle things, start modifying the codebase so that `expr.is_*` syntax calls the new assumptions.
+
+* Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
 
 **TODO**
 
@@ -81,7 +104,7 @@ I've done basic engineering courses on Mathematics. Few more courses that are be
     * Principles of Programming Language
     * Discrete Mathematics in Computer Science
     * Software Engineering
-    * Software Testing.
+    * Software Testing
 
 Other than these I've also done courses like Operating systems, compilers, etc.
 
@@ -115,6 +138,8 @@ I've been using git and GitHub for more than two years and I think that I've mas
 
 ### Notes
 
+* Some part of this proposal has been taken directly from [Aaron's post](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4) on the mailing list as I agree with them.
+
 * I have no commitment during summer which means I'm free to work completely on my project.
 
 * I am enthusiastic about seeing my work getting used by people. If by any chance my work doesn't get merged in the master by the end of the summer, I would work towards merging it beyond the summer.
@@ -123,9 +148,20 @@ I've been using git and GitHub for more than two years and I think that I've mas
 
 ### References
 
-* A plan for the assumptions https://groups.google.com/forum/#!searchin/sympy/assumptions/sympy/wlXB4jngnW0/8G5QNz3Kf0EJ
-* Migrate from old assumptions to new assumptions https://github.com/sympy/sympy/issues/6730
-* Assumptions handlers https://github.com/sympy/sympy/wiki/assumptions_handlers
-* Documenting new assumptions https://github.com/sympy/sympy/pull/2538
-* FOL https://github.com/sympy/sympy/pull/7608
-* Contradictory facts about infinities in the new assumptions https://github.com/sympy/sympy/issues/5976
+[1]. [GSoC 15: Improving Assumptions](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4)
+
+[2]. [A plan for the assumptions](https://groups.google.com/forum/#!msg/sympy/wlXB4jngnW0/8G5QNz3Kf0EJ)
+
+[3]. [Migrate from old assumptions to new assumptions](https://github.com/sympy/sympy/issues/6730)
+
+[4]. [Assumptions handlers](https://github.com/sympy/sympy/wiki/assumptions_handlers)
+
+[5]. [Documenting new assumptions](https://github.com/sympy/sympy/pull/2538)
+
+[6]. [Contradictory facts about infinities in the new assumptions](https://github.com/sympy/sympy/issues/5976)
+
+[7]. [S.Zero.is_imaginary should be True](https://github.com/sympy/sympy/issues/7649)
+
+[8]. [Proof of concept for the new assumptions](https://github.com/sympy/sympy/pull/2508)
+
+[9]. [Proof of concept: new assumptions check old assumptions for Symbol](https://github.com/sympy/sympy/pull/7925)
