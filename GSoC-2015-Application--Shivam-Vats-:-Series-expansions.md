@@ -212,9 +212,10 @@ The best way to represent a series class is debatable and not so straightforward
  
 The `FormalSeries` is an abstract type and different types of series are subclassed to it. To me, it seems to be the most intuitive structure as addition of other series like, `FourierSineSeries` etc, is seamless. I have added a basic Python implementation based on this structure a little later in my proposal.
 
-The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issue. Following are some of the important ones and my comments on them:
+The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issues. Following are some of the important ones and my comments on them:
 
-* All types of series are grouped under the same name: The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
+######1. All types of series are grouped under the same name
+The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
 
 To solve this I propose to implement a class based representation as described earlier.
     
@@ -279,7 +280,7 @@ or
 R, x = Ring("x", QQ)
 f = FormalPowerSeries(x**2 + 2*x + 1, prec=3)
 ```
-* Series expansion is slow and stupid.  
+######2. Series expansion is slow and stupid.  
 
 ```
 In [51]: %timeit s = (1/cos(y/log(y))).series(y,0, 10)
@@ -292,7 +293,7 @@ It takes 2.5 seconds for just 10 terms!
 ```
 Now, 0.58 s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
 
-####Why series is stupid and slow
+######Why series is stupid and slow
 All elementary functions like, `log`, `exp`, `sin`, etc have their series expansion calculated by naively using their Taylor expansion formula. However, much more efficient algorithms do exist. In fact, `rs_log` and `rs_exp` are already implemented in `ring_series` and are much faster than the naive methods that are currently used. A comparison:
 ```
 In [53]: %timeit t = log(1+y).series(y, 0, 100)
@@ -303,7 +304,7 @@ In [54]: %timeit s = rs_log(1+x, x, 100)
 ```
 A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist. I intend to use argument reduction and series splitting for the same. I currently plan to use Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. The resulting algorithms should result in huge speed gains.
 
-* Series expansions are stored as sum of core objects        
+######3. Series expansions are stored as sum of core objects        
 
 I will implement sparse representation for series, on top of polynomial rings in `ring_series` using a dictionary. For univariate monomials the key is just the exponent of the monomial.(**Do we need Kronecker's trick for use as dict key in Sympy?**) Kronecker's substitution trick will further speed it up.
 
@@ -330,7 +331,7 @@ Manipulation over core objects is slow by a factor of 50. This, of course is a s
 
 Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
 
-* Core has to deal with order.   
+######4. Core has to deal with order.   
 Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
 
 Hence, in this phase I will:
@@ -338,7 +339,8 @@ Hence, in this phase I will:
 1. Add efficient algorithms for series of the following functions: `sin, cos, tan`  
                                               `sinh, cosh, tanh`
                                               `lambert`  
-2. Add more user functions.
+2. Add more user functions to finish `ring_series`.
+3. Add methods to the series class so that it can use the functions of `ring_series`
 
 ###Phase III
 
@@ -353,7 +355,7 @@ The series class written in Phase II will serve as a model for CSymPy. It is muc
 
 ####Write Python wrappers
 
-We want CSymPy to be used in as many languages as possible. Further, we also want it to work seamlessly with Sympy. Hence, I will write Python wrappers that will make it work with Sympy.
+We want CSymPy to be used in as many languages as possible. Further, we also want it to work seamlessly with Sympy. Hence, I will write Python wrappers that will make it work with Sympy. This will not take much time, as Python wrappers have already been written for most of functions. I will add the required classes and methods for series expansion and polynomials.
 
 ##Timeline
 
