@@ -14,7 +14,7 @@ I have a Master's degree in Math. (Will post personal info to Melange)
 
 I learned SymPy in an academic course on symbolic computation. I am new to git, but I have used SVN at work. I use vim and Linux Mint. My preferred scripting language is Python. My preferred language for optimized code is C.
 
-I have programmed in academia and professionally. In academia, I had projects in C, C++, Python, and Matlab. Professionally I programmed in C++ and Python, and my projects included nuclear reactor simulators, computer vision for robotic surgery, and apps for Robotics Operating System.
+I have programmed in academia and professionally. In academia, I had assignments in C, C++, Python, and Matlab. Professionally I programmed in C++ and Python, and my projects included nuclear reactor simulators, computer vision for robotic surgery, and apps for Robotics Operating System.
 
 Python is my preferred scripting language. I have used it professionally and in coursework. Python's best features are the open source license, clean syntax, and many libraries. Many scientific computing projects are wrapped to Python. I have done some interesting things in Python, for example, I have built many Python classes, and I have used Ctypes and Cython.
 
@@ -40,7 +40,7 @@ My favorite thing about SymPy is symbolic calculations. For example, during my M
 
 ## YOU AND YOUR PROJECT
 
-I wish to implement First-Order Logic in SymPy. This project will enable SymPy to prove theorems in first-order logic. Furthermore, this project will be generic to allow later implementation of other logics, for example, it will allow proofs in the current SymPy Logic Module's Propositional ("Sentential", "Statement") logic.
+The goal of this project is to implement First-Order Logic in SymPy. This project will enable SymPy to prove theorems in first-order logic. Furthermore, this project will be generic to allow later implementation of other logics, for example, it will allow proofs in the current SymPy Logic Module's Propositional ("Sentential", "Statement") logic.
 
 I am qualified to complete this project because of my academic and employment history. I fell in love with Mathematical Logic a year ago. But my courses have been in Pure Math, which lacks programming assignments. I look forward to finally implementing what I have been studying. I will invest my whole Summer to this project at 40+ hours per week (actually, I expect to work 80 hours per week).
 
