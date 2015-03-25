@@ -42,7 +42,7 @@ I liked the idea of having a fast C++ library and started working on CSymPy in D
 
 * (**Merged**) ` Fixed wrong printing of pow when base is Mul` [#359](https://github.com/sympy/csympy/pull/359). 
 
-* (**Merged**) ` Added the method `symbols` [#361](https://github.com/sympy/csympy/pull/361). Ported the code of `symbols` from Sympy to CSymPy's wrappers. It led to a discussion on the best way to test Python wrappers.
+* (**Merged**) ` Added the method symbols` [#361](https://github.com/sympy/csympy/pull/361). Ported the code of `symbols` from Sympy to CSymPy's wrappers. It led to a discussion on the best way to test Python wrappers.
 
 * (**Merged**)  `Allows expand to work with pow instances with negative powers` [#373](https://github.com/sympy/csympy/pull/373)
 
@@ -379,33 +379,36 @@ We want CSymPy to be used in as many languages as possible. Further, we also wan
 
 * Note : I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
 
-My summer vacation starts on 29th April and I can start coding right away.
+Moreover, my summer vacation starts on 30th April. Hence, I will start coding a month earlier, effectively giving me 4 months to complete the project.
 
-###Community Bonding and Week 1 & 2
-I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with their code base, review process and realise the importance of documentation. Hence, I won't need to spend time learning all this and will be productive from Day 1.
+###Community Bonding Period (1st May to 24th May) and Week 1 & 2
+I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base, review process and realise the importance of documentation. Hence, I won't need to spend time learning the basics and will be productive from Day 1.
+
 * Implement static vector
 * Get the interface-layer of polynomials ready for merge
 * Finish fast integer implementation 
+* Modify the polynomial class to use fast integers and add functions
 
 ### Week 3, 4 and 5 
-* Modify the polynomial class to use fast integers and add functions
 * Implement Kronecker substitution along with low-level polynomials.
 * Benchmark the fast poly and optimise it
+* Complete `ring_series`
 
 ### Week 6 and 7 
-* Send PR for series classes in Sympy
+* Finalize series class design and set up basic structure
 * Implement basic series functionality with tests in Sympy and get it merged 
-
+* 
 ### Week 8 and 9
 * Port the basic series structure to C++
 
 ### Week 10 and 11
 * Add tests
 * Implement additional functions
+* Benchmark the implementation against existing systems
 
 ### Week 12 and 13
-* Finish and pending tasks
-* Benchmark the implementation against existing systems
+* Finish pending tasks
+* Write Python wrappers
 * Buffer period
 
 ###Post GSoC
