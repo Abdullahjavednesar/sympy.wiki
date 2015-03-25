@@ -617,7 +617,7 @@ This approach is straightforward intellectually but may require the student to i
 
 ## Symbolic Classical Mechanics
 
-**Potential Mentors**:
+**Potential Mentors**: Jim Crist, Gilbert Gede, Sachin Joglekar, Jason Moore
 
 **Status**:
 
@@ -629,7 +629,7 @@ base but related.
 
 * See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
 
-**Involved Software**:
+**Involved Software**: SymPy, NumPy, SciPy, Cython
 
 **Difficulty**: 
 
@@ -637,7 +637,7 @@ base but related.
 
 ## Projects for vector package
 
-**Potential Mentors**:
+**Potential Mentors**: Sachin Joglekar
 
 **Status**:
 
