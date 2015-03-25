@@ -48,9 +48,9 @@ Theorem provers fall into two categories: automated theorem provers and proof as
 
 My summer goal is to generalize the Sympy Logic Module to support first-order logic. This entails (1) supporting the alphabet of first-order logic, (2) defining sets of rules (calculus) to recursively build first-order terms, formulas, and proofs, and (3) creating an interface to prove actual mathematical theorems, e.g. in group theory. This project focuses on first-order logic, but a framework will be generic enough to implement other logics.
 
-The Sympy Logic Module already supports an alphabet with formulas, connectives, and equality symbols. I will add the rest of the first-order symbols: quantifiers, variables, constants, functions, and relations. Although it is possible to use fewer connectives and quantifiers, I hope to retain five connectives (not, and, or, implies, and equivalent) and two quantifiers (forall and exists). This is an intuitive alphabet for formalizing mathematical statements, and later symbol eliminations can be performed as necessary.
+The Sympy Logic Module already supports an alphabet with formulas, connectives, and equality symbols. I will add the rest of the first-order symbols: quantifiers, variables, constants, functions, and relations. Although it is possible to use fewer connectives and quantifiers, I hope to retain five connectives (not, and, or, implies, and equivalent) and two quantifiers (forall and exists). This is an intuitive alphabet for formalizing mathematical statements, and symbol eliminations can be performed later if necessary.
 
-An elegant part of logic is that objects are built recursively by sets of rules (calculus). I will define a calculus class which can be subclassed by terms, formulas, and proofs. The calculus of terms has three rules, the calculus of formulas has five rules, and the calculus for proofs has eleven rules. With these rules, SymPy will be able to parse and build arbitrary terms, formulas, and proofs.
+An elegant part of logic is that objects are built recursively using sets of rules (calculus). I will define a calculus class which can be subclassed for terms, formulas, and proofs. The calculus of terms has three rules, the calculus of formulas has five rules, and the calculus for proofs has eleven rules. With these rules, SymPy will be able to parse and build arbitrary terms, formulas, and proofs.
 
 Next I will create an interface for proving a formula from a given set of formulas. For example, I hope to prove formulas about groups from the axioms of group theory, and similarly for equivalence relation theory and graph theory.
 
@@ -84,7 +84,7 @@ Aug 7: Define translations to various canonical/standard/normal forms (e.g. Skol
 
 Aug 14: Write fun tutorials with actual interesting mathematical theorems, e.g. from group theory.
 
-Aug 21: Pencils down.
+Aug 21: Clean up. Pencils down.
 
 
 
