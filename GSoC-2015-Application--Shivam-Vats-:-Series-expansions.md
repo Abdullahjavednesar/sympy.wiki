@@ -336,9 +336,13 @@ Core need not bother about the `order` of the series. The series instance stores
 
 Hence, in this phase I will:
 
-1. Add efficient algorithms for series of the following functions: `sin, cos, tan`  
-                                              `sinh, cosh, tanh`
-                                              `lambert`  
+1. Add efficient algorithms for series of the following functions: 
+
+   * `sin, cos, tan`  
+   * `sinh, cosh, tanh`
+   * `lambert`      
+I can add more functions at this stage if time permits. It can be decided by discussion with the mentor.
+ 
 2. Add more user functions to finish `ring_series`.
 3. Add methods to the series class so that it can use the functions of `ring_series`
 
