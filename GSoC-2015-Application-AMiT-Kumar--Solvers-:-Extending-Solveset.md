@@ -94,7 +94,7 @@ The Current solve needs to be broken into various sub-modules (sub-hints, descri
 
 ### Basic Idea 
 
-Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** [ [13] ](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J) , accompanied with the **Hint System**. The Framework of Rewriting and Decomposition will help to make an equation solvable by performing some transformation on the Equation(s), for example:
+Solving Equations in a Computer Algebra System is quite a General thing, there are always some problem sets which needs to be addressed, So it is very important to build a robust framework which is not effected by some changes in `foo` algorithm for solving a `bar` class of equations. An Important Idea in this regard is the Framework of **Rewriting** and **Decomposition** [[13]](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J) , accompanied with the **Hint System**. The Framework of Rewriting and Decomposition will help to make an equation solvable by performing some transformation on the Equation(s), for example:
 
 * If we have an Equation given as:
 
@@ -158,45 +158,9 @@ subhints = [
 ```
 * The Framework of Rewriting and decomposition described above would help to convert the equation into classifiable form, for example the `f(x)` described above, when converted to `h(x)*k(x)` will then be analyzed with respect to `h(x)` and `g(x)` to find out the hints used to solve the comparatively simpler equations, this process would be repeated until the given equation is trivially solved.
 
-```python
-def classify_solver(f, symbols=None):
-    """
-    Clasifies the input equation(s)/function(s) to solve for, into possible
-    hints such as linear, univariate, multivariate, etc.
-    """
-    hints = []
-   
-   # Methods to classify Equations
-```
-```python
-def solveset(f, symbol=None):
-    
-    if eq_type == 'linear':
-        solve_linear(f, symbol)
-  
-    if eq_type == 'linear_system':
-        solve_linear_system(f, symbol)
-
-    if eq_type == 'polynomial'
-        solve_as_poly(f, symbol)
-    .
-    .
-    . and so on
-
-```
 --------------------------
-The Problem Sets that can be incorporated at once: 
 
-* Linear systems
-
-* Single Multivariate Equations
-
-* Transcendental Equations
-
-* Misc Equations
-
-
-#### 1. Complex Sets:
+##### 1. Complex Sets:
 
   - In `solveset` we have two functions `solveset_real` and `solveset_complex` for finding the solution in Real and Complex domains respectively, but we don't have Complex Sets to represent regions in Complex domain.
 
@@ -223,23 +187,56 @@ Out[18]:
  n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π - ─ | n ∊ ℤ⎬ ∪ ⎨2⋅n⋅π + ─ | n ∊ ℤ⎬
       ⎭   ⎩        3        ⎭   ⎩        3        ⎭
 ```
-#### 2. Linear System of Equation:
-  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real     life", problems and can be incredibly complex sometimes. Most of the CAS have a convenient single function to solve linear     systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
+##### 2. Linear System of Equation:
+  - Solving system of linear equations is an important feature of `solvers` in a CAS, these arise quite frequently in "real life", problems and can be incredibly complex sometimes. Most of the CAS have a convenient single function to solve linear systems for example `LinearSolve` in Mathematica, `linsolve` in Matlab and Maxima.
 
-  - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system,     here is a list of functions in current `solvers` used to solve linear systems:
-    * `minsolve_linear_system`
-    * `solve_linear_system`
-    * `solve_linear_system_LU`
+  - As of now Solving Linear System is a big mess in the current solve(), we have lots of function for handling this system, here is a list of ways we can solve linear systems in SymPy:
+
+    * `solve(equations, unknowns)`
+	* `solve_linear_system(aug_matrix)`
+	* `solve_linear_system_LU(aug_matrix, unknowns)`
+	* `solve_poly_system(equations, unknowns)`
+	* `solve_linear(single_equation)`
+	* `polys.solvers.solve_lin_sys(equations, ring)`
+    * `minsolve_linear_system(system, symbols)`
+
   - and these are some helper functions (which should have been encapsulated):
     * `det_minor`
     * `det_quick`
     * `inv_quick`
     * `det_perm`
 
-  - We need to implement a General Linear System Solver in the `solveset` with the convenience of Input in the form of          either a Matrix or a List of Equations. (A convenience method to convert List of Equations into Matrix would be useful.)
+  - Secondly we have some inconsistency in the behaviour of  `solve_linear_system` and `solve_poly_system` :
+
+``` 
+    In []: M = Matrix([[1,2,0],[3,-4,1]])
+    In []: solve_linear_system(M,x,y)
+    Out[]: {x: 1/5, y: -1/10}
+
+    In []: solve_linear_system(m,[x,y])
+    Out[]: []
+
+    In [32]: e = [x+2*y,3*x-4*y-1]
+
+    In []: solve_poly_system(e,x,y)
+    Out[]: [(1/5, -1/10)]
+
+    In []: solve_poly_system(e,[x,y])
+    Out[]: [(1/5, -1/10)]
+```
+  - Currently Most of these functions are used sparsely inside SymPy's code base, given the frequency with which linear
+systems are employed in mathematics, this inconsistency is unacceptable.
+
+* **Proposed Solution:**
+  - We need to implement a General Linear System Solver in the `solveset` 
+     - Which should be able to recognize and pre-process all natural forms of linear systems.
+     - It should be in public API as well, like say `linsolve()` (not just only accessible through `solveset`), since It always a good idea to directly use that specfic function, when we are already aware that we are dealing with linear systems.
+     - There should be a convenience of Input in the form of either a Matrix or a List of Equations. (A convenience method to convert List of Equations into Matrix would be implemented.)
+     - All the inconsistency inside the code base using linear system solver should be removed in favour of General Linear Solver
+     - After all these, Most of the above functions should be deprecated in favour of the General Linear System Solver.
 
 
-#### 3. Transcendental Equations
+##### 3. Transcendental Equations
   - A Major class of Transcendental Equations can be solved by the LambertW Function, currently only the principal branch of     LambertW is implemented in old `solve`, which is one of the reasons for loss of Solutions. `solveset` doesn't support this as of yet.
 
   - This paper: [by Robert M. Corless, Gaston H. Gonnet, D. E. G. Hare, and David J. Jerey](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf) 
@@ -286,7 +283,7 @@ Out[18]:
       
       
 
-#### 4. Multivariate Equation solving:
+##### 4. Multivariate Equation solving:
 
 * As of now solveset doesn't support solving equations for more than one variable, the support for Multivariate Equations and Multivariate System of Equations needs to be added
 
@@ -299,10 +296,10 @@ Here are the cases where we encounter Multivariate Functions:
  - Multivariate Single Equation with non-point solution.
  - Multivariate inequalities (requires CAD), will be addressed in the API with `NotImplementedError`. 
 
-* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of (variable and value) and, we can have a consistent output by using Product Set.
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of (variable and value) and, we can have a consistent Set output.
 
 
-#### 5. Implementing new Algorithms
+##### 5. Implementing new Algorithms
    (In `sympy.calculus`)
 
   * Singularities
@@ -312,9 +309,9 @@ Here are the cases where we encounter Multivariate Functions:
     - Some General convenience methods will be implemented, to check if a function is monotonic, increasing or decreasing.
 
 
-#### Few other TODO:
+##### Few other TODO:
 
-* We need to have support for solving for non-Symbols entities as well like functions.
+* We should be able to have support for solving for non-Symbols entities as well, like functions.
 
 * We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
 
@@ -325,11 +322,13 @@ Here are the cases where we encounter Multivariate Functions:
 
 # Execution
 
-#### I. Build Required Set Infrastructure
+The Project has been divided on the basis of Merge-able portions as mentioned in the following sections:  
 
-Complex set Infrastructure to represent solution in Complex Plane:
+#### I. Build Complex Set Infrastructure & Basic Structure for Hint System:
+
+**Complex Set Infrastructure**
  
-* There are two ways to represent Complex Interval, namely **Rectangular Form** & **Polar Form**:
+* There are two ways to represent Complex Interval, namely Rectangular Form & Polar Form:
    - `Z = {z ∈ ℂ | z = r*exp(iθ), r ∈ [r], θ ∈ [θ]}` 
    - `Z = {z ∈ ℂ | z = x + I*y, x ∈ [Re(z)], y ∈ [Im(z)]}`
 
@@ -375,49 +374,92 @@ Out[]: {(r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ [0, 1] × [0, 2⋅π]}
 In[]: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
 Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 ```
-#### II. Multivariate Equation solving:
 
-* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value
-* We can return consistent Set output using `ProductSet`.
+##### Basic Structure for Hint System
 
-1). Multivariate functions with non point solution:
-```python
-In [0] solveset((x - 1)*(y - 2), (x, y))
-Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
-```
+The structure of the Hint System will be borrowing some ideas from SymPy’s ODE module. **`solveset`** will try to Rewrite as well as Decompose an Equation to a classifiable form so as to pattern match an equation to identify which type of Equation it belongs to and call various solver routines for solving the Equation. A variation from the `ODE` module is that it may require numerous hints to solve an Equation, following is a pseudo-code representation of the rough structure:.
 
-2). Multivariate functions with point solutions:
 
 ```python
-In []: solveset(x**2 + y**2, (x, y))
-Out[]: {(1/2, 1/2)}  # FinteSet set of ordered tuple.
-```
+def solveset(f):
 
-3) System of Multivariate Equations.
+preprocess_solve(f)  # Pre-processing of Equation takes place here.
+
+hint = classify_solver()
+# Required solver will be called based on the hints returned by classify_solve()
+# The hints can be linear, poly, linear_trig, transcendental, etc 
+
+solve_<hint>(f)
+
+# This process is repeated until the equation is trivially solved
+```
 
 ```python
-In []: solve([x**2 + 2*y - 9, 2*x - y - 1 ], (x, y))
-Out[]: {(-2 + sqrt(15), -5 + 2*sqrt(15)), (-sqrt(15) - 2, -2*sqrt(15) - 5)}   # FinteSet set of ordered tuple.
-
-In []: solveset([1/x + y - 1, 2*y + x -3], (x, y)])
-Out[]: {(-1, 2), (2, 1/2)}
+def preprocess_solve(f)
+# Pre- processing the Equation, which involves routines for 
+# Rewriting the Equation in a form which makes it easier to solve, and
+# Decomposition of function to simpler functions, as mentioned in 
+# the example above in the 'Basic Idea'
 ```
 
-* We also need to extend the set - boolean (relational) conversion methods to handle multivariate variables.
+```python
+def classify_solve(f):
 
+# Matching the given function with various solvers.
+# This will return the type of hint used to solve the equation.
+```
 
-#### III. Solving Linear Systems: 
+```
+def linsolve(f):
 
-* Here also the order of variables should be given as input.
+# Routine to solve linear system of Equations
+```
+
+```
+def solve_transc(f):
+
+# Routine to solve transcendental Equations
+```
+
+```
+def solve_poly(f):
+
+# Routine to solve polynomial Equations
+
+:
+
+:
+
+and so on..
+```
+This structure will provide a convenient and user friendly way for adding new solvers and hence making it more robust and modular.
+
+#### II. Solving Linear Systems: 
+
+* `linsolve` : General Linear system solver.
 * Return type is the FiniteSet of ordered tuple.
+* An ordered tuple of variables to be solved for would be in the input API as well.
+* Solution will be returned in the same order.
 
-(For system of Equation, we can have this): 
+(For Linear Systems, we can have a general linear solver) 
 ```python
-In [0] solveset([x + y == 1, x - y == 0], (x,y))
+In [0] linsolve([x + y == 1, x - y == 0], (x,y))
 Out[1] {(1/2, 1/2)}   # FinteSet of ordered tuple.
 
-In []: solveset([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x, y, z))
+In []: linsolve([3*x + 2*y - z - 1, 2*x - 2*y + 4*z = -2, -x + (1/2)*y - z], (x, y, z)) 
 Out[]: {(1, -2, -2)}
+
+# Input can be Matrix as well
+
+In []: M = Matrix([[1,2,0],[3,-4,1]])
+
+In []: linsolve(M, (x, y))
+Out[]: {(1/5, -1/10)}
+
+In[]: M = Matrix([[-3, 2, -6, 6], [5, 7, -5, 6], [1, 4, -2, 8]])
+
+In []: linsolve(M, (x, y))
+Out[]: {(-2, 3, 1)}
 ```
 
 * Method to convert system of Equations to Matrix Form:
@@ -442,7 +484,7 @@ Matrix([
 
 ```
 
-#### IV. 'Solving Transcendental Equations'
+#### III. 'Solving Transcendental Equations'
 (Equations solvable by LambertW function)
 
 
@@ -476,6 +518,37 @@ LambertW(-2) = LambertW((-2*x**2)*(exp(-2*x**2)))
 LambertW(-2) = -2*x**2
 
 x = I*sqrt(LambertW(-2)/2)  # Answer!
+```
+
+
+#### IV. Multivariate Equation solving:
+
+* For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value.
+* We can return consistent Set output using `ProductSet`.
+* Here also the order of variables entered in the input will will decide the order of variable set in the `ProductSet`.
+* If the Equation has more variables than equation, then the variable to be solved for will be returned in terms of other dependent symbols in the Equation.  
+
+1). Multivariate functions with non point solution:
+```python
+In [0] solveset((x - 1)*(y - 2), (x, y))
+Out[1] {{1} x (-oo, oo), (-oo, oo) x {2}}  # set of ProductSets.
+```
+
+2). Multivariate functions with point solutions:
+
+```python
+In []: solveset(x**2 + y**2, (x, y))
+Out[]: {(1/2, 1/2)}  # FinteSet set of ordered tuple.
+```
+
+3) System of Multivariate Equations.
+
+```python
+In []: solve([x**2 + 2*y - 9, 2*x - y - 1 ], (x, y))
+Out[]: {(-2 + sqrt(15), -5 + 2*sqrt(15)), (-sqrt(15) - 2, -2*sqrt(15) - 5)}   # FinteSet set of ordered tuple.
+
+In []: solveset([1/x + y - 1, 2*y + x -3], (x, y)])
+Out[]: {(-1, 2), (2, 1/2)}
 ```
 
 #### V. Implementing new Algorithms
@@ -587,7 +660,7 @@ I will have my exams till 3rd week of May, thereafter I will start right away. A
 
 #### Week 2, 3 & 4
 Work on 
-* Creating the Basic structure for Rewriting and Decomposition Framework.
+* Creating the Basic structure for Rewriting and Decomposition Framework, as mentioned above in the Basic Idea.
 * Create solver classification function and helper functions.
 
 #### Week 5
@@ -651,3 +724,4 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [11] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
 * [12] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
 * [13] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
+* [14] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
