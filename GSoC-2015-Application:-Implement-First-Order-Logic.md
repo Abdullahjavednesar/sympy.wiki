@@ -6,7 +6,7 @@ SymPy - Implement First-Order Logic
 
 ## YOU THE PERSON
 
-I have a Master's degree in Math. (See Melange for more personal info)
+I have a Master's degree in Math. (Will post personal info to Melange)
 
 
 
