@@ -63,31 +63,33 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
 ## TimeLine
 
 * Week 1
-  * Community bonding and update cmake spkg package
+  * Update cmake spkg package and implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
 
 * Week 2
-  * Implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
-
-* Week 3, 4
   * `csympy_converter` in Sage to convert from Sage/Pynac to CSymPy.
 
-* Week 5
+* Week 3
   * Make sure CSymPy builds on all fully supported operating systems.
+
+* Week 4, 5
+  * Implement `PyNumber` class to handle python objects of type `CommutativeRingElement`
 
 * Week 6
   * Mid Evaluations
+  * Use MPFR for evaluations and handle conversions
 
-* Week 6, 7
-  * Implement `PyNumber` class to handle python objects of type `CommutativeRingElement`
-
-* Week 8
+* Week 7
   * Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
 
-* Week 9, 10
+* Week 8, 9
   * Modify Function to return a CSymPy object optionally. 
 
-* Week 11
-  * Implement some missing methods in CSymPy. `as_real_imag`, `free_symbols`
-
-* Week 12
-  * Finish
+* Week 10, 11, 12
+  * Implement some missing methods in CSymPy.
+    * `as_real_imag`
+    * `free_symbols`
+    * `Infinity`
+    * `Floor`, `Ceiling`
+    * `trig_expand`
+    * Rebuild expression from args
+    * `evaluate=False` for all classes and `doit()`
