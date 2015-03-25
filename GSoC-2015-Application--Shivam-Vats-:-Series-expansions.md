@@ -48,29 +48,50 @@ I liked the idea of having a fast C++ library and started working on CSymPy in D
 
 * (**Unmerged**) ` [WIP] Implementation of the basic structure of Polynomial class` [#406](https://github.com/sympy/csympy/pull/406). It is an initial structure of the proposed Polynomial class. 
 
-#The Project  
+#Theory
 
-My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with Mathematica, Maple and Ginac. The new Series class in Sympy will improve series expansion by  factor of 10.
+A series is the sum of the terms of a sequence, usually in a variable. Every function can be represented in the form of a series in the powers of one of its variables. That is called its series expansion. An analytic function is one that is equal to its series expansion at every point in its domain. Series expansion is calculated about a specified point lying in the domain of the function. Every function has a unique series expansion at a given point and is mainly of one of three types:
+
+1. **Taylor Series :** Let us say, we want to calculate the series expansion of a function at `a` in its domain **D**. If the function is analytic in a disc centered at `a`, the function will have a Taylor series expansion. A Taylor series has only positive exponents of the variables and is calculated as follows:    
+![Taylor](http://upload.wikimedia.org/math/c/3/a/c3a379aaf2b04999084373279ed2da10.png)
+2. **Laurent Series :** If the function has singularities, then Taylor series is not always possible. If the function is analytic in an annulus between two circles C1 and C2, centered at `a` and with radii r1 and r2,  respectively, then there exists a unique series expansion for the function in terms of positive and negative powers of `(x-a)`. Thus, Laurent series is an extension of Taylor series, that allows negative powers.
+3. **Puiseux Series :** It is even more general in that it also allows fractional powers of the variable. A Puiseux series in indeterminate T can be considered to be a Laurent series in T**(1/n), where n is positive.  
+![Puiseux](http://upload.wikimedia.org/math/1/3/1/131e778c44f7110511f2d357b676286b.png) 
+
+Series expansion and series manipulation are of fundamental importance to dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
+`exp (x) = 1 + x/1! + x^2/2! + x^3/3! + x^4/4! ...`
+
+We approximate the function using its series expansion. We can get as close to the actual value as we want, by simply considering more terms of the expansion.
+
+For many common functions like `exp(x)`, `sin(x)`, `log(1+x)`, we have a formula, which gives us as many terms of the series as we want. For example, the above exponential function can be written as:
+e^x = \sum_{n = 0}^{\infty} {x^n \over n!}
+
+Even though the final series is infinite, manipulations of such series is easy as we only need to do the same operation on the formulas. However, such a closed form is not always possible. In such situations, when we have to manipulate two infinite series, we can deal with only a part of the series. So, depending on the accuracy we want, we operate on polynomials of some chosen degree `n`. For example:  
+`p(x) = a0 + a1*x + a2*x**2 + ..... + an*x**n`
+
+By doing so, we are effectively converting the problem to one of polynomial arithmetic.
+
+A polynomial is an expression consisting of variables (or indeterminates) and coefficients, where the variable can have only non-negative integer exponents. eg:  
+`p(x) = x**2 + 2*x + 1`
 
 ##Some Definitions
 
 There are two ways to store polynomials:
-* Dense representation: Storing an array of all the coefficients even if it is zero, starting from the highest degree down to the constant term.
-* Sparse representation: Storing the coefficients and powers in a dictionary or hashtable. eg. 3x^5y^2z^3+x as {(5, 2, 3): 3, (1, 0, 0):1}.
-* Kronecker's trick: Kronecker's substitution trick is way to convert polynomial multiplication into a problem of integer multiplication. It packs the coefficients of the polynomial into a large enough integer. After multiplying, the integer can be unpacked to get back the coefficients. Consider the problem of squaring `p = 34*x**3 + 56*x**2 + 78*x + 90`. The result is this polynomial: 
+* **Dense representation:** Storing an array of all the coefficients even if it is zero, starting from the highest degree down to the constant term.
+* **Sparse representation:** Storing the coefficients and powers in a dictionary or hashtable. eg. 3x^5y^2z^3+x as {(5, 2, 3): 3, (1, 0, 0):1}.
+* **Kronecker's trick:** Kronecker's substitution trick is way to convert polynomial multiplication into a problem of integer multiplication. It packs the coefficients of the polynomial into a large enough integer. After multiplying, the integer can be unpacked to get back the coefficients. Consider the problem of squaring `p = 34*x**3 + 56*x**2 + 78*x + 90`. The result is this polynomial: 
 `1156*x**6 + 3808*x**5 + 8440*x**4 + 14856*x**3 + 16164*x**2 + 14040*x + 8100` 
 Now take p evaluated at x= 10**5 and square this integer to get 1156038080844014856161641404008100. The coefficients can be easily read off from the integer (by modulo operation).
+
+#The Project  
+
+My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with Mathematica, Maple and Ginac. The new Series class in Sympy will improve series expansion by  factor of 10.
 
 ##Motivation
 
 ###Series-expansion
 
-Series expansion and series manipulation are of fundamental importance to dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
-`exp (x) = 1 + x/1! + x^2/2! + x^3/3! + x^4/4! ...`
-
-We can get as close to the actual value as we want, by simply considering more terms of the expansion. Most advanced algorithms for computation of limits, including Gruntz[4] (that Sympy uses), make heavy use of series expansion. Projects such as PyDy need very fast trigonometric calculations and series expansions. A slow series expansion, written in Python, will always be a speed bottleneck for it. A much faster solution is to implement optimal algorithms in C++ and then use Python wrappers for use with PyDy, which is what I (and CSymPy in general) am proposing.
-
-Further, applications are in solving differential equations, partial differential equations, integration, and others.
+Most advanced algorithms for computation of limits, including Gruntz[4] (that Sympy uses), make heavy use of series expansion. Further, applications are in solving differential equations, partial differential equations, integration, and others. Projects such as PyDy need very fast trigonometric calculations and series expansions. A slow series expansion, written in Python, will always be a speed bottleneck for it. A much faster solution is to implement optimal algorithms in C++ and then use Python wrappers for use with PyDy, which is what I (and CSymPy in general) am proposing.
 
 #####Why series expansion in CSymPy
 
@@ -91,32 +112,23 @@ CSymPy clearly outperforms Sympy in all the tests by large margins[10], except R
 
 The goal of CSymPy is to be have a speed comparable or better than other CAS, including Mathematica, Ginac and Maple. All of them have robust Series and Polynomial modules. For CSymPy to be able to compete with or replace them, it has to have a robust and fast series module. A big goal of CSymPy is to replace Pynac in Sage[8]. However, compared to GiNaC, CSymPy is missing specialized polynomial manipulation and series expansion and pattern matching. My proposal will greatly further CSymPy's candidature to replace Pynac. 
 
-For many common functions like `exp(x)`, `sin(x)`, `log(1+x)`, we have a formula, which gives us as many terms of the series as we want. For example, the above exponential function can be written as:
-e^x = \sum_{n = 0}^{\infty} {x^n \over n!}
-
-Even though the final series is infinite, manipulations of such series is easy as we only need to do the same operation on the formulas. However, such a closed form is not always possible. In such situations, when we have to manipulate two infinite series, we can deal with only a part of the series. So, depending on the accuracy we want, we operate on polynomials of some chosen degree `n`. For example:  
-`p(x) = a0 + a1*x + a2*x**2 + ..... + an*x**n`
-
-By doing so, we are effectively converting the problem to one of polynomial arithmetic. This brings us to a pre-requisite for series expansion- a Polynomial module.
-
 ###Polynomials
-
-A polynomial is an expression consisting of variables (or indeterminates) and coefficients, where the variable can have only non-negative integer exponents. eg:  
-`p(x) = x**2 + 2*x + 1`
 
 A polynomial module is the backbone of any CAS. It finds application in solving equations, factorization, series expansion, mechanics, Physics, and so on. Sympy's current `poly` module is quite robust and extensive and hence should serve as a model for CSymPy too. 
 
 However, Polynomial representation is predominantly dense in Sympy. Using a dense representation makes sense only for univariate polynomials. The number of terms of a dense multivariate polynomial is huge. Consider a completely dense polynomial in k variables of total degree n = n_1 + \ldots + n_k. Then the number of terms of this polynomial is as large as \frac{(n + k)!}{n! k!}. Suppose k = 5 and n = 50, assuming that coefficients are native 32–bit integers and are stored in an array, then we would need almost 80 GiB of memory to hold this kind of polynomial in a true dense representation[7]. Though such a purely dense polynomial is rarely encountered, a sparse representation will be faster and more efficient than a dense one. Even for polynomials of small degrees, sparse representation gives comparable speed[5].
+
+Moreover, multiplication algorithms in Sympy are not optimised, and in many cases are naive. Kronecker substitution can give significant speed gains.
 
 #####A speed comparison
 ```
 expr = (2*x + 1)**1000
 R.dup_mul(expr, expr)   #Sympy's univariate multiplication, using Karatsuba
 1.30838489532
-R.kronecker_mul(expr, expr)   # Kronecker substitution
+R.kronecker_mul(expr, expr)   # Univariate multiplication using Kronecker substitution
 0.579982995987
 ```
-See [Kronecker Substitution](https://github.com/shivamvats/sympy/commit/99b1fa5fecccb7a46b19d0863b4e8f3315f555da) for code.
+See [Kronecker Substitution](https://github.com/sympy/sympy/compare/master...shivamvats:new_formal_series) for code of Kro.
 The timings are with an unoptimised Kronecker substitution implementation, but does manage to show why Kronecker is better.
 
 Hence, a combination of sparse representation and Kronecker substitution should give the fastest possible result in CSymPy[6].
@@ -127,7 +139,7 @@ I plan to divide my project into three phases. At the end of each phase, we'll h
 
 ###Phase I
 
-I'll start by implementing a basic fast polynomial module in CSymPy.   
+**I'll start by implementing a basic fast polynomial module in CSymPy**.   
 
 The polynomial module will have the following features/operations:  
 1. A class based extensible structure compatible with Sympy  
@@ -136,7 +148,7 @@ The polynomial module will have the following features/operations:
 
 ####Implementation Details
 
-There are two common ways implement sparse multivariate polynomials-
+There are two common ways to implement sparse multivariate polynomials-
 * The tuple representation using `std::vector` or `std::array` where we have a map in which the `vector`/`array` stores the powers of the variables and an `int` or `rational` stores the coefficient.
 * Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable. Then, multiplying two monomials means, the final key is got by adding the keys of the operands. For example, if we have a monomial `3x^5y^2z^3`, we can use 502030 as its key in the hashtable that maps (5,2,3) with (3).
 
@@ -190,10 +202,12 @@ namespace CSymPy {
 #####The fast layer: 
 This will be implemented on rings so as to be able to use optimisations specific to particular rings.(**Elaborate. IMPORTANT**) It will basically be a wrapper around a hashtable implemented using Kronecker substitution. Consequently, it will be much faster.  
 ```
-vector<long int, fast_int> poly(map_vecint_int dict){ //vecint stores the exponents of the monomials in a 
-    vector<long int, fast_int> htable;                  vector
-    convert_to_kronecker(a, htable);  //Converts the sequence of exponents of every monomial into an integer
-    return htable                       which can be used as the key this hashtable
+vector<long int, fast_int> 
+poly(map_vecint_int dict){    //vecint stores the exponents of the monomials in a 
+    vector<long int, fast_int> htable;  //vector
+    convert_to_kronecker(a, htable);  //Converts the sequence of exponents of 
+                                      //every monomial into an integer which 
+    return htable                     // can be used as the key this hashtable
 }
 ```
 Now, all the keys are integer. Multiplication is an addition of keys and multiplication of coefficients. Addition is multiplication of coefficients. Finally, exponents can be extracted using modulo operation.    
@@ -201,7 +215,7 @@ Now, all the keys are integer. Multiplication is an addition of keys and multipl
 One possible issue with Kronecker substitution is that the exponents may be too large to be packed  in `__int64` or `__int128` or there might be an overflow due to operations. In those cases, an exception will be raised with the help of a guard bit that gets switched to 1 and the user will need to use the vector implementation.
 
 ###Phase II
-Implement Series class in Sympy.
+**Implement Series class in Sympy.**
 
 The best way to represent a series class is debatable and not so straightforward. One goal of this phase is to discuss and try different possible class structures for series. I have not yet decided which structure to use, but I do have the following as a starting point:
     
@@ -214,7 +228,7 @@ The `FormalSeries` is an abstract type and different types of series are subclas
 
 The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issues. Following are some of the important ones and my comments on them:
 
-######1. All types of series are grouped under the same name
+#####1. All types of series are grouped under the same name
 The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
 
 To solve this I propose to implement a class based representation as described earlier.
@@ -280,7 +294,7 @@ or
 R, x = Ring("x", QQ)
 f = FormalPowerSeries(x**2 + 2*x + 1, prec=3)
 ```
-######2. Series expansion is slow and stupid.  
+#####2. Series expansion is slow and stupid.  
 
 ```
 In [51]: %timeit s = (1/cos(y/log(y))).series(y,0, 10)
@@ -304,7 +318,7 @@ In [54]: %timeit s = rs_log(1+x, x, 100)
 ```
 A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist. I intend to use argument reduction and series splitting for the same. I currently plan to use Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. The resulting algorithms should result in huge speed gains.
 
-######3. Series expansions are stored as sum of core objects        
+#####3. Series expansions are stored as sum of core objects        
 
 I will implement sparse representation for series, on top of polynomial rings in `ring_series` using a dictionary. For univariate monomials the key is just the exponent of the monomial.(**Do we need Kronecker's trick for use as dict key in Sympy?**) Kronecker's substitution trick will further speed it up.
 
@@ -331,7 +345,7 @@ Manipulation over core objects is slow by a factor of 50. This, of course is a s
 
 Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
 
-######4. Core has to deal with order.   
+#####4. Core has to deal with order.   
 Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
 
 Hence, in this phase I will:
