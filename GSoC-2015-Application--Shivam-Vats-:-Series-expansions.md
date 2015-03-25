@@ -58,7 +58,7 @@ A series is the sum of the terms of a sequence, usually in a variable. Every fun
 3. **Puiseux Series :** It is even more general in that it also allows fractional powers of the variable. A Puiseux series in indeterminate T can be considered to be a Laurent series in T**(1/n), where n is positive.  
 ![Puiseux](http://upload.wikimedia.org/math/1/3/1/131e778c44f7110511f2d357b676286b.png) 
 
-Series expansion and series manipulation are of fundamental importance to dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
+Series expansion and series manipulation are of fundamental importance when dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
 `exp (x) = 1 + x/1! + x^2/2! + x^3/3! + x^4/4! ...`
 
 We approximate the function using its series expansion. We can get as close to the actual value as we want, by simply considering more terms of the expansion.
@@ -133,7 +133,7 @@ The timings are with an unoptimised Kronecker substitution implementation, but d
 
 Hence, a combination of sparse representation and Kronecker substitution should give the fastest possible result in CSymPy[6].
 
-##The Plan
+#The Plan
 
 I plan to divide my project into three phases. At the end of each phase, we'll have something that can be merged directly into the code base. 
 
