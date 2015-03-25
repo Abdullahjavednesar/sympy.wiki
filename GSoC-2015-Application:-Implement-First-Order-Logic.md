@@ -12,7 +12,7 @@ I have a Master's degree in Math. (Will post personal info to Melange)
 
 ## YOU THE PROGRAMMER
 
-I learned SymPy in an academic course on symbolic computation. I am new to git, but I have used SVN at work. I use vim on Linux Mint. My preferred scripting language is Python. My preferred language for optimized code is C.
+I learned SymPy in an academic course on symbolic computation. I am new to git, but I have used SVN at work. I use vim and Linux Mint. My preferred scripting language is Python. My preferred language for optimized code is C.
 
 I have programmed in academia and professionally. In academia, I had projects in C, C++, Python, and Matlab. Professionally I programmed in C++ and Python, and my projects included nuclear reactor simulators, computer vision for robotic surgery, and apps for Robotics Operating System.
 
