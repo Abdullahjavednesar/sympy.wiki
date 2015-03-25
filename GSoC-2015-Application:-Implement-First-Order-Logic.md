@@ -50,7 +50,7 @@ My summer goal is to generalize the Sympy Logic Module to support first-order lo
 
 The Sympy Logic Module already supports an alphabet with formulas, connectives, and equality symbols. I will add the rest of the first-order symbols: quantifiers, variables, constants, functions, and relations. Although it is possible to use fewer connectives and quantifiers, I hope to retain five connectives (not, and, or, implies, and equivalent) and two quantifiers (forall and exists). This is an intuitive alphabet for formalizing mathematical statements, and symbol eliminations can be performed later if necessary.
 
-An elegant part of logic is that objects are built recursively using sets of rules (calculus). I will define a calculus class which can be subclassed for terms, formulas, and proofs. The calculus of terms has three rules, the calculus of formulas has five rules, and the calculus for proofs has eleven rules. With these rules, SymPy will be able to parse and build arbitrary terms, formulas, and proofs.
+The beauty of logic is that objects are built recursively using sets of rules (calculus). The objects of first-order logic are terms, formulas, and proofs. I will define a calculus class which can be subclassed for terms, formulas, and proofs. The calculus of terms has three rules, the calculus of formulas has five rules, and the calculus for proofs has eleven rules. With these rules, SymPy will be able to parse and build arbitrary terms, formulas, and proofs.
 
 Next I will create an interface for proving a formula from a given set of formulas. For example, I hope to prove formulas about groups from the axioms of group theory, and similarly for equivalence relation theory and graph theory.
 
