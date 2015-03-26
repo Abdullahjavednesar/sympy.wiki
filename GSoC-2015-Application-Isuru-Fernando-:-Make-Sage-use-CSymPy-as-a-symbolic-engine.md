@@ -28,9 +28,11 @@ I have made 29 Pull Requests to CSymPy out of which 28 were merged. See [here](h
 
 Sage uses Pynac as its main symbolic engine and also uses SymPy and Maxima for symbolic manipulation. The goal of this project is to integrate CSymPy into Sage. CSymPy is a fast symbolic manipulation library written in C++. It depends only on GMP library for integer arithmetic (Optionally Arb library for arbitrary precision evaluations) and uses cmake as its build tool.
 
-The reason for including CSymPy in Sage is that it is much faster than what is already there at Sage. Several benchmarks from http://wiki.sagemath.org/symbench are run on CSymPy and compared against Sage and SymPy. See, [here](https://gist.github.com/isuruf/157103ec8ff862799a7c). TODO:Add a graph. As seen from the timings CSymPy is 6 times or more faster in all of the benchmarks tested. 
+The reason for including CSymPy in Sage is that it is much faster than what is already there at Sage. Several benchmarks from http://wiki.sagemath.org/symbench are run on CSymPy and compared against Sage and SymPy. See, [here](https://gist.github.com/isuruf/157103ec8ff862799a7c). As seen from the timings CSymPy is 6 times or more faster in all of the benchmarks tested. 
 
 A big long term goal for CSymPy is to become the default symbolic manipulation engine of Sage. Currently, CSymPy lacks some of the functionality of Pynac. With this project, when CSymPy is integrated into Sage, the functionality lacking in CSymPy can be identified and then those could be implemented in it. 
+
+An advantage of CSymPy is that it is actively developed by a number of developers and currently has wrappers for Python and C. Hopefully, by the end of the summer, Sage, Ruby and Julia. This will bring in a large number of users and developers. 
 
 **Goals.**
 
@@ -57,8 +59,6 @@ Making CSymPy interact with other packages without conversion is a big long-term
 **Implement missing methods in CSymPy**
 
 CSymPy is missing a lot of functions that needs to be included. Some functions that needs to be implemented are `as_real_imag` to get a tuple of real part and imaginary part, `free_symbols` to return the symbols that the expression depends on and Infinities classes.
-
-
 
 ## TimeLine
 
