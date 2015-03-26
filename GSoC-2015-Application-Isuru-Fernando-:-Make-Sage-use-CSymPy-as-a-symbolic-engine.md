@@ -36,11 +36,11 @@ A big long term goal for CSymPy is to become the default symbolic manipulation e
 
 **Make an optional spkg package for CSymPy**
 
-First, existing CMake experimental spkg package has to be updated. CSymPy requires CMake version >= 2.8. Current experimental package's version is 2.4 and it needs to be updated so that it works across all supported platforms. (Current version does not build on Ubuntu 14.04 and needs a patch to the source to make it work). There was [interest](https://groups.google.com/forum/#!searchin/sage-devel/cmake$20certik/sage-devel/eOdhP1HZtIo/P_wWFHx97N0J) into getting CMake into Sage and some standard packages stopped moving in to CMake as it was in experimental packages and not building in supported platforms. Getting CMake into Sage can help a number of packages including CSymPy. 
+First, existing CMake experimental spkg package has to be updated. CSymPy requires CMake version >= 2.8. Current experimental package's version is 2.4. There was [interest](https://groups.google.com/forum/#!searchin/sage-devel/cmake$20certik/sage-devel/eOdhP1HZtIo/P_wWFHx97N0J) into getting CMake into Sage and some standard packages stopped moving in to CMake as it was in experimental packages and not building in supported platforms. Getting CMake into Sage can help a number of packages including CSymPy. 
 
-Next step would be to implement `_sage_` methods in CSymPy Python wrappers. These methods would convert CSymPy objects into Sage/Pynac. Pynac uses Sage's `Integer` class, `Rational` class etc. which uses GMP under the hood. Since CSymPy also uses GMP for `CSymPy::Integer`s, `CSymPy::Rational`s, `CSymPy::Complex` etc, conversion would copy the GMP type from CSymPy's objects. 
+Next step would be to implement `_sage_` methods in CSymPy Python wrappers. These methods would convert CSymPy objects into Sage/Pynac.
 
-These steps can make CSymPy be used in Sage python shell (Sage integer wraps integer literals with Integer(), so conversion from Sage Integer to CSymPy Integer is needed) and then converted into Sage's objects for further processing. For full interoperability, a `csympy_converter` in Sage has to be implemented to convert from Sage/Pynac to CSymPy. Like in `_sage_` methods in CSymPy, these would copy the GMP type from Sage objects to CSymPy objects. Expressions will be made from scratch using basic arithmetic operators as the internal representations may differ.
+These steps can make CSymPy be used in Sage python shell (Sage integer wraps integer literals with Integer(), so conversion from Sage Integer to CSymPy Integer is needed) and then converted into Sage's objects for further processing. For full interoperability, a `csympy_converter` in Sage has to be implemented to convert from Sage/Pynac to CSymPy.
 
 **Make CSymPy accept arbitrary Python objects**
 
@@ -65,18 +65,30 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
 * Week 1
   * Update cmake spkg package and implement `_sage_` methods in CSymPy Python wrappers for conversion from CSymPy to Sage/Pynac
 
+    Current version of CMake experimental package does not build on Ubuntu 14.04 and needs a patch to the source to make it work. Since CSymPy requires 2.8+, CMake will be updated and then try to move it into the optional packages after verifying it builds on all platforms. 
+
+    Pynac uses Sage's `Integer` class, `Rational` class etc. which uses GMP under the hood. Since CSymPy also uses GMP for `CSymPy::Integer`s, `CSymPy::Rational`s, `CSymPy::Complex` etc, conversion would copy the GMP type from CSymPy's objects. 
+
 * Week 2
   * `csympy_converter` in Sage to convert from Sage/Pynac to CSymPy.
+
+    Like in `_sage_` methods in CSymPy, these would copy the GMP type from Sage objects to CSymPy objects. Expressions will be made from scratch using basic arithmetic operators as the internal representations may differ.
 
 * Week 3
   * Make sure CSymPy builds on all fully supported operating systems.
 
+    CSymPy is tested on Linux at the moment. There were printing test failures in OS X and these will be fixed. If possible, automated tests on Travis will be configured to run on OS X as well. Also any build failures for other supported operating systems will be fixed.
+
 * Week 4, 5
   * Implement `PyNumber` class to handle python objects of type `CommutativeRingElement`
+
+    This class would use the Python operators and convert CSymPy Integers, Rationals, Complex Numbers to Sage types and would result in a PyNumber class itself.
 
 * Week 6
   * Mid Evaluations
   * Use MPFR for evaluations and handle conversions
+
+    Currently CSymPy supports eval_double and eval_arb for evaluations. Since Arb is optional at the moment, eval_mpfr will be implemented for evaluations. Conversions would be added for mpfrs as well.
 
 * Week 7
   * Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
