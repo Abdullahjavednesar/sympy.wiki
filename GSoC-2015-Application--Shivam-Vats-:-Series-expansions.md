@@ -126,12 +126,12 @@ However, Polynomial representation is predominantly dense in Sympy. Using a dens
 Moreover, multiplication algorithms in Sympy are not optimised, and in many cases are naive. Kronecker substitution can give significant speed gains.
 
 #####A speed comparison
-```
+```py
 expr = (2*x + 1)**1000
 R.dup_mul(expr, expr)   #Sympy's univariate multiplication, using Karatsuba
-1.30838489532
+Time : 1.30838489532
 R.kronecker_mul(expr, expr)   # Univariate multiplication using Kronecker substitution
-0.579982995987
+Time : 0.579982995987
 ```
 See [Kronecker Substitution](https://github.com/shivamvats/sympy/commits/new_formal_series) for its Python code.
 The timings are with an unoptimised Kronecker substitution implementation, but does manage to show why Kronecker is better.
@@ -160,7 +160,7 @@ There are two common ways to implement sparse multivariate polynomials-
 Corresponding to these two methods, there will be two layers of implementation:
 #####The interface layer
  CSymPy uses [`Teuchos::RCP`](http://trilinos.org/docs/dev/packages/teuchos/doc/html/RefCountPtrBeginnersGuideSAND.pdf) smart pointer for reference counting. To make `Polynomials` work with Sympy, it needs to use `RCP` and hence will  be subclassed from `Basic`. Further, this will use `std::vector` to store the exponents. [Here is a working implementation of a univariate Polynomial class](https://github.com/sympy/csympy/pull/406). It broadly follows the proposed structure, except that we don't need a `vector` for univariate polynomials
-```
+```cpp
 namespace CSymPy {
 
     class Polynomial : public Basic{
@@ -206,7 +206,7 @@ namespace CSymPy {
 
 #####The fast layer: 
 This will be implemented on rings so as to be able to use optimisations specific to particular rings.(**Elaborate. IMPORTANT**) It will basically be a wrapper around a hashtable implemented using Kronecker substitution. Consequently, it will be much faster.  
-```
+```cpp
 vector<long int, fast_int> 
 poly(map_vecint_int dict){    //vecint stores the exponents of the monomials in a 
     vector<long int, fast_int> htable;  //vector
@@ -239,7 +239,7 @@ The user never knows what series to expect when, he calls the `series` function 
 To solve this I propose to implement a class based representation as described earlier.
     
 A semi-working example involving univariate series on `QQ`:  
-```
+```py
 class FormalSeries(object):
     def __init__(cls, data):
         pass
@@ -289,32 +289,32 @@ class FormalLaurentSeries(FormalSeries):
         else FormalPowerSeries.__init__(data)
 ```
 Ultimately we should be able to initialise the series as 
-```
+```py
 x = Symbol('x')
 expr = x**2 + 2*x + 1
 f = FormalPowerSeries(expr, gens=x, prec=3, domain=QQ) 
 ```
 or
-```
+```py
 R, x = Ring("x", QQ)
 f = FormalPowerSeries(x**2 + 2*x + 1, prec=3)
 ```
-#####2. Series expansion is slow and stupid.  
+#####2. Series expansion is slow and naive.  
 
-```
+```py
 In [51]: %timeit s = (1/cos(y/log(y))).series(y,0, 10)
 1 loops, best of 3: 2.6 s per loop
 ```
 It takes 2.5 seconds for just 10 terms!  
-```
+```py
 %timeit t = exp(y).series(y, 0, 10)
 1 loops, best of 3: 580 ms per loop
 ```
 Now, 0.58 s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
 
-######Why series is stupid and slow
+######Why series is and slow 
 All elementary functions like, `log`, `exp`, `sin`, etc have their series expansion calculated by naively using their Taylor expansion formula. However, much more efficient algorithms do exist. In fact, `rs_log` and `rs_exp` are already implemented in `ring_series` and are much faster than the naive methods that are currently used. A comparison:
-```
+```py
 In [53]: %timeit t = log(1+y).series(y, 0, 100)
 1 loops, best of 3: 3.71 s per loop
 
@@ -327,7 +327,7 @@ A factor of 2300 is simply too much to ignore. Similar efficient methods to calc
 
 I will implement sparse representation for series, on top of polynomial rings in `ring_series` using a dictionary. For univariate monomials the key is just the exponent of the monomial.(**Do we need Kronecker's trick for use as dict key in Sympy?**) Kronecker's substitution trick will further speed it up.
 
-```
+```py
 In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
 In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
 In [50]: t1 = clock()
@@ -337,7 +337,7 @@ In [50]: t1 = clock()
     ...: 
 Out[50]: 0.0010459423065185547
 ```
-```
+```py
 In [56]: p = exp(y**2).series(y, 0, 100)  #Series of exp(y**2) stored as a core object
 In [57]: t1 = clock()
     ...: a = expand(p*p) 
@@ -373,7 +373,7 @@ By the time I reach this phase of my project, I'll already have implemented a fa
 
 The series class written in Phase II will serve as a model for CSymPy. It is much easier to experiment with code structure in Python. However, I will also make use of the speed benefit of working in  C++
 
-* In Python, we are forced to use Python dictionary and list to store sparse series. In C++, there is  no such restriction. Series will be stored in a fast hashtable that uses Kronecker's trick with multivariate series.
+* In Python, we can not customise Python dictionary and list to become faster. In C++, there is  no such restriction. Series will be stored in a fast hashtable that uses Kronecker's trick with multivariate series.
 * Series will use the fast `vector` of polynomial module and the fast `integer` class.
 
 ####Write Python wrappers
@@ -382,12 +382,13 @@ We want CSymPy to be used in as many languages as possible. Further, we also wan
 
 ##Timeline
 
-* Note : I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
-
+* **Note 1:** I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
 Moreover, my summer vacation starts on 30th April. Hence, I will start coding a month earlier, effectively giving me 4 months to complete the project.
 
+* **Note 2:** I will be writing the tests and documentation for every class and function as I implement it.  
+
 ###Community Bonding Period (1st May to 24th May) and Week 1 & 2
-I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base, review process and realise the importance of documentation. Hence, I won't need to spend time learning the basics and will be productive from Day 1.
+I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base, review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1.  
 
 * Implement static vector
 * Get the interface-layer of polynomials ready for merge
@@ -401,13 +402,12 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 
 ### Week 6 and 7 
 * Finalize series class design and set up basic structure
-* Implement basic series functionality with tests in Sympy and get it merged 
+* Implement basic series functionality in Sympy and get it merged 
 * 
 ### Week 8 and 9
 * Port the basic series structure to C++
 
 ### Week 10 and 11
-* Add tests
 * Implement additional functions
 * Benchmark the implementation against existing systems
 
