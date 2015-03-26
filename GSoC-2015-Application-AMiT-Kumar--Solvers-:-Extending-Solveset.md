@@ -324,7 +324,7 @@ Here are the cases where we encounter Multivariate Functions:
 
 The Project has been divided on the basis of Merge-able portions as mentioned in the following sections:  
 
-#### I. Build Complex Set Infrastructure & Basic Structure for Hint System:
+#### I. Build Complex Set Infrastructure:
 
 **Complex Set Infrastructure**
  
@@ -374,65 +374,6 @@ Out[]: {(r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ [0, 1] × [0, 2⋅π]}
 In[]: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
 Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 ```
-
-##### Basic Structure for Hint System
-
-The structure of the Hint System will be borrowing some ideas from SymPy’s ODE module. **`solveset`** will try to Rewrite as well as Decompose an Equation to a classifiable form so as to pattern match an equation to identify which type of Equation it belongs to and call various solver routines for solving the Equation. A variation from the `ODE` module is that it may require numerous hints to solve an Equation, following is a pseudo-code representation of the rough structure:.
-
-
-```python
-def solveset(f):
-
-preprocess_solve(f)  # Pre-processing of Equation takes place here.
-
-hint = classify_solver()
-# Required solver will be called based on the hints returned by classify_solve()
-# The hints can be linear, poly, linear_trig, transcendental, etc 
-
-solve_<hint>(f)
-
-# This process is repeated until the equation is trivially solved
-```
-
-```python
-def preprocess_solve(f)
-# Pre- processing the Equation, which involves routines for 
-# Rewriting the Equation in a form which makes it easier to solve, and
-# Decomposition of function to simpler functions, as mentioned in 
-# the example above in the 'Basic Idea'
-```
-
-```python
-def classify_solve(f):
-
-# Matching the given function with various solvers.
-# This will return the type of hint used to solve the equation.
-```
-
-```
-def linsolve(f):
-
-# Routine to solve linear system of Equations
-```
-
-```
-def solve_transc(f):
-
-# Routine to solve transcendental Equations
-```
-
-```
-def solve_poly(f):
-
-# Routine to solve polynomial Equations
-
-:
-
-:
-
-and so on..
-```
-This structure will provide a convenient and user friendly way for adding new solvers and hence making it more robust and modular.
 
 #### II. Solving Linear Systems: 
 
@@ -521,7 +462,67 @@ x = I*sqrt(LambertW(-2)/2)  # Answer!
 ```
 
 
-#### IV. Multivariate Equation solving:
+#### IV. Basic Structure for Hint System
+
+The structure of the Hint System will be borrowing some ideas from SymPy’s ODE module. **`solveset`** will try to Rewrite as well as Decompose an Equation to a classifiable form so as to pattern match an equation to identify which type of Equation it belongs to and call various solver routines for solving the Equation. A variation from the `ODE` module is that it may require numerous hints to solve an Equation, following is a pseudo-code representation of the rough structure:.
+
+
+```python
+def solveset(f):
+
+preprocess_solve(f)  # Pre-processing of Equation takes place here.
+
+hint = classify_solver()
+# Required solver will be called based on the hints returned by classify_solve()
+# The hints can be linear, poly, linear_trig, transcendental, etc 
+
+solve_<hint>(f)
+
+# This process is repeated until the equation is trivially solved
+```
+
+```python
+def preprocess_solve(f)
+# Pre- processing the Equation, which involves routines for 
+# Rewriting the Equation in a form which makes it easier to solve, and
+# Decomposition of function to simpler functions, as mentioned in 
+# the example above in the 'Basic Idea'
+```
+
+```python
+def classify_solve(f):
+
+# Matching the given function with various solvers.
+# This will return the type of hint used to solve the equation.
+```
+
+```
+def linsolve(f):
+
+# Routine to solve linear system of Equations
+```
+
+```
+def solve_transc(f):
+
+# Routine to solve transcendental Equations
+```
+
+```
+def solve_poly(f):
+
+# Routine to solve polynomial Equations
+
+:
+
+:
+
+and so on..
+```
+This structure will provide a convenient and user friendly way for adding new solvers and hence making it more robust and modular.
+
+
+#### V. Multivariate Equation solving:
 
 * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value.
 * We can return consistent Set output using `ProductSet`.
@@ -551,7 +552,7 @@ In []: solveset([1/x + y - 1, 2*y + x -3], (x, y)])
 Out[]: {(-1, 2), (2, 1/2)}
 ```
 
-#### V. Implementing new Algorithms
+#### VI. Implementing new Algorithms
 
 In `sympy.calculus`
 
@@ -658,24 +659,26 @@ I will have my exams till 3rd week of May, thereafter I will start right away. A
 * Sets to Boolean & Boolean to set Transformations for multivariate sets.
 * Submit the first PR.
 
-#### Week 2, 3 & 4
+#### Week 2
+* Start working on creating a General Linear System solver in `solveset`.
+* Submit a PR. 
+
+#### Week 3 & 4
+* Implement Transcendental Equations solver using LambertW function.
+* Submit a PR.
+
+#### Week 5 & 6
 Work on 
 * Creating the Basic structure for Rewriting and Decomposition Framework, as mentioned above in the Basic Idea.
-* Create solver classification function and helper functions.
+* Create solver classification function and helper functions. <br />
+(Note: The Linear system solver and LambertW Solver are more concrete problems, that's the reason they would be implemented before this.)
 
-#### Week 5
+#### Week 7 & 8
 Start working on
 * Multivariate Equation solver in `solveset`
   * Single Multivariate Equation
   * System of Multivariate Equation
-
-#### Week 6
-* Start working on creating a General Linear System solver in `solveset`.
-* Submit a combined PR for Multivariate and system of equation solver. 
-
-#### Week 7 & 8
-* Implement Transcendental Equations solver using LambertW function.
-* Submit a PR.
+  * Submit a PR.
 
 #### Week 9
 Since `solveset` is still in sandbox mode, to finally help it end up as a default solver in the sympy.solvers, we need to replace all `solve` internal calls with `solveset`. There over 400 `solve` calls currently, thanks to Harsh for finding [this](https://gist.github.com/hargup/9468786).
