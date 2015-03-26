@@ -11,7 +11,9 @@
 
 ##Personal Information
 
-My name is Shivam Vats, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I use Ubuntu 14.04 LTS on my workstation and Vim (with some really cool extensions) as my primary text editor. I've been using Winpdb for debugging for some time now, and think it's really awesome. I've been coding in C and C++ for over 3 years and in Python for under a year and am proficient in all three of them now. I was introduced to Cython while working on CSymPy and I find it very interesting.
+My name is Shivam Vats, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. 
+
+I use Ubuntu 14.04 LTS on my workstation and Vim (with some really cool extensions) as my primary text editor. I've been using Winpdb for debugging for some time now, and think it's really awesome. I've been coding in C and C++ for over 3 years and in Python for under a year and am proficient in all three of them now. I was introduced to Cython while working on CSymPy and I find it very interesting.
 
 My mathematical background is sufficient for the project, with relevant courses taken being Discrete Mathematics, Computational Number Theory, Linear Algebra, Numerical Methods, ODE and PDE. I am also familiar with real and complex analysis and abstract algebra.
 
@@ -19,7 +21,7 @@ I also have interest in robotics and work on the software and artificial intelli
 
 #Contributions
 
-I was introduced to Sympy in October, 2014 and have been contributing ever since. Here is a list of all the merged and unmerged pull requests in chronological order.
+I was introduced to Sympy by Harsh Gupta in October, 2014 and have been contributing ever since. Here is a list of all the merged and unmerged pull requests in chronological order.
 
 ###Sympy
 * (**Merged**) `Corrected as_leading_term in hyperbolic functions (fixes #8455 )` [#8456](https://github.com/sympy/sympy/pull/8456). Caught the bug while working on issue [#8369](https://github.com/sympy/sympy/issues/8369)
@@ -50,38 +52,41 @@ I liked the idea of having a fast C++ library and started working on CSymPy in D
 
 #Theory
 
-A series is the sum of the terms of a sequence, usually in a variable. Every function can be represented in the form of a series in the powers of one of its variables. That is called its series expansion. An analytic function is one that is equal to its series expansion at every point in its domain. Series expansion is calculated about a specified point lying in the domain of the function. Every function has a unique series expansion at a given point and is mainly of one of three types:
+A series is the sum of the terms of a sequence, usually involving the powers of a variable. 
+
+Every function can be represented in the form of a series in the powers of one of its variables. That is called its series expansion.
+
+An analytic function is one that is equal to its series expansion at every point in its domain. Series expansion is calculated about a specified point lying in the domain of the function. Every function has a unique series expansion at a given point and is mainly of one of three types:
 
 1. **Taylor Series :** Let us say, we want to calculate the series expansion of a function at `a` in its domain **D**. If the function is analytic in a disc centered at `a`, the function will have a Taylor series expansion. A Taylor series has only positive exponents of the variables and is calculated as follows:    
-![Taylor](http://upload.wikimedia.org/math/c/3/a/c3a379aaf2b04999084373279ed2da10.png)
+![Taylor](https://github.com/shivamvats/sandbox/blob/master/Images/taylor.gif)
 2. **Laurent Series :** If the function has singularities, then Taylor series is not always possible. If the function is analytic in an annulus between two circles C1 and C2, centered at `a` and with radii r1 and r2,  respectively, then there exists a unique series expansion for the function in terms of positive and negative powers of `(x-a)`. Thus, Laurent series is an extension of Taylor series, that allows negative powers.
-3. **Puiseux Series :** It is even more general in that it also allows fractional powers of the variable. A Puiseux series in indeterminate T can be considered to be a Laurent series in T**(1/n), where n is positive.  
-![Puiseux](http://upload.wikimedia.org/math/1/3/1/131e778c44f7110511f2d357b676286b.png) 
+3. **Puiseux Series :** It is even more general in that it also allows fractional powers of the variable. A Puiseux series in indeterminate T can be considered to be a Laurent series in ![t*1/n](https://github.com/shivamvats/sandbox/blob/master/Images/puise-lau.gif), where n is positive.  
+![Puiseux](https://github.com/shivamvats/sandbox/blob/master/Images/puiseux.gif) 
 
 Series expansion and series manipulation are of fundamental importance when dealing with most mathematical operations. In most practical situations, an exact solution is not possible and we need to find a sufficiently approximate solution. An immediate example is evaluating exp(x):    
-`exp (x) = 1 + x/1! + x^2/2! + x^3/3! + x^4/4! ...`
+![exp(x)](https://github.com/shivamvats/sandbox/blob/master/Images/exp.gif)
 
 We approximate the function using its series expansion. We can get as close to the actual value as we want, by simply considering more terms of the expansion.
 
-For many common functions like `exp(x)`, `sin(x)`, `log(1+x)`, we have a formula, which gives us as many terms of the series as we want. For example, the above exponential function can be written as:
-e^x = \sum_{n = 0}^{\infty} {x^n \over n!}
+For many common functions like `exp(x)`, `sin(x)`, `log(1+x)`, we have a formula, which gives us as many terms of the series as we want.    
 
 Even though the final series is infinite, manipulations of such series is easy as we only need to do the same operation on the formulas. However, such a closed form is not always possible. In such situations, when we have to manipulate two infinite series, we can deal with only a part of the series. So, depending on the accuracy we want, we operate on polynomials of some chosen degree `n`. For example:  
-`p(x) = a0 + a1*x + a2*x**2 + ..... + an*x**n`
+![p(x)](https://github.com/shivamvats/sandbox/blob/master/Images/npoly.gif)
 
 By doing so, we are effectively converting the problem to one of polynomial arithmetic.
 
 A polynomial is an expression consisting of variables (or indeterminates) and coefficients, where the variable can have only non-negative integer exponents. eg:  
-`p(x) = x**2 + 2*x + 1`
+![p(x)](https://github.com/shivamvats/sandbox/blob/master/Images/quad.gif)
 
 ##Some Definitions
 
 There are two ways to store polynomials:
 * **Dense representation:** Storing an array of all the coefficients even if it is zero, starting from the highest degree down to the constant term.
-* **Sparse representation:** Storing the coefficients and powers in a dictionary or hashtable. eg. 3x^5y^2z^3+x as {(5, 2, 3): 3, (1, 0, 0):1}.
-* **Kronecker's trick:** Kronecker's substitution trick is way to convert polynomial multiplication into a problem of integer multiplication. It packs the coefficients of the polynomial into a large enough integer. After multiplying, the integer can be unpacked to get back the coefficients. Consider the problem of squaring `p = 34*x**3 + 56*x**2 + 78*x + 90`. The result is this polynomial: 
-`1156*x**6 + 3808*x**5 + 8440*x**4 + 14856*x**3 + 16164*x**2 + 14040*x + 8100` 
-Now take p evaluated at x= 10**5 and square this integer to get 1156038080844014856161641404008100. The coefficients can be easily read off from the integer (by modulo operation).
+* **Sparse representation:** Storing the coefficients and powers in a dictionary or hashtable. eg. ![x](https://github.com/shivamvats/sandbox/blob/master/Images/kropoly.gif) as {(5, 2, 3): 3, (1, 0, 0):1}.
+* **Kronecker's trick:** Kronecker's substitution trick is way to convert polynomial multiplication into a problem of integer multiplication. It packs the coefficients of the polynomial into a large enough integer. After multiplying, the integer can be unpacked to get back the coefficients. Consider the problem of squaring ![p](https://github.com/shivamvats/sandbox/blob/master/Images/kro.gif). The result is this polynomial: 
+![p(a)](https://github.com/shivamvats/sandbox/blob/master/Images/kromul.gif) 
+Now take p evaluated at ![10^5](https://github.com/shivamvats/sandbox/blob/master/Images/xval.gif) and square this integer to get 1156038080844014856161641404008100. The coefficients can be easily read off from the integer (by modulo operation).
 
 #The Project  
 
@@ -116,7 +121,7 @@ The goal of CSymPy is to be have a speed comparable or better than other CAS, in
 
 A polynomial module is the backbone of any CAS. It finds application in solving equations, factorization, series expansion, mechanics, Physics, and so on. Sympy's current `poly` module is quite robust and extensive and hence should serve as a model for CSymPy too. 
 
-However, Polynomial representation is predominantly dense in Sympy. Using a dense representation makes sense only for univariate polynomials. The number of terms of a dense multivariate polynomial is huge. Consider a completely dense polynomial in k variables of total degree n = n_1 + \ldots + n_k. Then the number of terms of this polynomial is as large as \frac{(n + k)!}{n! k!}. Suppose k = 5 and n = 50, assuming that coefficients are native 32–bit integers and are stored in an array, then we would need almost 80 GiB of memory to hold this kind of polynomial in a true dense representation[7]. Though such a purely dense polynomial is rarely encountered, a sparse representation will be faster and more efficient than a dense one. Even for polynomials of small degrees, sparse representation gives comparable speed[5].
+However, Polynomial representation is predominantly dense in Sympy. Using a dense representation makes sense only for univariate polynomials. The number of terms of a dense multivariate polynomial is huge. Consider a completely dense polynomial in k variables of total degree ![n_1..n_k](https://github.com/shivamvats/sandbox/blob/master/Images/mulvar.gif). Then the number of terms of this polynomial is as large as ![frac](https://github.com/shivamvats/sandbox/blob/master/Images/densfrac.gif). Suppose k = 5 and n = 50, assuming that coefficients are native 32–bit integers and are stored in an array, then we would need almost 80 GiB of memory to hold this kind of polynomial in a true dense representation[7]. Though such a purely dense polynomial is rarely encountered, a sparse representation will be faster and more efficient than a dense one. Even for polynomials of small degrees, sparse representation gives comparable speed[5].
 
 Moreover, multiplication algorithms in Sympy are not optimised, and in many cases are naive. Kronecker substitution can give significant speed gains.
 
@@ -128,7 +133,7 @@ R.dup_mul(expr, expr)   #Sympy's univariate multiplication, using Karatsuba
 R.kronecker_mul(expr, expr)   # Univariate multiplication using Kronecker substitution
 0.579982995987
 ```
-See [Kronecker Substitution](https://github.com/sympy/sympy/compare/master...shivamvats:new_formal_series) for code of Kro.
+See [Kronecker Substitution](https://github.com/shivamvats/sympy/commits/new_formal_series) for its Python code.
 The timings are with an unoptimised Kronecker substitution implementation, but does manage to show why Kronecker is better.
 
 Hence, a combination of sparse representation and Kronecker substitution should give the fastest possible result in CSymPy[6].
@@ -150,7 +155,7 @@ The polynomial module will have the following features/operations:
 
 There are two common ways to implement sparse multivariate polynomials-
 * The tuple representation using `std::vector` or `std::array` where we have a map in which the `vector`/`array` stores the powers of the variables and an `int` or `rational` stores the coefficient.
-* Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable. Then, multiplying two monomials means, the final key is got by adding the keys of the operands. For example, if we have a monomial `3x^5y^2z^3`, we can use 502030 as its key in the hashtable that maps (5,2,3) with (3).
+* Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable. Then, multiplying two monomials means, the final key is got by adding the keys of the operands. For example, if we have a monomial ![monomial](https://github.com/shivamvats/sandbox/blob/master/Images/poly.gif), we can use 502030 as its key in the hashtable that maps (5,2,3) with (3).
 
 Corresponding to these two methods, there will be two layers of implementation:
 #####The interface layer
