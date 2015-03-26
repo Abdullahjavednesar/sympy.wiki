@@ -84,23 +84,25 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
 
     This class would use the Python operators and convert CSymPy Integers, Rationals, Complex Numbers to Sage types and would result in a PyNumber class itself.
 
-* Week 6
+* Week 6, 7
   * Use MPFR for evaluations and handle conversions
 
     Currently CSymPy supports eval_double and eval_arb for evaluations. Since Arb is optional at the moment, eval_mpfr will be implemented for evaluations. Conversions would be added for MPFR as well.
 
-* Week 7
-  * Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
-
 * Week 8, 9
-  * Modify Function to return a CSymPy object optionally. 
+  * Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s.
+
+    Currently the FunctionWrapper takes in a Function object and does operations. Disadvantage of this option is that subs results in a Subs object. Instead of this, a pointer to the function would be used. Also, an option will be given to Sage's Function to choose CSymPy or GiNaC.
 
 * Week 10, 11, 12
   * Implement some missing methods in CSymPy.
-    * `as_real_imag`
-    * `free_symbols`
-    * `Infinity`
-    * `Floor`, `Ceiling`
-    * `trig_expand`
+    * `as_real_imag` - To separate the expression to real and imaginary parts
+    * `free_symbols` - Get the symbols that the expression depends on and Infinities classes.
+
+    * `Infinity` - Special constants to handle positive and negative infinity
+    * `Floor`, `Ceiling` - Classes to keep the Floor and Ceiling symbolically
+
+    * `trig_expand` - Expand trig expressions. (This is provided via Maxima at the moment in Sage)
+
     * Rebuild expression from args
-    * `evaluate=False` for all classes and `doit()`
+    * `evaluate=False` for all classes and `doit()` - This would disable automatic simplifications and do it would do the automatic simplifications. (This is provided via Maxima at the moment in Sage)
