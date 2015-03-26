@@ -55,7 +55,7 @@ Weeks 6-8: Work on being able to implement Green’s Theorem, Stoke’s Theorem,
 
 Weeks 9-10: Look into plotting module, right now plotting module only has Cartesian coordinates as well
 
-Weeks 11-etc
+Weeks 11-etc: Go over everything, run lots of test cases, 3D plotting, etc.
 
 
 #PATCH
