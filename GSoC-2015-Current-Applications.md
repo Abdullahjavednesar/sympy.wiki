@@ -15,4 +15,4 @@
 - [[GSoC 2015 Application Xiang Gao :  Adjust the structure of sympy.physics.quantum and implement all exact solutions]]
 - [[GSOC 2015 Application: Param Singh Improving Sympy's plotting module by adding Mayavi and d3.js backends | https://github.com/sympy/sympy/wiki/GSOC-2015-Application-Param-Singh-:-Improving-Sympy%27s-plotting-module-by-adding-Mayavi-and-d3.js-backends]]
 - [[GSoC 2015 Application: Implement First-Order Logic|https://github.com/sympy/sympy/wiki/GSoC-2015-Application:-Implement-First-Order-Logic]]
-- [GSoC 2015 Application Sudhanshu-Mishra: Assumptions](https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Sudhanshu-Mishra:-Assumptions)
+- [GSoC 2015 Application Sudhanshu Mishra: Assumptions](https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Sudhanshu-Mishra:-Assumptions)
