@@ -7,15 +7,15 @@ Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree
 
 ## Programming Experience
 
-I work on ubuntu 14.04 and use VIM and Sublime interchangeably as my text editor but nowadays I am more VIM oriented after I accidentally got introduced to some of it's cool features. I have done coding in a low level language ARM and various high level languages like C, C++, PHP, Python and javascript. I am also familiar with web frameworks like (web2py)[http://web2py.com/] and (Django)[https://www.djangoproject.com/]. I have been using git (with bitbucket) for around 1.5 years, github for around a year and quite familiar with their workflow. I also use mercurial while contributing to Mozilla.
+I work on ubuntu 14.04 and use VIM and Sublime interchangeably as my text editor but nowadays I am more VIM oriented after I accidentally got introduced to some of it's cool features. I have done coding in a low level language ARM and various high level languages like C, C++, PHP, Python and javascript. I am also familiar with web frameworks like [web2py](http://web2py.com/) and [Django](https://www.djangoproject.com/). I have been using git (with bitbucket) for around 1.5 years, github for around a year and quite familiar with their workflow. I also use mercurial while contributing to Mozilla.
 
 Here are the few projects which depicts my interest in programming:
 
-1. A clone of (FruitNinja)[http://fruitninja.com/] for web in (here)[http://researchweb.iiit.ac.in/~luv.agarwal/Index/index.html]
+1. A clone of [FruitNinja](http://fruitninja.com/) for web in [here](http://researchweb.iiit.ac.in/~luv.agarwal/Index/index.html)
 
-2. I, with my team, have worked on building a web Analytics system for a (startup)[http://dres.sy/] in Django with MySQL.
+2. I, with my team, have worked on building a web Analytics system for a [startup](http://dres.sy/) in Django with MySQL.
 
-3. (Other small projects)[https://github.com/luviiit]
+3. [Other small projects](https://github.com/luviiit)
 
 I use C, C++ while doing Competitive Programming. For development purposes I use Python as it easily allows me to convert my ideas into code. Some of the features of python that I like are list comprehension, argument unpacking, multiple assignment as these help avoid to use of unnecessary variables and keep the code clean.
 
@@ -36,8 +36,8 @@ I use C, C++ while doing Competitive Programming. For development purposes I use
 
 ## Contributions to SymPy
 
-1. (changed all the occurrences of Eq and Ne appearing as == and != respectively)[https://github.com/sympy/sympy/pull/8931]<br/>
-2. (added an example of imageset intersection in docs)[https://github.com/sympy/sympy/pull/8858]
+1. [changed all the occurrences of Eq and Ne appearing as == and != respectively](https://github.com/sympy/sympy/pull/8931)<br/>
+2. [added an example of imageset intersection in docs](https://github.com/sympy/sympy/pull/8858)
 
 
 # The Project
@@ -280,7 +280,7 @@ False
 ```
 The output to the above example should have been `True`.
 
-To implement comparison between algebraic numbers, thanks to Kalevi, (here)[https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J] is a very nice description of the idea.
+To implement comparison between algebraic numbers, thanks to Kalevi, [here](https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J) is a very nice description of the idea.
 
 2. `a.log`: current status
 ```
@@ -474,4 +474,4 @@ I have been reading and thinking about CAD and it's implementation for about 1.5
 [3]: An Improvement of the Projection Operator in Cylindrical Algebraic Decomposition by Hoon Hong<br/>
 [4]: Loos, R. G. K., and Collins G. E. Resultant Algorithms for Exact Arithmetic on Algebraic Numbers<br/>
 [5]: Cylindrical Algebraic Decomposition using validated numerics by Adam W. Strzebonski<br/>
-[6]: (Implement comparison of algebraic numbers)[https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J]
+[6]: [Implement comparison of algebraic numbers](https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J)
