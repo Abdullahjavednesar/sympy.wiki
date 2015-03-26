@@ -2,7 +2,23 @@
 
 ## Personal Background
 
-Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree in B-Tech in Computer Science with MS by research in Computational and Natural Sciences. I work on ubuntu 14.04 and use vim and sublime interchangeably as my text editor. I have done coding in a low level language ARM and various high level languages (C, C++, PHP, Python, javascript). I have been using git (with bitbucket) for around 1.5 years, github and mercurial for around a year and quite familiar with their workflow.
+Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree in B-Tech in Computer Science with MS by research in Computational and Natural Sciences. Some of the courses that I have taken are set theory, real algebraic geometry, probability theory. As this project demands the knowledge of abstract algebra, I have made myself quite familiar with it's basic concepts (like groups, fields, rings, extensions) and others that are used in this project.
+
+
+## Programming Experience
+
+I work on ubuntu 14.04 and use VIM and Sublime interchangeably as my text editor but nowadays I am more VIM oriented after I accidentally got introduced to some of it's cool features. I have done coding in a low level language ARM and various high level languages like C, C++, PHP, Python and javascript. I am also familiar with web frameworks like (web2py)[http://web2py.com/] and (Django)[https://www.djangoproject.com/]. I have been using git (with bitbucket) for around 1.5 years, github for around a year and quite familiar with their workflow. I also use mercurial while contributing to Mozilla.
+
+Here are the few projects which depicts my interest in programming:
+
+1. A clone of (FruitNinja)[http://fruitninja.com/] for web in (here)[http://researchweb.iiit.ac.in/~luv.agarwal/Index/index.html]
+
+2. I, with my team, have worked on building a web Analytics system for a (startup)[http://dres.sy/] in Django with MySQL.
+
+3. (Other small projects)[https://github.com/luviiit]
+
+I use C, C++ while doing Competitive Programming. For development purposes I use Python as it easily allows me to convert my ideas into code. Some of the features of python that I like are list comprehension, argument unpacking, multiple assignment as these help avoid to use of unnecessary variables and keep the code clean.
+
 
 ## Username and Contact Information
 
@@ -20,8 +36,9 @@ Hello, I am Luv Agarwal a sophomore at IIIT - Hyderabad, India pursuing a degree
 
 ## Contributions to SymPy
 
-**merged** https://github.com/sympy/sympy/pull/8931<br/>
-**unmerged** https://github.com/sympy/sympy/pull/8858
+1. (changed all the occurrences of Eq and Ne appearing as == and != respectively)[https://github.com/sympy/sympy/pull/8931]<br/>
+2. (added an example of imageset intersection in docs)[https://github.com/sympy/sympy/pull/8858]
+
 
 # The Project
 
@@ -35,14 +52,14 @@ Some terms and variables used later:
 - cell - a node of CAD tree
 - level of a cell- height of a cell in CAD tree
 - F - input formula. For ex. `ForAll((x), And(x**2 - y > 0, x*y < 1))` 
-- F\_qf - quantfier free standard formula of F. For above example its value is `And(x**2 - y > 0, x*y - 1 < 0)`
-- A - list of polynomials occuring in F. For above example its value is `[x**2 - y, x*y - 1]`
+- F\_qf - quantifier free standard formula of F. For above example its value is `And(x**2 - y > 0, x*y - 1 < 0)`
+- A - list of polynomials occurring in F. For above example its value is `[x**2 - y, x*y - 1]`
 - B - coarsest square free basis of A
 - k - level
 - truth value of a cell - truth value of F\_qf on this cell
 - candidate cell - cell whose truth value is not determined
 
-Solving real multivariable polynomial systems is a crucial feature for a Computer Algebra System in a long term. Currently, we don't have support for handling such systems.
+Solving real multivariable polynomial systems is a crucial feature for a Computer Algebra System in a long term. SymPy has great solving capabilities but currently it doesn't have support for handling such systems
 
 There are several algorithms that are used to deal with such systems.
 
@@ -57,7 +74,7 @@ CAD algorithm is the best algorithm known till date to deal with real polynomial
 As Wolfram states
 "As The primary method used by the Wolfram Language for solving real polynomial systems and real quantifier elimination is the CAD algorithm. There are, however, simpler methods applicable in special cases."
 
-In Wolfram language CAD implementation uses the Collins-Hong algorithm (Partial CAD as mentioned above) with <i>Brown-McCallum projection operator</i> for a special condition - `if set of input polynomials is a well-oriented set` and <i>Hong projection operator in general</i>. While contruncting CAD, we need to deal with plenty of algebraic number computations (computationally intensive) which can sometimes be omitted by using Strzebonski's genealogy-based  method using validated numerics backed up by exact algebraic number. 
+In Wolfram language CAD implementation uses the Collins-Hong algorithm (Partial CAD as mentioned above) with <i>Brown-McCallum projection operator</i> for a special condition - `if set of input polynomials is a well-oriented set` and <i>Hong projection operator in general</i>. While constructing CAD, we need to deal with plenty of algebraic number computations (computationally intensive) which can sometimes be omitted by using Strzebonski's genealogy-based  method using validated numerics backed up by exact algebraic number. 
 
 ## PROJECT PLAN
 
@@ -102,7 +119,7 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
     b[n+1] is any rational number greater than a[n]
     Now each cell is a one-dimensional point.
 
-4. Now define each cell using define_base.
+4. define each cell using define_base.
 
 5. Extension phase:
 
@@ -118,9 +135,9 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
                         # Now A is polynomial in variable x[level]
             A = basis(A)
             r = isolate_roots(A)
-            cells_new.extend([cell.append(root) for root in r])
+            [cells_new.append(cell+[root]) for root in r]
         cells = cells_new
-        now define all these new cells using define
+        define all these new cells using define
     
     Now we have the cells and their definitions.
 ```
@@ -143,7 +160,7 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
     b[n+1] is any rational number greater than a[n]
     Now each cell is a one-dimensional point.
 
-4. Now define each cell using define_base.
+4. define each cell using define_base.
 
 5. Extension phase:
 
@@ -164,14 +181,14 @@ Output: r-dimensional <i>cells</i> each represented by a <i>sample point</i> and
 +           # Now A is a polynomial over Q(α)
             A = basis(A)
             r = isolate_roots(A, extension=α)
-            cells_new.extend([cell.append(root) for root in r])
+            [cells_new.append(cell+[root]) for root in r]
         cells = cells_new
-        now define all these new cells using define
+        define all these new cells using define
     
     Now we have the cells and their definitions.
 ```
 
-ii) Partial CAD to perform quantifier elimination:
+2. Partial CAD to perform quantifier elimination:
 
     a) After the construction of children of the cell try to determine the truth value of F\_qf on as many children as possible
     Function: `evaltv`
@@ -179,10 +196,10 @@ ii) Partial CAD to perform quantifier elimination:
     b) Try to determine the truth value of cell if a) is successful. If it is determined then try to determine the truth value of as many ancestors as possible dropping the subtree of the cell whose truth value is determined.
     Function: `prptv`
 
-    b) Intead of simply running `bfs` over the CAD tree (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level, type of cell (sector or section), et al.
+    b) Instead of simply running `bfs` over the CAD tree (as we did in extension phase of above algorithm) we will choose cells such that it will result in `dropping of more subtrees`. For example we can choose cells based on their level, type of cell (sector or section), et al.
     Function: `choose`
 
-### FUNCTIONS:
+### FUNCTIONS: (from references [1], [2, [3], [4], [6])
 
 ##### 1. proj
 
@@ -255,15 +272,17 @@ using `dup_isolate_real_roots_sqf` (currently raises DomainError for AlgebraicFi
 ```
 For making `dup_isolate_real_roots_sqf` work for algebraic field following features (and possibly others) need to be added in AlgebraicField:
 
-1. inequalities: current status is as follows:
+1. comparison between algebraic numbers: current status is as follows:
 ```
->>> a.convert(sqrt(2)) > 1
-UnificationFailed: can't unify ANP([1, 0], [1, 0, -2], QQ) with 1
+>>> a = AlgebraicField(QQ, sqrt(5))
+>>> a.convert(sqrt(5)+1) > a.convert(2)
+False
 ```
-To workout this error we can either change the number on rhs to `a.convert(1)` or change accordingly in `__lt__` of `ANP`. Which one is better?
+The output to the above example should have been `True`.
 
+To implement comparison between algebraic numbers, thanks to Kalevi, (here)[https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J] is a very nice description of the idea.
 
-2. `a.log`: not implemented
+2. `a.log`: current status
 ```
 >>> a  = AlgebraicField(QQ, sqrt(2))
 >>> a.log(2, 2)
@@ -297,8 +316,7 @@ TODO
 Input: D (CAD tree)<br/>
 Output: return a cell c<br/>
 
-Algorithm: TODO
-
+Algorithm: As I mentioned earlier there can be various choices on the basis of which we choose cells. For different type of problems different strategies takes different amount of time. May be we can implement choose in multiple ways and associate a name with each way which will be passed in `cylindrically_decompose` as argument `choose_type` with a default value set to the best possible choose SymPy can detect for that particular problem.
 
 ##### 9. signg
 Input: square free polynomials and cells with isolating intervals in increasing order.<br/>
@@ -343,9 +361,9 @@ So by above result we have sign of each polynomial in A<sup>(2)</sup> i.e. [x\*y
 
 Finally:
 ```
-for cell in children:<br/>
-    # try to determine the truth value of F\_qf by substituting the sign of known Polynomials<br/>
-    F_qf -> Or(And(known, known), known, Gt(x\*y + y\*\*2\*z, 0))<br/>
+for cell in children:
+    # try to determine the truth value of F\_qf by substituting the sign of known Polynomials
+    F_qf -> Or(And(known, known), known, y + y\*\*2\*z < 0)
 ```
 
 ##### 12. prptv
@@ -384,21 +402,28 @@ Algorithm:
 
 Cylindrical Algebraic Decomposition: cylindrically_decompose
 ```
->>> cylindrically_decompose(x**2 + y**2 < 1, [x, y])
+>>> cylindrically_decompose(x**2 + y**2 < 1, (x, y), choose_type="default")
 And(-1 < x, x < 1, -sqrt(-x**2 + 1) < y, y < sqrt(x**2 - 1))
 
->>> cylindrically_decompose(x**2 + y**2 > 1, [x, y])
+>>> cylindrically_decompose(x**2 + y**2 > 1, (x, y), choose_type="default")
 Or(And(Or(y < -sqrt(-x**2 + 1), y > sqrt(-x**2 + 1)), x <= 1, x >= -1), x < -1, x > 1)
 ```
 
 Quantifier Elimination: `resolve`
-TODO
+```
+>>> from sympy.logic.FOL import Exists
+>>> resolve(Exists((x), x**2 + y**2 < 1), (x, y))
+∃x × (-1, 1)
+```
 
-Inequalies solving: `solve`
-TODO
+Inequalities solving: `solve`
+```
+>>> solve(x**2 + y**2 < 1, (x, y))
+(0, 1) × (-sqrt(-x**2 + 1), sqrt(-x**2 + 1))
+```
 
 
-## Timeline
+## Timeline (tentative)
 
 **community bonding period and week 1**
 * implement `proj`, `isolate_roots`, `basis`, `count_roots`. Submit a PR.
@@ -407,7 +432,8 @@ TODO
 * implement `simple`, `normal`
 
 **week 3**
-* implement a `cell` class, add test cases for above functions
+* implement a `cell` class
+* add test cases for above functions
 * design and implement `choose` with an efficient structure for arrangement of the cells so that it will be able to return the best possible cell without comparing all cells everytime it is called.
 
 **week 4 - week 5**
@@ -426,14 +452,26 @@ TODO
 Submit a PR.
    
 **week 12 - week 13**
-* add complete tests, bug fixes, complete documentation with working of the algorithm
+* add tests, bug fixes, complete documentation with working of the algorithm
 
-If I am able to complete the work before time then I will start work on using validated numerics to avoid some algebraic number computations (reference [5]).
+My college exams are ending at April 30 and I have no major plans in the gsoc period. I will start coding right after that (40-45 hours per week) except a few days in which I will travel from college to home and vice versa.
+
+If I am able to complete the specified work before time then I will start work on using validated numerics (reference [5]).
+
+I will blog weekly about my progress at http://luvagarwal.blogspot.in/
+
+
+## How do I fit in?
+I have been reading and thinking about CAD and it's implementation for about 1.5 months. Though it initially took me time to pick up it's concepts as I was not familiar with abstract algebra and the papers were difficult to read but now I hold a clear picture of it's structural elements, different enhancements and challenges in my mind. For now I may have missed or misthought some of it's implementation in SymPy but I can cover those things before gsoc and I feel confident about the successful completion of this project.
+
+## Other Applications:
+1. Obtain complex solutions of inequalities - Replace the complex variables with a pair of real variables and express each poly in terms of complex and real part.
+
 
 ## References
-[1]: Quantifier Elimination for Real Closed Fields by Cylindrical Algebraic Decomposition by George E. collins<br/>
+[1]: Quantifier Elimination for Real Closed Fields by Cylindrical Algebraic Decomposition by George E. Collins<br/>
 [2]: Partial Cylindrical Algebraic Decomposition by George E. Collins and Hoon Hong<br/>
 [3]: An Improvement of the Projection Operator in Cylindrical Algebraic Decomposition by Hoon Hong<br/>
 [4]: Loos, R. G. K., and Collins G. E. Resultant Algorithms for Exact Arithmetic on Algebraic Numbers<br/>
 [5]: Cylindrical Algebraic Decomposition using validated numerics by Adam W. Strzebonski<br/>
-
+[6]: (Implement comparison of algebraic numbers)[https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J]
