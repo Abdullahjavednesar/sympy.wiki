@@ -1,5 +1,6 @@
 - [[GSoC 2015 : Finitely presented groups in Sympy]]
 - [[GSoC 2015 Application Shivam Vats : Series expansions|https://github.com/sympy/sympy/wiki/GSoC-2015-Application--Shivam-Vats-:-Series-expansions]]
+- [[GSoC 2015 Application Sumith : Implementing polynomial module in CSymPy|https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Sumith-:-Implementing-polynomial-module-in-CSymPy]]
 - [[GSoC 2015 Application : Darshan Chaudhary Improved PDE Solver]]
 - [[GSoC 2015 Application Aaditya M Nair : Improve the assumptions system.]]
 - [[GSoC 2015 Application AMiT Kumar  Solvers : Extending Solveset]]
