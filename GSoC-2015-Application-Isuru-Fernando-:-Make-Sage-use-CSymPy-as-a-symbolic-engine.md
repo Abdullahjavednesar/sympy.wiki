@@ -85,10 +85,9 @@ CSymPy is missing a lot of functions that needs to be included. Some functions t
     This class would use the Python operators and convert CSymPy Integers, Rationals, Complex Numbers to Sage types and would result in a PyNumber class itself.
 
 * Week 6
-  * Mid Evaluations
   * Use MPFR for evaluations and handle conversions
 
-    Currently CSymPy supports eval_double and eval_arb for evaluations. Since Arb is optional at the moment, eval_mpfr will be implemented for evaluations. Conversions would be added for mpfrs as well.
+    Currently CSymPy supports eval_double and eval_arb for evaluations. Since Arb is optional at the moment, eval_mpfr will be implemented for evaluations. Conversions would be added for MPFR as well.
 
 * Week 7
   * Improve the `CSymPy::FunctionWrapper` class to handle Sage's `Function`s
