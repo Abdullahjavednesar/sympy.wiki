@@ -48,7 +48,7 @@ SymPy is well suited to support many types of logic. SymPy's symbols can represe
 
 The goal of this GSoC project is to write a generic SymPy Logic Module which allows implementing arbitrary Propositional and First-Order Logics, and perhaps others.
 
-Logic is elegant - one needs only to define objects and operations from objects to an object. For example, Predicate Logic objects are formulas ("well-formed formulas"), and operations are inference steps such as modus ponens [1], which takes two formulas and returns a formula, schematically,
+Logic is elegant - one needs only to define objects and operations from objects to an object. For example, Propositional Logic objects are formulas ("well-formed formulas"), and operations are inference steps such as modus ponens [1], which takes two formulas and returns a formula, schematically,
 
      P>>Q P 
     --------
@@ -73,7 +73,7 @@ The goal of this GSoC project is to (1) build the underlying logic objects such 
 
 ## 1. Building Objects
 
-SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic Module supports Predicate logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", as well as an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
+SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic Module supports Propositional logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", as well as an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
 
 ### Propositional Logic Objects
 
@@ -127,7 +127,7 @@ Additional objects may be needed for proofs. I will use Python lists for the pro
 
 ## 2. Operations On Objects
 
-Logics (e.g. Predicate and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal form.
+Logics (e.g. Propositional and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal form.
 
 The goal of this GSoC project is to define arbitrary rules(!). And then to build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
 
