@@ -1,5 +1,5 @@
 
-Note: This is close to the final draft.
+Note: This is close to the final draft. Please give feedback in the mailing list :)
 
 
 
