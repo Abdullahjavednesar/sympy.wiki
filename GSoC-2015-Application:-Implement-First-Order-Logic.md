@@ -83,7 +83,7 @@ Objects such as formulas and terms can be built with SymPy Expression Trees. In 
     >>> formula1 = Or(phi,psi)
     >>> formula2 = And(phi,Not(phi))
 
-Note that zeta (above) is obviously false, but must exist symbolically.
+Note that formulat2 (above) is obviously false, but must exist symbolically.
 
 
 ### First-Order Alphabet and Objects
