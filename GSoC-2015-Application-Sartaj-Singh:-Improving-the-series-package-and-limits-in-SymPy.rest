@@ -1,8 +1,8 @@
 Sympy currently lacks a proper structure for handling and manipulating
 series. All the series related functionality is defined as methods in
-\|Expr\|. I plan to give the series package a concrete structure for
-future development and improvement. I plan to do the following over the
-summer.
+\|Expr\| class. I plan to give the series package a concrete structure
+for future development and improvement. I plan to do the following over
+the summer.
 
 -  Sequence classes for defining sequences of coefficients.
 
@@ -23,10 +23,13 @@ The Student
         Sartaj Singh
 
     e-mail
-        ` <mailto:singhsartaj94@gmail.com>`__
+        singhsartaj94@gmail.com
 
     Github
         https://github.com/leosartaj
+
+    Blog
+        https://leosartaj.blogspot.com
 
 The Institute
 -------------
@@ -54,7 +57,8 @@ fast and productive. My favorite python feature is list comprehensions,
 simply because they are *beautiful*. I have completed courses on basic
 mathematical methods, series expansions.
 
-I love recurrence relations
+Recurrence relations are a powerful tool in mathematics. Ability of
+sympy to solve them fascinates me.
 
 .. code:: python
 
@@ -65,10 +69,14 @@ I love recurrence relations
 My Motivation
 -------------
 
-Maths has always fascinated me. I have taken up courses on series in
-school and college. Series greatly improve the interpretation of a
-function. How a seemingly complex function can be simplified using
-series is what fascinates me the most.
+I have always been fascinated with the power *Mathematica* brings to the
+process of mathematical study. I soon discovered sympy and decided to
+give it a shot.
+
+Series play an integral role in field of mathematics. Series have
+various applications, like solving differential equations. How a
+seemingly complex function can be simplified using series is what
+fascinates me the most.
 
 .. code:: python
 
@@ -79,13 +87,14 @@ My Projects
 -----------
 
     PyChat
-        - A simple asynchronous chat client, based on *Twisted*\ .
+        - A simple asynchronous chat client, based on *Twisted*\ 
+        framework.
 
     Sub
         - Simple command line tool for downloading subtitles.
 
     autosign
-        - Adds signature to files
+        - Easily add signatures to files
 
     PyCross
         - Single/multiplayer TicTacToe game. Single player is based on
@@ -97,8 +106,8 @@ All of my projects (including others) can be found on my
 Contributions
 -------------
 
-I started playing with sympy in January and made my first contribution
-in February. I have been constantly contributing and learning from the
+I started using sympy in January and made my first contributing in
+February. I have been constantly contributing and learning from the
 community ever since.
 
 Merged PR’s
@@ -117,12 +126,12 @@ Merged PR’s
    >= 1\|, now returns \|True\| for a *nonnegative* integer \|n\|.
 
 -  `9142 <https://github.com/sympy/sympy/pull/9142>`__ - Implemented
-   stieltjes constants.
+   function \|stieltjes\| for computing stieltjes constants.
 
 -  `9156 <https://github.com/sympy/sympy/pull/9156>`__ -
    \|Fibonacci(n).limit(n, oo)\| and \|Lucas(n).limit(n, oo)\| returns
-   \|oo\| rather than \|Fibonacci(oo)\| and \|Lucas(oo)\|, consistent
-   with factorial and others.
+   \|oo\| rather than \|Fibonacci(oo)\| and \|Lucas(oo)\|. Result is now
+   consistent with factorial and others.
 
 Unmerged PR’s
 ~~~~~~~~~~~~~
@@ -142,7 +151,7 @@ Unmerged PR’s
    \|False\|.
 
 -  `9075 <https://github.com/sympy/sympy/pull/9075>`__ - Earlier
-   following limit returned incorrectly,
+   following type of limits computed incorrectly,
 
    .. code:: python
 
@@ -184,7 +193,8 @@ For the purpose of defining coefficients, I plan to implement Sequence
 based Classes inspired from sequences branch by Alexander U. Gudchenko.
 A \|Sequence\| will be finite or infinite *lazily* evaluated list.
 Coefficients will only be evaluated when required. Coefficients
-evaluated once will be saved in an internal \|dictionary\|.
+evaluated once will be saved in an internal \|dictionary\| (sparse
+representation).
 
 Sequences based on formula
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -253,7 +263,8 @@ particular n.
 Operations
 ~~~~~~~~~~
 
-Addition, Subtraction, Multiplication will be defined element-wise.
+Addition, Subtraction, Multiplication, Division will be defined
+element-wise.
 
 .. code:: python
 
@@ -282,10 +293,7 @@ will use \|Sequence\| objects to define a series. Series expansion of
 
       >>> an = Sequence(formula=1/factorial(n)), bounds=(n, 0, oo))
       >>> xn = Sequence(formula=x**n), bounds=(n, 0, oo))
-      >>> terms = a * b
-      >>> terms.coeff(n)
-      x**n/factorial(n)
-      >>> terms
+      >>> a * b
       [1, x, x**2/2, x**3/6, x**4/24, ...]
 
 In general \|SeriesData\| just zips the two sequences together over
@@ -296,12 +304,9 @@ In general \|SeriesData\| just zips the two sequences together over
       >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo)) # coefficients
       >>> xn = Sequence(formula=x**n, bounds=(n, 0, oo)) # powers of x
       >>> SeriesData(an, xn) # expansion of exp(x)
-      Sum(x**n/factorial(n), (n, 0, oo))
-      >>> yn = Sequence(formula=sin(n*x), bounds=(n, 0, oo))
-      >>> SeriesData(an, yn) # some arbitrary series
-      Sum(sin(n*x)/factorial(n), (n, 0, oo))
+      1 + x + x**2/2 + x**3/6 + x**4/24 + O(x**5)
 
-This \|class\| can further have methods for generating *term* for a
+This class can further have methods for generating *term* for a
 particular n, giving *truncated* or *infinite* series. Further, more
 classes can be formed which represent series in \|x\|, \|sin(x)\| and
 \|cos(x)\| (Fourier series), etc
@@ -317,7 +322,7 @@ Taylor Series
 
               >>> an = Sequence(formula=1/factorial(n), bounds=(n, 0, oo))
               >>> SeriesX(an, x, a)
-              Sum((e**a*(x-a)**n)/factorial(n), (n, 0, oo))
+              1 + e*x + e**2*x**2/2 + e**3*x**3/6 + e**4*x**4/24 + O(x**5)
             
 
 Methods and Operations
@@ -332,26 +337,33 @@ Methods and Operations
              >>> s1 = SeriesX(an, x)
              >>> s2 = SeriesX(bn, x)
              >>> s1 + s2
-             Sum((n**2 + n)*x**n, (n, 0, oo))
+             2*x + 6*x**2 + 12*x**3 + 20*x**4 + O(x**5)
              >>> s1 - s2
-             Sum((n**2 - n)*x**n, (n, 0, oo))
+             3*x**2 + 6*x**3 + 12*x**4 + O(x**5)
            
 
 -  Differentiation and integration will also be term-wise
 
    .. code:: python
 
-             >>> an = Sequence(formula=n, bounds=(n, 0, oo))
-             >>> s1 = SeriesX(an, x)
              >>> s1.diff(x)
-             Sum(n**2*x**(n-1), (n, 0, oo))
+             1 + 8*x + 27*x**2 + 64*x**3 + O(x**4)
              >>> integrate(s1, x)
-             Sum((n/(n+1))*x**(n+1), (n, 0, oo))
+             x**2/2 + 4*x**3/3 + 9*x**4/4 + 16*x**5/5 + O(x**6)
            
 
 -  | Division, raised to power, inverse, composition
-   | The formulas of computing these series are quite involved. I would
-     have to discuss with my mentor regarding their implementation.
+   | All the methods and operations for truncated series will be modeled
+     on the algorithms implemented in \|ring\ :sub:`s`\ eries\|.
+
+-  | Infinite representation
+   | Series can also be represented in infinite form (if available)
+
+   .. code:: python
+
+             >>> s1.infinite
+             Sum(n**2*x**n, (n, 0, oo))
+           
 
 Formal Power Series
 -------------------
@@ -368,10 +380,10 @@ plan to integrate it with this system and complete the implementation.
 
 .. code:: python
 
-      >>> FormalPowerSeries(exp(x), x, 0)
+      >>> fps = FormalPowerSeries(exp(x), x, 0)
+      1 + x + x**2/2 + x**3/6 + x**4/24 + O(x**5)
+      >>> fps.infinite
       Sum(x**n/factorial(n), (n, 0, oo))
-      >>> FormalPowerSeries(sin(x), x, 0)
-      Sum(((-1)**n * x**(2*n+1))/factorial(2*n+1), (n, 0, oo))
 
 Algorithm details
 ~~~~~~~~~~~~~~~~~
@@ -521,11 +533,11 @@ Implementation
 Road-map
 ========
 
-I will not be available for two separate days in June. Apart from this I
-have no prior commitments. I have been following Sympy’s mailing list
-discussions for a while now and have looked at some of the codebase. My
-classes end in April, although I have no problem in starting my project
-*early*. I will be able to devote 40-45 hrs a week.
+I will not be available for two or three separate days in June
+(travelling). Apart from this I have no prior commitments. I have been
+following Sympy’s mailing list discussions for a while now and have
+looked at some of the codebase. I will be able to devote 40-45 hrs a
+week.
 
 Community Bonding Period
 ------------------------
@@ -553,8 +565,20 @@ Coding Period
 
 -  One buffer week for any unexpected delays (or more enhancements)
 
+Post GSoC
+---------
+
+Sympy provides me with a good platform to hone my programming skills and
+put my mathematical skills to good use. Series are one of the many great
+ideas to have evolved in mathematics. They are among my favorite
+mathematical topics. There are other areas in the field of mathematics
+where SymPy could do a much better job, and I would love to contribute
+and enhance them.
+
 References
 =========
+* Wolfram Research, ``Mathematica``
+  http://www.wolfram.com/mathematica
 * Sartaj Singh, ``PyChat``
   https://github.com/leosartaj/PyChat 
 * ``Twisted``
