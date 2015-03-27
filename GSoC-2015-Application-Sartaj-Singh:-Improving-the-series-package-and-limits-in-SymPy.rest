@@ -190,16 +190,16 @@ Sequences
 
 For the purpose of defining coefficients, I plan to implement Sequence
 based Classes inspired from sequences branch by Alexander U. Gudchenko.
-A \|Sequence\| will be finite or infinite *lazily* evaluated list.
+A :code:`Sequence` will be finite or infinite *lazily* evaluated list.
 Coefficients will only be evaluated when required. Coefficients
-evaluated once will be saved in an internal \|dictionary\| (sparse
+evaluated once will be saved in an internal :code:`dictionary` (sparse
 representation).
 
 Sequences based on formula
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To define coefficients based on a particular formula, a special
-\|SeqFormula\| class will be implemented.
+:code:`SeqFormula` class will be implemented.
 
 .. code:: python
 
@@ -230,7 +230,7 @@ Sequences can also be generated using functions.
 Containment
 ~~~~~~~~~~~
 
-All the above sequences can be generated using \|Sequence\| class.
+All the above sequences can be generated using :code:`Sequence` class.
 
 .. code:: python
 
@@ -244,7 +244,7 @@ All the above sequences can be generated using \|Sequence\| class.
 Methods
 ~~~~~~~
 
-The \|coeff\| method can be used for getting a coefficient for a
+The :code:`coeff` method can be used for getting a coefficient for a
 particular n.
 
 .. code:: python
@@ -284,9 +284,9 @@ SeriesData class
 ----------------
 
 This class will represent series. All other series will use
-\|SeriesData\| to represent a series. Internally \|SeriesData\| class
-will use \|Sequence\| objects to define a series. Series expansion of
-\|exp(x)\| can be modeled using *sequences*.
+:code:`SeriesData` to represent a series. Internally :code:`SeriesData` class
+will use :code:`Sequence` objects to define a series. Series expansion of
+:code:`exp(x)` can be modeled using *sequences*.
 
 .. code:: python
 
@@ -295,7 +295,7 @@ will use \|Sequence\| objects to define a series. Series expansion of
       >>> a * b
       [1, x, x**2/2, x**3/6, x**4/24, ...]
 
-In general \|SeriesData\| just zips the two sequences together over
+In general :code:`SeriesData` just zips the two sequences together over
 *multiplication*. For constructing a series from known coefficients.
 
 .. code:: python
@@ -307,8 +307,8 @@ In general \|SeriesData\| just zips the two sequences together over
 
 This class can further have methods for generating *term* for a
 particular n, giving *truncated* or *infinite* series. Further, more
-classes can be formed which represent series in \|x\|, \|sin(x)\| and
-\|cos(x)\| (Fourier series), etc
+classes can be formed which represent series in :code:`x`, :code:`sin(x)` and
+:code:`cos(x)` (Fourier series), etc
 
 SeriesX class
 -------------
@@ -353,7 +353,7 @@ Methods and Operations
 
 -  | Division, raised to power, inverse, composition
    | All the methods and operations for truncated series will be modeled
-     on the algorithms implemented in \|ring\ :sub:`s`\ eries\|.
+     on the algorithms implemented in :code:`ring_series`.
 
 -  | Infinite representation
    | Series can also be represented in infinite form (if available)
@@ -442,17 +442,17 @@ Forming Corresponding RE
 
 Solving the RE
     | 
-    | The RE obtained, can be solved using \|rsolve\| routine, already
+    | The RE obtained, can be solved using :code:`rsolve` routine, already
       implemented in sympy using initial conditions.
 
-To solve for any general point :math:`x_0` other than 0, following
+To solve for any general point :math:`x0` other than 0, following
 routine can be used
 
-    :math:` x \to y + x_0 `
+    ` x \to y + x_0 `
 
-    :math:` {\mintinline{python}|FormalPowerSeries(f(y+x0), y, 0)|} `
+    `FormalPowerSeries(f(y+x0), y, 0)`
 
-    :math:` y \to x - x_0 `
+    `y \to x - x0`
 
 Limits of Sequences
 -------------------
@@ -468,10 +468,10 @@ Applicability Criteria
 
 This algorithm can be applied if the following conditions are fulfilled
 
--  Applies on expressions of the form :math:`p_{n}/q_{n}` where
-   :math:`p_{n}, q_{n} \to \infty` when :math:`n \to \infty`
+-  Applies on expressions of the form `p_{n}/q_{n}` where
+   `pn, qn \to \infty` when `n \to \infty`
 
--  :math:`q_{n}` should be asymptotically *strictly* monotonous
+-  qn should be asymptotically *strictly* monotonous
 
 -  terms are built from rational functions, indefinite sums and
    indefinite products over an indeterminate n, called
@@ -488,7 +488,7 @@ Also, if
 
 .. math:: \lim_{n \to oo}p_{n}/q_{n} = 0
 
- then :math:`q_{n} \succ p_{n}` or :math:`q_{n}` is the dominant term
+ then qn is the dominant term
 
 -  Check for the applicability criteria as described in the above
    section.
@@ -527,7 +527,7 @@ Implementation
    numbers, and can be done in a similar fashion.
 
 -  **Integrating into Limit** This algorithm can then be used inside
-   \|Limit\| for finding the applicable limits.
+   :code:`Limit` for finding the applicable limits.
 
 Road-map
 ========
