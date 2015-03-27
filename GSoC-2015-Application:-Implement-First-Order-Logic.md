@@ -132,7 +132,7 @@ Logics (e.g. Propositional and First-Order) use operations (inference rules) to 
 The goal of this GSoC project is to define arbitrary rules(!). And then to build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
 
     >>> P,Q = symbols('P,Q')
-    >>> modus_ponens = Rule( (P->Q,P) , Q )
+    >>> modus_ponens = Rule( (P>>Q,P) , Q )
     >>> double_negation = Rule( (Not(Not(P)) , P )
 
 Schematically, modus ponens is above and doubel negation is:
@@ -178,7 +178,7 @@ This part should be easy, but may rewire lots of debugging.
 Build a Propositional Logic rule as follows:
 
     >>> P,Q = symbols('P,Q')
-    >>> modus_ponens = Rule( (P->Q,P) , Q )
+    >>> modus_ponens = Rule( (P>>Q,P) , Q )
 
 Prove a theorem from this logic:
 
