@@ -90,7 +90,9 @@ To overcome this, Aaron suggested a tiered handler system. Handlers are fast but
 
 3. Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
 
-4. Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made.Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
+ This is important to boost the performance. Old assumptions is used heavily in the core for automatic simplification which slows things down. `refine` is the new way of doing so which uses new assumptions. We can use `refine` to do the autosimplification and make it optional.
+
+4. Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made.Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, we'll have to take care of the regression and performance.
 
 ---
 
@@ -134,7 +136,7 @@ Work on exec. 1. i.e. enabling new assumptions to read old assumptions. I'll sta
 
 ##### Week 6, 7, 8, 9
 
-Separate out assumptions from the core and also fix inconsistencies if any. This will also include fixing issues listed in issue tracker related to core and assumptions.
+Separate out assumptions from the core and also fix inconsistencies if any. Disabling autosimplification will break a lot of things which might take time to fix. This will also include fixing issues listed in issue tracker related to core and assumptions.
 
 ##### Week 10, 11, 12
 
