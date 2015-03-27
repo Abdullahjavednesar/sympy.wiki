@@ -138,7 +138,76 @@ The timings are with an unoptimised Kronecker substitution implementation, but d
 
 Hence, a combination of sparse representation and Kronecker substitution should give the fastest possible result in CSymPy[6].
 
-#The Plan
+##Audit of other CAS
+
+###Series Representation
+
+* Mathematica uses a class called `SeriesData` to represent a class. It uses dense representation and stores all the coefficients of the series in a list (even if some of them are zero), series variable and the expansion point.
+* GiNac uses sparse representation and stores the series in a class called `pseries` in a list of (coefficient, power) pairs. The class also stores other information about the series like expansion point, etc. They have a function that lets the user to convert a series into a normal expression and vice versa.
+
+It is clear that most popular CAS favour a class based representation of series. However, there is no consensus on whether to use dense or sparse representation.
+
+##Proposed Designs
+Why switch from sum of add to class rep?
+Following are some of the important ones and my comments on them:
+
+#####1. All types of series are grouped under the same name
+The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
+
+#####2. Series expansion is slow and naive.  
+
+```py
+In [51]: %timeit s = (1/cos(y/log(y))).series(y,0, 10)
+1 loops, best of 3: 2.6 s per loop
+```
+It takes 2.5 seconds for just 10 terms!  
+```py
+%timeit t = exp(y).series(y, 0, 10)
+1 loops, best of 3: 580 ms per loop
+```
+Now, 0.58 s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
+
+######Why series is and slow 
+All elementary functions like, `log`, `exp`, `sin`, etc have their series expansion calculated by naively using their Taylor expansion formula. However, much more efficient algorithms do exist. In fact, `rs_log` and `rs_exp` are already implemented in `ring_series` and are much faster than the naive methods that are currently used. A comparison:
+```py
+In [53]: %timeit t = log(1+y).series(y, 0, 100)
+1 loops, best of 3: 3.71 s per loop
+
+In [54]: %timeit s = rs_log(1+x, x, 100)
+100 loops, best of 3: 10.6 ms per loop
+```
+A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist. I intend to use argument reduction and series splitting for the same. I currently plan to use Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. The resulting algorithms should result in huge speed gains.
+
+#####3. Series expansions are stored as sum of core objects        
+
+I will implement sparse representation for series, on top of polynomial rings in `ring_series`. `ring_series` already uses dictionaries and lists, hence it won't be difficult. For univariate monomials the key is just the exponent of the monomial, while for multivariate polynomials, a tuple of their exponents is used. Kronecker's trick will give significant speed improvement, especially for univariate polynomials.
+```py
+In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
+In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
+In [50]: t1 = clock()
+    ...: b = rs_mul(q,q,y,101)     #Sparse multiplication
+    ...: t2 =clock()
+    ...: t2-t1
+    ...: 
+Out[50]: 0.0010459423065185547
+```
+```py
+In [56]: p = exp(y**2).series(y, 0, 100)  #Series of exp(y**2) stored as a core object
+In [57]: t1 = clock()
+    ...: a = expand(p*p) 
+    ...: t2 =clock()
+    ...: t2-t1
+    ...: 
+Out[53]: 0.0587308406829834    
+```
+Manipulation over core objects is slow by a factor of 50. This, of course is a slightly sparse series, however sparse multiplication will still be faster with dense series.
+
+Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
+
+#####4. Core has to deal with order.   
+Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
+
+#Implementation Details
 
 I plan to divide my project into three phases. At the end of each phase, we'll have something that can be merged directly into the code base. 
 
@@ -150,8 +219,6 @@ The polynomial module will have the following features/operations:
 1. A class based extensible structure compatible with Sympy  
 2. Use of sparse representation  
 3. Fast basic operations including addition, subtraction, multiplication, division  
-
-####Implementation Details
 
 There are two common ways to implement sparse multivariate polynomials-
 * The tuple representation using `std::vector` or `std::array` where we have a map in which the `vector`/`array` stores the powers of the variables and an `int` or `rational` stores the coefficient.
@@ -237,10 +304,7 @@ The best way to represent a series class is debatable and not so straightforward
  
 The `FormalSeries` is an abstract type and different types of series are subclassed to it. To me, it seems to be the most intuitive structure as addition of other series like, `FourierSineSeries` etc, is seamless. I have added a basic Python implementation based on this structure a little later in my proposal.
 
-The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issues. Following are some of the important ones and my comments on them:
-
-#####1. All types of series are grouped under the same name
-The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
+The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issues. 
 
 To solve this I propose to implement a class based representation as described earlier.
     
@@ -305,58 +369,6 @@ or
 R, x = Ring("x", QQ)
 f = FormalPowerSeries(x**2 + 2*x + 1, prec=3)
 ```
-#####2. Series expansion is slow and naive.  
-
-```py
-In [51]: %timeit s = (1/cos(y/log(y))).series(y,0, 10)
-1 loops, best of 3: 2.6 s per loop
-```
-It takes 2.5 seconds for just 10 terms!  
-```py
-%timeit t = exp(y).series(y, 0, 10)
-1 loops, best of 3: 580 ms per loop
-```
-Now, 0.58 s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
-
-######Why series is and slow 
-All elementary functions like, `log`, `exp`, `sin`, etc have their series expansion calculated by naively using their Taylor expansion formula. However, much more efficient algorithms do exist. In fact, `rs_log` and `rs_exp` are already implemented in `ring_series` and are much faster than the naive methods that are currently used. A comparison:
-```py
-In [53]: %timeit t = log(1+y).series(y, 0, 100)
-1 loops, best of 3: 3.71 s per loop
-
-In [54]: %timeit s = rs_log(1+x, x, 100)
-100 loops, best of 3: 10.6 ms per loop
-```
-A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist. I intend to use argument reduction and series splitting for the same. I currently plan to use Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. The resulting algorithms should result in huge speed gains.
-
-#####3. Series expansions are stored as sum of core objects        
-
-I will implement sparse representation for series, on top of polynomial rings in `ring_series`. `ring_series` already uses dictionaries and lists, hence it won't be difficult. For univariate monomials the key is just the exponent of the monomial, while for multivariate polynomials, a tuple of their exponents is used. Kronecker's trick will give significant speed improvement, especially for univariate polynomials.
-```py
-In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
-In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
-In [50]: t1 = clock()
-    ...: b = rs_mul(q,q,y,101)     #Sparse multiplication
-    ...: t2 =clock()
-    ...: t2-t1
-    ...: 
-Out[50]: 0.0010459423065185547
-```
-```py
-In [56]: p = exp(y**2).series(y, 0, 100)  #Series of exp(y**2) stored as a core object
-In [57]: t1 = clock()
-    ...: a = expand(p*p) 
-    ...: t2 =clock()
-    ...: t2-t1
-    ...: 
-Out[53]: 0.0587308406829834    
-```
-Manipulation over core objects is slow by a factor of 50. This, of course is a slightly sparse series, however sparse multiplication will still be faster with dense series.
-
-Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
-
-#####4. Core has to deal with order.   
-Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
 
 Hence, in this phase I will:
 
