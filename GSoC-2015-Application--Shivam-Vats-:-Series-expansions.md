@@ -305,6 +305,7 @@ However, use of templates leads to a less readable code. I will decide the best 
 * The Polynomial class will store the polynomial, its degree and will have arithmetic operations `add`, `sub`, `mul`, etc defined for polynomials. This will be the layer visible to the user. However, it is currently slow due to overhead of `RCP`. Further, to be able to store multivariate polynomials, it needs to use `std::vector`. However, `std::vector` allocates memory on the heap and is hence slow.  
 * A faster `vector` that uses static allocation will solve this issue. See [Piranha's static vector](https://github.com/bluescarni/piranha/blob/master/src/static_vector.hpp) for reference. 
 * The `dict_` will eventually use a fast integer type that switches between machine `int` and `mpz`, depending on the size.[Implementation of smart integer class](https://github.com/certik/piranha/tree/intmpz)
+* The class will have user functions like `eval`, `invert`, `poly_from_list`. More functions will be added to give this module a similar level of functionality as Piranha
 
 #####The fast layer: 
 
