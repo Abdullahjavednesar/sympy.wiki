@@ -7,9 +7,11 @@
 
 **University**: [Delhi Technological University, India](http://dce.edu)
 
-**Github/IRC**: [aktech](https://github.com/aktech/sympy)
+**Github/IRC**: [aktech](https://github.com/aktech)
 
 **Website/Blog**: [iamit.in](http://iamit.in/) | [blog.iamit.in](http://iamit.in/blog)
+
+**Timezone** :  IST (UTC +5:30)
 
 ## Personal Background
 I am a 3rd year undergraduate pursuing Bachelor of Technology in **Mathematics and Computing** Engineering at Delhi Technological University, India. I have been consistently exposed to the field of Mathematics since my high school, and have taken courses in Higher Mathematics including Abstract Algebra, Linear Algebra, Real Analysis, Discrete Mathematics, Advanced Engineering Mathematics - I,II & III as well as in Computer Science including Data Structures and Algorithm Design & Analysis in my Graduation. 
@@ -23,11 +25,11 @@ In SymPy my Favorite feature is the Solvers & Integral Modules, since it impleme
 I also own a copy of Mathematica 10 & Maple 18, which will help me in comparing the results obtained through my implementations in SymPy to ensure correctness.
 
 # Contributions to SymPy
-I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community. I have made 19 Pull Requests out of which 17 were merged.
+I started playing with SymPy for my coursework in mid November 2014 & made my first contribution in December 2014, Since then I have been consistently contributing and learning from the great community. I have made 19 Pull Requests out of which 17 were merged. Following is the list of all the Merged and unmerged Contributions in chronological order.
 
 * **(Merged)** [PR #8647](https://github.com/sympy/sympy/pull/8647) : `Fix sign Error in Unrad Function in Solvers` `unrad` is used to simplify radicals, it had a minor sign error, for some type of Equations like: `(root(x + 1, 5) - root(x, 3))` which returned wrong answer. It was quite easy to fix. Fix Issue #8622.
 
-* **(Merged)** [PR #8684](https://github.com/sympy/sympy/pull/8684) : Solve return solution for Equation where denominator becomes 0 in cases where equal terms cancel out on both sides of equation, For Equations like: For Equations like: `x + 1/x == 1/x` or `x**2 - 1/(x**2 - 4) == 4 - 1/(x**2 - 4)`: Earlier it returned `+/- 2` as the solution, which is wrong as it makes the denominator `Zero` Fixed that by unevaluating the expression, while processing the Equation. 
+* **(Merged)** [PR #8684](https://github.com/sympy/sympy/pull/8684) : Solve return solution for Equation where denominator becomes 0 in cases where equal terms cancel out on both sides of equation, For Equations like: `x + 1/x == 1/x` or `x**2 - 1/(x**2 - 4) == 4 - 1/(x**2 - 4)`: Earlier it returned `+/- 2` as the solution, which is wrong as it makes the denominator `Zero` Fixed that by unevaluating the expression, while processing the Equation. 
 Fix Issue #8666
 
 * **(Merged)** [PR #8700](https://github.com/sympy/sympy/pull/8700) : Function to Rewrite `gamma` as `Factorial`, Rewrite of this kind is very useful in case of combinatorial simplification. Earlier we could only rewrite factorial in terms of `gamma`, but with the help of this PR, we can do vice-versa also. 
@@ -209,19 +211,19 @@ Out[18]:
   - Secondly we have some inconsistency in the behaviour of  `solve_linear_system` and `solve_poly_system` :
 
 ``` 
-    In []: M = Matrix([[1,2,0],[3,-4,1]])
-    In []: solve_linear_system(M,x,y)
+    In []: M = Matrix([[1,2,0], [3,-4,1]])
+    In []: solve_linear_system(M, x, y)
     Out[]: {x: 1/5, y: -1/10}
 
-    In []: solve_linear_system(m,[x,y])
+    In []: solve_linear_system(m, [x, y])
     Out[]: []
 
-    In [32]: e = [x+2*y,3*x-4*y-1]
+    In [32]: f = [x + 2*y, 3*x - 4*y - 1]
 
-    In []: solve_poly_system(e,x,y)
+    In []: solve_poly_system(f, x, y)
     Out[]: [(1/5, -1/10)]
 
-    In []: solve_poly_system(e,[x,y])
+    In []: solve_poly_system(e, [x, y])
     Out[]: [(1/5, -1/10)]
 ```
   - Currently Most of these functions are used sparsely inside SymPy's code base, given the frequency with which linear
@@ -368,10 +370,10 @@ Out[]: False
 * Sets to Boolean & Boolean to set Transformations for multivariate sets and Boolean.
 
 ```
-In[]: (x**2 + y**2 < 1).as_set(r, theta)
+In []: (x**2 + y**2 < 1).as_set(r, theta)
 Out[]: {(r⋅cos(θ), r⋅sin(θ)) | r, θ ∊ [0, 1] × [0, 2⋅π]}
 
-In[]: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
+In []: Interval(0, 1)*Interval(0, 3).as_relational(x, y)
 Out[]: x ≥ 0 ∧ y ≥ 0 ∧ x ≤ 1 ∧ y ≤ 3
 ```
 
@@ -399,7 +401,7 @@ Out[]: {(1/5, -1/10)}
 
 In[]: M = Matrix([[-3, 2, -6, 6], [5, 7, -5, 6], [1, 4, -2, 8]])
 
-In []: linsolve(M, (x, y))
+In []: linsolve(M, (x, y, z))
 Out[]: {(-2, 3, 1)}
 ```
 
@@ -448,13 +450,13 @@ To solve equations involving exponents, the trick is to get the variables all on
 x + exp(x**2) = 0
 1 = -x*exp(-x**2)
 
-Squaring both sides
+# Squaring both sides
 1 = (x**2)*(exp(-2*x**2))
 
-Multiply by -2 on both sides
+# Multiply by -2 on both sides
 -2 = (-2*x**2)*(exp(-2*x**2))
 
-Taking LambertW on both sides:
+# Taking LambertW on both sides:
 LambertW(-2) = LambertW((-2*x**2)*(exp(-2*x**2)))
 LambertW(-2) = -2*x**2
 
@@ -560,7 +562,11 @@ In `sympy.calculus`
 
 > In general, a singularity is a point at which an equation, surface, etc., blows up or becomes degenerate. Singularities are often also called singular points.
 
-`Singularities` function is dependent on the `solve`.
+As of now the singularities submodule in sympy.calculus.singularities supports only rational functions. I would extend this for more general usage, though we can't have a General Singularity finder, as for that we would need a perfect solver & that is an Ideal situation. This function is implemented in popular Computer Algebra Systems as `singular()` in Maple and `Singularity()` in Mathematica as well.
+
+`Singularities` function is heavily dependent on the `solve`.
+
+The User API is given below:
 
 Arguments:
 * Function
@@ -636,7 +642,7 @@ In [1]: cos(x).is_decreasing(Interval(S.pi, 2*S.pi))
 Out[1]: False
 ```
 
-* `is_strictly_decreasing()` TODO
+* `is_strictly_decreasing()`
 
 **If `f(b) < f(a)` for all `b > a`, the function is said to be strictly decreasing.**
 
