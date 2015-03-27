@@ -429,11 +429,11 @@ The series class written in Phase II will serve as a model for CSymPy. It is muc
 
 ####Write Sage wrappers
 
-To allow CSymPy to be used with Sage, I will write Python wrappers. This won't be particularly difficult as the basic steps will be similar to interfacing SymPy with CSymPy, for which wrappers have already been written:
-     * Convert Sage data types to CSymPy's types
-     * Add `_sage_` methods
-     * Add missing methods required by Sage objects, like `as_real_imag`, etc
-Part of this stage will also be to write extensive tests as all corner cases will need to be covered. The wrapper will allow sage to use the fast core of CSymPy.
+To allow CSymPy to be used with Sage, I will write Python wrappers. This won't be particularly difficult as the basic steps will be similar to interfacing SymPy with CSymPy, for which wrappers have already been written:    
+     * Convert Sage data types to CSymPy's types    
+     * Add `_sage_` methods    
+     * Add missing methods required by Sage objects, like `as_real_imag`, etc    
+Part of this stage will also be to write extensive tests as all corner cases will need to be covered. The wrapper will allow sage to use the fast core of CSymPy.   
 
 ##Timeline
 
@@ -442,11 +442,12 @@ Part of this stage will also be to write extensive tests as all corner cases wil
 * **Note 2:** I will be writing the tests and documentation for every class and function as I implement it.  
 
 ###Community Bonding Period (1st May to 24th May) 
-I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base and review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1. A number of design decisions have to be made in my project. I will discuss and finalize some of them during this period.
-* Decide which framework to use with Polynomials
-* Decide what should be added to `ring_series`
-* Get in touch with Mario and other contributors for their views
-* Implement static vector
+I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base and review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1. A number of design decisions have to be made in my project. I will discuss and finalize some of them during this period.     
+
+* Decide which framework to use with Polynomials    
+* Decide what should be added to `ring_series`    
+* Get in touch with Mario and other contributors for their views    
+* Implement static vector    
 
 ###Community Bonding Period Week 1 & 2
 
