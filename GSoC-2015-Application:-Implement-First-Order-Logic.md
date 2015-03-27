@@ -206,11 +206,8 @@ Define a complete set of 11 rules from classical First-Order logic [1].
     >>> exist_intro_ant= Rule( [P.subs(y,x),Q] , [Exists(x,P), Q] )
     >>> exist_intro_suc= Rule( P.subs(y,x) , Exists(x,P) )
     >>> equals         = Rule( [], Eq(t,t) )
-    >>> substitution   = Rule( P.subs(t,x), [t=t', P.subs(s,x)] )
+    >>> substitution   = Rule( P.subs(t,x), [Eq(t,s), P.subs(s,x)] )
     >>> first_order_logic = (assumption, antecedent, cases, contrapositive, or_intro_ant, or_intro_suc1, or_intro_suc2, exist_intro_ant, exist_intro_suc, equals, substitution)
-
-
-### Prove a theorem First-Order Logic Theorem
 
 Define Group Theory axioms (using strings for intuitive demonstration), and prove a formula as follows:
 
@@ -235,26 +232,26 @@ SymPy's Printing System will allow printing symbol strings nicely to Latex. Also
 
 ## If I Have Enough Time (Electives)
 
-I hope to implement other logics which are not more general than first-order logic. This should be simple with the interface above.
+I hope to implement other logics which are not more general than first-order logic. This should be simple with the interface above. I also hope to implement Second-Order Logic, but this requires more general objects. I will think about this.
+
 
 I hope to transform formulas to different forms by operating on the formulas with rules. These different forms are useful for various proof methods. For example, the Resolution proof method uses formulas in conjunctive normal form (CNF) and in Skolem form. The Tableaux method requires the formula in Skolem form and in negation normal form (NNF). Herbrand form is required to apply Herbrand's theorem. Prenex normal form (PNF) is an intermediate step in many transformations.
 
-I hope I have time to implement other proof methods using the above Rules class. The Resolution method iteratively applies one resolution rule. The Tableaux method applies rules to break down each connective into its constituent parts eventually get to atomic formulas.
+I hope I have time to implement other proof methods using the above Rules class. The Resolution method iteratively applies a single resolution rule. The Tableaux method applies rules to break down each connective into its constituent parts eventually getting atomic formulas.
 
-Model theory looks at structures, for example, a group structure is an underlying set with a binary function and a constant. I hope to build structures, such as group structures, and test them against group axioms. Of course tests only finish for finite structures.
+Model theory looks at structures, for example, a group structure is an underlying set with a binary function and a constant. I hope to build structures, such as group structures, and test whether they are a model of group axioms. Of course tests only finish for finite structures.
 
-I hope to implement Second-Order Logic, but this requires more general objects, namely, symbols can represent sets. I will think about this.
 
 
 
 
 # Timeline
 
-May 29: Expand alphabet to that of first-order logic.
+May 29: Support the alphabet of First-Order Logic.
 
 June 5: Define Classes for Terms and Formulas. Create arbitrary terms and formulas. Debug.
 
-June 12: Define Rules class.
+June 12: Define the Rules class.
 
 June 19: Write rules, debug Rules class.
 
@@ -262,7 +259,7 @@ June 26: Apply rules to formulas. Prepare and submit mid-term evaluation.
 
 July 3: Implement method of sequents to automate proof steps using rules.
 
-July 10: Debug previous task.
+July 10: Debug method of sequents.
 
 July 17: Test proving actual theorems in group theory. Debug.
 
@@ -272,7 +269,7 @@ July 31: Elective. Perhaps create tests for whether a structure satisfies a sets
 
 Aug 7: Elective. Perhaps define translations to various canonical/standard/normal forms (e.g. Skolem normal form)
 
-Aug 14: Elective, Perhaps write fun tutorials with actual interesting mathematical theorems, e.g. from group theory.
+Aug 14: Elective. Perhaps write fun tutorials with interesting mathematical theorems, e.g. from group theory.
 
 Aug 21: Clean up. Pencils down.
 
