@@ -1,4 +1,7 @@
 
+Note: This is close to the final draft.
+
+
 
 
 # SymPy - Implement First-Order Logic
@@ -6,7 +9,7 @@
 
 # The Person
 
-I have a Master's degree in Math from a Tier 1 Math Department in the USA. (Will post personal info to Melange)
+I have a Master's degree (with thesis) in Math from a Tier 1 Math Department in the USA. (Will post personal info to Melange)
 
 
 # The Programmer
@@ -68,7 +71,7 @@ The goal of this GSoC project is to (1) build the underlying logic objects such 
 
 
 
-## Building Objects
+## 1. Building Objects
 
 SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic Module supports Predicate logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", and an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
 
@@ -122,7 +125,7 @@ Additional objects may be needed for proofs. I will use Python lists of formulas
 
 
 
-## Operations On Objects
+## 2. Operations On Objects
 
 Logics (e.g. Predicate and First-Order) use rules to operate from existing formulas to a new formula. This new formula can be an inference step in a proof method, or a new convenient form of the original formula(s).
 
@@ -163,15 +166,9 @@ Based on these steps, one can verify a proof:
  - Automatic theorem proving faces an exponentially growing search for the steps to a proof, so complicated theorems are impractical to prove. Some methods are faster for certain theorems. I hope to implement methods of tableaux and resolution. I am just a Pure Math student so I am not familiar with the heuristics yet.
 
 
-### Printing, Parsing, and Exporting
-
-SymPy's Printing System will allow printing symbol strings nicely to Latex. Also, I will make an interface to parse and export for use with other theorem provers such as Coq.
 
 
-
-
-
-## Prove Some Theorems
+## 3. Prove Some Theorems
 
 This part should be easy, but may rewire lots of debugging. 
 
@@ -230,15 +227,24 @@ Note that this proof actually requires 34 inference steps, each using a rule of 
 
 
 
+## 4. Printing, Parsing, and Exporting
+
+SymPy's Printing System will allow printing symbol strings nicely to Latex. Also, I will make an interface to parse and export for use with other theorem provers such as Coq.
 
 
-## IF TIME IS KIND
+
+## If I Have Enough Time (Electives)
 
 I hope to implement other logics which are not more general than first-order logic. This should be simple with the interface above.
 
-I also hope to implement Second-Order Logic, but this requires more general objects, namely, symbols can represent sets. I will think about this.
+I hope to transform formulas to different forms by operating on the formulas with rules. These different forms are useful for various proof methods. For example, the Resolution proof method uses formulas in conjunctive normal form (CNF) and in Skolem form. The Tableaux method requires the formula in Skolem form and in negation normal form (NNF). Herbrand form is required to apply Herbrand's theorem. Prenex normal form (PNF) is an intermediate step in many tranformations.
 
-Model theory looks at structures, for example, a group structure, ie an underlying set with a binary function and an identity constant. I hope to build structures, such as group structures, and test them against group axioms. Of course this test only finishes for finite groups.
+I hope I have time to implement other proof methods using the above Rules class. The Resolution method iteratively applys one resolution rule. The Tableaux method applys rules to break down each connective into its constituent parts eventually get to atomic formulas.
+
+Model theory looks at structures, for example, a group structure is an underlying set with a binary function and a constant. I hope to build structures, such as group structures, and test them against group axioms. Of course tests only finish for finite structures.
+
+I hope to implement Second-Order Logic, but this requires more general objects, namely, symbols can represent sets. I will think about this.
+
 
 
 
