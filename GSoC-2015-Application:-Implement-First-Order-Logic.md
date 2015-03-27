@@ -1,5 +1,5 @@
 
-Note: This is close to the final draft. Please give feedback in the mailing list :)
+Note: This is approaching the final draft. Please give feedback in the mailing list :)
 
 
 
@@ -127,7 +127,7 @@ Additional objects may be needed for proofs. I will use Python lists for the pro
 
 ## 2. Operations On Objects
 
-Logics (e.g. Propositional and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal form.
+Logics (e.g. Propositional and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal forms.
 
 The goal is to let the user define arbitrary rules(!). And then build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
 
@@ -141,7 +141,7 @@ Schematically, modus ponens is above and double negation is:
     --------
        P    
 
-Note that double negation is obvious, but is 100% necessary to teach a computer how step forward in a proof.
+Note that double negation is obvious, but sometimes necessary to have.
 
 Next, define a logic as a set of these rules:
 
@@ -163,14 +163,14 @@ Based on these steps, one can verify a proof:
 
  - Some rules require iterating over an arbitrary sized formula, and will need to be defined as Python functions.
 
- - Automatic theorem proving faces an exponentially growing search for the steps to a proof, so complicated theorems are impractical to prove. Some methods are faster for certain theorems. I hope to implement methods of tableaux and resolution. I am just a Pure Math student so I am not familiar with the heuristics yet.
+ - Automatic theorem proving faces an exponentially growing search for the steps to a proof, so complicated theorems are impractical to prove. Some methods are faster for certain theorems. I am just a Pure Math student so I am not familiar with the heuristics yet.
 
 
 
 
 ## 3. Prove Some Theorems
 
-This part should be easy, but may rewire lots of debugging. 
+This part should be easy, but may require lots of debugging. 
 
 
 ### Propositional Logic
