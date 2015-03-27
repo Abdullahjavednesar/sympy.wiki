@@ -7,12 +7,12 @@ Note: This is close to the final draft.
 # SymPy - Implement First-Order Logic
 
 
-# The Person
+# Person
 
-I have a Master's degree (with thesis) in Math from a Tier 1 (according to the AMS) Math Department. (Will post personal info to Melange)
+I have a Master's degree (with thesis) from an AMS ranked "tier-1" school. (Will post personal info to Melange)
 
 
-# The Programmer
+# Programmer
 
 I learned SymPy in an academic course on symbolic computation. I am new to git, but I have used SVN at work. I use vim and Linux Mint. My preferred scripting language is Python. My preferred language for optimized code is C.
 
@@ -40,7 +40,7 @@ My favorite thing about SymPy is symbolic calculations. For example, during my M
 I am qualified to complete this project because of my academic and employment history. I fell in love with Mathematical Logic a year ago. But my courses have been in Pure Math, which lacks programming assignments. I look forward to finally implementing what I have been studying. I will invest my whole Summer to this project at 40+ hours per week (actually, I expect to work 80 hours per week).
 
 
-# The Project
+# Project
 
 ## Introduction
 
