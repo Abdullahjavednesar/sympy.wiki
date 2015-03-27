@@ -431,6 +431,7 @@ The series class written in Phase II will serve as a model for CSymPy. It is muc
 To allow CSymPy to be used with Sage, I will write Python wrappers. This won't be particularly difficult as the basic steps will be similar to interfacing SymPy with CSymPy, for which wrappers have already been written:
      * Convert Sage data types to CSymPy's types
      * Add `_sage_` methods
+     * Add missing methods required by Sage objects, like `as_real_imag`, etc
 Part of this stage will also be to write extensive tests as all corner cases will need to be covered. The wrapper will allow sage to use the fast core of CSymPy.
 
 ##Timeline
