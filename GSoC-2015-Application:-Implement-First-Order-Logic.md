@@ -57,7 +57,7 @@ Logic is elegant - one needs only to define objects and operations from objects 
 (where the top two formulas logically infer the bottom. In SymPy, the code will be
 
     >>> P,Q,R,S = symbols('P,Q,R,S')
-    >>> modus_ponens = Rule( (P>>Q,P) , Q )
+    >>> modus_ponens = Rule( [P>>Q,P] , Q )
     >>> modus_ponens( [R,R>>S], S)
     True
 
@@ -79,9 +79,9 @@ SymPy provides a great foundation to build alphabets and objects. SymPy's existi
 
 Objects such as formulas and terms can be built with SymPy Expression Trees. In propositional logic, formulas will be built as follows:
 
-    >>> phi,psi,eta,zeta = symbols('phi,psi,eta,zeta')
-    >>> chi = Or(phi,psi)
-    >>> zeta = And(chi,Not(chi))
+    >>> phi,psi = symbols('phi,psi')
+    >>> formula1 = Or(phi,psi)
+    >>> formula2 = And(phi,Not(phi))
 
 Note that zeta (above) is obviously false, but must exist symbolically.
 
@@ -106,7 +106,7 @@ Functions are a function symbol followed by some number of terms. Similarly for 
     True
     >>> isinstance(myRel,Formula)
     True
-    >>> isinstance( And(R,Eq(myFunc,y)) , Formula)
+    >>> isinstance( And(myRel,Eq(myFunc,y)) , Formula)
     True
 
 Quantifiers are built from a variable and a formula.
@@ -118,7 +118,7 @@ Quantifiers are built from a variable and a formula.
 
 ### Objects Needed for Proofs
 
-Additional objects may be needed for proofs. I will use Python lists of formulas for method of sequents. The tableaux method requires a tree of formulas. I hope I have time to implement the tableaux method, because it is elegant.
+Additional objects may be needed for proofs. I will use Python lists for the proof method of sequents. The tableaux method requires a tree of formulas. I hope I have time to implement the tableaux method, because it is elegant.
 
 
 
