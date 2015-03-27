@@ -3,7 +3,7 @@
 
 # Person
 
-I have a Master's degree (with thesis) from an AMS ranked "tier-1" school. (Will post personal info to Melange)
+I successfully defended a Master's thesis in Math. My department is ranked "tier-1" (highest tier) by the American Math Society (AMS). (Will post personal info to Melange)
 
 
 # Programmer
