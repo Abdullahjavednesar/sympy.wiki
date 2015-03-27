@@ -387,20 +387,25 @@ We want CSymPy to be used in as many languages as possible. Further, we also wan
 
 ##Timeline
 
-* **Note 1:** I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. My summer vacation starts on 30th April. Hence, I will start coding a month earlier than the GSoC coding period, effectively giving me 4 months to complete the project.Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
+* **Note 1:** I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. My summer vacation starts on 30th April. Hence, I will start coding a month earlier than the GSoC coding period, effectively giving me 4 months to complete the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
 
 * **Note 2:** I will be writing the tests and documentation for every class and function as I implement it.  
 
-###Community Bonding Period (1st May to 24th May) and Week 1 & 2
-I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base and review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1.  
-
+###Community Bonding Period (1st May to 24th May) 
+I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base and review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1. A number of design decisions have to be made in my project. I will discuss and finalize some of them during this period.
+* Decide which framework to use with Polynomials
+* Decide what should be added to `ring_series`
+* Get in touch with Mario and other contributors for their views
 * Implement static vector
+
+###Community Bonding Period Week 1 & 2
+
 * Get the interface-layer of polynomials ready for merge
 * Finish fast integer implementation 
 * Modify the polynomial class to use fast integers and add functions
 
 ### Week 3 
-* Implement Kronecker substitution along with low-level polynomials.
+* Implement Kronecker substitution along with fast polynomials.
 
 ###Week 4
 * Benchmark the fast poly and optimise it
@@ -409,16 +414,17 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 ###Week 5
 * Complete `ring_series`
 
-### Week 6 
+### Week 6 and 7 
 * Finalize series class design and set up basic structure
+* Buffer to finish all pending tasks for mid term evaluation
 
-###Week 7
+###Week 8
 * Implement basic series functionality in Sympy and get it merged 
 
-### Week 8 and 9
+### Week 9 and 10
 * Port the basic series structure to C++
 
-### Week 10 and 11
+### Week 11
 * Implement additional functions
 * Benchmark the implementation against existing systems
 
@@ -428,7 +434,7 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 * Buffer period
 
 ###Post GSoC
-There will still be a lot of work left, especially in CSymPy's polynomial module. I would like to continue my work on it. I would also help by fixing bugs and reviewing pull requests to Sympy and CSymPy.
+There will still be a lot of work left, especially in CSymPy's polynomial module. I would help in fixing bugs and reviewing pull requests to Sympy and CSymPy.
  
 ##How I fit in
 
