@@ -65,7 +65,6 @@ Wall time: 85.8 ms
 To overcome this, Aaron suggested a tiered handler system. Handlers are fast but they do not provide provide features like testing inconsistencies by using know facts which SAT solvers do. We should have a system which should start from handlers and eventually go to SAT solver till it finds the answer. You can read ref. [1] to know more about why handlers are not sufficient.
 
 
-
 ---
 
 ### Execution
@@ -89,11 +88,9 @@ To overcome this, Aaron suggested a tiered handler system. Handlers are fast but
 
  Another way is to let the `Symbol` objects have assumptions on them but enable a lazy accumulation of assumptions. This will run code only when it is needed making things faster. It'll have some limitations too e.g. it won't be able to detect inconsistency in `assume(Q.positive(Symbol('x', negative=True))` where as the previous one will do. Although this method has lesser barrier for implementation, it'll create problem while removing old assumptions in the long run.
 
-3. Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made.
+3. Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
 
-4. Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
-
-5. Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
+4. Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made.Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
 
 ---
 
@@ -102,14 +99,55 @@ To overcome this, Aaron suggested a tiered handler system. Handlers are fast but
 From my past experiences I can say that things can change in a very small period of time. For example, some bug comes up which has to be fixed before anything more can be done. However, I'll propose a tentative timeline for this one too after discussing the plan of execution with my mentor. This, at least, helps in keeping tab on how much you are lagging.
 
 
+##### Pre GSoC period
+
+Start working towards merging ref. [8] and work on ways to improve SAT solvers.
+
+Start working on am experimental idea to write done the combinations of common facts and then pre-compute the possible results in a different thread at bootp. Later on, this can be used to deduce answers a little faster by just checking in the table. As of now, I'm not sure how it'll affect performance of normal routines. I'll post a report very soon. This is similar to caching except that cache system replaces old/unused stuff in the memory.
+
+I would also like to give my idea a try on managing context without using assuming. This can be done by having another name in Symbols say `assump_name` and using this one to store in `global_assumptions` rather than the original one.
+
+For example:
+
+```
+>>> # Since there is no x in global_assumptions yet, this will set
+>>> # assump_name to 'x_0' 
+>>> x = Symbol('x', real=True)
+>>> def my_func():
+>>>     x = Symbol('x', positive=True)
+>>>     # This will check global_assumptions for 'x_0', if found it'll set
+>>>     # the assump_name to 'x_<next_index>' and have the
+>>>     # assumptions in global_assumptions with the same name.
+```
+
 ##### Community Bonding Period
 
-As I'm already a SymPy developer I'll not waste time learning basic things about SymPy. I can use this time to start working on my project. The speed might be slow as I'll have exams during this period.
+As I'm already a SymPy developer I'll not waste time learning basic things about SymPy. I can use this time to start working on my project. The speed might be slow as I'll have exams during this period. In this period I'll start fixing inconsistencies between both assumptions.
 
+##### Week 1, 2, 3
+
+In this period I'll mainly focus on improving ref. [8] and get it merged into the master. I'll also try to complete ref. [5].
+
+##### Week 4, 5, 6
+
+Work on exec. 1. i.e. enabling new assumptions to read old assumptions. I'll start with first method proposed in exec. 2. This includes fixing the blocking cache issues. The target of this period will be to have this one working with full tests and documentation.
+
+##### Week 6, 7, 8, 9
+
+Separate out assumptions from the core and also fix inconsistencies if any. This will also include fixing issues listed in issue tracker related to core and assumptions.
+
+##### Week 10, 11, 12
+
+Catch up time.
+
+* I'll spend this time towards merging unmerged work.
+* Documenting everything.
+* Do anything left to kickstart new assumptions.
+* Writing regression tests and benchmarks.
 
 ---
 
-### Background Work and Programming Skills
+### Background and Programming Skills
 
 I am a third year undergraduate student of Information Systems at BITS Pilani, India. I've been contributing to SymPy for over an year and was accepted as a student in GSoC'14. The basic version of my project was shipped in the latest release. It's not fully complete though. I'll try to improve it in future.
 
@@ -153,10 +191,11 @@ I've been using git and GitHub for more than two years and I think that I've mas
 
 ---
 
-
 ### Notes
 
 * Some part of this proposal has been taken directly from [Aaron's post](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4) on the mailing list as I agree with them.
+
+* Although not stated in the timeline, I'll be sending pull requests often to make sure that reviewing is easier. This also increases the chance of getting things merged into the master.
 
 * I have no commitment during summer which means I'm free to work completely on my project.
 
