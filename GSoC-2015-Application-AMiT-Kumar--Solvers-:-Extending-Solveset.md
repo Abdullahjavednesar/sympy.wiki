@@ -215,7 +215,7 @@ Out[18]:
     In []: solve_linear_system(M, x, y)
     Out[]: {x: 1/5, y: -1/10}
 
-    In []: solve_linear_system(m, [x, y])
+    In []: solve_linear_system(M, [x, y])
     Out[]: []
 
     In [32]: f = [x + 2*y, 3*x - 4*y - 1]
@@ -223,9 +223,10 @@ Out[18]:
     In []: solve_poly_system(f, x, y)
     Out[]: [(1/5, -1/10)]
 
-    In []: solve_poly_system(e, [x, y])
+    In []: solve_poly_system(f, [x, y])
     Out[]: [(1/5, -1/10)]
 ```
+  - `solve_linear_system()` fails when the variables are given inside an iterable, Whereas `solve_poly_system()` has a consistent output, it handles different input formats.
   - Currently Most of these functions are used sparsely inside SymPy's code base, given the frequency with which linear
 systems are employed in mathematics, this inconsistency is unacceptable.
 
@@ -427,7 +428,7 @@ Matrix([
 
 ```
 
-#### III. 'Solving Transcendental Equations'
+#### III. Solving Transcendental Equations
 (Equations solvable by LambertW function)
 
 
@@ -472,7 +473,7 @@ The structure of the Hint System will be borrowing some ideas from SymPy’s ODE
 ```python
 def solveset(f):
 
-preprocess_solve(f)  # Pre-processing of Equation takes place here.
+preprocess_function(f)  # Pre-processing of Equation takes place here.
 
 hint = classify_solver()
 # Required solver will be called based on the hints returned by classify_solve()
@@ -484,8 +485,8 @@ solve_<hint>(f)
 ```
 
 ```python
-def preprocess_solve(f)
-# Pre- processing the Equation, which involves routines for 
+def preprocess_function(f)
+# Pre - processing the Equation, which involves routines for 
 # Rewriting the Equation in a form which makes it easier to solve, and
 # Decomposition of function to simpler functions, as mentioned in 
 # the example above in the 'Basic Idea'
@@ -528,7 +529,7 @@ This structure will provide a convenient and user friendly way for adding new so
 
 * For solving multivariate equations, the order of variables should be given as input, so that we don't need to return dict of variable and value.
 * We can return consistent Set output using `ProductSet`.
-* Here also the order of variables entered in the input will will decide the order of variable set in the `ProductSet`.
+* Here also the order of variables entered in the input will decide the order of variable set in the `ProductSet`.
 * If the Equation has more variables than equation, then the variable to be solved for will be returned in terms of other dependent symbols in the Equation.  
 
 1). Multivariate functions with non point solution:
@@ -677,7 +678,7 @@ I will have my exams till 3rd week of May, thereafter I will start right away. A
 Work on 
 * Creating the Basic structure for Rewriting and Decomposition Framework, as mentioned above in the Basic Idea.
 * Create solver classification function and helper functions. <br />
-(Note: The Linear system solver and LambertW Solver are more concrete problems, that's the reason they would be implemented before this.)
+(Note: The Linear system solver and LambertW Solver are more concrete problems, that's the reason they would be implemented before this, as suggested by @hargup)
 
 #### Week 7 & 8
 Start working on
@@ -729,8 +730,8 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
 * [9] [Convert from a system of linear equations to a matrix](https://groups.google.com/forum/#!topic/sympy/Wqs1OhTBexg/discussion)
 * [10] [MathWorks: Convert set of linear equations to matrix form](http://in.mathworks.com/help/symbolic/equationstomatrix.html)
-* [10] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
-* [11] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
-* [12] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
-* [13] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
-* [14] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
+* [11] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
+* [12] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
+* [13] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
+* [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
+* [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
