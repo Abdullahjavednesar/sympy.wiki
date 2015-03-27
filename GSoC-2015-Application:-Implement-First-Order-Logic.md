@@ -178,12 +178,12 @@ This part should be easy, but may require lots of debugging.
 Build a Propositional Logic rule as follows:
 
     >>> P,Q = symbols('P,Q')
-    >>> modus_ponens = Rule( (P>>Q,P) , Q )
+    >>> modus_ponens = Rule( [P>>Q,P] , Q )
 
 Prove a theorem from this logic:
 
     >>> formula_to_prove = Q
-    >>> my_axioms = []
+    >>> my_axioms = [P>>Q,P]
     >>> my_proof = Prove( modus_ponens, my_axioms, formula_to_prove )
 
 This will be a one-step proof, namely, just apply the modus ponens rule.
