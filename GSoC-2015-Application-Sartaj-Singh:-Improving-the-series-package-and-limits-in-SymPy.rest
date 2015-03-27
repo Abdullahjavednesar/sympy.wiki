@@ -470,8 +470,8 @@ Applicability Criteria
 
 This algorithm can be applied if the following conditions are fulfilled
 
--  Applies on expressions of the form `p_{n}/q_{n}` where
-   `pn, qn \to \infty` when `n \to \infty`
+-  Applies on expressions of the form `pn/qn` where
+   :math:`pn, qn \to \infty` when :math:`n \to \infty`
 
 -  qn should be asymptotically *strictly* monotonous
 
