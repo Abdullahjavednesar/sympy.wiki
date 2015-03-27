@@ -44,7 +44,7 @@ I am qualified to complete this project because of my academic and employment hi
 
 ## Introduction
 
-SymPy is well0suited to support many types of logics. SymPy's symbols represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formuals, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
+SymPy is well suited to support many types of logics. SymPy's symbols represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formuals, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
 
 The goal of this GSoC project is to write a generic SymPy Logic Module which allows implementing arbitrary Propositional and First-Order Logics, and perhaps others.
 
