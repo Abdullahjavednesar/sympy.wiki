@@ -44,7 +44,7 @@ I am qualified to complete this project because of my academic and employment hi
 
 ## Introduction
 
-SymPy is well suited to support many types of logic. SymPy's symbols can represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formuals, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
+SymPy is well suited to support many types of logic. SymPy's symbols can represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formulas, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
 
 The goal of this GSoC project is to write a generic SymPy Logic Module which allows implementing arbitrary Propositional and First-Order Logics, and perhaps others.
 
@@ -129,13 +129,13 @@ Additional objects may be needed for proofs. I will use Python lists for the pro
 
 Logics (e.g. Propositional and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal form.
 
-The goal of this GSoC project is to define arbitrary rules(!). And then to build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
+The goal is to let the user define arbitrary rules(!). And then build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
 
     >>> P,Q = symbols('P,Q')
     >>> modus_ponens = Rule( (P>>Q,P) , Q )
     >>> double_negation = Rule( (Not(Not(P)) , P )
 
-Schematically, modus ponens is above and doubel negation is:
+Schematically, modus ponens is above and double negation is:
 
       ~~P 
     --------
@@ -237,9 +237,9 @@ SymPy's Printing System will allow printing symbol strings nicely to Latex. Also
 
 I hope to implement other logics which are not more general than first-order logic. This should be simple with the interface above.
 
-I hope to transform formulas to different forms by operating on the formulas with rules. These different forms are useful for various proof methods. For example, the Resolution proof method uses formulas in conjunctive normal form (CNF) and in Skolem form. The Tableaux method requires the formula in Skolem form and in negation normal form (NNF). Herbrand form is required to apply Herbrand's theorem. Prenex normal form (PNF) is an intermediate step in many tranformations.
+I hope to transform formulas to different forms by operating on the formulas with rules. These different forms are useful for various proof methods. For example, the Resolution proof method uses formulas in conjunctive normal form (CNF) and in Skolem form. The Tableaux method requires the formula in Skolem form and in negation normal form (NNF). Herbrand form is required to apply Herbrand's theorem. Prenex normal form (PNF) is an intermediate step in many transformations.
 
-I hope I have time to implement other proof methods using the above Rules class. The Resolution method iteratively applys one resolution rule. The Tableaux method applys rules to break down each connective into its constituent parts eventually get to atomic formulas.
+I hope I have time to implement other proof methods using the above Rules class. The Resolution method iteratively applies one resolution rule. The Tableaux method applies rules to break down each connective into its constituent parts eventually get to atomic formulas.
 
 Model theory looks at structures, for example, a group structure is an underlying set with a binary function and a constant. I hope to build structures, such as group structures, and test them against group axioms. Of course tests only finish for finite structures.
 
