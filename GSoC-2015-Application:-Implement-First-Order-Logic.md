@@ -127,7 +127,7 @@ Additional objects may be needed for proofs. I will use Python lists for the pro
 
 ## 2. Operations On Objects
 
-Logics (e.g. Predicate and First-Order) use operations (inference rules) to derive new formula from existing formualas. These rules are used when proving formulas and and when converting formulas to a normal form.
+Logics (e.g. Predicate and First-Order) use operations (inference rules) to derive new formula from existing formulas. These rules are used when proving theorems and when converting formulas to a normal form.
 
 The goal of this GSoC project is to define arbitrary rules(!). And then to build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
 
