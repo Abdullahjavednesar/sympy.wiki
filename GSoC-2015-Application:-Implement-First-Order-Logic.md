@@ -9,7 +9,7 @@ Note: This is close to the final draft.
 
 # The Person
 
-I have a Master's degree (with thesis) in Math from a Tier 1 Math Department in the USA. (Will post personal info to Melange)
+I have a Master's degree (with thesis) in Math from a Tier 1 (according to the AMS) Math Department. (Will post personal info to Melange)
 
 
 # The Programmer
