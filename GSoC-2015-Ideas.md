@@ -45,6 +45,24 @@ it is already been implemented, if it is enough work to constitute a Summer's
 worth of coding, if it is not too much work, and if it is within the scope of
 our project.
 
+### Please use the below Idea Template to Mention Ideas
+
+## Title
+
+**Potential Mentors**: (Mentors Involved/will be with the Idea)
+
+**Status**: (What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
+
+**Idea**: (Specify your idea with proper explanation)
+
+**Involved Software**: (Any other Software Involved that works along with your idea)
+
+**Difficulty**: (difficulty in working with the idea)
+
+**Prerequisite Knowledge**: (any prerequisite knowledge or approach needed)
+
+
+
 # Potential Mentors
 
 If you are willing to mentor, please add yourself here.  In parentheses, put
