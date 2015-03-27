@@ -1,3 +1,5 @@
+>>> PDF version of proposal is available `here https://drive.google.com/file/d/0B_sM0JPx_040MXIxVzlvTFo1MjA/view?usp=sharing>` <<<
+
 Sympy currently lacks a proper structure for handling and manipulating
 series. All the series related functionality is defined as methods in
 *Expr* class. I plan to give the series package a concrete structure
