@@ -255,6 +255,10 @@ systems are employed in mathematics, this inconsistency is unacceptable.
 
         ![](https://github.com/aktech/sandbox/blob/master/xlw.gif?raw=true)
 
+     * Writing the above in more General Form:
+     
+        ![](https://github.com/aktech/sandbox/blob/master/lamsomething.gif?raw=true)
+     
      * Denoting `LambertW(x)` with `W(x)` Replacing x -> `W(z)`, we get:
      
         ![](https://github.com/aktech/sandbox/blob/master/zw.gif?raw=true)
@@ -263,7 +267,7 @@ systems are employed in mathematics, this inconsistency is unacceptable.
     
        ![](https://github.com/aktech/sandbox/blob/master/lwsome.gif?raw=true)
        
-       The above result is very useful in solving equations.
+       The above results are very useful in solving equations.
        
     * Real branches of LambertW function:
       - If x is real then for `-1/e <= x < 0` there are two possible values of W(x) (or `LambertW(x)`):
@@ -459,6 +463,8 @@ x + exp(x**2) = 0
 
 # Taking LambertW on both sides:
 LambertW(-2) = LambertW((-2*x**2)*(exp(-2*x**2)))
+
+# Using the result LambertW of ('something' times exponential of 'something') is 'something' (See Result above in LambertW notes): 
 LambertW(-2) = -2*x**2
 
 x = I*sqrt(LambertW(-2)/2)  # Answer!
@@ -590,6 +596,9 @@ Out[]: {2}
 
 ##### 2. General Methods in Differential Calculus
 
+Calculus techniques can be applied to a wide variety of problems in real life. Quite Often, we construct a function
+as a mathematical model of some problem and then analyze the function and its derivatives to gain information about the original problem.
+To know about the nature of function in an Interval, it's quite important to know it's monotonicity, and having methods like is_increasing(), is_decreasing(), is_monotonic(), etc can be pretty useful.
 
 * `is_monotonic()`
 
@@ -735,3 +744,4 @@ Since `solveset` is still in sandbox mode, to finally help it end up as a defaul
 * [13] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
 * [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
 * [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
+* [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
