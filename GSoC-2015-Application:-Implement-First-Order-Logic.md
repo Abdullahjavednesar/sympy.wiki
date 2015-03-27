@@ -1,9 +1,3 @@
-
-Note: This is approaching the final draft. Please give feedback in the mailing list :)
-
-
-
-
 # SymPy - Implement First-Order Logic
 
 
@@ -83,7 +77,7 @@ Objects such as formulas and terms can be built with SymPy Expression Trees. In 
     >>> formula1 = Or(phi,psi)
     >>> formula2 = And(phi,Not(phi))
 
-Note that formula2 (above) is obviously false, but must exist symbolically.
+Note that zeta (above) is obviously false, but must exist symbolically.
 
 
 ### First-Order Alphabet and Objects
@@ -272,5 +266,14 @@ Aug 7: Elective. Perhaps define translations to various canonical/standard/norma
 Aug 14: Elective. Perhaps write fun tutorials with interesting mathematical theorems, e.g. from group theory.
 
 Aug 21: Clean up. Pencils down.
+
+
+
+# Patch/Code Requirement
+
+(a very simple patch)
+
+https://github.com/sympy/sympy/pull/9206
+
 
 
