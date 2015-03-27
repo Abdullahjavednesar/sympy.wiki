@@ -13,11 +13,11 @@
 
 My name is Shivam Vats, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. 
 
-I use Ubuntu 14.04 LTS on my workstation and Vim (with some really cool extensions) as my primary text editor. I've been using Winpdb for debugging for some time now, and think it's really awesome. I've been coding in C and C++ for over 3 years and in Python for under a year and am proficient in all three of them now. I was introduced to Cython while working on CSymPy and I find it very interesting.
+I use Ubuntu 14.04 LTS on my workstation and Vim (with some really cool extensions) as my primary text editor. I've been using Winpdb for debugging and understanding the code flow, for some time now, and think it's really awesome. I've been coding in C and C++ for over 3 years and in Python for under a year and am proficient in all three of them now. I was introduced to Cython while working on CSymPy and I find it very interesting.
+
+I am very much interested in robotics and work for the Autonomous Ground Vehicle group of my college. I have worked on and implemented Bayesian filters (mostly Kalman and Extended Kalman) to solve the problem of localization of a car.
 
 My mathematical background is sufficient for the project, with relevant courses taken being Discrete Mathematics, Computational Number Theory, Linear Algebra, Numerical Methods, ODE and PDE. I am also familiar with real and complex analysis and abstract algebra.
-
-I also have interest in robotics and work on the software and artificial intelligence aspects of the autonomous ground vehicle team of my college.
 
 #Contributions
 
@@ -331,8 +331,7 @@ A factor of 2300 is simply too much to ignore. Similar efficient methods to calc
 
 #####3. Series expansions are stored as sum of core objects        
 
-I will implement sparse representation for series, on top of polynomial rings in `ring_series` using a dictionary. For univariate monomials the key is just the exponent of the monomial.(**Do we need Kronecker's trick for use as dict key in Sympy?**) Kronecker's substitution trick will further speed it up.
-
+I will implement sparse representation for series, on top of polynomial rings in `ring_series`. `ring_series` already uses dictionaries and lists, hence it won't be difficult. For univariate monomials the key is just the exponent of the monomial, while for multivariate polynomials, a tuple of their exponents is used. Kronecker's trick will give significant speed improvement, especially for univariate polynomials.
 ```py
 In [48]: from sympy.polys.ring_series import rs_exp, rs_mul
 In [49]: q = rs_exp(x**2, x, 101)  #Series of exp(x**2) stored in a sparse dictionary
@@ -448,3 +447,6 @@ My project will build entire modules for series expansion and polynomials from s
 8. https://groups.google.com/forum/#!topic/sage-gsoc/WbmAJAaGlhs
 9. http://arxiv.org/pdf/0712.4046.pdf?origin=publication_detail
 10. https://github.com/sympy/csympy/pull/374
+11. [Mailing list discussion on my proposal](https://groups.google.com/forum/#!topic/sympy/TVEp72mZ3Uo)
+12. [Discussions on gitter with Ondrej](https://gitter.im/sympy/csympy)
+13. [Pull request by Mario](https://github.com/sympy/sympy/pull/609)
