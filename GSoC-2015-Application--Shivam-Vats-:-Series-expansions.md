@@ -90,7 +90,7 @@ Now take p evaluated at ![10^5](https://github.com/shivamvats/sandbox/blob/maste
 
 #The Project  
 
-My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with Mathematica, Maple and Ginac. The new Series class in Sympy will significantly improve the performance of series expansion.
+My proposal is to implement a fast, class-based, sparse series expansion infrastructure in CSymPy and Sympy, along with a fast Polynomial module for CSymPy, that can handle series related operations. The proposed series and Polynomials module for CSymPy will be among the fastest and comparable in speed with or faster GiNac, Mathematica, Maple. The new Series class in Sympy will significantly improve the performance of series expansion.
 
 ##Motivation
 
@@ -100,22 +100,43 @@ Most advanced algorithms for computation of limits, including Gruntz[4] (that Sy
 
 #####Why series expansion in CSymPy
 
-Following is the benchmark tests for CSymPy vs Sympy on some of the benchmarks from http://wiki.sagemath.org/symbench:
+Sage currently uses Pynac as its main symbolic engine. The core of Pynac, in turn is GiNac.
+
+Following is the benchmark[10] tests for CSymPy vs Sage on some of the benchmarks from http://wiki.sagemath.org/symbench:
 
 ```
-                                                                              Factor:
-Time for R1      CSymPy :      0.00066423 s      SymPy  :      0.14357901 s   216.15857459  
-Time for R2      CSymPy :      0.02706814 s      SymPy  :      0.09750199 s   3.60209419635 
-Time for R3      CSymPy :      0.00001597 s      SymPy  :      0.00000811 s   0.507827175955
-Time for R5      CSymPy :      0.00000691 s      SymPy  :      0.00002003 s   2.8986975398  
-Time for S1      CSymPy :      0.01834798 s      SymPy  :      2.52634192 s   137.690466198 
-Time for S2      CSymPy :      0.02388787 s      SymPy  :      9.31213713 s   389.827018064 
-Time for S3      CSymPy :      0.02070594 s      SymPy  :      1.58386302 s   76.4931715247 
-                      
+                                                                         Factor
+Time for R1     CSymPy :    0.00066423 s     Sage   :   0.0044119358 s   6.64218087108 
+Time for R2     CSymPy :    0.02706814 s     Sage   :   0.2184009552 s   8.06856160785
+Time for R3     CSymPy :    0.00001597 s     Sage   :   0.0002391338 s   14.9739386349
+Time for R5     CSymPy :    0.00000691 s     Sage   :   0.0281481743 s   4073.54186686
+Time for S1     CSymPy :    0.01834798 s     Sage   :   0.1464669704 s   7.9827300008
+Time for S2     CSymPy :    0.02388787 s     Sage   :   0.2697858810 s   11.2938441561
+Time for S3     CSymPy :    0.02070594 s     Sage   :   0.1418960094 s   6.85291319303
+Time for S3a    CSymPy :    2.09762287 s     Sage   :  14.9792959690 s   7.14108154675
+
 ```
-CSymPy clearly outperforms Sympy in all the tests by large margins[10], except R3. 
+CSymPy clearly outperforms Sage in all the tests by large margins. 
+
+Here are some benchmarks[10] against GiNac core:
+
+```
+                   CSymPy          GiNac         Factor
+Time for R1 :    0.002495569    9.078088352    3637.68276974
+Time for R2 :    0.013004237    0.015011056    1.15432039573
+Time for R3 :    0.000003073    0.000003073    1.0
+Time for R4 :    0.000005518    0.000031359    5.68303733237
+Time for S1 :    0.018381039    0.037988210    2.06670634886
+Time for S2 :    0.026061345    0.075487462    2.89652978386
+Time for S3 :    0.021999655    0.027604139    1.25475326772
+Time for S3a :   2.234145347    2.170938707    0.971708805748
+```
+
+CSymPy outperforms even GiNac core in almost all benchmark tests. Thus, CSymPy is being written with single-minded focus on speed. Moreover, the option of optional thin wrappers makes the speed easily accessible from a number of languages. 
 
 The goal of CSymPy is to be have a speed comparable or better than other CAS, including Mathematica, Ginac and Maple. All of them have robust Series and Polynomial modules. For CSymPy to be able to compete with or replace them, it has to have a robust and fast series module. A big goal of CSymPy is to replace Pynac in Sage[8]. However, compared to GiNaC, CSymPy is missing specialized polynomial manipulation and series expansion and pattern matching. My proposal will greatly further CSymPy's candidature to replace Pynac. 
+
+* Series expansion and polynomials are the core modules of any CAS, over which rest of the functionality is built. My proposal will build the core of CSymPy and prepare the base for addition of more advanced modules, all of which will benefit from the fast core. Effectively, it will give Sage a much faster alternative for symbolic computation.
 
 ###Polynomials
 
@@ -384,12 +405,12 @@ Hence, in this phase I will:
    * `sin, cos, tan`  
    * `sinh, cosh, tanh`
    * `lambert`      
-The starting point for all these functions will be pernici's unmerged pull-request[10], which includes implementations of all these functions. For further speed gains, I intend to use argument reduction and series splitting, wherever possible. Argument reduction consists of three steps:
+The starting point for all these functions will be pernici's unmerged pull-request[13], which includes implementations of all these functions. For further speed gains, I intend to use argument reduction and series splitting, wherever possible. Argument reduction consists of three steps:
    * Transform the argument into a reduced argument
    * Calculate individual series
-   * Combine the series using functional identities, eg. elementary addition formulas of sin, cos, etc.
-I plan to implement them by using Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. 
-I can add more functions at this stage if time permits. It can be decided by discussing with the mentor.
+   * Combine the series using functional identities, eg. elementary addition formulas of sin, cos, etc.     
+ 
+I plan to implement them by using Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. Even porting of [13] will result in significant speed-up. I can add more functions at this stage if time permits. It can be decided by discussing with the mentor.
  
 2. Add more user functions to finish `ring_series`.
 3. Add methods to the series class so that it can use the functions of `ring_series`
@@ -405,9 +426,12 @@ The series class written in Phase II will serve as a model for CSymPy. It is muc
 * In Python, we can not customise Python dictionary and list to become faster. In C++, there is  no such restriction. Series will be stored in a fast hashtable that uses Kronecker's trick with multivariate series.
 * Series will use the fast `vector` of polynomial module and the fast `integer` class.
 
-####Write Python wrappers
+####Write Sage wrappers
 
-We want CSymPy to be used in as many languages as possible. Further, we also want it to work seamlessly with Sympy. Hence, I will write Python wrappers that will make it work with Sympy. This will not take much time, as Python wrappers have already been written for most of functions. I will add the required classes and methods for series expansion and polynomials.
+To allow CSymPy to be used with Sage, I will write Python wrappers. This won't be particularly difficult as the basic steps will be similar to interfacing SymPy with CSymPy, for which wrappers have already been written:
+     * Convert Sage data types to CSymPy's types
+     * Add `_sage_` methods
+Part of this stage will also be to write extensive tests as all corner cases will need to be covered. The wrapper will allow sage to use the fast core of CSymPy.
 
 ##Timeline
 
@@ -453,8 +477,8 @@ I have been contributing to Sympy-CSymPy for over 6 months now. I am very much f
 * Benchmark the implementation against existing systems
 
 ### Week 12 and 13
+* Write Sage wrappers
 * Finish pending tasks
-* Write Python wrappers
 * Buffer period
 
 ###Post GSoC
@@ -480,3 +504,4 @@ My project will build entire modules for series expansion and polynomials from s
 11. [Mailing list discussion on my proposal](https://groups.google.com/forum/#!topic/sympy/TVEp72mZ3Uo)
 12. [Discussions on gitter with Ondrej](https://gitter.im/sympy/csympy)
 13. [Pull request by Mario](https://github.com/sympy/sympy/pull/609)
+14. https://github.com/sympy/csympy/pull/408
