@@ -119,7 +119,24 @@ The goal of CSymPy is to be have a speed comparable or better than other CAS, in
 
 ###Polynomials
 
-A polynomial module is the backbone of any CAS. It finds application in solving equations, factorization, series expansion, mechanics, Physics, and so on. Sympy's current `poly` module is quite robust and extensive and hence should serve as a model for CSymPy too. 
+A polynomial module is the backbone of any CAS. It finds application in solving equations, factorization, series expansion, mechanics, Physics, and so on. Series expansion, when used for functions evaluations  and approximation, is effectively a polynomial. Thus, the core of series expansion will be CSymPy's polynomial module. All the optimized algorithms will be implemented in this module. The series module will merely be its client. This way, as and when Polynomials are improved, series expansion will improve automatically. Sympy's current `poly` module is quite robust and extensive and hence should serve as a model for CSymPy too. 
+
+##Audit of other CAS
+
+###Series Representation
+
+* Mathematica uses a class called `SeriesData` to represent a class. It uses dense representation and stores all the coefficients of the series in a list (even if some of them are zero), series variable and the expansion point.
+* GiNac uses sparse representation and stores the series in a class called `pseries` in a list of (coefficient, power) pairs. The class also stores other information about the series like expansion point, etc. They have a function that lets the user to convert a series into a normal expression and vice versa.
+
+It is clear that most popular CAS favour a class based representation of series. However, there is no consensus on whether to use dense or sparse representation.
+
+###Polynomial representation
+
+* Piranha is quite similar to what we want Polynomial to be capable of, in CSymPy. Piranha uses templates everywhere in its code. Consequently, its polynomials are totally generic, i.e, one can create a polynomial over any ring and with any type of exponents. It uses Kronecker's substitution trick for polynomial multiplication and also has a special static implementation of vectors that is faster than `std::vector`.
+
+#Proposed Design
+
+##Sparse Polynomials
 
 However, Polynomial representation is predominantly dense in Sympy. Using a dense representation makes sense only for univariate polynomials. The number of terms of a dense multivariate polynomial is huge. Consider a completely dense polynomial in k variables of total degree ![n_1..n_k](https://github.com/shivamvats/sandbox/blob/master/Images/mulvar.gif). Then the number of terms of this polynomial is as large as ![frac](https://github.com/shivamvats/sandbox/blob/master/Images/densfrac.gif). Suppose k = 5 and n = 50, assuming that coefficients are native 32–bit integers and are stored in an array, then we would need almost 80 GiB of memory to hold this kind of polynomial in a true dense representation[7]. Though such a purely dense polynomial is rarely encountered, a sparse representation will be faster and more efficient than a dense one. Even for polynomials of small degrees, sparse representation gives comparable speed[5].
 
@@ -138,21 +155,12 @@ The timings are with an unoptimised Kronecker substitution implementation, but d
 
 Hence, a combination of sparse representation and Kronecker substitution should give the fastest possible result in CSymPy[6].
 
-##Audit of other CAS
+##Class for Series Expansion 
 
-###Series Representation
-
-* Mathematica uses a class called `SeriesData` to represent a class. It uses dense representation and stores all the coefficients of the series in a list (even if some of them are zero), series variable and the expansion point.
-* GiNac uses sparse representation and stores the series in a class called `pseries` in a list of (coefficient, power) pairs. The class also stores other information about the series like expansion point, etc. They have a function that lets the user to convert a series into a normal expression and vice versa.
-
-It is clear that most popular CAS favour a class based representation of series. However, there is no consensus on whether to use dense or sparse representation.
-
-##Proposed Designs
-Why switch from sum of add to class rep?
-Following are some of the important ones and my comments on them:
+The current approach in Sympy in which a series is simply a core object, i.e, a sum of core objects, has worked quite well till now. Its design is very simple, yet it supports a wide range of operations. However, the current design puts a lot of constraints on it, the most important being, slow speed. Due to this, the Sympy series design cannot be used in CSymPy. Following are the major issues with it and my comments about them:
 
 #####1. All types of series are grouped under the same name
-The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type.
+The user never knows what series to expect when, he calls the `series` function and he has absolutely no information about the properties of the series from its data type. There are different types of series, with markedly different properties. In many cases, it is advantageous to know what series to expect, so that one can make series specific optimizations in one's code. For example, if one knows that one should expect a Taylor series, on calling a function, he need not bother about handling negative exponents, if he, let's assume, wants to transfer the series to a different data structure.
 
 #####2. Series expansion is slow and naive.  
 
@@ -167,7 +175,7 @@ It takes 2.5 seconds for just 10 terms!
 ```
 Now, 0.58 s might not seem much, but when used in an algorithm that needs repeated calls for series expansion, for example PyDy, the total time taken is exorbitant.    
 
-######Why series is and slow 
+######Why series expansion is slow 
 All elementary functions like, `log`, `exp`, `sin`, etc have their series expansion calculated by naively using their Taylor expansion formula. However, much more efficient algorithms do exist. In fact, `rs_log` and `rs_exp` are already implemented in `ring_series` and are much faster than the naive methods that are currently used. A comparison:
 ```py
 In [53]: %timeit t = log(1+y).series(y, 0, 100)
@@ -176,7 +184,7 @@ In [53]: %timeit t = log(1+y).series(y, 0, 100)
 In [54]: %timeit s = rs_log(1+x, x, 100)
 100 loops, best of 3: 10.6 ms per loop
 ```
-A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist. I intend to use argument reduction and series splitting for the same. I currently plan to use Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. The resulting algorithms should result in huge speed gains.
+A factor of 2300 is simply too much to ignore. Similar efficient methods to calculate power series of elementary functions do exist.
 
 #####3. Series expansions are stored as sum of core objects        
 
@@ -205,7 +213,7 @@ Manipulation over core objects is slow by a factor of 50. This, of course is a s
 Sparse representation based power series based polynomial rings is partially implemented in `polys/ring_series.py` based on the work of Mario Pernici. However, a greater part of his work is unmerged (https://github.com/sympy/sympy/pull/609/files). The best approach is to build on his representation and complete it. Such an approach will give the best speed[2].  
 
 #####4. Core has to deal with order.   
-Core need not bother about the `order` of the series. The series instance stores its order. When required to be printed, the series can be printed along with its order term in the proper format.
+Core should not bother about the `order` of the series. Core does not have specialized data structures and algorithms to handle the Order term. Hence, we can treat the `Order` term as another series, on which the regular rules of series expansion work. When required to be printed, the series can be printed along with its order term in the proper format.
 
 #Implementation Details
 
@@ -221,6 +229,7 @@ The polynomial module will have the following features/operations:
 3. Fast basic operations including addition, subtraction, multiplication, division  
 
 There are two common ways to implement sparse multivariate polynomials-
+
 * The tuple representation using `std::vector` or `std::array` where we have a map in which the `vector`/`array` stores the powers of the variables and an `int` or `rational` stores the coefficient.
 * Hashtable implementation using Kronecker substitution: We pack the exponents into one integer, e.g. if each requires 8 bits, then we need a total of 24 bits and we can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So we pack them into one integer, and then use that integer as the key in the hashtable. Then, multiplying two monomials means, the final key is got by adding the keys of the operands. For example, if we have a monomial ![monomial](https://github.com/shivamvats/sandbox/blob/master/Images/poly.gif), we can use 502030 as its key in the hashtable that maps (5,2,3) with (3).
 
@@ -305,8 +314,6 @@ The best way to represent a series class is debatable and not so straightforward
 The `FormalSeries` is an abstract type and different types of series are subclassed to it. To me, it seems to be the most intuitive structure as addition of other series like, `FourierSineSeries` etc, is seamless. I have added a basic Python implementation based on this structure a little later in my proposal.
 
 The reason I want to  implement it in Sympy first, is twofold. First, experimenting with code is much easier in Python, than in C++. So, a lot of variations can be tried. Once, we agree on a particular design, I will port it to CSymPy. And secondly, series expansion in Sympy does suffer from a number of issues. 
-
-To solve this I propose to implement a class based representation as described earlier.
     
 A semi-working example involving univariate series on `QQ`:  
 ```py
@@ -377,7 +384,12 @@ Hence, in this phase I will:
    * `sin, cos, tan`  
    * `sinh, cosh, tanh`
    * `lambert`      
-I can add more functions at this stage if time permits. It can be decided by discussion with the mentor.
+The starting point for all these functions will be pernici's unmerged pull-request[10], which includes implementations of all these functions. For further speed gains, I intend to use argument reduction and series splitting, wherever possible. Argument reduction consists of three steps:
+   * Transform the argument into a reduced argument
+   * Calculate individual series
+   * Combine the series using functional identities, eg. elementary addition formulas of sin, cos, etc.
+I plan to implement them by using Modern Computer Arithmetic by Richard P. Brent and Paul Zimmermann for reference. 
+I can add more functions at this stage if time permits. It can be decided by discussing with the mentor.
  
 2. Add more user functions to finish `ring_series`.
 3. Add methods to the series class so that it can use the functions of `ring_series`
