@@ -199,13 +199,19 @@ namespace CSymPy {
     }
 }  //CSymPy
 ```
+* The coefficients of the polynomial may belong to a ring. There are two ways to allow them to be generic:  
+   * The polynomial class can store that information in a `ring` member variable, so that operations specific to that ring can be dispatched on the specific ring. This will be less flexible but simpler to implement and read. 
+   * We will use templates to allow for any ring to be used and make polynomials fully generic, i.e, control the types of both the exponents and the coefficients. 
+`Polynomial<int, Rational> f;`
+Creates a polynomial with integer coefficients and rational exponents.
+However, use of templates leads to a less readable code. I will decide the best approach to implement by discussing with my mentor.
 * The Polynomial class will store the polynomial, its degree and will have arithmetic operations `add`, `sub`, `mul`, etc defined for polynomials. This will be the layer visible to the user. However, it is currently slow due to overhead of `RCP`. Further, to be able to store multivariate polynomials, it needs to use `std::vector`. However, `std::vector` allocates memory on the heap and is hence slow.  
-
-* A faster `vector` that uses static allocation will solve this issue. See [Piranha's static vector](https://github.com/bluescarni/piranha/blob/master/src/static_vector.hpp) for reference. (**Explain more!!**)
+* A faster `vector` that uses static allocation will solve this issue. See [Piranha's static vector](https://github.com/bluescarni/piranha/blob/master/src/static_vector.hpp) for reference. 
 * The `dict_` will eventually use a fast integer type that switches between machine `int` and `mpz`, depending on the size.[Implementation of smart integer class](https://github.com/certik/piranha/tree/intmpz)
 
 #####The fast layer: 
-This will be implemented on rings so as to be able to use optimisations specific to particular rings.(**Elaborate. IMPORTANT**) It will basically be a wrapper around a hashtable implemented using Kronecker substitution. Consequently, it will be much faster.  
+
+It will basically be a wrapper around a fast hashtable implemented using Kronecker substitution. Consequently, it will be much faster. 
 ```cpp
 vector<long int, fast_int> 
 poly(map_vecint_int dict){    //vecint stores the exponents of the monomials in a 
@@ -382,28 +388,34 @@ We want CSymPy to be used in as many languages as possible. Further, we also wan
 
 ##Timeline
 
-* **Note 1:** I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
-Moreover, my summer vacation starts on 30th April. Hence, I will start coding a month earlier, effectively giving me 4 months to complete the project.
+* **Note 1:** I have no major plans for summer. Contributing 40-50 hours a week will not be a problem as I will try my best to learn as much as I can, during the project. My summer vacation starts on 30th April. Hence, I will start coding a month earlier than the GSoC coding period, effectively giving me 4 months to complete the project.Though my classes start in mid July, it won't be an issue as I won't have any tests or exams then.
 
 * **Note 2:** I will be writing the tests and documentation for every class and function as I implement it.  
 
 ###Community Bonding Period (1st May to 24th May) and Week 1 & 2
-I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base, review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1.  
+I have been contributing to Sympy-CSymPy for over 6 months now. I am very much familiar with the community, their code base and review process. Hence, I won't need to spend time learning the basics and will be productive from Day 1.  
 
 * Implement static vector
 * Get the interface-layer of polynomials ready for merge
 * Finish fast integer implementation 
 * Modify the polynomial class to use fast integers and add functions
 
-### Week 3, 4 and 5 
+### Week 3 
 * Implement Kronecker substitution along with low-level polynomials.
+
+###Week 4
 * Benchmark the fast poly and optimise it
+* Write Python wrappers
+
+###Week 5
 * Complete `ring_series`
 
-### Week 6 and 7 
+### Week 6 
 * Finalize series class design and set up basic structure
+
+###Week 7
 * Implement basic series functionality in Sympy and get it merged 
-* 
+
 ### Week 8 and 9
 * Port the basic series structure to C++
 
