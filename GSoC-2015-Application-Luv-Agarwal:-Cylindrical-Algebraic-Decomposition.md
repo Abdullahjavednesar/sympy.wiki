@@ -250,8 +250,7 @@ Output: a polynomial over Q and an isolating interval representing β<br/>
 (fnew, fnew_interval)
 ```
 
-Algorithm:
-TODO
+Algorithm: NORMAL in Reference [4]
 
 
 ##### 4. isolate_roots
@@ -306,10 +305,37 @@ Current status:
 ```
 
 ##### 6. define_base
-TODO
 
+Input: root cell, Proj<sup>r-1</sup>(A)
+
+Output: Represent children of root cell using polynomial inequalities in free variables
+
+Algorithm:
+```
+   if no of free variables == 0:
+       return ()
+   if len(cells.childrens) == 1: # single cell representing (-∞, ∞)
+       return (-∞ < x1 < ∞)
+   calculate the sign of each polynomial over each children of root cell using `signj`
+   def = [None]*(len(rootcell.children))
+   for cell in rootcell.children:
+       index = rootcell.index(cell)
+       if index%2 != 0: # section
+           # let the poly representing this cell be B
+           # (a/b, c/d) is it's sample point
+           def[index] = (And(B = 0, b*x1 - a > 0, d*x1 - c < 0))
+       else: # sector
+           # let the poly representing the cell just before and after this cell be B1, B2
+           # (a/b, c/d) is it's sample point
+           def[index] = (And(B1 > 0, B2 < 0, b*x1 - a > 0, d*x1 - c <0))
+   return def
+```
 ##### 7. define
-TODO
+
+Input: cell at level k, substituted projection polys at level k+1 i.e. Proj<su>r-(k+1)</sup>(A)(cell)
+Output: Represent children of input cell using polynomial inequalities in free variables
+
+Algorithm: Reference [1]
 
 ##### 8. choose
 
@@ -319,17 +345,23 @@ Output: return a cell c<br/>
 Algorithm: As I mentioned earlier there can be various choices on the basis of which we choose cells. For different type of problems different strategies takes different amount of time. May be we can implement choose in multiple ways and associate a name with each way which will be passed in `cylindrically_decompose` as argument `choose_type` with a default value set to the best possible choose SymPy can detect for that particular problem.
 
 ##### 9. signg
-Input: square free polynomials and cells with isolating intervals in increasing order.<br/>
-Output: a 2-d array of of size <b>no of cells</b> by <b>input polynomials</b> in which index <b>i</b> by <b>j</b> gives the sign of jth polynomial over ith cell <br/>
+Input: basis set of projection polys (leading coeff of each poly = 1), cell<br/>
+Output: a 2-d array of of size <i>len(cell.children)</i> by <i>input polynomials</i> in which index <b>i</b> by <b>j</b> gives the sign of jth polynomial over ith cell <br/>
 
-Algorithm: TODO
-
+cells = cell.children
+Algorithm: As the odd indexed cells contain all the roots of input basis set, so by iterating on the following rules we can get sign of each polynomial over each cell:
+```
+1. sign of every poly on the last cell will be +ve as each poly (as leading coeff of each poly = 1)
+1. sign of a poly is zero only on the cell which is represented by this poly. (let's call this cell as c<sub>i</sub>)
+2. sign of this poly on c<sub>i-1</sub> will be opposite it's sign on c<sub>i+1</sub>
+```
 ##### 10. signj
-Input: projection polynomials of kth level and cells at that level<br/>
+Input: projection polynomials of kth level, cell at level k-1<br/>
 Output: sign of each projection polynomial over each cell represented in a form of a 2-d array<br/>
 
-Algorithm: TODO
-
+cells = cell.children
+basis set, degree of occurrences = basis(projection polynomials)
+Algorithm: it uses signg to compute the signs of basis set and then manipulate the degree of occurrences along with the calculated signs to compute the sign of each projection polynomial. For complete algo Refer algorithm signj of [2]
 
 ##### 11. evaltv
 
@@ -462,7 +494,8 @@ I will blog weekly about my progress at http://luvagarwal.blogspot.in/
 
 
 ## How do I fit in?
-I have been reading and thinking about CAD and it's implementation for about 1.5 months. Though it initially took me time to pick up it's concepts as I was not familiar with abstract algebra and the papers were difficult to read but now I hold a clear picture of it's structural elements, different enhancements and challenges in my mind. For now I may have missed or misthought some of it's implementation in SymPy but I can cover those things before gsoc and I feel confident about the successful completion of this project.
+I have been reading and thinking about CAD and it's implementation for about 1.5 months. Though it initially took me time to pick up it's concepts as I was not familiar with abstract algebra and the papers were difficult to read but now I hold a clear picture of it's structural elements, different enhancements and challenges in my mind. For now I may have missed or misthought some of it's implementation in SymPy but I can cover those things before and while gsoc period and I feel confident about the successful completion of this project. Also I have gone through all the references in references section except ref [5] which builds a strong base for the completion of the project.
+
 
 ## Other Applications:
 1. Obtain complex solutions of inequalities - Replace the complex variables with a pair of real variables and express each poly in terms of complex and real part.
@@ -475,3 +508,5 @@ I have been reading and thinking about CAD and it's implementation for about 1.5
 [4]: Loos, R. G. K., and Collins G. E. Resultant Algorithms for Exact Arithmetic on Algebraic Numbers<br/>
 [5]: Cylindrical Algebraic Decomposition using validated numerics by Adam W. Strzebonski<br/>
 [6]: [Implement comparison of algebraic numbers](https://groups.google.com/d/msg/sympy/Ujznd13xfgw/LPaqaWnbr40J)
+[7]: Cylindrical Algebraic Decomposition I: The Basic Algorithm by Dennis S. Arnon, George E. Collins, Scot McCallum
+[8]: Companion to the Tutorial Cylindrical Algebraic Decomposition Presented at ISSAC 2004
