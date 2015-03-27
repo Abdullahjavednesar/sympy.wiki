@@ -44,7 +44,7 @@ I am qualified to complete this project because of my academic and employment hi
 
 ## Introduction
 
-SymPy is well suited to support many types of logics. SymPy's symbols represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formuals, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
+SymPy is well suited to support many types of logic. SymPy's symbols can represent Logic symbols. SymPy's Expression Trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in some First-Order Logic inference. SymPy's printing system is useful in pretty printing formuals, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
 
 The goal of this GSoC project is to write a generic SymPy Logic Module which allows implementing arbitrary Propositional and First-Order Logics, and perhaps others.
 
@@ -63,9 +63,9 @@ Logic is elegant - one needs only to define objects and operations from objects 
 
 Modus ponens is an inference step in both Propositional logic and First-Order Logic. Implementing the above is the mid-term goal of this GSoC.
 
-With objects and operations on these objects, many proof methods can be implemented. For example, Sequent Calculus methods, Tableaux methods, and Resolution methods all use these operations based on rules. Furthermore, canonical/standard/normal forms, such as CNF, DNF, NNF, PNF, Herbrand form, and Skolem form can also be created by these operations(!). Because, after all, these operations take formulas to formulas, just like modus ponens does.
+With objects and operations on these objects, many proof methods can be implemented. For example, Sequent Calculus methods, Tableaux methods, and Resolution methods all have operations based on these types of rules. Furthermore, normal forms, such as CNF, DNF, NNF, PNF, Herbrand form, and Skolem form can also be created by these operations(!). Because, after all, these operations take formulas to formulas, just like modus ponens does. I will implement the Sequent Calculus method, and I hope to have time implement Resolution and Tableaux methods. And I hope I have time to implement transformations to normal forms.
 
-The goal of this GSoC project is to (1) build the underlying logic objects such as terms and formulas, (2) allow defining arbitrary operations (rules) on those objects such as modus ponens, (3) prove some fun theorems in Propositional Logic and in First-Order Logic, and (4) parse and print these rules, logics, and proofs for use with other theorem provers such as Coq. Although this project only promises Propositional Logic and First-Order Logic, I hope I will have time at the end to implement other logics.
+The goal of this GSoC project is to (1) build the underlying logic objects such as terms and formulas, (2) allow defining arbitrary operations (inference rules) on those objects such as modus ponens, (3) prove some fun theorems in Propositional Logic and in First-Order Logic, and (4) parse and print these rules, logics, and proofs for use with other theorem provers such as Coq. Although this project only promises Propositional Logic and First-Order Logic, I hope to have time at the end to implement other logics.
 
 [1] https://en.wikipedia.org/wiki/Modus_ponens
 
@@ -73,7 +73,7 @@ The goal of this GSoC project is to (1) build the underlying logic objects such 
 
 ## 1. Building Objects
 
-SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic Module supports Predicate logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", and an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
+SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic Module supports Predicate logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", as well as an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
 
 ### Propositional Logic Objects
 
@@ -81,7 +81,7 @@ Objects such as formulas and terms can be built with SymPy Expression Trees. In 
 
     >>> phi,psi,eta,zeta = symbols('phi,psi,eta,zeta')
     >>> chi = Or(phi,psi)
-    >>> zeta = And(chi,Neg(chi))
+    >>> zeta = And(chi,Not(chi))
 
 Note that zeta (above) is obviously false, but must exist symbolically.
 
@@ -133,7 +133,7 @@ The goal of this GSoC project is to define arbitrary rules(!). And then to build
 
     >>> P,Q = symbols('P,Q')
     >>> modus_ponens = Rule((P->Q,P),Q)
-    >>> double_negation = Rule( (Neg(Neg(P)) , P)
+    >>> double_negation = Rule( (Not(Not(P)) , P)
 
 Schematically, modus ponens is above and doubel negation is:
 
@@ -149,7 +149,7 @@ Next, define a logic as a set of these rules:
 
 Finally, prove a new formula in this logic:
 
-    >>> my_axioms = (And(P,Q), Or(Neg(P),Q))
+    >>> my_axioms = (And(P,Q), Or(Not(P),Q))
     >>> formula_to_prove = OR(P,Q)
     >>> my_proof = Prove( my_logic, my_axioms, formula_to_prove )
 
