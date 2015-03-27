@@ -1,25 +1,21 @@
-## TITLE
 
-SymPy - Implement First-Order Logic
-
+# SymPy - Implement First-Order Logic
 
 
-## YOU THE PERSON
+# The Person
 
-I have a Master's degree in Math. (Will post personal info to Melange)
+I have a Master's degree in Math from a Tier 1 Math Department in the USA. (Will post personal info to Melange)
 
 
-
-## YOU THE PROGRAMMER
+# The Programmer
 
 I learned SymPy in an academic course on symbolic computation. I am new to git, but I have used SVN at work. I use vim and Linux Mint. My preferred scripting language is Python. My preferred language for optimized code is C.
 
-I have programmed in academia and professionally. In academia, I had assignments in C, C++, Python, and Matlab. Professionally I programmed in C++ and Python, and my projects included nuclear reactor simulators, computer vision for robotic surgery, and apps for Robotics Operating System.
+I have programmed in academia and professionally. In academia, I had assignments in C, C++, Python, Mathematica, and Matlab. Professionally I programmed in C++ and Python, and my projects included nuclear reactor simulators, computer vision for robotic surgery, and apps for Robotics Operating System.
 
-Python is my preferred scripting language. I have used it professionally and in coursework. Python's best features are the open source license, clean syntax, and many libraries. Many scientific computing projects are wrapped to Python. I have done some interesting things in Python, for example, I have built many Python classes, and I have used Ctypes and Cython.
+Python is my preferred scripting language. I have used it professionally and in coursework. Python's best features are the open source license, clean syntax, and many libraries. And of course, SymPy is very elegant. I have done some interesting things in Python, for example, I have built many Python classes, and I have used Ctypes and Cython.
 
-My favorite thing about SymPy is symbolic calculations. For example, during my Master's degree, I calculated spherical harmonics using the functions below:
-
+My favorite thing about SymPy is symbolic calculations. For example, during my Master's degree, I wrote the followng functions to calculate spherical harmonics symbolically (I believe something similar is now implemented in SymPy):
 
     #Define Legendre functions
     def Pnm(n,m,mu):
@@ -36,60 +32,202 @@ My favorite thing about SymPy is symbolic calculations. For example, during my M
     def Ynmc(n,m,mu,phi):
       return Pnm(n,abs(m),mu)*exp(-I*m*phi)/sqrt(2*pi)
 
-
-
-## YOU AND YOUR PROJECT
-
-The goal of this project is to implement First-Order Logic in SymPy. This project will enable SymPy to prove theorems in first-order logic. Furthermore, this project will be generic to allow later implementation of other logics, for example, it will allow proofs in the current SymPy Logic Module's Propositional ("Sentential", "Statement") logic.
-
 I am qualified to complete this project because of my academic and employment history. I fell in love with Mathematical Logic a year ago. But my courses have been in Pure Math, which lacks programming assignments. I look forward to finally implementing what I have been studying. I will invest my whole Summer to this project at 40+ hours per week (actually, I expect to work 80 hours per week).
 
-Theorem provers fall into two categories: automated theorem provers and proof assistants. Automated theorem provers unfortunately face an exponential computation time. Proof assistants are partially automated and are commonly used for proof verification. For example, the proof assistant Coq recently gained attention for verifying the Feit-Thompson theorem. After reading some "design and implementation" papers for theorem provers, I noticed that they rely on heuristic tricks. I hope to implement a classical heuristic-free first-order logic as described in [1] and [2]. This general implementation will serve as a foundation for later heuristic tricks.
 
-My summer goal is to generalize the Sympy Logic Module to support first-order logic. This entails (1) supporting the alphabet of first-order logic, (2) defining sets of rules (calculus) to recursively build first-order terms, formulas, and proofs, and (3) creating an interface to prove actual mathematical theorems, e.g. in group theory. This project focuses on first-order logic, but a framework will be generic enough to implement other logics.
+# The Project
 
-The Sympy Logic Module already supports an alphabet with formulas, connectives, and equality symbols. I will add the rest of the first-order symbols: quantifiers, variables, constants, functions, and relations. Although it is possible to use fewer connectives and quantifiers, I hope to retain five connectives (not, and, or, implies, and equivalent) and two quantifiers (forall and exists). This is an intuitive alphabet for formalizing mathematical statements, and symbol eliminations can be performed later if necessary.
+## Introduction
 
-The beauty of logic is that objects are built recursively using sets of rules (calculus). The objects of first-order logic are terms, formulas, and proofs. I will define a calculus class which can be subclassed for terms, formulas, and proofs. The calculus of terms has three rules, the calculus of formulas has five rules, and the calculus for proofs has eleven rules. With these rules, SymPy will be able to parse and build arbitrary terms, formulas, and proofs.
+SymPy is well suited to support general Logics. SymPy's symbols are powerful enough to handle Logic symbols. SymPy's Expression trees can be used to build objects such as formulas and terms. SymPy's subs() function is useful in First-Order Logic inference. SymPy's printing system will be useful in pretty printing, as well as exporting to other theorem provers such as Coq. SymPy's Logic Module provides a good foundation to generalize to arbitrary logics. The SymPy Logic GSoC project from 2014 provides many implemented functions and good ideas.
 
-Next I will create an interface for proving a formula from a given set of formulas. For example, I hope to prove formulas about groups from the axioms of group theory, and similarly for equivalence relation theory and graph theory.
+The goal of this GSoC project is to write a generic SymPy Logic Module which allows implementing arbitrary Propositional and First-Order Logics, and perhaps others.
 
-Time permitting, I hope to create an interface to build real-world structures (eg groups) and check whether they satisfy formulas such as group axioms. I also hope to build functions to put formulas into various canonical/standard/normal forms (e.g. Skolem normal form).
+Logic is elegant - to implement many logics, one only needs to define objects and operations from objects to objects. For example, Predicate Logic objects are formulas ("well-formed formulas"), and operations are inference steps such as modus ponens [1], which takes two formulas and returns a formula, schematically,
 
+     P>>Q P 
+    --------
+       Q    
 
+(where the top two formulas logically infer the bottom. In SymPy, the code will be
 
-## TIMELINE
+    >>> P,Q,R,S = Formulas('P,Q,R,S')
+    >>> modus_ponens = Rule( (P>>Q,P) , Q )
+    >>> modus_ponens(R->S, R)
+    S
 
-May 29: Expand alphabet to that of first-order logic.
+or return False if modus ponens fails. Modus ponens is an inference step in both Propositional logic and First-Order Logic. Implementing the above is the mid-term goal of this GSoC.
 
-June 5: Define a generic calculus class.
+With objects and operations on these objects, many proof methods can be implemented. For example, Sequent Calculus methods, Tableaux methods, and Resolution methods all use these operations. Furthermore, canonical/standard/normal forms, such as CNF, DNF, NNF, PNF, Herbrand form, and Skolem form can also be created by these operations(!). Because, after all, these operations take formulas to formualas, just like modus ponens does.
 
-June 12: Define calculus of terms.
+The goal of this GSoC project is to (1) build the underlying logic objects such as terms and formulas, (2) allow defining arbitrary operations (rules) on those objects such as modus ponens, (3) prove some fun theorems in Propositional Logic and in First-Order Logic, and (4) parse and print these rules, logics, and proofs for use with other theorem provers such as Coq. Although this project only promises Propositional Logic and First-Order Logic, I hope I will have time at the end to implement other logics.
 
-June 19: Define calculus of formulas.
-
-June 26: Parse and build terms and formulas using their calculus. Prepare and submit mid-term evaluation.
-
-July 3: Define calculus for proofs, excluding quantifiers rules.
-
-July 10: Continue previous task, but include quantifier rules.
-
-July 17: Test proving actual theorems in group theory. Debug.
-
-July 24: Create an interface to define mathematical structures.
-
-July 31: Create tests for whether a structure satisfies a sets of formulas.
-
-Aug 7: Define translations to various canonical/standard/normal forms (e.g. Skolem normal form)
-
-Aug 14: Write fun tutorials with actual interesting mathematical theorems, e.g. from group theory.
-
-Aug 21: Clean up. Pencils down.
+[1] https://en.wikipedia.org/wiki/Modus_ponens
 
 
 
-## REFERENCES
+## Building Objects
+
+SymPy provides a great foundation to build alphabets and objects. SymPy's existing Logic supports Predicate logic formulas, "and", "or", "implies", "equivalent", and "equals". The First-Order Logic alphabet will also need quantifiers "forall" and "exists", and an arbitrary number of relation symbols, function symbols, constant symbols, and variable symbols. Fewer symbols can be used, but these extended symbol sets allow formulas to remain intuitive. And some symbols can be eliminated once the terms and formulas are built.
+
+### Propositional Logic Objects
+
+Objects such as formulas and terms can be built with the existing SymPy Expression Trees. In propositional logic, formulas will be built as follows:
+
+    >>> phi,psi,eta,zeta = symbols('phi,psi,eta,zeta')
+    >>> chi = Or(phi,psi)
+    >>> zeta = And(chi,Neg(chi))
+
+Note that zeta (above) is obviously false, but must exist symbolically.
+
+
+### First-Order Alphabet and Objects
+
+First-Order Logic requires symbols for variables, constants, functions, and relations. Terms are either (i) constants, (ii) variables, or (iii) functions followed by terms
+
+    >>> c,d = Constants('c,d')
+    >>> x,y = Variables('x,y')
+    >>> isinstance(c,Term)
+    True
+    >>> isinstance(x,Term)
+    True
+
+
+Functions and relations are a function or relation symbol followed by some number of terms.
+
+    >>> myFunc = Function('f',(a,x,y))
+    >>> myRel = Relation('R',(c,myFunc))
+    >>> isinstance(myFunc,Term)
+    True
+    >>> isinstance(myRel,Formula)
+    True
+    >>> isinstance( And(R,Eq(myFunc,y)) , Formula)
+    True
+
+Quantifiers are built from a variable and a formula.
+
+    >>> myQuantifier = Forall(x,myRel)
+    >>> isinstance(myQuantifier,Formula)
+    True
+
+
+### Objects Needed for Proofs
+
+Additional objects are needed for certain types of proof. Proof by sequent calculus operates on seqents, which are nonempty sequences of formulas. These sequents will be built using a Python list of formulas.
+
+    >>> #let phi and theta be formulas
+    >>> mySequent = [phi,theta,theta]
+
+Other methods of proof requre different objects. For example, the tableaux method requires a tree of formulas. I hope I have time to implement the tableaux method, because it is elegant.
+
+
+
+
+
+
+## Operations On Objects
+
+Logics (e.g. Predicate and First-Order) use rules to operate from existing formulas to a new formula. This new formula can be an inference step in a proof method, or a new convenient form of the original formula(s).
+
+The goal of this GSoC project is to define arbitrary rules(!). And then to build arbitrary Logics from sets of these rules(!). Define the class Rule. Modus ponens and double negation are defined as follows:
+
+    >>> P,Q = symbols('P,Q')
+    >>> modus_ponens = Rule((P->Q,P),Q)
+    >>> double_negation = Rule( (Neg(Neg(P)) , P)
+
+Next, define a logic as a set of these rules:
+
+    >>> my_logic = (double_negation,modus_ponens)
+
+Finally, prove a new formula in this logic:
+
+    >>> my_axioms = (And(P,Q), Or(Neg(P),Q))
+    >>> formula_to_prove = OR(P,Q)
+    >>> my_proof = Prove( my_logic, my_axioms, formula_to_prove )
+
+where the proof method may be method of sequents, method of Tableaux, method of Resolution, etc. I will implement method of Sequents, and I hope time allows me to implement others.
+
+Based on these steps, one can verify a proof:
+
+    >>> verifyProof(my_logic, my_axioms, formula_to_prove, my_proof)
+
+### Some notes:
+
+ - Some rules require iterating over an arbitrary sized formula, and will need to be defined as Python functions.
+
+ - Automatic theorem proving faces an exponentially growing search for the steps to a proof, so complicated theorems are impractical to prove. Some methods are faster for certain theorems, and some heuristics are used. I hope to implement methods of tableaux and resolition. I am just a Pure Math student so I am not familiar with heuristics yet.
+
+
+### Printing, Parsing, and Exporting
+
+SymPy's Printing System will allow printing symbol strings nicely to Latex. Also, I will make an interface to parse and export for use with other theorem provers such as Coq.
+
+
+
+
+
+## Prove Some Theorems
+
+This part should be easy, but may reqire lots of debugging. 
+
+
+### Propositional Logic
+
+Build a Propositional Logic rule as follows:
+
+    >>> P,Q = symbols('P,Q')
+    >>> modus_ponens = Rule( (P->Q,P) , Q )
+
+Prove a theorem from Propositional Logic:
+
+    >>> formula_to_prove = Q
+    >>> my_axioms = []
+    >>> my_proof = Prove( modus_ponens, my_axioms, formula_to_prove )
+
+
+### First-Order Logic
+
+Define a complete set of 11 rules from classical First-Order logic [1].
+
+    >>> P,Q,R = symbols('P,Q,R')
+    >>> t,s = Term('t,s')
+    >>> x,y = variables('x,y')
+    >>> assumption     = Rule( [] , Q )
+    >>> antecedent     = Rule( [Q] , Q )
+    >>> cases          = Rule( [(P,Q),(~P,Q)] , Q)
+    >>> contrapositive = Rule( [[~P,Q],[~P,~Q]] , P )
+    >>> or_intro_ant   = Rule( [[P,R],[Q,R]] , [P|Q,R] )
+    >>> or_intro_suc1  = Rule( P, P|Q )
+    >>> or_intro_suc2  = Rule( P, Q|P )
+    >>> exist_intro_ant= Rule( [P.subs(y,x),Q] , [Exists(x,P), Q] )
+    >>> exist_intro_suc= Rule( P.subs(y,x) , Exists(x,P) )
+    >>> equals         = Rule( [], Eq(t,t) )
+    >>> substitution   = Rule( P.subs(t,x), [t=t', P.subs(s,x)] )
+    >>> first_order_logic = (assumption, antecedent, cases, contrapositive, or_intro_ant, or_intro_suc1, or_intro_suc2, exist_intro_ant, exist_intro_suc, equals, substitution)
+
+
+### Prove a theorem First-Order Logic Thearem
+
+Define Group Theory axioms (using strings for intuitive demonstration), and prove a formula as follows:
+
+    >>> group_theory_axioms = ( '∀x∀y∀z(x+y)+z=x+(y+z)','∀xx+e=x','∀x∃yx+y=e' )
+    >>> formula_to_prove = ('∀x∃yy+x=e')
+    >>> my_proof = Prove( first_order_logic, group_axioms, formula_to_prove )
+
+Note that this proof actually requires 34 inference steps, each using a rule of first-order logic, and I hope to step through it one step at a time.
 
 [1] Ebbinghaus, H.D., Flum, J., Thomas, W., Mathematical Logic Second Edition, New York: Springer, 1996.
 
-[2] Enderton, H.B., A Mathematical Introduction to Logic Second Edition, Academic Press, New York, 2001.
+
+
+
+
+## IF TIME IS KIND
+
+I hope to implement other logics which are not more general than first-order logic. This should be simple with the interface above.
+
+I also hope to implement Second-Order Logic, but this requires more general objects, namely, symbols can represent sets. I will think about this.
+
+Model theory looks at structures, for example, a group structure, ie an underlying set with a binary function and an identity constant. I hope to build structures, such as group structures, and test them against group axioms. Of course this test only finishes for finite groups.
+
+
