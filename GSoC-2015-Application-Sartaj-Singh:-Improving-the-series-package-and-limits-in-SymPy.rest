@@ -1,6 +1,6 @@
 Sympy currently lacks a proper structure for handling and manipulating
 series. All the series related functionality is defined as methods in
-\|Expr\| class. I plan to give the series package a concrete structure
+*Expr* class. I plan to give the series package a concrete structure
 for future development and improvement. I plan to do the following over
 the summer.
 
@@ -87,8 +87,7 @@ My Projects
 -----------
 
     PyChat
-        - A simple asynchronous chat client, based on *Twisted*\ 
-        framework.
+        - A simple asynchronous chat client, based on *Twisted* framework.
 
     Sub
         - Simple command line tool for downloading subtitles.
@@ -98,7 +97,7 @@ My Projects
 
     PyCross
         - Single/multiplayer TicTacToe game. Single player is based on
-        *minimax*\  algorithm and *Monte Carlo*\  Simulation.
+        *minimax* algorithm and *Monte Carlo* Simulation.
 
 All of my projects (including others) can be found on my
 `github <https://github.com/leosartaj>`__ page.
@@ -115,29 +114,29 @@ Merged PR’s
 
 -  `8985 <https://github.com/sympy/sympy/pull/8985>`__,
    `9039 <https://github.com/sympy/sympy/pull/9039>`__ - Removed
-   ``92 lvert`` (not supported by ``matplotlib``) in favor of
-   ``92 left |`` from latex(Abs)
+   ``\lvert`` (not supported by ``matplotlib``) in favor of
+   ``\left |`` from latex(Abs)
 
 -  `9105 <https://github.com/sympy/sympy/pull/9105>`__ - Fixed
-   \|exp(x).taylor\ :sub:`t`\ erm\| method, it raised \|TypeError\|
+   :code:`exp(x).taylor term` method, it raised :code:`TypeError`
    error when called (uncached).
 
--  `9139 <https://github.com/sympy/sympy/pull/9139>`__ - \|factorial(n)
-   >= 1\|, now returns \|True\| for a *nonnegative* integer \|n\|.
+-  `9139 <https://github.com/sympy/sympy/pull/9139>`__ - :code:`factorial(n)
+   >= 1`, now returns :code:`True` for a *nonnegative* integer :code:`n`.
 
 -  `9142 <https://github.com/sympy/sympy/pull/9142>`__ - Implemented
-   function \|stieltjes\| for computing stieltjes constants.
+   function :code:`stieltjes` for computing stieltjes constants.
 
 -  `9156 <https://github.com/sympy/sympy/pull/9156>`__ -
-   \|Fibonacci(n).limit(n, oo)\| and \|Lucas(n).limit(n, oo)\| returns
-   \|oo\| rather than \|Fibonacci(oo)\| and \|Lucas(oo)\|. Result is now
+   :code:`Fibonacci(n).limit(n, oo)` and :code:`Lucas(n).limit(n, oo)` returns
+   :code:`oo` rather than :code:`Fibonacci(oo)` and :code:`Lucas(oo)`. Result is now
    consistent with factorial and others.
 
 Unmerged PR’s
 ~~~~~~~~~~~~~
 
 -  `9036 <https://github.com/sympy/sympy/pull/9036>`__ - **[WIP]** Fixed
-   \|LambertW\| to give series expansion at x=0
+   :code:`LambertW` to give series expansion at x=0
 
 -  `9038 <https://github.com/sympy/sympy/pull/9038>`__ - **[WIP]**
    zero=True assumption was ignored in Limit. First approach was not
@@ -147,8 +146,8 @@ Unmerged PR’s
    Implemented Fourier sine/cosine series expansion.
 
 -  `8729 <https://github.com/sympy/sympy/pull/8729>`__ - Earlier
-   \|nan.is\ :sub:`r`\ ational()\| returned \|True\|, fixed it to return
-   \|False\|.
+   `nan.is_rational()` returned `True`, fixed it to return
+   `False`.
 
 -  `9075 <https://github.com/sympy/sympy/pull/9075>`__ - Earlier
    following type of limits computed incorrectly,
@@ -160,7 +159,7 @@ Unmerged PR’s
              1
            
 
-   Fixed it to return \|6\| (expected result)
+   Fixed it to return 6 (expected result)
 
    .. code:: python
 
@@ -172,7 +171,7 @@ Issues/Bugs Caught
 ~~~~~~~~~~~~~~~~~~
 
 -  `9104 <https://github.com/sympy/sympy/issue/9104>`__ -
-   \|exp(x).taylor\ :sub:`t`\ erm(n, x)\| returned \|TypeError\|.
+   :code:`exp(x).taylor_term(n, x)` returned :code:`TypeError`.
    **Caught** and **Fixed** the bug.
 
 -  `9077 <https://github.com/sympy/sympy/issue/9077>`__ - Fourier
