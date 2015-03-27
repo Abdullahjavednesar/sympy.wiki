@@ -13,14 +13,14 @@
 
 ## Basic Information
 
-**Name**: Sudhanshu Mishra<br/>
-**Email**: mrsud94@gmail.com<br/>
-**University**: BITS Pilani, India<br/>
-**Gitter/IRC**: debugger22<br/>
-**GitHub**: [debugger22](http://github.com/debugger22)<br/>
-**Blog**: http://blog.sudhanshumishra.in<br/>
-**Timezone**: IST (UTC +5:30)<br/>
-**RSS Feed**: http://blog.sudhanshumishra.in/feeds/posts/default/-/sympy<br/>
+* **Name**: Sudhanshu Mishra
+* **Email**: mrsud94@gmail.com
+* **University**: BITS Pilani, India
+* **Gitter/IRC**: debugger22
+* **GitHub**: [debugger22](http://github.com/debugger22)
+* **Blog**: http://blog.sudhanshumishra.in
+* **Timezone**: IST (UTC +5:30)
+* **RSS Feed**: http://blog.sudhanshumishra.in/feeds/posts/default/-/sympy
 
 ---
 
@@ -32,31 +32,52 @@ I've created 53 pull requests out of which 41 have been merged. You can see all 
 
 ### The Project
 
-This project aims to pick up the work started by [Aaron](https://github.com/asmeurer) of replacing old assumption system with the new one. Although this is a lot of work and might not complete in the summer, I'll be working on it as long as it takes to complete. Since it will change the API, I think it's good to ship it before 1.0.
+This project aims to pick up the work started by [Aaron](https://github.com/asmeurer) of replacing old assumptions system with the new one. Although this is a lot of work and might not complete in the summer, I'll be working on it as long as it takes to complete. Since it will change the API, I think it's good to ship it before 1.0.
 
 I saw this project on ideas page and I find it necessary and challenging. I also have a lot of things for the headstart which have already been done by Aaron. For e.g. ref. [8] and ref. [9].
 
 [Here's](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4) the link to the topic on mailing list.
 
-After reading a bit about various implementations of new assumptions, it's evident that the handler system won't scale. ATM, it's best to go with `sathandlers`(#2508). One major drawback with `satask` is that this implementation is slow and it has to be modified.
+After reading a bit about various implementations of new assumptions, it's evident that the handler system won't scale. ATM, it's best to go with `sathandlers` ref. [8]. One major drawback with `satask` is that this implementation is slow.
 
-To overcome this, Aaron suggested a tiered handler system. Handlers are fast but on the other hand SAT solvers are powerful but unfortunately slow. We should have a system which should start from handlers and eventually go to SAT solver till it finds the answer. You can read ref. [1] to know more about why handlers are not sufficient.
+Here's the comparison of three implementations:
+
+```
+Old assumptions:
+
+In [3]: time Symbol('x', positive=False, real=True).is_negative
+CPU times: user 0 ns, sys: 0 ns, total: 0 ns
+Wall time: 184 µs
+
+New assumptions:
+
+In [4]: time ask(Q.negative(x), ~Q.positive(x) & Q.real(x))
+CPU times: user 24 ms, sys: 4 ms, total: 28 ms
+Wall time: 26.9 ms
+
+satask (asmeurer/sympy:newassump):
+
+In [3]: time satask(Q.negative(x), ~Q.positive(x) & Q.real(x))
+CPU times: user 32 ms, sys: 0 ns, total: 32 ms
+Wall time: 85.8 ms
+```
+
+To overcome this, Aaron suggested a tiered handler system. Handlers are fast but they do not provide provide features like testing inconsistencies by using know facts which SAT solvers do. We should have a system which should start from handlers and eventually go to SAT solver till it finds the answer. You can read ref. [1] to know more about why handlers are not sufficient.
 
 
-**TODO**
 
 ---
 
 ### Execution
 
-* Identify inconsistencies between old and new assumptions and eliminate them by having a consensus over them mainly by discussing on the mailing list. See ref. [6] and [7] for instance.
+1. Identify inconsistencies between old and new assumptions and eliminate them by having a consensus over them mainly by discussing on the mailing list. See ref. [6] and [7] for instance.
 
   This won't be as easy as it sounds. The effect of these changes will break the code wherever they have been used. We'll have to make changes at all those places including the test suite.
 
   Considering the pace at which decisions are taken in open source communities, I'll also be working on other aspects of my project along with this.
 
 
-* Making new assumptions read old assumptions.
+2. Making new assumptions read old assumptions.
 
     For example:
     ```
@@ -64,17 +85,15 @@ To overcome this, Aaron suggested a tiered handler system. Handlers are fast but
     >>> ask(Q.integer(n))
     True
     ```
-  This can be done by storing the assumptions in `global_assumptions` so that it becomes available to the new assumptions.
+  There are multiple ways of doing it. Ref. [10] suggests to do it by storing the assumptions set on `Symbol` in `global_assumptions` so that it becomes available to the new assumptions. But this approach has a blocking issue(ref. [11]). This is important to use weak referencing in order to facilitate garbage collection otherwise it will result in memory leak. This method will make a nontrivial change in the API such as `Symbol('x') == Symbol('x', positive=True)` as mentioned at various places. We can keep it unchanged by checking assumptions on the object in comparison methods.
 
-* Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made. 
+ Another way is to let the `Symbol` objects have assumptions on them but enable a lazy accumulation of assumptions. This will run code only when it is needed making things faster. It'll have some limitations too e.g. it won't be able to detect inconsistency in `assume(Q.positive(Symbol('x', negative=True))` where as the previous one will do. Although this method has lesser barrier for implementation, it'll create problem while removing old assumptions in the long run.
 
-* Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
+3. Making API of old assumptions call new assumptions internally. The target would be to achieve minimum ripple effect throughout the codebase as the changes are made.
 
-* Once the new assumption is ready to handle things, start modifying the codebase so that `expr.is_*` syntax calls the new assumptions.
+4. Remove assumptions from the core as much as possible. The downside here is if assumptions stay in the core they add too much overhead in the computation. Perhaps, this is primarily because they are called too many times. I realized this in practice while working on [#9179](https://github.com/sympy/sympy/pull/9179).
 
-* Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
-
-**TODO**
+5. Once both assumption systems are consistent, replacing old assumptions with new assumptions would be just find and replace. Though easy, one should move forward keeping an eye on the performance and make the new assumptions better at places.
 
 ---
 
@@ -87,7 +106,6 @@ From my past experiences I can say that things can change in a very small period
 
 As I'm already a SymPy developer I'll not waste time learning basic things about SymPy. I can use this time to start working on my project. The speed might be slow as I'll have exams during this period.
 
-**TODO**
 
 ---
 
@@ -165,3 +183,9 @@ I've been using git and GitHub for more than two years and I think that I've mas
 [8]. [Proof of concept for the new assumptions](https://github.com/sympy/sympy/pull/2508)
 
 [9]. [Proof of concept: new assumptions check old assumptions for Symbol](https://github.com/sympy/sympy/pull/7925)
+
+[10]. [Add symbol's assumptions to the global_assumptions context](https://github.com/sympy/sympy/pull/7926)
+
+[11]. [Can't use both weakref's & cache](https://github.com/sympy/sympy/issues/8825)
+
+[12]. [Assumptions (wiki)](https://github.com/sympy/sympy/wiki/Assumptions)
