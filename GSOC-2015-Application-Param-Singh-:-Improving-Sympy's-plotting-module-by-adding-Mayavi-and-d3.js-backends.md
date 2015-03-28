@@ -72,13 +72,13 @@ My semester ends on the 19th of May, 2015 and after that I will be free to work 
 
 ### Week 2
 
-* Read source code of how Mayavi works with Numpy and Scipy in order to get familiar with the Mayavi API [5]
+* Read source code of how Mayavi works with Numpy and Scipy in order to get familiar with the Mayavi API
 * Make design decisions after discussions with mentor as to how the backend should be implemented exactly
 * Begin writing code for the Mayavi backend
 
 ### Weeks 3 - 4
 * Spend the third week writing the Mayavi backend and squashing bugs.
-* Read Sympy Gamma's work on d3.js and decide how much code is portable and to what extent [6]
+* Read Sympy Gamma's work on d3.js and decide how much code is portable and to what extent
 
 I expect to have sent a pull request implementing the Mayavi backend by the end of week 4.
 
@@ -99,13 +99,8 @@ I expect to have sent a pull request implementing the Mayavi backend by the end 
 * Spend the rest of the summer time period, fixing bugs and writing extensive documentation
 
 
-## Technical Details
- TO DO
-
-
 # References
 
-TO DO
 
 1. [Stack Overflow](https://stackoverflow.com/questions/29078420/sympy-lambdify-get-3d-plot-for-2d-equation-in-mayavi)
 2. [Stack Overflow - Using sympy with Mayavi](https://stackoverflow.com/questions/20556559/using-sympy-with-mayavi)
