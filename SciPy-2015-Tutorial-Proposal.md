@@ -12,8 +12,12 @@
 
 Fill this in.
 
+## Aaron Meurer
+
+Aaron is the lead developer of SymPy. He works at Continuum Analytics on Anaconda and the conda package manager. He has co-taught tutorials on SymPy as previous SciPy conferences (2011, 2013, and 2014).
+
 ## Jason K. Moore
-Jason is a lead developer with both the PyDy and SymPy projects. He utilizes
+Jason is a developer with both the SymPy and PyDy projects. He utilizes
 both packages to run optimal control algorithms for biomechanical systems, in
 particular data driven powered prosthetic designs. He is a strong proponent for
 Open Science and has a PhD in Mechanical and Aerospace Engineering from UC
@@ -22,37 +26,81 @@ lecturer, is a certified Software Carpentry instructor, and lead several
 scientific computing workshops including tutorials at PyCon and SciPy in the
 past.
 
-## Aaron Meurer
-
-Aaron is the lead developer of SymPy. He works at Continuum Analytics on Anaconda and the conda package manager. He has co-taught tutorials on SymPy as previous SciPy conferences (2011, 2013, and 2014).
-
 # A list of prerequisite skills expected of attendees
 > so that participants can chose level appropriate tutorials.
 
-The tutorial will only assume a knowledge of Python. No prior knowledge of SymPy or other Python libraries is required, although it is suggested that attendees be familiar with the IPython notebook. A mathematical knowledge of calculus is recommended.
+The tutorial will only assume a basic knowledge of Python. No prior knowledge of SymPy or other Python libraries is required, although it is suggested that attendees be familiar with the IPython notebook. A mathematical knowledge of calculus is recommended.
 
 # A description of the tutorial
 > suitable for posting on the SciPy website for attendees to view. It should
 > include the target audience, the expected level of knowledge prior to the
 > class, and the goals of the class.
 
-In this tutorial we will introduce attendees to SymPy. We will show basics of constructing and manipulating mathematical expressions in SymPy, the most common issues and differences from other computer algebra systems, and how to deal with them. In the last part of this tutorial we will show how to solve some practical problems with SymPy. This will include showing how to interface SymPy with popular numeric libraries like NumPy.
+In this tutorial we will introduce attendees to SymPy, a computer aided algebra system (CAS) written in Python. We will show basics of constructing and manipulating mathematical expressions in SymPy, the most common issues and differences from other computer algebra systems, and how to deal with them. In the last part of this tutorial, we will show how to solve practical problems with SymPy. This will include showing how to interface SymPy with popular numeric libraries like NumPy.
 
-This knowledge should be enough for attendees to start using SymPy for solving mathematical problems and hacking SymPy's internals (though hacking core modules may require additional expertise).
+Attendees will come away with an introductory level understanding of SymPy. This knowledge should be enough for attendees to start using SymPy for solving mathematical problems and hacking SymPy's internals (though hacking core modules may require additional expertise).
 
 # A more detailed outline of the tutorial content
 > including the duration of each part and exercise sessions. Please include a
 > description of how you plan to make the tutorial hands-on.
 
-SymPy is a pure Python library for symbolic mathematics. It aims to become a full-featured computer algebra system (CAS) while keeping the code as simple as possible in order to be comprehensible and easily extensible. SymPy is written entirely in Python and does not require any external libraries.
+SymPy is a pure Python library for symbolic mathematics. It aims to become a full-featured computer algebra system (CAS) while keeping the code as simple as possible in order to be comprehensible and easily extensible. SymPy is written entirely in Python and does not require any external libraries. The tutorial will cover the following topics and more.
 
-Add more...
+- Introduction
+  - What is Symbolic Computation?
+  - A More Interesting Example
+  - The Power of Symbolic Computation
+  - Why SymPy?
+- Gotchas
+  - Symbols
+  - Equals signs
+  - Two Final Notes: ^ and /
+- Basic Operations
+  - Substitution
+  - Converting Strings to SymPy Expressions
+  - evalf
+  - lambdify
+  - Printing
+  - Printers
+  - Setting up Pretty Printing
+  - Printing Functions
+  - Simplification
+  - simplify
+  - Polynomial/Rational Function Simplification
+  - Trigonometric Simplification
+  - Powers
+  - Exponentials and logarithms
+  - Special Functions
+- Calculus
+  - Derivatives
+  - Integrals
+  - Limits
+  - Series Expansion
+  - Finite differences
+  - Solvers
+  - A Note about Equations
+  - Solving Equations Algebraically
+  - Solving Differential Equations
+- Matrices
+  - Basic Operations
+  - Basic Methods
+  - Matrix Constructors
+  - Advanced Methods
+- Advanced Expression Manipulation
+  - Understanding Expression Trees
+  - Recursing through an Expression Tree
 
 # Detailed installation instructions
 > for various common Python environments so that attendees can have everything
 > ready for participating before heading to SciPy.
 
-Fill this in.
+We recommend that the attendees install the Anaconda Python distribution which includes SymPy, NumPy, and IPython. Once Anaconda is installed simply type the following in a terminal to install the necessary packages:
+
+```
+$ conda install numpy ipython-notebook sympy
+```
+
+Other alternative installation instructions can be found here: http://docs.sympy.org/dev/install.html
 
 # If available
 > the tutorial notes, slides, exercise files, and IPython notebooks, even if
