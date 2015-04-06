@@ -39,3 +39,7 @@ we cannot say that floor(x) < x, if x is real we do know that floor(x) <= x. Thi
 Min(x, floor(x)) -> floor(x) without loss of generality when x is real.
 
 * Float has changed its default behaviour on string/int/long to use at least 15 digits of precision and to increase the precision automatically.  This enables sympify('1.23456789012345678901234567890') to return a high-precision Float.  It also means N('1.23456789012345678901234567890', 20) does the right thing (where it previously lost precision because an intermediate calculation had only precision 15).  See [[Issue #8821|https://github.com/sympy/sympy/issues/8821]]
+
+* The unicode pretty printer now uses a compact single-character square root symbol
+for simple expressions like sqrt(x) and sqrt(17).  You can disable this new behaviour
+with pprint(sqrt(2), use_unicode_sqrt_char=False).
