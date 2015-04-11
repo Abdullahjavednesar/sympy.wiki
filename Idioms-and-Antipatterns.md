@@ -212,8 +212,9 @@ each of the above:
    This method is convenient, and should work fine. The biggest disadvantage
    to using `sympy.abc` is that it does not generalize to Symbol names that
    are not single letters.  On the other hand, `symbols`, which is about as
-   much typing, does.  Also, it is easy to do `from sympy.abc import *`, which
-   will clobber several builtin uppercase names, like `I` or `Q`.
+   much typing, does.  Also, SymPy defines some single-letter names such as
+   `I` and `Q`, which would get overwritten by `from sympy.abc import I` or
+   `from sympy.abc import *`.
 
 5. **`x = S('x')`**
 
