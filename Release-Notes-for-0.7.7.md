@@ -11,6 +11,7 @@ PyPy.
 * The dup_inner_subresultants and dmp_inner_subresultants now only return 2 arguments instead of 3. Only those building their own routines from these very low-level functions need to be [[aware of this|https://github.com/sympy/sympy/pull/7526]].
 * This release doesn't include copy of the [[mpmath library|https://github.com/fredrik-johansson/mpmath/]], see PR [[#2192|https://github.com/sympy/sympy/pull/2192]].  Please see new [[installation instructions|https://github.com/sympy/sympy/#installation]] for SymPy.
 * The string representation function srepr() now displays the assumptions used to create a Symbol.  For example, srepr(Symbol('x', real=True)) now returns the string "Symbol('x', real=True)" instead of merely "Symbol('x')".
+* The global C object and its ClassRegistry class are gone. We're forgoing the usual deprecation cycle because we assume nobody ever used it; please report to us if this removal is causing you any issues.
 
 ## Minor changes
 
