@@ -24,6 +24,7 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 **Software using SymPy**
 
 - [Continuity](http://continuity.ucsd.edu/Continuity), "a problem-solving environment for multi-scale modeling in bioengineering and physiology".
+- [Lcapy](http:lcapy.elec.canterbury.ac.nz), "linear circuit analysis".
 
 **Presentations about SymPy**
 
