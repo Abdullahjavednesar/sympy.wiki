@@ -175,6 +175,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg branches
 | git branch -a
 |-
+| hg branch
+| git rev-parse --abbrev-ref HEAD
+|-
 | hg rollback
 | git reset HEAD~
 |}
