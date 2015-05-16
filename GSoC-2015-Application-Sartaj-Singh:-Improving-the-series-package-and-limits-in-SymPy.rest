@@ -1,4 +1,4 @@
-PDF version of proposal is available `here <https://drive.google.com/file/d/0B_sM0JPx_040MXIxVzlvTFo1MjA/view?usp=sharing>`__ 
+PDF version of proposal is available `here <https://github.com/leosartaj/gsoc/tree/master/2015/proposal.pdf>`__ 
 
 Sympy currently lacks a proper structure for handling and manipulating
 series. All the series related functionality is defined as methods in
@@ -31,7 +31,7 @@ The Student
         https://github.com/leosartaj
 
     Blog
-        https://leosartaj.blogspot.com
+        https://leosartaj.github.io
 
 The Institute
 -------------
