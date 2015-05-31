@@ -32,3 +32,9 @@ Accepted Students
      - Thilina Bandara Rathnayake
      - 
      -
+   * - SymPy - Implementing polynomial module in CSymPy
+     - Sumith
+     - `Sumith1896 <https://github.com/Sumith1896>`_
+     - Sushant Hiray
+     - 
+     -
