@@ -14,15 +14,21 @@ Accepted Students
      - Mentor
      - Application
      - Blog
-   * - Ruby Bindings to SymEngine
+   * - Sympy: Ruby bindings to the SymEngine (CSymPy) C++ symbolic library
      - Abinash Meher
      - `abinashmeher999 <https://github.com/abinashmeher999>`_
      - Ondřej Čertík
      - 
      - http://abinashmeher999.github.io/
-   * - SymEngine in Sage
+   * - SymPy : Make Sage use CSymPy as a symbolic engine
      - Isuru Fernando
      - `isuruf <https://github.com/isuruf>`_
      - Ondřej Čertík
+     - 
+     -
+   * - SymPy: Fast Sparse Series Expansion
+     - Shivam Vats
+     - `shivamvats <https://github.com/shivamvats>`_
+     - Thilina Bandara Rathnayake
      - 
      -
