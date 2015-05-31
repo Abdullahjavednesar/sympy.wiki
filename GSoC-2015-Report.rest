@@ -20,3 +20,9 @@ Accepted Students
      - Ondřej Čertík
      - 
      - http://abinashmeher999.github.io/
+   * - SymEngine in Sage
+     - Isuru Fernando
+     - `isuruf <https://github.com/isuruf>`_
+     - Ondřej Čertík
+     - 
+     -
