@@ -25,7 +25,7 @@ Accepted Students
      - `isuruf <https://github.com/isuruf>`_
      - Ondřej Čertík
      - 
-     -
+     - http://isuruf.blogspot.com/search/label/GSoC
    * - SymPy: Fast Sparse Series Expansion
      - Shivam Vats
      - `shivamvats <https://github.com/shivamvats>`_
