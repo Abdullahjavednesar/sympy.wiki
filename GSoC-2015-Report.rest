@@ -37,4 +37,4 @@ Accepted Students
      - `Sumith1896 <https://github.com/Sumith1896>`_
      - Sushant Hiray
      - 
-     -
+     - http://sumith1896.github.io/
