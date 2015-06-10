@@ -13,10 +13,10 @@ On `master`:
 94ms
 94ms
 ```
-**Max**:100ms **Min**:94ms **Average**:95ms
+**Max**:100ms   **Min**:94ms   **Average**:95ms
 
-On a new branch: 
-**Changes**: Used `arr_int4` instead of `vec_int` for monomial mul. `std::array<int, 4>`
+On a new branch: <br/>
+**Changes**: Used `arr_int4` instead of `vec_int` for monomial mul. `std::array<int, 4>` <br/>
 **Result**: Nice percentage speedup
 ```
 81ms
@@ -30,4 +30,4 @@ On a new branch:
 81ms
 80ms
 ```
-**Max**:79ms **Min**:82ms **Average**:80.5ms
+**Max**:79ms   **Min**:82ms   **Average**:80.5ms
