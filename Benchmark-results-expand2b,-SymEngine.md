@@ -35,3 +35,7 @@ Result: Nice percentage speedup
 Max: 79ms   
 Min: 82ms   
 Average: 80.5ms
+
+But using `std::valarray` resulted in slow down, averaged around `112ms`. 
+There were very few instances were the syntactic sugar came handy. We are assuming that bottleneck is in memory allocation time, valarray will probably not bring much over vector.
+Anyways there might be situations in which it's worth using it over vector, just something to keep in mind.
