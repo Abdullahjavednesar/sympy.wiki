@@ -1,37 +1,46 @@
 To keep track of the benchmark results of `expand2b` benchmark of SymEngine.
 
-On `master`:
+Results of `expand2`
 ```
-95ms
-95ms
-94ms
-95ms
-100ms
-95ms
-94ms
-94ms
-94ms
-94ms
+873ms
+884ms
+866ms
+884ms
+880ms
+910ms
+880ms
+913ms
+870ms
+869ms
 ```
-Max: 100ms   
-Min: 94ms   
-Average: 95ms
-
-`expand2c`
+Results of `expand2b`
 ```
+94ms
+95ms
+95ms
+101ms
+95ms
+95ms
+96ms
+95ms
+95ms
+95ms
+```
+Results of `expand2c`
+```
+71ms
+72ms
+71ms
+75ms
+71ms
+74ms
+75ms
+71ms
 70ms
 71ms
-71ms
-73ms
-73ms
-72ms
-73ms
-75ms
-71ms
-75ms
 ```
 
-Note: All the above are last 10 results of more than 10 times executed experiment.
+Note: All the above are first 10 results of execution.
 
 On a new branch: <br/>
 Changes: Used `arr_int4` instead of `vec_int` for monomial mul. `std::array<int, 4>` <br/>
