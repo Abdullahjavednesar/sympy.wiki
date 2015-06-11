@@ -17,6 +17,22 @@ Max: 100ms
 Min: 94ms   
 Average: 95ms
 
+`expand2c`
+```
+70ms
+71ms
+71ms
+73ms
+73ms
+72ms
+73ms
+75ms
+71ms
+75ms
+```
+
+Note: All the above are last 10 results of more than 10 times executed experiment.
+
 On a new branch: <br/>
 Changes: Used `arr_int4` instead of `vec_int` for monomial mul. `std::array<int, 4>` <br/>
 Result: Nice percentage speedup
