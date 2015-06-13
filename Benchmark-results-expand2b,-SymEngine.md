@@ -22,7 +22,7 @@ Results of `expand2` <br/>
 869ms
 ```
 Results of `expand2b` <br/>
-[`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the `[rings](https://github.com/sympy/symengine/blob/master/src/rings.cpp)`
+[`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the [`rings`](https://github.com/sympy/symengine/blob/master/src/rings.cpp)
 ```
 94ms
 95ms
