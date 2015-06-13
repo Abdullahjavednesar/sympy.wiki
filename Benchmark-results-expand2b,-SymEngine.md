@@ -60,11 +60,11 @@ Results of `expand2c` with Kronecker packing + `piranha::integer`
 27ms
 ```
 
-Maximum: 29ms
-Minimum: 27ms
-Average: 28ms
+Maximum: 29ms <br/>
+Minimum: 27ms <br/>
+Average: 28ms <br/>
 
-`Piranha` results
+######`Piranha` results
 The `fateman1_perf` was re-written with the following benchmark.
 Sample execution:
 ```
@@ -98,9 +98,9 @@ Result of 10 executions
 
 0.013394s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (74.7%)
 ```
-Maximum: 13.679 ms
-Minimum: 13.125 ms
-Average: 13.358 ms
+Maximum: 13.679 ms <br/>
+Minimum: 13.125 ms <br/>
+Average: 13.358 ms <br/>
 The wall time is used for comparison and stats.
 
 Note: All the above are first 10 results of execution.
