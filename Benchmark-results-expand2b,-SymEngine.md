@@ -1,4 +1,4 @@
-To keep track of the benchmark results of `expand2b` benchmark of SymEngine.
+To keep track of the benchmark results of `[expand2b](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp)` benchmark of [SymEngine](https://github.com/sympy/symengine).
 
 Benchmark used
 ```
@@ -7,7 +7,8 @@ f * (f + w)
 ```
 Result being a 6272 term expression
 
-Results of `expand2`
+Results of `expand2` <br/>
+`[expand2](https://github.com/sympy/symengine/blob/master/benchmarks/expand2.cpp)` uses regular SymEngine expressions
 ```
 873ms
 884ms
@@ -20,7 +21,8 @@ Results of `expand2`
 870ms
 869ms
 ```
-Results of `expand2b`
+Results of `expand2b` <br/>
+`[expand2b](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp)` uses the structure and `poly_mul` that resides in the `[rings](https://github.com/sympy/symengine/blob/master/src/rings.cpp)`
 ```
 94ms
 95ms
@@ -34,6 +36,7 @@ Results of `expand2b`
 95ms
 ```
 Results of `expand2c` with Kronecker packing
+`[expand2c](https://github.com/Sumith1896/csympy/commit/2cad307933f246e290ceb652e54de7cdd7155075)` uses the packed structure of Polynomial and `poly_mul2` which can be found [here](https://github.com/Sumith1896/csympy/commit/d46647ebf73c485a82e1fc506b40afc30c54169c)
 ```
 71ms
 72ms
