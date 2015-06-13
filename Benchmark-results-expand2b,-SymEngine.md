@@ -64,7 +64,7 @@ Maximum: 29ms <br/>
 Minimum: 27ms <br/>
 Average: 28ms <br/>
 
-######`Piranha` results
+#####`Piranha` results
 The `fateman1_perf` was re-written with the following benchmark.
 Sample execution:
 ```
