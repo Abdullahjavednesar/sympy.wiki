@@ -107,7 +107,7 @@ Minimum: 13.125 ms <br/>
 Average: 13.358 ms <br/>
 The wall time is used for comparison and stats.
 
-Note: All the above are first 10 results of execution.
+Note: All the above are first 10 results of execution. <br/>
 Inputs received from [Ondřej Čertík](https://github.com/certik) and [Francesco Biscani](https://github.com/bluescarni) 
 
 On a new branch: <br/>
