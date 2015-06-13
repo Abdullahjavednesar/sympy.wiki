@@ -65,7 +65,7 @@ Minimum: 27ms <br/>
 Average: 28ms <br/>
 
 #####`Piranha` results
-The `fateman1_perf` was re-written with the following benchmark.
+The `fateman1_perf` was re-written with the following benchmark. <br/>
 Sample execution:
 ```
 sumith@sumith-Lenovo-Z50-70:~/github/piranha/tests$ ./fateman1_perf 1
