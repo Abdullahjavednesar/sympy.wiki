@@ -1,4 +1,4 @@
-To keep track of the benchmark results of `[expand2b](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp)` benchmark of [SymEngine](https://github.com/sympy/symengine).
+To keep track of the benchmark results of [`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) benchmark of [SymEngine](https://github.com/sympy/symengine).
 
 Benchmark used
 ```
