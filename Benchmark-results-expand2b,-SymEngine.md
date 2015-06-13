@@ -1,5 +1,12 @@
 To keep track of the benchmark results of `expand2b` benchmark of SymEngine.
 
+Benchmark used
+```
+f = (x + y + z + w)**15
+f * (f + w)
+```
+Result being a 6272 term expression
+
 Results of `expand2`
 ```
 873ms
@@ -26,7 +33,7 @@ Results of `expand2b`
 95ms
 95ms
 ```
-Results of `expand2c`
+Results of `expand2c` with Kronecker packing
 ```
 71ms
 72ms
@@ -39,6 +46,62 @@ Results of `expand2c`
 70ms
 71ms
 ```
+Results of `expand2c` with Kronecker packing + `piranha::integer`
+```
+28ms
+29ms
+28ms
+28ms
+28ms
+28ms
+28ms
+28ms
+28ms
+27ms
+```
+
+Maximum: 29ms
+Minimum: 27ms
+Average: 28ms
+
+`Piranha` results
+The `fateman1_perf` was re-written with the following benchmark.
+Sample execution:
+```
+sumith@sumith-Lenovo-Z50-70:~/github/piranha/tests$ ./fateman1_perf 1
+Running 1 test case...
+ 0.013361s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (74.8%)
+
+*** No errors detected
+Freeing MPFR caches.
+Setting shutdown flag.
+```
+Result of 10 executions
+```
+0.013346s wall, 0.020000s user + 0.000000s system = 0.020000s CPU (149.9%)
+
+0.013679s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (73.1%)
+
+0.013225s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.6%)
+
+0.013286s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.3%)
+
+0.013125s wall, 0.020000s user + 0.000000s system = 0.020000s CPU (152.4%)
+
+0.013334s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.0%)
+
+0.013313s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.1%)
+
+0.013577s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (73.7%)
+
+0.013305s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.2%)
+
+0.013394s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (74.7%)
+```
+Maximum: 13.679 ms
+Minimum: 13.125 ms
+Average: 13.358 ms
+The wall time is used for comparison and stats.
 
 Note: All the above are first 10 results of execution.
 
