@@ -5,7 +5,9 @@ PyPy.
 
 ## Major changes
 
-* new module series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
+* New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
+* Complex Sets has been added here: sympy.sets.fancysets, use S.Complex for singleton Complex Plane class.
+PR [#9463](https://github.com/sympy/sympy/pull/9463)
 
 ## Backwards compatibility breaks and deprecations
 
