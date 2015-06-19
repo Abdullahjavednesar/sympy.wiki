@@ -5,7 +5,7 @@ PyPy.
 
 ## Major changes
 
-* new module series.sequences for generating finite/infinite lazily evaluated lists.
+* new module series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
 
 ## Backwards compatibility breaks and deprecations
 
