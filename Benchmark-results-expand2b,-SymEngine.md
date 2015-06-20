@@ -7,7 +7,7 @@ f * (f + w)
 ```
 Result being a 6272 term expression
 
-Results of `expand2` <br/>
+####Results of `expand2` <br/>
 [`expand2`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2.cpp) uses regular SymEngine expressions
 ```
 873ms
@@ -21,9 +21,9 @@ Results of `expand2` <br/>
 870ms
 869ms
 ```
-Results of `expand2b` <br/>
+####Results of `expand2b` <br/>
 [`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the [`rings`](https://github.com/sympy/symengine/blob/master/src/rings.cpp) <br/>
-On `master` <br/>
+######On `master` <br/>
 Example run: 
 ```
 sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2b
@@ -49,7 +49,7 @@ Average: 95.1ms <br/>
 Maximum: 99ms <br/>
 Minimum: 93ms <br/>
 
-On new branch <br/>
+######On new branch <br/>
 Example run: 
 ```
 sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2b
@@ -75,7 +75,7 @@ Average: 108.2ms <br/>
 Maximum: 114ms <br/>
 Minimum: 107ms <br/>
 
-Results of `expand2c` with Kronecker packing + `piranha::integer`
+####Results of `expand2c` with Kronecker packing + `piranha::integer`
 The most recent `expand2c` uses the structure that uses `piranha::integer` from [Piranha](https://github.com/bluescarni/piranha). The new `rings.cpp` can be found [here](https://github.com/Sumith1896/csympy/blob/packint/src/rings.cpp)
 Example run: 
 ```
@@ -102,7 +102,7 @@ Average: 32.6ms <br/>
 Maximum: 34ms <br/>
 Minimum: 32ms <br/>
 
-Results of `expand2d` with Kronecker packing + `piranha::integer` + `piranha::hash_set` <br/>
+####Results of `expand2d` with Kronecker packing + `piranha::integer` + `piranha::hash_set` <br/>
 Example run: 
 ```
 sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2d
