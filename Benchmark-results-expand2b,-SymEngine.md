@@ -22,89 +22,147 @@ Results of `expand2` <br/>
 869ms
 ```
 Results of `expand2b` <br/>
-[`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the [`rings`](https://github.com/sympy/symengine/blob/master/src/rings.cpp)
+[`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the [`rings`](https://github.com/sympy/symengine/blob/master/src/rings.cpp) <br/>
+On `master` <br/>
+Example run: 
 ```
+sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2b
+poly_mul start
+poly_mul stop
+95ms
+number of terms: 6272
+```
+Result of 10 execution:
+```
+95ms
 94ms
-95ms
-95ms
-101ms
-95ms
-95ms
-96ms
-95ms
-95ms
-95ms
+97ms
+94ms
+94ms
+98ms
+93ms
+94ms
+99ms
+93ms
 ```
-Results of `expand2c` with Kronecker packing
-[`expand2c`](https://github.com/Sumith1896/csympy/commit/2cad307933f246e290ceb652e54de7cdd7155075) uses the packed structure of Polynomial and `poly_mul2` which can be found [here](https://github.com/Sumith1896/csympy/commit/d46647ebf73c485a82e1fc506b40afc30c54169c)
+Average: 95.1ms <br/>
+Maximum: 99ms <br/>
+Minimum: 93ms <br/>
+
+On new branch <br/>
+Example run: 
 ```
-71ms
-72ms
-71ms
-75ms
-71ms
-74ms
-75ms
-71ms
-70ms
-71ms
+sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2b
+poly_mul start
+poly_mul stop
+114ms
+number of terms: 6272
 ```
+Result of 10 execution:
+```
+114ms
+110ms
+108ms
+107ms
+107ms
+107ms
+108ms
+107ms
+107ms
+107ms
+```
+Average: 108.2ms <br/>
+Maximum: 114ms <br/>
+Minimum: 107ms <br/>
+
 Results of `expand2c` with Kronecker packing + `piranha::integer`
 The most recent `expand2c` uses the structure that uses `piranha::integer` from [Piranha](https://github.com/bluescarni/piranha). The new `rings.cpp` can be found [here](https://github.com/Sumith1896/csympy/blob/packint/src/rings.cpp)
+Example run: 
 ```
-28ms
-29ms
-28ms
-28ms
-28ms
-28ms
-28ms
-28ms
-28ms
-27ms
+sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2c
+poly_mul start
+poly_mul stop
+32ms
+number of terms: 6272
 ```
+Result of 10 execution:
+```
+32ms
+33ms
+34ms
+32ms
+32ms
+32ms
+33ms
+33ms
+32ms
+33ms
+```
+Average: 32.6ms <br/>
+Maximum: 34ms <br/>
+Minimum: 32ms <br/>
 
-Maximum: 29ms <br/>
-Minimum: 27ms <br/>
-Average: 28ms <br/>
+Results of `expand2d` with Kronecker packing + `piranha::integer` + `piranha::hash_set` <br/>
+Example run: 
+```
+sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2d
+poly_mul start
+poly_mul stop
+23ms
+number of terms: 6272
+```
+Here, the `evaluate_sparsity()` gave the following result for the `hash_set`
+```
+0,11488
+1,3605
+2,1206
+3,85
+```
+Result of 10 execution:
+```
+23ms
+23ms
+23ms
+23ms
+23ms
+23ms
+23ms
+23ms
+23ms
+23ms
+```
+Average: 23ms <br/>
+Maximum: 23ms <br/>
+Minimum: 23ms <br/>
 
 #####[`Piranha`](https://github.com/bluescarni/piranha) results
 The [`fateman1_perf`](https://github.com/bluescarni/piranha/blob/master/tests/fateman1.hpp) was re-written with the following benchmark. <br/>
-Sample execution:
+Example run: 
 ```
-sumith@sumith-Lenovo-Z50-70:~/github/piranha/tests$ ./fateman1_perf 1
+sumith@sumith-Lenovo-Z50-70:~/github/piranha/tests$ sudo nice -n -19 ./fateman1_perf 1
 Running 1 test case...
- 0.013361s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (74.8%)
+ 0.013577s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (73.7%)
 
 *** No errors detected
 Freeing MPFR caches.
 Setting shutdown flag.
 ```
-Result of 10 executions
+Result of 10 execution:
 ```
-0.013346s wall, 0.020000s user + 0.000000s system = 0.020000s CPU (149.9%)
-
-0.013679s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (73.1%)
-
-0.013225s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.6%)
-
-0.013286s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.3%)
-
-0.013125s wall, 0.020000s user + 0.000000s system = 0.020000s CPU (152.4%)
-
-0.013334s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.0%)
-
-0.013313s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.1%)
-
-0.013577s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (73.7%)
-
-0.013305s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (75.2%)
-
-0.013394s wall, 0.010000s user + 0.000000s system = 0.010000s CPU (74.7%)
+0.013577s wall
+0.013190s wall
+0.013875s wall
+0.012964s wall
+0.013724s wall
+0.013539s wall
+0.013469s wall
+0.013343s wall
+0.013011s wall
+0.013515s wall
 ```
-Maximum: 13.679 ms <br/> 
-Minimum: 13.125 ms <br/>
-Average: 13.358 ms <br/>
+Average: 13.421ms <br/>
+Maximum: 13.875ms <br/>
+Minimum: 12.964ms <br/>
 The wall time is used for comparison and stats.
 
 Note: All the above are first 10 results of execution. <br/>
