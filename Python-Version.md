@@ -2,19 +2,19 @@ We strive to support as many Python versions as are in practical use.
 
 There is no direct statistics available for that, so we go by which versions of Python are available on what platform. We stop considering a platform when it reaches end-of-life, usually at the time that security updates stop.
 
-Platform                              | End of life           | Python version(s)                |
-:-------------------------------------|----------------------:|:---------------------------------|
-  Cygwin (Windows)                    |   N/A                 | 2.7, 3.2, 3.4 [cyg-pyt]          |
-  Debian 6.0 Squeeze                  |   02-2016 [deb-lts]   | 2.6 [deb6-p2], 3.1 [deb6-p3]     |
-  Debian 7 Wheezy                     |   05-2018 [deb-lts]   | 2.7 [deb7-p2], 3.2 [deb7-p3]     |
-  Debian 8 Jessie (stable)            |   04-2020 [deb-lts]   | 2.7 [deb8-p2], 3.4 [deb8-p3]     |
-  Debian Stretch (testing)            |   never               | 2.7 [debx-p2], 3.4 [debx-p3]     |
-  Fedora ???                          |   ???                 | ???                              |
-  Mac OS ???                          |   ???                 | ???                              |
-  Red Hat ???                         |   ???                 | ???                              |
-~~Ubuntu 12.04 Precise Pangolin LTS~~ | ~~08-2014 [ubu-rel]~~ | ~~2.7 [ub12-p2], 3.2 [ub12-p3]~~ |
-  Ubuntu 14.04 Trusty Tahr LTS        |   08-2016 [ubu-rel]   | 2.7 [ub14-p2], 3.4 [ub14-p3]     |
-  python.org latest                   |   N/A                 | 2.7, 3.4 [pyt-org]               |
+|Platform                              | End of life           | Python version(s)                |
+|:-------------------------------------|----------------------:|:---------------------------------|
+|  Cygwin (Windows)                    |   N/A                 | 2.7, 3.2, 3.4 [cyg-pyt]          |
+|  Debian 6.0 Squeeze                  |   02-2016 [deb-lts]   | 2.6 [deb6-p2], 3.1 [deb6-p3]     |
+|  Debian 7 Wheezy                     |   05-2018 [deb-lts]   | 2.7 [deb7-p2], 3.2 [deb7-p3]     |
+|  Debian 8 Jessie (stable)            |   04-2020 [deb-lts]   | 2.7 [deb8-p2], 3.4 [deb8-p3]     |
+|  Debian Stretch (testing)            |   never               | 2.7 [debx-p2], 3.4 [debx-p3]     |
+|  Fedora ???                          |   ???                 | ???                              |
+|  Mac OS ???                          |   ???                 | ???                              |
+|  Red Hat ???                         |   ???                 | ???                              |
+|~~Ubuntu 12.04 Precise Pangolin LTS~~ | ~~08-2014 [ubu-rel]~~ | ~~2.7 [ub12-p2], 3.2 [ub12-p3]~~ |
+|  Ubuntu 14.04 Trusty Tahr LTS        |   08-2016 [ubu-rel]   | 2.7 [ub14-p2], 3.4 [ub14-p3]     |
+|  python.org latest                   |   N/A                 | 2.7, 3.4 [pyt-org]               |
 
 Information sources:
 - [cyg-pyt] https://cygwin.com/cgi-bin2/package-grep.cgi?grep=python-&arch=x86 (as of 06-2015)
