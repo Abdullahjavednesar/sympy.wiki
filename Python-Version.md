@@ -18,7 +18,7 @@ There is no direct statistics available for that, so we go by which versions of 
 |   Fedora ???                          |   ???                 | ???                |
 |   Mac OS ???                          |   ???                 | ???                |
 |   Red Hat ???                         |   ???                 | ???                |
-|   RHEL6                               |   ???                 | 2.6                |
+|   RHEL6                               |   10-2020 [rhel6]     | 2.6                |
 | ~~Ubuntu 12.04 Precise Pangolin LTS~~ | ~~08-2014 [ubu-rel]~~ | ~~2.7 [ub12-p2]~~  |
 |                                       |                       | ~~3.2 [ub12-p3]~~  |
 |   Ubuntu 14.04 Trusty Tahr LTS        |   08-2016 [ubu-rel]   | 2.7 [ub14-p2]      |
@@ -42,6 +42,7 @@ Information sources:
 - [ub12-p3] http://packages.ubuntu.com/en/precise/python3
 - [ub14-p2] http://packages.ubuntu.com/en/trusty/python
 - [ub14-p3] http://packages.ubuntu.com/en/trusty/python3
+- [rhel6] https://access.redhat.com/support/policy/updates/errata#Life_Cycle_Dates
 
 Notes:
 
