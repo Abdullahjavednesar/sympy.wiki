@@ -83,6 +83,7 @@ Development
 * [[Pushing patches]] -- Guide for people who get push access to the official git repo
 * [[Writing documentation]] -- how to write docstrings, tutorials etc.
 * [[Deprecating policy]] -- deprecating an existing method/function/class
+* [[Python Version]] -- what Python versions we support and how long we do
 * [[git hg rosetta stone]] -- direct translation of hg commands to git
 * [[Sage Symbench]] -- Symbolic benchmarks
 * [[buildbot]] -- SymPy buildbot
