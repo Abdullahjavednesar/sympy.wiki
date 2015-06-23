@@ -18,9 +18,9 @@ There is no direct statistics available for that, so we go by which versions of 
 |   Fedora ???                          |   ???                 | ???                |
 |   Mac OS ???                          |   ???                 | ???                |
 |   Red Hat ???                         |   ???                 | ???                |
-|   RHEL6                               |   10-2020 [rhel6]     | 2.6                |
-| ~~Ubuntu 12.04 Precise Pangolin LTS~~ | ~~08-2014 [ubu-rel]~~ | ~~2.7 [ub12-p2]~~  |
-|                                       |                       | ~~3.2 [ub12-p3]~~  |
+|   RHEL6                               |   11-2020 [rhel6]     | 2.6                |
+|   Ubuntu 12.04 Precise Pangolin LTS   |   04-2017 [ubu-rel]   | 2.7 [ub12-p2]      |
+|                                       |                       | 3.2 [ub12-p3]      |
 |   Ubuntu 14.04 Trusty Tahr LTS        |   08-2016 [ubu-rel]   | 2.7 [ub14-p2]      |
 |                                       |                       | 3.4 [ub14-p3]      |
 |   python.org latest                   |   N/A                 | 2.7, 3.4 [pyt-org] |
@@ -46,7 +46,7 @@ Information sources:
 
 Notes:
 
-We're keeping the last unsupported version of any platform in the table, just for reference.
+Unsupported versions will be ~~struck through~~ in the above table so we can keep them for reference.
 
 Some platforms do not have an end-of-life policy, just a continually updated current or latest version. For these, we list "N/A" as end of life, and give the retrieval times of the URLs.
 
