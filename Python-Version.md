@@ -18,6 +18,7 @@ There is no direct statistics available for that, so we go by which versions of 
 |   Fedora ???                          |   ???                 | ???                |
 |   Mac OS ???                          |   ???                 | ???                |
 |   Red Hat ???                         |   ???                 | ???                |
+|   RHEL6                               |   ???                 | 2.6                |
 | ~~Ubuntu 12.04 Precise Pangolin LTS~~ | ~~08-2014 [ubu-rel]~~ | ~~2.7 [ub12-p2]~~  |
 |                                       |                       | ~~3.2 [ub12-p3]~~  |
 |   Ubuntu 14.04 Trusty Tahr LTS        |   08-2016 [ubu-rel]   | 2.7 [ub14-p2]      |
