@@ -3,7 +3,7 @@ We strive to support as many Python versions as are in practical use.
 There is no direct statistics available for that, so we go by which versions of Python are available on what platform. We stop considering a platform when it reaches end-of-life, usually at the time that security updates stop.
 
 | Platform                              | End of life           | Python version(s)  |
-|:--------------------------------------|----------------------:|:-------------------|
+|:--------------------------------------|:----------------------|:-------------------|
 |   Cygwin (Windows)                    |   N/A                 | 2.7 [cyg-pyt]      |
 |                                       |                       | 3.2 [cyg-pyt]      |
 |                                       |                       | 3.4 [cyg-pyt]      |
