@@ -9,18 +9,41 @@ Result being a 6272 term expression
 
 #####Results of `expand2` <br/>
 [`expand2`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2.cpp) uses regular SymEngine expressions
+
+######On master
 ```
-873ms
-884ms
-866ms
-884ms
-880ms
-910ms
-880ms
-913ms
-870ms
-869ms
+836ms
+831ms
+845ms
+830ms
+836ms
+829ms
+839ms
+831ms
+839ms
+837ms
 ```
+Maximum: 845ms <br/>
+Minimum: 829ms <br/>
+Average: 853.3ms <br/>
+
+######On packint
+```
+1106ms
+1110ms
+1133ms
+1105ms
+1103ms
+1109ms
+1105ms
+1101ms
+1107ms
+1119ms
+```
+Maximum: 1133ms <br/>
+Minimum: 1101ms <br/>
+Average: 1109.8ms <br/>
+
 #####Results of `expand2b` <br/>
 [`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) uses the structure and `poly_mul` that resides in the [`rings`](https://github.com/sympy/symengine/blob/master/src/rings.cpp) <br/>
 ######On `master` <br/>
@@ -32,24 +55,24 @@ poly_mul stop
 95ms
 number of terms: 6272
 ```
-Result of 10 execution:
+######On master
 ```
-95ms
 94ms
 97ms
 94ms
 94ms
-98ms
+94ms
+97ms
+96ms
+93ms
 93ms
 94ms
-99ms
-93ms
 ```
-Average: 95.1ms <br/>
-Maximum: 99ms <br/>
+Maximum: 97ms <br/>
 Minimum: 93ms <br/>
+Average: 94.6ms <br/>
 
-######On new branch <br/>
+######On packint <br/>
 Example run: 
 ```
 sumith@sumith-Lenovo-Z50-70:~/github/csympy/benchmarks$ sudo nice -n -19 ./expand2b
@@ -60,21 +83,22 @@ number of terms: 6272
 ```
 Result of 10 execution:
 ```
-114ms
+106ms
+105ms
+108ms
+106ms
 110ms
-108ms
+106ms
+106ms
 107ms
-107ms
-107ms
-108ms
-107ms
-107ms
-107ms
+106ms
+106ms
 ```
-Average: 108.2ms <br/>
-Maximum: 114ms <br/>
-Minimum: 107ms <br/>
+Maximum: 110ms <br/>
+Minimum: 105ms <br/>
+Average: 106.6ms <br/>
 
+#####Why is there a slowdown in packint branch for expand and expand2b
 #####Results of `expand2c`
 The most recent `expand2c` uses the structure that uses `piranha::integer` from [Piranha](https://github.com/bluescarni/piranha). The new `rings.cpp` can be found [here](https://github.com/Sumith1896/csympy/blob/packint/src/rings.cpp)
 Example run: 
@@ -87,20 +111,21 @@ number of terms: 6272
 ```
 Result of 10 execution:
 ```
-32ms
-33ms
-34ms
-32ms
-32ms
-32ms
-33ms
-33ms
-32ms
-33ms
+27ms
+27ms
+26ms
+26ms
+27ms
+26ms
+26ms
+26ms
+27ms
+26ms
 ```
-Average: 32.6ms <br/>
-Maximum: 34ms <br/>
-Minimum: 32ms <br/>
+Maximum: 27ms <br/>
+Minimum: 26ms <br/>
+Average: 26.4ms <br/>
+
 
 #####Results of `expand2d` <br/>
 Example run: 
@@ -120,20 +145,20 @@ Here, the `evaluate_sparsity()` gave the following result for the `hash_set`
 ```
 Result of 10 execution:
 ```
-23ms
-23ms
-23ms
-23ms
-23ms
-23ms
-23ms
-23ms
-23ms
-23ms
+14ms
+14ms
+14ms
+15ms
+14ms
+15ms
+14ms
+14ms
+15ms
+14ms
 ```
-Average: 23ms <br/>
-Maximum: 23ms <br/>
-Minimum: 23ms <br/>
+Maximum: 15ms <br/>
+Minimum: 14ms <br/>
+Average: 14.3ms <br/>
 
 #####[`Piranha`](https://github.com/bluescarni/piranha) results
 The [`fateman1_perf`](https://github.com/bluescarni/piranha/blob/master/tests/fateman1.hpp) was re-written with the following benchmark. <br/>
