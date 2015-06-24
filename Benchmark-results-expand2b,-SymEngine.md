@@ -98,7 +98,7 @@ Maximum: 110ms <br/>
 Minimum: 105ms <br/>
 Average: 106.6ms <br/>
 
-#####Why is there a slowdown in packint branch for expand and expand2b
+#####Why is there a slowdown in packint branch for expand and expand2b?
 #####Results of `expand2c`
 The most recent `expand2c` uses the structure that uses `piranha::integer` from [Piranha](https://github.com/bluescarni/piranha). The new `rings.cpp` can be found [here](https://github.com/Sumith1896/csympy/blob/packint/src/rings.cpp)
 Example run: 
