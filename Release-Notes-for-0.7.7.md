@@ -8,9 +8,11 @@ PyPy.
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
 * Complex Sets has been added here: sympy.sets.fancysets, use S.Complex for singleton Complex Plane class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
+* `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 
 ## Backwards compatibility breaks and deprecations
 
+* In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
 * The dup_inner_subresultants and dmp_inner_subresultants now only return 2 arguments instead of 3. Only those building their own routines from these very low-level functions need to be [[aware of this|https://github.com/sympy/sympy/pull/7526]].
 * This release doesn't include copy of the [[mpmath library|https://github.com/fredrik-johansson/mpmath/]], see PR [[#2192|https://github.com/sympy/sympy/pull/2192]].  Please see new [[installation instructions|https://github.com/sympy/sympy/#installation]] for SymPy.
 * The string representation function srepr() now displays the assumptions used to create a Symbol.  For example, srepr(Symbol('x', real=True)) now returns the string "Symbol('x', real=True)" instead of merely "Symbol('x')".
@@ -18,6 +20,8 @@ PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * sympy.C is deprecated and scheduled for removal after 0.7.7, too. For those users who followed some erroneous SymPy documentation and used C as in C.log, just import sympy and use sympy.log instead: this is compatible with SymPy before and after we remove C.
 
 ## Minor changes
+
+* `Point` is now an n-dimensional point and subclassed to `Point2D` and `Poin3D` where appropriate.  `Point` is also now enumerable and can be indexed (e.g., `x=Point(1,2,3); x[0]`)
 
 * roots_cubic will no longer raise an error when the sign of certain expressions is unknown. It will return a generally valid solution instead.
 
