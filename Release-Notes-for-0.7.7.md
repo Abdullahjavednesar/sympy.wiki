@@ -10,6 +10,7 @@ PyPy.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
+* Linsolve: General Linear System Solver in sympy.solvers.solveset, use linsolve() for solving all types of linear systems. [PR #9438](https://github.com/sympy/sympy/pull/9438)
 
 ## Backwards compatibility breaks and deprecations
 
