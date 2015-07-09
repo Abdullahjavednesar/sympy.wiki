@@ -1,3 +1,5 @@
+**More recent version can be found in SymEngine [Wiki](https://github.com/sympy/symengine/wiki) [here](https://github.com/sympy/symengine/wiki/Optimizing-expand2b).**
+
 To keep track of the benchmark results of [`expand2b`](https://github.com/sympy/symengine/blob/master/benchmarks/expand2b.cpp) benchmark of [SymEngine](https://github.com/sympy/symengine).
 
 Benchmark used
