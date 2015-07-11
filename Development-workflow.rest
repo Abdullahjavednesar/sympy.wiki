@@ -656,11 +656,11 @@ You might feel that all your documentation work is done if you have made good co
 But a good title and description will help in the review process.
 
 The title should be brief but descriptive.
- 
+
 * **don't** write "fixes #1234" there; such references are more useful in the description section.
 * **do** include the prefix "[WIP]" if you aren't ready to have the pull request merged and remove the prefix when you *are* ready
 
-The description is a good place to 
+The description is a good place to:
 
 * show what you have done, perhaps comparing output from master with the output after your changes
 * refer to the issue that was addressed like "#1234"; that format will automatically create a link to the corresponding issue or pull request, e.g. "This is similar to the problem in issue #1234...". This format also works in the discussion section of the pull request.
@@ -694,7 +694,7 @@ you don't need to do this, but you may need to if
 - Someone tells you that your branch needs to be merged because there are
   merge conflicts.
 
-- sympy-bot tells you that your branch could not be merged.
+- Github/Travis tells you that your branch could not be merged.
 
 - You need some change from master that was made after you started your branch.
 
@@ -709,7 +709,8 @@ that points to the `sympy/sympy` repository.  And your fork remote named as
     origin  git://github.com/sympy/sympy.git (push)
 
 
-As an example, consider that we have these commits in the master branch of local git repository::
+As an example, consider that we have these commits in the master branch of
+local git repository::
 
     A---B---C        master
 
@@ -727,8 +728,14 @@ In the meantime the remote `sympy/sympy` master repository was updated too::
              \
               a---b     1234_sequences
 
-There are basically two ways to get up to date with a changed master: rebasing
-and merging.  Merging is recommended.
+There are basically two ways to get up to date with a changed master: merging
+and rebasing. **Rebasing should only be used before you make a pull request to
+SymPy. Once the pull request is made your code is considered public and the
+history should not be changed through rebasing. See below for the reasons for
+this.**
+
+Merging
+~~~~~~~
 
 Merging creates a special commit, called a "merge commit", that joins your
 branch and master together::
@@ -745,45 +752,20 @@ commits ``a`` and ``b`` from ``1234_sequences`` remain unchanged. Only the new
 commit, ``M``, is added to ``1234_sequences``, which merges in the new commit
 branch from master.
 
+Rebasing
+~~~~~~~~
+
 Rebasing essentially takes the commits from ``1234_sequences`` and reapplies
 them on the latest master, so that it is as if you had made them from the
-latest version of that branch instead.  Since these commits have a different
+latest version of that branch instead. Since these commits have a different
 history, they are different (they will have different SHA1 hashes, and will
 often have different content)::
 
     A---B---C---D---a'---b' origin/master
 
 Rebasing is required if you want to edit your commit history (e.g., squash
-commits, edit commit messages, remove unnecessary commits). But note that
-since this rewrites history, it is possible to lose data this way, and it
-makes it harder for people reviewing your code, because they can no longer
-just look at the "new commits"; they have to look at everything again, because
-all the commits are effectively new.
-
-There are several advantages to merging instead of rebasing.  Rebasing
-reapplies each commit iteratively over master, and if the state of the files
-changed by that commit is different from when it was originally made, the
-commit will change.  This means what you can end up getting commits that are
-broken, or commits that do not do what they say they do (because the changes
-have been "rebased out").  This can lead to confusion if someone in the future
-tries to test something by checking out commits from the history.  Finally,
-merge conflict resolutions can be more difficult with rebasing, because you
-have to resolve the conflicts for each individual commit.  With merging, you
-only have to resolve the conflicts between the branches, not the commits.  It
-is quite common for a merge to not have any conflicts but for a rebase to have
-several, because the conflicts are "already resolved" by later commits.
-
-Merging keeps everything intact.  The commits you make are exactly the same,
-down to the SHA1 hash, which means that if you checkout a commit from a merged
-branch, it is exactly the same as checking it out from a non-merged branch.
-What it does instead is create a single commit, the merge commit, that makes
-it so that the history is both master and your branch.  This commit contains
-all merge conflict resolution information, which is another advantage over
-rebasing (all merge conflict resolutions when rebasing are "sifted" into the
-commits that caused them, making them invisible).
-
-Since this guide is aimed at new git users, you should be learning how to
-merge.
+commits, edit commit messages, remove unnecessary commits). **If you want to
+rebase, you should only rebase before you submit a pull request.**
 
 Merging
 ~~~~~~~
@@ -825,12 +807,10 @@ So the result will be like that (automatic merging `c`)::
              \       \
               a---b---M   1234_sequences
 
-
-
 Rebasing
 ~~~~~~~~
 
-*Note*: merging is recommended over rebasing.
+**Note merging is required if you have already made a pull request.**
 
 The final aim, that we want to obtain is::
 
@@ -869,6 +849,36 @@ Then do::
     $ git rebase --continue
 
 (git rebase will also guide you in this).
+
+Merging vs Rebasing
+~~~~~~~~~~~~~~~~~~~
+
+It is important to note that since rebase rewrites history, it is possible to
+lose data, and it makes it harder for people reviewing your code, because they
+can no longer just look at the "new commits"; they have to look at everything
+again, because all the commits are effectively new.
+
+There are several advantages to merging instead of rebasing. Rebasing
+reapplies each commit iteratively over master, and if the state of the files
+changed by that commit is different from when it was originally made, the
+commit will change. This means what you can end up getting commits that are
+broken, or commits that do not do what they say they do (because the changes
+have been "rebased out"). This can lead to confusion if someone in the future
+tries to test something by checking out commits from the history. Finally,
+merge conflict resolutions can be more difficult with rebasing, because you
+have to resolve the conflicts for each individual commit. With merging, you
+only have to resolve the conflicts between the branches, not the commits.  It
+is quite common for a merge to not have any conflicts but for a rebase to have
+several, because the conflicts are "already resolved" by later commits.
+
+Merging keeps everything intact. The commits you make are exactly the same,
+down to the SHA1 hash, which means that if you checkout a commit from a merged
+branch, it is exactly the same as checking it out from a non-merged branch.
+What it does instead is create a single commit, the merge commit, that makes
+it so that the history is both master and your branch.  This commit contains
+all merge conflict resolution information, which is another advantage over
+rebasing (all merge conflict resolutions when rebasing are "sifted" into the
+commits that caused them, making them invisible).
 
 Changing of commit messages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
