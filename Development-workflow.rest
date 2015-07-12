@@ -339,21 +339,6 @@ Now you have your own repository for the SymPy project. If your username in GitH
 
     [[img/dev-guide-forking-result.png]]
 
-Some tools connect to GitHub without SSH. To use these tools properly you need to find and configure your API Token.
-
-On GitHub, click `“Account Settings”` then `“Account Admin.”`
-
-    [[img/dev-guide-apitoken.png]]
-
-Enter the code below, replacing the `mynick` and `012-api-token` with your own::
-
-    $ git config --global github.user mynick
-    $ git config --global github.token 012-api-token
-
-*Note*: if you ever change your GitHub password, a new token will be created and will need to be updated.
-
-*Note*: GitHub no longer uses API tokens. You can skip this step.
-
 Cloning SymPy
 ~~~~~~~~~~~~~
 
