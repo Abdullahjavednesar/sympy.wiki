@@ -235,7 +235,7 @@ In Windows systems, first of all, install Python from::
 
     http://python.org/download/
 
-by downloading the "Python 2.7 Windows installer" (or Python 2.6 or 2.5) and running it. Then do not
+by downloading the "Python 2.7 Windows installer" (or Python 2.6) and running it. Then do not
 forget to add Python to the $PATH environment.
 
 On Windows and Mac OS X, the easiest way to get git is to download GitHub's
@@ -338,21 +338,6 @@ Now you have your own repository for the SymPy project. If your username in GitH
     - https://github.com/mynick/sympy
 
     [[img/dev-guide-forking-result.png]]
-
-Some tools connect to GitHub without SSH. To use these tools properly you need to find and configure your API Token.
-
-On GitHub, click `“Account Settings”` then `“Account Admin.”`
-
-    [[img/dev-guide-apitoken.png]]
-
-Enter the code below, replacing the `mynick` and `012-api-token` with your own::
-
-    $ git config --global github.user mynick
-    $ git config --global github.token 012-api-token
-
-*Note*: if you ever change your GitHub password, a new token will be created and will need to be updated.
-
-*Note*: GitHub no longer uses API tokens. You can skip this step.
 
 Cloning SymPy
 ~~~~~~~~~~~~~
