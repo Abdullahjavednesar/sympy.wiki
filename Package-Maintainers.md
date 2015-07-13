@@ -64,7 +64,7 @@ let a SymPy org member know what you need.
 | plotting          |            |                 |       |               |
 | polys             |            |                 |       |               |
 | printing          |            |                 |       |               |
-| series            |            |                 |       |               |
+| series            |Sartaj Singh|[leosartaj](http://github.com/leosartaj)|singhsartaj94@gmail.com|13th July 2015|
 | sets              |            |                 |       |               |
 | simplify          |            |                 |       |               |
 | solvers           |            |                 |       |               |
