@@ -65,9 +65,9 @@ let a SymPy org member know what you need.
 | polys             |            |                 |       |               |
 | printing          |            |                 |       |               |
 | series            |Sartaj Singh|[leosartaj](http://github.com/leosartaj)|singhsartaj94@gmail.com|13th July 2015|
-| sets              |            |                 |       |               |
+| sets              |AMiT Kumar, Harsh Gupta  |[aktech](http://github.com/aktech), [hargup](http://github.com/hargup)|dtu.amit@gmail.com, gupta.harsh96@gmail.com||
 | simplify          |            |                 |       |               |
-| solvers           |            |                 |       |               |
+| solvers           |AMiT Kumar, Harsh Gupta  |[aktech](http://github.com/aktech), [hargup](http://github.com/hargup)|dtu.amit@gmail.com, gupta.harsh96@gmail.com||
 | stats             |            |                 |       |               |
 | strategies        |            |                 |       |               |
 | tensor            |            |                 |       |               |
