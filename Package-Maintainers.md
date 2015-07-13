@@ -57,7 +57,7 @@ let a SymPy org member know what you need.
 | ntheory           |            |                 |       |               |
 | parsing           |            |                 |       |               |
 | physics           |            |                 |       |               |
-| physics:mechanics |            |                 |       |               |
+| physics:mechanics | Jason Moore | [moorepants](http://github.com/moorepants) | moorepants@gmail.com | July 13, 2015|
 | physics:optics    |            |                 |       |               |
 | physics:quantum   |            |                 |       |               |
 | physics:vector    |            |                 |       |               |
