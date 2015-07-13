@@ -714,10 +714,10 @@ In the meantime the remote `sympy/sympy` master repository was updated too::
               a---b     1234_sequences
 
 There are basically two ways to get up to date with a changed master: merging
-and rebasing. **Rebasing should only be used before you make a pull request to
-SymPy. Once the pull request is made your code is considered public and the
-history should not be changed through rebasing. See below for the reasons for
-this.**
+and rebasing. **In general, rebasing should only be used before you make a pull
+request to SymPy. Once the pull request is made your code is considered public
+and the history should not be changed through rebasing. See below for the
+reasons for this.**
 
 Merging
 ~~~~~~~
@@ -749,8 +749,8 @@ often have different content)::
     A---B---C---D---a'---b' origin/master
 
 Rebasing is required if you want to edit your commit history (e.g., squash
-commits, edit commit messages, remove unnecessary commits). **If you want to
-rebase, you should only rebase before you submit a pull request.**
+commits, edit commit messages, remove unnecessary commits). **In general, if
+you want to rebase you should only rebase before you submit a pull request.**
 
 Merging
 ~~~~~~~
@@ -795,7 +795,7 @@ So the result will be like that (automatic merging `c`)::
 Rebasing
 ~~~~~~~~
 
-**Note merging is required if you have already made a pull request.**
+**If you have already made a pull request, please merge instead of rebasing.**
 
 The final aim, that we want to obtain is::
 
