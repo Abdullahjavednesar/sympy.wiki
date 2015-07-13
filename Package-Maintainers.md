@@ -34,7 +34,7 @@ let a SymPy org member know what you need.
 
 | Package           | Maintainer | Github Username | Email | Date Assigned |
 | ----------------- | ---------- | --------------- | ----- | ------------- |
-| assumptions       |            |                 |       |               |
+| assumptions       |Sudhanshu Mishra|@debugger22|sudmishra01@gmail.com|               |
 | benchmarks        |            |                 |       |               |
 | calculus          |            |                 |       |               |
 | categories        |            |                 |       |               |
@@ -51,7 +51,7 @@ let a SymPy org member know what you need.
 | integrals         |            |                 |       |               |
 | interactive       |            |                 |       |               |
 | liealgebras       |            |                 |       |               |
-| logic             |            |                 |       |               |
+| logic             |Sudhanshu Mishra|@debugger22|sudmishra01@gmail.com|               |
 | matrices          |            |                 |       |               |
 | mpmath            |            |                 |       |               |
 | ntheory           |            |                 |       |               |
