@@ -6,7 +6,7 @@ PyPy.
 ## Major changes
 
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
-* Complex Sets has been added here: sympy.sets.fancysets, use S.Complex for singleton Complex Plane class.
+* Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton Complex Plane class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
