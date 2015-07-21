@@ -12,6 +12,36 @@ PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
 * Linsolve: General Linear System Solver in sympy.solvers.solveset, use linsolve() for solving all types of linear systems. [PR #9438](https://github.com/sympy/sympy/pull/9438)
 
+* New assumption system is now able to read the assumptions set over `Symbol`. For e.g.:
+
+```
+In [7]: x = Symbol('x', positive=True)
+
+In [8]: ask(Q.positive(x))
+Out[8]: True
+```
+
+* A new handler system has been added as `sympy.assumptions.satask` which uses `satisfiable` to answer queries related to assumptions. In case the legacy `ask` doesn't know the answer, it falls back on `satask`.
+
+For e.g.
+
+```
+Earlier
+
+>>> ask(Q.zero(x) | Q.zero(y), Q.zero(x*y))
+>>> ask(Implies(Q.zero(x), Q.zero(x*y)))
+>>> ask(Q.zero(x) | Q.zero(y), Q.nonzero(x*y))
+
+Now
+
+>>> ask(Q.zero(x) | Q.zero(y), Q.zero(x*y))
+True
+>>> ask(Implies(Q.zero(x), Q.zero(x*y)))
+True
+>>> ask(Q.zero(x) | Q.zero(y), Q.nonzero(x*y))
+False
+```
+
 ## Backwards compatibility breaks and deprecations
 
 * In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
@@ -20,6 +50,17 @@ PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * The string representation function srepr() now displays the assumptions used to create a Symbol.  For example, srepr(Symbol('x', real=True)) now returns the string "Symbol('x', real=True)" instead of merely "Symbol('x')".
 * ClassRegistry is deprecated. It's unlikely that anybody ever used it; it is scheduled for removal for the next version of SymPy after 0.7.7.
 * sympy.C is deprecated and scheduled for removal after 0.7.7, too. For those users who followed some erroneous SymPy documentation and used C as in C.log, just import sympy and use sympy.log instead: this is compatible with SymPy before and after we remove C.
+* `Q.bounded` has been deprecated. Use `Q.finite` instead.
+* `Q.infinity` has been deprecated. Use `Q.infinite` instead.
+* `Q.infinitesimal` has been deprecated. Use `Q.zero` instead.
+* `ask(Q.nonzero(non-real)) now returns `False`. Note that `Q.nonzero` is equivalent to `~Q.zero & Q.real`. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `ask(~Q.zero(x))`.
+* `x.is_nonzero` now returns `True` iff `x` is real and has a non-zero value. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `fuzzy_not(x.is_zero)`.
+* `isprime(Float)` now returns `False`.
+* `ask(Q.integer(Float))` now returns `False`.
+* `ask(Q.prime(Float))` now returns `False`.
+* `ask(Q.composite(Float))` now returns `False`.
+* `ask(Q.even(Float))` now returns `False`.
+* `ask(Q.odd(Float))` now returns `False`.
 
 ## Minor changes
 
@@ -54,3 +95,9 @@ Min(x, floor(x)) -> floor(x) without loss of generality when x is real.
 * The unicode pretty printer now uses a compact single-character square root symbol
 for simple expressions like sqrt(x) and sqrt(17).  You can disable this new behaviour
 with pprint(sqrt(2), use_unicode_sqrt_char=False).
+
+* `ask(Q.finite(x), Q.infinite(x))` now returns `False`.
+
+* You can now read the definition of assumption predicates in the docs.
+
+* `ask(Q.composite(1))` now returns `False`.
