@@ -53,7 +53,7 @@ False
 * `Q.bounded` has been deprecated. Use `Q.finite` instead.
 * `Q.infinity` has been deprecated. Use `Q.infinite` instead.
 * `Q.infinitesimal` has been deprecated. Use `Q.zero` instead.
-* `ask(Q.nonzero(non-real)) now returns `False`. Note that `Q.nonzero` is equivalent to `~Q.zero & Q.real`. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `ask(~Q.zero(x))`.
+* `ask(Q.nonzero(non-real))` now returns `False`. Note that `Q.nonzero` is equivalent to `~Q.zero & Q.real`. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `ask(~Q.zero(x))`.
 * `x.is_nonzero` now returns `True` iff `x` is real and has a non-zero value. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `fuzzy_not(x.is_zero)`.
 * `isprime(Float)` now returns `False`.
 * `ask(Q.integer(Float))` now returns `False`.
