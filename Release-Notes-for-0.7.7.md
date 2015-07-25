@@ -101,3 +101,5 @@ with pprint(sqrt(2), use_unicode_sqrt_char=False).
 * You can now read the definition of assumption predicates in the docs.
 
 * `ask(Q.composite(1))` now returns `False`.
+
+* _Idx_ objects can now be summation variables of _Sum_ and _Product_.
