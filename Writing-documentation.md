@@ -9,6 +9,22 @@ directory. Both are written in
 [Sphinx](http://sphinx.pocoo.org/). Sphinx is also used to compile documentation
 to various formats (e.g. html, latex,...).
 
+## Building docs
+
+The documentation can be built by running the `Makefile` in the `doc` subdirectory.  For example, to build the HTML documentation, run:
+
+```sh
+( cd doc && make html )
+```
+
+This builds the documentation in `doc/_build/html`.
+
+Note: it seems that some of the doc scripts are broken for Python 3, so if your system defaults to Python 3 you will need to run it using the Python 2 variant of `sphinx-build`.  For example, on Arch Linux this is called `sphinx-build2`, so you'll need to override the `SPHINXBUILD` variable like this:
+
+```sh
+( cd doc && make SPHINXBUILD='PYTHONPATH=..:$(PYTHONPATH) sphinx-build2' html )
+```
+
 ## Docstrings
 
 Docstrings should follow [PEP 257 - Docstring
