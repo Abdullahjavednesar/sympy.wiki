@@ -103,3 +103,7 @@ with pprint(sqrt(2), use_unicode_sqrt_char=False).
 * `ask(Q.composite(1))` now returns `False`.
 
 * _Idx_ objects can now be summation variables of _Sum_ and _Product_.
+
+* The keyword argument of GramSchmidt was renamed from "orthog" to "orthonormal".  This is
+because GramSchmidt always returns an orthogonal set of vectors but only if that argument
+is True does it return an *orthonormal* set of vectors.
