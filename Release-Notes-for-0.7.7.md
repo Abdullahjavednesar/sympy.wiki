@@ -41,6 +41,7 @@ True
 False
 ```
 * New module sympy.series.formal for computing formal power series. [PR [#9639](http://github.com/sympy/sympy/pull/9639)]
+* New set class `ConditionSet` was implemented. [PR [#9696]]
 
 ## Backwards compatibility breaks and deprecations
 
