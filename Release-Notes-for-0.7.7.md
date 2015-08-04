@@ -8,6 +8,7 @@ PyPy.
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
 * Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton Complex Plane class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
+* `solveset` now has a `domain` parameter, over which it solves the equation. It ignores the assumptions on the independent variable and if no domain is specified, solves over`S.Complexes`. [PR [#9762](https://github.com/sympy/sympy/pull/9762)]
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
 * Linsolve: General Linear System Solver in sympy.solvers.solveset, use linsolve() for solving all types of linear systems. [PR #9438](https://github.com/sympy/sympy/pull/9438)
