@@ -44,6 +44,8 @@ False
 * New module sympy.series.formal for computing formal power series. [PR [#9639](http://github.com/sympy/sympy/pull/9639)]
 * New set class `ConditionSet` was implemented. [PR [#9696]]
 
+* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+
 ## Backwards compatibility breaks and deprecations
 
 * In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
