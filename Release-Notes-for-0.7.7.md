@@ -4,6 +4,7 @@ This version of SymPy has been tested on Python 2.6, 2.7, 3.2, 3.3, 3.4, and
 PyPy.
 
 ## Major changes
+* `not_empty_in` function added to `codomain.py` in calculus module which finds the domain for which the `FiniteSet` is not-empty for a given Union of Sets. [PR [#9779](https://github.com/sympy/sympy/pull/9779)]
 * `Range(codomain)` of `rational-functions` with `real-variables` can be found using the `codomain` function, which has been added here: `sympy.calculus.codomain`. [PR [#9719](https://github.com/sympy/sympy/pull/9719)]
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
 * Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton Complex Plane class.
