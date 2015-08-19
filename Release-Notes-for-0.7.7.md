@@ -106,6 +106,8 @@ with pprint(sqrt(2), use_unicode_sqrt_char=False).
 
 * `ask(Q.composite(1))` now returns `False`.
 
+* `exp(expr)` won't simplify automatically based on assumptions on `expr`. Autosimplification works for numbers and Symbol, though. You'll have to call `refine` on `exp` for simplification.
+
 * _Idx_ objects can now be summation variables of _Sum_ and _Product_.
 
 * The keyword argument of GramSchmidt was renamed from "orthog" to "orthonormal".  This is
