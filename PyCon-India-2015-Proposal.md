@@ -1,7 +1,7 @@
 # Information
 
 * Proposal Link: https://in.pycon.org/cfp/pycon-india-2015/proposals/symbolic-computation-with-python-sympy/
-* Proposal Website: http://iamit.in/sympy-pycon/
+* Workshop Website: http://iamit.in/sympy-pycon/
 * Place: NIMHANS Convention Center, Bangalore, India
 * Workshop Date & Time: 2nd October, 2015 : 1:00 PM (Room No: 02)
 
