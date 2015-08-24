@@ -2,11 +2,15 @@
 
 ## Brief Information
 
-**Project**: Improving Solvers : Extending Solveset </br>
-**Proposal**: [wiki link](https://github.com/sympy/sympy/wiki/GSoC-2015-Application-AMiT-Kumar--Solvers-:-Extending-Solveset) </br>
-**Blog**: http://iamit.in/blog </br>
-**My Website** : http://iamit.in </br>
-**Email** : dtu.amit@gmail.com </br>
+**Project**: Improving Solvers : Extending Solveset
+
+**Proposal**: [wiki link](https://github.com/sympy/sympy/wiki/GSoC-2015-Application-AMiT-Kumar--Solvers-:-Extending-Solveset)
+
+**Blog**: http://iamit.in/blog
+
+**My Website** : http://iamit.in
+
+**Email** : dtu.amit@gmail.com
 
 I am Amit Kumar ([**@aktech**](http://www.github.com/aktech)), a final year undergraduate student of Mathematics & Computing at Delhi Technological University. This document summarizes my experience working on GSoC Project on Improving Solvers in SymPy.
 
