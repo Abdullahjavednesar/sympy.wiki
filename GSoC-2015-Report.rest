@@ -20,7 +20,7 @@ Accepted Students
      - `abinashmeher999 <https://github.com/abinashmeher999>`_
      - Ondřej Čertík
      - 
-     - http://abinashmeher999.github.io/
+     - http://abinashmeher999.github.io/tag/GSoC-2015/
      - 
    * - SymPy : Make Sage use CSymPy as a symbolic engine
      - Isuru Fernando
