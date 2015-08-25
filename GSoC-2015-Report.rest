@@ -47,6 +47,6 @@ Accepted Students
      - AMiT Kumar
      - `aktech <https://github.com/aktech>`_
      - Harsh Gupta, Sean Vig
-     - 
+     - `GSoC 2015 Application AMiT Kumar Solvers : Extending Solveset <https://github.com/sympy/sympy/wiki/GSoC-2015-Application-AMiT-Kumar--Solvers-:-Extending-Solveset>`_
      - http://iamit.in/blog
-     - `GSoC 2015 Report Amit Kumar : Solvers <https://github.com/sympy/sympy/wiki/GSoC-2015-Report-Amit-Kumar-:-Solvers>`_
+     - `GSoC 2015 Report Amit Kumar Solvers <https://github.com/sympy/sympy/wiki/GSoC-2015-Report-Amit-Kumar-:-Solvers>`_
