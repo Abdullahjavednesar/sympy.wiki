@@ -49,4 +49,4 @@ Accepted Students
      - Harsh Gupta, Sean Vig
      - 
      - http://iamit.in/blog
-     - 
+     - `GSoC 2015 Report Amit Kumar : Solvers <https://github.com/sympy/sympy/wiki/GSoC-2015-Report-Amit-Kumar-:-Solvers>`_
