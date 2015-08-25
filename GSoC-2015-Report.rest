@@ -43,3 +43,10 @@ Accepted Students
      - 
      - http://sumith1896.github.io/
      - 
+   * - SymPy - Improving Solvers : Extending Solveset
+     - AMiT Kumar
+     - `aktech <https://github.com/aktech>`_
+     - Harsh Gupta, Sean Vig
+     - 
+     - http://iamit.in/blog
+     - 
