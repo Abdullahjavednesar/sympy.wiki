@@ -42,7 +42,7 @@ Accepted Students
      - Sushant Hiray
      - 
      - http://sumith1896.github.io/
-     - 
+     - `GSoC 2015 Report Sumith : Implementing Polynomial module in SymEngine <https://github.com/sympy/sympy/wiki/GSoC-2015-Report-Sumith-:-Implementing-Polynomial-module-in-SymEngine>`_
    * - SymPy - Improving Solvers : Extending Solveset
      - AMiT Kumar
      - `aktech <https://github.com/aktech>`_
