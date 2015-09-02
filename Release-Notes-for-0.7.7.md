@@ -46,6 +46,7 @@ False
 * New set class `ConditionSet` was implemented. [PR [#9696]]
 
 * Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+* New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 ## Backwards compatibility breaks and deprecations
 
