@@ -13,3 +13,19 @@ printing in the Jupyter notebook.
 
 * The deprecated linearization method in the mechanics module no longer fails
   to execute.
+
+## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 5 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 0 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+- Aaron Meurer
+- Jason Moore
+- Min Ragan-Kelley
+- Chris Smith
+- Kalevi Suominen
