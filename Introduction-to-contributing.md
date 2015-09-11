@@ -7,9 +7,9 @@ We suggest going through the [SymPy Tutorial](http://docs.sympy.org/latest/tutor
 
 The tutorial is also available on video:
 
-- [SciPy 2014 Part 1](https://www.youtube.com/watch?v=Lgp442bibDM)
-- [SciPy 2014 Part 2](https://www.youtube.com/watch?v=_PTe10whFKo)
-- [SciPy 2014 Part 3](https://www.youtube.com/watch?v=qleGSnrnxgc)
+- [SymPy 2014 Part 1](https://www.youtube.com/watch?v=Lgp442bibDM)
+- [SymPy 2014 Part 2](https://www.youtube.com/watch?v=_PTe10whFKo)
+- [SymPy 2014 Part 3](https://www.youtube.com/watch?v=qleGSnrnxgc)
 
 Peruse the documentation
 ========================
