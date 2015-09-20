@@ -35,6 +35,7 @@ Accepted Students
      - Thilina Bandara Rathnayake
      - 
      - http://shivamvats.github.io/
+     - `GSoC-2015-Report-Shivam-Vats: Fast Series Expansion <https://github.com/sympy/sympy/wiki/GSoC-2015-Report-Shivam-Vats:-Fast-Series-Expansion`_
      - 
    * - SymPy - Implementing polynomial module in CSymPy
      - Sumith
