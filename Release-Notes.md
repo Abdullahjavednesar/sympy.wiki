@@ -1,5 +1,7 @@
 [[Release Notes for 0.7.7|https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.7]]
 
+[[Release Notes for 0.7.6.1|https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.6.1]]
+
 [[Release Notes for 0.7.6|https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.6]]
 
 [[Release Notes for 0.7.5|https://github.com/sympy/sympy/wiki/Release-Notes-for-0.7.5]]
