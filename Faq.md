@@ -105,20 +105,20 @@ You can see/clear the cache content as follows:
 
 ```py
     >>> from sympy.core.cache import *
-    >>> print_cache()               #doctest: +SKIP
-    ============================
-    <function gcd at 0xb7a96f7c>
-    ============================
-
-    *** 0 ***
-
-      ((2, 1), ()) :        1
-      ((1, 30), ()) :       1
-      ((1, 6), ()) :        1
-
-    *** 1 ***
-
-      1 :   1
+    >>> print_cache()
+        sort_key CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+        _subs CacheInfo(hits=0, misses=3, maxsize=1000, currsize=3)
+        has CacheInfo(hits=3, misses=17, maxsize=1000, currsize=17)
+        sort_key CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+        sort_key CacheInfo(hits=1, misses=3, maxsize=1000, currsize=3)
+        as_leading_term CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+       expand CacheInfo(hits=0, misses=2, maxsize=1000, currsize=2)
+       __new__ CacheInfo(hits=50, misses=41, maxsize=1000, currsize=41)
+       args CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+       as_two_terms CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+       as_coeff_mul CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+       _eval_derivative CacheInfo(hits=0, misses=0, maxsize=1000, currsize=0)
+       sort_key CacheInfo(hits=3, misses=2, maxsize=1000, currsize=2)
 
 ... lots of output follows ...
 
