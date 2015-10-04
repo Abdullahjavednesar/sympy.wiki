@@ -166,7 +166,7 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 | hg root
 | git rev-parse --show-toplevel
 |-
-| hg glog
+| hg log -G (old way: hg glog)
 | git log --graph --all --decorate # or: git log --graph --all;
 |-
 | hg verify
