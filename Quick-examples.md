@@ -101,6 +101,19 @@ Evaluate \( \prod_{n=1}^b n (n+1)\) :
  RisingFactorial(2, b)*b!
 ```
 
+### Solve a functional equation
+Example: if \( f\left( \frac { 1 }{ x }  \right) -3f\left( x \right)=x \) then find \( f\left( 2 f\right( \) :
+```py
+>>> f=Function('f')
+>>> ex=Eq(f(1/x)-3*f(x),x)
+>>> ex.subs(x,2)
+f(1/2) - 3*f(2) == 2
+>>> ex.subs(x,Rational(1,2))
+-3*f(1/2) + f(2) == 1/2
+>>> solve([f(Rational(1,2))-3*f(2)-2,-3*f(Rational(1,2))+f(2)-Rational(1,2)])
+[{f(2): -13/16, f(1/2): -7/16}]
+```
+
 ## Calculus
 ### Calculate a limit
 Evaluate \( \lim_{x\to 0} \frac{\sin x - x}{x^3}\) :
