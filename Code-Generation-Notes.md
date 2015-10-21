@@ -20,7 +20,7 @@ numerically evaluate them fast.
 - All automatically generates code, writes it to disk, compiles it, and
   imports it into the current session.
 
-- It also automatically converts expressions containing `IndexedBase` into
+- It also automatically converts expressions containing `Indexed` objects into
   summations (tensors).
 
 - `autowrap` creates a wrapper using `f2py` or `Cython` and creates a
@@ -101,3 +101,20 @@ code, but higher level than the printers, as it generates compilable files
   routine for a set of expressions. As far as I can tell, this is only good
   for internal use by the CodeGen objects, as an intermediate representation
   from SymPy expression to generated code.
+
+## Code printers (sympy.printing)
+
+- This is where the meat of code generation is, the translation of SymPy
+  expressions to specific code.
+
+- Supported languages are C (`ccode`), Fortran <95 and >95 (`fcode`),
+  Javascript (`jscode`), Mathematica (`mathematica_code`), Octave/Matlab
+  (`octave_code`), and theano, if that counts (`theano_code`).
+
+- The code printers are special cases of the other prints in SymPy (str
+  printer, pretty printer, etc.).
+
+- An important distinction is that the code printer has to deal with
+  assignments (using the `sympy.printing.codeprinter.Assignment` object).
+
+- The various printers also tend to support `Indexed` objects well.
