@@ -7,7 +7,7 @@ PyPy.
 * `not_empty_in` function added to `codomain.py` in calculus module which finds the domain for which the `FiniteSet` is not-empty for a given Union of Sets. [PR [#9779](https://github.com/sympy/sympy/pull/9779)]
 * `Range(codomain)` of `rational-functions` with `real-variables` can be found using the `codomain` function, which has been added here: `sympy.calculus.codomain`. [PR [#9719](https://github.com/sympy/sympy/pull/9719)]
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
-* Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton Complex Plane class.
+* Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton ComplexRegion class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
 * `solveset` now has a `domain` parameter, over which it solves the equation. It ignores the assumptions on the independent variable and if no domain is specified, solves over`S.Complexes`. [PR [#9762](https://github.com/sympy/sympy/pull/9762)]
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
