@@ -173,3 +173,7 @@ a 16 line heuristic function to generate the C code).
 
 The module only works in Linux (I believe tcc itself only works on Linux), so
 I was not able to test it.
+
+It hasn't been updated at all since it was written (except for some code
+cleanups). I have created a pull request to remove it
+https://github.com/sympy/sympy/pull/10018.
