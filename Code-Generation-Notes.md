@@ -109,7 +109,9 @@ code, but higher level than the printers, as it generates compilable files
 
 - Supported languages are C (`ccode`), Fortran <95 and >95 (`fcode`),
   Javascript (`jscode`), Mathematica (`mathematica_code`), Octave/Matlab
-  (`octave_code`), and theano, if that counts (`theano_code`).
+  (`octave_code`), Python (`print_python`, which is actually more like a
+  lightweight version of codegen for Python, and `lambdarepr`, which supports
+  many libraries (like NumPy), and theano, if that counts (`theano_code`).
 
 - The code printers are special cases of the other prints in SymPy (str
   printer, pretty printer, etc.).
