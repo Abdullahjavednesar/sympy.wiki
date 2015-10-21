@@ -160,3 +160,13 @@ with compiles (and maybe isn't intended directly for generating a Python
 module) is in order.
 
 autowrap is also annoying in that f2py itself tends to have issues.
+
+# Other
+
+## sympy.utilities.compilef
+
+This is a weird little submodule. It seems to date back to 2008. It isn't
+included in the online documentation, and I'm not sure if anyone uses it. It
+uses ctypes and tcc to generate fast numerical functions. It's similar to
+autowrap, except it seems to be mostly self-contained (it uses `lambdify` and
+a 16 line heuristic function to generate the C code).
