@@ -51,7 +51,7 @@ code, but higher level than the printers, as it generates compilable files
 
     Example:
 
-    ```
+    ```py
     >>> [(c_name, c_code), (h_name, c_header)] = codegen([('y', sin(x))], 'C')
     >>> print(c_name)
     y.c
