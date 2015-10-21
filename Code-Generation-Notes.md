@@ -118,3 +118,41 @@ code, but higher level than the printers, as it generates compilable files
   assignments (using the `sympy.printing.codeprinter.Assignment` object).
 
 - The various printers also tend to support `Indexed` objects well.
+
+## Summary
+
+There are three levels
+
+    autowrap
+        |
+    codegen
+        |
+    code printers
+
+Autowrap uses codegen, and codegen uses the code printers. Autowrap does
+everything:  it lets you go from SymPy expression to numerical function in the
+same Python process in one step. codegen is actual code generation, i.e., to
+compile and use later, or to include in some larger project.
+
+The code printers translate the SymPy objects into actual code, like `abs(x)`
+-> `fabs(x)` (for C).
+
+In terms of potential optimizations, there is a lot that can be done at all
+levels.
+
+The code printers don't print optimal code in many cases. An example of this
+is powers in C. `x**2` prints as `pow(x, 2)` instead of `x*x`. Other
+optimizations (like mathematical simplifications) should happen before the
+code printers.
+
+`cse` is not applied anywhere in this chain. It ideally happen at the codegen
+level, or somewhere above it.
+
+At the autowrap level could go more knowledge of compiler flags, (autowrap
+currently defers this knowledge to f2py). Autowrap isn't always the best for
+every use-case, and the automatic summation can be annoying. Perhaps another
+module that lives at the same level as autowrap, but interfaces more directly
+with compiles (and maybe isn't intended directly for generating a Python
+module) is in order.
+
+autowrap is also annoying in that f2py itself tends to have issues.
