@@ -170,3 +170,6 @@ included in the online documentation, and I'm not sure if anyone uses it. It
 uses ctypes and tcc to generate fast numerical functions. It's similar to
 autowrap, except it seems to be mostly self-contained (it uses `lambdify` and
 a 16 line heuristic function to generate the C code).
+
+The module only works in Linux (I believe tcc itself only works on Linux), so
+I was not able to test it.
