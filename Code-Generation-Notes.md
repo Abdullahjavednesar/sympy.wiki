@@ -2,7 +2,8 @@ I am going through the various code generation options for SymPy. Here are
 some notes on them.
 
 Note that I plan to improve the code generation, so this document may become
-out-of-date (I am writing this on October, 2015).
+out-of-date (I am writing this on October, 2015). Everything here is based on
+the development version of SymPy (unreleased 1.0).
 
 # Code Generation Submodules
 
@@ -31,3 +32,72 @@ numerically evaluate them fast.
 - `ufuncify` creates a numpy ufunc. The `f2py` and `Cython` backends create
   "fake" ufuncs (no type conversion; only works on equal length 1-dim
   arrays). The `numpy` backend (default) creates a real NumPy ufunc.
+
+## Codegen (sympy.utilities.codegen)
+
+This module deals with creating compilable code from SymPy expressions. This
+is lower level than autowrap, as it doesn't actually attempt to compile the
+code, but higher level than the printers, as it generates compilable files
+(including header files), rather than just code snippets.
+
+- The main entry points here are `codegen` and `make_routine`.
+
+- `codegen` takes a list of `(variable, expression)` pairs and a language (C,
+  F95, and Octave/Matlab are supported). It returns, as strings, a code file and a
+  header file (for relevant languages). The variables are created as functions
+  that return the value of the expression as output.
+
+    Example:
+
+    ```
+    >>> [(c_name, c_code), (h_name, c_header)] = codegen([('y', sin(x))], 'C')
+    >>> print(c_name)
+    y.c
+    >>> print(c_code)
+    /******************************************************************************
+     *                    Code generated with sympy 0.7.7.dev                     *
+     *                                                                            *
+     *              See http://www.sympy.org/ for more information.               *
+     *                                                                            *
+     *                       This file is part of 'project'                       *
+     ******************************************************************************/
+    #include "y.h"
+    #include <math.h>
+
+    double y(double x) {
+
+       double y_result;
+       y_result = sin(x);
+       return y_result;
+
+    }
+
+    >>> print(h_name)
+    y.h
+    >>> print(c_header)
+    /******************************************************************************
+     *                    Code generated with sympy 0.7.7.dev                     *
+     *                                                                            *
+     *              See http://www.sympy.org/ for more information.               *
+     *                                                                            *
+     *                       This file is part of 'project'                       *
+     ******************************************************************************/
+
+
+    #ifndef PROJECT__Y__H
+    #define PROJECT__Y__H
+
+    double y(double x);
+
+    #endif
+    ```
+
+- Various flags to `codegen` let you modify things like the project name and
+  global variables.
+
+- You can also subclass the CodeGen classes to customize this further.
+
+- `make_routine` creates a `Routine` object, which represents an evaluation
+  routine for a set of expressions. As far as I can tell, this is only good
+  for internal use by the CodeGen objects, as an intermediate representation
+  from SymPy expression to generated code.
