@@ -14,6 +14,11 @@ Because one of the core use-cases of SymPy is to be usable as a library, we take
 
 Deprecations are not always possible. Non-deprecatable API changes should be considered the most heavily, as they will break people's code immediately without warning.  Consideration into how easy it will be for users to support multiple versions of SymPy, one with the change and one without, should also be taken into account.
 
+Note: Code that has not yet made it into a release does not need to be
+deprecated. It you are going to change the API of new code, it is best to do
+it before a release is made so that no deprecations are necessary for future
+releases
+
 # The purpose of deprecation
 
 Deprecation has several purposes:
