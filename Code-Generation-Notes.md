@@ -314,3 +314,12 @@ One note here: this code does use `codegen` (in `pyne.apigen.utils.cse_to_c`),
 but it really should be using `ccode`. It generates code from `codegen` and
 uses regular expressions to extract it. The code itself does not even work on
 the latest version of SymPy because of changes in the `codegen` output.
+
+## Dengo
+
+Matt Turk, et al. A meta-solver for chemical reaction networks and cooling
+processes. Makes heavy use of SymPy code generation (`ccode`, again, no
+`codegen`). It fills out predefined C template files using jinja2 templates.
+
+I don't know if there is any sort of symbolic optimization happening here. I
+didn't see anything, but I also know nothing about the domain.
