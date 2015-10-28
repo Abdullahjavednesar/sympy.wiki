@@ -253,3 +253,26 @@ dumping it to code.**
   for things that use code generation (it does not use code generation
   directly itself; pycodeexport uses pycompilation, not the other way
   around).
+
+## kimoki
+
+Just a little academic module from a paper I found
+(http://cpc.cs.qub.ac.uk/summaries/AESD_v1_0.html). You can find the paper
+online but unfortunately you have to have a journal subscription to download
+the code.
+
+The code itself isn't that great. The code generation is to Python/NumPy
+(rather than C). The code doesn't make use of existing stuff in SymPy (like
+`lambdarepr`; it achieves the equivalent of `lambdarepr` with a Python header
+with `import as` lines). The architecture is not terrible, but not great
+either (basically writing out a template file line-by-line). The code quality
+is quite low; it is littered with anti-patterns (trust me, you aren't missing
+much by not being able to access this code). There is virtually no separation
+of concerns between the generation and the domain specific knowledge in this
+code.
+
+The main thing I got from this, aside from being reminded by how bad academic
+code can be, is a reminder that `horner` is a useful optimization that we can
+apply. I suppose it also reinforces the importance that SymPy's `str`
+representation be valid Python to recreate the expression, since people don't
+know that things like `lambdarepr` exist.
