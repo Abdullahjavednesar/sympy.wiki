@@ -225,6 +225,11 @@ use predefined templates specifically written for this. It does make full use
 of the code printers (even subclassing the printer for some special case
 code).
 
+# opty
+
+https://github.com/csu-hmc/opty
+Also has a custom code generator based on SymPy and PyDy for evaluation of big matrices in a tight loop.
+
 ## chemreac
 
 https://github.com/chemreac
