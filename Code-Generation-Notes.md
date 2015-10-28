@@ -209,31 +209,37 @@ common themes that I've seen are:
 
 To list out some of the stuff I've seen:
 
-- **PyDy** (https://github.com/pydy/pydy): A unique example, in that PyDy
-  makes as much use of stuff that is already implemented in SymPy (although it
-  does not use codegen). This is because the PyDy developers implement things
-  in SymPy itself when relevant. With that being said, PyDy does also have its
-  own version of autowrap (pydy.codegen.cython_code).
+## PyDy
+https://github.com/pydy/pydy
 
-  The PyDy code is mostly focused on generating code for matrices (systems of
-  ODEs), which is the primary reason (I believe) why code exists in PyDy that
-  does things that SymPy itself would otherwise do.  The PyDy code generators
-  use predefined templates specifically written for this. It does make full
-  use of the code printers (even subclassing the printer for some special case
-  code).
+A unique example, in that PyDy makes as much use of stuff that is already
+implemented in SymPy (although it does not use codegen). This is because the
+PyDy developers implement things in SymPy itself when relevant. With that
+being said, PyDy does also have its own version of autowrap
+(pydy.codegen.cython_code).
 
-- **chemreac** (https://github.com/chemreac): Björn Dahlgren's library (this
-  along with some other code of his). This makes full use of his pycodeexport
-  library, as an alternative to codegen. This means large C files with
-  templates (example:
-  https://github.com/chemreac/chemreac/blob/master/src/chemreac_template.cpp). This
-  is definitely easier to read than spread out code with lots of
-  `lines.append(stuff)` and `code.format(**vars)`, but I'm not sure if it's
-  easier to maintain. **For instance, a codegen-type approach (or at least what
-  I'd envision; I haven't yet reviewed `codegen` itself in depth) would
-  generate an AST (using SymPy expressions or otherwise) of the generated
-  code. The advantage here is that the AST itself could be simplified or
-  modified before dumping it to code.**
+The PyDy code is mostly focused on generating code for matrices (systems of
+ODEs), which is the primary reason (I believe) why code exists in PyDy that
+does things that SymPy itself would otherwise do.  The PyDy code generators
+use predefined templates specifically written for this. It does make full use
+of the code printers (even subclassing the printer for some special case
+code).
+
+## chemreac
+
+https://github.com/chemreac
+
+Björn Dahlgren's library (this along with some other code of his). This makes
+full use of his pycodeexport library, as an alternative to codegen. This means
+large C files with templates (example:
+https://github.com/chemreac/chemreac/blob/master/src/chemreac_template.cpp). This
+is definitely easier to read than spread out code with lots of
+`lines.append(stuff)` and `code.format(**vars)`, but I'm not sure if it's
+easier to maintain. **For instance, a codegen-type approach (or at least what
+I'd envision; I haven't yet reviewed `codegen` itself in depth) would generate
+an AST (using SymPy expressions or otherwise) of the generated code. The
+advantage here is that the AST itself could be simplified or modified before
+dumping it to code.**
 
 - The code generation itself is done in pycodeexport and uses the code
   printers.
