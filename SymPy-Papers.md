@@ -2,10 +2,10 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 
 **Papers using SymPy:**
 
-- 2014 [Automatic code generator for higher order integrators](https://dx.doi.org/10.1016%2Fj.cpc.2014.01.012) - Mushtaq Asif, Kåre Olaussen
-- [Study Guide:  Introduction to Finite Element
+- 2014, [Automatic code generator for higher order integrators](https://dx.doi.org/10.1016%2Fj.cpc.2014.01.012) - Mushtaq Asif, Kåre Olaussen
+- 2013, [Study Guide:  Introduction to Finite Element
 Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans Petter Langtangen (*Course Notes*)
-- 2013 [Constrained multibody dynamics with Python](http://doi.org/10.1115/DETC2013-13470) - Gilbert Gede, Mont Hubbard
+- 2013, [Constrained multibody dynamics with Python](http://doi.org/10.1115/DETC2013-13470) - Gilbert Gede, Mont Hubbard
 - 2012, [Symbolic Statistics with SymPy](http://www.computer.org/portal/web/csdl/doi/10.1109/MCSE.2012.56) - Matthew Rocklin, Andy Terrel
 - 2011, [Symbolic Quantum Circuit Simplification in SymPy](http://digitalcommons.calpoly.edu/physsp/39/) - Matthew Curry
 - 2011, [Quantum Mechanics, Quantum Computation, and the Density Operator in SymPy](http://digitalcommons.calpoly.edu/physsp/38/) - Addison Cugini
@@ -17,7 +17,7 @@ Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans 
 
 **Papers mentioning SymPy:**
 
-- 2013 [MASA: a library for verification using manufactured and analytical solutions](http://link.springer.com/article/10.1007/s00366-012-0267-9) - Nichola Malaya, Kemelli C. Estacio-Hiroms, Roy H. Stogner, Karl W. Schulz, Paul T. Bauman, Graham F. Carey
+- 2013, [MASA: a library for verification using manufactured and analytical solutions](http://link.springer.com/article/10.1007/s00366-012-0267-9) - Nichola Malaya, Kemelli C. Estacio-Hiroms, Roy H. Stogner, Karl W. Schulz, Paul T. Bauman, Graham F. Carey
 - 2011, [Python for Scientists and Engineers](http://www.computer.org/csdl/mags/cs/2011/02/mcs2011020009.html) - K. Millman and Michael Aivazis
 - 2011, [Symbolic and Numerical Calculus Using Sage](http://sage.math.washington.edu/tmp/stein-cise-comments-may22.pdf#page=29) - Ondřej Certík, Fredrik Johansson, William Stein and Burcin Erocal
 - 2011, [Python: An Ecosystem for Scientific Computing](http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?arnumber=5582063) - F. Perez, B.E. Granger, and J.D. Hunter
