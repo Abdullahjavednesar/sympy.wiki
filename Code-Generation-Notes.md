@@ -256,23 +256,61 @@ dumping it to code.**
 
 ## kimoki
 
-Just a little academic module from a paper I found
+Just a little academic code from a paper I found
 (http://cpc.cs.qub.ac.uk/summaries/AESD_v1_0.html). You can find the paper
 online but unfortunately you have to have a journal subscription to download
 the code.
 
-The code itself isn't that great. The code generation is to Python/NumPy
-(rather than C). The code doesn't make use of existing stuff in SymPy (like
-`lambdarepr`; it achieves the equivalent of `lambdarepr` with a Python header
-with `import as` lines). The architecture is not terrible, but not great
-either (basically writing out a template file line-by-line). The code quality
-is quite low; it is littered with anti-patterns (trust me, you aren't missing
-much by not being able to access this code). There is virtually no separation
-of concerns between the generation and the domain specific knowledge in this
-code.
+The code itself isn't that great. The code generation is to
+Python/NumPy/mpmath (rather than C). The code doesn't make use of existing
+stuff in SymPy (like `lambdarepr`; it achieves the equivalent of `lambdarepr`
+with a Python header with `import as` lines). The architecture is not
+terrible, but not great either (basically writing out a template file
+line-by-line). The code quality is quite low; it is littered with
+anti-patterns (trust me, you aren't missing much by not being able to access
+this code). There is virtually no separation of concerns between the
+generation and the domain specific knowledge in this code.
 
 The main thing I got from this, aside from being reminded by how bad academic
 code can be, is a reminder that `horner` is a useful optimization that we can
 apply. I suppose it also reinforces the importance that SymPy's `str`
 representation be valid Python to recreate the expression, since people don't
 know that things like `lambdarepr` exist.
+
+## PyNE
+
+Anthony Scopatz's (and others') nuclear engineering code. The two examples are
+https://github.com/pyne/pyne/blob/develop/src/decaygen.py and
+https://github.com/pyne/pyne/blob/develop/pyne/apigen/enrich_multi_sym.py.
+
+The first, decaygen, doesn't actually use SymPy, but shows some of the stuff
+SymPy could do in terms of optimization. There is a paper on this ("Binary
+Formulation of Decay Equations", Anthony M. Scopatz, Cameron R. Bates, Paul
+P. H. Wilson).  The idea is that they sped up some existing code for a problem
+with a closed-form solution by precomputing constants and using `exp2` instead
+of `exp`.  The module does do code generation, but does not use SymPy since
+the problem is static and does not require much mathematical derivation.
+
+The second, enrich_multi_sym, also has a paper ("First & Second Order
+Approximations to Stage Numbers in Multicomponent Enrichment Cascades",
+Anthony Scopatz). Here, a problem is solved that doesn't have a closed-form
+solution, but a second order approximation is used, which does have a
+closed-form solution.
+
+SymPy is used, but a lot of things are done manually (e.g., the second order
+approximation is computed directly (second derivative divided by 2), and
+solved by hand (the quadradic equation). Also, the fact that the approximation
+is second order is hard-coded (first order was not accurate enough, but second
+order was). The fact that the quadradic equation is hard-coded is partly due
+to the fact that a particular form of it is required for numerical accuracy.
+
+The code also makes use of SymPy's cse() to reduce the code (this is
+apparently needed because the compiler cse is too slow, requiring the use of
+`-O0`).
+
+The code is all templated into hard-coded C header, footer, etc.
+
+One note here: this code does use `codegen` (in `pyne.apigen.utils.cse_to_c`),
+but it really should be using `ccode`. It generates code from `codegen` and
+uses regular expressions to extract it. The code itself does not even work on
+the latest version of SymPy because of changes in the `codegen` output.
