@@ -3,6 +3,8 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 **Papers using SymPy:**
 
 - 2014 [Automatic code generator for higher order integrators](https://dx.doi.org/10.1016%2Fj.cpc.2014.01.012) - Mushtaq Asif, Kåre Olaussen
+- [Study Guide:  Introduction to Finite Element
+Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans Petter Langtangen (*Course Notes*)
 - 2013 [Constrained multibody dynamics with Python](http://doi.org/10.1115/DETC2013-13470) - Gilbert Gede, Mont Hubbard
 - 2012, [Symbolic Statistics with SymPy](http://www.computer.org/portal/web/csdl/doi/10.1109/MCSE.2012.56) - Matthew Rocklin, Andy Terrel
 - 2011, [Symbolic Quantum Circuit Simplification in SymPy](http://digitalcommons.calpoly.edu/physsp/39/) - Matthew Curry
