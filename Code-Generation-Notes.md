@@ -177,3 +177,73 @@ I was not able to test it.
 It hasn't been updated at all since it was written (except for some code
 cleanups). I have created a pull request to remove it
 https://github.com/sympy/sympy/pull/10018.
+
+# Stuff outside of SymPy
+
+There are a lot of external tools that use SymPy to do code generation. Some
+common themes that I've seen are:
+
+- Most tools are domain specific. This is to be expected since the end goal is
+  to solve a real problem, but, with a couple of exceptions, most tools build
+  out some layers of code generation that could be generic without any
+  separation from the domain specific parts.
+
+- Given the three layers outlined above (autowrap, codegen, code printers),
+  most tools work at the second layer. However, nothing I've found so far
+  actually uses the codegen module, indicating that this module is unknown,
+  doesn't solve people's problems, or both. Instead, what I see is tools
+  writing their own ad-hoc version of this layer. This generally involves some
+  kind of templating, or otherwise patching together code to create a final
+  C/Python/etc. module.
+
+- The exception is Björn Dahlgren's code (https://github.com/bjodah and
+  https://github.com/chemreac), which uses his pycodeexport module. This
+  module is basically an alternative to SymPy's codegen. It also uses
+  templates, but is written in a generic way (separated from domain specific
+  code), and uses a real templating system (Mako). To quote the source code:
+
+  > The approach taken here differs from sympy.utilities.codegen.codegen
+  through the use of Mako templates and classes which controlls
+  the how they are rendered. Which method is best depends on
+  the problem at hand (personal opinion).
+
+To list out some of the stuff I've seen:
+
+- **PyDy** (https://github.com/pydy/pydy): A unique example, in that PyDy
+  makes as much use of stuff that is already implemented in SymPy (although it
+  does not use codegen). This is because the PyDy developers implement things
+  in SymPy itself when relevant. With that being said, PyDy does also have its
+  own version of autowrap (pydy.codegen.cython_code).
+
+  The PyDy code is mostly focused on generating code for matrices (systems of
+  ODEs), which is the primary reason (I believe) why code exists in PyDy that
+  does things that SymPy itself would otherwise do.  The PyDy code generators
+  use predefined templates specifically written for this. It does make full
+  use of the code printers (even subclassing the printer for some special case
+  code).
+
+- **chemreac** (https://github.com/chemreac): Björn Dahlgren's library (this
+  along with some other code of his). This makes full use of his pycodeexport
+  library, as an alternative to codegen. This means large C files with
+  templates (example:
+  https://github.com/chemreac/chemreac/blob/master/src/chemreac_template.cpp). This
+  is definitely easier to read than spread out code with lots of
+  `lines.append(stuff)` and `code.format(**vars)`, but I'm not sure if it's
+  easier to maintain. **For instance, a codegen-type approach (or at least what
+  I'd envision; I haven't yet reviewed `codegen` itself in depth) would
+  generate an AST (using SymPy expressions or otherwise) of the generated
+  code. The advantage here is that the AST itself could be simplified or
+  modified before dumping it to code.**
+
+- The code generation itself is done in pycodeexport and uses the code
+  printers.
+
+- Question: I see that pycodeexport supports using cse, but I can't tell how
+  it works, and I don't see any examples that use it.
+
+- Final note: Björn has another library, pycompilation, which might be
+  considered an alternative to autowrap (except, AFAICT, with more of a focus
+  on reusability). It appears to be a smarter distutils with better support
+  for things that use code generation (it does not use code generation
+  directly itself; pycodeexport uses pycompilation, not the other way
+  around).
