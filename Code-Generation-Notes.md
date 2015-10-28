@@ -228,7 +228,14 @@ code).
 # opty
 
 https://github.com/csu-hmc/opty
+
 Also has a custom code generator based on SymPy and PyDy for evaluation of big matrices in a tight loop.
+
+# sympybotics
+
+https://github.com/cdsousa/SymPyBotics
+
+The latest cse improvements were motivated by this use case. Similar to PyDy.
 
 ## chemreac
 
