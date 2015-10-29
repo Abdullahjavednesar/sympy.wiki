@@ -2,6 +2,10 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 
 **Papers using SymPy:**
 
+- 2015, [PyDII: A python framework for computing equilibrium intrinsic point defect concentrations and extrinsic solute site preferences in intermetallic compounds](http://dx.doi.org/10.1016/j.cpc.2015.03.015) - Hong Dinga, Bharat Medasanib, Wei Chenc, Kristin A. Perssonc, Maciej Haranczykb, Mark Astaa
+- 2014, [Sailfish: A flexible multi-GPU implementation of the lattice Boltzmann method](http://dx.doi.org/10.1016/j.cpc.2014.04.018) -  M. Januszewskia, M. Kostura,
+- 2014, [PyFR: An open source framework for solving advection–diffusion type problems on streaming architectures using the flux reconstruction approach](http://dx.doi.org/10.1016/j.cpc.2014.07.011) - F.D. Witherden, A.M. Farrington, P.E. Vincent
+- 2014, [PyR@TE: Renormalization group equations for general gauge theories](http://dx.doi.org/10.1016/j.cpc.2013.12.002) - F. Lyonneta, I. Schienbeina, F. Staubb, A. Wingertera
 - 2014, [Automatic code generator for higher order integrators](https://dx.doi.org/10.1016%2Fj.cpc.2014.01.012) - Mushtaq Asif, Kåre Olaussen
 - 2013, [Study Guide:  Introduction to Finite Element
 Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans Petter Langtangen (*Course Notes*)
