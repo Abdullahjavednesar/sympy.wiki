@@ -335,3 +335,13 @@ processes. Makes heavy use of SymPy code generation (`ccode`, again, no
 
 I don't know if there is any sort of symbolic optimization happening here. I
 didn't see anything, but I also know nothing about the domain.
+
+## Casadi
+
+https://github.com/casadi/casadi
+
+Casadi uses symbolic graphs to generate fast numerical optimization routines.
+
+## Theano
+
+Theano is an optimizing compiler for machine learning optimization problems that utilizes symbolic descriptions.
