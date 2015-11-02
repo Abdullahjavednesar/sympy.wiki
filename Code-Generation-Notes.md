@@ -225,13 +225,13 @@ use predefined templates specifically written for this. It does make full use
 of the code printers (even subclassing the printer for some special case
 code).
 
-# opty
+## opty
 
 https://github.com/csu-hmc/opty
 
 Also has a custom code generator based on SymPy and PyDy for evaluation of big matrices in a tight loop.
 
-# sympybotics
+## sympybotics
 
 https://github.com/cdsousa/SymPyBotics
 
@@ -327,6 +327,8 @@ but it really should be using `ccode`. It generates code from `codegen` and
 uses regular expressions to extract it. The code itself does not even work on
 the latest version of SymPy because of changes in the `codegen` output.
 
+# Other tools, not using SymPy
+
 ## Dengo
 
 Matt Turk, et al. A meta-solver for chemical reaction networks and cooling
@@ -335,3 +337,17 @@ processes. Makes heavy use of SymPy code generation (`ccode`, again, no
 
 I don't know if there is any sort of symbolic optimization happening here. I
 didn't see anything, but I also know nothing about the domain.
+
+## ToExternal
+
+A code generation packages for Maple to C with a focus on ODEs. The code is at
+http://www.cecm.sfu.ca/~wittkopf/ToExternal.html and there is a paper at
+http://www.jnaiam.org/new/uploads/files/16985fffb53018456cf3506db1c5e42b.pdf. It
+predates Maple's own `Compiler` module.
+
+An interesting thing here is that Maple has automatic uniquification, making
+common subexpression elimination (at least in the trivial sense) simpler,
+because common subexpressions already share the same memory address.
+
+There are also a few optimizations of note here, which I have added to the
+[[Code-Generation-Optimizations]] page.
