@@ -339,6 +339,32 @@ the latest version of SymPy because of changes in the `codegen` output.
 
 Theano is an optimizing compiler for machine learning optimization problems that utilizes symbolic descriptions.
 
+## Ignition
+
+https://github.com/IgnitionProject/ignition.
+
+A library from Andy Terrel designed around writing DSLs to generate code. It
+uses SymPy.
+
+There is a paper "From equations to code: Automated Scientific Computing"
+(Andy Terrel, 2011) that describes int_gen, one of the submodules of
+Ignition.
+
+Looking at the code for ignition, I doubt it works any more (with the current
+SymPy).
+
+It seems to focus more on the DSL aspect of code generation. It does use
+`ccode`, but implements its own version of the codegen layer. This appears to
+use an AST + visitor pattern approach (the first example I've seen that
+does). See ignition.code_tools. However (if I'm reading the code correctly),
+not everything uses it (the sfl module does, but int_gen doesn't seem to).
+
+This has some ideas for optimizations (like precomputing constants), but not
+many ideas for an optimization pipeline. Each DSL hard-codes its own
+optimizations (e.g., int_gen knows that it is dealing with integrals, and
+precomputes constant integrals and evaluates constants, and has a lot of logic
+around quadrature).
+
 # Other tools, not using SymPy
 
 ## Dengo
