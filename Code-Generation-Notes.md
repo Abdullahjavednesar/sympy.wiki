@@ -327,12 +327,6 @@ but it really should be using `ccode`. It generates code from `codegen` and
 uses regular expressions to extract it. The code itself does not even work on
 the latest version of SymPy because of changes in the `codegen` output.
 
-## Casadi
-
-https://github.com/casadi/casadi
-
-Casadi uses symbolic graphs to generate fast numerical optimization routines.
-
 ## Theano
 
 Theano is an optimizing compiler for machine learning optimization problems that utilizes symbolic descriptions.
@@ -348,6 +342,12 @@ processes. Makes heavy use of SymPy code generation (`ccode`, again, no
 I don't know if there is any sort of symbolic optimization happening here. I
 didn't see anything, but I also know nothing about the domain.
 
+## Casadi
+
+https://github.com/casadi/casadi
+
+Casadi uses symbolic graphs to generate fast numerical optimization routines.
+
 ## ToExternal
 
 A code generation packages for Maple to C with a focus on ODEs. The code is at
@@ -361,4 +361,3 @@ because common subexpressions already share the same memory address.
 
 There are also a few optimizations of note here, which I have added to the
 [[Code-Generation-Optimizations]] page.
-
