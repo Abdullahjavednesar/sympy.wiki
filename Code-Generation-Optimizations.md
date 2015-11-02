@@ -18,3 +18,11 @@ Here are some potential symbolic optimizations for code generation:
   provide better accuracy).
 
 - Approximate functions by series expansion.
+
+- Common coefficient extraction (`2*x - 2*y` -> `2*(x - y)`). `cse` should probably
+  be doing this. At least it should work for `cse([2*x - 2*y, x - y])` (it
+  currently doesn't).
+
+- `x**(3/2)` -> `x*(x)**(1/2)`. Again, should possibly be part of `cse`.
+
+- Precomputing constant expressions.
