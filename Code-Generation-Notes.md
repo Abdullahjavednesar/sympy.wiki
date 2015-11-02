@@ -241,6 +241,11 @@ The latest cse improvements were motivated by this use case. Similar to PyDy.
 
 https://github.com/chemreac
 
+(Björn says: Actually, chemreac does not use SymPy for code generation, it uses SymPy
+in its unittests as a sanity check, and it uses pycodeexport as an alternative pre-processor
+for the C++ code, the latter is probably suboptimal design but it got the job done,
+a better example for templated codegeneration is then: [fastinverse](https://github.com/bjodah/fastinverse), you might want to look [here](https://github.com/bjodah/fastinverse/blob/master/fastinverse/tests/test_core.py#L19) for a minimal example)
+
 Björn Dahlgren's library (this along with some other code of his). This makes
 full use of his pycodeexport library, as an alternative to codegen. This means
 large C files with templates (example:
@@ -257,14 +262,17 @@ dumping it to code.**
   printers.
 
 - Question: I see that pycodeexport supports using cse, but I can't tell how
-  it works, and I don't see any examples that use it.
+  it works, and I don't see any examples that use it. (Björn says: -It's not too well
+  documented I'm afraid, here's [one example](https://github.com/bjodah/fastinverse/blob/master/fastinverse/core.py#L230))
 
 - Final note: Björn has another library, pycompilation, which might be
   considered an alternative to autowrap (except, AFAICT, with more of a focus
   on reusability). It appears to be a smarter distutils with better support
   for things that use code generation (it does not use code generation
   directly itself; pycodeexport uses pycompilation, not the other way
-  around).
+  around). (Björn says: yes, I was unable to cache object files with distutils
+  so I wrote pycompilation which I also gave some convenience functions for abstracting away
+  compilation and import of the resulting python module).
 
 ## kimoki
 
