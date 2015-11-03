@@ -26,3 +26,12 @@ Here are some potential symbolic optimizations for code generation:
 - `x**(3/2)` -> `x*(x)**(1/2)`. Again, should possibly be part of `cse`.
 
 - Precomputing constant expressions.
+
+- Reducing the runtime complexity of loops via fast matrix exponentiation. http://kukuruku.co/hub/algorithms/using-the-quick-raise-of-matrices-to-power-to-write-a-very-fast-interpreter-of-a-simple-programming-language
+  describes this (note that that blog post is translated from Russian). The
+  idea is that simple operations on variables, like addition and
+  multiplication, can be represented by matrices. Loops on those variables are
+  then powers of matrices, which can be computed in log(n) time via fast
+  matrix exponentiation. See https://github.com/SkidanovAlex/interpreter for
+  an implementation and https://github.com/borzunov/cpmoptimize for a version
+  that automatically converts Python functions (neither uses SymPy).
