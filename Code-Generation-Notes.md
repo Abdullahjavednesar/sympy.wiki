@@ -377,6 +377,22 @@ This library lets you add a @jit decorator to functions, and it parses the ast
 and compiles it to C++. It converts to and from SymPy as an intermediary
 representation so that it can use `simplify` and `cse` for optimization.
 
+It doesn't look as fleshed out as numba, although the fact that they do use
+SymPy to do some optimizations is interesting.
+
+The pipeline appears to be
+
+Python Code -> Python AST -> SymPy expression -> `sympy.simplify()`/`sympy.cse()`
+-> Python AST -> C++ -> Compile an extension and import
+
+In particular, they go to and from SymPy just long enough to use `simplify`
+and `cse`, and then go right back to Python AST (they do not use any of the
+code printing modules in SymPy).
+
+Obviously, I'd prefer to see it use more SymPy, but it's an interesting
+idea. Like virtually every other example, though, the optimizations are
+hard-coded and cannot be modified (only optionally turned completely off).
+
 ## Dengo
 
 Matt Turk, et al. A meta-solver for chemical reaction networks and cooling
