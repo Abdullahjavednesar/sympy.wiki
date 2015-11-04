@@ -241,10 +241,14 @@ The latest cse improvements were motivated by this use case. Similar to PyDy.
 
 https://github.com/chemreac
 
-(Björn says: Actually, chemreac does not use SymPy for code generation, it uses SymPy
-in its unittests as a sanity check, and it uses pycodeexport as an alternative pre-processor
-for the C++ code, the latter is probably suboptimal design but it got the job done,
-a better example for templated codegeneration is then: [fastinverse](https://github.com/bjodah/fastinverse), you might want to look [here](https://github.com/bjodah/fastinverse/blob/master/fastinverse/tests/test_core.py#L19) for a minimal example)
+(Björn says: Actually, chemreac does not use SymPy for code generation, it
+uses SymPy in its unittests as a sanity check, and it uses pycodeexport as an
+alternative pre-processor for the C++ code, the latter is probably suboptimal
+design but it got the job done, a better example for templated codegeneration
+is then: [fastinverse](https://github.com/bjodah/fastinverse), you might want
+to look
+[here](https://github.com/bjodah/fastinverse/blob/master/fastinverse/tests/test_core.py#L19)
+for a minimal example)
 
 Björn Dahlgren's library (this along with some other code of his). This makes
 full use of his pycodeexport library, as an alternative to codegen. This means
@@ -365,7 +369,13 @@ optimizations (e.g., int_gen knows that it is dealing with integrals, and
 precomputes constant integrals and evaluates constants, and has a lot of logic
 around quadrature).
 
-# Other tools, not using SymPy
+## hope
+
+https://github.com/cosmo-ethz/hope
+
+This library lets you add a @jit decorator to functions, and it parses the ast
+and compiles it to C++. It converts to and from SymPy as an intermediary
+representation so that it can use `simplify` and `cse` for optimization.
 
 ## Dengo
 
