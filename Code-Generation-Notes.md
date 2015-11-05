@@ -104,6 +104,19 @@ code, but higher level than the printers, as it generates compilable files
   for internal use by the CodeGen objects, as an intermediate representation
   from SymPy expression to generated code.
 
+### More in-depth notes
+
+`Routine` seems like it would be better named `Function`. It requires a name
+and a list of input arguments and return values (perhaps the naming was
+inspired by Fortran). You generally don't want to try to make a `Routine`
+object yourself. You should instead use `make_routine`, which will call the
+`routine` method of the relevant CodeGen object for your language. This
+creates the internal objects representing assignments and so on, and creates
+the `Routine` class with them.
+
+The various codegen objects such as `Routine` and Variable aren't SymPy
+objects (they don't subclass from `Basic`).
+
 ## Code printers (sympy.printing)
 
 - This is where the meat of code generation is, the translation of SymPy
