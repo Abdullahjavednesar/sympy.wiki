@@ -1,4 +1,4 @@
-Questions like while solving bugs in SmyPy in whether there is any need to follow certain rules for writing test-cases?, how many tests-cases should be written? and About the increasing tests-suite time, have been answered below:
+Questions like while solving bugs in SymPy in whether there is any need to follow certain rules for writing test-cases?, how many tests-cases should be written? and About the increasing tests-suite time, have been answered below:
 
 There are **no general rules that would apply to every situation**. 
 Some general things, though: 
