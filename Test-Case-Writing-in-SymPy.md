@@ -1,9 +1,9 @@
-Questions like while solving bugs in SmyPy in whether there is any need to follow certain rules for writing test-cases, how many tests-cases should be written? and About the increasing tests-suite time, have been answered below:
+Questions like while solving bugs in SmyPy in whether there is any need to follow certain rules for writing test-cases?, how many tests-cases should be written? and About the increasing tests-suite time, have been answered below:
 
-There are no general rules that would apply to every situation. 
+There are **no general rules that would apply to every situation**. 
 Some general things, though: 
 
-Tests should provide coverage of the code. This is more than just 
+- Tests should provide coverage of the code. This is more than just 
 lines covered (which is what the coverage tool tells us). It 
 really means we should cover all the possible code paths. 
 
