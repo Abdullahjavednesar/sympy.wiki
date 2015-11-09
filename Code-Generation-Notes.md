@@ -434,3 +434,9 @@ because common subexpressions already share the same memory address.
 
 There are also a few optimizations of note here, which I have added to the
 [[Code-Generation-Optimizations]] page.
+
+## Tensorflow
+
+https://github.com/tensorflow/tensorflow
+
+A Google create lib that allows you to define mathematical ops with graphs that get translated into computation.
