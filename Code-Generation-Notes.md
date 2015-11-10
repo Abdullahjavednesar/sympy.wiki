@@ -354,7 +354,7 @@ the latest version of SymPy because of changes in the `codegen` output.
 
 ## Theano
 
-Theano is an optimizing compiler for machine learning optimization problems that utilizes symbolic descriptions.
+Theano is a Python library that allows you to define, optimize, and evaluate mathematical expressions involving multi-dimensional arrays efficiently. It can use GPUs and perform efficient symbolic differentiation. It is heavily used in machine learning.
 
 ## Ignition
 
