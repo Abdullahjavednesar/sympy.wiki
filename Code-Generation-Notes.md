@@ -354,7 +354,7 @@ the latest version of SymPy because of changes in the `codegen` output.
 
 ## Theano
 
-Theano is an optimizing compiler for machine learning optimization problems that utilizes symbolic descriptions.
+Theano is a Python library that allows you to define, optimize, and evaluate mathematical expressions involving multi-dimensional arrays efficiently. It can use GPUs and perform efficient symbolic differentiation. It is heavily used in machine learning.
 
 ## Ignition
 
@@ -434,3 +434,19 @@ because common subexpressions already share the same memory address.
 
 There are also a few optimizations of note here, which I have added to the
 [[Code-Generation-Optimizations]] page.
+
+## Tensorflow
+
+https://github.com/tensorflow/tensorflow
+
+A Google create lib that allows you to define mathematical ops with graphs that get translated into computation.
+
+# Ignition
+
+https://github.com/IgnitionProject/ignition
+
+# HOPE
+
+https://github.com/cosmo-ethz/hope
+
+C++ JIT for Astrophysical computations
