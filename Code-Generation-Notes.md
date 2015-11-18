@@ -440,13 +440,3 @@ There are also a few optimizations of note here, which I have added to the
 https://github.com/tensorflow/tensorflow
 
 A Google create lib that allows you to define mathematical ops with graphs that get translated into computation.
-
-# Ignition
-
-https://github.com/IgnitionProject/ignition
-
-# HOPE
-
-https://github.com/cosmo-ethz/hope
-
-C++ JIT for Astrophysical computations
