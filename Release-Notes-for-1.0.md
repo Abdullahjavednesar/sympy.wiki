@@ -5,13 +5,31 @@ PyPy.
 
 ## Major changes
 * `not_empty_in` function added to `util.py` in calculus module which finds the domain for which the `FiniteSet` is not-empty for a given Union of Sets. [PR [#9779](https://github.com/sympy/sympy/pull/9779)]
+
+* A new and fast method `rs_series` has been added for calculating series expansions. It can handle multivariate Puiseux series with symbolic coefficients. It is especially optimized for large series, with speedup over the older `series` method being in the range 20-1000 times. [PR #9775](https://github.com/sympy/sympy/pull/9775) 
+
+```
+In [37]: %timeit rs_series(cos(a+b*a**QQ(3,2)), a, 10)
+100 loops, best of 3: 5.59 ms per loop
+
+In [38]: %timeit cos(a+b*a**QQ(3,2)).series(a, 0, 10)
+1 loops, best of 3: 997 ms per loop
+```
+
+* The module sympy.series.ring_series has been updated. New methods for series inversion, expansion of hyperbolic and inverse functions, etc have been added. [PR #9262](https://github.com/sympy/sympy/pull/9262)
+
 * New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
+
 * Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton ComplexRegion class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
+
 * `solveset` now has a `domain` parameter, over which it solves the equation. It ignores the assumptions on the independent variable and if no domain is specified, solves over`S.Complexes`. [PR [#9762](https://github.com/sympy/sympy/pull/9762)]
+
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
+
 * Linsolve: General Linear System Solver in sympy.solvers.solveset, use linsolve() for solving all types of linear systems. [PR #9438](https://github.com/sympy/sympy/pull/9438)
+
 * New assumption system is now able to read the assumptions set over `Symbol` object. For e.g.:
 
 ```
