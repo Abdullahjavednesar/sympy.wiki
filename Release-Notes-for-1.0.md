@@ -63,6 +63,7 @@ False
 * New set class `ConditionSet` was implemented. [PR [#9696]]
 
 * Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 ## Backwards compatibility breaks and deprecations
@@ -107,6 +108,15 @@ x < 1 (the former being turned into the latter by Python).
 Relational complements and trivial equalities, so, for example,
 And(x<1,x>=1) will reduce to False while And(S(1)>x,x<1) reduces to x < 1. This
 leads to [[some simplifications in statistical expressions|https://github.com/sympy/sympy/issues/8373]].
+
+* Polynomials created using `ring` now accept negative and fractional exponents. For e.g,
+
+```
+In [1]: R, x, y = ring('x, y', QQ)
+
+In [2]: x**(-2) + y**Rational(2,3)
+Out[2]: y**(2/3) + x**(-2)
+```
 
 * The function used to test connectivity in Min and Max has been altered to use the weaker form
 of a relationship since this applies to arguments like floor(x) and x: though, in generally,
