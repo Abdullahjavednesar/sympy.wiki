@@ -8,7 +8,7 @@ The goal is to significantly improve and expand the new polynomial-based series 
 
 SymPy is a popular open source computer aided algebra system with over 400 contributors and thousands of users. It is part of the core SciPy stack and is included in many Scientific Python and Linux distributions. SymPy has core mathematics but also a variety of domain specific sub-packages.
 
-SymEngine is a standalone fast C++ symbolic manipulation library. Optional thin wrappers allow usage of the library from other languages.
+SymEngine is a standalone fast C++ symbolic manipulation library. Optional thin wrappers allow usage of the library from other languages. For example, SymEngine interoperates with SymPy through the Python bindings.
 
 One of the most widely used parts of SymPy is its series expansion module. However, its average execution time leaves much to be desired. The new series expansion module (called `ring series` as it leverages SymPy's efficient sparse polynomial module) is an attempt to write a much faster and efficient implementation. A number of elementary trigonometric and hyperbolic functions have already been implemented. Current execution times are extremely promising, with average speed-up of over 100 times for most expansions and it is especially optimized for operations on large series. For further details, have a look at [this](https://github.com/sympy/sympy/blob/master/doc/src/modules/polys/ringseries.rst).
 
@@ -24,7 +24,7 @@ Students should be familiar with or want to learn about Python, C++, SymPy, SymE
 
 ## Deliverables
 
-The students will be expected to deliver the source code in the form of atomic Github pull requests to the main SymPy/SymEngine website repository where each contribution includes unit tests and accompanying documentation. The code will be must be reviewed by the students and/or the SymPy software developers.
+The students will be expected to deliver the source code in the form of atomic Github pull requests to the main SymPy/SymEngine website repository where each contribution includes unit tests and accompanying documentation. The code will be reviewed by the SymPy and SymEngine software developers.
 
 ## Expected Outcome
 
