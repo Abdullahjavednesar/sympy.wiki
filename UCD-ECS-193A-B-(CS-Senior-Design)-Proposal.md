@@ -12,7 +12,7 @@ SymEngine is a standalone fast C++ symbolic manipulation library. Optional thin 
 
 One of the most widely used parts of SymPy is its series expansion module. However, its average execution time leaves much to be desired. The new series expansion module (called `ring series` as it leverages SymPy's efficient sparse polynomial module) is an attempt to write a much faster and efficient implementation. A number of elementary trigonometric and hyperbolic functions have already been implemented. Current execution times are extremely promising, with average speed-up of over 100 times for most expansions and it is especially optimized for operations on large series. For further details, have a look at [this](https://github.com/sympy/sympy/blob/master/doc/src/modules/polys/ringseries.rst).
 
-We are now implementing it in SymEngine so that it can be used in multiple languages through wrappers.
+The next step is to port it to SymEngine so that it can be used in multiple languages through wrappers.
 
 ## Approach
 
