@@ -20,7 +20,7 @@ Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans 
 - 2010, [Design and Implementation Issues of a Computer Algebra System in an Interpreted, Dynamically Typed Programming Language](http://mattpap.github.com/masters-thesis/html/index.html) - Mateusz Paprocki
 
 **Papers mentioning SymPy:**
-
+- 2014, [Linear and Discrete Optimization](https://www.coursera.org/course/linearopt) - Friedrich Eisenbrand (Course using Sympy)
 - 2013, [MASA: a library for verification using manufactured and analytical solutions](http://link.springer.com/article/10.1007/s00366-012-0267-9) - Nichola Malaya, Kemelli C. Estacio-Hiroms, Roy H. Stogner, Karl W. Schulz, Paul T. Bauman, Graham F. Carey
 - 2011, [Python for Scientists and Engineers](http://www.computer.org/csdl/mags/cs/2011/02/mcs2011020009.html) - K. Millman and Michael Aivazis
 - 2011, [Symbolic and Numerical Calculus Using Sage](http://sage.math.washington.edu/tmp/stein-cise-comments-may22.pdf#page=29) - Ondřej Certík, Fredrik Johansson, William Stein and Burcin Erocal
