@@ -440,3 +440,9 @@ There are also a few optimizations of note here, which I have added to the
 https://github.com/tensorflow/tensorflow
 
 A Google create lib that allows you to define mathematical ops with graphs that get translated into computation.
+
+## COFFEE
+
+https://github.com/coneoproject/COFFEE
+
+COFFEE is a COmpiler For Fast Expression Evaluation.
