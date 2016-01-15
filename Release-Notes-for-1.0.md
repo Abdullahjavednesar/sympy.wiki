@@ -142,3 +142,5 @@ with pprint(sqrt(2), use_unicode_sqrt_char=False).
 * The keyword argument of GramSchmidt was renamed from "orthog" to "orthonormal".  This is
 because GramSchmidt always returns an orthogonal set of vectors but only if that argument
 is True does it return an *orthonormal* set of vectors.
+
+* `RootOf` now has a new subclass `ComplexRootOf` (abbreviated `CRootOf`). All currently defined functionality is in the subclass. There is a new function ``rootof`` with the same call interface as that of ``RootOf``. It will create objects of ``CRootOf``. New code should use ``rootof`` instead of ``RootOf`` which is planned to become an abstract class. 
