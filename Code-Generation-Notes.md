@@ -452,3 +452,9 @@ COFFEE is a COmpiler For Fast Expression Evaluation.
 https://github.com/coneoproject/SLOPE
 
 SLOPE is a run-time system for fusing and tiling sequences of loops with indirect memory accesses (e.g., A[B[i]]). It also provides a python interface to ease the integration of the library with scientific codes based on python and run-time code generation.
+
+## ikfast
+
+http://openrave.org/docs/0.8.2/openravepy/ikfast/
+
+ikfast uses sympy to analytically compute the inverse kinematics of robotic manipulators. It then generates C++ code to compute the inverse kinematics at top speed. It uses SymPy's cse method.
