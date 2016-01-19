@@ -66,6 +66,9 @@ False
 
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
+* New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
+[PR #10374]
+
 ## Backwards compatibility breaks and deprecations
 
 * In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
