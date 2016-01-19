@@ -458,3 +458,9 @@ SLOPE is a run-time system for fusing and tiling sequences of loops with indirec
 http://openrave.org/docs/0.8.2/openravepy/ikfast/
 
 ikfast uses sympy to analytically compute the inverse kinematics of robotic manipulators. It then generates C++ code to compute the inverse kinematics at top speed. It uses SymPy's cse method.
+
+## PyLinX
+
+https://github.com/PyLinX-Project/PyLinX
+
+Simulink clone that generates code.
