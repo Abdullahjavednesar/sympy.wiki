@@ -464,3 +464,9 @@ ikfast uses sympy to analytically compute the inverse kinematics of robotic mani
 https://github.com/PyLinX-Project/PyLinX
 
 Simulink clone that generates code.
+
+## symcc
+
+https://github.com/jcrist/symcc
+
+Experimental new code printing architecture for SymPy
