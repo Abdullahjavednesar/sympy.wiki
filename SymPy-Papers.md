@@ -3,6 +3,7 @@ Here is an incomplete list of papers and presentations that mention SymPy.  If y
 **Papers using SymPy:**
 
 - 2015, [PyDII: A python framework for computing equilibrium intrinsic point defect concentrations and extrinsic solute site preferences in intermetallic compounds](http://dx.doi.org/10.1016/j.cpc.2015.03.015) - Hong Dinga, Bharat Medasanib, Wei Chenc, Kristin A. Perssonc, Maciej Haranczykb, Mark Astaa
+- 2015, [Algorithm 950: Ncpol2sdpa---Sparse semidefinite programming relaxations for polynomial optimization problems of noncommuting variables](http://dx.doi.org/10.1145/2699464) - Peter Wittek
 - 2014, [Sailfish: A flexible multi-GPU implementation of the lattice Boltzmann method](http://dx.doi.org/10.1016/j.cpc.2014.04.018) -  M. Januszewskia, M. Kostura,
 - 2014, [PyFR: An open source framework for solving advection–diffusion type problems on streaming architectures using the flux reconstruction approach](http://dx.doi.org/10.1016/j.cpc.2014.07.011) - F.D. Witherden, A.M. Farrington, P.E. Vincent
 - 2014, [PyR@TE: Renormalization group equations for general gauge theories](http://dx.doi.org/10.1016/j.cpc.2013.12.002) - F. Lyonneta, I. Schienbeina, F. Staubb, A. Wingertera
@@ -34,7 +35,8 @@ Methods](http://hplgit.github.io/INF5620/doc/pub/lecture_fem-4print.pdf) - Hans 
 **Software using SymPy**
 
 - [Continuity](http://continuity.ucsd.edu/Continuity), "a problem-solving environment for multi-scale modeling in bioengineering and physiology".
-- [Lcapy](http:lcapy.elec.canterbury.ac.nz), "linear circuit analysis and schematic drawing".
+- [Lcapy](http://lcapy.elec.canterbury.ac.nz), "linear circuit analysis and schematic drawing".
+- [Ncpol2sdpa](http://ncpol2sdpa.readthedocs.org/), "Solve global polynomial optimization problems of either commutative variables or noncommutative operators through a semidefinite programming (SDP) relaxation".
 
 **Presentations about SymPy**
 
