@@ -69,6 +69,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 
 * Aaron Meurer (asmeurer@gmail.com)
 * Ondřej Čertík (ondrej.certik@gmail.com)
+* Thilina Rathnayake (thilinarmtb@gmail.com)
 
 # Table of Contents
 
