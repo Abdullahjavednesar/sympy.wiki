@@ -68,6 +68,7 @@ our project.
 If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile. 
 
 * Aaron Meurer (asmeurer)
+* Ondřej Čertík (certik)
 
 # Table of Contents
 
