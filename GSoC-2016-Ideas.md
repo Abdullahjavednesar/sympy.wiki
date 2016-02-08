@@ -65,21 +65,9 @@ our project.
 
 # Potential Mentors
 
-If you are willing to mentor, please add yourself here.  In parentheses, put
-your link-id from http://www.google-melange.com.
+If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile. 
 
 * Aaron Meurer (asmeurer)
-* Mateusz Paprocki (mattpap)
-* Jim Crist (jcrist) - code generation, physics.vector, physics.mechanics, PyDy
-* Ondřej Čertík (certik)
-* Tim Lahey (tjlahey) - ODEs (except Lie groups), PDEs, sympy.vector (including vector calculus)
-* Thilina Rathnayake (thilinarmtb) - CSymPy, Diophantine equations
-* Harsh Gupta (hargup) - solvers
-* David Li (lidavidm96) - SymPy Live, SymPy Gamma, manualintegrate & related work
-* Sean Vig (flacjacket)
-* Jason Moore (moorepants) - physics.vector, physics.mechanics, PyDy
-* Gilbert Gede (gilbertgede) - physics.vector, physics.mechanics, PyDy
-* Sachin Joglekar (srjoglekar246) - sympy.vector, physics.vector
 
 # Table of Contents
 
