@@ -71,6 +71,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Ondřej Čertík (ondrej.certik@gmail.com)
 * Thilina Rathnayake (thilinarmtb@gmail.com)
 * Jason Moore (moorepants@gmail.com)
+* Ralf Stephan (gtrwst9@gmail.com)
 
 # Table of Contents
 
@@ -714,7 +715,7 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 ## Port SymPy's new Assumptions to C++
 
-**Potential Mentors**:
+**Potential Mentors**: Ralf Stephan
 
 **Status**: Assumptions are not currently implemented in SymEngine.
 
@@ -728,11 +729,11 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 ## Implement Fast Series Expansion
 
-**Potential Mentors**:
+**Potential Mentors**: Ralf Stephan
 
-**Status**: There are currently a few functions implemented in [functions.h](https://github.com/certik/csympy/blob/master/src/functions.h). They can differentiate themselves, but series expansion is not implemented yet.
+**Status**: Series expansion, as implemented in SymEngine, lack several features like full multivariate expansion through differentiation, and the whole function zoo available in SymPy.
 
-**Idea**: Implement fast series expansion by following the similar design in SymPy. Add the `.taylor_term()` method that efficiently returns the n-th Taylor term. Then implement general machinery that uses this to return a series expansion
+**Idea**: Implement all important differentiable symbolic functions from SymPy and use differentiation to provide expansions for them, and for multivariate symbolic expressions.
 
 **Involved Software**:
 
@@ -760,7 +761,7 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Improve Python wrappers
 
-**Potential Mentors**:
+**Potential Mentors**: Ralf Stephan
 
 **Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
 
