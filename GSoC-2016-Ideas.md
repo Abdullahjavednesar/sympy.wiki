@@ -73,6 +73,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Jason Moore (moorepants@gmail.com)
 * Ralf Stephan (gtrwst9@gmail.com)
 * Amit Kumar (dtu.amit@gmail.com)
+* Isuru Fernando (isuruf@gmail.com)
 
 # Table of Contents
 
