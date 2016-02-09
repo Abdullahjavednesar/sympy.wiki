@@ -75,6 +75,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Amit Kumar (dtu.amit@gmail.com)
 * Isuru Fernando (isuruf@gmail.com)
 * Abinash Meher (abinashdakshana999@gmail.com)
+* Sudhanshu Mishra (sudmishra01[at]gmail.com)
 
 # Table of Contents
 
@@ -129,7 +130,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 
 ## Assumptions
 
-**Potential mentors**: Aaron Meurer, Ondřej Čertík.
+**Potential mentors**: Aaron Meurer, Ondřej Čertík, Sudhanshu Mishra.
 
 **Status**:
 
