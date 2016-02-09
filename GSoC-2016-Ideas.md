@@ -72,6 +72,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Thilina Rathnayake (thilinarmtb@gmail.com)
 * Jason Moore (moorepants@gmail.com)
 * Ralf Stephan (gtrwst9@gmail.com)
+* Amit Kumar (dtu.amit@gmail.com)
 
 # Table of Contents
 
