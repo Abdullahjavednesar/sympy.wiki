@@ -104,7 +104,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 - [Detailed subprojects in Physics](#detailed-subprojects-in-physics)
   - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
 - [Projects for vector package](#projects-for-vector-package)
-- [Detailed subprojects in CSymPy](#detailed-subprojects-in-csympy)
+- [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
   - [Improve Python wrappers](#improve-python-wrappers)
@@ -705,20 +705,20 @@ GSoC 2013 can be taken as a starting point.
 
 **Prerequisite Knowledge**:
 
-# Detailed subprojects in CSymPy
+# Detailed subprojects in SymEngine
 
-[CSymPy](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
+[SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
 
 Please contact the SymPy list (or Ondřej Čertík) for
-questions about the CSymPy related topics. You can also ask on CSymPy's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
+questions about the SymEngine related topics. You can also ask on SymEngine's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
 
 ## Port SymPy's new Assumptions to C++
 
 **Potential Mentors**:
 
-**Status**: Assumptions are not currently implemented in CSymPy.
+**Status**: Assumptions are not currently implemented in SymEngine.
 
-**Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within CSymPy. Fast SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
+**Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within SymEngine. Fast SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
 
 **Involved Software**:
 
@@ -746,9 +746,9 @@ questions about the CSymPy related topics. You can also ask on CSymPy's gitter: 
 
 **Status**: Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
 
-**Idea**: The polynomials should support more operations and allow seamless conversion to and from CSymPy's symbolic expression. The sparse polys in SymPy use a tuple of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a dictionary (hashtable) where you simply store the coefficients, so `3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse representation.
+**Idea**: The polynomials should support more operations and allow seamless conversion to and from SymEngine's symbolic expression. The sparse polys in SymPy use a tuple of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a dictionary (hashtable) where you simply store the coefficients, so `3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse representation.
 The exponents however can be packed into one integer, e.g. if each requires 8 bits, then you need total of 24 bits and you can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So you pack them into one integer, that's called Kronecker substitution, and then you use just that integer as the key in the hashtable, so everything becomes much faster. Also, multiplying two monomials then just becomes adding the ints of exponents, etc. Of course, if the exponents are too large to be packed, then the code needs to notice this and raise an exception, the user then needs to use the tuple representation (std::vector<int> in C++, though std::array is faster, as std::vector is allocating on heap, so Piranha implements its own fast small vector that uses static allocation).
-The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all CSymPy integers, it should speed things up considerably.
+The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all SymEngine integers, it should speed things up considerably.
 The hashtable should be tailored for this purpose, so [Piranha](https://github.com/bluescarni/piranha/) stores the values directly in the array (if there is only one value in a bucket), only if there is more values in a bucket, it uses a linked list I think. Also, there is a trick to use a 1:1 hash function, Piranha uses that.
 finally, we also need polynomials with rational coefficients and probably rational exponents as well, etc.
 
@@ -764,7 +764,7 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 **Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
 
-**Idea**: Make `CSymPy` work with `Sage`. This requires implementing the `_sage_` methods as well as converting from `Sage`. This would be tested in a similar way as in SymPy, see e.g. the [sympy/external/tests/test_sage.py](https://github.com/sympy/sympy/blob/master/sympy/external/tests/test_sage.py) and [.travis.yml](https://github.com/sympy/sympy/blob/master/.travis.yml#L101) as well as [bin/test_travis.sh](https://github.com/sympy/sympy/blob/master/bin/test_travis.sh#L16) for this. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `CSymPy` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with CSymPy). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and CSymPy only implements very fast symbolic manipulation.
+**Idea**: Make `SymEngine` work with `Sage`. This requires implementing the `_sage_` methods as well as converting from `Sage`. This would be tested in a similar way as in SymPy, see e.g. the [sympy/external/tests/test_sage.py](https://github.com/sympy/sympy/blob/master/sympy/external/tests/test_sage.py) and [.travis.yml](https://github.com/sympy/sympy/blob/master/.travis.yml#L101) as well as [bin/test_travis.sh](https://github.com/sympy/sympy/blob/master/bin/test_travis.sh#L16) for this. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `SymEngine` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with SymEngine). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and SymEngine only implements very fast symbolic manipulation.
 
 **Involved Software**:
 
