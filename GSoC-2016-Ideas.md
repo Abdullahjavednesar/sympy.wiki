@@ -76,6 +76,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Isuru Fernando (isuruf@gmail.com)
 * Abinash Meher (abinashdakshana999@gmail.com)
 * Sudhanshu Mishra (sudmishra01[at]gmail.com)
+* Shivam Vats (shivamvats.iitkgp @ gmail.com
 
 # Table of Contents
 
