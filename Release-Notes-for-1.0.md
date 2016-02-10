@@ -147,3 +147,5 @@ because GramSchmidt always returns an orthogonal set of vectors but only if that
 is True does it return an *orthonormal* set of vectors.
 
 * `RootOf` now has a new subclass `ComplexRootOf` (abbreviated `CRootOf`). All currently defined functionality is in the subclass. There is a new function ``rootof`` with the same call interface as that of ``RootOf``. It will create objects of ``CRootOf``. New code should use ``rootof`` instead of ``RootOf`` which is planned to become an abstract class. 
+
+* The vector module has a new function `orthogonalize` which applies the Gram Schmidt orthogonalization on a sequence of linearly independent vectors and returns a sequence of orthogonal (or orthonormal) vectors. The `projection` method has been added to compute the vector (or scalar) projection of one vector on another vector. (See https://github.com/sympy/sympy/pull/10474#)
