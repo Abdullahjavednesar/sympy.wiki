@@ -77,6 +77,7 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Abinash Meher (abinashdakshana999@gmail.com)
 * Sudhanshu Mishra (sudmishra01[at]gmail.com)
 * Shivam Vats (shivamvats.iitkgp @ gmail.com
+* Kalevi Suominen (jksuom@gmail.com)
 
 # Table of Contents
 
