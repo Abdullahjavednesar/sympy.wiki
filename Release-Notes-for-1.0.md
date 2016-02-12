@@ -5,8 +5,9 @@ PyPy.
 
 ## Major changes
 
-As a 1.0 release, there major changes, many of which a breaking. See also the
-"backwards compatibility breaks and deprecations" section below.
+As a 1.0 release, there are some major changes, many of which are
+breaking. See also the "backwards compatibility breaks and deprecations"
+section below.
 
 * `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
 longer work (use `import mpmath`). Please see new
