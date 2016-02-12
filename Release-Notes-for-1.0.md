@@ -10,9 +10,9 @@ breaking. See also the "backwards compatibility breaks and deprecations"
 section below.
 
 * `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
-longer work (use `import mpmath`). Please see new
-[[installation instructions|https://github.com/sympy/sympy/#installation]] for
-SymPy.
+longer work (use `import mpmath`). See
+http://docs.sympy.org/dev/install.html#mpmath]] for more information on how to
+install mpmath.
 
 * The `galgebra` Geometric Algebra module has been removed. The module is now
 maintained separately at https://github.com/brombo/galgebra.
