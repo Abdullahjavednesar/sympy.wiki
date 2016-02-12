@@ -4,9 +4,57 @@ This version of SymPy has been tested on Python 2.6, 2.7, 3.2, 3.3, 3.4, 3.5, an
 PyPy.
 
 ## Major changes
+
+As a 1.0 release, there major changes, many of which a breaking. See also the
+"backwards compatibility breaks and deprecations" section below.
+
+* `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
+longer work (use `import mpmath`). Please see new
+[[installation instructions|https://github.com/sympy/sympy/#installation]] for
+SymPy.
+
+* The `galgebra` Geometric Algebra module has been removed. The module is now
+maintained separately at https://github.com/brombo/galgebra.
+
+* The new `solveset` function is a planned replacement for `solve`. While
+`solve` is not yet deprecated,
+
+## Backwards compatibility breaks and deprecations
+
+* In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
+* The `dup_inner_subresultants` and `dmp_inner_subresultants` now only return 2 arguments instead of 3. Only those building their own routines from these very low-level functions need to be [[aware of this|https://github.com/sympy/sympy/pull/7526]].
+* This release doesn't include copy of the [[mpmath library|https://github.com/fredrik-johansson/mpmath/]], see PR [[#2192|https://github.com/sympy/sympy/pull/2192]].  Please see new [[installation instructions|https://github.com/sympy/sympy/#installation]] for SymPy.
+* The release no longer includes the
+  [galgebra](https://github.com/brombo/galgebra) subumodule. This module is
+  now maintained separately at https://github.com/brombo/galgebra. See PR
+  [#10046](https://github.com/sympy/sympy/pull/10046).
+
+* ClassRegistry is deprecated. It's unlikely that anybody ever used it; it is scheduled for removal for the next version of SymPy after 1.0.
+* sympy.C is deprecated and scheduled for removal after 1.0, too. For those users who followed some erroneous SymPy documentation and used C as in C.log, just import sympy and use sympy.log instead: this is compatible with SymPy before and after we remove C.
+* `Q.bounded` has been deprecated. Use `Q.finite` instead.
+* `Q.infinity` has been deprecated. Use `Q.infinite` instead.
+* `Q.infinitesimal` has been deprecated. Use `Q.zero` instead.
+* `ask(Q.nonzero(non-real))` now returns `False`. Note that `Q.nonzero` is equivalent to `~Q.zero & Q.real`. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `ask(~Q.zero(x))`.
+* `x.is_nonzero` now returns `True` iff `x` is real and has a non-zero value. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `fuzzy_not(x.is_zero)`.
+* `isprime(Float)` now returns `False`.
+* `ask(Q.integer(Float))` now returns `False`.
+* `ask(Q.prime(Float))` now returns `False`.
+* `ask(Q.composite(Float))` now returns `False`.
+* `ask(Q.even(Float))` now returns `False`.
+* `ask(Q.odd(Float))` now returns `False`.
+
+
+## New features
+
+* The module sympy.series.ring_series has been updated. New methods for series inversion, expansion of hyperbolic and inverse functions, etc have been added. [PR #9262](https://github.com/sympy/sympy/pull/9262)
+
+* New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
+
+* The string representation function srepr() now displays the assumptions used to create a Symbol.  For example, `srepr(Symbol('x', real=True))` now returns the string `"Symbol('x', real=True)"` instead of merely `"Symbol('x')"`.
+
 * `not_empty_in` function added to `util.py` in calculus module which finds the domain for which the `FiniteSet` is not-empty for a given Union of Sets. [PR [#9779](https://github.com/sympy/sympy/pull/9779)]
 
-* A new and fast method `rs_series` has been added for calculating series expansions. It can handle multivariate Puiseux series with symbolic coefficients. It is especially optimized for large series, with speedup over the older `series` method being in the range 20-1000 times. [PR #9775](https://github.com/sympy/sympy/pull/9775) 
+* A new and fast method `rs_series` has been added for calculating series expansions. It can handle multivariate Puiseux series with symbolic coefficients. It is especially optimized for large series, with speedup over the older `series` method being in the range 20-1000 times. [PR #9775](https://github.com/sympy/sympy/pull/9775)
 
 ```
 In [37]: %timeit rs_series(cos(a+b*a**QQ(3,2)), a, 10)
@@ -16,14 +64,8 @@ In [38]: %timeit cos(a+b*a**QQ(3,2)).series(a, 0, 10)
 1 loops, best of 3: 997 ms per loop
 ```
 
-* The module sympy.series.ring_series has been updated. New methods for series inversion, expansion of hyperbolic and inverse functions, etc have been added. [PR #9262](https://github.com/sympy/sympy/pull/9262)
-
-* New module sympy.series.sequences for generating finite/infinite lazily evaluated lists. [PR [#9435](http://github.com/sympy/sympy/pull/9435)]
-
 * Complex Sets has been added here: sympy.sets.fancysets, use S.Complexes for singleton ComplexRegion class.
 PR [#9463](https://github.com/sympy/sympy/pull/9463)
-
-* `solveset` now has a `domain` parameter, over which it solves the equation. It ignores the assumptions on the independent variable and if no domain is specified, solves over`S.Complexes`. [PR [#9762](https://github.com/sympy/sympy/pull/9762)]
 
 * `GeometryEntity` now subclasses from `sets.Set`, so `sets.Intersection` and `sets.Union` can be used with `GeometryEntity`s.  For example `Intersection(Line((-1,-1),(1,1)), Line((-1,1), (1,-1))) == FiniteSet(Point2D(0,0))`.
 * New module sympy.series.fourier for computing fourier sine/cosine series. [PR [#9523](http://github.com/sympy/sympy/pull/9523)]
@@ -68,26 +110,6 @@ False
 
 * New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
 [PR #10374]
-
-## Backwards compatibility breaks and deprecations
-
-* In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
-* The dup_inner_subresultants and dmp_inner_subresultants now only return 2 arguments instead of 3. Only those building their own routines from these very low-level functions need to be [[aware of this|https://github.com/sympy/sympy/pull/7526]].
-* This release doesn't include copy of the [[mpmath library|https://github.com/fredrik-johansson/mpmath/]], see PR [[#2192|https://github.com/sympy/sympy/pull/2192]].  Please see new [[installation instructions|https://github.com/sympy/sympy/#installation]] for SymPy.
-* The string representation function srepr() now displays the assumptions used to create a Symbol.  For example, srepr(Symbol('x', real=True)) now returns the string "Symbol('x', real=True)" instead of merely "Symbol('x')".
-* ClassRegistry is deprecated. It's unlikely that anybody ever used it; it is scheduled for removal for the next version of SymPy after 1.0.
-* sympy.C is deprecated and scheduled for removal after 1.0, too. For those users who followed some erroneous SymPy documentation and used C as in C.log, just import sympy and use sympy.log instead: this is compatible with SymPy before and after we remove C.
-* `Q.bounded` has been deprecated. Use `Q.finite` instead.
-* `Q.infinity` has been deprecated. Use `Q.infinite` instead.
-* `Q.infinitesimal` has been deprecated. Use `Q.zero` instead.
-* `ask(Q.nonzero(non-real))` now returns `False`. Note that `Q.nonzero` is equivalent to `~Q.zero & Q.real`. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `ask(~Q.zero(x))`.
-* `x.is_nonzero` now returns `True` iff `x` is real and has a non-zero value. If you intend to find whether `x` is a non-zero number irrespective of the fact that `x` is real or not, you should use `fuzzy_not(x.is_zero)`.
-* `isprime(Float)` now returns `False`.
-* `ask(Q.integer(Float))` now returns `False`.
-* `ask(Q.prime(Float))` now returns `False`.
-* `ask(Q.composite(Float))` now returns `False`.
-* `ask(Q.even(Float))` now returns `False`.
-* `ask(Q.odd(Float))` now returns `False`.
 
 ## Minor changes
 
@@ -146,6 +168,6 @@ with pprint(sqrt(2), use_unicode_sqrt_char=False).
 because GramSchmidt always returns an orthogonal set of vectors but only if that argument
 is True does it return an *orthonormal* set of vectors.
 
-* `RootOf` now has a new subclass `ComplexRootOf` (abbreviated `CRootOf`). All currently defined functionality is in the subclass. There is a new function ``rootof`` with the same call interface as that of ``RootOf``. It will create objects of ``CRootOf``. New code should use ``rootof`` instead of ``RootOf`` which is planned to become an abstract class. 
+* `RootOf` now has a new subclass `ComplexRootOf` (abbreviated `CRootOf`). All currently defined functionality is in the subclass. There is a new function ``rootof`` with the same call interface as that of ``RootOf``. It will create objects of ``CRootOf``. New code should use ``rootof`` instead of ``RootOf`` which is planned to become an abstract class.
 
 * The vector module has a new function `orthogonalize` which applies the Gram Schmidt orthogonalization on a sequence of linearly independent vectors and returns a sequence of orthogonal (or orthonormal) vectors. The `projection` method has been added to compute the vector (or scalar) projection of one vector on another vector. (See https://github.com/sympy/sympy/pull/10474#)
