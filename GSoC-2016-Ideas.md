@@ -112,9 +112,15 @@ doctoc.js --title " " GSoC-2015-Ideas.md
   - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
 - [Projects for vector package](#projects-for-vector-package)
 - [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
+  - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
+  - [Implement Polynomial module(#implement-polynomial-module)
+  - [Implement solvers for SymEngine](#implement-solvers-for-symengine)
+  - [Implement Logic and Combinatorial module](#implement-logic-and-combinatorial-module)
   - [Improve Python wrappers](#improve-python-wrappers)
+  - [Improve Ruby wrappers](#improve-ruby-wrappers)
+  - [Improve Julia wrappers](#improve-julia-wrappers)
 - [Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics](#detailed-subprojects-in-computer-science-infrastructure-guis-and-graphics)
   - [Code Generation](#code-generation)
   - [SymPy subprojects related to GUIs and user interaction](#sympy-subprojects-related-to-guis-and-user-interaction)
@@ -719,6 +725,20 @@ GSoC 2013 can be taken as a starting point.
 Please contact the SymPy list (or Ondřej Čertík) for
 questions about the SymEngine related topics. You can also ask on SymEngine's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
 
+## Full fledged Calculus module for SymEngine
+
+**Potential Mentors**: <to-be-filled>
+
+**Status**: Integrals, limits are not currently implemented in SymEngine.
+
+**Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. There are minor things like partial derivative, etc. missing in SymEngine. Adding all this will result in a complete calculus module.
+
+**Involved Software**:
+
+**Difficulty**: (medium) 
+
+**Prerequisite Knowledge**: <to-be-filled>
+
 ## Port SymPy's new Assumptions to C++
 
 **Potential Mentors**: Ralf Stephan
@@ -779,6 +799,33 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 **Prerequisite Knowledge**:
 
+## Improve Ruby wrappers  
+
+**Potential Mentors**: Abhinash Meher
+
+**Status**: The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
+
+**Idea**: Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. SciRuby organisation may also accept the student working in this project.
+
+**Involved Software**:
+
+**Difficulty**: (easy/medium)
+
+**Prerequisite Knowledge**:
+
+## Improve Julia wrappers
+
+**Potential Mentors**:
+
+**Status**: The Julia wrappers, [SymEngine.rb](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
+
+**Idea**: Same as for Ruby wrappers. Respective Julia sub-organisations may also accept the student working in this project.
+
+**Involved Software**:
+
+**Difficulty**: (easy/medium)
+
+**Prerequisite Knowledge**:
 # Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
 ## Code Generation
