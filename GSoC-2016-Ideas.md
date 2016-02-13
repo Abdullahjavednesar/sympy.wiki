@@ -117,7 +117,6 @@ doctoc.js --title " " GSoC-2015-Ideas.md
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
   - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c++)
   - [Implement solvers for SymEngine](#implement-solvers-for-symengine)
-  - [Implement Logic and Combinatorial module](#implement-logic-and-combinatorial-module)
   - [Improve Python wrappers](#improve-python-wrappers)
   - [Improve Ruby wrappers](#improve-ruby-wrappers)
   - [Improve Julia wrappers](#improve-julia-wrappers)
@@ -731,7 +730,7 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 **Status**: Integrals, limits are not currently implemented in SymEngine.
 
-**Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. There are minor things like partial derivative, etc. missing in SymEngine. Adding all this will result in a complete calculus module.
+**Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. Adding all this will result in a complete calculus module.
 
 **Involved Software**:
 
@@ -801,11 +800,11 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Improve Python wrappers
 
-**Potential Mentors**: Ralf Stephan
+**Potential Mentors**: Ralf Stephan, Isuru Fernando
 
 **Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
 
-**Idea**: Make `SymEngine` work with `Sage`. This requires implementing the `_sage_` methods as well as converting from `Sage`. This would be tested in a similar way as in SymPy, see e.g. the [sympy/external/tests/test_sage.py](https://github.com/sympy/sympy/blob/master/sympy/external/tests/test_sage.py) and [.travis.yml](https://github.com/sympy/sympy/blob/master/.travis.yml#L101) as well as [bin/test_travis.sh](https://github.com/sympy/sympy/blob/master/bin/test_travis.sh#L16) for this. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `SymEngine` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with SymEngine). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and SymEngine only implements very fast symbolic manipulation.
+**Idea**: Make `SymEngine` work with `Sage`. See [this branch](https://github.com/isuruf/sage/tree/symengine) for initial work. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `SymEngine` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with SymEngine). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and SymEngine only implements very fast symbolic manipulation.
 
 **Involved Software**:
 
@@ -815,7 +814,7 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Improve Ruby wrappers  
 
-**Potential Mentors**: Abhinash Meher
+**Potential Mentors**: Abhinash Meher, Isuru Fernando
 
 **Status**: The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
 
@@ -829,9 +828,9 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Improve Julia wrappers
 
-**Potential Mentors**:
+**Potential Mentors**: Isuru Fernando
 
-**Status**: The Julia wrappers, [SymEngine.rb](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
+**Status**: The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
 
 **Idea**: Same as for Ruby wrappers. Respective Julia sub-organisations may also accept the student working in this project.
 
