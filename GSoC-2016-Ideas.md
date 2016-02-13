@@ -115,7 +115,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
   - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
-  - [Implement Polynomial module(#implement-polynomial-module)
+  - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c++)
   - [Implement solvers for SymEngine](#implement-solvers-for-symengine)
   - [Implement Logic and Combinatorial module](#implement-logic-and-combinatorial-module)
   - [Improve Python wrappers](#improve-python-wrappers)
@@ -778,6 +778,20 @@ The exponents however can be packed into one integer, e.g. if each requires 8 bi
 The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all SymEngine integers, it should speed things up considerably.
 The hashtable should be tailored for this purpose, so [Piranha](https://github.com/bluescarni/piranha/) stores the values directly in the array (if there is only one value in a bucket), only if there is more values in a bucket, it uses a linked list I think. Also, there is a trick to use a 1:1 hash function, Piranha uses that.
 finally, we also need polynomials with rational coefficients and probably rational exponents as well, etc.
+
+**Involved Software**:
+
+**Difficulty**: (medium)
+
+**Prerequisite Knowledge**:
+
+## Implement solvers for SymEngine
+
+**Potential Mentors**: <to-be-filled>
+
+**Status**: Solvers are not present currently in SymEngine
+
+**Idea**: A lot of work is actively going on in SymPy as to the design of solvers. In this project, the student will be expected to implement expression solvers for SymEngine on the lines of SymPy. Atleast implement most of the robust solvers that are done right in SymPy.
 
 **Involved Software**:
 
