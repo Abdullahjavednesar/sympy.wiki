@@ -146,4 +146,7 @@ To solve more complicated equations like
 Need little more effect because it can solve these equations `solveset(10**(5-x) - 8,x, S.Reals)`.
 More examples are here : http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
 
+###  Previous discussion 
+
+* https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA
 
