@@ -1,5 +1,5 @@
 This is based on the
-[Google Summer of Code 2014 application](GSoC-2014-Organization-Application)
+[Google Summer of Code 2015 application](GSoC-2015-Organization-Application)
 for SymPy to be an organization.
 
 NOTE: Do not use any markup in this document. We have to copy-paste the text
@@ -7,6 +7,77 @@ to the application. All URLs should be in plain text.
 
 If you want to add a comment or a TODO, use an html comment (`<!-- like this -->`) so
 that it doesn't accidentally end up in the final application.
+
+Each answer can be no more than 1000 characters long.
+
+**Why does your org want to participate in Google Summer of Code?**
+*[No more than 1000 characters]*
+
+**How will you keep mentors engaged with their students?**
+*[No more than 1000 characters]*
+
+
+**How will you help your students stay on schedule to complete their projects?**
+*[No more than 1000 characters]*
+
+
+**How will you get your students involved in your community during GSoC?**
+*[No more than 1000 characters]*
+
+
+**How will you keep students involved with your community after GSoC?**
+*[No more than 1000 characters]*
+
+
+**Has your org been accepted as a mentoring org in Google Summer of Code
+before?**
+*[Yes or No]*
+
+Yes
+
+
+**Which years did your org participate in GSoC?**
+*[Checkboxes]*
+
+2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015
+
+
+**What is your success/fail rate per year?**
+*[No more than 500 characters]*
+
+
+**If your org has applied for GSoC before but not been accepted, select the
+years:**
+*[Checkboxes]*
+
+2007, 2008, 2009, 2010, 2015
+
+
+**If you are a new organization to GSoC, is there a Google employee or
+previously participating organization who will vouch for you? If so, please
+enter their name, contact email, and relationship to your
+organization. (optional)**
+*[No more than 500 characters]*
+
+
+**Are you part of a foundation/umbrella organization?**
+*[Yes or no]*
+
+No
+
+
+**What year was your project started?**
+*[Number only]*
+
+2005
+
+
+**Anything else we should know (optional)?**
+*[No more than 500 characters]*
+
+
+# Last year's application (for reference)
+
 
 **If you chose "veteran" in the checkbox, please summarize your involvement in
   Google Summer of Code and the successes and challenges of your
@@ -205,7 +276,7 @@ him or her back and how he or she can be brought back on track.  If necessary,
 we may need to adjust the goals as originally stated in the student's
 application, because it is better for a student to do a reduced amount of work
 than to do nothing at all.  If the student stops being responsive, we will
-require him/her to report daily on what work he or she did, and also setup a concrete plan that the student must complete otherwise he or she will be failed. 
+require him/her to report daily on what work he or she did, and also setup a concrete plan that the student must complete otherwise he or she will be failed.
 We have done these things in the past, and it has helped students who
 would otherwise have failed to complete enough work that we can satisfactorily
 pass them.
