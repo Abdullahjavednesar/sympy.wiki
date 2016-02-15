@@ -143,7 +143,7 @@ To solve more complicated equations like
       {x | x ∊ ℂ ∧ -log(x) + log(-x + 7) + log(10) = 0}
 
 
-Need little more effect because it can solve these equations `solveset(10**(5-x) - 8,x, S.Reals)`.
+need some change.It can solve these types of equations `solveset(10**(5-x) - 8,x, S.Reals)`.
 More examples are here : http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
 
 ###  Previous discussion 
