@@ -115,6 +115,7 @@ Right now
       [{x: -5*y/43 + 250/43}]
 
 `solve` returns correct answer but if we want to get solution for `S.Integers` then need to shift to `solveset`.
+Integer solution is ` x = 8 + 22 and y = -1 - 5t`
 `solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is 
 https://github.com/sympy/sympy/pull/1790
     
