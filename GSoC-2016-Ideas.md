@@ -65,7 +65,7 @@ our project.
 
 # Potential Mentors
 
-If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile. 
+If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile.
 
 * Aaron Meurer (asmeurer@gmail.com)
 * Ondřej Čertík (ondrej.certik@gmail.com)
@@ -89,7 +89,7 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- 
+
 
 - [High Priority](#high-priority)
   - [Assumptions](#assumptions)
@@ -106,8 +106,6 @@ doctoc.js --title " " GSoC-2015-Ideas.md
     - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
   - [Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation](#concrete-module-implement-karr-algorithm-a-decision-procedure-for-symbolic-summation)
   - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
-  - [Step-by-step Expression Visualization](#step-by-step-expression-visualization)
-    - [A Strategy for step-by-step](#a-strategy-for-step-by-step)
 - [Detailed subprojects in Physics](#detailed-subprojects-in-physics)
   - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
 - [Projects for vector package](#projects-for-vector-package)
@@ -155,7 +153,7 @@ Numerous related tasks are mentioned in the "Ideas" section.
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -270,7 +268,7 @@ that can be done both for discrete groups and for Lie groups.
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -282,7 +280,7 @@ that can be done both for discrete groups and for Lie groups.
 is plenty of work remaining to do.  Contact Aaron Meurer for more
 information. There was also work done in 2013, which hasn't been
 completely merged yet. A good place to start would be to look at finishing
-this work: https://github.com/sympy/sympy/pulls/cheatiiit. See https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some more details on this project (nothing has changed since that email thread). 
+this work: https://github.com/sympy/sympy/pulls/cheatiiit. See https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some more details on this project (nothing has changed since that email thread).
 
 **Idea** The Risch algorithm is a complete algorithm to integrate any
 elementary function.  Given an elementary function, it will either produce
@@ -350,7 +348,7 @@ look at
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -384,7 +382,7 @@ look at
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -417,7 +415,7 @@ look at
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -563,62 +561,9 @@ Geometry, Tensor Canonicalization, and various projects in Physics.
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
-
-## Step-by-step Expression Visualization
-
-**Potential Mentors**:
-
-**Status**:
-
-**Idea**:Many times, people ask how they can tell what some functions are doing.  For
-example, they want to know step by step how something like `diff(x*sin(x**2),
-x)` or `integrate(x*sin(x**2), x)` works.  For the former, the best you can do
-is to follow the code; for the latter, the algorithm doesn't work at all like
-you would do it by hand, so there's really no way.
-
-The idea is to implement a way to do this.  It would be along the lines of
-WolframAlpha, where if you do certain operations (including the above two),
-there is a button "Show steps," which shows everything step by step.
-
-Some questions:
-* What would be a good interface for this?  For the most part, it would
-probably mean reimplementing the basic "by hand" algorithms, so that you can
-determine exactly what steps are used. Check out the "rewrite rules and
-strategies" submodule in SymPy.
-
-* What should the output look like, so that it is both readable and usable
-(e.g., maybe some kind of annotated objects representing operations that you
-can literally apply to an expression to do those things)?
-
-* For those operations where what SymPy does is pretty close to what you'd do
-by hand (e.g., differentiation), what is a good way to avoid code duplication
-and make things extensible?
-
-
-Note, not all of these questions are unanswered.  For instance,
-`sympy.integrals.manualintegrate` already implements some of these
-ideas. It's probably a good idea to discuss this with us (as always) if you
-are interested, as we will probably have some ideas ourselves on how to
-answer these questions.
-
-**Involved Software**:
-
-**Difficulty**: 
-
-**Prerequisite Knowledge**:
-
-### A Strategy for step-by-step
-
-The logic behind many SymPy operations is separated into several small methods.  For example objects like `sin` or `exp` have `_eval_derivative` methods that are called as SymPy evaluates the derivative of a complex expression like `sin(exp(x))`.  By capturing the inputs and outputs of all of these small methods we can collect a great quantity of information about the steps that SymPy takes.  We can see that `exp._eval_derivative` took in `exp(x)` and returned `exp(x)` and that `sin._eval_derivative` took in `sin(exp(x))` and returned `cos(exp(x))*exp(x)`.  These input-output pairs for each method are probably sufficient to illustrate how SymPy solves problems in many domains.
-
-This approach of capturing the inputs of many internal functions is similar to logging systems traditionally used to analyze large codebases.  We should investigate how they work and if they cause any problems with normal operation.
-
-Once this source of information is available we can then think about interesting ways to visualize and to interact with it.  A good solution will not irrevocably tie the data stream to a particular visualization technique.
-
-This approach is straightforward intellectually but may require the student to interact with a lot of the codebase.  Approaches like `_eval_derivative` are ubiquitous throughout SymPy but often have small variations in different modules.
 
 # Detailed subprojects in Physics
 
@@ -632,7 +577,7 @@ This approach is straightforward intellectually but may require the student to i
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -652,7 +597,7 @@ base but related.
 
 **Involved Software**: SymPy, NumPy, SciPy, Cython
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -672,7 +617,7 @@ pull request for the documentation is
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -734,7 +679,7 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 **Involved Software**:
 
-**Difficulty**: (medium) 
+**Difficulty**: (medium)
 
 **Prerequisite Knowledge**: <to-be-filled>
 
@@ -748,7 +693,7 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 **Involved Software**:
 
-**Difficulty**: (medium) 
+**Difficulty**: (medium)
 
 **Prerequisite Knowledge**:
 
@@ -812,7 +757,7 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 **Prerequisite Knowledge**:
 
-## Improve Ruby wrappers  
+## Improve Ruby wrappers
 
 **Potential Mentors**: Abhinash Meher, Isuru Fernando
 
@@ -847,11 +792,11 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 **Status**:
 
-**Idea**:Code generation needs to support more backends, e.g. numba, python, javascript, etc. We also need better support for vectorizing (ufuncifying) sequences of expressions that use a common cse() call. 
+**Idea**:Code generation needs to support more backends, e.g. numba, python, javascript, etc. We also need better support for vectorizing (ufuncifying) sequences of expressions that use a common cse() call.
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
@@ -888,13 +833,13 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
 ## Parsing
 
-**Potential Mentors**: 
+**Potential Mentors**:
 
 **Status**:  Currently SymPy has the ability to generate Python, C, and Fortran code from SymPy expressions.
 
@@ -910,7 +855,7 @@ See the other parsing ideas on this page, as well as [[Parsing]].
 
 **Involved Software**:
 
-**Difficulty**: 
+**Difficulty**:
 
 **Prerequisite Knowledge**:
 
