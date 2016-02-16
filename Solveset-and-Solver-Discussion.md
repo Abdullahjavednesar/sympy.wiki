@@ -105,6 +105,33 @@ There are other ways also but to solve all types of Non linear system this metho
 I have checked that many times we get multiple solution in non linear system and sympy is able to solve
 any type of equation that we get after the substitution.
 
+## Integer solution of a linear equation having two variables
+
+Right now 
+
+      >>> print solveset(172*x + 20*y -1000,x, S.Integers)
+      Intersection(Integers(), {-5*y/43 + 250/43})
+      >>> print solve(172*x + 20*y -1000)
+      [{x: -5*y/43 + 250/43}]
+
+`solve` returns correct answer but if we want to get solution for `S.Integers` then need to shift to `solveset`.
+`solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is 
+https://github.com/sympy/sympy/pull/1790
+    
+        >>> solve(x**y - 1)
+        [{x: 1}, {y: 0}]
+
+
+and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for integer solution of `x`,`y`.
+It is easy to implement as we have to find `gcd(a,b)` and `n`,`m`.Some good ways are in below links, I hope 
+these can be converted into code with some good effort.
+
+**Reference** : 
+* https://en.wikipedia.org/wiki/Diophantine_equation
+* http://www.math.fsu.edu/~pkirby/mad2104/SlideShow/s5_2.pdf
+* http://www.cut-the-knot.org/blue/extension.shtml
+* http://mathforum.org/library/drmath/view/51595.html
+
 ## Inequalities
 
      >>> solveset(x**4 - 7*(x**2) + 4*x + 20 >=0,x ,S.Reals)
@@ -149,4 +176,3 @@ More examples are here : http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns
 ###  Previous discussion 
 
 * https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA
-
