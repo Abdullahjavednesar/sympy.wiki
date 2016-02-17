@@ -4,7 +4,7 @@ This wiki contains ideas to improve `solveset ` and `solver` module.
 
 ## Trigonometric Equation
 
-I come across an idea that can solve the trigonometric equation g = 0 where g is a trigonometric polynomial. We can convert that into a polynomial system by expanding the sines and cosines in it, replacing `sin(x)` and `cos(x)` by two new variables `s` and `c`.
+I come across an idea (during discussion in [google group](https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA) ) that can solve the trigonometric equation g = 0 where g is a trigonometric polynomial. We can convert that into a polynomial system by expanding the sines and cosines in it, replacing `sin(x)` and `cos(x)` by two new variables `s` and `c`.
 before that need to check arguments are same or not.It should not be like `sin(x)` and `cos(x**2)`.
 So now we have two variables and 1 equation another equation we know is :`s2 + c2 − 1 = 0`.Means `sin(x)**2 + cos(x)**2 =1`.
 Similarly we can solve others like `tan`,`sec` ; `cot`,`cosec` .But I think it will be better if we convert all the trigonometric functions into `sin` and `cos` ,and solve them for all cases .Then we don't need to add same types of codes.
@@ -115,7 +115,7 @@ Right now
       [{x: -5*y/43 + 250/43}]
 
 `solve` returns correct answer but if we want to get solution for `S.Integers` then need to shift to `solveset`.
-Integer solution is ` x = 8 + 22 and y = -1 - 5t`
+Integer solution is ` x = 8 + 22t` and `y = -1 - 5t`
 `solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is 
 https://github.com/sympy/sympy/pull/1790
     
