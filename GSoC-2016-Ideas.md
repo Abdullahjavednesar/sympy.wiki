@@ -57,19 +57,30 @@ it is already been implemented, if it is enough work to constitute a summer's
 worth of coding, if it is not too much work, and if it is within the scope of
 our project.
 
-## Please use the below Idea Template to Mention Ideas
+**Please use the below Idea Template to Mention Ideas:**
 
-### Title
+## Title
 
-**Status**: (What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
+**Idea**
 
-**Involved Software**: (Any other Software Involved that works along with your idea)
+(Specify your idea with proper explanation)
 
-**Difficulty**: (difficulty in working with the idea)
+**Status**
 
-**Prerequisite Knowledge**: (any prerequisite knowledge or approach needed)
+(What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
 
-**Idea**: (Specify your idea with proper explanation)
+**Involved Software**
+
+(Any other Software Involved that works along with your idea)
+
+**Difficulty**
+
+(Advanced, Intermediate, or Beginner and any specific comments on the
+difficulty.)
+
+**Prerequisite Knowledge**
+
+(any prerequisite knowledge or approach needed)
 
 # Potential Mentors
 
@@ -149,32 +160,48 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 
 ## Assumptions
 
-**Status**:
+**Idea**
 
-**Idea**: The project is to completely remove our old assumptions system, replacing it
-with the new one.
+The project is to completely remove our old assumptions system, replacing it
+with the new one. The difference between the two systems is outlined in the
+first two sections of [this blog
+post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).
 
-The difference between the two systems is outlined in the first two sections of [this blog post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).  A list of detailed issues can be found at [this issue](https://code.google.com/p/sympy/issues/detail?id=3631).
-
-This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.  It is also very important and of high value to the SymPy community.
-
-You should take a look at the work started at
-https://github.com/sympy/sympy/pull/2508.
+This project is challenging. It requires deep understanding of the core of
+SymPy, basic logical inference, excellent code organization, and attention to
+performance.  It is also very important and of high value to the SymPy
+community.
 
 Numerous related tasks are mentioned in the "Ideas" section.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+There has been a signficant amount of merged and unmerged work on this topic. A
+list of detailed issues can be found at [this
+issue](https://code.google.com/p/sympy/issues/detail?id=3631). You should take
+a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+TODO
 
 # Detailed Projects: Mathematics
 
 ## Solvers
 
-**Idea**:SymPy already has a pretty powerful `solve` function. But it has a lot of major
+**Idea**
+
+SymPy already has a pretty powerful `solve` function. But it has a lot of major
 issues
+
 1. It doesn't have a consistent output for various types of solutions
    It needs to return a lot of types of solutions consistently:
    * single solution : ` x == 1`
@@ -195,6 +222,8 @@ issues
 3. There are cases like finding the maxima and minima of function using
    critical points where it is important to know if it has returned all the
    solutions. `solve` does not guarantee this.
+
+**Status**
 
 During the summer of 2014 Harsh Gupta worked to improve solvers as part of his
 GSoC project. Instead of making changes in the current `solve` function a new
@@ -221,7 +250,8 @@ GSoC project. There is still a lot that can be done.
 * `solveset` returns a solution only when it can guarantee that it is returning
   all the solutions.
 
-There had been a lot of discussion during and before the project and you should know why we did what we did. Here are some links:
+There had been a lot of discussion during and before the project and you should
+know why we did what we did. Here are some links:
 
 * [Discussion on the mailing list](https://groups.google.com/forum/#!searchin/sympy/solvers/sympy/Oyz8SkR2fRk/RMpooqwu3oMJ)
 * [Action Plan on solvers](https://github.com/sympy/sympy/pull/2948)
@@ -240,21 +270,29 @@ Here's a brief list of things that needs to be done:
   improvements in the solvers as set module can be a universe in itself. Also
   there can be fundamental limits on the things you can do.
 
-**Difficulty**: This project is difficult because it requires a good deal of thought in the
-application period. You should have a clear plan of most of what you plan to
-do in your application: waiting until the Summer to do the designing will not
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+This project is difficult because it requires a good deal of thought in the
+application period. You should have a clear plan of most of what you plan to do
+in your application: waiting until the Summer to do the designing will not
 work.
 
-[#10006](https://github.com/sympy/sympy/issues/10006) and [#8711](https://github.com/sympy/sympy/issues/8711)
-can be good entry points.
+[#10006](https://github.com/sympy/sympy/issues/10006) and
+[#8711](https://github.com/sympy/sympy/issues/8711) can be good entry points.
 
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
+
+TODO
 
 ## Group theory
 
-**Status**:
+**Idea**
 
-**Idea**:Implement a module to work with groups. You should take a look at the GAP
+Implement a module to work with groups. You should take a look at the GAP
 library, as this is the canonical group theory computation system right now.
 Some things to think about:
 
@@ -270,59 +308,76 @@ Algorithms to think about implementing:
 
 Also take a look at the Permutation class already implemented in SymPy.
 
+**Status**
+
 Some work is already done on discrete groups. Nonetheless there is still much
 that can be done both for discrete groups and for Lie groups.
 
-**Difficulty**:
+**Difficulty**
 
-**Prerequisite Knowledge**:
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Risch algorithm for symbolic integration
 
-**Status**: The algorithm has already been partially implemented, but there
-is plenty of work remaining to do.  Contact Aaron Meurer for more
-information. There was also work done in 2013, which hasn't been
-completely merged yet. A good place to start would be to look at finishing
-this work: https://github.com/sympy/sympy/pulls/cheatiiit. See https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some more details on this project (nothing has changed since that email thread).
+**Idea**
 
-**Idea** The Risch algorithm is a complete algorithm to integrate any
-elementary function.  Given an elementary function, it will either produce
-an antiderivative, or prove that none exists.  The algorithm described in
-Bronstein's book deals with transcendental functions (functions that do
-not have algebraic functions, so ``log(x)`` is transcendental, but
-``sqrt(x)`` and ``sqrt(log(x))`` are not).
+The Risch algorithm is a complete algorithm to integrate any elementary
+function.  Given an elementary function, it will either produce an
+antiderivative, or prove that none exists.  The algorithm described in
+Bronstein's book deals with transcendental functions (functions that do not
+have algebraic functions, so ``log(x)`` is transcendental, but ``sqrt(x)`` and
+``sqrt(log(x))`` are not).
 
-  * The project is to continue where Aaron Meurer left off in his 2010 GSoC
-    project, implementing the algorithm from Manuel Bronstein's book,
-    _Symbolic Integration I:  Transcendental Functions_.  If you want to do
-    this project, be sure to ask on the mailing list or our IRC channel to get
-    the status of the current project.
+**Status**
 
-**Involved Software**:
+The project is to continue where Aaron Meurer left off in his 2010 GSoC
+project, implementing the algorithm from Manuel Bronstein's book, _Symbolic
+Integration I:  Transcendental Functions_.  If you want to do this project, be
+sure to ask on the mailing list or our IRC channel to get the status of the
+current project.
 
-**Difficulty**:
+The algorithm has already been partially implemented, but there is plenty of
+work remaining to do.  Contact Aaron Meurer for more information. There was
+also work done in 2013, which hasn't been completely merged yet. A good place
+to start would be to look at finishing this work:
+https://github.com/sympy/sympy/pulls/cheatiiit. See
+https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some
+more details on this project (nothing has changed since that email thread).
 
-**Prerequisite Knowledge** You should have at least a semester's worth of knowledge
-in abstract algebra.  Knowing more, especially about differential algebra,
-will be beneficial, as you will be starting from the middle of a
-project. Take a look at the first chapter of Bronstein's book (you should
-be able to read it for free via Google Books) and see how much of that you
-already know.  If you are unsure, discuss this with Aaron Meurer (asmeurer).
+**Involved Software**
 
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+You should have at least a semester's worth of knowledge in abstract algebra.
+Knowing more, especially about differential algebra, will be beneficial, as you
+will be starting from the middle of a project. Take a look at the first chapter
+of Bronstein's book (you should be able to read it for free via Google Books)
+and see how much of that you already know. If you are unsure, discuss this
+with Aaron Meurer (asmeurer).
 
 ## Ordinary Differential Equations
 
-**Status**:
+**Idea**
 
-**Idea**:Currently, SymPy only supports many basic
-types of differential equations, but there are plenty of methods that are
-not implemented. Maybe support for using Lie groups to help solve ODEs.  See
-[the ODE docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the
-[current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py)
-for information on what methods are currently implemented.  Also, there is
-limited support for solving systems of ODEs.  You also might want to
-look at
-[Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+Currently, SymPy only supports many basic types of differential equations, but
+there are plenty of methods that are not implemented. Maybe support for using
+Lie groups to help solve ODEs. See [the ODE
+docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the [current
+source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py) for
+information on what methods are currently implemented. Also, there is limited
+support for solving systems of ODEs. You also might want to look at [Manuel
+Bronstein's
+sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
   * Separation ansatz:
       * "A simple method to find out when an ordinary differential equation is separable" by José ́Ángel Cid
@@ -347,17 +402,27 @@ look at
       * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
       * And probably some more by these authors ...
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+TODO
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Series expansions
 
-**Status**:
+**Idea**
 
-**Idea**:This includes numerous smaller subprojects.
+This includes numerous smaller subprojects.
 
   * improve series expansions
     * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
@@ -379,17 +444,26 @@ look at
     * "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly
       and John Shackell
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+TODO
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Cylindrical algebraic decomposition
 
-**Status**:
+**Idea**
 
-**Idea**:
 * Implement the Cylindrical algebraic decomposition algorithm
 * Use CAD to do quantifier elimination
 * Provide an interface for solving systems of polynomial inequalities
@@ -410,116 +484,148 @@ look at
     [[http://www.sfb013.uni-linz.ac.at/uploads/media/SymCompIneq.pdf]]
   * "How To Use Cylindrical Algebraic Decomposition" by Manuel Kauers
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+TODO
 
-**Prerequisite Knowledge**:
+**Involved Software**
 
-## Polynomials module
+TODO
 
-### Efficient Groebner bases and their applications
+**Difficulty**
 
-**Status**:  Groebner bases computation is one of the most important tools
-in computer algebra, which can be used for computing multivariate
-polynomial LCM and GCD, solving systems of polynomial equations, symbolic
-integration, simplification of rational expressions, etc. Currently there
-is an efficient version of Buchberger algorithm implemented and of the
-F5B algorithm, along with naive multivariate polynomial arithmetic
-in monomial form.
-There is also the FGLM algorithm converting reduced Groebner bases of
-zero-dimensional ideals from one ordering to another.
+TODO
 
-**Idea**:  Improve efficiency of Groebner basis algorithm by using better
-selection strategy (e.g. sugar method) and implement Faugere F4
-algorithm and analyze which approach is better in what contexts.
-Implement the generic Groebner walk converting between Groebner basis
-of finite-dimensional ideals; there are efficient algorithms for it,
-by Tran (2000) and Fukuda et al. (2005).
+**Prerequisite Knowledge**
+
+TODO
+
+## Efficient Groebner bases and their applications
+
+**Idea**
+
+Groebner bases computation is one of the most important tools in computer
+algebra, which can be used for computing multivariate polynomial LCM and GCD,
+solving systems of polynomial equations, symbolic integration, simplification
+of rational expressions, etc. Currently there is an efficient version of
+Buchberger algorithm implemented and of the F5B algorithm, along with naive
+multivariate polynomial arithmetic in monomial form. There is also the FGLM
+algorithm converting reduced Groebner bases of zero-dimensional ideals from one
+ordering to another.
+
+Improve efficiency of Groebner basis algorithm by using better selection
+strategy (e.g. sugar method) and implement Faugere F4 algorithm and analyze
+which approach is better in what contexts.  Implement the generic Groebner walk
+converting between Groebner basis of finite-dimensional ideals; there are
+efficient algorithms for it, by Tran (2000) and Fukuda et al. (2005).
+
 Apply Groebner bases in integration of rational and transcendental functions
-and simplification of rational expressions modulo a polynomial ideal
-(e.g. trigonometric functions).  **Note: There was a project last year
-relating to Groebner bases.  Please take a look a the source and discuss
-things with us to see what remains to be done.**  **Second Note: Some
-Groebner bases algorithms, in particular F4, require strong linear
+and simplification of rational expressions modulo a polynomial ideal (e.g.
+trigonometric functions).
+
+**Status**
+
+There was a project last year relating to Groebner bases. Please take a look a
+the source and discuss things with us to see what remains to be done.
+
+Some Groebner bases algorithms, in particular F4, require strong linear
 algebra.  Thus, if you want to do that, you may have to first improve our
-matrices (see the ideas relating to this above).**
+matrices (see the ideas relating to this above).
 
-**Involved Software**:
+**Involved Software**
 
-**Difficulty**: (very hard)
+TODO
 
-**Prerequisite Knowledge**:
+**Difficulty**
 
-### Multivariate polynomials and factorization
+Advanced
 
-**Status**:  Factorization of multivariate polynomials is an important tool
-in algebra systems, very useful by its own, also used in symbolic
-integration algorithms, simplification of expressions, partial fractions,
-etc. Currently multivariate factorization algorithm is based on
-Kronecker's method, which is impractical for real life problems. Undergo
-there is implementation of Wang's algorithm, the most widely used method
-for the task.
+**Prerequisite Knowledge**
 
-**Idea**:  Start with implementing efficient multivariate polynomial
-arithmetic and GCD algorithm. You do this by improving existing code,
-which is based on recursive dense representation or implement new methods
-based on your research in the field. There are many interesting methods,
-like Yan's geobuckets or heap based algorithms (Monagan & Pearce). Having
-this, implement efficient GCD algorithm over integers, which is not a
-heuristic, e.g. Zippel's SPMOD, Musser's EZ-GCD, Wang's EEZ-GCD. Help with
-implementing Wang's EEZ factorization algorithm or implement your favorite
-method, e.g. Gao's partial differential equations approach. You can go
-further and extend all this to polynomials with coefficients in algebraic
-domains or implement efficient multivariate factorization over finite
-fields.  **Note: Some work on this may already be done.  Take a look at
-sympy/polys/factortools.py in the SymPy source code.**
+TODO
 
-**Involved Software**:
+## Multivariate polynomials and factorization
 
-**Difficulty**: (quite hard)
+**Idea**
 
-**Prerequisite Knowledge**:
+Factorization of multivariate polynomials is an important tool in algebra
+systems, very useful by its own, also used in symbolic integration algorithms,
+simplification of expressions, partial fractions, etc. Currently multivariate
+factorization algorithm is based on Kronecker's method, which is impractical
+for real life problems. Undergo there is implementation of Wang's algorithm,
+the most widely used method for the task.
 
-### Univariate polynomials over algebraic domains
+Start with implementing efficient multivariate polynomial arithmetic and GCD
+algorithm. You do this by improving existing code, which is based on recursive
+dense representation or implement new methods based on your research in the
+field. There are many interesting methods, like Yan's geobuckets or heap based
+algorithms (Monagan & Pearce). Having this, implement efficient GCD algorithm
+over integers, which is not a heuristic, e.g. Zippel's SPMOD, Musser's EZ-GCD,
+Wang's EEZ-GCD. Help with implementing Wang's EEZ factorization algorithm or
+implement your favorite method, e.g. Gao's partial differential equations
+approach. You can go further and extend all this to polynomials with
+coefficients in algebraic domains or implement efficient multivariate
+factorization over finite fields.
 
-**Status**:  Currently SymPy features efficient univariate polynomial
-arithmetic, GCD and factorization over Galois fields and integers
-(rationals). This is, however, insufficient in solving real life problems,
-and has limited use for symbolic integration and simplification
-algorithms.
+**Status**
 
-**Idea**:  Choose a univariate polynomial representation in which elements
-of algebraic domains will be efficiently encoded. By algebraic domains we
-mean algebraic numbers and algebraic function fields. Having a good
-representation, implement efficient arithmetic and GCD algorithm. You
-should refer to work due to Monagan, Pearce, van Hoeij et. al. Having
-this, implement your favorite algorithm for factorization over discussed
-domains. This will require algorithms for computing minimal polynomials
-(this can be done by using LLL or Groebner bases). You can also go ahead
-and do all this in multivariate case.
+Some work on this may already be done. Take a look at
+`sympy/polys/factortools.py` in the SymPy source code.
 
-**Involved Software**:
+**Involved Software**
 
-**Difficulty**: (quite hard)
+TODO
 
-**Prerequisite Knowledge**:
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Univariate polynomials over algebraic domains
+
+**Idea**
+
+Choose a univariate polynomial representation in which elements of algebraic
+domains will be efficiently encoded. By algebraic domains we mean algebraic
+numbers and algebraic function fields. Having a good representation, implement
+efficient arithmetic and GCD algorithm. You should refer to work due to
+Monagan, Pearce, van Hoeij et. al. Having this, implement your favorite
+algorithm for factorization over discussed domains. This will require
+algorithms for computing minimal polynomials (this can be done by using LLL or
+Groebner bases). You can also go ahead and do all this in multivariate case.
+
+**Status**
+
+Currently SymPy features efficient univariate polynomial arithmetic, GCD and
+factorization over Galois fields and integers (rationals). This is, however,
+insufficient in solving real life problems, and has limited use for symbolic
+integration and simplification algorithms.
+
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
 
-**Status**:  SymPy currently features Gosper algorithm and some heuristics
-for computing sums of expressions. Special preference is for summations of
-hypergeometric type. It would be very convenient to support more classes
-of expressions, like (generalized) harmonic numbers etc. There is already
-an complete algorithm rational expression summation.
+**Idea**
 
-**Idea**:  Algorithm due to Karr is the most powerful tool in the field of
-symbolic summation, which you will implement in SymPy. There are strong
-similarities between this method and Risch algorithm for the integration
-problem. You will start with implementing the indefinite case and later
-can extend it to support definite summation (see work due to Schneider and
-Kauers). Possibly you will also need to work on solving difference
-equations.
+Algorithm due to Karr is the most powerful tool in the field of symbolic
+summation, which you will implement in SymPy. There are strong similarities
+between this method and Risch algorithm for the integration problem. You will
+start with implementing the indefinite case and later can extend it to support
+definite summation (see work due to Schneider and Kauers). Possibly you will
+also need to work on solving difference equations.
 
 * Some references:
   * "A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
@@ -531,46 +637,121 @@ equations.
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
   * "Algorithmen für mehrfache Summen", by Torsten Sprenger
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (very hard)
+SymPy currently features Gosper algorithm and some heuristics for computing
+sums of expressions. Special preference is for summations of hypergeometric
+type. It would be very convenient to support more classes of expressions, like
+(generalized) harmonic numbers etc. There is already an complete algorithm
+rational expression summation.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Linear Algebra: Tensor core
 
-**Status**: SymPy has a number of disconnected projects related to
-Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix
-Expressions, Indexed (for code generation), Geometric Algebra, Differential
-Geometry, Tensor Canonicalization, and various projects in Physics.
+**Idea**
 
-**Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, NumPy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
+Build a Tensor core that can serve as a base to connect these projects and
+others. This core should be able to seamlessly support a broad range of
+applications ranging from very abstract (vector spaces, geometry, multi-linear
+operators) to very numerical (explicit matrices, NumPy integration, code
+generation). This project should include both a general Tensor Expression class
+and a general refactoring of the existing code-base. See
+[[Linear-Algebra-Vision]]. This project requires experience both in abstract
+linear algebra and in good code organization.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+SymPy has a number of disconnected projects related to Tensor/Linear algebra.
+These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code
+generation), Geometric Algebra, Differential Geometry, Tensor Canonicalization,
+and various projects in Physics.
 
-**Prerequisite Knowledge**:
+**Involved Software**
 
-# Detailed subprojects in Physics
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+# Detailed Projects in Physics
 
 ## Symbolic quantum mechanics (`sympy.physics.quantum`)
 
-**Status**:
+**Idea**
 
-**Idea**:In the past, Brian Granger was the maintainer of the `sympy.physics.quantum` subpackage. He has stepped down from this position. Until someone takes over maintenance of this subpackage, we will not be able to mentor any GSoC projects in this area. If you have questions about this, please contact Ondřej Čertík.
+In the past, Brian Granger was the maintainer of the `sympy.physics.quantum`
+subpackage. He has stepped down from this position. Until someone takes over
+maintenance of this subpackage, we will not be able to mentor any GSoC projects
+in this area. If you have questions about this, please contact Ondřej Čertík.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+TODO
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Classical Mechanics: Implement an O(N) Equation of Motions Method
+
+**Idea**
+
+Roy Featherstone, Abhi Jain, and others developed recursive methods of forming
+the right hand side of the ordinary differential equations for complex
+multibody systems that have an evaluation time of O(N) instead of O(N^3). This
+project would be dedicated to implementing a symbolic O(N) method to compliment
+the LagrangesMethod and KanesMethod classes. This would give a significant
+speed boost in numerical evaluation for systems with bodies greater than 20 or
+so.
+
+**Status**
+
+There is no previous work on this topic.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+This project requires familiarity with multibody dynamics. At the least, one
+should know how to form the equations of motion of complex systems with one
+method. The ideal candidate will have experience forming the equations of
+motion with the aforementioned Featherstone or Jain methods.
 
 ## Symbolic Classical Mechanics
 
-**Status**:
+**Idea**
 
-**Idea**:The classical mechanics package is tightly coupled with the PyDy project which
+The classical mechanics package is tightly coupled with the PyDy project which
 adds numeric and visualization capabilities to the mechanics package. All of
 the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are listed
 on the PyDy wiki in addition to other projects that are not in the SymPy code
@@ -578,11 +759,21 @@ base but related.
 
 * See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
 
-**Involved Software**: SymPy, NumPy, SciPy, Cython
+**Status**:
 
-**Difficulty**:
+TODO
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+SymPy, NumPy, SciPy, Cython
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Projects for vector package
 
