@@ -239,7 +239,7 @@ can be good entry points.
 
 **Status**:
 
-**Idea**:Implement a module to work with groups.  You should take a look at the GAP
+**Idea**:Implement a module to work with groups. You should take a look at the GAP
 library, as this is the canonical group theory computation system right now.
 Some things to think about:
 
@@ -257,8 +257,6 @@ Also take a look at the Permutation class already implemented in SymPy.
 
 Some work is already done on discrete groups. Nonetheless there is still much
 that can be done both for discrete groups and for Lie groups.
-
-**Involved Software**:
 
 **Difficulty**:
 
