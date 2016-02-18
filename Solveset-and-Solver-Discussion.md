@@ -80,20 +80,14 @@ solving this type of equation is easy with exp form that sympy do, but before re
 
 ## Inverse Trigonometric Function
 
-I also found problem in **inverse trigonometric** functions like :
-
-    >>> solveset(acos(-1/2)-x ,x)
-    {2.0943951023932}
-
-which is not correct and also all the solution is not in radian/degree (in the form of pi) , which is expected.
-
 If solveset is able to solve all types of inverse trig equations then using this we may get a way to solve  `solveset(sin(3*x)-1,x, S.Reals)` this types of problem without converting them into exp form. Using fu module we can convert Mul, divide sin ,cos equation to single argument then it's inverse may lead to proper answer.
 
-    >>> acos(1/2)
-    1.04719755119660
-    >>> asin(-1/2)
-    -0.523598775598299
-need _general solution_ and in the form of `pi`.
+    >>> acos(S(1)/2)
+    pi/3
+    >>> asin(-S(1)/2)
+    -pi/6
+
+so these should return  _general solution_ 
 [Some genral solutions ](http://mathsfirst.massey.ac.nz/Trig/example2.htm)
 
 ##Non linear system
@@ -126,6 +120,8 @@ https://github.com/sympy/sympy/pull/1790
 and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for integer solution of `x`,`y`.
 It is easy to implement as we have to find `gcd(a,b)` and `n`,`m`.Some good ways are in below links, I hope 
 these can be converted into code with some good effort.
+After the discussion found that `Diophantine` is implemented in `diophantine` module but not connected with solveset.
+To connect these; `solveset` must be able to pass more than 1 variable for solution.
 
 **Reference** : 
 * https://en.wikipedia.org/wiki/Diophantine_equation
