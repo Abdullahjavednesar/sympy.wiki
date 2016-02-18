@@ -747,33 +747,96 @@ should know how to form the equations of motion of complex systems with one
 method. The ideal candidate will have experience forming the equations of
 motion with the aforementioned Featherstone or Jain methods.
 
-## Symbolic Classical Mechanics
+## Classical Mechanics: Efficient Equation of Motion Generation with Python
 
 **Idea**
 
-The classical mechanics package is tightly coupled with the PyDy project which
-adds numeric and visualization capabilities to the mechanics package. All of
-the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are listed
-on the PyDy wiki in addition to other projects that are not in the SymPy code
-base but related.
+Currently we have basic equation of motion generation with automated Kane's and
+Lagrange's methods. These methods work well but can take many minutes to
+complete for hard problems. The algorithms that derive these equations of
+motion can be improved in both speed of computation and the resulting
+simplification of the equations of motion. This project would involve cleaning
+up the code base, profiling to find the slow functions, and digging into the
+SymPy codebase for trigonometric simpification and other relevant function
+calls to speed up the EoM generation. These modification will help speed up
+both the entire SymPy codebase and the Mechanics package.
 
-* See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
+**Status**
 
-**Status**:
-
-TODO
+There is no previous work on this topic.
 
 **Involved Software**
 
-SymPy, NumPy, SciPy, Cython
+Python, Git
 
 **Difficulty**
 
-TODO
+Beginner
 
 **Prerequisite Knowledge**
 
-TODO
+There are no prequisites to this project.
+
+## Classical Mechanics: Efficient Equation of Motion Generation with C++
+
+**Idea**
+
+Recently, a C++ implementation of the SymPy core has matured (SymEngine). Use
+of this library could significantly increase the speed of derivation of the
+equations of motion of complex multibody systems. This project would be
+dedicated to ensuring SymEngine worked with all operations typically used in
+the sympy.physics.vector and sympy.physics.mechanics packages. Work is needed
+to add in core data types and algorthims in SymEngine to mimic the equivalent
+in SymPy and work will need to be done to provide seemless wrappers for
+optional use in SymPy. Large benchmark multibody problems would be developed in
+Python to test the speed.
+
+**Status**
+
+There has been some work on this in the SymEngine project. There are some
+benchmarks that test matrix differentiation speed and the like. Please ask on
+the mailing list about the previous work.
+
+**Involved Software**
+
+C++, Python, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+There are no prequisites to this project.
+
+# Classical Mechanics: Generalize the Equation of Motion Generation Classes
+
+**Idea**
+
+We need to create an abstract base class for equations of motion methods
+(LagrangesMethod, KanesMethod) so that new methods are easy to add. This
+project would focus on the generalization and creating at least one new method
+class for example NewtonEulersMethod or HamiltonsMethod. This abstract base
+class would support a standard interface to access the system's states,
+constants, exogenous inputs, mass matrix, right hand side, etc.
+
+**Status**
+
+There has been no work on this project yet.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+This project requires basic understanding of dynamical systems and at least
+understanding of one method of generating the equations of motion for a
+multi-body system.
 
 ## Projects for vector package
 
