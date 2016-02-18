@@ -1,3 +1,5 @@
+# Introduction
+
 This is the list of ideas for students wishing to apply for Google Summer of
 Code 2016. For more information on how to apply, see the
 [[GSoC 2016 Student Instructions]]. This list is here for inspiration and to
@@ -10,48 +12,56 @@ and what exactly has to be done.**
 
 The list is organized as follows:
 
- 1. "High Priority" - projects that are considered important in our roadmap.
- 2. "Detailed Projects: Mathematics" - well developed ideas of interest for us,
- however they do not block the release of the next major version of SymPy.
- These require deep understanding of the mathematics in question.
- 3. "Detailed Projects: Physics" - well developed ideas of interest for us,
- however they do not block the release of the next major version of SymPy. A
- number of well developed modules dealing with classical physics
- are being developed as part of SymPy.
- 4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" -
- well developed ideas of interest for us, however they do not block the release
- of the next major version of SymPy. These projects do not necessitate deep
- understanding of math. Nonetheless they are just as challenging.
- 5. "Ideas" - list in a "brainstorming" style that has _many_ nice project
- ideas. Each "Detailed Projects" entry was born in this list. Read it carefully
- as the most interesting projects may come from there.
+<dl>
+  <dt>High Priority</dt>
+  <dd>Projects that are considered important in our roadmap.</dd>
+
+  <dt>Detailed Projects: Mathematics</dt>
+  <dd>Well developed ideas of interest for us, however they do not block the
+  release of the next major version of SymPy. These require deep understanding
+  of the mathematics in question.</dd>
+
+  <dt>Detailed Projects: Physics</dt>
+  <dd>Well developed ideas of interest for us, however they do not block the
+  release of the next major version of SymPy. A number of well developed
+  modules dealing with classical physics are being developed as part of
+  SymPy.</dd>
+
+  <dt>Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure</dt>
+  <dd>Well developed ideas of interest for us, however they do not block the
+  release of the next major version of SymPy. These projects do not necessitate
+  deep understanding of math. Nonetheless they are just as challenging.</dd>
+
+  <dt>Ideas</dt>
+  <dd>List in a "brainstorming" style that has <em>many</em> nice project
+  ideas. Each "Detailed Projects" entry was born in this list. Read it
+  carefully as the most interesting projects may come from there.</dd>
+</dl>
 
 The order of ideas in this list has no bearing to the chances of an idea to be
 accepted. All of them are equally good and your chances depend on the quality
 of your application. As already said, you can very well submit your own idea
 not listed here.
 
-## Submitting Your Own Idea
+# Submitting Your Own Idea
 
 You can apply with something completely different if you like. The best project
-for you is one you are interested in, and are knowledgeable about.  That way,
+for you is one you are interested in, and are knowledgeable about. That way,
 you will be the most successful in your project and have the most fun doing it,
 while we will be the most confident in your commitment and your ability to
 complete it.
 
 If you do want to suggest your own idea, please [discuss
 it](http://groups.google.com/group/sympy) with us first, so we can determine if
-it is already been implemented, if it is enough work to constitute a Summer's
+it is already been implemented, if it is enough work to constitute a summer's
 worth of coding, if it is not too much work, and if it is within the scope of
 our project.
 
-### Please use the below Idea Template to Mention Ideas
+## Please use the below Idea Template to Mention Ideas
 
-## Title
+### Title
 
 **Status**: (What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
-
-**Idea**: (Specify your idea with proper explanation)
 
 **Involved Software**: (Any other Software Involved that works along with your idea)
 
@@ -59,11 +69,14 @@ our project.
 
 **Prerequisite Knowledge**: (any prerequisite knowledge or approach needed)
 
-
+**Idea**: (Specify your idea with proper explanation)
 
 # Potential Mentors
 
-If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile.
+If you are willing to mentor, please add yourself here. Also please register at
+https://summerofcode.withgoogle.com and add your email that you registered
+with. Note that GSoC has a new website this year, so even if you mentored
+before you will need to create a new profile.
 
 * Aaron Meurer (asmeurer@gmail.com)
 * Ondřej Čertík (ondrej.certik@gmail.com)
