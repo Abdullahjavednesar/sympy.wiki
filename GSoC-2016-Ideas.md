@@ -90,6 +90,8 @@ before you will need to create a new profile.
 * Shivam Vats (shivamvats.iitkgp @ gmail.com
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
+* Salil Vishnu Kapur (salilvishnukapur@gmail.com)
+
 
 # Table of Contents
 
