@@ -1,4 +1,4 @@
-#GSoC 2012 Application Sai Nikhil : Work on series expansions to improve Series Module of sympy
+# GSoC 2012 Application Sai Nikhil: Implementation of New Algorithm Computing for Asymptotic Series, Kauers Algorithm for limits of sequences, Formal Power Series
 
 # About Me
 
