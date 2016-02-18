@@ -49,8 +49,6 @@ our project.
 
 ## Title
 
-**Potential Mentors**: (Mentors Involved/will be with the Idea)
-
 **Status**: (What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
 
 **Idea**: (Specify your idea with proper explanation)
@@ -136,8 +134,6 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 
 ## Assumptions
 
-**Potential mentors**: Aaron Meurer, Ondřej Čertík, Sudhanshu Mishra.
-
 **Status**:
 
 **Idea**: The project is to completely remove our old assumptions system, replacing it
@@ -161,8 +157,6 @@ Numerous related tasks are mentioned in the "Ideas" section.
 # Detailed Projects: Mathematics
 
 ## Solvers
-
-**Potential Mentors**:
 
 **Status**:
 
@@ -244,8 +238,6 @@ can be good entry points.
 
 ## Group theory
 
-**Potential Mentors**:
-
 **Status**:
 
 **Idea**:Implement a module to work with groups.  You should take a look at the GAP
@@ -274,8 +266,6 @@ that can be done both for discrete groups and for Lie groups.
 **Prerequisite Knowledge**:
 
 ## Risch algorithm for symbolic integration
-
-**Potential Mentors**:
 
 **Status**: The algorithm has already been partially implemented, but there
 is plenty of work remaining to do.  Contact Aaron Meurer for more
@@ -309,8 +299,6 @@ already know.  If you are unsure, discuss this with Aaron Meurer (asmeurer).
 
 
 ## Ordinary Differential Equations
-
-**Potential Mentors**:
 
 **Status**:
 
@@ -355,8 +343,6 @@ look at
 
 ## Series expansions
 
-**Potential Mentors**:
-
 **Status**:
 
 **Idea**:This includes numerous smaller subprojects.
@@ -388,8 +374,6 @@ look at
 **Prerequisite Knowledge**:
 
 ## Cylindrical algebraic decomposition
-
-**Potential Mentors**:
 
 **Status**:
 
@@ -424,8 +408,6 @@ look at
 
 ### Efficient Groebner bases and their applications
 
-**Potential Mentors**:
-
 **Status**:  Groebner bases computation is one of the most important tools
 in computer algebra, which can be used for computing multivariate
 polynomial LCM and GCD, solving systems of polynomial equations, symbolic
@@ -459,8 +441,6 @@ matrices (see the ideas relating to this above).**
 
 ### Multivariate polynomials and factorization
 
-**Potential Mentors**:
-
 **Status**:  Factorization of multivariate polynomials is an important tool
 in algebra systems, very useful by its own, also used in symbolic
 integration algorithms, simplification of expressions, partial fractions,
@@ -491,8 +471,6 @@ sympy/polys/factortools.py in the SymPy source code.**
 
 ### Univariate polynomials over algebraic domains
 
-**Potential Mentors**:
-
 **Status**:  Currently SymPy features efficient univariate polynomial
 arithmetic, GCD and factorization over Galois fields and integers
 (rationals). This is, however, insufficient in solving real life problems,
@@ -516,8 +494,6 @@ and do all this in multivariate case.
 **Prerequisite Knowledge**:
 
 ## Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
-
-**Potential Mentors**:
 
 **Status**:  SymPy currently features Gosper algorithm and some heuristics
 for computing sums of expressions. Special preference is for summations of
@@ -551,8 +527,6 @@ equations.
 
 ## Linear Algebra: Tensor core
 
-**Potential Mentors**:
-
 **Status**: SymPy has a number of disconnected projects related to
 Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix
 Expressions, Indexed (for code generation), Geometric Algebra, Differential
@@ -570,8 +544,6 @@ Geometry, Tensor Canonicalization, and various projects in Physics.
 
 ## Symbolic quantum mechanics (`sympy.physics.quantum`)
 
-**Potential Mentors**:
-
 **Status**:
 
 **Idea**:In the past, Brian Granger was the maintainer of the `sympy.physics.quantum` subpackage. He has stepped down from this position. Until someone takes over maintenance of this subpackage, we will not be able to mentor any GSoC projects in this area. If you have questions about this, please contact Ondřej Čertík.
@@ -583,8 +555,6 @@ Geometry, Tensor Canonicalization, and various projects in Physics.
 **Prerequisite Knowledge**:
 
 ## Symbolic Classical Mechanics
-
-**Potential Mentors**: Jim Crist, Gilbert Gede, Sachin Joglekar, Jason Moore
 
 **Status**:
 
@@ -604,8 +574,6 @@ base but related.
 
 ## Projects for vector package
 
-**Potential Mentors**: Sachin Joglekar
-
 **Status**:
 
 **Idea**:The `sympy.vector` package is a new generalized re-implementation of the
@@ -623,8 +591,6 @@ pull request for the documentation is
 **Prerequisite Knowledge**:
 
 ## Implementation of multiple types of coordinate systems
-
-**Potential Mentors**:
 
 **Status**: sympy.vector currently deals only with Cartesian(rectangular)
 coordinate systems. The basic architecture for coordinate systems and
@@ -646,8 +612,6 @@ vectors in rectangular coordinate systems.
 **Prerequisite Knowledge**:
 
 ## Implementation of vector integration
-
-**Potential Mentors**:
 
 **Status**: sympy.vector supports vector derivatives, but not proper
 functionality for vector integration - over lines, surfaces etc..
@@ -672,8 +636,6 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 ## Full fledged Calculus module for SymEngine
 
-**Potential Mentors**: <to-be-filled>
-
 **Status**: Integrals, limits are not currently implemented in SymEngine.
 
 **Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. Adding all this will result in a complete calculus module.
@@ -685,8 +647,6 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 **Prerequisite Knowledge**: <to-be-filled>
 
 ## Port SymPy's new Assumptions to C++
-
-**Potential Mentors**: Ralf Stephan
 
 **Status**: Assumptions are not currently implemented in SymEngine.
 
@@ -700,8 +660,6 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 
 ## Implement Fast Series Expansion
 
-**Potential Mentors**: Ralf Stephan
-
 **Status**: Series expansion, as implemented in SymEngine, lack several features like full multivariate expansion through differentiation, and the whole function zoo available in SymPy.
 
 **Idea**: Implement all important differentiable symbolic functions from SymPy and use differentiation to provide expansions for them, and for multivariate symbolic expressions.
@@ -713,8 +671,6 @@ questions about the SymEngine related topics. You can also ask on SymEngine's gi
 **Prerequisite Knowledge**:
 
 ## Port SymPy's fast sparse polynomials to C++
-
-**Potential Mentors**:
 
 **Status**: Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
 
@@ -732,8 +688,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Implement solvers for SymEngine
 
-**Potential Mentors**: <to-be-filled>
-
 **Status**: Solvers are not present currently in SymEngine
 
 **Idea**: A lot of work is actively going on in SymPy as to the design of solvers. In this project, the student will be expected to implement expression solvers for SymEngine on the lines of SymPy. Atleast implement most of the robust solvers that are done right in SymPy.
@@ -745,8 +699,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 **Prerequisite Knowledge**:
 
 ## Improve Python wrappers
-
-**Potential Mentors**: Ralf Stephan, Isuru Fernando
 
 **Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
 
@@ -760,8 +712,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Improve Ruby wrappers
 
-**Potential Mentors**: Abhinash Meher, Isuru Fernando
-
 **Status**: The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
 
 **Idea**: Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. SciRuby organisation may also accept the student working in this project.
@@ -773,8 +723,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 **Prerequisite Knowledge**:
 
 ## Improve Julia wrappers
-
-**Potential Mentors**: Isuru Fernando
 
 **Status**: The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
 
@@ -789,8 +737,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 
 ## Code Generation
 
-**Potential Mentors**:
-
 **Status**:
 
 **Idea**:Code generation needs to support more backends, e.g. numba, python, javascript, etc. We also need better support for vectorizing (ufuncifying) sequences of expressions that use a common cse() call.
@@ -804,8 +750,6 @@ finally, we also need polynomials with rational coefficients and probably ration
 ## SymPy subprojects related to GUIs and user interaction
 
 ### SymPy Live and SymPy Gamma (on Google App Engine)
-
-**Potential Mentors**:
 
 **Status**:
 
@@ -839,8 +783,6 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
 **Prerequisite Knowledge**:
 
 ## Parsing
-
-**Potential Mentors**:
 
 **Status**:  Currently SymPy has the ability to generate Python, C, and Fortran code from SymPy expressions.
 
