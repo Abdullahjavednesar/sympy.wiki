@@ -158,8 +158,6 @@ Numerous related tasks are mentioned in the "Ideas" section.
 
 ## Solvers
 
-**Status**:
-
 **Idea**:SymPy already has a pretty powerful `solve` function. But it has a lot of major
 issues
 1. It doesn't have a consistent output for various types of solutions
@@ -175,7 +173,6 @@ issues
    * Relational `x > 0`
    * And the most important case "We don't Know"
 
-
 2. The input API is also a mess, there are a lot of parameter. Many of them
    are not needed and they makes it hard for the user and the developers to
    work on solvers.
@@ -186,7 +183,9 @@ issues
 
 During the summer of 2014 Harsh Gupta worked to improve solvers as part of his
 GSoC project. Instead of making changes in the current `solve` function a new
-submodule named `solveset` was written.
+submodule named `solveset` was written. In the summer of 2015 Amit Kumar worked
+on this project to improve solveset, implement complex sets as a part of his
+GSoC project. There is still a lot that can be done.
 
 * `solveset` has a cleaner input and output interface: `solveset` returns a set
   object and a set object take care of all the types of the output. For cases
@@ -214,24 +213,24 @@ There had been a lot of discussion during and before the project and you should 
 * [Harsh Gupta's proposal for GSoC 2014](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta:-Solvers)
 * [Harsh's blog for GSoC](http://hargup.github.io/categories/sympy.html)
 * [solveset pull request](https://github.com/sympy/sympy/pull/7523)
+* [Amit's blog for GSoC](http://iamit.in/blog/)
 
 Here's a brief list of things that needs to be done:
 * Solveset only solves a single equations for a single variable. It should be
   capable to solving a system of equations and for more than one variable.
-* Implement more equation solvers for univariate algebraic equations. For example equations solvable by LambertW function
-* Build the set infrastructure: This includes implementing complex sets and
-  functions to handle multidimentional ImageSet etc., This part must go hand in
-  hand with the improvements in the solvers as set module can be a universe in
-  itself. Also there can be fundamental limits on the things you can do.
-
-**Involved Software**:
+* Implement more equation solvers for univariate algebraic equations. For example
+  equations solvable by LambertW function.
+* Build the set infrastructure: This includes implementing functions to handle
+  multidimensional ImageSet etc., This part must go hand in hand with the
+  improvements in the solvers as set module can be a universe in itself. Also
+  there can be fundamental limits on the things you can do.
 
 **Difficulty**: This project is difficult because it requires a good deal of thought in the
 application period. You should have a clear plan of most of what you plan to
 do in your application: waiting until the Summer to do the designing will not
 work.
 
-[#8725](https://github.com/sympy/sympy/issues/8725) and [#8711](https://github.com/sympy/sympy/issues/8711)
+[#10006](https://github.com/sympy/sympy/issues/10006) and [#8711](https://github.com/sympy/sympy/issues/8711)
 can be good entry points.
 
 **Prerequisite Knowledge**:
