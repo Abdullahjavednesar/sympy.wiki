@@ -77,6 +77,8 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Shivam Vats (shivamvats.iitkgp @ gmail.com
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
+* Salil Vishnu Kapur (salilvishnukapur@gmail.com)
+
 
 # Table of Contents
 
