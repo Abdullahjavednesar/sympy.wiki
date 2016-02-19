@@ -149,6 +149,7 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Implementation of multiple types of coordinate systems for vectors](#implementation-of-multiple-types-of-coordinate-systems-for-vectors)
   - [Implementation of vector integration](#implementation-of-vector-integration)
   - [Singularity Functions](#singularity-functions)
+  - [Implement Holonomic Functions](#implement-holonomic-functions)
 - [Physics Projects](#physics-projects)
   - [Symbolic quantum mechanics (`sympy.physics.quantum`)](#symbolic-quantum-mechanics-sympyphysicsquantum)
   - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
@@ -801,6 +802,87 @@ Beginner
 No specific prerequisite knowledge is necessary but it would help if the
 student had some knowledge of how singularity functions are used to solve beam
 bending problems.
+
+## Implement Holonomic Functions
+
+**Idea**
+
+This project would implement operations on [holonomic
+functions](https://en.wikipedia.org/wiki/Holonomic_function). Operations that
+would be implemented:
+
+- addition
+- multiplication
+- power
+- application of holonomic function to an algebraic one
+- differentiation
+- integration
+- numerical evaluation for any complex value of `x`
+- converting any symbolic expression tree bottom up (as long as elementary
+  leafs can be converted and as long as the symbolic tree only uses `+`, `*`,
+  `^` and composition)
+- conversion from a hypergeometric function to holonomic
+- calculate formal power series, and use it to convert back to hypergeometric
+  function or a linear combination of hypergeometric functions if possible
+
+Last two points allow to reuse the hypergeometric machinery in SymPy, like
+`hyperexpand`.
+
+For more information, see Ondřej Čertík's write up:
+https://gist.github.com/certik/847cafaf3111730c5b3f
+
+A particular challenge is that one must store the polynomial coefficients and
+initial conditions at a point, by default `x=0`. If the function has a pole at
+`x=0`, one must use some other point, e.g. `x=1`. If there is a pole at `x=1`,
+one mut use `x=2` and so on. How can one multiply or add two holonomic
+functions where initial conditions are given at different points? One way is to
+give up symbolics and numerically integrate the differential equation to obtain
+numerical value at the same point `x` for both expression, then one can add or
+multiply them. In order to convert an expression tree, one would simply choose
+such `x`, so that no expression has a pole at it, that way one avoids the
+issue.
+
+The `+` algorithm is well described here:
+http://www.risc.jku.at/publications/download/risc_2244/DIPLFORM.pdf,
+Example 1.4.2, page 20.
+
+Differentiation is desribed pretty well by the proof of Corollary 1.4.5 (b) on
+page 26.
+
+Integration is pretty trivial, one just multiply the Ore polynomial by Dx from
+the right.
+
+The `+` and `*` algorithms are also briefly described in
+https://hal.inria.fr/inria-00070025/document, page 8, the functions
+`diffeq+diffeq` and `diffeq*diffeq`.
+
+Some of these algorithms are implemented in the
+[ore_algebra](http://www.risc.jku.at/research/combinat/software/ore_algebra/)
+package for Sage.
+
+Mathematica has some support for holonomic functions:
+https://reference.wolfram.com/language/ref/DifferentialRoot.html, but it
+doesn't have all the features above.
+
+**Status**
+
+Nothing is implemented yet.
+
+**Potential Mentors**
+
+Ondřej Čertík
+
+**Involved Software**
+
+SymPy
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+Differential equations, hypergeometric functions
 
 # Physics Projects
 
