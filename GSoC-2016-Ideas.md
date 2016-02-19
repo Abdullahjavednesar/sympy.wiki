@@ -206,7 +206,7 @@ a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
 **Potential Mentors**
 
-Sudhanshu Mishra
+Sudhanshu Mishra, Ondřej Čertík
 
 **Involved Software**
 
@@ -299,11 +299,11 @@ Here's a brief list of things that needs to be done:
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
-TODO
+SymPy
 
 **Difficulty**
 
@@ -317,7 +317,7 @@ work.
 
 **Prerequisite Knowledge**
 
-TODO
+Algebraic and differential equations
 
 ## Group theory
 
@@ -346,11 +346,7 @@ that can be done both for discrete groups and for Lie groups.
 
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Risch algorithm for symbolic integration
 
@@ -381,15 +377,9 @@ more details on this project (nothing has changed since that email thread).
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
 
-TODO
-
 **Difficulty**
-
-TODO
 
 **Prerequisite Knowledge**
 
@@ -439,23 +429,19 @@ sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
 **Status**
 
-TODO
-
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
-TODO
-
 **Difficulty**
 
-TODO
+Medium
 
 **Prerequisite Knowledge**
 
-TODO
+Differential equations
 
 ## Series expansions
 
@@ -485,23 +471,25 @@ This includes numerous smaller subprojects.
 
 **Status**
 
-TODO
+There is already a fast implementation called `rs_series` in SymPy. This
+project would extend it to work for all functions and then make it the default
+series expansion in SymPy.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
-TODO
+SymPy
 
 **Difficulty**
 
-TODO
+Medium
 
 **Prerequisite Knowledge**
 
-TODO
+Calculus
 
 ## Cylindrical algebraic decomposition
 
@@ -529,23 +517,13 @@ TODO
 
 **Status**
 
-TODO
-
 **Potential Mentors**
-
-TODO
 
 **Involved Software**
 
-TODO
-
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Efficient Groebner bases and their applications
 
@@ -581,19 +559,11 @@ matrices (see the ideas relating to this above).
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
-
-TODO
 
 **Difficulty**
 
-Advanced
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Multivariate polynomials and factorization
 
@@ -625,19 +595,13 @@ Some work on this may already be done. Take a look at
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
-
-TODO
 
 **Difficulty**
 
 Advanced
 
 **Prerequisite Knowledge**
-
-TODO
 
 ## Univariate polynomials over algebraic domains
 
@@ -661,19 +625,13 @@ integration and simplification algorithms.
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
-
-TODO
 
 **Difficulty**
 
 Advanced
 
 **Prerequisite Knowledge**
-
-TODO
 
 ## Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
 
@@ -706,19 +664,13 @@ rational expression summation.
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
-
-TODO
 
 **Difficulty**
 
 Advanced
 
 **Prerequisite Knowledge**
-
-TODO
 
 ## Linear Algebra: Tensor core
 
@@ -742,19 +694,11 @@ and various projects in Physics.
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
-
-TODO
 
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Implementation of multiple types of coordinate systems for vectors
 
@@ -783,8 +727,6 @@ their interaction is ready.
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
 
 Python, Git
@@ -794,8 +736,6 @@ Python, Git
 Intermediate
 
 **Prerequisite Knowledge**
-
-TODO
 
 ## Implementation of vector integration
 
@@ -813,8 +753,6 @@ be taken as a starting point.
 
 **Potential Mentors**
 
-TODO
-
 **Involved Software**
 
 Python, Git
@@ -824,8 +762,6 @@ Python, Git
 Intermediate
 
 **Prerequisite Knowledge**
-
-TODO
 
 ## Singularity Functions
 
@@ -879,23 +815,13 @@ in this area. If you have questions about this, please contact Ondřej Čertík.
 
 **Status**
 
-TODO
-
 **Potential Mentors**
-
-TODO
 
 **Involved Software**
 
-TODO
-
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Classical Mechanics: Implement an O(N) Equation of Motions Method
 
@@ -988,7 +914,7 @@ the mailing list about the previous work.
 
 **Potential Mentors**
 
-Jason Moore
+Jason Moore, Ondřej Čertík
 
 **Involved Software**
 
@@ -1066,8 +992,6 @@ Intermediate to Advanced
 
 **Prerequisite Knowledge**
 
-TODO
-
 ## Parsing
 
 **Idea**
@@ -1087,23 +1011,13 @@ parsing ideas on this page, as well as [[Parsing]].
 
 **Status**
 
-TODO
-
 **Potential Mentors**
-
-TODO
 
 **Involved Software**
 
-TODO
-
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Benchmarks
 
@@ -1130,15 +1044,9 @@ Jason Moore
 
 **Involved Software**
 
-TODO
-
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 ## Improve the plotting module
 
@@ -1177,11 +1085,7 @@ A very approximate difficulty guesstimate is given.
 
 **Status**
 
-TODO
-
 **Potential Mentors**
-
-TODO
 
 **Involved Software**
 
@@ -1189,11 +1093,7 @@ HTML, Javascript, CSS, Python
 
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
-
-TODO
 
 # User Application Projects
 
@@ -1226,11 +1126,7 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
 
 **Status**
 
-TODO
-
 **Potential Mentors**
-
-TODO
 
 **Involved Software**
 
@@ -1238,19 +1134,16 @@ HTML, Javascript, CSS, Python
 
 **Difficulty**
 
-TODO
-
 **Prerequisite Knowledge**
 
-TODO
 
 # SymEngine Projects
 
-[SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic
+[SymEngine](https://github.com/symengine/symengine) is a standalone fast C++ symbolic
 manipulation library. Optional thin Python wrappers allow easy usage from
 Python and integration with SymPy.
 
-Please contact the SymPy list (or Ondřej Čertík) for questions about the
+Please contact the [SymEngine](http://groups.google.com/group/symengine) list (or Ondřej Čertík) for questions about the
 SymEngine related topics. You can also ask on SymEngine's gitter:
 https://gitter.im/symengine/symengine and propose something that is not listed
 below.
@@ -1273,7 +1166,7 @@ Integrals, limits are not currently implemented in SymEngine.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1285,7 +1178,6 @@ Intermediate
 
 **Prerequisite Knowledge**
 
-TODO
 
 ## Port SymPy's new Assumptions to C++
 
@@ -1304,7 +1196,7 @@ Assumptions are not currently implemented in SymEngine.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1316,7 +1208,6 @@ Intermediate
 
 **Prerequisite Knowledge**
 
-TODO
 
 ## Implement Fast Series Expansion
 
@@ -1334,7 +1225,7 @@ available in SymPy.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1385,7 +1276,7 @@ Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1397,7 +1288,6 @@ Intermediate
 
 **Prerequisite Knowledge**
 
-TODO
 
 ## Implement solvers for SymEngine
 
@@ -1415,7 +1305,7 @@ Solvers are not present currently in SymEngine
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1427,7 +1317,6 @@ Intermediate
 
 **Prerequisite Knowledge**
 
-TODO
 
 ## Improve Python wrappers
 
@@ -1451,7 +1340,7 @@ Currently the basic Python wrappers provide seamless integration with SymPy.
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1463,7 +1352,6 @@ Beginner
 
 **Prerequisite Knowledge**
 
-TODO
 
 ## Improve Ruby wrappers
 
@@ -1485,7 +1373,7 @@ The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), ar
 
 **Potential Mentors**
 
-Abinash Meher
+Abinash Meher, Ondřej Čertík
 
 **Involved Software**
 
@@ -1514,7 +1402,7 @@ currently support only the very basic SymEngine classes
 
 **Potential Mentors**
 
-TODO
+Ondřej Čertík
 
 **Involved Software**
 
@@ -1526,7 +1414,6 @@ Beginner
 
 **Prerequisite Knowledge**
 
-TODO
 
 # Idea Prompts
 
