@@ -11,7 +11,7 @@ section below.
 
 * `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
 longer work (use `import mpmath`). See
-http://docs.sympy.org/latest/install.html#mpmath]] for more information on how to
+http://docs.sympy.org/latest/install.html#mpmath for more information on how to
 install mpmath.
 
 * The `galgebra` Geometric Algebra module has been removed. The module is now
