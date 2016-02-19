@@ -826,6 +826,45 @@ Intermediate
 
 TODO
 
+## Singularity Functions
+
+**Idea**
+
+The goal of this project will be to add a package to SymPy which implements
+mathematical singularity functions along with documentation and a variety of
+beam bending example problems.
+
+Singularity functions are a popular tool for solving beam bending stress and
+deflection problems in mechanical design. This is traditionally done by hand
+calculations and can be very tedious and error prone. This process could be
+improved greatly by a CAS implementation of the functions and some high level
+abstractions for constructing beam loading profiles.
+
+The deliverable would be a unit tested and documented sub-package for SymPy
+singularity functions with an assortment of examples in the documentation.
+
+**Status**
+
+There is no previous work on this topic.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+No specific prerequisite knowledge is necessary but it would help if the
+student had some knowledge of how singularity functions are used to solve beam
+bending problems.
+
 # Physics Projects
 
 ## Symbolic quantum mechanics (`sympy.physics.quantum`)
