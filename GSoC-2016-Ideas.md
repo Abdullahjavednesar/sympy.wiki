@@ -300,7 +300,7 @@ Here's a brief list of things that needs to be done:
 
 **Potential Mentors**
 
-Ondřej Čertík
+Ondřej Čertík, Amit Kumar
 
 **Involved Software**
 
