@@ -110,9 +110,11 @@ False
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 * New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
-[PR #10374(https://github.com/sympy/sympy/pull/10374)]
+[PR [#10374](https://github.com/sympy/sympy/pull/10374)]
 
 ## Minor changes
+
+* `limit(sin(x), x, oo)` now returns `AccumulationBound` object instead of un-evaluated `sin(oo)`. Implemented in [PR [#10051](https://github.com/sympy/sympy/pull/10051)].
 
 * `Point` is now an n-dimensional point and subclassed to `Point2D` and `Poin3D` where appropriate.  `Point` is also now enumerable and can be indexed (e.g., `x=Point(1,2,3); x[0]`)
 
