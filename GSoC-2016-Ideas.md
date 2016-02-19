@@ -38,7 +38,7 @@ The list is organized as follows:
 
   <dt>SymEngine Projects</dt>
   <dd>These ideas support the C++ based project SymEngine. SymEngine provides
-  core symbolic capabilities as very fast speeds. It will eventually provide an
+  core symbolic capabilities at very fast speeds. It will eventually provide an
   optional core for SymPy to improve its computation speeds.</dt>
 
   <dt>Idea Prompts</dt>
