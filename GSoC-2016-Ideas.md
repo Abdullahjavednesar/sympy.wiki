@@ -41,7 +41,7 @@ The list is organized as follows:
   core symbolic capabilities as very fast speeds. It will eventually provide an
   optional core for SymPy to improve its computation speeds.</dt>
 
-  <dt>Ideas</dt>
+  <dt>Idea Prompts</dt>
   <dd>List in a "brainstorming" style that has <em>many</em> nice project
   ideas. Each of the above projects were born in this list. Read it carefully
   as the most interesting projects may come from there.</dd>
@@ -128,7 +128,7 @@ doctoc --title " " GSoC-2016-Ideas.md
 
 - [High Priority](#high-priority)
   - [Assumptions](#assumptions)
-- [Detailed Projects: Mathematics](#detailed-projects-mathematics)
+- [Mathematics Projects](#mathematics-projects)
   - [Solvers](#solvers)
   - [Group theory](#group-theory)
   - [Risch algorithm for symbolic integration](#risch-algorithm-for-symbolic-integration)
@@ -142,13 +142,20 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
   - [Implementation of multiple types of coordinate systems for vectors](#implementation-of-multiple-types-of-coordinate-systems-for-vectors)
   - [Implementation of vector integration](#implementation-of-vector-integration)
-- [Detailed Projects in Physics](#detailed-projects-in-physics)
+- [Physics Projects](#physics-projects)
   - [Symbolic quantum mechanics (`sympy.physics.quantum`)](#symbolic-quantum-mechanics-sympyphysicsquantum)
   - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
   - [Classical Mechanics: Efficient Equation of Motion Generation with Python](#classical-mechanics-efficient-equation-of-motion-generation-with-python)
   - [Classical Mechanics: Efficient Equation of Motion Generation with C++](#classical-mechanics-efficient-equation-of-motion-generation-with-c)
   - [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
-- [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
+- [Computer Science, Graphics, and Infrastructure Projects](#computer-science-graphics-and-infrastructure-projects)
+  - [Code Generation](#code-generation)
+  - [Parsing](#parsing)
+  - [Benchmarks](#benchmarks)
+  - [Improve the plotting module](#improve-the-plotting-module)
+- [User Application Projects](#user-application-projects)
+  - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
+- [SymEngine Projects](#symengine-projects)
   - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
@@ -157,15 +164,10 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Improve Python wrappers](#improve-python-wrappers)
   - [Improve Ruby wrappers](#improve-ruby-wrappers)
   - [Improve Julia wrappers](#improve-julia-wrappers)
-- [Detailed Projects in Computer Science](#detailed-projects-in-computer-science)
-  - [Code Generation](#code-generation)
-  - [Parsing](#parsing)
-  - [Benchmarks](#benchmarks)
-- [Detail Projects in GUIs and User Interaction](#detail-projects-in-guis-and-user-interaction)
-  - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
-  - [Improve the plotting module](#improve-the-plotting-module)
 - [Other Related Projects](#other-related-projects)
-- [Ideas](#ideas)
+  - [Theano](#theano)
+  - [PyDy](#pydy)
+- [Idea Prompts](#idea-prompts)
 - [Non-Ideas](#non-ideas)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
