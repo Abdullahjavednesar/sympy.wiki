@@ -108,13 +108,13 @@ before you will need to create a new profile.
 
 <!-- Generate the TOC below with (https://github.com/thlorenz/doctoc):
 
-doctoc.js --title " " GSoC-2015-Ideas.md
+doctoc --title " " GSoC-2016-Ideas.md
 
 -->
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
+ 
 
 - [High Priority](#high-priority)
   - [Assumptions](#assumptions)
@@ -125,32 +125,36 @@ doctoc.js --title " " GSoC-2015-Ideas.md
   - [Ordinary Differential Equations](#ordinary-differential-equations)
   - [Series expansions](#series-expansions)
   - [Cylindrical algebraic decomposition](#cylindrical-algebraic-decomposition)
-  - [Polynomials module](#polynomials-module)
-    - [Efficient Groebner bases and their applications](#efficient-groebner-bases-and-their-applications)
-    - [Multivariate polynomials and factorization](#multivariate-polynomials-and-factorization)
-    - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
+  - [Efficient Groebner bases and their applications](#efficient-groebner-bases-and-their-applications)
+  - [Multivariate polynomials and factorization](#multivariate-polynomials-and-factorization)
+  - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
   - [Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation](#concrete-module-implement-karr-algorithm-a-decision-procedure-for-symbolic-summation)
   - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
-- [Detailed subprojects in Physics](#detailed-subprojects-in-physics)
-  - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
-- [Projects for vector package](#projects-for-vector-package)
+  - [Implementation of multiple types of coordinate systems for vectors](#implementation-of-multiple-types-of-coordinate-systems-for-vectors)
+  - [Implementation of vector integration](#implementation-of-vector-integration)
+- [Detailed Projects in Physics](#detailed-projects-in-physics)
+  - [Symbolic quantum mechanics (`sympy.physics.quantum`)](#symbolic-quantum-mechanics-sympyphysicsquantum)
+  - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
+  - [Classical Mechanics: Efficient Equation of Motion Generation with Python](#classical-mechanics-efficient-equation-of-motion-generation-with-python)
+  - [Classical Mechanics: Efficient Equation of Motion Generation with C++](#classical-mechanics-efficient-equation-of-motion-generation-with-c)
+- [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
 - [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
   - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
-  - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c++)
+  - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c)
   - [Implement solvers for SymEngine](#implement-solvers-for-symengine)
   - [Improve Python wrappers](#improve-python-wrappers)
   - [Improve Ruby wrappers](#improve-ruby-wrappers)
   - [Improve Julia wrappers](#improve-julia-wrappers)
-- [Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics](#detailed-subprojects-in-computer-science-infrastructure-guis-and-graphics)
+- [Detailed Projects in Computer Science](#detailed-projects-in-computer-science)
   - [Code Generation](#code-generation)
-  - [SymPy subprojects related to GUIs and user interaction](#sympy-subprojects-related-to-guis-and-user-interaction)
-    - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
   - [Parsing](#parsing)
-  - [Improve the plotting module](#improve-the-plotting-module)
   - [Benchmarks](#benchmarks)
-- [Other Related Projets](#other-related-projets)
+- [Detail Projects in GUIs and User Interaction](#detail-projects-in-guis-and-user-interaction)
+  - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
+  - [Improve the plotting module](#improve-the-plotting-module)
+- [Other Related Projects](#other-related-projects)
 - [Ideas](#ideas)
 - [Non-Ideas](#non-ideas)
 
