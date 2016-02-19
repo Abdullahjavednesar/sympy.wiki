@@ -20,6 +20,8 @@ maintained separately at https://github.com/brombo/galgebra.
 * The new `solveset` function is a planned replacement for `solve`. While
 `solve` is not yet deprecated,
 
+* This will be the last version of SymPy to support Python 2.6 and 3.2. Both of these Python versions have reached [end-of-life](https://docs.python.org/devguide/#status-of-python-branches). Support for other Python versions will continue at least until they have reached end-of-life. 
+
 ## Backwards compatibility breaks and deprecations
 
 * In `sympy.geometry`, `Line.equal()` has been deprecated in favor of `Line.equals()`.
