@@ -148,6 +148,7 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
   - [Implementation of multiple types of coordinate systems for vectors](#implementation-of-multiple-types-of-coordinate-systems-for-vectors)
   - [Implementation of vector integration](#implementation-of-vector-integration)
+  - [Singularity Functions](#singularity-functions)
 - [Physics Projects](#physics-projects)
   - [Symbolic quantum mechanics (`sympy.physics.quantum`)](#symbolic-quantum-mechanics-sympyphysicsquantum)
   - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
@@ -170,10 +171,10 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Improve Python wrappers](#improve-python-wrappers)
   - [Improve Ruby wrappers](#improve-ruby-wrappers)
   - [Improve Julia wrappers](#improve-julia-wrappers)
+- [Idea Prompts](#idea-prompts)
 - [Other Related Projects](#other-related-projects)
   - [Theano](#theano)
   - [PyDy](#pydy)
-- [Idea Prompts](#idea-prompts)
 - [Non-Ideas](#non-ideas)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
