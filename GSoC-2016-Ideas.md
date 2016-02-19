@@ -851,7 +851,7 @@ Example 1.4.2, page 20.
 Differentiation is desribed pretty well by the proof of Corollary 1.4.5 (b) on
 page 26.
 
-Integration is pretty trivial, one just multiply the Ore polynomial by Dx from
+Integration is pretty trivial, one just multiplies the Ore polynomial by Dx from
 the right.
 
 The `+` and `*` algorithms are also briefly described in
