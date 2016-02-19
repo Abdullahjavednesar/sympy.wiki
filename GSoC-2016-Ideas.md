@@ -1470,18 +1470,23 @@ TODO
 
 **Idea**
 
-Not all the SymEngine classes present are wrapped in Ruby, student can dive
-right in and look as to what else needs to be done. SciRuby organisation may
-also accept the student working in this project.
+The motivation for SymEngine is to develop the Computer Algebra System once in C++ and then use it from other languages rather than doing the same thing all over again for each language that it is required in. Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. Few things that the project involves are:
+  - Extending the C interface of SymEngine library.
+  - Wrapping up the C interface for Ruby using Ruby C API, including error handling.
+  - Designing the Ruby interface.
+  - Integrating IRuby with symengine gem for better printing and preparing new IRuby notebooks.
+  - Integrating the gem with existing gems like `gmp`, `mpfr` and `mpc`.
+  - Making the installation of symengine gem easier.
+
+SciRuby organisation may also accept the student working in this project.
 
 **Status**
 
-The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb),
-are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
+The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abinash's GSoC. Have a look at the [blog post](http://sciruby.com/blog/2015/08/17/ruby-wrappers-for-symengine/). Improve them by wrapping the rest of SymEngine.
 
 **Potential Mentors**
 
-TODO
+Abinash Meher
 
 **Involved Software**
 
@@ -1493,7 +1498,7 @@ Beginner
 
 **Prerequisite Knowledge**
 
-TODO
+The [Beginner Contributor Guide - Ruby Extensions](https://github.com/symengine/symengine/wiki/Beginner-Contributor-Guide---Ruby-Extensions) and the resources mentioned there contain everything the student needs to know to get started.
 
 ## Improve Julia wrappers
 
