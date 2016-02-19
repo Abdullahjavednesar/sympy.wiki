@@ -103,14 +103,14 @@ True
 False
 ```
 * New module sympy.series.formal for computing formal power series. [PR [#9639](http://github.com/sympy/sympy/pull/9639)]
-* New set class `ConditionSet` was implemented. [PR [#9696]]
+* New set class `ConditionSet` was implemented. [PR [#9696](https://github.com/sympy/sympy/pull/9696)]
 
-* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR [#9820](https://github.com/sympy/sympy/pull/9820)]
 
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 * New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
-[PR #10374]
+[PR #10374(https://github.com/sympy/sympy/pull/10374)]
 
 ## Minor changes
 
