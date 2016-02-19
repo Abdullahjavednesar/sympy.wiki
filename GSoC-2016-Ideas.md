@@ -117,7 +117,6 @@ projects below that you would be willing to mentor.
 * Shivam Vats (shivamvats.iitkgp @ gmail.com
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
-* Salil Vishnu Kapur (salilvishnukapur@gmail.com)
 * Harsh Gupta (gupta.harsh96@gmail.com)
 
 
