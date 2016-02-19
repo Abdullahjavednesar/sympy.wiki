@@ -838,7 +838,9 @@ one mut use `x=2` and so on. How can one multiply or add two holonomic
 functions where initial conditions are given at different points? One way is to
 give up symbolics and numerically integrate the differential equation to obtain
 numerical value at the same point `x` for both expression, then one can add or
-multiply them. In order to convert an expression tree, one would simply choose
+multiply them. The other option is to convert the holonomic function back to more elementary ones (if possible), and then evaluate initial conditions at another point `x` symbolically.
+
+In order to convert an expression tree, one would simply choose
 such `x`, so that no expression has a pole at it, that way one avoids the
 issue.
 
