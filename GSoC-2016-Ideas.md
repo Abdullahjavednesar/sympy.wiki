@@ -867,8 +867,11 @@ doesn't have all the features above.
 
 One of the applications will be symbolic integration. For a given expression,
 convert to a holonomic function, integrate, and convert back (if possible).
-Another application will be serie expansion, as one can obtain a recursive
-relation for the coefficients of the Taylor series.
+
+Another application will be a series expansion, as one can obtain a recursive
+relation for the coefficients of the Taylor series. There are algorithms to
+find a closed formula from the recurrence. If no formula exists, the recurrence
+relation still allows quick calculation of the series coefficients.
 
 **Status**
 
