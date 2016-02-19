@@ -79,6 +79,11 @@ our project.
 (What is the Status of this Idea in the Sympy Community currently, previous
 work done and Issues)
 
+**Potential Mentors**
+
+(Mentors that would be willing to mentor this project should list their names
+here)
+
 **Involved Software**
 
 (Any other Software Involved that would be required to implement your idea)
@@ -97,7 +102,8 @@ difficulty)
 If you are willing to mentor, please add yourself here. Also please register at
 https://summerofcode.withgoogle.com and add your email that you registered
 with. Note that GSoC has a new website this year, so even if you mentored
-before you will need to create a new profile.
+before you will need to create a new profile. Finally, list your name with any
+projects below that you would be willing to mentor.
 
 * Aaron Meurer (asmeurer@gmail.com)
 * Ondřej Čertík (ondrej.certik@gmail.com)
@@ -197,6 +203,10 @@ list of detailed issues can be found at [this
 issue](https://code.google.com/p/sympy/issues/detail?id=3631). You should take
 a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -286,6 +296,10 @@ Here's a brief list of things that needs to be done:
   improvements in the solvers as set module can be a universe in itself. Also
   there can be fundamental limits on the things you can do.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -364,6 +378,10 @@ https://github.com/sympy/sympy/pulls/cheatiiit. See
 https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some
 more details on this project (nothing has changed since that email thread).
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -422,6 +440,10 @@ sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
 TODO
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -464,6 +486,10 @@ This includes numerous smaller subprojects.
 
 TODO
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -501,6 +527,10 @@ TODO
   * "How To Use Cylindrical Algebraic Decomposition" by Manuel Kauers
 
 **Status**
+
+TODO
+
+**Potential Mentors**
 
 TODO
 
@@ -548,6 +578,10 @@ Some Groebner bases algorithms, in particular F4, require strong linear
 algebra.  Thus, if you want to do that, you may have to first improve our
 matrices (see the ideas relating to this above).
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -588,6 +622,10 @@ factorization over finite fields.
 Some work on this may already be done. Take a look at
 `sympy/polys/factortools.py` in the SymPy source code.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -619,6 +657,10 @@ Currently SymPy features efficient univariate polynomial arithmetic, GCD and
 factorization over Galois fields and integers (rationals). This is, however,
 insufficient in solving real life problems, and has limited use for symbolic
 integration and simplification algorithms.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -661,6 +703,10 @@ type. It would be very convenient to support more classes of expressions, like
 (generalized) harmonic numbers etc. There is already an complete algorithm
 rational expression summation.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -692,6 +738,10 @@ SymPy has a number of disconnected projects related to Tensor/Linear algebra.
 These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code
 generation), Geometric Algebra, Differential Geometry, Tensor Canonicalization,
 and various projects in Physics.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -730,6 +780,10 @@ the ideas expressed in the following projects. Any other ideas are welcome.
 systems. The basic architecture for coordinate systems and vectors, as well as
 their interaction is ready.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 Python, Git
@@ -756,6 +810,10 @@ vector integration - over lines, surfaces etc. For help, Prasoon's
 [PR](https://github.com/sympy/sympy/pull/2208) with his work in GSoC 2013 can
 be taken as a starting point.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 Python, Git
@@ -780,6 +838,10 @@ maintenance of this subpackage, we will not be able to mentor any GSoC projects
 in this area. If you have questions about this, please contact Ondřej Čertík.
 
 **Status**
+
+TODO
+
+**Potential Mentors**
 
 TODO
 
@@ -810,6 +872,10 @@ so.
 **Status**
 
 There is no previous work on this topic.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -844,6 +910,10 @@ both the entire SymPy codebase and the Mechanics package.
 
 There is no previous work on this topic.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 Python, Git
@@ -876,6 +946,10 @@ There has been some work on this in the SymEngine project. There are some
 benchmarks that test matrix differentiation speed and the like. Please ask on
 the mailing list about the previous work.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 C++, Python, CMake, Git
@@ -902,6 +976,10 @@ constants, exogenous inputs, mass matrix, right hand side, etc.
 **Status**
 
 There has been no work on this project yet.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -933,6 +1011,10 @@ generation should run as fast as possible.
 
 We have support for a number of backends and basic code gen classes in place.
 There is work on updating the system ongoing. Please ask on the mailing list.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -967,6 +1049,10 @@ parsing ideas on this page, as well as [[Parsing]].
 
 TODO
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 TODO
@@ -993,6 +1079,10 @@ someone adds some code that slows things down in an unexpected way, we will
 know about it.
 
 **Status**
+
+TODO
+
+**Potential Mentors**
 
 TODO
 
@@ -1047,6 +1137,10 @@ A very approximate difficulty guesstimate is given.
 
 TODO
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 HTML, Javascript, CSS, Python
@@ -1092,6 +1186,10 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
 
 TODO
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 HTML, Javascript, CSS, Python
@@ -1131,6 +1229,10 @@ calculus module.
 
 Integrals, limits are not currently implemented in SymEngine.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 C++, Cmake, Git
@@ -1158,6 +1260,10 @@ in the implementation.
 
 Assumptions are not currently implemented in SymEngine.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 C++, CMake, Git
@@ -1183,6 +1289,10 @@ expressions.
 Series expansion, as implemented in SymEngine, lack several features like full
 multivariate expansion through differentiation, and the whole function zoo
 available in SymPy.
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -1231,6 +1341,10 @@ with rational coefficients and probably rational exponents as well, etc.
 
 Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 C++, CMake, Git
@@ -1256,6 +1370,10 @@ robust solvers that are done right in SymPy.
 **Status**
 
 Solvers are not present currently in SymEngine
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
@@ -1289,6 +1407,10 @@ SymEngine only implements very fast symbolic manipulation.
 
 Currently the basic Python wrappers provide seamless integration with SymPy.
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 C++, CMake, Git
@@ -1314,6 +1436,10 @@ also accept the student working in this project.
 The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb),
 are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
 
+**Potential Mentors**
+
+TODO
+
 **Involved Software**
 
 Ruby, C++, CMake, Git
@@ -1338,6 +1464,10 @@ the student working in this project.
 
 The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl),
 currently support only the very basic SymEngine classes
+
+**Potential Mentors**
+
+TODO
 
 **Involved Software**
 
