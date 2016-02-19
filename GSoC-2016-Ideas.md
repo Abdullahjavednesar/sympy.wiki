@@ -875,7 +875,7 @@ There is no previous work on this topic.
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -912,7 +912,7 @@ There is no previous work on this topic.
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -948,7 +948,7 @@ the mailing list about the previous work.
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -979,7 +979,7 @@ There has been no work on this project yet.
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -1014,7 +1014,7 @@ There is work on updating the system ongoing. Please ask on the mailing list.
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -1080,11 +1080,13 @@ know about it.
 
 **Status**
 
-TODO
+We have a setup for benchmarking but it has very few benchamrks.
+
+https://github.com/sympy/sympy_benchmarks
 
 **Potential Mentors**
 
-TODO
+Jason Moore
 
 **Involved Software**
 
@@ -1481,25 +1483,6 @@ Beginner
 
 TODO
 
-# Other Related Projects
-
-## Theano
-
-There are 2 ideas in the [Theano GSoC ideas
-list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to
-SymPy user's. 1) Lower Theano overhead (significant for scalars) and 2)
-generate dynamic libraries. They are interesting to SymPy user's via the SymPy
--> Theano bridge that allow to compile a SymPy graph for faster execution. If
-you are interested in them, contact them.
-
-## PyDy
-
-The classical mechanics package is tightly coupled with the PyDy project which
-enhances the mechanics package with numeric and visualization capabilities. All
-of the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are
-listed on the PyDy wiki in addition to other projects that are not in the SymPy
-code base but related. See https://github.com/pydy/pydy/wiki/GSoC-2016-Ideas.
-
 # Idea Prompts
 
 * Linear algebra
@@ -1601,6 +1584,25 @@ code base but related. See https://github.com/pydy/pydy/wiki/GSoC-2016-Ideas.
   here. http://www.mcs.anl.gov/~wozniak/papers/wozniak_mmath.pdf might be useful.
 * Diophantine Equations: SymPy does have substantial support for solving these, never the less
   there is more work possible to improve the solver.
+
+# Other Related Projects
+
+## Theano
+
+There are 2 ideas in the [Theano GSoC ideas
+list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to
+SymPy user's. 1) Lower Theano overhead (significant for scalars) and 2)
+generate dynamic libraries. They are interesting to SymPy user's via the SymPy
+-> Theano bridge that allow to compile a SymPy graph for faster execution. If
+you are interested in them, contact them.
+
+## PyDy
+
+The classical mechanics package is tightly coupled with the PyDy project which
+enhances the mechanics package with numeric and visualization capabilities. All
+of the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are
+listed on the PyDy wiki in addition to other projects that are not in the SymPy
+code base but related. See https://github.com/pydy/pydy/wiki/GSoC-2016-Ideas.
 
 # Non-Ideas
 
