@@ -689,6 +689,69 @@ TODO
 
 TODO
 
+## Implementation of multiple types of coordinate systems for vectors
+
+**Idea**
+
+The idea is to have a proper class system for coordinate systems, with a class
+like `CoordinateSystem` abstracting the common architectural elements for all
+types of systems. This class would have subclasses like
+`CartesianCoordinateSystem`, `SphericalCoordinateSystem`, etc. that implement
+the relevant functionality. We would probably need to modify the `Vector` class
+structure too, to allow for different vector behaviours in different systems -
+for example, vectors in spherical systems add differently than vectors in
+rectangular coordinate systems.
+
+**Status**
+
+The `sympy.vector` package is a new generalized re-implementation of the
+`sympy.physics.vector` package and will hopefully subsume the later package
+once this matures. The original roadmap for [the vector
+package](https://github.com/sympy/sympy/tree/master/sympy/vector) dealt with
+the ideas expressed in the following projects. Any other ideas are welcome.
+
+`sympy.vector` currently deals only with Cartesian (rectangular) coordinate
+systems. The basic architecture for coordinate systems and vectors, as well as
+their interaction is ready.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Implementation of vector integration
+
+**Idea**
+
+The idea is to build proper helper functions and class structure to support
+vector integration over lines, surfaces and volumes.
+
+**Status**
+
+sympy.vector supports vector derivatives, but not proper functionality for
+vector integration - over lines, surfaces etc. For help, Prasoon's
+[PR](https://github.com/sympy/sympy/pull/2208) with his work in GSoC 2013 can
+be taken as a starting point.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
+
 # Detailed Projects in Physics
 
 ## Symbolic quantum mechanics (`sympy.physics.quantum`)
@@ -838,167 +901,253 @@ This project requires basic understanding of dynamical systems and at least
 understanding of one method of generating the equations of motion for a
 multi-body system.
 
-## Projects for vector package
-
-**Status**:
-
-**Idea**:The `sympy.vector` package is a new generalized re-implementation of the
-`sympy.physics.vector` package and will hopefully subsume the later package
-once this matures. The original roadmap for [the vector
-package](https://github.com/sympy/sympy/tree/master/sympy/vector) dealt with
-the ideas expressed in the following projects. Any other ideas are welcome. A
-pull request for the documentation is
-[here](https://github.com/sympy/sympy/pull/7860).
-
-**Involved Software**:
-
-**Difficulty**:
-
-**Prerequisite Knowledge**:
-
-## Implementation of multiple types of coordinate systems
-
-**Status**: sympy.vector currently deals only with Cartesian(rectangular)
-coordinate systems. The basic architecture for coordinate systems and
-vectors, as well as their interaction is ready.
-
-**Idea**: The idea is to have a proper class system for coordinate systems,
-with a class like `CoordinateSystem` abstracting the common architectural
-elements for all types of systems. This class would have subclasses like
-`CartesianCoordinateSystem`, `SphericalCoordinateSystem`, etc. that implement
-the relevant functionality. We would probably need to modify the `Vector`
-class structure too, to allow for different vector behaviours in different
-systems - for example, vectors in spherical systems add differently than
-vectors in rectangular coordinate systems.
-
-**Involved Software**:
-
-**Difficulty**: (medium)
-
-**Prerequisite Knowledge**:
-
-## Implementation of vector integration
-
-**Status**: sympy.vector supports vector derivatives, but not proper
-functionality for vector integration - over lines, surfaces etc..
-
-**Idea**: The idea is to build proper helper functions and class structure to
-support vector integration over lines, surfaces and volumes. For help,
-Prasoon's [PR](https://github.com/sympy/sympy/pull/2208) with his work in
-GSoC 2013 can be taken as a starting point.
-
-**Involved Software**:
-
-**Difficulty**: (medium)
-
-**Prerequisite Knowledge**:
-
 # Detailed subprojects in SymEngine
 
-[SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
+[SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic
+manipulation library. Optional thin Python wrappers allow easy usage from
+Python and integration with SymPy.
 
-Please contact the SymPy list (or Ondřej Čertík) for
-questions about the SymEngine related topics. You can also ask on SymEngine's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
+Please contact the SymPy list (or Ondřej Čertík) for questions about the
+SymEngine related topics. You can also ask on SymEngine's gitter:
+https://gitter.im/symengine/symengine and propose something that is not listed
+below.
 
 ## Full fledged Calculus module for SymEngine
 
-**Status**: Integrals, limits are not currently implemented in SymEngine.
+**Idea**
 
-**Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. Adding all this will result in a complete calculus module.
+Integrals are necessary symbolic manipulations and as they can be heavy, it is
+good to have a dedicated integral module in SymEngine. SymPy has a very good
+one. The student will have to study and implement heuristics for symbolic
+integration. There are good literature/books available. Limits are necessary
+too. Student will be expected to bank on the upcoming series expansion module
+and implement limits of functions. Adding all this will result in a complete
+calculus module.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (medium)
+Integrals, limits are not currently implemented in SymEngine.
 
-**Prerequisite Knowledge**: <to-be-filled>
+**Involved Software**
+
+C++, Cmake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Port SymPy's new Assumptions to C++
 
-**Status**: Assumptions are not currently implemented in SymEngine.
+**Idea**:
 
-**Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within SymEngine. Fast SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
+Assumptions are used in Computer Algebra Systems for queries and automatic
+simplification. SymPy has a [new
+assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module.
+Port this module to C++ so that assumptions can be used within SymEngine. Fast
+SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used
+in the implementation.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (medium)
+Assumptions are not currently implemented in SymEngine.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+C++, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Implement Fast Series Expansion
 
-**Status**: Series expansion, as implemented in SymEngine, lack several features like full multivariate expansion through differentiation, and the whole function zoo available in SymPy.
+**Idea**
 
-**Idea**: Implement all important differentiable symbolic functions from SymPy and use differentiation to provide expansions for them, and for multivariate symbolic expressions.
+Implement all important differentiable symbolic functions from SymPy and use
+differentiation to provide expansions for them, and for multivariate symbolic
+expressions.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (medium)
+Series expansion, as implemented in SymEngine, lack several features like full
+multivariate expansion through differentiation, and the whole function zoo
+available in SymPy.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+Intermediate
 
 ## Port SymPy's fast sparse polynomials to C++
 
-**Status**: Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
+**Idea**
 
-**Idea**: The polynomials should support more operations and allow seamless conversion to and from SymEngine's symbolic expression. The sparse polys in SymPy use a tuple of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a dictionary (hashtable) where you simply store the coefficients, so `3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse representation.
-The exponents however can be packed into one integer, e.g. if each requires 8 bits, then you need total of 24 bits and you can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So you pack them into one integer, that's called Kronecker substitution, and then you use just that integer as the key in the hashtable, so everything becomes much faster. Also, multiplying two monomials then just becomes adding the ints of exponents, etc. Of course, if the exponents are too large to be packed, then the code needs to notice this and raise an exception, the user then needs to use the tuple representation (std::vector<int> in C++, though std::array is faster, as std::vector is allocating on heap, so Piranha implements its own fast small vector that uses static allocation).
-The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all SymEngine integers, it should speed things up considerably.
-The hashtable should be tailored for this purpose, so [Piranha](https://github.com/bluescarni/piranha/) stores the values directly in the array (if there is only one value in a bucket), only if there is more values in a bucket, it uses a linked list I think. Also, there is a trick to use a 1:1 hash function, Piranha uses that.
-finally, we also need polynomials with rational coefficients and probably rational exponents as well, etc.
+The polynomials should support more operations and allow seamless conversion to
+and from SymEngine's symbolic expression. The sparse polys in SymPy use a tuple
+of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a
+dictionary (hashtable) where you simply store the coefficients, so
+`3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse
+representation.  The exponents however can be packed into one integer, e.g. if
+each requires 8 bits, then you need total of 24 bits and you can use up to
+64bit integers (or perhaps 128bit using the `__int128` type in C++). So you
+pack them into one integer, that's called Kronecker substitution, and then you
+use just that integer as the key in the hashtable, so everything becomes much
+faster. Also, multiplying two monomials then just becomes adding the ints of
+exponents, etc. Of course, if the exponents are too large to be packed, then
+the code needs to notice this and raise an exception, the user then needs to
+use the tuple representation (std::vector<int> in C++, though std::array is
+faster, as std::vector is allocating on heap, so Piranha implements its own
+fast small vector that uses static allocation).  The integer arithmetic, the
+coefficients of the monomials, must be very fast. SymPy uses either Python ints
+(slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use
+machine integers for small integers and then switch to GMP for large integers.
+This trick can and should be used for all SymEngine integers, it should speed
+things up considerably.  The hashtable should be tailored for this purpose, so
+[Piranha](https://github.com/bluescarni/piranha/) stores the values directly in
+the array (if there is only one value in a bucket), only if there is more
+values in a bucket, it uses a linked list I think. Also, there is a trick to
+use a 1:1 hash function, Piranha uses that.  finally, we also need polynomials
+with rational coefficients and probably rational exponents as well, etc.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (medium)
+Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Implement solvers for SymEngine
 
-**Status**: Solvers are not present currently in SymEngine
 
-**Idea**: A lot of work is actively going on in SymPy as to the design of solvers. In this project, the student will be expected to implement expression solvers for SymEngine on the lines of SymPy. Atleast implement most of the robust solvers that are done right in SymPy.
+**Idea**
 
-**Involved Software**:
+A lot of work is actively going on in SymPy as to the design of solvers. In
+this project, the student will be expected to implement expression solvers for
+SymEngine on the lines of SymPy. At least implement most of the robust solvers
+that are done right in SymPy.
 
-**Difficulty**: (medium)
+**Status**
 
-**Prerequisite Knowledge**:
+Solvers are not present currently in SymEngine
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Improve Python wrappers
 
-**Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
+**Idea**
 
-**Idea**: Make `SymEngine` work with `Sage`. See [this branch](https://github.com/isuruf/sage/tree/symengine) for initial work. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `SymEngine` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with SymEngine). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and SymEngine only implements very fast symbolic manipulation.
+Make `SymEngine` work with `Sage`. See [this
+branch](https://github.com/isuruf/sage/tree/symengine) for initial work. This
+project is not particularly difficult, but one needs to carefully check all
+corner cases and make sure that `SymEngine` works out of the box in both SymPy
+and Sage (for example making sure that we can use the plotting facilities in
+SymPy with SymEngine). As part of it would be to create an SPKG package for
+Sage and get it into the optional packages section of Sage. Part of the project
+would also be improving the documentation of the Python wrappers in form of
+docstrings. The general idea is that after this project is implemented, we can
+use SymPy for all the functionality (like plots, conversions etc.), and
+SymEngine only implements very fast symbolic manipulation.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (easy/medium)
+Currently the basic Python wrappers provide seamless integration with SymPy.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Improve Ruby wrappers
 
-**Status**: The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
+**Idea**
 
-**Idea**: Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. SciRuby organisation may also accept the student working in this project.
+Not all the SymEngine classes present are wrapped in Ruby, student can dive
+right in and look as to what else needs to be done. SciRuby organisation may
+also accept the student working in this project.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (easy/medium)
+The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb),
+are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+Ruby, C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+TODO
 
 ## Improve Julia wrappers
 
-**Status**: The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
 
-**Idea**: Same as for Ruby wrappers. Respective Julia sub-organisations may also accept the student working in this project.
+**Idea**
 
-**Involved Software**:
+Same as for Ruby wrappers. Respective Julia sub-organisations may also accept
+the student working in this project.
 
-**Difficulty**: (easy/medium)
+**Status**
 
-**Prerequisite Knowledge**:
+The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl),
+currently support only the very basic SymEngine classes
+
+**Involved Software**
+
+Julia, C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+TODO
+
 # Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
 
 ## Code Generation
