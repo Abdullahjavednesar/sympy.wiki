@@ -1272,7 +1272,9 @@ with rational coefficients and probably rational exponents as well, etc.
 
 **Status**
 
-Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
+For now we use Piranha (LGPL) and Flint (GPL) libraries to handle polynomial
+arithmetics. Piranha works very well in general, so it's not as high priority
+to have our own (BSD licensed) implementation.
 
 **Potential Mentors**
 
