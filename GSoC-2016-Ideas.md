@@ -1,41 +1,50 @@
 # Introduction
 
 This is the list of ideas for students wishing to apply for Google Summer of
-Code 2016. For more information on how to apply, see the
-[[GSoC 2016 Student Instructions]]. This list is here for inspiration and to
-give students an idea of what directions may be good for SymPy.
+Code 2016. For more information on how to apply, see the [[GSoC 2016 Student
+Instructions]]. This list is here for inspiration and to give students an idea
+of what directions may be good for SymPy.
 
-If you want to pusue an idea listed here, you should contact us on our [mailing
-list](http://groups.google.com/group/sympy) and discuss it. **Be sure to always
-ask about these ideas to get the latest information about what is implemented
-and what exactly has to be done.**
+If you want to pursue an idea listed here, you should contact us on our
+[mailing list](http://groups.google.com/group/sympy) and discuss it. **Be sure
+to always ask about these ideas to get the latest information about what is
+implemented and what exactly has to be done.**
 
 The list is organized as follows:
 
 <dl>
-  <dt>High Priority</dt>
+  <dt>High Priority Projects</dt>
   <dd>Projects that are considered important in our roadmap.</dd>
 
-  <dt>Detailed Projects: Mathematics</dt>
+  <dt>Mathematics Projects</dt>
   <dd>Well developed ideas of interest for us, however they do not block the
   release of the next major version of SymPy. These require deep understanding
   of the mathematics in question.</dd>
 
-  <dt>Detailed Projects: Physics</dt>
+  <dt>Physics Projects</dt>
   <dd>Well developed ideas of interest for us, however they do not block the
   release of the next major version of SymPy. A number of well developed
-  modules dealing with classical physics are being developed as part of
-  SymPy.</dd>
+  modules dealing with classical and modern physics are being developed as part
+  of SymPy.</dd>
 
-  <dt>Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure</dt>
-  <dd>Well developed ideas of interest for us, however they do not block the
-  release of the next major version of SymPy. These projects do not necessitate
-  deep understanding of math. Nonetheless they are just as challenging.</dd>
+  <dt>Computer Science, Graphics, and Infrastructure Projects</dt>
+  <dd>These ideas enhance the core capabilities of SymPy.</dd>
+
+  <dt>User Application Projects</dt>
+  <dd>We support two web applications (SymPy Live and SymPy Gamma) for end
+  users to interact with SymPy and there are many other external applications
+  that utilize SymPy as a library. These project ideas focus on development and
+  improvements of applications for end users.</dd>
+
+  <dt>SymEngine Projects</dt>
+  <dd>These ideas support the C++ based project SymEngine. SymEngine provides
+  core symbolic capabilities as very fast speeds. It will eventually provide an
+  optional core for SymPy to improve its computation speeds.</dt>
 
   <dt>Ideas</dt>
   <dd>List in a "brainstorming" style that has <em>many</em> nice project
-  ideas. Each "Detailed Projects" entry was born in this list. Read it
-  carefully as the most interesting projects may come from there.</dd>
+  ideas. Each of the above projects were born in this list. Read it carefully
+  as the most interesting projects may come from there.</dd>
 </dl>
 
 The order of ideas in this list has no bearing to the chances of an idea to be
@@ -67,20 +76,21 @@ our project.
 
 **Status**
 
-(What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
+(What is the Status of this Idea in the Sympy Community currently, previous
+work done and Issues)
 
 **Involved Software**
 
-(Any other Software Involved that works along with your idea)
+(Any other Software Involved that would be required to implement your idea)
 
 **Difficulty**
 
 (Advanced, Intermediate, or Beginner and any specific comments on the
-difficulty.)
+difficulty)
 
 **Prerequisite Knowledge**
 
-(any prerequisite knowledge or approach needed)
+(Any prerequisite knowledge or approach needed)
 
 # Potential Mentors
 
@@ -197,7 +207,7 @@ Advanced
 
 TODO
 
-# Detailed Projects: Mathematics
+# Mathematics Projects
 
 ## Solvers
 
@@ -756,7 +766,7 @@ Intermediate
 
 TODO
 
-# Detailed Projects in Physics
+# Physics Projects
 
 ## Symbolic quantum mechanics (`sympy.physics.quantum`)
 
@@ -791,7 +801,7 @@ Roy Featherstone, Abhi Jain, and others developed recursive methods of forming
 the right hand side of the ordinary differential equations for complex
 multibody systems that have an evaluation time of O(N) instead of O(N^3). This
 project would be dedicated to implementing a symbolic O(N) method to compliment
-the LagrangesMethod and KanesMethod classes. This would give a significant
+the `LagrangesMethod` and `KanesMethod` classes. This would give a significant
 speed boost in numerical evaluation for systems with bodies greater than 20 or
 so.
 
@@ -905,7 +915,194 @@ This project requires basic understanding of dynamical systems and at least
 understanding of one method of generating the equations of motion for a
 multi-body system.
 
-# Detailed subprojects in SymEngine
+# Computer Science, Graphics, and Infrastructure Projects
+
+## Code Generation
+
+**Idea**
+
+The code generation system in SymPy needs an overhaul to make it more intuitive
+and easily extensible. In addition, code generation needs to support more
+backends, e.g. numba, python, javascript, etc. The generated code should be
+highly efficient in terms of execution speed for the given language and the
+generation should run as fast as possible.
+
+**Status**
+
+We have support for a number of backends and basic code gen classes in place.
+There is work on updating the system ongoing. Please ask on the mailing list.
+
+**Involved Software**
+
+Fortran, C, C++, Julia, Rust, Python, LLVM, Javascript, Octave, Matlab, etc.
+
+**Difficulty**
+
+Intermediate to Advanced
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Parsing
+
+**Idea**
+
+Currently SymPy has the ability to generate Python, C, and Fortran code from
+SymPy expressions.
+
+It would be very interesting to go the other way. Can we parse Python, C, and
+Fortran code and produce SymPy expressions? This would allow SymPy to easily
+read in, alter, and write out computational code. This project would enable
+many other projects in the future. As a first step take a look at the current
+[code generation and autowrap
+functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally this
+project would create a general framework for parsers and then use this system
+to implement parsers for a few of the languages listed above.  See the other
+parsing ideas on this page, as well as [[Parsing]].
+
+**Status**
+
+TODO
+
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Benchmarks
+
+**Idea**
+
+Speed is important for SymPy. One issue is that it's difficult to tell what is
+too slow, and, more importantly, if a given change makes things faster or
+slower.
+
+SymPy needs more benchmarks. It also needs an automated system to run them
+(similar to PyPy, you should look at what they are using). That way, when
+someone adds some code that slows things down in an unexpected way, we will
+know about it.
+
+**Status**
+
+TODO
+
+**Involved Software**
+
+TODO
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+## Improve the plotting module
+
+**Idea**
+
+A very approximate difficulty guesstimate is given.
+
+  * medium-hard: Manipulate parameters in graphs (needs some kind of GUI
+    (matplotlib provides widgets)) (IPython's notebook?)
+  * medium: Animations (in matplotlib and IPython's notebook)
+  * easy-medium: Write/fix/extend/port backends: matplotlib, Google Chart API
+    link, pyglet, asciart, d3.js
+  * easy: The old pyglet module does not work with the new module. Simplify
+    the old module and write a backend for it.
+  * medium-hard: Write an openGL backend for matplotlib (that should be
+    discussed with the matplotlib team) (you may start with our pyglet module)
+  * hard: Implement an intelligent routine that decides on the sampling rate
+    so that sharp edges are better plotted (it is done for 2D however it would
+    be nice to have it for 3D). An "asymptote detector" would be
+    nice.
+  * easy /medium: Implement a intelligent routine that automatically determines
+    the regions of interest for plotting.
+  * easy: Plot:
+      * objects from the geometry module
+      * 2D and 3D linear operators (the effect of a matrix on a plane/3D
+        space)
+      * the effect of complex maps
+      * vector fields
+      * contours
+  * easy / medium: Implement a backend for Mayavi for 3D plotting.
+  * Fix related things/bugs in SymPy
+  * Implement high level features, so that it works akin to Mathematica
+    (http://reference.wolfram.com/mathematica/ref/Plot.html)
+  * Improve textplot so that it can support all kinds of plots using
+    ASCII/Unicode characters right in the terminal (with no dependencies).
+
+**Status**
+
+TODO
+
+**Involved Software**
+
+HTML, Javascript, CSS, Python
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+# User Application Projects
+
+## SymPy Live and SymPy Gamma (on Google App Engine)
+
+**Idea**:
+
+WolframAlpha recently released a big update. You can now pay them and get a
+bunch of features. They also do things like save your search history.
+
+Right now, our competition to WolframAlpha is SymPy Live
+(http://live.sympy.org/), but this works a little differently. SymPy Live is an
+exact duplicate of the console version of SymPy, running on the App Engine, but
+WolframAlpha tries to be smart about what the user wants. A while back, Ondřej
+whipped up a thing called SymPy Gamma (http://sympygamma.com/), which is a
+little closer to WolframAlpha.
+
+The GSoC project would be to improve one or both of these projects. SymPy Gamma
+could be improved a lot, by making it more intelligent about what output it
+produces for different inputs, making it parse expressions that aren't given
+in exact SymPy syntax (e.g. natural language queries like Wolfram|Alpha allows),
+making it produce plots, perhaps replacing the notebook with an IPython notebook.
+SymPy Live could use a lot of the same features. Furthermore, SymPy Live has bugs
+with pickling, which could be fixed or eliminated by converting Live to use dill
+instead of pickle and/or by improving the pickling support in SymPy itself.
+
+Many of these things should be implemented in SymPy and simply called from the
+web applications, for example, improved parsing for SymPy Gamma.
+Look at Mathics (http://www.mathics.org/) for inspiration.
+
+**Status**
+
+TODO
+
+**Involved Software**
+
+HTML, Javascript, CSS, Python
+
+**Difficulty**
+
+TODO
+
+**Prerequisite Knowledge**
+
+TODO
+
+# SymEngine Projects
 
 [SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic
 manipulation library. Optional thin Python wrappers allow easy usage from
@@ -961,7 +1158,7 @@ Assumptions are not currently implemented in SymEngine.
 
 **Involved Software**
 
-C++, Git
+C++, CMake, Git
 
 **Difficulty**
 
@@ -1051,8 +1248,8 @@ TODO
 
 A lot of work is actively going on in SymPy as to the design of solvers. In
 this project, the student will be expected to implement expression solvers for
-SymEngine on the lines of SymPy. At least implement most of the robust solvers
-that are done right in SymPy.
+SymEngine along the lines of those in SymPy. At least implement most of the
+robust solvers that are done right in SymPy.
 
 **Status**
 
@@ -1152,194 +1349,9 @@ Beginner
 
 TODO
 
-# Detailed Projects in Computer Science
-
-## Code Generation
-
-**Idea**
-
-The code generation system in SymPy needs an overhaul to make it more intuitive
-and easily extensible. In addition, code generation needs to support more
-backends, e.g. numba, python, javascript, etc. The generated code should be
-highly efficient in terms of execution speed for the given language and the
-generation should run as fast as possible.
-
-**Status**
-
-We have support for a number of backends and basic code gen classes in place.
-There is work on updating the system ongoing. Please ask on the mailing list.
-
-**Involved Software**
-
-Fortran, C, C++, Julia, Rust, Python, LLVM, Javascript, Octave, Matlab, etc.
-
-**Difficulty**
-
-Intermediate to Advanced
-
-**Prerequisite Knowledge**
-
-TODO
-
-## Parsing
-
-**Idea**
-
-Currently SymPy has the ability to generate Python, C, and Fortran code from
-SymPy expressions.
-
-It would be very interesting to go the other way. Can we parse Python, C, and
-Fortran code and produce SymPy expressions? This would allow SymPy to easily
-read in, alter, and write out computational code. This project would enable
-many other projects in the future. As a first step take a look at the current
-[code generation and autowrap
-functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally this
-project would create a general framework for parsers and then use this system
-to implement parsers for a few of the languages listed above.  See the other
-parsing ideas on this page, as well as [[Parsing]].
-
-**Status**
-
-TODO
-
-**Involved Software**
-
-TODO
-
-**Difficulty**
-
-TODO
-
-**Prerequisite Knowledge**
-
-TODO
-
-## Benchmarks
-
-**Idea**
-
-Speed is important for SymPy. One issue is that it's difficult to tell what is
-too slow, and, more importantly, if a given change makes things faster or
-slower.
-
-SymPy needs more benchmarks. It also needs an automated system to run them
-(similar to PyPy, you should look at what they are using). That way, when
-someone adds some code that slows things down in an unexpected way, we will
-know about it.
-
-**Status**
-
-TODO
-
-**Involved Software**
-
-TODO
-
-**Difficulty**
-
-TODO
-
-**Prerequisite Knowledge**
-
-TODO
-
-# Detail Projects in GUIs and User Interaction
-
-## SymPy Live and SymPy Gamma (on Google App Engine)
-
-**Idea**:
-
-WolframAlpha recently released a big update. You can now pay them and get a
-bunch of features. They also do things like save your search history.
-
-Right now, our competition to WolframAlpha is SymPy Live
-(http://live.sympy.org/), but this works a little differently. SymPy Live is an
-exact duplicate of the console version of SymPy, running on the App Engine, but
-WolframAlpha tries to be smart about what the user wants. A while back, Ondřej
-whipped up a thing called SymPy Gamma (http://sympygamma.com/), which is a
-little closer to WolframAlpha.
-
-The GSoC project would be to improve one or both of these projects. SymPy Gamma
-could be improved a lot, by making it more intelligent about what output it
-produces for different inputs, making it parse expressions that aren't given
-in exact SymPy syntax (e.g. natural language queries like Wolfram|Alpha allows),
-making it produce plots, perhaps replacing the notebook with an IPython notebook.
-SymPy Live could use a lot of the same features. Furthermore, SymPy Live has bugs
-with pickling, which could be fixed or eliminated by converting Live to use dill
-instead of pickle and/or by improving the pickling support in SymPy itself.
-
-Many of these things should be implemented in SymPy and simply called from the
-web applications, for example, improved parsing for SymPy Gamma.
-Look at Mathics (http://www.mathics.org/) for inspiration.
-
-**Status**
-
-TODO
-
-**Involved Software**
-
-HTML, Javascript, CSS, Python
-
-**Difficulty**
-
-TODO
-
-**Prerequisite Knowledge**
-
-TODO
-
-## Improve the plotting module
-
-**Idea**
-
-A very approximate difficulty guesstimate is given.
-
-  * medium-hard: Manipulate parameters in graphs (needs some kind of GUI
-    (matplotlib provides widgets)) (IPython's notebook?)
-  * medium: Animations (in matplotlib and IPython's notebook)
-  * easy-medium: Write/fix/extend/port backends: matplotlib, Google Chart API
-    link, pyglet, asciart, d3.js
-  * easy: The old pyglet module does not work with the new module. Simplify
-    the old module and write a backend for it.
-  * medium-hard: Write an openGL backend for matplotlib (that should be
-    discussed with the matplotlib team) (you may start with our pyglet module)
-  * hard: Implement an intelligent routine that decides on the sampling rate
-    so that sharp edges are better plotted (it is done for 2D however it would
-    be nice to have it for 3D). An "asymptote detector" would be
-    nice.
-  * easy /medium: Implement a intelligent routine that automatically determines
-    the regions of interest for plotting.
-  * easy: Plot:
-      * objects from the geometry module
-      * 2D and 3D linear operators (the effect of a matrix on a plane/3D
-        space)
-      * the effect of complex maps
-      * vector fields
-      * contours
-  * easy / medium: Implement a backend for Mayavi for 3D plotting.
-  * Fix related things/bugs in SymPy
-  * Implement high level features, so that it works akin to Mathematica
-    (http://reference.wolfram.com/mathematica/ref/Plot.html)
-  * Improve textplot so that it can support all kinds of plots using
-    ASCII/Unicode characters right in the terminal (with no dependencies).
-
-**Status**
-
-TODO
-
-**Involved Software**
-
-HTML, Javascript, CSS, Python
-
-**Difficulty**
-
-TODO
-
-**Prerequisite Knowledge**
-
-TODO
-
 # Other Related Projects
+
+## Theano
 
 There are 2 ideas in the [Theano GSoC ideas
 list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to
@@ -1348,7 +1360,15 @@ generate dynamic libraries. They are interesting to SymPy user's via the SymPy
 -> Theano bridge that allow to compile a SymPy graph for faster execution. If
 you are interested in them, contact them.
 
-# Ideas
+## PyDy
+
+The classical mechanics package is tightly coupled with the PyDy project which
+enhances the mechanics package with numeric and visualization capabilities. All
+of the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are
+listed on the PyDy wiki in addition to other projects that are not in the SymPy
+code base but related. See https://github.com/pydy/pydy/wiki/GSoC-2016-Ideas.
+
+# Idea Prompts
 
 * Linear algebra
   * Rewrite the Matrices module to be more like the polys module, i.e., allow
@@ -1453,7 +1473,7 @@ you are interested in them, contact them.
 # Non-Ideas
 
 Every year, people ask about implementing various things that we have already
-decided do not belong in SymPy.  Among these are:
+decided do not belong in SymPy. Among these are:
 
 - Graph theory. The [NetworkX](http://networkx.github.com/) package already
   does a great job of graph theory in Python. If you are interested in working
