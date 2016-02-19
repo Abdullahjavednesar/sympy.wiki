@@ -17,8 +17,8 @@ install mpmath.
 * The `galgebra` Geometric Algebra module has been removed. The module is now
 maintained separately at https://github.com/brombo/galgebra.
 
-* The new `solveset` function is a planned replacement for `solve`. While
-`solve` is not yet deprecated,
+* The new `solveset` function is a planned replacement for `solve`.
+`solve` is not yet deprecated, since `solveset` hasn't yet fully replicated all the functionality of `solve`. `solveset` offers an improved interface to `solve`.  See http://docs.sympy.org/latest/modules/solvers/solveset.html for more information on `solveset` vs. `solve`.
 
 * This will be the last version of SymPy to support Python 2.6 and 3.2. Both of these Python versions have reached [end-of-life](https://docs.python.org/devguide/#status-of-python-branches). Support for other Python versions will continue at least until they have reached end-of-life. 
 
