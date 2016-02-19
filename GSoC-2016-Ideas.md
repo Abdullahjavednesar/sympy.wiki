@@ -207,11 +207,11 @@ a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
 **Potential Mentors**
 
-TODO
+Sudhanshu Mishra
 
 **Involved Software**
 
-TODO
+None
 
 **Difficulty**
 
@@ -219,7 +219,7 @@ Advanced
 
 **Prerequisite Knowledge**
 
-TODO
+Number theory, Boolean algebra, etc.
 
 # Mathematics Projects
 
