@@ -864,6 +864,12 @@ Mathematica has some support for holonomic functions:
 https://reference.wolfram.com/language/ref/DifferentialRoot.html, but it
 doesn't have all the features above.
 
+
+One of the applications will be symbolic integration. For a given expression,
+convert to a holonomic function, integrate, and convert back (if possible).
+Another application will be serie expansion, as one can obtain a recursive
+relation for the coefficients of the Taylor series.
+
 **Status**
 
 Nothing is implemented yet.
