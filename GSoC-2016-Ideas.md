@@ -118,6 +118,7 @@ projects below that you would be willing to mentor.
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
 * Salil Vishnu Kapur (salilvishnukapur@gmail.com)
+* Harsh Gupta (gupta.harsh96@gmail.com)
 
 
 # Table of Contents
