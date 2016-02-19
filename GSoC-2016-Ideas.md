@@ -879,7 +879,7 @@ Nothing is implemented yet.
 
 **Potential Mentors**
 
-Ondřej Čertík
+Ondřej Čertík, Fredrik Johansson (advice, possibly co-mentor)
 
 **Involved Software**
 
