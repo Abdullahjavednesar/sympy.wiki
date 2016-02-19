@@ -137,7 +137,7 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
   - [Classical Mechanics: Efficient Equation of Motion Generation with Python](#classical-mechanics-efficient-equation-of-motion-generation-with-python)
   - [Classical Mechanics: Efficient Equation of Motion Generation with C++](#classical-mechanics-efficient-equation-of-motion-generation-with-c)
-- [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
+  - [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
 - [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
   - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
@@ -876,7 +876,7 @@ Intermediate
 
 There are no prequisites to this project.
 
-# Classical Mechanics: Generalize the Equation of Motion Generation Classes
+## Classical Mechanics: Generalize the Equation of Motion Generation Classes
 
 **Idea**
 
