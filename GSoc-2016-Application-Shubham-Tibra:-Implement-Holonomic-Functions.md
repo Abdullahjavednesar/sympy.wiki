@@ -10,7 +10,7 @@ Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, Ind
 
 I know how to use Git and Github. If I am stuck, I go to Google and always come back with a solution.
 ## Contributions to Sympy
-I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions in chronological order:
+I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions so far in chronological order:
 
 (Merged) `sinc added to the meijerg tables` [#10480](https://github.com/sympy/sympy/pull/10480)
 
