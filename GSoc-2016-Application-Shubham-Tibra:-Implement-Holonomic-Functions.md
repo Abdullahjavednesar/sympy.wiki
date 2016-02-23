@@ -13,3 +13,13 @@ I know how to use Git and Github. If I am stuck, I go to Google and always come 
 I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions in chronological order:
 
 (Merged) `sinc added to the meijerg tables` [#10480](https://github.com/sympy/sympy/pull/10480)
+
+(Merged) `Improper integral does not evaluate #10445` [#10515](https://github.com/sympy/sympy/pull/10515)
+
+(Merged) `integrate((sign(x - 1) - sign(x - 2))*cos(x), x) raises TypeError #7163` [#10530](https://github.com/sympy/sympy/pull/10530)
+
+(Merged) `solveset(domain=S.Reals) rewrites the function in the answer. #10425` [#10549](https://github.com/sympy/sympy/pull/10549)
+
+(Closed) `dsolve() converts floats to integers/rationals #10379` [#10562](https://github.com/sympy/sympy/pull/10562)
+
+(Merged) `dsolve() converts floats to integers/rationals #10379` [#10619](https://github.com/sympy/sympy/pull/10619)
