@@ -1,7 +1,7 @@
 # About Me
 ## Name and Contact Information
 **Name**: Shubham Tibra<br/>
-**University**:[Indian Institute of Technology, Kharagpur](http://iitkgp.ac.in/)<br/>
+**University**: [Indian Institute of Technology, Kharagpur](http://iitkgp.ac.in/)<br/>
 **Major**: Mathematics and Computing<br/>
 **email**: [shubh.tibra@gmail.com](mailto:shubh.tibra@gmail.com)<br/>
 **Github Username**: [shubhamtibra](https://github.com/shubhamtibra)<br/>
