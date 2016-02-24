@@ -49,7 +49,7 @@ The list is organized as follows:
 
 The order of ideas in this list has no bearing to the chances of an idea to be
 accepted. All of them are equally good and your chances depend on the quality
-of your application. As already said, you can very well submit your own idea
+of your application. Also do not worry if there are no mentors assigned to a given idea. If the application is good, we will find a mentor. As already said, you can very well submit your own idea
 not listed here.
 
 # Submitting Your Own Idea
@@ -118,6 +118,8 @@ projects below that you would be willing to mentor.
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
 * Harsh Gupta (gupta.harsh96@gmail.com)
+* Jim Crist (crist042@umn.edu)
+* Sumith (sumith1896@gmail.com)
 
 
 # Table of Contents

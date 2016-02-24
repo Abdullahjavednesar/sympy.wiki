@@ -11,14 +11,16 @@ section below.
 
 * `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
 longer work (use `import mpmath`). See
-http://docs.sympy.org/latest/install.html#mpmath]] for more information on how to
+http://docs.sympy.org/latest/install.html#mpmath for more information on how to
 install mpmath.
 
 * The `galgebra` Geometric Algebra module has been removed. The module is now
 maintained separately at https://github.com/brombo/galgebra.
 
-* The new `solveset` function is a planned replacement for `solve`. While
-`solve` is not yet deprecated,
+* The new `solveset` function is a planned replacement for `solve`.
+`solve` is not yet deprecated, since `solveset` hasn't yet fully replicated all the functionality of `solve`. `solveset` offers an improved interface to `solve`.  See http://docs.sympy.org/latest/modules/solvers/solveset.html for more information on `solveset` vs. `solve`.
+
+* This will be the last version of SymPy to support Python 2.6 and 3.2. Both of these Python versions have reached [end-of-life](https://docs.python.org/devguide/#status-of-python-branches). Support for other Python versions will continue at least until they have reached end-of-life. 
 
 ## Backwards compatibility breaks and deprecations
 
@@ -103,16 +105,18 @@ True
 False
 ```
 * New module sympy.series.formal for computing formal power series. [PR [#9639](http://github.com/sympy/sympy/pull/9639)]
-* New set class `ConditionSet` was implemented. [PR [#9696]]
+* New set class `ConditionSet` was implemented. [PR [#9696](https://github.com/sympy/sympy/pull/9696)]
 
-* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR [#9820](https://github.com/sympy/sympy/pull/9820)]
 
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 * New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
-[PR #10374]
+[PR [#10374](https://github.com/sympy/sympy/pull/10374)]
 
 ## Minor changes
+
+* `limit(sin(x), x, oo)` now returns `AccumulationBound` object instead of un-evaluated `sin(oo)`. Implemented in [PR [#10051](https://github.com/sympy/sympy/pull/10051)].
 
 * `Point` is now an n-dimensional point and subclassed to `Point2D` and `Poin3D` where appropriate.  `Point` is also now enumerable and can be indexed (e.g., `x=Point(1,2,3); x[0]`)
 

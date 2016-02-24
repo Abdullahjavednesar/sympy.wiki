@@ -78,6 +78,18 @@ solving this type of equation is easy with exp form that sympy do, but before re
 
 **fu module** have few basic formulas for trig equations.We can add many [basic formulas](https://en.wikipedia.org/wiki/List_of_trigonometric_identities) in it .
 
+There are many more [trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)like
+
+       >>> Sum(sin(n*pi/n), (n,1,m)).doit()
+       0
+       >>> product(sin(n*pi/n), (n,1,m)).doit()
+        m
+       0      #answer is pi/2
+       >>> asin(x) + acos(x)
+       acos(x) + asin(x)   # ans is pi/2
+
+don't give correct answer.
+
 ## Inverse Trigonometric Function
 
 If solveset is able to solve all types of inverse trig equations then using this we may get a way to solve  `solveset(sin(3*x)-1,x, S.Reals)` this types of problem without converting them into exp form. Using fu module we can convert Mul, divide sin ,cos equation to single argument then it's inverse may lead to proper answer.
@@ -168,7 +180,48 @@ To solve more complicated equations like
 
 
 need some change.It can solve these types of equations `solveset(10**(5-x) - 8,x, S.Reals)`.
-More examples are here : http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
+More examples are here : 
+http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
+
+             >>> solveset(x**(2*a) + 2*(x**a) +1,x,S.Reals)
+             ⎧             2⋅a      a        ⎫
+             ⎨x | x ∊ ℂ ∧ x    + 2⋅x  + 1 = 0⎬
+             ⎩                               ⎭
+             >>> solve(x**(2*a) + 2*(x**a) +1,x)
+             ⎡a ____⎤
+             ⎣╲╱ -1 ⎦
+
+Need to implement `log`,`exp` and `Pow` type equation solver efficiently.
+
+##  Multivariate polynomial equations
+
+If we have large expression ,that can be factorized then it should be better that, first we factorize the expression and then solve each factor.
+Some good algorithms I found are 
+* http://math.stackexchange.com/questions/543991/factorize-the-polynomial-x3y3z3-3xyz/544042#544042
+* http://math.stackexchange.com/questions/163417/factoring-multivariate-polynomial/549940#549940
+* https://en.wikipedia.org/wiki/Euclidean_algorithm
+
+If we can't factorize then one of the good way is _Solving Symbolic Equations with PRESS_ .
+* http://www.sciencedirect.com/science/article/pii/S0747717189800070
+* http://www.cs.berkeley.edu/~fateman/papers/solving.pdf
+* https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ
+
+## Handling long integer and nested operation
+
+sympy stuck when it get `10**10**10**10` similar type of expression, to run.but works fine if we do this one by one means 
+              
+            >>> a =10**10
+            >>> a = a**10
+            >>> a =a**10
+            >>> print a
+
+To solve this ,one of the good way can be using [`Expression tree`](http://stackoverflow.com/questions/10769174/evaluating-expression-trees) . [tree construction](http://www.seas.gwu.edu/~drum/cs1112/lectures/module10/suppl/index.html).
+More info 
+* http://stackoverflow.com/questions/13777381/building-an-expression-tree-using-a-stack-and-a-binary-tree-c
+* https://en.wikipedia.org/wiki/Binary_expression_tree
+* ftp://ftp.cs.brown.edu/pub/techreports/90/cs90-35.pdf
+
+This can solve some issue for solvers because in some cases it stuck,it can't store/execute next line for these large expression.Another way can be `split()` which will split the express into token.
 
 ###  Previous discussion 
 
