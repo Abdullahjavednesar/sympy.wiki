@@ -1320,7 +1320,7 @@ available in SymPy.
 
 **Potential Mentors**
 
-Ondřej Čertík
+Ondřej Čertík, Shivam Vats
 
 **Involved Software**
 
@@ -1373,7 +1373,7 @@ to have our own (BSD licensed) implementation.
 
 **Potential Mentors**
 
-Ondřej Čertík
+Ondřej Čertík, Shivam Vats
 
 **Involved Software**
 
