@@ -29,4 +29,7 @@ Holonomic functions are those functions which satisfy a linear homogeneous ODE w
 Examples of Holonomic Functions:
 * exp(x): f'(x) − f(x) = 0
 * log(1 − x): (x − 1)f''(x) − f'(x) = 0
+* Fibonacci numbers, Factorial, Binomial Coefficients
 * Bessel functions, Hankel functions, Struve functions, Airy functions, Polylogarithms, Elliptic integrals, the Error function, Kelvin functions, Mathieu functions, . . .
+The function is uniquely defined by the polynomial coefficients of the differential equation it satisfies and a set of initial conditions. Thus, the function can be represented by a matrix C[l][m] for coefficients of the polynomial in the diff. eq.(or we can call it annihilator in terms of ore algebra) and a vector of initial conditions. So it is quite easy to represent a holonomic function, just a matrix C and a vector of initial conditions. Closure properties of holonomic functions are algorithmic and different manipulative algorithms like 
+addition, multiplication, differentiation, integration, conversion to power series and eventually to hypergeoemtric and numerical computation.
