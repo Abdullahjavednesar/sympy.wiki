@@ -102,6 +102,22 @@ If solveset is able to solve all types of inverse trig equations then using this
 so these should return  _general solution_ 
 [Some genral solutions ](http://mathsfirst.massey.ac.nz/Trig/example2.htm)
 
+## Simplified general form for Trigonometric solution
+
+Right now `Sympy` returns not simplified general form.If you paste this `solveset(cos(x) + cos(3*x) + cos(5*x),x)` then you will get 
+
+`ImageSet(Lambda(_n, 2*_n*pi + pi/2), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/2), Integers()) U                       ImageSet(Lambda(_n, 2*_n*pi - 2*pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 2*pi/3), Integers()) U    ImageSet(Lambda(_n, 2*_n*pi - pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/6), Integers())`
+
+which can be simplified as `(2*n +1)*pi/6`, `(2*n -1)*pi/6`. Similarly many other solutions can be simplified.
+I found a solution for this after some discussion in Quora, thanks to active Mathematicians in Quora: 
+
+If we have terms like  `pi/6`, `pi/2`, `5*pi/6`, `7*pi/6`, `3*pi/2`.
+One way of approaching a sequence like this is this:
+* Take differences until the differences are all equal. In this case, the first differences are all pi/3. This indicates that you can fit a linear function in  nn . If it had been necessary to calculate the second differences then one would have had to fit a quadratic function in  nn . And so on. Very often one can calculate all possible differences without reaching equal differences. Then it's necessary to try something else.
+* Since a linear function will work fit  an+ban+b , where  aa  and  bb  are arbitrary constants. To do this, set: pi/6=a+b (using the first term) and pi/2=2*a+b (using the second term), then solve for  aa  and  bb . Now you have a function that should represent all of the terms.
+
+So actually we need a method that can make general from from the given terms.
+
 ##Non linear system
 
 I found that one of the good way may 
@@ -206,9 +222,9 @@ If we can't factorize then one of the good way is _Solving Symbolic Equations wi
 * http://www.cs.berkeley.edu/~fateman/papers/solving.pdf
 * https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ
 
-## Handling long integer and nested operation
+## Handling large expression and nested operation
 
-sympy stuck when it get `10**10**10**10` similar type of expression, to run.but works fine if we do this one by one means 
+sympy stuck when it get many symbols and operators in single expression during the execution.but works fine if we do this one by one means 
               
             >>> a =10**10
             >>> a = a**10
