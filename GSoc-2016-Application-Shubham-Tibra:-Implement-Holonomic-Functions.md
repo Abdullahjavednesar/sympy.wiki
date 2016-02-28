@@ -23,3 +23,10 @@ I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs
 (Closed) `dsolve() converts floats to integers/rationals #10379` [#10562](https://github.com/sympy/sympy/pull/10562)
 
 (Merged) `dsolve() converts floats to integers/rationals #10379` [#10619](https://github.com/sympy/sympy/pull/10619)
+# The Project
+## Abstract
+Holonomic functions are those functions which satisfy a linear homogeneous ODE with polynomial coefficients. These functions are generalization of hypergeometric functions and represents all algebraic, rational, polynomial and hypergeometric functions.
+Examples of Holonomic Functions:
+* exp(x): f'(x) − f(x) = 0
+* log(1 − x): (x − 1)f''(x) − f'(x) = 0
+* Bessel functions, Hankel functions, Struve functions, Airy functions, Polylogarithms, Elliptic integrals, the Error function, Kelvin functions, Mathieu functions, . . .
