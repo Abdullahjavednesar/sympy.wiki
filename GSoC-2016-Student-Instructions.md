@@ -6,7 +6,7 @@ These are the steps to follow for applying to GSoC with SymPy:
 4. You will need to create an account on GitHub and submit at least one patch to SymPy along with your application.
 5. Develop your application. We suggest putting your application on the SymPy wiki for reviewing. This lets people who aren't in Google's website review your application, and it also is much easier to read things in the wiki than in Google's website. However, please remember that you **MUST SUBMIT YOUR APPLICATION IN GOOGLE'S WEBSITE**. It is not possible to accept you if you do not do this.
 6. Please make sure your application follows the [[template|GSoC 2016 Application Template]].
-7. Submit your application to both PSF and NumFOCUS and/or any other relevant sub-orgs. We don't know how Google will allocate slots the organizations, so applying to all will make it the easiest for us to accept who we want. **The application deadline is 19:00 UTC on March 25th**. Google will not accept late applications for any reason, so get them in there. There have been issues in the past with submissions right up at the
+7. **The application deadline is 19:00 UTC on March 25th**. Google will not accept late applications for any reason, so get them in there. There have been issues in the past with submissions right up at the
 deadline, so submit your application early. You will be able to edit your application up until the deadline, so if you have a draft, submit it now, and update it as you modify it.
 
 If you have any other questions, first check if they are answered in
