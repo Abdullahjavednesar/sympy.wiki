@@ -114,7 +114,7 @@ I found a solution for this after some discussion in Quora, thanks to active Mat
 If we have terms like  `pi/6`, `pi/2`, `5*pi/6`, `7*pi/6`, `3*pi/2`.
 One way of approaching a sequence like this is this:
 * Take differences until the differences are all equal. In this case, the first differences are all pi/3. This indicates that you can fit a linear function in  nn . If it had been necessary to calculate the second differences then one would have had to fit a quadratic function in  nn . And so on. Very often one can calculate all possible differences without reaching equal differences. Then it's necessary to try something else.
-* Since a linear function will work fit  an+ban+b , where  aa  and  bb  are arbitrary constants. To do this, set: pi/6=a+b (using the first term) and pi/2=2*a+b (using the second term), then solve for  aa  and  bb . Now you have a function that should represent all of the terms.
+* Since a linear function will work fit  `a*n+b`, where  `a`  and  `b`  are arbitrary constants. To do this, set: `pi/6=a+b` (using the first term) and `pi/2=2*a+b` (using the second term), then solve for  `a`  and  `b` . Now you have a function that should represent all of the terms.
 
 So actually we need a method that can make general from from the given terms.
 
