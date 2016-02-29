@@ -118,6 +118,15 @@ One way of approaching a sequence like this is this:
 
 So actually we need a method that can make general from from the given terms.
 
+Right now `Sympy` 
+
+               >>> solveset(sin(x), x)
+               {2⋅n⋅π | n ∊ ℤ} ∪ {2⋅n⋅π + π | n ∊ ℤ}
+
+but this should be `imageset(Lambda(n, n*pi), S.Integers)`
+
+I opened a PR https://github.com/sympy/sympy/pull/10552 which gives simplified answer for this simple equation, but not for all.It passes [testcase](https://github.com/sympy/sympy/pull/10552/files#diff-85baa04bbf4e1dfd9128782738e45424R736) .If we add above steps then it can returns simplified solution for all.
+
 ##Non linear system
 
 I found that one of the good way may 
