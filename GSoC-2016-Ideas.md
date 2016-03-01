@@ -191,7 +191,7 @@ doctoc --title " " GSoC-2016-Ideas.md
 The project is to completely remove our old assumptions system, replacing it
 with the new one. The difference between the two systems is outlined in the
 first two sections of [this blog
-post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).
+post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming).
 
 This project is challenging. It requires deep understanding of the core of
 SymPy, basic logical inference, excellent code organization, and attention to
