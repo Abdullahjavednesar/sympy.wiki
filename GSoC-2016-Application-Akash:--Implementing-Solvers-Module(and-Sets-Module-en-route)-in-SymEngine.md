@@ -36,7 +36,7 @@ Among all the programming languages I'm most comfortable with C++ and use it in 
 
 #Contributions to SymEngine
 
-I was introduced to SymEngine in mid-December 2015 and I have been contributing ever since. It has been an enriching experience and I look forward A list of my contributions is as follows:
+I was introduced to SymEngine in mid-December 2015 and I have been contributing ever since. It has been an enriching experience and I look forward to continue contributing to it. A list of my contributions is as follows:
 
 1.[PR #678](https://github.com/symengine/symengine/pull/678)(**Merged**) - Wrote a python script to check for the presence of Trailing Whitespace in the code during continuous integration in Travis.
 
