@@ -13,7 +13,21 @@ An operator L acting on f such that L.f = 0 is called an annihilator of f. Thus 
         a11, a12, a21, a22 = 1, 0, 0, 1
         while not B.is_zero():
             (C, q, alpha, beta) = rem_seq(A, B)
-            r = r2; bInv = ~beta
+            r = r2; bInv = beta**-1
             a11, a12, a21, a22 = a21, a22, bInv*(alpha*a11 - q*a21), bInv*(alpha*a12 - q*a22)
         c = a21.denominator().lcm(a22.denominator())
-        return (c*a21, c*a22)                                                                                      
+        return (c*a21, c*a22)
+    
+    def rem_seq(A, B):
+        orddiff = A.order() - B.order()
+        alpha = B.leading_coefficient()
+        newRem = (alpha*A).quo_rem(B)
+        beta = newRem[1].content()
+        r2 = newRem[1].map_coefficients(lambda p: p//beta)
+        return (B, r2, newRem[0], alpha, beta)
+
+    def quo_rem(A, B):
+        if (A.order() < B.order()):
+            return (B.zero(), A)
+        
+                                                                                      
