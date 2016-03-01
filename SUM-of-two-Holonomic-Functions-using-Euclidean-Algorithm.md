@@ -26,8 +26,24 @@ An operator L acting on f such that L.f = 0 is called an annihilator of f. Thus 
         r2 = newRem[1].map_coefficients(lambda p: p//beta)
         return (B, r2, newRem[0], alpha, beta)
 
-    def quo_rem(A, B):
+    def quo_rem(A_ORIG, B_ORIG):
+        A = A_ORIG
+        B = B_ORIG
         if (A.order() < B.order()):
             return (B.zero(), A)
-        
+        cfquo = one
+        quo = zero
+        op = lambda x, y: x/y
+        orddiff = A.order() - B.order()
+        while(orddiff >= 0):
+            currentOrder = p.order()
+            cfquo = op(A.leading_coefficient(), B.leading_coefficient()) * Dx**(orddiff)
+            quo = quo+cfquo
+            A = A - cfquo*B
+            if A.order()==currentOrder:
+                A = A_ORIG
+                B = B_ORIG
+                op = lambda x,y:x/y
+            orddiff = A.order() - B.order()
+        return (quo,A)
                                                                                       
