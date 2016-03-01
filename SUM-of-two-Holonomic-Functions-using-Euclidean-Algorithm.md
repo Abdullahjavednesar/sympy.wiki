@@ -5,7 +5,7 @@ This can also be written as `(Dx - 1).f(x) = 0`<br>
 Where `Dx-1` is the differential operator(also an Ore polynomial). The operator `Dx` satisfies the multiplication rule `Dx*a = a*Dx + a'`. For instance `Dx*x = x*Dx + 1`.<br>
 An operator L acting on f such that L.f = 0 is called an annihilator of f. Thus the annihilator of `exp(x)` is `Dx-1`. Let annihilator of two functions f and g be L and M respectively, then annihilator of `f + g` is given by `LCLM(L, M)` where LCLM stands for least common left multiple which can be obtained by using the Extended Euclidean Algorithm.
 
-def lclm(A, B):
+> def lclm(A, B):
     u, v = euclid(A, B)
     return u*A.normalize()
 
@@ -16,4 +16,4 @@ def euclid(A, B):
         r = r2; bInv = ~beta
         a11, a12, a21, a22 = a21, a22, bInv*(alpha*a11 - q*a21), bInv*(alpha*a12 - q*a22)
     c = a21.denominator().lcm(a22.denominator())
-    return (c*a21, c*a22)> 
+    return (c*a21, c*a22)
