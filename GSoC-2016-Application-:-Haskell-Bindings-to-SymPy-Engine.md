@@ -1,15 +1,15 @@
 # Title
 
-Create Haskell bindings for SymEngine by extending and wrapping the C FFI layer of SymEngine.
+Create Haskell bindings for `SymEngine` by extending and wrapping the C FFI layer of `SymEngine`.
 
 # About Me
-# Personal Information
+## Personal Information
 
 __Name:__ Siddharth Bhat
 
 __Email:__ `siddu.druid@gmail.com`
 
-__ University:__ Manipal Institute of Technology, 4th semester, Computer Science Undergraduate
+__University:__ Manipal Institute of Technology, 4th semester, Computer Science Undergraduate
 
 __IRC nick:__ `bollu`, on `#math`, `#haskell`, `#diagrams`, `#rust` at freenode
 
@@ -23,7 +23,7 @@ __Timezone:__ IST (GMT +5:30)
 
 __Primary language:__ English
 
-# Short Bio
+## Short Bio
 
 I'm 19 years old, going to turn 20 on 10th July.
 
@@ -31,7 +31,7 @@ I enjoy math and programming immensely, math more than programming a lot of the 
 
 I play the piano as a hobby, and I've been trying to pick up the guitar. Cooking is something else that I love to do as well, though I'm not great at it.
 
-# Me as a Programmer
+## Me as a Programmer
 
 ### Operating Systems
 
@@ -41,19 +41,24 @@ I'm currently using Mac OS X, but I used to run ArchLinux. I still own Kali Linu
 
 I switch between a bunch of them depending on what I'm doing:
 
-If it's Python, then I generally use PyCharm / Sublime Text
+* If it's Python, then I generally use PyCharm / Sublime Text
 
-If it's C++, then Vim with YouCompleteMe.
+* If it's C++, then Vim with YouCompleteMe.
 
-HTML/CSS/Javascript is Sublime Text and WebStorm
+* HTML/CSS/Javascript is Sublime Text and WebStorm
 
-general text editing is again mostly vim
+* General text editing is again mostly Vim
 
 ### Tooling
 
 I contribute to a decent number of projects on Github, so `git` is something I use everyday.
 
-As for shells, I use `zsh` with `oh-my-zsh`. 
+As for shells, I use `zsh` with `oh-my-zsh`.
+
+I prefer `ag`([silver searcher](https://github.com/ggreer/the_silver_searcher)) over `grep` due to
+performance.
+
+For one-off shell scripts, I tend to write Python scripts, or use Haskell's [turtle](https://hackage.haskell.org/package/turtle) library for "shell" scripting.
 
 ### Stuff I've contributed to
 
@@ -95,7 +100,7 @@ I like the terse and yet expressive nature of python, and I dislike it for the e
 Python has brilliantly written libraries, and feels very natural to use in a `REPL` for
 things like data exploration and web programming (and attacking).
 
-One of the coolest things I've done in python was to probably SQL inject databases during
+One of the coolest things I've done in Python was to probably SQL inject databases during
 Microsoft's Build the Shield competition to access a 20-character long password.
 
 Python's ability for higher-order-functions and the awesome `requests` library saved the day.
@@ -105,13 +110,14 @@ Python's ability for higher-order-functions and the awesome `requests` library s
 
 #### Most advanced feature I've used
 
-I've probably used most python features here-and-there: `decorators`, `generators`, even creating objects
+I've probably used most Python features here-and-there: 
+
+`decorators`, `generators`, even creating objects
 on-the-fly, and other weird things. I prefer to stick to simple code though, since it aids comprehension
 for everyone involved.
 
-most advanced standard library feature might be stuff like `multiprocessing` to parallelize an
-attack on a particular server (to allow for kernel level socket switches, bind all sockets to one port from
-multiple processes).
+Some of the most advanced standard library features might be stuff like `multiprocessing` to parallelise an
+attack on a particular server, and `pickle` to serialise data.
 
 
 #### Cool python trick I like:
@@ -123,41 +129,52 @@ x = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 x_transpose = list(zip(*x))
 ```
 
-#### Stuff I dislike
+#### Stuff I dislike about python
 
-Python sometimes has "too much magic", and I've submitted pull requests to actually reduce the amount
+Python sometimes has _"too much magic"_, and I've submitted pull requests to actually reduce the amount
 of action-at-a-distance that Python allows.
 
-Example: [don't walk the module tree to create custom objects at import time](https://github.com/vispy/vispy/pull/1024).
+__Example PR to reduce magic__: [don't walk the module tree to create custom objects at import time](https://github.com/vispy/vispy/pull/1024).
 
 The lack of types is a huge pain point as well, and is the reason I've been gravitating towards
 languages with strong type systems like Rust and Haskell in the recent past.
 
-### Favorite Sympy feature
+### Favourite `Sympy` feature
 
+[TODO: Need to fill this up]
 
-##### Stuff I've created
+## Stuff I've created
 
 I've written a sublime text plugin called [SublimeBookmarks](https://packagecontrol.io/packages/Sublime%20Bookmarks) to
-manage bookmarks in sublime text
+manage bookmarks in Sublime Text.
 
-There's another tool called [teleport](https://hackage.haskell.org/package/teleport), to manage your coding projects.
-Unfortunately, this one is much rougher around the edges both due to haskell's own limitations in distribution,
+There's another tool called [teleport](https://hackage.haskell.org/package/teleport), to manage directories of projects.
+
+Unfortunately, this one is much rougher around the edges both due to Haskell's own limitations in distribution,
 and due to my schedule that didn't let me polish it. I do plan on coming back to this and showing it some love
 over the summer.
 
+
 I've started many toy language projects, though none of them are complete. In no real order:
+
 * [A Lisp interpreter in C](https://github.com/bollu/lispInterpreter)
+
 * [Achilles - Rust implementation](https://github.com/bollu/rust-achilles) a toy programming language of my own
     called "achilles". It was going to be functional, with heavy inspiration from Haskell. Rust's closure + lifetime
     interaction problems during beta made me give this one up.
-* 
+
+* [cellular Automata](https://github.com/bollu/cellularAutomata) - A collection of cellular automata written in Haskell. This is written so it's more of a library than an executable, though it does contain sample cellular automata. The goal was to make pretty GIF's with a neat API (using commands).
 
 
 # Me and my project
 
 
-The goal of the project is to create well formed Haskell bindings from SymPyEngine to Haskell.
+The goal of the project is to create well formed Haskell bindings from `SymPyEngine` to Haskell. As of now,
+`SymPyEngine` is a subset of `SymPy` (in terms of feature set), and does __not__ have `SymPy` running on it yet, though that is in the roadmap.
+
+[Github issue for migration](https://github.com/symengine/symengine/wiki/SymPy-core-upgrade-to-SymEngine).
+
+`SymPyEngine`'s existence is crucial because it allows for a C++ compiled codebase for symbolic computation, which is much faster than Python, and is also much more portable (most languages have C/C++ FFI bindings).  
 
 #### Why this project?
 
@@ -168,27 +185,27 @@ I'd love to do this for two reasons:
 
 2) I'd get to push Haskell's story of symbolic mathematics, something that is somewhat lacking
    right now [as agreed upon by the Haskell community](https://github.com/Gabriel439/post-rfc/blob/master/sotu.md#numerical-programming).
-   SymPy bindings would be *huge* since the toolkit is mature, and would encourage a lot
+   `SymPy` bindings would be *huge* since the toolkit is mature, and would encourage a lot
    of interesting code in Haskell.
 
-I have some selfish interest in this as well - I wanted to create really slick visualizations for
-my blog in relation to Group theory (since I find the subject beautiful). Haskell has a brilliant
-library for visualizations called [diagrams](http://projects.haskell.org/diagrams/).
+I have some selfish interest in this as well - I wanted to create really slick visualisations for
+my blog in relation to Group Theory (since I find the subject beautiful). Haskell has a brilliant
+library for visualisations called [diagrams](http://projects.haskell.org/diagrams/).
 
 However, it lacks a proper library for symbolic math. Getting this into Haskell would mean
-cooler libraries to use and better data visualization for me :)
+cooler libraries to use and better data visualisation for me :)
 
 #### Qualifications
 
 I've written a decent amount of Haskell, C, and Python code in my past. This project needs all 3 of
 those languages - C for the FFI, Haskell for the Haskell bindings, Python to look at the Cython
-wrappers and read SymPy code in general.
+wrappers and read `SymPy` code in general.
 
 I also understand pure math (I've taken analysis, algebra and topology, though I know more algebra
 than the other two branches of math), so I won't get "lost" in the docs so to speak. 
 
 
-### Timeline
+## Timeline
 
 I'll be dedicating 8 hours per week, hopefully every day. It'll probably be a little less during weekends,
 but not a drastic drop in productivity. That brings it to ~50 hours a week, give or take.
@@ -217,3 +234,4 @@ Work Period Mentors give students a helping hand and guidance on their projects.
 #### Week 8, 9 - [11 July to 25 July]
 #### Week 10, 11 - [25 July - 8 August]
 #### Week 12, 13 - [8 August - 22 August] Final Evaluation prep
+
