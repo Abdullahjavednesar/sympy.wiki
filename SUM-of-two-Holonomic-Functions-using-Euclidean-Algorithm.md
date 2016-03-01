@@ -46,4 +46,4 @@ An operator L acting on f such that L.f = 0 is called an annihilator of f. Thus 
                 op = lambda x,y:x/y
             orddiff = A.order() - B.order()
         return (quo,A)
-                                                                                      
+   where content is greatest common divisor of all the coefficients.                                                                                   
