@@ -7,9 +7,9 @@
 **Github Username**: [shubhamtibra](https://github.com/shubhamtibra)<br/>
 **Time-zone**: UTC+5:30
 ## Personal Background
-Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.<br/>
-I work on Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.<br/>
-I'm proficient in C and Python. I started programming in C but then I got introduced to Python and have been using it since then. I like Python because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language. You can focus more on programming and need not to worry about things like pointer and stuff.<br/>
+Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.<br/><br/>
+I work on Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.<br/><br/>
+I'm proficient in C and Python. I started programming in C but then I got introduced to Python and have been using it since then. I like Python because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language. You can focus more on programming and need not to worry about things like pointer and stuff.<br/><br/>
 
 I know how to use Git and Github quite well. If I am ever stuck, I go to Google and always come back with a solution.
 ## Contributions to Sympy
