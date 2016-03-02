@@ -83,6 +83,20 @@ or
  {x: -3, y: 1}
 ```
 
+### Solve a recurrence relation
+Solve \( { y }_{ 0 }=1,\quad { y }_{ 1 }=4,\quad { y }_{ n }=2{ y }_{ n-1 }+5{ y }_{ n-2 } \) :
+```py
+>>> f=Function('f')
+>>> var('y')
+y
+>>> var('n',integer=True)
+n
+>>> f=y(n)-2*y(n-1)-5*y(n-2)
+>>> rsolve(f,y(n),[1,4])
+(1/2 + sqrt(6)/4)*(1 + sqrt(6))**n + (-sqrt(6) + 1)**n*(-sqrt(6)/4 + 1/2)
+```
+
+
 ### Calculate a sum
 Evaluate \( \sum_{n=a}^b 6 n^2 + 2^n\) :
 ```py
