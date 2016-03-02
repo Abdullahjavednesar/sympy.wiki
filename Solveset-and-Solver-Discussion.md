@@ -90,6 +90,23 @@ There are many more [trigonometric identities](https://en.wikipedia.org/wiki/Lis
 
 don't give correct answer.
 
+_11th revision addition:_
+After some more research I found another good way to solve this:
+
+    1 − 2cosθ1 + 2cosθ2 − 2cosθ3 = −0.8
+    1 − 2cos(5*θ1) + 2cos(5*θ2) − 2cos(5*θ3) = 0
+    1 − 2cos(7*θ1) + 2cos(7*θ2) − 2cos(7*θ3) = 0
+
+Replace/substitute `θ1` to `t1` and `expand` `trig = true`.
+Now all is in `cos` ,substitute `cos(t1)` to `x` , `cos(t2)` to `y` ,`cos(t3)` to `z`. collect the equation
+in `(x,y,z)` now it is non-linear equation system, that can be solved using `solver`.
+       
+         eq1=(1 - 2*cos(t1) + 2*cos(t2) - 2*cos(t3) + 0.8).expand(trig=True)
+         eq2=(1 - 2*cos(5*t1) + 2*cos(5*t2) - 2*cos(5*t3) ).expand(trig=True)
+         eq3=(1 - 2*cos(7*t1) + 2*cos(7*t2) - 2*cos(7*t3) ).expand(trig=True)
+ 
+These step should be internal and return directly result.
+
 ## Inverse Trigonometric Function
 
 If solveset is able to solve all types of inverse trig equations then using this we may get a way to solve  `solveset(sin(3*x)-1,x, S.Reals)` this types of problem without converting them into exp form. Using fu module we can convert Mul, divide sin ,cos equation to single argument then it's inverse may lead to proper answer.
