@@ -5,10 +5,13 @@
 **Major**: Mathematics and Computing<br/>
 **email**: [shubh.tibra@gmail.com](mailto:shubh.tibra@gmail.com)<br/>
 **Github Username**: [shubhamtibra](https://github.com/shubhamtibra)<br/>
+**Time-zone**: UTC+5:30
 ## Personal Background
-Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing. I work on Ubuntu 14.04 LTS with Sublime Text as my primary text editor. I'm proficient in C and Python. I like it mainly because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language.
+Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.<br/>
+I work on Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.<br/>
+I'm proficient in C and Python. I started programming in C but then I got introduced to Python and have been using it since then. I like Python because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language. You can focus more on programming and need not to worry about things like pointer and stuff.<br/>
 
-I know how to use Git and Github. If I am stuck, I go to Google and always come back with a solution.
+I know how to use Git and Github quite well. If I am ever stuck, I go to Google and always come back with a solution.
 ## Contributions to Sympy
 I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions so far in chronological order:
 
@@ -20,7 +23,7 @@ I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs
 
 (Merged) `solveset(domain=S.Reals) rewrites the function in the answer. #10425` [#10549](https://github.com/sympy/sympy/pull/10549)
 
-(Closed) `dsolve() converts floats to integers/rationals #10379` [#10562](https://github.com/sympy/sympy/pull/10562)
+(Unmerged) `dsolve() converts floats to integers/rationals #10379` [#10562](https://github.com/sympy/sympy/pull/10562)
 
 (Merged) `dsolve() converts floats to integers/rationals #10379` [#10619](https://github.com/sympy/sympy/pull/10619)
 # The Project
