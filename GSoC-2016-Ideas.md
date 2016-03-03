@@ -120,6 +120,7 @@ projects below that you would be willing to mentor.
 * Harsh Gupta (gupta.harsh96@gmail.com)
 * Jim Crist (crist042@umn.edu)
 * Sumith (sumith1896@gmail.com)
+* Sartaj Singh (singhsartaj94@gmail.com)
 
 
 # Table of Contents
