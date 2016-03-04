@@ -27,12 +27,16 @@ I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs
 (Merged) `dsolve() converts floats to integers/rationals #10379` [#10619](https://github.com/sympy/sympy/pull/10619)
 # The Project
 ## Abstract
-Holonomic functions are those functions which satisfy a linear homogeneous ODE with polynomial coefficients. These functions are generalization of hypergeometric functions and represents all algebraic, rational, polynomial and hypergeometric functions.
+A Holonomic function satisfies a linear homogeneous ODE with polynomial coefficients. These functions are generalization of hypergeometric functions and represents all algebraic, rational, polynomial and hypergeometric functions. (Discrete cases satisfies a linear homogeneous recurrence relation with polynomial coefficients.)
 Examples of Holonomic Functions:
 * exp(x): f'(x) − f(x) = 0
 * log(1 − x): (x − 1)f''(x) − f'(x) = 0
-* Fibonacci numbers, Factorial, Binomial Coefficients
+* Fibonacci numbers, Factorial, Binomial Coefficients 
 * Bessel functions, Hankel functions, Struve functions, Airy functions, Polylogarithms, Elliptic integrals, the Error function, Kelvin functions, Mathieu functions, . . .
 
-The function is uniquely defined by the polynomial coefficients of the differential equation it satisfies and a set of initial conditions. Thus, the function can be represented by a matrix C[l][m] for coefficients of the polynomial in the diff. eq.(or we can call it annihilator in terms of ore algebra) and a vector of initial conditions. So it is quite easy to represent a holonomic function, just a matrix C and a vector of initial conditions. Closure properties of holonomic functions are algorithmic and different manipulative algorithms like 
-addition, multiplication, differentiation, integration, conversion to power series and eventually to hypergeoemtric and numerical computation can be implemented.
+The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the diff. eq.(or we can call it Ore polynomial in terms of Ore Algebra) and a vector of initial conditions. Holonomic functions are closed under addition, multiplication, differentiation, integration, application of a holonomic function to an algebraic function.
+
+These closure properties are algorithmic, and thus given annihilating operators of holonomic functions f and g, an annihilating operator of a function h obtained by above mentioned operations can be determined by different algorithms.
+
+As we have the differential equation and initial conditions, numerical value can be obtained using any numerical method upto required numerical precision.
+
