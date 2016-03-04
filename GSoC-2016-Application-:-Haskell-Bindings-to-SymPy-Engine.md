@@ -207,7 +207,7 @@ than the other two branches of math), so I won't get "lost" in the docs so to sp
 
 ## Timeline
 
-I'll be dedicating 8 hours per week, hopefully every day. It'll probably be a little less during weekends,
+I'll be dedicating 8 hours a day, hopefully every day. It'll probably be a little less during weekends,
 but not a drastic drop in productivity. That brings it to ~50 hours a week, give or take.
 
 As far as I am aware, This has _not_ been done in the past, so there is no real "reference"
