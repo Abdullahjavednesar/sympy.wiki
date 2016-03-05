@@ -51,7 +51,7 @@ Holonomic functions are closed under addition, multiplication, differentiation, 
 
 The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the differential equation and a vector of initial conditions.
 
-The fact that these functions cover a lot of usual mathematical functions we generally encounter, there algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a Sympy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
+The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a Sympy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
 # The Project and Implementation
 TODO
 
