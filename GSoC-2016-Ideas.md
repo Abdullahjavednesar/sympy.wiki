@@ -455,7 +455,7 @@ Differential equations
 This includes numerous smaller subprojects.
 
   * improve series expansions
-    * [relevant issues](https://github.com/sympy/sympy/issues?utf8=%E2%9C%93&q=is%3Aissue+series+)
+    * [relevant issues](https://github.com/sympy/sympy/labels/series)
   * formal power series
   * improve limits - make sure all basic limits work
     * limit of series
