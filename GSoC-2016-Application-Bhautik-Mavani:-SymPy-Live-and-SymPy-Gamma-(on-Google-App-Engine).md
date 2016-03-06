@@ -9,12 +9,35 @@
 **Time-zone**: UTC + 5:30
 
 ##Personal Background
-I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineering at Dhirubhai Ambani Institute of Information & Communication Technology, India. 
+I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineering at Dhirubhai Ambani Institute of Information & Communication Technology, India. i like to develop scalable website and web application.
 
 # Programming details
 ## Platform details
 I use Linux mint 17.3 "Rosa" as my primary work machine and **Atom** as my primary text editor because it's very promising new editor and provide a lot of new functionality.Sometimes I also use Sublime Text 3. I am very much familiar with Git and Github.
 
+## Programming experience
+i have 3-year programming experience in web developing and 2-year programming experience in python. i have done one internship as a web developer and one internship as a game developer. i had developed 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,React in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. 
 
+## Contribution to Sympy
+I was introduced to Sympy in mid-January 2016,Since then I have been consistently contributing and learning from the great community.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
 
+* **(Merged)** [PR #10615](https://github.com/sympy/sympy/pull/10664) : i see that `eulerline` property is missing in Triangle so i add that in Triangle.
+
+* **(Rejected)** [PR #10569](https://github.com/sympy/sympy/pull/10569) : my implementation was right but method is wrong then i was working with **Christopher Smith** and fix this issue in [PR #10581](https://github.com/sympy/sympy/pull/10581)
+
+* **(Merged)** [PR#10543](https://github.com/sympy/sympy/pull/10543) : i add `_eval_is_finite` in `zeta`.
+
+* **(Unmerged)** [PR #10611](https://github.com/sympy/sympy/pull/10611) : i fix `TypeError` when match result is None in `manualintegrate`.
+
+* **(Merged)** [PR #10664](https://github.com/sympy/sympy/pull/10664) : i fix `printing` mistake in `poly`.
+
+* **(Rejected)** [PR #10687](https://github.com/sympy/sympy/pull/10687) : in this PR i was working with **Christopher Smith** see [PR #10644](https://github.com/sympy/sympy/pull/10644).
+
+* **(Merged)** [PR #10461](https://github.com/sympy/sympy/pull/10461) : that's more complicated issue.my PR is merged in [PR #10629](https://github.com/sympy/sympy/pull/10629).
+
+* **(Unmerged)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : i add `ValueError` in `Euler` for negative numbers.
+
+* **(Rejected)** [PR ##10528](https://github.com/sympy/sympy/pull/10528) : my implementation was right but method is wrong then i was working with **Christopher Smith** and fix this issue in [PR #10574](https://github.com/sympy/sympy/pull/10574)
+
+* **(Merged)** [PR #10635](https://github.com/sympy/sympy/pull/10635) : i Solve boolean `Eq` evaluate problem.
 
