@@ -53,9 +53,24 @@ The function is uniquely defined by the differential equation it satisfies and a
 
 The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a Sympy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
 # The Project and Implementation
-TODO
+## AIM
+Our aim is to create a class that can represent a holonomic function and perform operations like addition, multiplication, power, application of holonomic function to an algebraic one, differentiation, integration, numerical evaluation for any complex value of x, converting any symbolic expression tree bottom up (as long as elementary leafs can be converted and as long as the symbolic tree only uses +, *, ^ and composition), conversion from a hypergeometric function to holonomic, calculate formal power series, and use it to convert back to hypergeometric function or a linear combination of hypergeometric functions if possible.
 
+We also need to form a class to represent Differential Operators as some of the algorithms can be easily formed using the concepts of annihilators.(ore_algebra package in sage have a good implementation for this.)
+## The Implementation
+**Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
+### Differential Operator
+We will be needing a basic class to represent Differential Operator. Addition of these operator will be same as Sympy Expression, so we just need to add the multiplication rule i.e.
 
+    Dx*a(x) = a*Dx + Derivative(a(x), x)
 
+I propose to use Sympy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
+### Holonomic Function
+Since a Holonomic Function is defined by the diff. eq. it satisfies and a set of initial conditions, my proposal is to make a class which takes the differential equation as it's first argument, a list representing the initial conditions in the form of [f(x0), f'(x0), ... f''..(n-1)times(x0)] (where n is the degree of diff. eq.). Optional arguments would be providing the variable for diff. eq. and point for initial condition(default is assumed x0 = 0).
+
+    >>> f = Function('f')(x)
+    >>> g = x**2*diff(f) - f+ diff(diff(f))/x
+    >>> HoloFunc(g, [1,0]) # g(0) = 1 and g'(0) = 0
+    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x)/x, [1, 0])
 
 
