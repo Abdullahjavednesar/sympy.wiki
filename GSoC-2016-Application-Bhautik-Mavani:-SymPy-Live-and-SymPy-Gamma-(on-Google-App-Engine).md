@@ -15,7 +15,7 @@ I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineeri
 I use Linux mint 17.3 "Rosa" as my primary work machine and **Atom** as my primary text editor because it's very promising new editor and provide a lot of new functionality.Sometimes I also use Sublime Text 3. I am very much familiar with Git and Github.
 
 ## Programming experience
-i have 3-year programming experience in web developing and 2-year programming experience in python. i have done one internship as a web developer and one internship as a game developer. i had developed 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,React in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.
+i have 3-year programming experience in web developing and 2-year programming experience in python. i have done 3-month internship as a web developer and 1-month internship as a game developer. i had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.
 
 ## Contribution to Sympy
 I was introduced to Sympy in mid-January 2016,Since then I have been consistently contributing and learning from the great community.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
