@@ -46,7 +46,7 @@ Examples of Holonomic Functions:
 
 * log(1 − x): (x − 1)f''(x) − f'(x) = 0
 
-* Fibonacci numbers, Factorial, Binomial Coefficients(Discrete Case)
+* Fibonacci numbers, Factorial, Binomial Coefficients (Discrete Cases)
 
 * Bessel functions, Hankel functions, Struve functions, Airy functions, Polylogarithms, Elliptic integrals, the Error function, Kelvin functions, Mathieu functions etc..
 
@@ -55,6 +55,26 @@ Not all basic functions we know are holonomic e.g. tan(x), sec(x), Riemann Zeta 
 Holonomic functions are closed under addition, multiplication, differentiation, integration, application of a holonomic function to an algebraic function. i.e. applying these operations on holonomic functions then the resulting function is also holonomic.
 
 The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the differential equation and a vector of initial conditions.
+
+Elements of Ore Algebra called Ore Polynomials can also be used to describe a holonomic function. A particular case which we will need is the Differential Operator in which the sigma is identity map and delta is the partial derivative.The generators of this Ore Algebra acts as derivation on a function e.g.
+
+    (x*Dx^2 + Dx + 2).f(x) = (x*f''(x) + f'(x) +2*f(x))
+
+The Differential Ore Operator works on the multiplication rule
+
+    Dx*a = a*Dx + a'(w.r.t. to x)
+
+e.g.
+
+    Dx*x = x*Dx + 1
+    (Dx - 1)*(x*Dx + 1) = x*Dx^2 + (-x + 2)*Dx - 1
+    
+
+An annihilator of a holonomic function is a operator L such that L.f = 0 e.g.
+
+    annihilator(exp(x)) = Dx - 1
+    annihilator(sqrt(1-x)) = 2*(1-x)*Dx - 1
+    annihilator(sin(x)) = Dx^2 + 1
 
 The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a Sympy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
 # The Project and Implementation
@@ -91,6 +111,5 @@ Since a Holonomic Function is defined by the diff. eq. it satisfies and a set of
 
     >>> f = Function('f')(x)
     >>> g = x**2*diff(f) - f+ diff(diff(f))/x
-    >>> HoloFunc(g, [1,0]) # g(0) = 1 and g'(0) = 0
+    >>> holonomic(g, [1,0]) ### g(0) = 1 and g'(0) = 0
     holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x)/x, [1, 0])
-
