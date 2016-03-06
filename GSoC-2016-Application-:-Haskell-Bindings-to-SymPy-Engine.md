@@ -207,31 +207,106 @@ than the other two branches of math), so I won't get "lost" in the docs so to sp
 
 ## Timeline
 
+#### Past work in the same area
+
 I'll be dedicating 8 hours a day, hopefully every day. It'll probably be a little less during weekends,
 but not a drastic drop in productivity. That brings it to ~50 hours a week, give or take.
 
 As far as I am aware, This has _not_ been done in the past, so there is no real "reference"
 implementation to go to.
 
-####[TODO: I need help breaking this down]
+#### Google's rough timeline
 
-
-```
-23 May  Students begin coding for their Google Summer of Code projects; Google begins issuing initial student payments provided tax forms are on file and students are in good standing with their communities.
+* __23 May:__  Students begin coding for their Google Summer of Code projects; Google begins issuing initial student payments provided tax forms are on file and students are in good standing with their communities.
 Work Period Mentors give students a helping hand and guidance on their projects.
-20 June 19:00 UTC   Mentors and students can begin submitting mid-term evaluations.
-27 June 19:00 UTC   Mid-term evaluations deadline; Google begins issuing mid-term student payments provided passing student survey is on file.
+
+* __20 June 19:00 UTC:__   Mentors and students can begin submitting mid-term evaluations.
+
+
+* __27 June 19:00 UTC:__   Mid-term evaluations deadline; Google begins issuing mid-term student payments provided passing student survey is on file.
 Work Period Mentors give students a helping hand and guidance on their projects.
-15 August - 23 August 19:00 UTC Final week: Students tidy code, write tests, improve documentation and submit their code sample. Students also submit their final mentor evaluation.
-```
 
-#### Week 1, 2 - [23 May to 6 June]
-#### Week 3 - [6 June to 13 June]
-#### Week 4, 5 - [13 June to 27 June] Mid term Evaluation prep
-### 27 June - Mid term Evaluation
+* __15 August - 23 August 19:00 UTC Final week:__ Students tidy code, write tests, improve documentation and submit their code sample. Students also submit their final mentor evaluation.
 
-#### Week 6, 7 - [27 June to 11 July]
-#### Week 8, 9 - [11 July to 25 July]
-#### Week 10, 11 - [25 July - 8 August]
+#### My timeline breakdown
+
+##### Week 1, 2 - [23 May to 6 June]
+* Work on finishing simple operations supported currently by [`crwapper.h`](https://github.com/symengine/symengine/blob/master/symengine/cwrapper.h) which is the basic C FFI layer to the C++ codebase.
+
+* Get proper CI up and running. Integrate [Travis CI](https://travis-ci.org/bollu/symengine.hs) and [CodeClimate](https://codeclimate.com/github/bollu/symengine.hs) completely for code metrics.
+
+* Setup [`QuickCheck`](https://hackage.haskell.org/package/QuickCheck) checking for the Haskell codebase, which provides automated testing given invariants. This ensures that there is a proper test framework in place to prevent regressions.
+
+##### Week 3, 4 - [6 June to 20 June]
+
+* Export symbols from [`symbol.h`](https://github.com/symengine/symengine/blob/master/symengine/symbol.h) which represents basic symbolic manipuation.
+
+* Export Integers from [`integer.h`](https://github.com/symengine/symengine/blob/master/symengine/integer.h).
+
+* Export Rationals form [`rational.h`](https://github.com/symengine/symengine/blob/master/symengine/rational.h).
+
+* Export Complex numbers from [`complex.h`](https://github.com/symengine/symengine/blob/master/symengine/complex.h)
+
+* Exporting these types will allow us to have the basic numeric tower for math computation.
+
+* Export _trignometric_ functions from [`functions.h`](https://github.com/symengine/symengine/blob/master/symengine/functions.h) submodule of SymEngine for trig support.
+
+
+##### Week 5 - [20 June to 27 June] Mid term Evaluation prep
+
+* Tidy up documentation for code written so far (both C and Haskell).
+
+* ensure that CI tests pass, and that there is proper test coverage (for all modules).
+
+* Push version `0.2.0.0` of the package version to [`Hackage`](https://hackage.haskell.org/), which is the Haskell community's open source package repository.
+
+* Since the package will be decently feature-complete, get the package onto [`Stackage`](https://www.stackage.org/), which is where stable, community-curated packages live.
+
+#### _27 June - Mid term Evaluation_
+
+##### Week 6, 7 - [27 June to 11 July]
+* Create `Jupyter` notebooks explaining the usage of functions ported thus far.
+
+* Submit notebook to [_A gallery of interesting IPython notebooks_](https://github.com/IPython/IPython/wiki/A-gallery-of-interesting-IPython-Notebooks).
+
+* Upload notebook to [_Notebook Gallery_](http://nb.bianp.net/).
+
+
+##### Week 8, 9 - [11 July to 25 July]
+
+* Implement polynomials FFI into `cwrapper.h` from [`polynomial.h`](https://github.com/symengine/symengine/blob/master/symengine/polynomial.h).
+
+* Create Haskell bindings for `polynomial.h`.
+
+* Implement Matrix FFI from [`matrix.h`](https://github.com/symengine/symengine/blob/master/symengine/matrix.h).
+
+* Create Haskell bindings for `matrix.h`.
+
+* Write tests cases (for both the C FFI side and the Haskell side), library documentation for the above classes.
+
+
+##### Week 10, 11 - [25 July - 8 August]
+
+* Update notebooks for newly written functions
+
+
 #### Week 12, 13 - [8 August - 22 August] Final Evaluation prep
+
+* Complete documentation of libraries and codebase, get code reviews from the Haskell community (e.g. [`ekemett` (Edward Kmett, a prolific Haskell contributor who is almost always on IRC and helps with Haskell code)](https://github.com/ekmett))
+
+* Upload package version `0.3.0.0` to `Hackage`
+
+* Get stable package version into `Stackage`
+
+* Tidy up `Jupyter` notebooks.
+
+* Upload posts to `reddit.com/r/haskell` for publicity.
+
+
+
+#### _23 August - Final Evaluation_
+
+#### Stretch Goals
+
+* Use `IHaskell`'s support for rich data visualisation to render objects such as polynomials and matrices using `LaTeX`. [The `IHaskell` Github page describes how this can be supported](https://github.com/gibiansky/IHaskell#contributing)
 
