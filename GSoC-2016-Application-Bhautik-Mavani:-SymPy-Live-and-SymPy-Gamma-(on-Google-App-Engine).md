@@ -41,3 +41,10 @@ I was introduced to Sympy in mid-January 2016,Since then I have been consistentl
 
 * **(Merged)** [PR #10635](https://github.com/sympy/sympy/pull/10635) : i Solve boolean `Eq` evaluate problem.
 
+## Contribution to sympy_doc
+I like to solve web related issue.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
+
+* **(Unmerged)** [PR #19](https://github.com/sympy/sympy_doc/pull/19) : I read `releases.txt` file from Sympy 
+server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu for all version.
+
+* **(Unmerged)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
