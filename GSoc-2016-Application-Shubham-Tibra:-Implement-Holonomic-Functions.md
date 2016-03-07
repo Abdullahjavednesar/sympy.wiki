@@ -56,11 +56,15 @@ Holonomic functions are closed under addition, multiplication, differentiation, 
 
 The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the differential equation and a vector of initial conditions.
 
-Elements of Ore Algebra called Ore Polynomials can also be used to describe a holonomic function. A particular case which we will need is the Differential Operator in which the sigma is identity map and delta is the partial derivative.The generators of this Ore Algebra acts as derivation on a function e.g.
+A very important concept while dealing with holonomic functions is of Ore Algebra. An univariate ore algebra is a set of polynomials with generator `Dx` and coefficients in a base ring A. The commutation rule for the generator 'Dx' with the elements of base ring is governed by a endomorphism `sigma: A->A` and a skew derivation `delta A->A`.
+
+    Dx*a = sigma(a)*Dx + delta(a)
+
+Elements of Ore Algebra called Ore Polynomials works as operators on functions and can also be used to describe a holonomic function. A particular case which we will need is the Differential Operator in which the sigma is identity map and delta is the partial derivative.The generators of this Ore Algebra acts as derivation on the function e.g.
 
     (x*Dx^2 + Dx + 2).f(x) = (x*f''(x) + f'(x) +2*f(x))
 
-The Differential Ore Operator works on the multiplication rule
+For the differential operator multiplication becomes:
 
     Dx*a = a*Dx + a'(w.r.t. to x)
 
@@ -70,7 +74,7 @@ e.g.
     (Dx - 1)*(x*Dx + 1) = x*Dx^2 + (-x + 2)*Dx - 1
     
 
-An annihilator of a holonomic function is a operator L such that L.f = 0 e.g.
+An annihilator of a holonomic function is a operator L such that L acted on f, L.f = 0 e.g.
 
     annihilator(exp(x)) = Dx - 1
     annihilator(sqrt(1-x)) = 2*(1-x)*Dx - 1
@@ -98,7 +102,7 @@ Given two holonomic functions f(x) and g(x) which satisfies differential equatio
 Other than these basic operation, we want to compute the function's numerical value at any point, convert a sympy expression tree to holonomic(may be not the complete expression, as much leaves as possible), since all hypergeometric functions are holonomic we want a method to convert hypergeometric function to holonomic and find a formal power series for a given holonomic function and then convert it to hypergeometric if possible or may be linear combination of those.
 
 We also need to form a class to represent Differential Operators as some of the algorithms can be easily formed using the concepts of annihilators.(ore_algebra package in sage have a good implementation for this.)
-## The Implementation
+## Proposed Design
 **Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
 ### Differential Operator
 We will be needing a basic class to represent Differential Operator. Addition of these operator will be same as Sympy Expression, so we just need to add the multiplication rule i.e.
@@ -107,9 +111,20 @@ We will be needing a basic class to represent Differential Operator. Addition of
 
 I propose to use Sympy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
 ### Holonomic Function
-Since a Holonomic Function is defined by the diff. eq. it satisfies and a set of initial conditions, my proposal is to make a class which takes the differential equation as it's first argument, a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where n is the degree of diff. eq.). Optional arguments would be providing the variable for diff. eq. and point for initial condition(default is assumed x0 = 0).
+Since a Holonomic Function is defined by the differential equation it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation as it's first argument, optional arguments will be, a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where n is the degree of diff. eq.), the variable for the function and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
     >>> f = Function('f')(x)
-    >>> g = x**2*diff(f) - f+ diff(diff(f))/x
-    >>> holonomic(g, [1,0]) ### g(0) = 1 and g'(0) = 0
-    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x)/x, [1, 0])
+    >>> g = x**2*diff(f) - f+ diff(diff(f))
+    >>> holonomic(g, x)
+    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x)
+    >>> holonomic(g, x, [1, 0], 1) #### Providing f(1) = 1 and f'(1) = 0
+    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x, f(1) = 1, f'(1) = 0)
+
+### Addition, Multiplication and Power
+These can be implemented using operator overloading i.e. defining `__add__`, `__mul__` and `__pow__`. Once the addition and multiplication are done, power is just multiplication of same function `n` times. Subtraction will be easy as `f(x) - g(x) = f(x) + -1*g(x)` and multiplication of holonomic with `-1` is quite trivial, one just reverses the sign of initial conditions and the differential equation remains the same.
+
+    >>> p = holonomic(diff(f) - f, x, [1])
+    >>> q = holonomic(diff(diff(f)) + f, x, [0, 1])
+    >>> p+q
+    >>> holonomic(Derivative(f(x), x, x, x) - Derivative(f(x), x, x) + Derivative(f(x), x) - f(x), x, f(0) =  1,
+        f'(0) = 2, f''(0) = 1)
