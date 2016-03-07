@@ -10,4 +10,4 @@ These are the steps to follow for applying to GSoC with SymPy:
 deadline, so submit your application early. You will be able to edit your application up until the deadline, so if you have a draft, submit it now, and update it as you modify it.
 
 If you have any other questions, first check if they are answered in
-the [FAQ](http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page). Then ask on the [SymPy list](http://groups.google.com/group/sympy) or [Gitter chat](https://gitter.im/sympy/sympy).
+the [FAQ](https://developers.google.com/open-source/gsoc/faq). Then ask on the [SymPy list](http://groups.google.com/group/sympy) or [Gitter chat](https://gitter.im/sympy/sympy). Another [good FAQ](https://wiki.python.org/moin/SummerOfCode/FrequentlyAskedQuestions) to read before asking questions is from the Python Software Foundation.
