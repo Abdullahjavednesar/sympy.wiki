@@ -1,6 +1,6 @@
 # About Me
 ## Name and Contact Information
-**Name**: Shubham Tibra
+**Name**: Subham Tibra
 
 **University**: [Indian Institute of Technology, Kharagpur](http://iitkgp.ac.in/)
 
@@ -12,15 +12,15 @@
 
 **Time-zone**: UTC+5:30
 ## Personal and Programming Background
-Hi, I am Shubham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.
+Hi, I am Subham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.
 
 I work on Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.
 
 I'm proficient in C and Python. I started programming in C but then I got introduced to Python and have been using it since then. I like Python because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language. You can focus more on programming and need not to worry about things like pointer and stuff.
 
 I know how to use Git and Github quite well. If I am ever stuck, I go to Google and always come back with a solution.
-## Contributions to Sympy
-I started contributing to Sympy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions so far in chronological order:
+## Contributions to SymPy
+I started contributing to SymPy in late January 2016 by solving Easy-to-Fix bugs and here is a list of all the merged and unmerged contributions so far in chronological order:
 
 (Merged) `sinc added to the meijerg tables` [#10480](https://github.com/sympy/sympy/pull/10480)
 
@@ -56,7 +56,7 @@ Holonomic functions are closed under addition, multiplication, differentiation, 
 
 The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the differential equation and a vector of initial conditions.
 
-A very important concept while dealing with holonomic functions is of Ore Algebra. An univariate ore algebra is a set of polynomials with generator `Dx` and coefficients in a base ring A. The commutation rule for the generator 'Dx' with the elements of base ring is governed by a endomorphism `sigma: A->A` and a skew derivation `delta A->A`.
+A very important concept while dealing with holonomic functions is of Ore Algebra. An univariate ore algebra is a set of polynomials with generator `Dx` and coefficients in a base ring A. The commutation rule for the generator 'Dx' with the elements of base ring is governed by a endomorphism `sigma: A->A` and a skew derivation `delta: A->A`.
 
     Dx*a = sigma(a)*Dx + delta(a)
 
@@ -80,7 +80,7 @@ An annihilator of a holonomic function is a operator L such that L acted on f, L
     annihilator(sqrt(1-x)) = 2*(1-x)*Dx - 1
     annihilator(sin(x)) = Dx^2 + 1
 
-The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a Sympy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
+The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a SymPy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
 # The Project and Implementation
 ## AIM
 Our aim is to create a class that can represent a holonomic function and implement different operations:
@@ -99,32 +99,56 @@ Given two holonomic functions f(x) and g(x) which satisfies differential equatio
 
 * **Integration** h(x) = Integrate(f(x), x)
 
-Other than these basic operation, we want to compute the function's numerical value at any point, convert a sympy expression tree to holonomic(may be not the complete expression, as much leaves as possible), since all hypergeometric functions are holonomic we want a method to convert hypergeometric function to holonomic and find a formal power series for a given holonomic function and then convert it to hypergeometric if possible or may be linear combination of those.
+Other than these basic operation, we want to compute the function's numerical value at any point, convert a SymPy expression tree to holonomic(may be not the complete expression, as much leaves as possible), since all hypergeometric functions are holonomic we want a method to convert hypergeometric function to holonomic and find a formal power series for a given holonomic function and then convert it to hypergeometric if possible or may be linear combination of those.
 
 We also need to form a class to represent Differential Operators as some of the algorithms can be easily formed using the concepts of annihilators.(ore_algebra package in sage have a good implementation for this.)
 ## Proposed Design
 **Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
 ### Differential Operator
-We will be needing a basic class to represent Differential Operator. Addition of these operator will be same as Sympy Expression, so we just need to add the multiplication rule i.e.
+We will be needing a basic class to represent Differential Operator. Addition of these operator will be same as SymPy Expression, so we just need to add the multiplication rule i.e.
 
     Dx*a(x) = a*Dx + Derivative(a(x), x)
 
-I propose to use Sympy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
+I propose to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
 ### Holonomic Function
-Since a Holonomic Function is defined by the differential equation it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation as it's first argument, optional arguments will be, a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where n is the degree of diff. eq.), the variable for the function and the point for initial condition if the same is also provided(default is assumed x0 = 0).
+Since a Holonomic Function is defined by the differential equation it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation as it's first argument and the variable for the function as second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
-    >>> f = Function('f')(x)
-    >>> g = x**2*diff(f) - f+ diff(diff(f))
-    >>> holonomic(g, x)
-    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x)
-    >>> holonomic(g, x, [1, 0], 1) #### Providing f(1) = 1 and f'(1) = 0
-    holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x, f(1) = 1, f'(1) = 0)
+    In []: f = Function('f')(x)
+    In []: g = x**2*diff(f) - f+ diff(diff(f))
+    In []: holonomic(g, x)
+    Out []: holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x)
+
+    In []: holonomic(g, x, [1, 0], 1) #### Providing f(1) = 1 and f'(1) = 0
+    Out []: holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x, f(1) = 1, f'(1) = 0)
 
 ### Addition, Multiplication and Power
-These can be implemented using operator overloading i.e. defining `__add__`, `__mul__` and `__pow__`. Once the addition and multiplication are done, power is just multiplication of same function `n` times. Subtraction will be easy as `f(x) - g(x) = f(x) + -1*g(x)` and multiplication of holonomic with `-1` is quite trivial, one just reverses the sign of initial conditions and the differential equation remains the same.
+I plan to implement them using operator overloading i.e. defining `__add__`, `__mul__` and `__pow__`. Once the addition and multiplication are done, power is just multiplication of same function `n` times. Subtraction will be easy as `f(x) - g(x) = f(x) + -1*g(x)` and multiplication of holonomic with `-1` is quite trivial, one just reverses the sign of initial conditions and the differential equation remains the same.
 
-    >>> p = holonomic(diff(f) - f, x, [1])
-    >>> q = holonomic(diff(diff(f)) + f, x, [0, 1])
-    >>> p+q
-    >>> holonomic(Derivative(f(x), x, x, x) - Derivative(f(x), x, x) + Derivative(f(x), x) - f(x), x, f(0) =  1,
-        f'(0) = 2, f''(0) = 1)
+    In []: p = holonomic(diff(f) - f, x, [1])
+    In []: q = holonomic(diff(diff(f)) + f, x, [0, 1])
+    In []: p+q
+    Out []: holonomic(Derivative(f(x), x, x, x) - Derivative(f(x), x, x) + Derivative(f(x), x) - f(x), x, f(0) =
+            1, f'(0) = 2, f''(0) = 1)
+
+### Differentiation and Integration
+Integration is very straightforward, just multiply the annihilator by 'Dx' from the right. I planned to define functions `diff` and `integrate` in our class that takes an instance of holonomic function class as it's parameter and optional parameter the variable for which we differentiating. Similar is for integration.
+
+    In []: p = holonomic(diff(f) - f, x, [1])
+    In []: p.diff(x)
+    Out []: holonomic(diff(f) - f, x, [1])
+
+    In []: p.integrate(x)
+    Out []: holonomic(diff(f) - f, x, [1])
+
+### Application with an algebraic function
+Sage have a nice implementation of this `annihilator_of_composition`. I plan to define a function `ApplyAlg` which returns the holonomic function after application with the algebraic function. The algorithm will be quite similar to sage's `annihilator_of_composition`.
+
+    In []: p = holonomic(diff(f) - f, x, [1])
+    In []: ApplyAlg(p, -x, x)
+    Out []: holonomic(diff(f) + f, x, [1])
+
+### Numerical Computation at a point
+TODO
+## The Implementation
+### Holonomic Function
+TODO
