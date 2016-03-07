@@ -159,6 +159,7 @@ doctoc --title " " GSoC-2016-Ideas.md
   - [Classical Mechanics: Efficient Equation of Motion Generation with Python](#classical-mechanics-efficient-equation-of-motion-generation-with-python)
   - [Classical Mechanics: Efficient Equation of Motion Generation with C++](#classical-mechanics-efficient-equation-of-motion-generation-with-c)
   - [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
+  - [Classical Mechanics: Autolev Parser](#classical-mechanics-autolev-parser)
 - [Computer Science, Graphics, and Infrastructure Projects](#computer-science-graphics-and-infrastructure-projects)
   - [Code Generation](#code-generation)
   - [Parsing](#parsing)
@@ -1057,6 +1058,39 @@ Intermediate
 This project requires basic understanding of dynamical systems and at least
 understanding of one method of generating the equations of motion for a
 multi-body system.
+
+## Classical Mechanics: Autolev Parser
+
+**Idea**
+
+`sympy.physics.mechanics` is able to solve similar problems that the now
+defunct proprietary program, Autolev, can solve. To help people transition from
+Autolev code to SymPy, it would be nice to have an Autolev parser that could
+generate SymPy code. The results would be checked evaluating the code in the
+two languages and ensuring that the numerical results are the same.
+
+It may be worth looking into using existing parser technology, for example
+[ANTLR](http://www.antlr.org/) may be a good option.
+
+**Status**
+
+There has been no work on this project yet.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, Git, Autolev, other
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+None
 
 # Computer Science, Graphics, and Infrastructure Projects
 
