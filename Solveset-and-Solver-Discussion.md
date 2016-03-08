@@ -248,6 +248,20 @@ If we can't factorize then one of the good way is _Solving Symbolic Equations wi
 * http://www.cs.berkeley.edu/~fateman/papers/solving.pdf
 * https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ
 
+Right now solveset can't solve multivariate polynomial equation system .
+For example : 
+    
+       >>> solve([x*y -1 , 4*x**2 + y**2 -5],(x,y))
+      [(1/2, 2), (1, 1)]
+
+Even solve also don't give two more solutions 
+`(-1/2 , -2) and (-1,-1) `
+
+I found a good way to solve these types of equations in this link (page 9 example 2.2)
+http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf
+
+So here we need to construct a `Res(f1,f2 )` matrix.I hope this method will work for most of the equation.
+
 ## Handling large expression and nested operation
 
 sympy stuck when it get many symbols and operators in single expression during the execution.but works fine if we do this one by one means 
