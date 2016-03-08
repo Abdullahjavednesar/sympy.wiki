@@ -36,6 +36,8 @@ I was introduced to Sympy in mid-January 2016,Since then I have been consistentl
 
 * **(Unmerged)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : i add `ValueError` in `Euler` for negative numbers.
 
+* **(Merged)** [PR #10659](https://github.com/sympy/sympy/pull/10659) : i fix Boolean rowsList or colsList output issue in `matrix`.
+
 * **(Rejected)** [PR ##10528](https://github.com/sympy/sympy/pull/10528) : my implementation was right but method is wrong then i was working with **Christopher Smith** and fix this issue in [PR #10574](https://github.com/sympy/sympy/pull/10574)
 
 * **(Merged)** [PR #10635](https://github.com/sympy/sympy/pull/10635) : i Solve boolean `Eq` evaluate problem.
@@ -47,3 +49,15 @@ I like to solve web related issue.Here is a list of all the merged,unmerged and 
 server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu for all version.
 
 * **(Unmerged)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
+
+
+# The Project
+## What I want to Achieve
+(TODO)
+
+##References
+* https://github.com/ipython/ipywidgets
+* http://mathematica.stackexchange.com/
+* http://home.iitk.ac.in/~dasgupta/MathBook/lmastertrans.pdf
+* http://www.wolfram.com/mathematica/
+* 
