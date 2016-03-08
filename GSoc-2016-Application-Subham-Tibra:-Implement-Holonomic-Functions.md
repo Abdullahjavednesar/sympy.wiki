@@ -105,17 +105,19 @@ We also need to form a class to represent Differential Operators as some of the 
 ## Proposed Design
 **Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
 ### Differential Operator
-We will be needing a basic class to represent Differential Operator. Addition of these operator will be same as SymPy Expression, so we just need to add the multiplication rule i.e.
+We will be needing a basic class to represent Differential Operator as a Holonomic function will be stored internally as it's annihilator. Addition of these operator will be same as SymPy Expression, so we just need to add the multiplication rule i.e.
 
     Dx*a(x) = a*Dx + Derivative(a(x), x)
 
-I propose to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
+I plan to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
 ### Holonomic Function
-Since a Holonomic Function is defined by the differential equation it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation as it's first argument and the variable for the function as second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
+Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
-    In []: f = Function('f')(x)
-    In []: g = x**2*diff(f) - f+ diff(diff(f))
-    In []: holonomic(g, x)
+In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside. 
+
+    In []: f = Function('f')(x) ; Dx = symbols('Dx')
+    In []: g = x**2*diff(f) - f + diff(diff(f))
+    In []: holonomic(g, x) ### or holonomic(x**2*Dx - 1 + Dx**2, x)
     Out []: holonomic(x**2*Derivative(f(x), x) - f(x) + Derivative(f(x), x, x), x)
 
     In []: holonomic(g, x, [1, 0], 1) #### Providing f(1) = 1 and f'(1) = 0
@@ -131,7 +133,7 @@ I plan to implement them using operator overloading i.e. defining `__add__`, `__
             1, f'(0) = 2, f''(0) = 1)
 
 ### Differentiation and Integration
-Integration is very straightforward, just multiply the annihilator by 'Dx' from the right. I planned to define functions `diff` and `integrate` in our class that takes an instance of holonomic function class as it's parameter and optional parameter the variable for which we differentiating. Similar is for integration.
+Integration is very straightforward, just multiply the annihilator by 'Dx' from the right. I have planned to define functions `diff` and `integrate` in our class that takes an instance of holonomic function class as it's parameter and optional parameter the variable for which we differentiating. Similar is for integration.
 
     In []: p = holonomic(diff(f) - f, x, [1])
     In []: p.diff(x)
@@ -153,5 +155,7 @@ As we got the differential equation and the initial conditions, any numerical me
     In []: p.evalf(1)
     Out []: 
 ## The Implementation
-### Holonomic Function
-TODO
+### Differential Operator
+I already have written a basic class that stores differential operator. We will use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring.
+### Holonomic Class
+The annihilator
