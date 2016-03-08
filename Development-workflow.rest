@@ -1032,22 +1032,31 @@ FAQ
 
 1.Where can I find Sympy video tutorials  to get familiar using the software.
 
-Ans: Visit `wiki/introduction-to-contributing <https://github.com/sympy/sympy/wiki/introduction-to-contributing#get-familiar-using-the-software>`_ .You can use any python debuggers like : PuDB, winpd , pdb etc.
+Ans: Visit `wiki/introduction-to-contributing <https://github.com/sympy/sympy/wiki/introduction-to-contributing#get-familiar-using-the-software>`_ .You can use any python debuggers like : PuDB, winpdb , pdb or any other, according to your convenience.
 
 2.How can I use Sympy git version directly ?
 
-Ans : Just clone the Sympy repo and run this, inside the cloned folder::
+Ans : Open your terminal::
 
+      $ git clone https://github.com/sympy/sympy.git
+      $ cd sympy
       $ bin/isympy 
+         (or)
+      $ python setupegg.py develop
+         (or)
+      $ python
+      >>> import sympy
 
 3.How can I test sympy locally?
 
-Ans : 
-    - To test whole codebase use this, in side the folder::
+Ans:
+
+- To test whole codebase use this, in side the folder::
 
        $ bin/test
 
-    - To test specific test file run::
+
+- To test specific test file run::
 
         $ bin/test sympy/module_name/tests/test_file_name
 
