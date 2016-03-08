@@ -82,10 +82,10 @@ An annihilator of a holonomic function is a operator L such that L acted on f, L
 
 The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a SymPy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
 # The Project and Implementation
-## AIM
-Our aim is to create a class that can represent a holonomic function and implement different operations:
+## The Idea
+The project is to create a class that can represent a holonomic function and implement different operations:
 
-Given two holonomic functions f(x) and g(x) which satisfies differential equation diffeq1 and diffeq2 with initial conditions list l1 and l2 respectively. Find a differential equation diffeq3 and initial conditions l3 for a function h(x) such that:
+Given two holonomic functions f(x) and g(x) which satisfies differential equation diffeq1 and diffeq2 with initial conditions list l1 and l2 respectively. We want to implement methods to find a differential equation diffeq3 and initial conditions l3 for a function h(x) such that:
 
 * **Addition** h(x) = f(x) + g(x)
 
@@ -109,11 +109,26 @@ I already have built a preliminary class to represent a Differential Operator. A
 
     Dx*a(x) = a*Dx + Derivative(a(x), x)
 
-I plan to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and override the Expressions's multiplication rule with the above mentioned one.
+I plan to use SymPy expressions as Differential Operators with `Dx` as a symbol for the generator and override the Expressions's multiplication rule, I have written the method for multilication of two operators. e.g.
+
+    In []: DifferentialOperator(Dx*x + 1)
+    Out []: DifferentialOperator(x*Dx + 2)
+
+    In []: DifferentialOperator(Dx*x + 1)*DifferentialOperator(x*Dx -1)
+    Out []: DifferentialOperator(x**2*Dx + 2*x*Dx -2)
+
 ### Holonomic Function
 Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as the second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
-In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside. 
+During initialisation `__init__` will set the parameters as the attributes of the holonomic function, In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside.
+
+    def  __init__(self, diffeq, x, init_cond, cond_point=0):
+        self.init_cond = init_cond ; self.cond_point = cond_point
+        if diffeq isinstance(DifferentialOperator):
+            self.annihilator = diffeq
+        else:
+            self.annihilator = difftoann(diffeq, x)
+    
 
     In []: f = Function('f')(x) ; Dx = symbols('Dx')
     In []: g = x**2*diff(f) - f + diff(diff(f))
@@ -170,5 +185,21 @@ TODO
 ## The Implementation
 ### Differential Operator
 I already have written a basic class that stores differential operator. We will use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring.
-### Holonomic Class
-The annihilator
+### Holonomic Function
+First I will create class holonomic with an initialiser `__init__`, if a differential equation is given, then it will be converted to an annihilator first and attribute self.annihilator will be assigned to it. Initial conditions will be stored as a vector as it is provided.
+### Addition
+I plan to implement the addition similar to what is implemented in sage's `lclm_linalg`. The algorithm works by first differentiating the equation `h(x) = f(x) + g(x)` `d1 + d2` times, where d1 and d2 are order for f and g respectively. Derivatives of the functions f and g higher than their order can be represented as a linear combination of derivatives up  to their order. Finally we make an ansatz of the differential equation and solve the linear system thus formed.
+
+    TODO
+
+
+### Multiplication
+TODO
+### Integration
+We just multiply the annihilator by 'Dx' from the right to get the annihilator of the integral.
+
+    In []: integrate(holonomic(Dx**2 + x*Dx -2, x), x)
+    Out []: holonomic( Dx**3 + x*Dx**2 - 2*Dx, x)
+
+### Application with a Algebraic Function
+
