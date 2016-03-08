@@ -148,7 +148,10 @@ Sage have a nice implementation of this `annihilator_of_composition`. I plan to 
     Out []: holonomic(diff(f) + f, x, [1])
 
 ### Numerical Computation at a point
-TODO
+As we got the differential equation and the initial conditions, any numerical method can be used, I plan to implement Runge-Kutta classical (4th order) method to get the numerical value at any point to required precision, A function `evalf` will be created inside the holonomic class.
+
+    In []: p.evalf(1)
+    Out []: 
 ## The Implementation
 ### Holonomic Function
 TODO
