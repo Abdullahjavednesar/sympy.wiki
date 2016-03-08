@@ -105,13 +105,13 @@ We also need to form a class to represent Differential Operators as some of the 
 ## Proposed Design
 **Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
 ### Differential Operator
-We will be needing a basic class to represent Differential Operator as a Holonomic function will be stored internally as it's annihilator. Addition of these operator will be same as SymPy Expression, so we just need to add the multiplication rule i.e.
+I already have built a preliminary class to represent a Differential Operator. A Holonomic function will be stored internally as it's annihilator with respect to the differential operator. Addition of these operator will be same as SymPy Expression, so we just need to add the multiplication rule i.e.
 
     Dx*a(x) = a*Dx + Derivative(a(x), x)
 
-I plan to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and we can override the Expressions's multiplication rule with ours.
+I plan to use SymPy expressions as Differential Operator with `Dx` as a symbol for the generator and override the Expressions's multiplication rule with the above mentioned one.
 ### Holonomic Function
-Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
+Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as the second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
 In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside. 
 
@@ -133,7 +133,7 @@ I plan to implement them using operator overloading i.e. defining `__add__`, `__
             1, f'(0) = 2, f''(0) = 1)
 
 ### Differentiation and Integration
-Integration is very straightforward, just multiply the annihilator by 'Dx' from the right. I have planned to define functions `diff` and `integrate` in our class that takes an instance of holonomic function class as it's parameter and optional parameter the variable for which we differentiating. Similar is for integration.
+Integration is pretty straightforward, just multiply the annihilator by 'Dx' from the right. I have planned to define instance methods `diff` and `integrate` in the holonomic class that takes an instance of holonomic function class as it's first parameter and an optional parameter is the variable for which we differentiating/integrating.
 
     In []: p = holonomic(diff(f) - f, x, [1])
     In []: p.diff(x)
@@ -150,10 +150,23 @@ Sage have a nice implementation of this `annihilator_of_composition`. I plan to 
     Out []: holonomic(diff(f) + f, x, [1])
 
 ### Numerical Computation at a point
+TODO
 As we got the differential equation and the initial conditions, any numerical method can be used, I plan to implement Runge-Kutta classical (4th order) method to get the numerical value at any point to required precision, A function `evalf` will be created inside the holonomic class.
 
     In []: p.evalf(1)
     Out []: 
+### Conversion from hypergeometric to holonomic function
+As I already would have implemented `ApplyAlg`, a function to find the annihilator after composition with an algebraic one, conversion to hypergeometric becomes very easy, we can formulate the annihilator of hypergeometric function 
+pFq(a, b, x) as:
+    
+    p = ( (x*Dx+a1)(x*Dx+a2)... ) - ( Dx(x*Dx+b1-1)(x*Dx+b2-1)... )
+
+Now we can use ApplyAlg
+    
+    In []: ApplyAlg( p, z, x)
+
+### Find formal power series and convert to hypergeometric or a linear combination of them
+TODO
 ## The Implementation
 ### Differential Operator
 I already have written a basic class that stores differential operator. We will use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring.
