@@ -1,4 +1,4 @@
-# Information
+## Information
 
 ### SciPy 2016,  Austin, Texas • July 11-17, 2016
 
@@ -7,20 +7,20 @@
 * [Tutorial Submission Instructions](http://scipy2016.scipy.org/ehome/146062/332967/?&&)
 * [Financial Aid](http://scipy2016.scipy.org/ehome/146062/332948/?&&)
 
-# Title
+## Title
 
 ### Symbolic Compution with Python using SymPy
 
-# Tutorial Topic 
+## Tutorial Topic 
 SymPy
 
-# Student's Python Knowledge Level *
+## Student's Python Knowledge Level *
 
 - [x] Beginner
 - [ ] Intermediate
 - [ ] Advanced
 
-# Please provide a detailed abstract of your tutorial: 
+## Please provide a detailed abstract of your tutorial: 
 
 SymPy is a pure Python library for symbolic mathematics. It aims to become a full-featured computer algebra system (CAS) while keeping the code as simple as possible in order to be comprehensible and easily extensible. SymPy is written entirely in Python and does not require any external libraries.
 
@@ -30,16 +30,16 @@ This knowledge should be enough for attendees to start using SymPy for solving m
 
 We expect attendees of this tutorial to have basic knowledge of Python and mathematics. However, any more advanced topics will be explained during presentation.
 
-# Give us a short bio of presenters
+## Give us a short bio of presenters
 > including relevant teaching experience. If you have recorded talks or tutorials available online, please include links. *
 
-## Ondřej Čertík
-## Jason K. Moore
-## Amit Kumar
+### Ondřej Čertík
+### Jason K. Moore
+### Amit Kumar
 
-# Please provide detailed setup instructions for all necessary software. * 
+## Please provide detailed setup instructions for all necessary software. * 
 
-# What skills are needed to successfully participate in your tutorial
+## What skills are needed to successfully participate in your tutorial
 > Please select one:
 
 - [ ] None
@@ -51,25 +51,25 @@ We expect attendees of this tutorial to have basic knowledge of Python and mathe
 - [ ] Matplotlib
 - [ ] C++
 
-# If other topics are a prerequisite, please explain further. 
+## If other topics are a prerequisite, please explain further. 
 
 TODO
 
-# Please provide a short Python program that can be used to verify whether a participants environment is set up correctly.
+## Please provide a short Python program that can be used to verify whether a participants environment is set up correctly.
 TODO
 
-# All tutorials will be reviewed for completeness a week prior to the conference. Do you foresee any problems meeting that deadline? * 
+## All tutorials will be reviewed for completeness a week prior to the conference. Do you foresee any problems meeting that deadline? * 
 No
 
-# Will you be available to help with setup instructions to your pre-tutorial email list in the week prior to your tutorial? 
+## Will you be available to help with setup instructions to your pre-tutorial email list in the week prior to your tutorial? 
 Yes
 
-# Would you like to be a member of the Program Committee?
+## Would you like to be a member of the Program Committee?
 
 - [ ] Yes
 - [x] No
 
-# Which domain would you like to review?
+## Which domain would you like to review?
 
 - [ ] General Track
 - [ ] Data Science
