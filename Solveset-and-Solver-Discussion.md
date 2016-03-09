@@ -134,6 +134,7 @@ One way of approaching a sequence like this is this:
 * Since a linear function will work fit  `a*n+b`, where  `a`  and  `b`  are arbitrary constants. To do this, set: `pi/6=a+b` (using the first term) and `pi/2=2*a+b` (using the second term), then solve for  `a`  and  `b` . Now you have a function that should represent all of the terms.
 
 So actually we need a method that can make general from from the given terms.
+Some part of above steps,I tried to implement here : https://github.com/sympy/sympy/pull/10713
 
 Right now `Sympy` 
 
@@ -235,6 +236,19 @@ http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
 
 Need to implement `log`,`exp` and `Pow` type equation solver efficiently.
 
+          >>> solveset((x+log(x))**2 - 5*(x+log(x)) + 6 ,x)
+         ⎧                               2                   ⎫
+         ⎨x | x ∊ ℂ ∧ -5⋅x + (x + log(x))  - 5⋅log(x) + 6 = 0⎬
+         ⎩                                                   ⎭
+
+so `solveset` can't handle transcendental equation.
+So first need to implement transcendental equation solver in solveset.Then we can solve `solveset(x+log(x)-3,x)`.
+
+          >>> solveset(x+log(x)-3,x)
+          {x | x ∊ ℂ ∧ x + log(x) - 3 = 0}
+
+We can solve above problem by factorizing `(x+log(x))**2 - 5*(x+log(x))`.
+
 ##  Multivariate polynomial equations
 
 If we have large expression ,that can be factorized then it should be better that, first we factorize the expression and then solve each factor.
@@ -251,17 +265,12 @@ If we can't factorize then one of the good way is _Solving Symbolic Equations wi
 Right now solveset can't solve multivariate polynomial equation system .
 For example : 
     
-       >>> solve([x*y -1 , 4*x**2 + y**2 -5],(x,y))
-      [(1/2, 2), (1, 1)]
-
-Even solve also don't give two more solutions 
-`(-1/2 , -2) and (-1,-1) `
 
 I found a good way to solve these types of equations in this link (page 9 example 2.2)
 http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf
 
 So here we need to construct a `Res(f1,f2 )` matrix.I hope this method will work for most of the equation.
-
+After the discussion I found that multivariate polynomial equation system can be solved using `solve_poly_system` in polysys.py so need to improve this method and implement in solveset.
 ## Handling large expression and nested operation
 
 sympy stuck when it get many symbols and operators in single expression during the execution.but works fine if we do this one by one means 
