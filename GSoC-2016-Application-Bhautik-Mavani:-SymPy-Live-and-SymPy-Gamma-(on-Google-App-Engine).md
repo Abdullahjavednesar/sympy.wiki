@@ -54,7 +54,7 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 
 # The Project
 ## Overview
-SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. Need to add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
+SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. I will add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
 
 ## Why this project?
 I would like to work on website and web application. I am very much familiar with Google App Engine. 
