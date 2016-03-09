@@ -57,7 +57,4 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 
 ##References
 * https://github.com/ipython/ipywidgets
-* http://mathematica.stackexchange.com/
-* http://home.iitk.ac.in/~dasgupta/MathBook/lmastertrans.pdf
-* http://www.wolfram.com/mathematica/
 * 
