@@ -3,6 +3,14 @@ These are the release notes for SymPy 1.0, which has not been released yet.
 This version of SymPy has been tested on Python 2.6, 2.7, 3.2, 3.3, 3.4, 3.5, and
 PyPy.
 
+Install SymPy with 
+
+    pip install -U sympy
+
+or if you use Anaconda
+
+    conda install sympy
+
 ## Major changes
 
 As a 1.0 release, there are some major changes, many of which are
