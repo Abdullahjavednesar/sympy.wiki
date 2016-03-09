@@ -14,7 +14,7 @@
 ## Personal and Programming Background
 Hi, I am Subham Tibra a second year undergraduate student at IIT Kharagpur, India. I'm pursuing a degree in Mathematics and Computing.
 
-I work on Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.
+I use Ubuntu 14.04 LTS with Sublime Text 3 as my primary text editor,I like it mainly because of it's user-friendly GUI and lot's of other cool features.
 
 I'm proficient in C and Python. I started programming in C but then I got introduced to Python and have been using it since then. I like Python because it is an interpreted language which gives you freedom to do so much things dynamically. Prototyping anything in Python is very easy and requires less man-work than any other programming language. You can focus more on programming and need not to worry about things like pointer and stuff.
 
@@ -34,25 +34,25 @@ I started contributing to SymPy in late January 2016 by solving Easy-to-Fix bugs
 
 (Merged) `dsolve() converts floats to integers/rationals #10379` [#10619](https://github.com/sympy/sympy/pull/10619)
 # Theory and Motivation
-A function is called holonomic if it satisfies a linear homogeneous ODE with polynomial coefficients. Technically, we can say that there must exist polynomials p0, p1, .... pr such that:
+A function is called holonomic if it satisfies a linear homogeneous ODE with polynomial coefficients. So there must exist polynomials `p0, p1, .... pr` such that:
 
-    p0(x)f(x) + p1(x)f'(x) + p2(x)f''(x) + · · · + pr(x)f'''..r times(x) = 0
+    p0(x)f(x) + p1(x)f'(x) + p2(x)f''(x) + · · · + pr(x)f^(r)(x) = 0
 
-These functions are generalization of hypergeometric functions and represents all algebraic, rational, polynomial and hypergeometric functions. (In Discrete case, a sequence is holonomic if it satisfies a linear homogeneous recurrence relation with polynomial coefficients.)
+Holonomic functions are generalization of hypergeometric functions and represents all algebraic, rational, polynomial and hypergeometric functions. (In Discrete cases, a sequence is holonomic if it satisfies a linear homogeneous recurrence relation with polynomial coefficients.)
 
 Examples of Holonomic Functions:
 
-* exp(x): f'(x) − f(x) = 0
+* `exp(x): f'(x) − f(x) = 0`
 
-* log(1 − x): (x − 1)f''(x) − f'(x) = 0
+* `log(1 − x): (x − 1)f''(x) − f'(x) = 0`
 
-* Fibonacci numbers, Factorial, Binomial Coefficients (Discrete Cases)
+* Fibonacci numbers, Factorial, Binomial Coefficients (Holonomic sequences)
 
 * Bessel functions, Hankel functions, Struve functions, Airy functions, Polylogarithms, Elliptic integrals, the Error function, Kelvin functions, Mathieu functions etc..
 
 Not all basic functions we know are holonomic e.g. tan(x), sec(x), Riemann Zeta function etc. are not holonomic.
 
-Holonomic functions are closed under addition, multiplication, differentiation, integration, application of a holonomic function to an algebraic function. i.e. applying these operations on holonomic functions then the resulting function is also holonomic.
+Holonomic functions are closed under addition, multiplication, differentiation, integration, composition with algebraic functions. These closure properties of holonomic functions are algorithmic , so if we are given two holonomic functions then the function constructed by applying these operations can be obtained using an algorithm. 
 
 The function is uniquely defined by the differential equation it satisfies and a set of initial conditions. Thus, the function can be easily represented by a matrix for coefficients of the polynomial in the differential equation and a vector of initial conditions.
 
@@ -81,7 +81,7 @@ An annihilator of a holonomic function is a operator L such that L acted on f, L
     annihilator(sin(x)) = Dx^2 + 1
 
 The fact that these functions cover a lot of usual mathematical functions we generally encounter and they have algorithmic closure properties (i.e. given annihilating operators of two holonomic functions f and g, an annihilating operator of a function h obtained defined by different operations can be determined using different algorithms.) and the easiness of representing them on a computer, makes them a powerful tool in computer algebra. As we know that the product of two hypergeometric functions is not generally hypergeometric, converting a SymPy expression into hypergeometric is not possible every time, but to holonomic is much more feasible as they can also be multiplied.
-# The Project and Implementation
+# The Project
 ## The Idea
 The project is to create a class that can represent a holonomic function and implement different operations:
 
@@ -102,6 +102,11 @@ Given two holonomic functions f(x) and g(x) which satisfies differential equatio
 Other than these basic operation, we want to compute the function's numerical value at any point, convert a SymPy expression tree to holonomic(may be not the complete expression, as much leaves as possible), since all hypergeometric functions are holonomic we want a method to convert hypergeometric function to holonomic and find a formal power series for a given holonomic function and then convert it to hypergeometric if possible or may be linear combination of those.
 
 We also need to form a class to represent Differential Operators as some of the algorithms can be easily formed using the concepts of annihilators.(ore_algebra package in sage have a good implementation for this.)
+## Implementation by Other CAS
+* **Sage**: Sages's package `ore_algebra` supports different operations on Ore polynomials. It supports addition(computing LCLM), product, power and composition with algebraic function
+* **Maple**: `gfun` in Maple has support for addition, multiplication, composition,convert to recurrence relation of Taylor coefficients
+* **Mathematica**: `HolonomicFunctions` package of mathematica deals with multivariate holonomic functions in general and `DifferentialRoot` has some basic implementation for it.
+
 ## Proposed Design
 **Note** The presented prototype for the API is tentative and the final API will be decided after discussing it with my mentor(s).
 ### Differential Operator
@@ -169,7 +174,7 @@ TODO
 As we got the differential equation and the initial conditions, any numerical method can be used, I plan to implement Runge-Kutta classical (4th order) method to get the numerical value at any point to required precision, A function `evalf` will be created inside the holonomic class.
 
     In []: p.evalf(1)
-    Out []: 
+    Out []:
 ### Conversion from hypergeometric to holonomic function
 As I already would have implemented `ApplyAlg`, a function to find the annihilator after composition with an algebraic one, conversion to hypergeometric becomes very easy, we can formulate the annihilator of hypergeometric function 
 pFq(a, b, x) as:
@@ -188,10 +193,22 @@ I already have written a basic class that stores differential operator. We will 
 ### Holonomic Function
 First I will create class holonomic with an initialiser `__init__`, if a differential equation is given, then it will be converted to an annihilator first and attribute self.annihilator will be assigned to it. Initial conditions will be stored as a vector as it is provided.
 ### Addition
-I plan to implement the addition similar to what is implemented in sage's `lclm_linalg`. The algorithm works by first differentiating the equation `h(x) = f(x) + g(x)` `d1 + d2` times, where d1 and d2 are order for f and g respectively. Derivatives of the functions f and g higher than their order can be represented as a linear combination of derivatives up  to their order. Finally we make an ansatz of the differential equation and solve the linear system thus formed.
+I plan to implement the addition similar to what is implemented in sage's `lclm_linalg`.We are given two holonomic functions `f, g` and their annihilators `F, G`, with orders `d1, d2` respectively. The LCLM(least common left multiple) of F and G is same as the annihilator of `f+g`. So one just needs to find the LCLM of F and G. To compute the LCLM, we need a0, a1, ... a(t-d1) and b0, b1, ... b(t-d2) such that:
 
-    TODO
+    (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F = (b0 + b1*Dx + ... b(t-d2)*Dx^(t-d2))*G     -(1)
+    (...) + (...)*Dx + ..... + (...)Dx^t = (...) + (...)*Dx + ..... + (...)*Dx^t
 
+The coefficients represented by `(...)` are linear combination of a0,a1.. and b0,b1... We start by taking `t= max(d1, d2)` and keep increasing it by 1 until a nontrivial solution is found. The LCLM then would be either the L.H.S or R.H.S in equation(1). Now, one just multiplies `(a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))` with `F`.
+
+    F = f.annihilator; G = g.annihilator
+    frows = [F, Dx*F, ... Dx**(t-d1)*F]
+    grows = [G, Dx*G, ... Dx**(t-d2)*G]
+    r = [[poly(expr).nth(i) for i in xrange(t+1)] for expr in (frow+grow)] + [[0 for q in xrange(t+1)]]
+    solve_linear_system(r)
+    
+First `t + 1 - d1` solutions will be `a0, a1, ..a(t-d1)`.
+    
+    lclm = (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F
 
 ### Multiplication
 TODO
@@ -202,4 +219,3 @@ We just multiply the annihilator by 'Dx' from the right to get the annihilator o
     Out []: holonomic( Dx**3 + x*Dx**2 - 2*Dx, x)
 
 ### Application with a Algebraic Function
-
