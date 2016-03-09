@@ -15,7 +15,8 @@ I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineeri
 I use Linux mint 17.3 "Rosa" as my primary work machine and **Atom** as my primary text editor because it's very promising new editor and provide a lot of new functionality.Sometimes I also use Sublime Text 3. I am very much familiar with Git and Github.
 
 ## Programming experience
-i have 3-year programming experience in web developing and 2-year programming experience in python. i have done 3-month internship as a web developer and 1-month internship as a game developer. i had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.
+i have 3-year programming experience in web developing and 2-year programming experience in python. i have done 3-month internship as a web developer and 1-month internship as a game developer. i had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.I feel very comfortable with
+numpy,pandas and Cython.
 
 ## Contribution to Sympy
 I was introduced to Sympy in mid-January 2016,Since then I have been consistently contributing and learning from the great community.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
@@ -52,9 +53,14 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 
 
 # The Project
-## What I want to Achieve
-(TODO)
+## Overview
+SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. Need to add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
+
+## Why this project?
+I would like to work on website and web application. I am very much familiar with Google App Engine. 
+(TODO) 
 
 ##References
+* https://github.com/sympy/sympy/wiki/Parsing
 * https://github.com/ipython/ipywidgets
-* 
+* https://github.com/jpivarski/svgfig
