@@ -16,7 +16,7 @@ I use Linux mint 17.3 "Rosa" as my primary work machine and **Atom** as my prima
 
 ## Programming experience
 i have 3-year programming experience in web developing and 2-year programming experience in python. i have done 3-month internship as a web developer and 1-month internship as a game developer. i had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.I feel very comfortable with
-numpy,pandas and Cython.
+numpy,pandas and Cython.I am very much familiar with Google App Engine. 
 
 ## Contribution to Sympy
 I was introduced to Sympy in mid-January 2016,Since then I have been consistently contributing and learning from the great community.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
@@ -57,7 +57,7 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. I will add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
 
 ## Why this project?
-I would like to work on website and web application. I am very much familiar with Google App Engine. 
+A website is the main face of the project which is the knowledge base where people understand about the project, learn and see the resources and consider a chance to join the community of growing developers and contribute back to the project. It helps reach a wider audience and a well designed website always attracts more users thus increasing the users and the chance of providing feedback and patches to the project.
 (TODO) 
 
 ##References
