@@ -54,10 +54,9 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 
 # The Project
 ## Overview
-SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. I will add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
+A website is the main face of the project which is the knowledge base where people understand about the project, learn and see the resources and consider a chance to join the community of growing developers and contribute back to the project. It helps reach a wider audience and a well designed website always attracts more users thus increasing the users and the chance of providing feedback and patches to the project. SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma. Sympy's plotting module currently only supports matplotlib as a backend. While matplotlib is a pretty good backend for general use.I will also implement a plotting backend for svgfig and integrate it with SymPy Live. This will allow us to plot functions on SymPy Live. I will add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change.
 
 ## Why this project?
-A website is the main face of the project which is the knowledge base where people understand about the project, learn and see the resources and consider a chance to join the community of growing developers and contribute back to the project. It helps reach a wider audience and a well designed website always attracts more users thus increasing the users and the chance of providing feedback and patches to the project.
 (TODO) 
 
 ##References
