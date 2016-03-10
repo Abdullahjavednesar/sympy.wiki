@@ -60,6 +60,5 @@ A website is the main face of the project which is the knowledge base where peop
 (TODO) 
 
 ##References
-* https://github.com/sympy/sympy/wiki/Parsing
 * https://github.com/ipython/ipywidgets
 * https://github.com/jpivarski/svgfig
