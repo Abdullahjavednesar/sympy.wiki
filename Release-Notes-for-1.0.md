@@ -1,4 +1,4 @@
-These are the release notes for SymPy 1.0, which has not been released yet.
+These are the release notes for SymPy 1.0.
 
 This version of SymPy has been tested on Python 2.6, 2.7, 3.2, 3.3, 3.4, 3.5, and
 PyPy.
