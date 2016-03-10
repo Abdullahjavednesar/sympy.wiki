@@ -79,11 +79,6 @@ our project.
 (What is the Status of this Idea in the Sympy Community currently, previous
 work done and Issues)
 
-**Potential Mentors**
-
-(Mentors that would be willing to mentor this project should list their names
-here)
-
 **Involved Software**
 
 (Any other Software Involved that would be required to implement your idea)
@@ -209,10 +204,6 @@ list of detailed issues can be found at [this
 issue](https://code.google.com/p/sympy/issues/detail?id=3631). You should take
 a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
-**Potential Mentors**
-
-Sudhanshu Mishra, Ondřej Čertík
-
 **Involved Software**
 
 None
@@ -303,10 +294,6 @@ Here's a brief list of things that needs to be done:
   improvements in the solvers as set module can be a universe in itself. Also
   there can be fundamental limits on the things you can do.
 
-**Potential Mentors**
-
-Ondřej Čertík, Amit Kumar
-
 **Involved Software**
 
 SymPy
@@ -381,8 +368,6 @@ https://github.com/sympy/sympy/pulls/cheatiiit. See
 https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some
 more details on this project (nothing has changed since that email thread).
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -435,10 +420,6 @@ sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
 **Status**
 
-**Potential Mentors**
-
-Ondřej Čertík
-
 **Involved Software**
 
 **Difficulty**
@@ -481,10 +462,6 @@ There is already a fast implementation called `rs_series` in SymPy. This
 project would extend it to work for all functions and then make it the default
 series expansion in SymPy.
 
-**Potential Mentors**
-
-Ondřej Čertík
-
 **Involved Software**
 
 SymPy
@@ -522,8 +499,6 @@ Calculus
   * "How To Use Cylindrical Algebraic Decomposition" by Manuel Kauers
 
 **Status**
-
-**Potential Mentors**
 
 **Involved Software**
 
@@ -563,8 +538,6 @@ Some Groebner bases algorithms, in particular F4, require strong linear
 algebra.  Thus, if you want to do that, you may have to first improve our
 matrices (see the ideas relating to this above).
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -599,8 +572,6 @@ factorization over finite fields.
 Some work on this may already be done. Take a look at
 `sympy/polys/factortools.py` in the SymPy source code.
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -628,8 +599,6 @@ Currently SymPy features efficient univariate polynomial arithmetic, GCD and
 factorization over Galois fields and integers (rationals). This is, however,
 insufficient in solving real life problems, and has limited use for symbolic
 integration and simplification algorithms.
-
-**Potential Mentors**
 
 **Involved Software**
 
@@ -668,8 +637,6 @@ type. It would be very convenient to support more classes of expressions, like
 (generalized) harmonic numbers etc. There is already an complete algorithm
 rational expression summation.
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -697,8 +664,6 @@ SymPy has a number of disconnected projects related to Tensor/Linear algebra.
 These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code
 generation), Geometric Algebra, Differential Geometry, Tensor Canonicalization,
 and various projects in Physics.
-
-**Potential Mentors**
 
 **Involved Software**
 
@@ -731,8 +696,6 @@ the ideas expressed in the following projects. Any other ideas are welcome.
 systems. The basic architecture for coordinate systems and vectors, as well as
 their interaction is ready.
 
-**Potential Mentors**
-
 **Involved Software**
 
 Python, Git
@@ -756,8 +719,6 @@ sympy.vector supports vector derivatives, but not proper functionality for
 vector integration - over lines, surfaces etc. For help, Prasoon's
 [PR](https://github.com/sympy/sympy/pull/2208) with his work in GSoC 2013 can
 be taken as a starting point.
-
-**Potential Mentors**
 
 **Involved Software**
 
@@ -789,10 +750,6 @@ singularity functions with an assortment of examples in the documentation.
 **Status**
 
 There is no previous work on this topic.
-
-**Potential Mentors**
-
-Jason Moore
 
 **Involved Software**
 
@@ -884,10 +841,6 @@ relation still allows quick calculation of the series coefficients.
 
 Nothing is implemented yet.
 
-**Potential Mentors**
-
-Ondřej Čertík, Fredrik Johansson (advice, possibly co-mentor)
-
 **Involved Software**
 
 SymPy
@@ -913,8 +866,6 @@ in this area. If you have questions about this, please contact Ondřej Čertík.
 
 **Status**
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -936,10 +887,6 @@ so.
 **Status**
 
 There is no previous work on this topic.
-
-**Potential Mentors**
-
-Jason Moore
 
 **Involved Software**
 
@@ -974,10 +921,6 @@ both the entire SymPy codebase and the Mechanics package.
 
 There is no previous work on this topic.
 
-**Potential Mentors**
-
-Jason Moore
-
 **Involved Software**
 
 Python, Git
@@ -1010,10 +953,6 @@ There has been some work on this in the SymEngine project. There are some
 benchmarks that test matrix differentiation speed and the like. Please ask on
 the mailing list about the previous work.
 
-**Potential Mentors**
-
-Jason Moore, Ondřej Čertík
-
 **Involved Software**
 
 C++, Python, CMake, Git
@@ -1040,10 +979,6 @@ constants, exogenous inputs, mass matrix, right hand side, etc.
 **Status**
 
 There has been no work on this project yet.
-
-**Potential Mentors**
-
-Jason Moore
 
 **Involved Software**
 
@@ -1076,10 +1011,6 @@ It may be worth looking into using existing parser technology, for example
 
 There has been no work on this project yet.
 
-**Potential Mentors**
-
-Jason Moore
-
 **Involved Software**
 
 Python, Git, Autolev, other
@@ -1108,10 +1039,6 @@ generation should run as fast as possible.
 
 We have support for a number of backends and basic code gen classes in place.
 There is work on updating the system ongoing. Please ask on the mailing list.
-
-**Potential Mentors**
-
-Jason Moore
 
 **Involved Software**
 
@@ -1142,8 +1069,6 @@ parsing ideas on this page, as well as [[Parsing]].
 
 **Status**
 
-**Potential Mentors**
-
 **Involved Software**
 
 **Difficulty**
@@ -1168,10 +1093,6 @@ know about it.
 We have a setup for benchmarking but it has very few benchamrks.
 
 https://github.com/sympy/sympy_benchmarks
-
-**Potential Mentors**
-
-Jason Moore
 
 **Involved Software**
 
@@ -1216,8 +1137,6 @@ A very approximate difficulty guesstimate is given.
 
 **Status**
 
-**Potential Mentors**
-
 **Involved Software**
 
 HTML, Javascript, CSS, Python
@@ -1257,8 +1176,6 @@ Look at Mathics (http://www.mathics.org/) for inspiration.
 
 **Status**
 
-**Potential Mentors**
-
 **Involved Software**
 
 HTML, Javascript, CSS, Python
@@ -1295,10 +1212,6 @@ calculus module.
 
 Integrals, limits are not currently implemented in SymEngine.
 
-**Potential Mentors**
-
-Ondřej Čertík
-
 **Involved Software**
 
 C++, Cmake, Git
@@ -1325,10 +1238,6 @@ in the implementation.
 
 Assumptions are not currently implemented in SymEngine.
 
-**Potential Mentors**
-
-Ondřej Čertík
-
 **Involved Software**
 
 C++, CMake, Git
@@ -1353,10 +1262,6 @@ expressions.
 Series expansion, as implemented in SymEngine, lack several features like full
 multivariate expansion through differentiation, and the whole function zoo
 available in SymPy.
-
-**Potential Mentors**
-
-Ondřej Čertík, Shivam Vats
 
 **Involved Software**
 
@@ -1407,10 +1312,6 @@ For now we use Piranha (LGPL) and Flint (GPL) libraries to handle polynomial
 arithmetics. Piranha works very well in general, so it's not as high priority
 to have our own (BSD licensed) implementation.
 
-**Potential Mentors**
-
-Ondřej Čertík, Shivam Vats
-
 **Involved Software**
 
 C++, CMake, Git
@@ -1435,10 +1336,6 @@ robust solvers that are done right in SymPy.
 **Status**
 
 Solvers are not present currently in SymEngine
-
-**Potential Mentors**
-
-Ondřej Čertík
 
 **Involved Software**
 
@@ -1471,10 +1368,6 @@ SymEngine only implements very fast symbolic manipulation.
 
 Currently the basic Python wrappers provide seamless integration with SymPy.
 
-**Potential Mentors**
-
-Ondřej Čertík
-
 **Involved Software**
 
 C++, CMake, Git
@@ -1504,10 +1397,6 @@ SciRuby organisation may also accept the student working in this project.
 
 The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abinash's GSoC. Have a look at the [blog post](http://sciruby.com/blog/2015/08/17/ruby-wrappers-for-symengine/). Improve them by wrapping the rest of SymEngine.
 
-**Potential Mentors**
-
-Abinash Meher, Ondřej Čertík
-
 **Involved Software**
 
 Ruby, C++, CMake, Git
@@ -1532,10 +1421,6 @@ the student working in this project.
 
 The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl),
 currently support only the very basic SymEngine classes
-
-**Potential Mentors**
-
-Ondřej Čertík
 
 **Involved Software**
 
