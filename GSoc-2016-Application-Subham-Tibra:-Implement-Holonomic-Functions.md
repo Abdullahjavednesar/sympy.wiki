@@ -211,7 +211,11 @@ First `t + 1 - d1` solutions will be `a0, a1, ..a(t-d1)`.
     lclm = (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F
 
 ### Multiplication
-TODO
+To find the annihilator of `fg`, a linear system in `f.g, Dx.(fg), Dx^2.(fg), ... Dx^(d1*d2).(fg)` will be made, the product rule is as follows:
+
+    Dx.(fg) = (Dx.f)g + f(Dx.g)
+
+The coefficient of (Dx^i.f)*(Dx^j.g) in Dx^k.(fg) can be found by this rule and the terms having `Dx^d1.f` and `Dx^d2.g` can be replaced by lower degree terms from the annihilator of f and g. Finally the ansatz of `d1*d2+1` will be solved.
 ### Integration
 We just multiply the annihilator by 'Dx' from the right to get the annihilator of the integral.
 
