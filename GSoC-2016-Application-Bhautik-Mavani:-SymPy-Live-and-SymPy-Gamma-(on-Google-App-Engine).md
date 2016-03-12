@@ -27,7 +27,7 @@ I was introduced to Sympy in mid-January 2016,Since then I have been consistentl
 
 * **(Merged)** [PR#10543](https://github.com/sympy/sympy/pull/10543) : i add `_eval_is_finite` in `zeta`.
 
-* **(Unmerged)** [PR #10611](https://github.com/sympy/sympy/pull/10611) : i fix `TypeError` when match result is None in `manualintegrate`.
+* **(Pending)** [PR #10611](https://github.com/sympy/sympy/pull/10611) : i fix `TypeError` when match result is None in `manualintegrate`.
 
 * **(Merged)** [PR #10664](https://github.com/sympy/sympy/pull/10664) : i fix `printing` mistake in `poly`.
 
@@ -35,7 +35,7 @@ I was introduced to Sympy in mid-January 2016,Since then I have been consistentl
 
 * **(Merged)** [PR #10461](https://github.com/sympy/sympy/pull/10461) : that's more complicated issue.my PR is merged in [PR #10629](https://github.com/sympy/sympy/pull/10629).
 
-* **(Unmerged)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : i add `ValueError` in `Euler` for negative numbers.
+* **(Pending)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : i add `ValueError` in `Euler` for negative numbers.
 
 * **(Merged)** [PR #10659](https://github.com/sympy/sympy/pull/10659) : i fix Boolean rowsList or colsList output issue in `matrix`.
 
@@ -46,10 +46,10 @@ I was introduced to Sympy in mid-January 2016,Since then I have been consistentl
 ## Contribution to sympy_doc
 I like to solve web related issue.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
 
-* **(Unmerged)** [PR #19](https://github.com/sympy/sympy_doc/pull/19) : I read `releases.txt` file from Sympy 
+* **(Pending)** [PR #19](https://github.com/sympy/sympy_doc/pull/19) : I read `releases.txt` file from Sympy 
 server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu for all version.
 
-* **(Unmerged)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
+* **(Pending)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
 
 
 # The Project
