@@ -3,12 +3,19 @@
 ## Basic Information-:
 
 **Name:** Ashutosh Saboo
+
 **Email:** ashutosh.saboo96@gmail.com
+
 **University:** BITS Pilani, India
+
 **Gitter/IRC:** ashutoshsaboo
+
 **GitHub:** [ashutoshsaboo](https://github.com/ashutoshsaboo)
+
 **StackOverflow:** [ashutoshsaboo](https://stackoverflow.com/users/4402874/ashutosh-saboo)
+
 **Timezone:** IST (UTC +5:30)
+
 **Branch:** Pursuing M.Sc (Hons.) Mathematics + B.Tech Computer Science
 
 ## Open Source Contributions-:
