@@ -58,8 +58,6 @@ A website is the main face of the project which is the knowledge base where peop
 
 ## Why this project?
 I would like to build scalable website and web application.I am very much familiar with natural language processing.i have been working on NLTK from last one year. I have done Data Analysis and Statistics course on coursera.
-(TODO)
-
 
 ##References
 * https://spacy.io/
