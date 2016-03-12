@@ -8,48 +8,52 @@
 **Time-zone**: UTC + 5:30
 
 ##Personal Background
-I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineering at Dhirubhai Ambani Institute of Information & Communication Technology, India. i like to develop scalable website and web application.
+I am a 3rd year undergraduate pursuing B.Tech. in Computer Science and Engineering at Dhirubhai Ambani Institute of Information & Communication Technology, India. I like to develop scalable website and web application.
 
 # Programming details
 ## Platform details
 I use Linux mint 17.3 "Rosa" as my primary work machine and **Atom** as my primary text editor because it's very promising new editor and provide a lot of new functionality.Sometimes I also use Sublime Text 3. I am very much familiar with Git and Github.
 
 ## Programming experience
-i have 3-year programming experience in web developing and 2-year programming experience in python. i have done 3-month internship as a web developer and 1-month internship as a game developer. i had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. i am doing programming using python and java.I feel very comfortable with
+I have 3-year programming experience in web developing and 2-year programming experience in python. I have done 3-month internship as a web developer and 1-month internship as a game developer. I had developed more then 6 web app and two website using HTML,CSS,javascript(es5 and es6),AngularJS,Jquery,BackboneJS,React,Bootstrap,materialize,material-UI in Front-end and Django,NodeJS in Back-end using database MongoDB and Mysql. I am doing programming using python and java.I feel very comfortable with
 numpy,pandas and Cython.I am very much familiar with Google App Engine. 
 
 ## Contribution to Sympy
 I was introduced to Sympy in mid-January 2016,Since then I have been consistently contributing and learning from the great community.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
 
-* **(Merged)** [PR #10615](https://github.com/sympy/sympy/pull/10664) : i see that `eulerline` property is missing in Triangle so i add that in Triangle.
+* **(Merged)** [PR #10615](https://github.com/sympy/sympy/pull/10615) : I see that `eulerline` property is missing in Triangle so i add that in Triangle.
 
-* **(Rejected)** [PR #10569](https://github.com/sympy/sympy/pull/10569) : my implementation was right but method is wrong then i was working with **Christopher Smith** and fix this issue in [PR #10581](https://github.com/sympy/sympy/pull/10581)
+* **(Merged)** [PR#10543](https://github.com/sympy/sympy/pull/10543) : I add `_eval_is_finite` in `zeta`.
 
-* **(Merged)** [PR#10543](https://github.com/sympy/sympy/pull/10543) : i add `_eval_is_finite` in `zeta`.
+* **(Open)** [PR #10611](https://github.com/sympy/sympy/pull/10611) : I fix `TypeError` when match result is None in `manualintegrate`.
 
-* **(Pending)** [PR #10611](https://github.com/sympy/sympy/pull/10611) : i fix `TypeError` when match result is None in `manualintegrate`.
+* **(Merged)** [PR #10581](https://github.com/sympy/sympy/pull/10581) : I was working with **Christopher Smith** and fix this issue and closed [PR #10569](https://github.com/sympy/sympy/pull/10569). we added TypeError in Boolean addition and multiplication.
 
-* **(Merged)** [PR #10664](https://github.com/sympy/sympy/pull/10664) : i fix `printing` mistake in `poly`.
+* **(Merged)** [PR #10664](https://github.com/sympy/sympy/pull/10664) : I fix `printing` mistake in `poly`.
 
-* **(Rejected)** [PR #10687](https://github.com/sympy/sympy/pull/10687) : in this PR i was working with **Christopher Smith** see [PR #10644](https://github.com/sympy/sympy/pull/10644).
+* **(Open)** [PR #10687](https://github.com/sympy/sympy/pull/10687) : In this PR i was working with **Christopher Smith** see [PR #10644](https://github.com/sympy/sympy/pull/10644).
 
-* **(Merged)** [PR #10461](https://github.com/sympy/sympy/pull/10461) : that's more complicated issue.my PR is merged in [PR #10629](https://github.com/sympy/sympy/pull/10629).
+* **(Merged)** [PR #10461](https://github.com/sympy/sympy/pull/10461) : That's more complicated issue.my PR is merged in [PR #10629](https://github.com/sympy/sympy/pull/10629).
 
-* **(Pending)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : i add `ValueError` in `Euler` for negative numbers.
+* **(Open)** [PR #10624](https://github.com/sympy/sympy/pull/10624) : I added `ValueError` in `Euler` for negative numbers.
 
-* **(Merged)** [PR #10659](https://github.com/sympy/sympy/pull/10659) : i fix Boolean rowsList or colsList output issue in `matrix`.
+* **(Merged)** [PR #10635](https://github.com/sympy/sympy/pull/10635) : I Solve boolean `Eq` evaluate problem.
 
-* **(Rejected)** [PR ##10528](https://github.com/sympy/sympy/pull/10528) : my implementation was right but method is wrong then i was working with **Christopher Smith** and fix this issue in [PR #10574](https://github.com/sympy/sympy/pull/10574)
+* **(Merged)** [PR #10574](https://github.com/sympy/sympy/pull/10574) : I was working with **Christopher Smith** and fix this issue and closed [PR #10528](https://github.com/sympy/sympy/pull/10528).
 
-* **(Merged)** [PR #10635](https://github.com/sympy/sympy/pull/10635) : i Solve boolean `Eq` evaluate problem.
+* **(Closed)** [PR #10604](https://github.com/sympy/sympy/pull/10604) : I fixes assumptions bug in ask but I doing this in wrong section.
+
+* **(Open)** [PR #10525](https://github.com/sympy/sympy/pull/10525) : I modify equalLengths function.
+
+* **(Merged)** [PR #10659](https://github.com/sympy/sympy/pull/10659) : I fix Boolean rowsList or colsList output issue in `matrix`.
 
 ## Contribution to sympy_doc
 I like to solve web related issue.Here is a list of all the merged,unmerged and rejected pull requests in chronological order.
 
-* **(Pending)** [PR #19](https://github.com/sympy/sympy_doc/pull/19) : I read `releases.txt` file from Sympy 
+* **(Open)** [PR #19](https://github.com/sympy/sympy_doc/pull/19) : I read `releases.txt` file from Sympy 
 server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu for all version.
 
-* **(Pending)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
+* **(Open)** [PR #18](https://github.com/sympy/sympy_doc/pull/18) : I add `latest` docs link on all old version's header.
 
 
 # The Project
