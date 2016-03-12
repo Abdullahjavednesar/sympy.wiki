@@ -34,15 +34,20 @@ We expect attendees of this tutorial to have basic knowledge of Python and mathe
 > including relevant teaching experience. If you have recorded talks or tutorials available online, please include links. *
 
 ### Ondřej Čertík
+Ondřej is the original author of SymPy, that he started in 2007. He earned his Ph.D. in Chemical Physics from University of Nevada, Reno in 2012, then he started as a PostDoc at Los Alamos National Laboratory (LANL) and was converted to a staff scientist there a year later. Ondřej uses Fortran and C++ for high performance production codes and Python for visualization, symbolic and numeric computation, and other tasks. He has co-taught a tutorial on SymPy at the SciPy 2013 conference.
+
 ### Jason K. Moore
+Jason is a developer with both the SymPy and PyDy projects. He utilizes both packages to run optimal control algorithms for biomechanical systems, in particular data driven powered prosthetic designs. He is a strong proponent for Open Science and has a PhD in Mechanical and Aerospace Engineering from UC Davis. Jason has given numerous scientific talks, been an undergraduate lecturer, is a certified Software Carpentry instructor, and lead several scientific computing workshops including tutorials at PyCon and SciPy in the past.
+
 ### Amit Kumar
+Amit is a developer of SymPy. He is involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 improving the solvers and sets module. Amit has given talks at PyDelhi Conference, assisted the SymPy workshop at PyCon India 2015 and also taught a tutorial on SymPy at FOSSASIA 2016 conference at Singapore. 
 
 ## Please provide detailed setup instructions for all necessary software. * 
 
 ## What skills are needed to successfully participate in your tutorial
 > Please select one:
 
-- [ ] None
+- [x] None
 - [ ] Numpy basics
 - [ ] Numpy advanced
 - [ ] SciPy
@@ -56,7 +61,10 @@ We expect attendees of this tutorial to have basic knowledge of Python and mathe
 TODO
 
 ## Please provide a short Python program that can be used to verify whether a participants environment is set up correctly.
-TODO
+
+```
+from sympy import *
+```
 
 ## All tutorials will be reviewed for completeness a week prior to the conference. Do you foresee any problems meeting that deadline? * 
 No
@@ -76,7 +84,7 @@ Yes
 - [ ] HPC
 - [ ] Earth & Space Sciences
 - [ ] Biology & Medicine
-- [ ] Engineering
+- [x] Engineering
 - [ ] Social Sciences
 - [ ] Special Purpose Databases
 - [ ] Education
