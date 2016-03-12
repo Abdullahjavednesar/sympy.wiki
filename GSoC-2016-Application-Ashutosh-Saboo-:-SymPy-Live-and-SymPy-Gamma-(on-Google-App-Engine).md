@@ -31,7 +31,7 @@ Ever since I started, I have been learning, and trying to give my best to contri
 
 ### Contributions to FossAsia-:
 
-Solved **8 Issues** in Total. 
+Solved **8 Issues** in Total for **FossAsia**. 
 
 1. [#33](https://github.com/fossasia/fossasia.org/pull/33) : Added `Instagram` links at relevant locations. 
 
