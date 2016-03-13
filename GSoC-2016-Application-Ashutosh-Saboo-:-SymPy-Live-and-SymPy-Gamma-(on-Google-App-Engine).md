@@ -71,12 +71,12 @@ I generally prefer to use Ubuntu for development purposes. I use Sublime Text an
 
 Being a Mathematics + Computer Science, undergrad I have done several courses which may be of relevance to SymPy in general-:
 
-`* Discrete Mathematics
- * Abstract Algebra 1 - Deals with Group Theory and Ring Theory
- * Abstract Algebra 2 - A very advanced successor of Algebra 1. Deals with Galois Theory, Euler's Construction Lemmas, Explains Factorization in general in every field/ring
- * Graph Theory 
- * Cryptography Project Course - Worked under the guidance of a professor for studying on the details of several security mechanisms
- * Image Processing Project Course - Working under the guidance of a professor for implementing better and efficient image processing algorithms, and creating a product out of it`
+` * Discrete Mathematics`
+ `* Abstract Algebra 1 - Deals with Group Theory and Ring Theory`
+ `* Abstract Algebra 2 - A very advanced successor of Algebra 1. Deals with Galois Theory, Euler's Construction Lemmas, Explains Factorization in general in every field/ring`
+ `* Graph Theory `
+ `* Cryptography Project Course - Worked under the guidance of a professor for studying on the details of several security mechanisms`
+ `* Image Processing Project Course - Working under the guidance of a professor for implementing better and efficient image processing algorithms, and creating a product out of it`
 
 Other than these courses, I prefer to work and study on different kind of projects, out of my interest. I have been currently working a lot on `Image Processing`, as well as `Algebra`. I have nearly an experience of around an year in Web Development, with experience in different web frameworks like Django, Flask as well. Apart from this, I like to develop and implement new things using Python. I started coding when I was in 11th in C, and I have a good experience in coding using Python, C, C++. I have also worked with Java, and Android. 
 
