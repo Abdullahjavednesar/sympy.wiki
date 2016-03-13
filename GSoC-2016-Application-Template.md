@@ -26,7 +26,7 @@ that the text editor there is not the best for making things look nice
 formatting-wise.  We are more concerned with the content of your application,
 and that it is readable.
 
-You may be able to get equivalent formatting in Melange from the wiki by
+You may be able to get equivalent formatting in the GSoC portal from the wiki by
 copying the webpage contents or messing with the HTML source, but you
 shouldn't worry about it too much.
 
@@ -55,7 +55,7 @@ You the person
   - GitHub username
   - Any other user name you want us to know about
 
-Also, please use your full real name in your Melange profile, so that it
+Also, please use your full real name in your GSoC portal profile, so that it
 appears in the proposal list.
 
 You the programmer
