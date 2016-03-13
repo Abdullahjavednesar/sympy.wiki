@@ -61,7 +61,17 @@ Participating in GSoC, will most importantly expose me to the talented open sour
 
 ### Execution-:
 
-1. 
+The objective of this project is to improve the functionalities involved in SymPy Live or SymPy Gamma. I would personally prefer to go about only improving SymPy Gamma as a part of GSoC. If we manage to add certain necessary functionalities to SymPy Gamma, like Improve the Parser of the site, and implement Natural Language Processing on SymPy Gamma, to ensure that it understand's user's input much more easily, and produces the relevant output, then SymPy Gamma can become much more user-friendly for the general users, as well as since, it has features like it displays the integration steps, which Wolfram offers to only it's paid users, and also that since SymPy as a CAS is getting developed and improved at a good rate, We can surely expect SymPy Gamma to attain a huge popularity in the coming years. Users may even start to prefer SymPy Gamma over Wolfram Alpha in the coming years, because SymPy Gamma offers the users so many features completely free of cost which Wolfram Alpha offers to it's paid customers. If SymPy Gamma is developed and the important features like those that I mentioned above, are added to SymPy Gamma, then SymPy Gamma can get a very good popularity in the coming years. That is the reason why I want to focus solely on SymPy Gamma as a part of this GSoC, and improve it to the best possible. 
+
+Here are some ideas which I feel need to be implemented as a part of this project-:
+
+1. Improving the parser of SymPy Gamma : For instance, if we type `plot sinx`, then it pops up with an error, and that `plot sin(x)` produces the required result. As a part of this project, I want to go about improving this parsing issue of SymPy Gamma. 
+
+2. Implementing NLP in SymPy Gamma : Wolfram Alpha has this nice feature, that it detects simple English input given by users, and displays the output accordingly. As a part of improvement of SymPy Gamma, I would go about implementing NLP as well, and converting the normal English based input, to the corresponding SymPy input, and then producing the corresponding result. 
+
+3. Addition of a Math Input Keyboard : This is another addition which will ensure the user-friendliness for the users. Wolfram Alpha offers this feature, only to it's paid users. There will be a Math Input keyboard, which will have all the Math symbols, like those of `differentiation`,`integration`,`limit` etc. Users can use those symbols for providing input, and then the symbols will be parsed to SymPy code, which will then produce the corresponding output. This will be in addition, to the text-only input which users can give. 
+
+4. Improving the Design : The Design and UI of SymPy Gamma can be improved drastically. For instance, with the plot function in SymPy, when the resulting graph of plot function is displayed, we can add an interactive feature, to ask user to input in what ranges of values does he want the graph to be displayed. Upon entering the values, and submitting the same, the `plot()` function can be called with the constrained initial and final values of `x`, to display the new graph. Design of SymPy Gamma can also be improved.
 
 ### Background and Programming Skills-:
 
