@@ -57,8 +57,46 @@ Right from the time I started contributing to Open Source, I have found immense 
 
 Participating in GSoC, will most importantly expose me to the talented open source contributors as well, which will help me a lot, in developing new skills, and learning from them about Problem Solving, in general. 
 
-###Project Details-:
+### Project Details-:
 
 ### Execution-:
 
 1. 
+
+### Background and Programming Skills-:
+
+I am a second year undergraduate student from BITS Pilani, India, currently pursuing M.Sc (Hons.) Mathematics + B.Tech Computer Science. I started getting familiar to the code-base of several Open Source organizations about 3 months ago, and contributing particularly to SymPy as well about 2.5 months ago. 
+
+I generally prefer to use Ubuntu for development purposes. I use Sublime Text and Atom for development. 
+
+Being a Mathematics + Computer Science, undergrad I have done several courses which may be of relevance to SymPy in general-:
+
+`* Discrete Mathematics
+ * Abstract Algebra 1 - Deals with Group Theory and Ring Theory
+ * Abstract Algebra 2 - A very advanced successor of Algebra 1. Deals with Galois Theory, Euler's Construction Lemmas, Explains Factorization in general in every field/ring
+ * Graph Theory 
+ * Cryptography Project Course - Worked under the guidance of a professor for studying on the details of several security mechanisms
+ * Image Processing Project Course - Working under the guidance of a professor for implementing better and efficient image processing algorithms, and creating a product out of it`
+
+Other than these courses, I prefer to work and study on different kind of projects, out of my interest. I have been currently working a lot on `Image Processing`, as well as `Algebra`. I have nearly an experience of around an year in Web Development, with experience in different web frameworks like Django, Flask as well. Apart from this, I like to develop and implement new things using Python. I started coding when I was in 11th in C, and I have a good experience in coding using Python, C, C++. I have also worked with Java, and Android. 
+
+Here are some of my Open Source Projects-:
+
+* [Droplet](https://github.com/ashutoshsaboo/droplet) - A **local sharing Web Based client** (Similar in concept to **Direct Connect Clients** like, [Apex DC++](https://www.apexdc.net/) ), dedicated solely for **movie sharing** in our campus, with the advantage that movie details and reviews are displayed for each movie. Users can share their movies, and download movies at very high speeds. Hashes are used to implement file sharing. This was implemented by me, along with my 3 other friends. We developed this locally, and after this project I started to use GitHub after understanding it's importance. This code on the GitHub repository, contains the fully completed back-end for Droplet, which was implemented in **Python**. 
+
+* [CodeScan](https://github.com/ashutoshsaboo/codescan) - Implemented a Open Source **Bar-Code / QR Code Scanning Android App**, which scans the Bar-Code or QR Code and then automatically, searches on Google and displays the search results to the user. 
+
+* [Flaskr](https://github.com/ashutoshsaboo/flaskr) - Implemented a Form Based Web App based in **Flask**, which displays the relevant results, upon submission of inputs. 
+
+* [DjangoMail](https://github.com/ashutoshsaboo/djangomail) - A newsletter registration page implemented using **Django**, which sends a mail to the user upon successful registration of the newsletter. 
+
+* [Speech Analyzer](https://github.com/ashutoshsaboo/speechanalyzer) - Analyzes the live recording of speech of a person, and finds the verbs, adverbs, nouns, adjectives, proper nouns etc in his speech. Implemented using **Natural Language Processing (NLP) and Python**
+
+* [GenSubs](https://github.com/ashutoshsaboo/GenSubs) - Generates the subtitles of any video, and highlights the verbs, adverbs, nouns, adjectives, proper nouns etc in every sentence spoken in the video. Implemented using **Natural Language Processing (NLP) and Python** 
+
+Apart from these, I am currently working on a **Image Processing** project, under a professor, at my campus. For the same, here are the things that I have implemented so far-:
+
+I generally prefer to use C/C++ for learning purposes. Although, Since Python is an interpreted language, which has a lot of libraries available, as well as a lot of support online (on help forums like [StackOverflow](https://stackoverflow.com/) ), and hence I prefer it for implementing something new. For prototyping one of the products that I am planning to create under my Image Processing project, I am myself using Python along with OpenCV for prototyping it, and then we plan to use C to finally model it. 
+
+I've been using Git since about 1.5 years (after we completed the back-end of Droplet, as mentioned above), and I feel I have mastered the basics. I am completely adjusted to the Git Workflow now. 
+
