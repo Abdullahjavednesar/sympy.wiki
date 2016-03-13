@@ -71,12 +71,12 @@ I generally prefer to use Ubuntu for development purposes. I use Sublime Text an
 
 Being a Mathematics + Computer Science, undergrad I have done several courses which may be of relevance to SymPy in general-:
 
-`     * Discrete Mathematics` <br>
-     * Abstract Algebra 1 - Deals with Group Theory and Ring Theory <br>
-     * Abstract Algebra 2 - A very advanced successor of Algebra 1. Deals with Galois Theory, Euler's Construction Lemmas, Explains Factorization in general in every field/ring <br>
-     * Graph Theory  <br>
-     * Cryptography Project Course - Worked under the guidance of a professor for studying on the details of several security mechanisms <br>
-     * Image Processing Project Course - Working under the guidance of a professor for implementing better and efficient image processing algorithms, and creating a product out of it `<br>
+1. **Discrete Mathematics** 
+2. **Abstract Algebra 1** - Deals with Group Theory and Ring Theory 
+3. **Abstract Algebra 2** - A very advanced successor of Algebra 1.Deals with Galois Theory, Euler's Construction Lemmas, Explains Factorization in general in every field/ring 
+4. **Graph Theory**  
+5. **Cryptography Project Course** - Worked under the guidance of a professor for studying on the details of several security mechanisms 
+6. **Image Processing Project Course** - Working under the guidance of a professor for implementing better and efficient image processing algorithms, and creating a product out of it 
 
 Other than these courses, I prefer to work and study on different kind of projects, out of my interest. I have been currently working a lot on `Image Processing`, as well as `Algebra`. I have nearly an experience of around an year in Web Development, with experience in different web frameworks like Django, Flask as well. Apart from this, I like to develop and implement new things using Python. I started coding when I was in 11th in C, and I have a good experience in coding using Python, C, C++. I have also worked with Java, and Android. 
 
@@ -99,4 +99,3 @@ Apart from these, I am currently working on a **Image Processing** project, unde
 I generally prefer to use C/C++ for learning purposes. Although, Since Python is an interpreted language, which has a lot of libraries available, as well as a lot of support online (on help forums like [StackOverflow](https://stackoverflow.com/) ), and hence I prefer it for implementing something new. For prototyping one of the products that I am planning to create under my Image Processing project, I am myself using Python along with OpenCV for prototyping it, and then we plan to use C to finally model it. 
 
 I've been using Git since about 1.5 years (after we completed the back-end of Droplet, as mentioned above), and I feel I have mastered the basics. I am completely adjusted to the Git Workflow now. 
-
