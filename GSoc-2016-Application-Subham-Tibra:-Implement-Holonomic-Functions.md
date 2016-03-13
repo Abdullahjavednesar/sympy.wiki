@@ -119,18 +119,18 @@ I already have built a preliminary class to represent a Differential Operator. A
     Dx*a(x) = a*Dx + Derivative(a(x), x)
 
 I plan to use SymPy expressions as Differential Operators with `Dx` as a symbol for the generator and override the Expressions's multiplication rule, I have written the method for multilication of two operators. e.g.
-
+```python
     In []: DifferentialOperator(Dx*x + 1)
     Out []: DifferentialOperator(x*Dx + 2)
 
     In []: DifferentialOperator(Dx*x + 1)*DifferentialOperator(x*Dx -1)
     Out []: DifferentialOperator(x**2*Dx + 2*x*Dx -2)
-
+```
 ### Holonomic Function
 Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as the second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
-During initialisation `__init__` will set the parameters as the attributes of the holonomic function, In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside. A list of polynomials will also be stored as the coefficients of powers of `Dx`.
-
+During initialisation `__init__` will set the parameters as the attributes of the holonomic function, In case when diff. eq. is provided, A function that converts differential equations to annihilators will be called and the annihilator will be stored inside. A list of polynomials will also be stored as the coefficients of `Dx`, and a function to convert the list of polynomials to annihilator `listtoann` will also be defined due to it's frequent use.
+```python
     def  __init__(self, diffeq, x, *args):
         if len(args) is 2:
             self.cond = args[0]
@@ -147,9 +147,9 @@ During initialisation `__init__` will set the parameters as the attributes of th
         for i in range(poly(ann.eq, Dx).degree() + 1):
            listofpoly.append(poly(ann.eq, Dx).nth(i))
         self.listofpoly = listofpoly
-    
+```
 This is how the API should look like:
-
+```python
     In []: f = Function('f')(x) ; x, Dx = symbols('x, Dx')
     In []: g = x**2*diff(f) - f + diff(diff(f))
     In []: holonomic(g, x) ### or holonomic(x**2*Dx - 1 + Dx**2, x)
@@ -157,32 +157,32 @@ This is how the API should look like:
 
     In []: holonomic(g, x, [1, 0], 1) #### Providing f(1) = 1 and f'(1) = 0
     Out []: holonomic(Dx**2 + x**2*Dx -1, x, f(1) = 1, f'(1) = 0)
-
+```
 ### Addition, Multiplication and Power
-I plan to implement them by operator overloading i.e. defining `__add__`, `__mul__` and `__pow__`. Once the addition and multiplication are done, power is just multiplication of same function `n` times. Subtraction will be easy as `f(x) - g(x) = f(x) + -1*g(x)` and multiplication of holonomic with `-1` is quite trivial, one just reverses the sign of initial conditions and the differential equation remains the same.
-
+These will be implemented by operator overloading i.e. defining `__add__`, `__mul__` and `__pow__`. Once the addition and multiplication are done, power is just the multiplication of same function `n` times. Subtraction will be easy as `f(x) - g(x) = f(x) + -1*g(x)` and multiplication of holonomic with `-1` is quite trivial, one just reverses the sign of initial conditions and the differential equation remains the same.
+```python
     In []: p = holonomic(diff(f) - f, x, [1])
     In []: q = holonomic(diff(diff(f)) + f, x, [0, 1])
     In []: p+q
     Out []: holonomic(Dx**3 - Dx*2 + Dx - 1, x, f(0) = 1, f'(0) = 2, f''(0) = 1)
-
+```
 ### Differentiation and Integration
 Integration is pretty straightforward, the annihilator is multiplied by 'Dx' from the right. I have planned to define instance methods `diff` and `integrate` in the holonomic class that takes an instance of holonomic function class as it's first parameter and an optional parameter is the variable for which we differentiating/integrating.
-
+```python
     In []: p = holonomic(diff(f) - f, x, [1])
     In []: p.diff(x)
     Out []: holonomic(Dx - 1, x, [1])
 
     In []: p.integrate(x)
     Out []: holonomic(Dx - 1, x, [1])
-
+```
 ### Application with an algebraic function
 Sage have a nice implementation of this `annihilator_of_composition`. I plan to define a function `ApplyAlg` which returns the holonomic function after application with the algebraic function. The algorithm will be quite similar to sage's `annihilator_of_composition`.
-
+```python
     In []: p = holonomic(Dx - 1, x, [1])
     In []: ApplyAlg(p, -x, x)
     Out []: holonomic(Dx + 1, x, [1])
-
+```
 ### Numerical Computation at a point
 TODO
 ### Conversion from hypergeometric to holonomic function
@@ -196,7 +196,7 @@ Now we can use ApplyAlg
     In []: ApplyAlg( p, z, x)
 
 ### Find formal power series and convert to hypergeometric or a linear combination of them
-TODO
+One function `anntorec` will be defined to find the recurrence relation of taylor coefficients corresponding to the given holonomic function. Then this recurrence relation can be used to find the coefficents and thus the ratio to eventually convert to hypergeometric functions.
 ## The Implementation
 ### Differential Operator
 I already have written a basic class that stores differential operator. I have planned to use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring.
@@ -206,7 +206,7 @@ Also a list of polynomial coefficients of `Dx` will be stored inside as it used 
 ### Addition
 I plan to implement the addition similar to what is implemented in sage's `lclm_linalg`.We are given two holonomic functions `f, g` and their annihilators `F, G`, with orders `d1, d2` respectively. The LCLM(least common left multiple) of F and G is same as the annihilator of `f+g`. So one just needs to find the LCLM of F and G. To compute the LCLM, we need a0, a1, ... a(t-d1) and b0, b1, ... b(t-d2) such that:
 
-    (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F = (b0 + b1*Dx + ... b(t-d2)*Dx^(t-d2))*G     -(1)
+    (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F = (b0 + b1*Dx + ... b(t-d2)*Dx^(t-d2))*G   -(1)
     (...) + (...)*Dx + ..... + (...)Dx^t = (...) + (...)*Dx + ..... + (...)*Dx^t
 
 The coefficients represented by `(...)` are linear combination of a0,a1.. and b0,b1... We start by taking `t= max(d1, d2)` and keep increasing it by 1 until a nontrivial solution is found. The LCLM then would be either the L.H.S or R.H.S in equation(1). Now, one just multiplies `(a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))` with `F`.
@@ -228,7 +228,7 @@ This algorithm also is inspired from ore_algebra's `symmetric_product`. To find 
     Dx^2.(fg) = (Dx^2.f)g + 2*(Dx.f)(Dx.g) + (Dx^2.g)f
 
 and so on. So very term `Dx^k.(fg)` can written as a linear combination of `(Dx^i.f)(Dx^j.g)`. The coefficient of `(Dx^i.f)*(Dx^j.g)` in `Dx^k.(fg)` can be found by this rule and the terms having `Dx^d1.f` and `Dx^d2.g` can be replaced by the terms of lower degree from the annihilator of `f` and `g`. Initial value of `k` is taken to be zero and then it will be increased by `1` in each iteration up to a point where the system has a nonzero solution.
-
+```python
     # coeff[i][j] is the coefficient of (Dx^i.f)*(Dx^j.g) in Dx^k.(fg)
     # initial case for `fg`, only coeff[0][0] = 1
 
@@ -265,14 +265,44 @@ and so on. So very term `Dx^k.(fg)` can written as a linear combination of `(Dx^
 
         mat.append([c[i][j] for i in xrange(d1) for j in range(d2)])
         sol = (Matrix(mat).transpose()).gauss_jordan_solve(b) # b is a column matrix filled with zeroes
-    
-
+```
 ### Integration
 Annihilator will be multiplied by 'Dx' from the right to get the integral.
-
+```python
     In []: integrate(holonomic(Dx**2 + x*Dx -2, x), x)
     Out []: holonomic( Dx**3 + x*Dx**2 - 2*Dx, x)
-
+```
 ### Application with a Algebraic Function
+This is similar to that of multiplication and addition,Let the algebraic function be `a(x)`, then we need a linear dependency between `f(a), Dx.(f(a)) ...`.
+
+`Dx^k.(f(a))` can be written as a linear combination of `(Dx^i.f)(a)` with coefficients as derivatives of `a`, e.g. `Dx.(f(a)) = a'*(Dx.f)(a)` (because `Dx.(f(a)) = a'*f'(a) = a'*(Dx.f)(a)` using the chain rule). Let an annihilator `F` of function `f` is given then replacing `x` by `a` in the annihilator gives us a linear relation in `(Dx^i.f)(a)` for i = 0,1...d1 and thus the linear system in `(Dx^i.f)(a)` can be solved.
+```python
+    Da = Derivative(a, x)
+    subs = [-f.listofpoly(i).subs({x:a})/f.listofpoly(d1).subs({x:a}) for i in range(d1)]
+    coeffincomp = [0 for i in range(d1)] # coeffincomp[i] is coeff. of (D^i f)(a) in D^k (f(a))
+    coeffincomp[0] = 1 # initially f(a)
+```
+The matrix will be formed by taking `coeffincomp` as rows. Now, in the next part we increase the length of the linear system by 1. Compute the coefficients of `(Dx^i.f)(a)` in `Dx^k.(f(a))` and reduce the power greater than d1 using the list `subs` and solve.
 ### Initial Conditions
-To find out the initial conditions of the resultant holonomic functions when doing these operations. I planned first to use sympy's `dsolve` to see if the given holonomic function can be converted to a  
+To find out the initial conditions of the resultant holonomic functions when doing these operations. I planned if the conditions are already given at the same point then we can directly find them for the resulting function. If both the conditions are not at the same point, then use sympy's `dsolve` to see if the given holonomic function can be converted to a elementary function, if yes then compute the initial conditions of both the functions at a same nonsingular point symbolically and add/multiply them. If it isn't possible to get the initial conditions symbolically we'll use our function to calculate numerical value of the holonomic function at a same point and use them.
+### Finding the recurrence relation
+This is just a pretty trivial rewriting, convert `x^k.Dx^j` in the annihilator to u(n-k+j)*factorial(n - k +j)/factorial(n - k), where u(n) is the formal power series coefficient about origin. The recurrence relation thus obtained can also be converted to shift operator `u(n -k + j) = Sn^(j-k)`.
+
+The algorithm will iterate throughout the annihilator for each `x^k.Dx^j` converting it into a list of polynomial coefficents in `n` of the recurrence relation.
+### Differentiation
+When coefficient of `f` in the diff. eq. or that of Dx^0 in the annihilator is zero the derivative can be found out by just decreasing each power of `Dx` by `1`. When coefficient of f is not zero, take `f` to L.H.S with R.H.S as a linear cobination of `Dx.f, Dx^2.f ...`. Now differentiate the equation and repeat the first case.
+```python
+    if f.listofpoly[0] == 0:
+        annofderivative = listtoann(f.listofpoly[1:])
+    else:
+        list = [-f.listofpoly[i])/f.listofpoly[0] for i in range(1, d1)] # starting from 1 not zero
+        sol = (DifferentialOperator(Dx)*DifferentialOperator(listtoann(list))).eq # multiply the annihilator by
+                                                                                     #Dx from the left
+        sol = sol + 1 #add the term from L.H.S in the annihilator
+```
+Numerical computation at a point
+After getting the recurrence formula, the taylor coefficients can be calculated and the numerical value can be found out at any point using the taylor polynomial.
+## Execution
+TODO
+## Timeline
+TODO
