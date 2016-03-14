@@ -29,6 +29,8 @@ Ever since I started, I have been learning, and trying to give my best to contri
 
 5. [#10703](https://github.com/sympy/sympy/pull/10703) : `Matrix.rank()` now gives the correct result. 
 
+I have been mentioned here as well, as a contributor to SymPy 1.0 - https://github.com/sympy/sympy/wiki/release-notes-for-1.0 . 
+
 ### Contributions to FossAsia-:
 
 Solved **8 Issues** in Total for **FossAsia**. 
