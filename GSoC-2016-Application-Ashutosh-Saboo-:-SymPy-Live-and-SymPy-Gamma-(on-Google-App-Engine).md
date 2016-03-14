@@ -31,6 +31,8 @@ Ever since I started, I have been learning, and trying to give my best to contri
 
 I have been mentioned here as well, as a contributor to SymPy 1.0 - [SymPy 1.0 Authors](https://github.com/sympy/sympy/wiki/release-notes-for-1.0) . 
 
+* I also try to review certain less complicated PR's, and also follow the discussion of some other PR's as well, which has helped me a lot to learn new things about SymPy in general.
+
 ### Contributions to FossAsia-:
 
 Solved **8 Issues** in Total for **FossAsia**. 
@@ -42,6 +44,8 @@ Solved **8 Issues** in Total for **FossAsia**.
 3. [#135](https://github.com/fossasia/open-event-webapp/pull/135) : This PR **Solves 3 Issues in Total** . 
 
 I may have solved a less number of issues, but it's definitely been a wonderful learning curve for me, since the time I started contributing to Open Source. 
+
+* In FossAsia, as well I have tried to review several PR's and also follow up on some other PR's as well, which has helped me in learning more about the code-base of FossAsia.
 
 ## The Project-:
 
@@ -89,7 +93,16 @@ For implementing this feature, a fully secure login/register feature needs to be
 
 I will try to improve and refurnish, the documentation available on Mathics, and then add it to SymPy Gamma using `HTML and CSS`. 
 
-### Time-line-:
+### Timeline-:
+
+Now, from my past experiences, things can change in a very small period of time. For example, some bug comes up which has to be fixed before anything more can be done. However, I'll propose a tentative timeline for this one too after discussing the plan of execution with my mentor. This, at least, will help me in keeping track on how much am I lagging.
+
+**Pre GSoC Period**
+
+
+**Community Bonding Period**
+
+Now, Since I am already a SymPy developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. 
 
 
 ### Background and Programming Skills-:
@@ -123,7 +136,7 @@ Here are some of my Open Source Projects-:
 
 * [GenSubs](https://github.com/ashutoshsaboo/GenSubs) - Generates the subtitles of any video, and highlights the verbs, adverbs, nouns, adjectives, proper nouns etc in every sentence spoken in the video. Implemented using **Natural Language Processing (NLP) and Python** 
 
-Apart from these, I am currently working on a **Image Processing** project, under a professor, at my campus. For the same, here are the things that I have implemented so far-:
+Apart from these, I am currently working on a **Image Processing** project, under a professor, at my campus. For the same, I have also implemented certain things. They can be viewed in my repositories- [Repositories](https://github.com/ashutoshsaboo?tab=repositories) .
 
 I generally prefer to use C/C++ for learning purposes. Although, Since Python is an interpreted language, which has a lot of libraries available, as well as a lot of support online (on help forums like [StackOverflow](https://stackoverflow.com/) ), and hence I prefer it for implementing something new. For prototyping one of the products that I am planning to create under my Image Processing project, I am myself using Python along with OpenCV for prototyping it, and then we plan to use C to finally model it. 
 
