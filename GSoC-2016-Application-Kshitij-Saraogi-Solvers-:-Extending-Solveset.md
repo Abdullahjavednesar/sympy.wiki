@@ -62,14 +62,122 @@ He started replacing solve with solveset in the codebase, with the idea of makin
 The major issues with merging solveset with solve are that the lack of solvers for univariate Transcendental Equations and Multivariate equations. I, on my part, intend to implement these and a few more solvers to extend the solveset module and make it more robust.
 
 
-The Plan
---------
+## The Plan
+
+We have two different APIs for solving equations - `solve` and `solveset`. 
+The `solve` module is capaable of solving wide range of equation but its API is obsolete.
+Currently, the new `solveset` module can be used only for solving _univarate equations_(single equation for a single variable)  and a _system of linear equations_ (with N variables and M equations). In order to extend `solveset` to atleast replace the old `solve` module, we need to implement the transcendental equation solver (equations solvable by LambertW function) and a non-linear multivariate system of equations solver.
+Also, for solving ineqaulities, we need to incorporate the `solve_univariate_inequality` according to the new `solveset` API.
 
 Basic Idea
 ------------
+A robust framework for solving equations is a salient feature of any Computer Algebra System.
+Two important ideas in this regard are _Rewriting_ and _Decomposition_.
+Basically, by using these techniques, we try to reduce the given equation to a set of equations which can be easily solved.
+An example here would be the best way to establish the significance of the above ideas.
+
+If we have to solve for a function `f(x) = 0`, given by:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28x%29%20%3D%204%5E%7Bx%7D%20-%203%20%282%5E%7Bx%7D%29%20&plus;%202) 
+
+By the method of `Decomposition`, we can decompose `f(x)` as :
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28x%29%20%3D%20g%28x%29%5E%7B2%7D%20-%203*g%28x%29%20&plus;%202)
+
+where `g(x)` is given by:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20g%28x%29%20%3D%202%5E%7Bx%7D)
+
+Substituting `g(x)` with a dummy variable `t`, we get a polynomial in `f(t)` given as:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28t%29%20%3D%20%28t%20-%201%29*%20%28t%20-%202%29)
+
+Resubstituting the value of `t` as `g(x)` and further composing `f(x)` from `g(x)`, we get:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28x%29%20%3D%20%282%5E%7Bx%7D%20-%201%29*%282%5E%7Bx%7D%20-%202%29)
+
+We can now represent `f(x)` as the product of two simpler functions by the idea of _Rewriting_.
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28x%29%20%3D%20k%28x%29%20*%20l%28x%29)
+
+Calculating the solutions of these functions is comparatively easier with respect to the original equation.
+We solve for these functions separately and get individual solutions as:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%202%5E%7Bx%7D%20-%201%20%3D%200)  or  ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%202%5E%7Bx%7D%20-%202%20%3D%200)
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20%5CRightarrow%20x%20%3D%200) or  
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20%5CRightarrow%20x%20%3D%201)
+
+Thus, we get two possible solutions of the given transcendental equation through the methods of `Rewriting` and `Decomposition`.
+
+-------------
+
+**1. Equations solvable by LambertW function( Transcendental Equation Solver)**
+
+* A transcendental equation is an equation which cannot be expressed in terms of a finite sequence of the algebraic operations of addition, multiplication, and root extraction, in the variable being solved for.
+Generally, such equations donot have a closed-form solution, i.e, the solution cannot be evaluated in a finite number of operations.
+In some cases, special functions (like Lambert W function) can be used to write the solutions to transcendental equations in closed form.
+
+
+_Brief Overview of the LambertW Function:_
+
+
+* The Lambert W function, also called the omega function or product logarithm, is a set of functions, namely the branches of the inverse relation of the function   
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20f%28z%29%20%3D%20ze%5E%7Bz%7D),  where ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20e%5E%7Bz%7D) is the exponential function and ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20z) is any complex number.
+
+* For a real number `x`, we call write the above as:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20x%20%3D%20LambertW%28xe%5E%7Bx%7D%29)
+
+* In general, we can write the LambertW function in the form:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20LambertW%28%20foo%20%5Ccdot%20e%5E%7Bfoo%7D%29%20%3D%20foo)
+
+where `foo` can be any function of the real variable `x`.
+
+* We can denote the `LambertW(x)` by `W(x)`.
+And on further substituting `W(x)` with `t`, we get:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20t%20%3D%20W%28t%29%20%5Ccdot%20e%5E%7BW%28t%29%7D)
+
+* Diving both sides by `W(t)`, we get:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20e%5E%7BW%28t%29%7D%20%3D%20%5Cfrac%7Bt%7D%7BW%28t%29%7D)
+
+* This result can also be written in a subtle general form:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20e%5E%7BW%28foo%29%7D%20%3D%20%5Cfrac%7Bfoo%7D%7BW%28foo%29%7D)
+
+The above results, in their general form, are useful identities for solving exponential equations.
+We will try to manipulate the given equation to either form for solving it with the help of `LambertW` function.
+
+**Branches of LambertW function** 
+
+* The equation ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20z%20%3D%20W%28z%29%5Ccdot%20e%5E%7BW%28z%29%7D) has infinitely many solutions on the complex plane. These solutions are represented by ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20W_%7Bk%7D%28x%29) with the branch index k ranging over the integers.
+
+* If x is real, then for `-1/e <= x < 0`, there are two possible values of `W(x)` or `LambertW(x)` (Refer Graph) : 
+1. The branch satisfying `-1 <= W(x)`, known as the _Principal Branch_, is denoted by ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20W_%7B0%7D%28x%29).  
+2. The branch satisfying `W(x) <= -1` is denoted by ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20W_%7B-1%7D%28x%29) 
+![](https://upload.wikimedia.org/wikipedia/commons/5/5d/Diagram_of_the_real_branches_of_the_Lambert_W_function.png)
+
+
+**Summary**
+
+The general equation of the following form: 
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B150%7D%20%5Clarge%20p%5E%7Bax&plus;b%7D%20%3D%20cx%20&plus;%20d)
+
+can be solved by the use of LambertW function through suitable substitution and decomposition.
+
+The final solution of the above general equation is 
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20x%20%3D%20-%5Cfrac%7BW%28-%5Cfrac%7Ba%20%5Clog_e%7Bp%7D%7D%7Bc%7D%20p%20%5E%7Bb%20-%20%5Cfrac%7Bad%7D%7Bc%7D%7D%29%7D%7Ba%20%5Clog_e%7Bp%7D%7D-%5Cfrac%7Bd%7D%7Bc%7D)
+
+Thus, the LambertW Function can be used to write the solutions of an extensive class of exponential equations in closed form. Currently, only the _principal branch_ of LambertW function(![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20W_%7B0%7D%28x%29)) is implemented in old `solve`, which is one of the reasons for loss of solutions[] and the `solveset` doesn't support this as of yet.
 
 The Execution
 -------------
+
 
 Timeline
 --------
