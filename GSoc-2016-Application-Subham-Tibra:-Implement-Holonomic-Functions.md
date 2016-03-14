@@ -177,24 +177,21 @@ Integration is pretty straightforward, the annihilator is multiplied by 'Dx' fro
     Out []: holonomic(Dx - 1, x, [1])
 ```
 ### Application with an algebraic function
-Sage have a nice implementation of this `annihilator_of_composition`. I plan to define a function `ApplyAlg` which returns the holonomic function after application with the algebraic function. The algorithm will be quite similar to sage's `annihilator_of_composition`.
+Sage have a nice implementation of this `annihilator_of_composition`. I plan to define a function `applyalg` which returns the holonomic function after application with the algebraic function. The algorithm will be quite similar to sage's `annihilator_of_composition`.
 ```python
     In []: p = holonomic(Dx - 1, x, [1])
-    In []: ApplyAlg(p, -x, x)
+    In []: applyalg(p, -x, x)
     Out []: holonomic(Dx + 1, x, [1])
 ```
 ### Numerical Computation at a point
 TODO
 ### Conversion from hypergeometric to holonomic function
-As I already would have implemented `ApplyAlg`, a function to find the annihilator after composition with an algebraic one, conversion to hypergeometric becomes very easy, we can formulate the annihilator of hypergeometric function 
-pFq(a, b, x) as:
-    
-    p = ( (x*Dx+a1)(x*Dx+a2)... ) - ( Dx(x*Dx+b1-1)(x*Dx+b2-1)... )
-
-Now we can use ApplyAlg
-    
-    In []: ApplyAlg( p, z, x)
-
+This will be quite easy after implementation of `applyalg`. I will define `hypertoholo` that takes a hypergeometric function and finds the corresponding holonomic representation
+```python
+    >>> p = hyper([1,0],[0,1],x)
+    >>> hypertoholo(p,x)
+    holonomic(Dx - 1, x)
+```
 ### Find formal power series and convert to hypergeometric or a linear combination of them
 One function `anntorec` will be defined to find the recurrence relation of taylor coefficients corresponding to the given holonomic function. Then this recurrence relation can be used to find the coefficents and thus the ratio to eventually convert to hypergeometric functions.
 ## The Implementation
@@ -222,7 +219,7 @@ First `t + 1 - d1` solutions will be `a0, a1, ..a(t-d1)`.
     lclm = (a0 + a1*Dx + ... a(t-d1)*Dx^(t-d1))*F
 
 ### Multiplication
-This algorithm also is inspired from ore_algebra's `symmetric_product`. To find the annihilator of `fg`, we need a linear dependency in `fg, Dx.(fg), Dx^2.(fg), ... Dx^(k).(fg)`(where `k` is the smallest value for which we get a linear dependent system), the product rule is as follows:
+This algorithm is also inspired from ore_algebra's `symmetric_product`. To find the annihilator of `fg`, we need a linear dependency in `fg, Dx.(fg), Dx^2.(fg), ... Dx^(k).(fg)`(where `k` is the smallest value for which we get a linear dependent system), the product rule is as follows:
 
     Dx.(fg) = (Dx.f)g + f(Dx.g)
     Dx^2.(fg) = (Dx^2.f)g + 2*(Dx.f)(Dx.g) + (Dx^2.g)f
@@ -282,27 +279,64 @@ This is similar to that of multiplication and addition,Let the algebraic functio
     coeffincomp = [0 for i in range(d1)] # coeffincomp[i] is coeff. of (D^i f)(a) in D^k (f(a))
     coeffincomp[0] = 1 # initially f(a)
 ```
-The matrix will be formed by taking `coeffincomp` as rows. Now, in the next part we increase the length of the linear system by 1. Compute the coefficients of `(Dx^i.f)(a)` in `Dx^k.(f(a))` and reduce the power greater than d1 using the list `subs` and solve.
+The matrix for solving the system will be formed by adding `coeffincomp` as rows in each iteration. Now, in the next part we increase the length of the linear system by 1. Compute the coefficients of `(Dx^i.f)(a)` in `Dx^k.(f(a))`( sage does it) and reduce the power greater than d1 using the list `subs` and solve to find a linear relation. I have looked at the sage's implementation for this and I'm very sure that I'll be able to implement this.
 ### Initial Conditions
 To find out the initial conditions of the resultant holonomic functions when doing these operations. I planned if the conditions are already given at the same point then we can directly find them for the resulting function. If both the conditions are not at the same point, then use sympy's `dsolve` to see if the given holonomic function can be converted to a elementary function, if yes then compute the initial conditions of both the functions at a same nonsingular point symbolically and add/multiply them. If it isn't possible to get the initial conditions symbolically we'll use our function to calculate numerical value of the holonomic function at a same point and use them.
-### Finding the recurrence relation
-This is just a pretty trivial rewriting, convert `x^k.Dx^j` in the annihilator to u(n-k+j)*factorial(n - k +j)/factorial(n - k), where u(n) is the formal power series coefficient about origin. The recurrence relation thus obtained can also be converted to shift operator `u(n -k + j) = Sn^(j-k)`.
+### Find the corresponding recurrence relation in the taylor coefficents
+This is just a pretty trivial rewriting, convert each `x^k.Dx^j` in the annihilator to u(n-k+j)*factorial(n - k +j)/factorial(n - k), where u(n) is the formal power series coefficient about origin. The recurrence relation thus obtained can also be converted to the annihilator in shift operator `u(n -k + j) = Sn^(j-k)`.
 
-The algorithm will iterate throughout the annihilator for each `x^k.Dx^j` converting it into a list of polynomial coefficents in `n` of the recurrence relation.
+The algorithm will iterate throughout the annihilator for each `x^k.Dx^j` converting it into a list of polynomial coefficents in `n` of the recurrence relation. The resulting list of polynomials in `n` thus formed will be converted to the annihilator using `listtoann` by specifying the generator to be `Sn`.
 ### Differentiation
 When coefficient of `f` in the diff. eq. or that of Dx^0 in the annihilator is zero the derivative can be found out by just decreasing each power of `Dx` by `1`. When coefficient of f is not zero, take `f` to L.H.S with R.H.S as a linear cobination of `Dx.f, Dx^2.f ...`. Now differentiate the equation and repeat the first case.
 ```python
     if f.listofpoly[0] == 0:
         annofderivative = listtoann(f.listofpoly[1:])
     else:
-        list = [-f.listofpoly[i])/f.listofpoly[0] for i in range(1, d1)] # starting from 1 not zero
+        list = [f.listofpoly[i])/f.listofpoly[0] for i in range(1, d1)] # starting from 1 not zero
         sol = (DifferentialOperator(Dx)*DifferentialOperator(listtoann(list))).eq # multiply the annihilator by
                                                                                      #Dx from the left
         sol = sol + 1 #add the term from L.H.S in the annihilator
+    return holonomic(sol, x)
 ```
-Numerical computation at a point
+### Numerical computation at a point
 After getting the recurrence formula, the taylor coefficients can be calculated and the numerical value can be found out at any point using the taylor polynomial.
-## Execution
-TODO
-## Timeline
+### Power
+Once the multiplication is implemented, powers can be computed using recursion in O(log(n)).
+```python
+    def __pow__(self, power):
+        if power == 1:
+            return self
+        elif power == 0:
+            return 1:
+        elif power%2 == 1:
+            powreduce = self**(power-1)
+            return powerreduce*self
+        elif power%2 == 0:
+            powreduce = self**(power/2)
+            return powreduce*powreduce
+```
+### Hypergeometric to Holonomic
+This will use the `applyalg` to do the job, first the differential operator is formulated from the hypergeometric function and then `applyalg` finds the annihilator after composition with the `z`. This is pretty well described by Ondrej [here](https://gist.github.com/certik/847cafaf3111730c5b3f) and I have planned to do the same.
+### Holonomic to Hypergeometric
+
+## Execution and Timeline
+**Note** I have on other plans for this summer and I am quite sure that I'll be able to give 40-50 hours a week for the project. I am familiar with SymPy's codebase and development workflow.
+**Note2** My classes starts in mid July but that won't be an issue as it will be beginning of the semester and academics load will be less and I'll be working with same pace.
+**Note3** I'll be writing tests and documentation along with implementation of the algorithms.
+### Community Bonding Period and Week 1
+**Goal**: Discuss more about the project with mentors, know the community and an implementation of Holonomic Function with addition and integration
+
+As I already have created a PR for holonomic functions I will work on that to make it more functional and robust  and will also create integration along with addition.
+
+I will work on the DifferentialOperator class to solve the issues mentioned in the PR, I will work on normalization of the final answer in the addition algorithm, and will also add tests and full documentation. (support for initial condition will be done after implementation of numerical computation). Integration is easy thus I have also planned to implement it during this period. I will also define some small functions which will be frequently used such as `difftoann`( convert a differential equation to annihilator, will be needed in preprocessing) and `listtoann` (convert a list of polynomials to annihilators).
+### Week 2 and 3
+**Goal**: Implement multiplication, power and derivative
+
+I will implement multiplication, power and differentiation algorithms during this period. The major part will be implementation of multiplication, once that is done power is trivial. Derivatives are also quite easy, as I have explained the algorithm in `implementation`.
+I will submit a PR for this at the end of this period
+### Week 4 and 5
+**Goal**: Composition with Algebraic function and Recurrence relation.
+
+In this period I will start implementing composition and the algorithm to find the recurrence relation of taylor coefficients. I will give more time to the composition algorithm but I am quite sure I'll be able to do the both in this period.
+
 TODO
