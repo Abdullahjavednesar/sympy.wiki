@@ -178,6 +178,59 @@ Thus, the LambertW Function can be used to write the solutions of an extensive c
 The Execution
 -------------
 
+**Equations solvable by LambertW function**
+
+The general approach for solving a transcendental equation using LambertW function (principal branch) :
+
+1. Manipulate all occurrences of the unknown variable `x` into an expression of the form ![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20f%28x%29%5Ccdot%20e%5E%7Bf%28x%29%7D).
+
+2. Taking `LambertW` function of both the LHS and the RHS.
+
+3. Using the following identity for simplification:
+
+![](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Clarge%20LambertW%28%20foo%20%5Ccdot%20e%5E%7Bfoo%7D%29%20%3D%20foo)
+
+4. Solving for `x` in terms of the `LambertW` function. 
+
+A basic implementation of the above approach for solving the equation ![](https://latex.codecogs.com/gif.latex?%5Clarge%205t%20-%202%5E%7Bt%7D%20%3D%200) can be:
+
+This can also be written as :
+![](https://latex.codecogs.com/gif.latex?%5Clarge%205t%20%3D%202%5E%7Bt%7D)
+
+_Step 01_ : Manipulating the LHS until the expression resembles the desired form :
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%205t%20%5Ccdot%202%5E%7B-t%7D%20%3D%201)
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%205t%20%5Ccdot%20e%5E%7B-t%5Ccdot%20%5Clog_%7Be%7D2%7D%20%3D%201)
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20-%20%5Clog_%7Be%7D2%20%5Ccdot%20t%20%5Ccdot%20e%5E%7B-t%5Ccdot%20%5Clog_%7Be%7D2%7D%20%3D%20-%20%5Cfrac%7B%5Clog_%7Be%7D2%7D%7B5%7D)
+
+_Step 02_ : We take `LambertW` functions of both the sides of the equation as :
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20LambertW%28-%20%5Clog_%7Be%7D2%20%5Ccdot%20t%20%5Ccdot%20e%5E%7B-t%5Ccdot%20%5Clog_%7Be%7D2%7D%29%20%3D%20LambertW%28-%20%5Cfrac%7B%5Clog_%7Be%7D2%7D%7B5%7D%29)
+
+_Step 03_ : Using the identity, we get: 
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20-%20%5Clog_%7Be%7D2%20%5Ccdot%20t%20%3D%20LambertW%28-%20%5Cfrac%7B%5Clog_%7Be%7D2%7D%7B5%7D%29)
+
+_Step 04_ : Solving for x and simplifying, the result is given as:
+
+![](https://latex.codecogs.com/gif.latex?%5Clarge%20t%20%3D%20-%20%5Cfrac%7BLambertW%28-%20%5Cfrac%7B%5Clog_%7Be%7D2%7D%7B5%7D%29%7D%7B%5Clog_%7Be%7D2%7D)
+
+
+We already have a `_tsolve` function in the `solve` module for solving transcendental equations.
+I intend to extend it to new `solveset` module.
+After completing the task, the final API should look like :   
+```python
+In []: solveset(x + log(x), x)
+Out[]: {LambertW(1)}
+
+In []: solveset(x + exp(x**2), x)
+Out[]: {I*sqrt(LambertW(-2)/2)}
+
+In []: solveset(2**x - 5*x, x)
+Out[]:-LambertW(-ln(2)/5)/ln(2))
+```
 
 Timeline
 --------
