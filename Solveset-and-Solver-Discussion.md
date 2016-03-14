@@ -177,6 +177,7 @@ It is easy to implement as we have to find `gcd(a,b)` and `n`,`m`.Some good ways
 these can be converted into code with some good effort.
 After the discussion found that `Diophantine` is implemented in `diophantine` module but not connected with solveset.
 To connect these; `solveset` must be able to pass more than 1 variable for solution.
+Another thing is we can add `Finiteset`, `ConditionSet`, `ImageSet` they are not implemented in `Diophantine`.
 
 **Reference** : 
 * https://en.wikipedia.org/wiki/Diophantine_equation
@@ -204,7 +205,7 @@ Also there is need of `checksol` for inequalities also , so that we can directly
 
 [more examples](http://tutorial.math.lamar.edu/Classes/Alg/SolutionSets.aspx)
 
-##  Solving Exponential Equations
+##  Solving Transcendental Equations
 
 Right now `solver` and `solveset` can't solve  exponential and logarithm equations, like : 
 
@@ -249,6 +250,9 @@ So first need to implement transcendental equation solver in solveset.Then we ca
 
 We can solve above problem by factorizing `(x+log(x))**2 - 5*(x+log(x))`.
 
+We can't solve `solveset(x+ log(x) -2,x)`, basically `LambertW` is not implemented.
+We need to rewrite `_tsolve` for `solveset` using `bivariate.py`.
+
 ##  Multivariate polynomial equations
 
 If we have large expression ,that can be factorized then it should be better that, first we factorize the expression and then solve each factor.
@@ -270,9 +274,13 @@ I found a good way to solve these types of equations in this link (page 9 exampl
 http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf
 
 So here we need to construct a `Res(f1,f2 )` matrix.I hope this method will work for most of the equation.
-After the discussion I found that multivariate polynomial equation system can be solved using `solve_poly_system` in polysys.py so need to improve this method and implement in solveset.
+After the discussion I found that multivariate polynomial equation system can be solved using `solve_poly_system` in `polysys.py` so need to improve this method and implement in solveset.
+
+As there is no issue in `solve_poly_system` so it is better to call the functions present in `polysys.py` inside the solveset and then convert the solution into the `Set` ,as solveset do.
+
 ## Handling large expression and nested operation
 
+Priority : low.
 sympy stuck when it get many symbols and operators in single expression during the execution.but works fine if we do this one by one means 
               
             >>> a =10**10
