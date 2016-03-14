@@ -59,13 +59,13 @@ My summer vacation is from Jun 20th to Sep 10th. I'm going to stay at school and
 
 Here is my schedule:
 
- |Period|Work|
- |:----:|:--:|
- |Before June 20th| Read `SymEngine`'s code, develop`network_algo`|
- | June 20th to July 15th | Try to integrate `network_algo` as a submodule of `SymEngine` and test |
- | July 15th to August 15th | Read books/papers. Implement common algorithms |
- | August 15th to August 30th | Implement some relatively more complex algorithm |
- | September 1st to September 10th | Test and bug fix |
+  - Before June 20th:
+ Read `SymEngine`'s code, develop`network_algo`
+  - June 20th to July 15th:
+ Try to integrate `network_algo` as a submodule of `SymEngine` and test 
+  - July 15th to August 15th: Read books/papers. Implement common algorithms 
+  - August 15th to August 30th: Implement some relatively more complex algorithm 
+  - September 1st to September 10th: Test and bug fix 
 
 ###Contribution
 I reviewed some code in SymEngine and opened https://github.com/symengine/symengine/issues/839 to give some suggestions on code quality. 
