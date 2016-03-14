@@ -1,0 +1,184 @@
+# Personal Information
+
+__Name__: James Brandon Milam (Prefer Brandon)  
+__College__: University of Florida, Gainesville, Masters in Mechanical Engineering  
+__Email__: jmilam343@gmail.com  
+__Github__: jbm950  
+
+# Short Bio
+
+I'm from Missouri and have obtained my bachelor's degree in mechanical
+engineering from the University of Missouri - Columbia. I began working with
+python during my undergraduate experience around four years ago and have loved
+programming ever since. I am currently pursuing my master's degree also in
+mechanical engineering at the University of Florida.
+
+# Programming Details
+
+I currently do the majority of my programming on a MacBook pro, however, I have
+access to a Windows platform and virtual Linux machines for testing cross
+platform compatibility. My preferred editor of choice is vim. Not needing the
+mouse in the editor streamlines and greatly enhances productivity and
+efficiency along with the myriad of available short cut keys. In addition, by
+working in vim I have immediate access to the terminal which is of extreme use
+whenever I need to run code or use Git commands, etc.
+
+I spend the majority of my programming time working with python, though in my
+undergraduate experience I was taught and used MATLAB. In addition, I have
+taught myself some C coding in order to work with an Arduino micro controller.
+Using the Arduino, I have created a temperature controller for my senior design
+class, I have implemented a four-wheel robot platform and have done some basic
+interactions with the Arduino and python over a serial connection.
+
+My python background consists of being completely self taught, including
+reading all the way through "Learning Python" which is a hefty book that
+covers all of the basic language fundamentals from lists to metaclasses to
+decorators. I have used python to make some simple video games, a flashcard
+application, solve complicated engineering coursework, create a fuzzy speed
+controller for an aircraft and communicate through UDP to a flight simulator to
+run the controller. While using python to make video games I made my own
+library to extend the functionality of the pygame library. My library,
+[pygame_toolbox], is currently hosted on Github and is available through pypi. I
+feel this library best showcases my coding capabilities with object oriented
+design and cleanness/documentation of code. In addition to these projects I
+have also made contributions to python core.
+
+The features that I love about python that I feel differentiate it from other
+programming languages is that it is open source, extremely versatile, it is
+dynamically typed and it was created with the specific intention of portraying
+clarity. The most advanced features/standard library functionalities I have
+used are communications through serial ports, creating and distributing my
+custom made library and designing class hierarchy trees to efficiently extend
+functionalities.
+
+I have experience in using Git extensively for personal notes and projects as
+well as any other files that I do not want to lose. I have even created a
+PowerPoint presentation introducing the ideas of version control and Git that I
+have presented to friends and classmates. I use Git both with Github and with
+creating private repositories that I put on Dropbox. In addition to Git I have
+some experience working with Mercurial from contributing to python core,
+however, I am much more comfortable with Git.
+
+# Sympy Use/Involvement
+
+[Favorite Feature with example?]
+
+Pull Requests:
+ 
+- Tutorial Documentation Fix [link]
+- [WIP]
+
+# The Project
+
+For the project I propose working on creating a base class for the equations of
+motion generators in the physics module and add a Newton-Euler equation of
+motion generator. The benefits of creating a base class for equations of motion
+generators would include ease of adding additional equations of motion
+generators, making the code more compact and so if an issue is found it can be
+fixed for all methods simultaneously and lastly any speed enhancements of the
+equations of motion generators would also fix all generators simultaneously. In
+addition to this work I would also be working on increasing the
+speed/efficiency of the existing python code for the equations of motion
+generators since I will already be digging into the base functionality of the
+generators.
+
+Just last semester I took a graduate level course on analytical dynamics during
+which we learned the Newton-Euler and Lagrange methods of equation of motion
+generation.  This will allow me to develop the Newton-Euler equation of motion
+generator in addition to having the base knowledge to be able to work with the
+Lagrange method and learn additional methods. 
+
+Another qualification I have is that I have experience in refactoring and
+making base classes to organize shared functionality from my work with python
+core and from the library I built to work with pygame. This will aid greatly as
+I work towards creating a base class for the equations of motion generators.
+
+[Be more specific with examples of base class/sub-class work]
+
+My background and qualifications directly point towards this specific project
+and is why I am excited to attempt to implement it. I will be able to put
+in-class theoretical learning to application and work towards creating a
+structure that promotes code growth.
+
+No previous work has been done in creating a shared base class for the
+equations of motion generators, implementing a Newton-Euler equation of motion
+generator or specifically enhancing the run time of the python code of the
+existing equations of motion generators. There are existing equations of motion
+generators, however, that utilize Kane's and Lagrange's methods for equation of
+motion generation and this will be the starting point for the project.
+
+Before the project officially begins I will be spending time as I can while
+school is still in session. The school semester is completely over before May
+begins, however and so I would be able to essentially start my project early by
+about two to three weeks. During this time, I would be familiarizing myself with
+Kane's method of equation of motion generation and beginning work in creating a
+benchmarking tool for use during the project.
+
+During the project I have no other obligations and will be able to put in 40+
+hours each week. I am thinking about taking a trip back home around the 4th of
+July, however, I will still be able to get work done and so this would not
+create a huge disturbance in the amount of weekly hours I put in.
+
+After the summer ends I will be beginning my final semester of graduate school
+and so the amount of time I could continue to devote to sympy would be limited.
+This limitation would only last until December though and I would be able to
+more regularly return at the beginning of the new year.
+
+# Timeline
+
+Week 1 [May 23rd - May 30th]
+
+- Create benchmarking tool that will save run time for different tests to a
+  SQLite database
+    - Result could be introduced as a pull request depending on whether or not
+      this is desired in the main code base
+
+- Learn and practice Kane's method so I will have a better understanding of how
+  the code works
+
+- Note: The items listed for week 1 would begin at the beginning of May much
+  before the project officially begins
+
+Week 2, 3 [May 30th - June 13th]
+
+- Begin going through internals of the `KanesMethod` and `LagrangesMethod` to
+  determine what the commonalities are that could be drawn from a base class
+
+- Create a basic implementation of the base class from which `KanesMethod` and
+  `LagrangesMethod` would be subclasses
+
+Week 4, 5 [June 13th - June 27th]
+
+- Continue working out and condensing code to complete the base class for the
+  equations of motion generators
+    - Keeping attention to enhancing speed and performance of code during
+      consolidation
+    - Would be a good time to create a pull request for the base class
+
+- Complete the midterm evaluation with the functioning base class as the
+  deliverable
+
+Week 6, 7 [June 27th - July 11th]
+
+- Look into best practices for coding a `NewtonEulerMethod` class would be and
+  begin creation of that class
+
+Week 8, 9 [July 11th - July 25th]
+
+- Complete `NewtonEulerMethod` class
+    - This would be a good time for a pull request of the new method
+
+- Update the documentation explaining the new method
+
+Week 10 - 13 [July 25th - August 23rd]
+
+- Finish any documentation or code that is still needing to be completed
+
+- Continue to refactor and improve the quality of the code written for the
+  project
+
+- By this point a complete understanding of the code underlying the methods
+  should be obtained and thus effort towards performance enhancement and speed
+  would return the greatest results
+
+- Make final preparations for the final evaluation
