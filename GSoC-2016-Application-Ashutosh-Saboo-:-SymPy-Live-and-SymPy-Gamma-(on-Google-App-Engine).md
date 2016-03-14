@@ -67,7 +67,7 @@ Here are some ideas which I feel need to be implemented as a part of this projec
 
 1.**Improving the parser of SymPy Gamma** : For instance, if we type `plot sinx`, then it pops up with an error, and that `plot sin(x)` produces the required result. As a part of this project, I want to go about improving this parsing issue of SymPy Gamma.
 
-We can do, this by implementing non-existing rules in the SymPy Parser by using `regex` expressions to search, for common function names in the user input string, and then calling the relevant function for displaying the output. 
+We can do, this by implementing non-existing rules in the SymPy Parser by using `re` module in the `parse` function, (which has already been implemented in SymPy here- [SymPy Parser](https://github.com/sympy/sympy/tree/master/sympy/parsing) )to search, for common function names in the user input string, and then calling the relevant function for displaying the output. 
 
 2.**Implementing NLP (Natural Language Processing) in SymPy Gamma** : Wolfram Alpha has this nice feature, that it detects simple English input given by users, and displays the output accordingly. As a part of improvement of SymPy Gamma, I would go about implementing NLP as well, and converting the normal English based input, to the corresponding SymPy input, and then producing the corresponding result. 
 
@@ -88,6 +88,8 @@ For implementing this feature, a fully secure login/register feature needs to be
 6.**Addition of proper Documentation on SymPy Gamma** : Inspired by [Mathics](http://www.mathics.org/) , I liked the ability to view the documentation of supported commands, along with their `implementation procedure (syntax rules)`. It's very user friendly for a user, if he can view the precise documentation on the Web page itself (rather than search for the same online), and most importantly the **precise** documentation, that is, in the exact manner as it's displayed on **Mathics**, rather than the full detailed documentation that SymPy already offers - [SymPy Detailed Documentation](http://docs.sympy.org/latest/index.html). We can add a `link` to the SymPy Detailed Documentation as well, in case if the user wants to have a look at them as well.
 
 I will try to improve and refurnish, the documentation available on Mathics, and then add it to SymPy Gamma using `HTML and CSS`. 
+
+### Time-line-:
 
 
 ### Background and Programming Skills-:
