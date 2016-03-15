@@ -126,6 +126,15 @@ I plan to use SymPy expressions as Differential Operators with `Dx` as a symbol 
     In []: DifferentialOperator(Dx*x + 1)*DifferentialOperator(x*Dx -1)
     Out []: DifferentialOperator(x**2*Dx + 2*x*Dx -2)
 ```
+### Recurrence Operator
+I will also define a class to represent recurrence operator which will be similar to Differential Operator
+with respect to internal storage and working.
+```python
+    >>> RecurrenceOperator(Sn*n)
+    RecurrenceOperator((n+1)*Sn)
+    >>> RecurrenceOperator(Sn*(n**2)+1)
+    RecurrenceOperator((n**2 + 2*n + 1)*Sn + 1)
+```
 ### Holonomic Function
 Since a Holonomic Function is defined by the differential equation/annihilator it satisfies and a set of initial conditions, I propose to make a class which takes the differential equation/annihilator as it's first argument and the variable for the function as the second one, optional arguments will be a list representing the initial conditions in the form of `[ f(x0), f'(x0), ... f''..(n-1)times(x0) ]` (where `n` is the degree of diff. eq.), and the point for initial condition if the same is also provided(default is assumed x0 = 0).
 
@@ -164,8 +173,10 @@ Sage have a nice implementation of this `annihilator_of_composition`. I plan to 
     In []: applyalg(p, -x, x)
     Out []: holonomic(Dx + 1, x, [1])
 ```
+### Finding the recurrence relation
+This case will be easy and a 
 ### Numerical Computation at a point
-TODO
+
 ### Conversion from hypergeometric to holonomic function
 This will be quite easy after implementation of `applyalg`. I will define `hypertoholo` that takes a hypergeometric function and finds the corresponding holonomic representation
 ```python
@@ -177,7 +188,15 @@ This will be quite easy after implementation of `applyalg`. I will define `hyper
 One function `anntorec` will be defined to find the recurrence relation of taylor coefficients corresponding to the given holonomic function. Then this recurrence relation can be used to find the coefficents and thus the ratio to eventually convert to hypergeometric functions.
 ## The Implementation
 ### Differential Operator
-I already have written a basic class that stores differential operator. I have planned to use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring.
+I already have written a basic class that stores differential operator. I have planned to use `Dx` as a symbol to represent the generator of polynomial. The operators behaves as normal expressions except for the case of multiplication of 'Dx' with an element of the base ring. Internally a list of coefficent polynomials will be stored along with the expression. Multiplication rule can be easily implemented, see [this](https://github.com/sympy/sympy/pull/10793) PR regarding this for the implementation. I haven't yet implemented a planned operation `shifttoright` to convert all `Dx*x` to `x*Dx + 1`, but it's pretty trivial so I'll do it anytime soon.
+### Recurrence Operator
+This will be very similar to that of DifferentialOperator just the multiplication rule needs to be changed. Internally it will also work by storing the polynomial coefficients and the expression.
+
+Multiplication rule:
+
+    Sn*a(n) = a(n+1)*Sn
+
+The `shifttoright` operation will be changed to substitute all `Sn*n` to `(n+1)*Sn`.
 ### Holonomic Function
 The internal data structure for the annihilator will be the expression itself and a list of polynomial coefficients  for each power of 'Dx'. I planned to store both and I think it will make the algorithms more efficient as one can use whichever one is better for a particular algorithm. For initial conditions, a list will be stored inside e.g. `[1, 0] x0 = 0` means `f(0) = 1 and f'(0) = 0`  
 
@@ -301,7 +320,7 @@ When the coefficient of `f` in the diff. eq. or that of `1` in the annihilator i
     return holonomic(sol, x)
 ```
 ### Numerical computation at a point
-After getting the recurrence formula, the taylor coefficients can be calculated and the numerical value can be found out at any point using the taylor polynomial.
+After getting the recurrence formula, the taylor coefficients can be calculated and the numerical value can be found out at any point using the taylor polynomial. I will implement a method to recursively find the coefficient of the series using matrix multiplication in SymPy and the coefficients thus obtained will be used to create a taylor polynomial up to required order for computing the numerical value.
 ### Power
 Once the multiplication is implemented, powers can be computed using recursion in O(log(n)).
 ```python
@@ -320,25 +339,41 @@ Once the multiplication is implemented, powers can be computed using recursion i
 ### Hypergeometric to Holonomic
 This will use the `applyalg` to do the job, first the differential operator is formulated from the hypergeometric function and then `applyalg` finds the annihilator after composition with the `z`. This is pretty well described by Ondrej [here](https://gist.github.com/certik/847cafaf3111730c5b3f) and I have planned to do the same.
 ### Holonomic to Hypergeometric
-
+First the algorithm will try to find the ratio of two consecutive terms from the recurrence relation and get the hypergeometric function. If this isn't possible then try to solve the recurrence using SymPy's `rsolve` and then try to get the ratio to convert back to hypergeometric and if the above both doesn't work then I will implement a guessing technique, i.e. first guess the result and then test it.
 ## Execution and Timeline
 **Note** I have on other plans for this summer and I am quite sure that I'll be able to give 40-50 hours a week for the project. I am familiar with SymPy's codebase and development workflow.
 **Note2** My classes starts in mid July but that won't be an issue as it will be beginning of the semester and academics load will be less and I'll be working with same pace.
 **Note3** I'll be writing tests and documentation along with implementation of the algorithms.
 ### Community Bonding Period and Week 1
-**Goal**: Discuss more about the project with mentors, know the community and an implementation of Holonomic Function with addition and integration
+**Goal**: Discuss more about the project with mentors, know the community. Implement Recurrence Operator and Holonomic Function with addition and integration.
 
-As I already have created a PR for holonomic functions I will work on that to make it more functional and robust  and will also create integration along with addition.
+As I already have created a PR for holonomic functions I will work on that to make it more functional and robust  and will also create integration along with addition. Meanwhile I'll also the recurrence operator.
 
-I will work on the DifferentialOperator class to solve the issues mentioned in the PR, I will work on normalization of the final answer in the addition algorithm, and will also add tests and full documentation. (support for initial condition will be done after implementation of numerical computation). Integration is easy thus I have also planned to implement it during this period. I will also define some small functions which will be frequently used such as `difftoann`( convert a differential equation to annihilator, will be needed in preprocessing) and `listtoann` (convert a list of polynomials to annihilators).
+I will work on the DifferentialOperator class to solve the issues mentioned in the PR, I will work on normalization of the final answer in the addition algorithm, and will also add tests and full documentation. After that I'll work on the class for recurrence operators, add it's multiplication rules and all. Integration is easy thus I have also planned to implement it during this period. I will also define some small functions which will be frequently used such as `difftoann`( convert a differential equation to annihilator, will be needed in preprocessing) and `listtoann` (convert a list of polynomials to annihilators).
 ### Week 2 and 3
 **Goal**: Implement multiplication, power and derivative
 
-I will implement multiplication, power and differentiation algorithms during this period. The major part will be implementation of multiplication, once that is done power is trivial. Derivatives are also quite easy, as I have explained the algorithm in `implementation`.
+I will implement multiplication, power and differentiation algorithms during this period. The major part will be implementation of multiplication, once that is done power is trivial. Derivatives are also quite easy, as I have explained the algorithm in `implementation`.(support for initial condition will be done after implementation of numerical computation)
 I will submit a PR for this at the end of this period
 ### Week 4 and 5
 **Goal**: Composition with Algebraic function and Recurrence relation.
 
-In this period I will start implementing composition and the algorithm to find the recurrence relation of taylor coefficients. I will give more time to the composition algorithm but I am quite sure I'll be able to do the both in this period.
+In this period I will start by implementing the composition with algebraic functions and then the algorithm to find the recurrence relation of taylor coefficients and then submit a PR for this.
 
+### Week 6 and 7
+**Goal**: Coefficients of expansion(formal power series), numerical Computation and support initial conditions
+
+During this period, First I'll implement the method for finding the taylor coefficients by the recursive matrix multiplication method using the recurrence relation. After that is done I'll formulate the function to compute the numerical values using the taylor polynomial. As determining the coefficients would already have been implemented, it will be an easy task. Now I'll add the support for initial conditions to the operations implemented so far.
+### Week 8
+**Goal**: Fix bugs and complete any left out task
+
+I have planned to keep this week for solving any bugs that might have been generated so far and complete any tasks if left out due to may be any reason.
+### Week 9 and 10
+**Goal**: Convert Hypergeometric to Holonomic and Holonomic to Hypergeometric
+
+The conversion of hypergeometric to holonomic is pretty trivial and must completed in a short time. I then will focus on the implementation of converting Holonomic function to a hypergeometric one. This part may take some time as converting holonomic to a linear combination of hypergeometric will require some serious thinking and work.
+### Week 11 and 12
+**Goal**: Converting an expression tree to Holonomic
+
+This part may take some time so I have allotted two weeks to it. I will be working on this method 
 TODO
