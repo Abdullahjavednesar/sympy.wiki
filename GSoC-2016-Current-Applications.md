@@ -4,3 +4,5 @@ Students, add links to your applications here.
 (https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Akash:--Implementing-Solvers-Module(and-Sets-Module-en-route)-in-SymEngine)
 
 [GSoC 2016 Application: Base Class and Increased Efficiency for Equation of Motion Generators](https://github.com/sympy/sympy/wiki/GSoC-2016-Application:-Base-Class-and-Increased-Efficiency-for-Equation-of-Motion-Generators)
+
+[GSoC 2016 Application Vic: Implementing Graph Module in SymEngine(instead of SymPy)](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Vic:-Implementing-Graph-Module-in-SymEngine%28instead-of-SymPy%29)
