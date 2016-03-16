@@ -13,7 +13,7 @@
 
 ## Personal Background
 
-TODO
+I am Anish Shah, a fourth-year undergraduate student at VJTI, Mumbai, India. I am pursuing a degree in Information Technology (B.Tech.). I have taken courses like Linear Algebra, Calculus, Discrete Mathematics, Data Structures and Algorithm, Operating System.
 
 # Programming Details
 
@@ -23,7 +23,8 @@ I work on Ubuntu 15.10 and Atom is my primary editor. I like Atom because it has
 
 ## Programming Experience
 
-I started learning to program in 2010 with C and C++. Then, I got introduced to Python in 2012 during my first year of undergrad. Since then I have used Python for my course projects and during my internships. I have interned at three startups based out of Mumbai (India) where I have used Python extensively for building their products. I interned at Amazon.com (Hyderabad, India) last summer where I used Java.
+I started learning to program in 2010 with C and C++. Then, I got introduced to Python in 2012 during my first year of undergrad. Since then I have used Python for my course projects and during my internships. I have interned at three startups based out of Mumbai (India) where I have used Python extensively for building their products. I interned at Amazon.com (Hyderabad, India) last summer where I used Java. 
+TODO: ref
 
 ## Python & SymPy
 
