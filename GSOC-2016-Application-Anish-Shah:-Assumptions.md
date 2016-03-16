@@ -24,3 +24,7 @@ I started contributing to SymPy in January 2016 and here is the list of all the 
 * **(Unmerged)** `Assumptions: Symmetric handlers for actual matrices` [#10704](https://github.com/sympy/sympy/pull/10704)
 * **(Unmerged)** `assumptions for MatrixElement` [#10736](https://github.com/sympy/sympy/pull/10736)
 * **(Merged)** `Remove Support for Python 2.6 and 3.2` [#10778](https://github.com/sympy/sympy/pull/10778)
+
+During the discussion on [PR#10657](https://github.com/sympy/sympy/pull/10657), we came across a bug and a new requirement for which I opened two issues:
+* `hash(Rational(a, b)) should be equal to hash(S(Floating point number))` [#10675](https://github.com/sympy/sympy/issues/10675)
+* `sympify(dict) should give Dict` [#10726](https://github.com/sympy/sympy/issues/10726)
