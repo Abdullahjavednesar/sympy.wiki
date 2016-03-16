@@ -252,17 +252,17 @@ I would be implementing these classes under the Beam Bending Module.
   
       - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
     
-      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input .
+      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+     
+      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
   
-      - `LoadDistribution()` : This method would output the load distribution function in the form of Singularity Functions.  
-  
-      - `ShearForce()` : Using `integrate` this method would output the shear force function in the form of Singularity Functions.  
-  
-      - `BendingMoment()` : Using `integrate` this method would output the bending moment function in the form of Singularity Functions.   
+      - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
-      - `Slope()` : Using `integrate` this method would output the slope function in the form of Singularity Functions.   
+      - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
    
-      - `Deflection()` :Using `integrate` this method would output the deflection curve function in the form of Singularity Functions.   
+      - `Slope()` : Evaluating `1/(E*I)*integrate(BendingMoment())`, this method would output the slope function in the form of Singularity Functions.   
+   
+      - `Deflection()` : Integrating the `Slope()`, this method would output the deflection curve in the form of Singularity Functions.   
    
   
 - **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs. Attributes of this class will be : 
@@ -298,10 +298,10 @@ b.deflection          # Outputs the deflection Function
     
 ### Phase 4 : Documenting examples  
   
-    
+      
 _**TODO**_  
 
-  
+    
 # Timeline  
 
 _**TODO**_   
