@@ -13,6 +13,8 @@
 
 I started contributing to SymPy in January 2016 and here is the list of all the merged and unmerged pull requests in chronological order:
 
+TODO: Summary of PR
+
 * **(Merged)** `apply inverse() in simplify` [#10491](https://github.com/sympy/sympy/pull/10491)
 * **(Merged)** `add zeta function to Sum` [#10524](https://github.com/sympy/sympy/pull/10524)
 * **(Merged)** `Simplify FiniteSet in ConditionSet` [#10580](https://github.com/sympy/sympy/pull/10580)
