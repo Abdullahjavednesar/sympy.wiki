@@ -13,7 +13,7 @@
 
 ## Personal Background
 
-I am Anish Shah, a fourth-year undergraduate student at VJTI, Mumbai, India. I am pursuing a degree in Information Technology (B.Tech.). I have taken courses like Linear Algebra, Calculus, Discrete Mathematics, Data Structures and Algorithm, Operating System.
+I am Anish Shah, a fourth-year undergraduate student at VJTI, Mumbai, India. I am pursuing a degree in Information Technology (B.Tech.). I have taken courses like Linear Algebra, Calculus, Discrete Mathematics, Data Structures and Algorithm, Operating System. These courses have been helpful while contributing to SymPy.
 
 # Programming Details
 
