@@ -72,3 +72,25 @@ TODO: Summary of PR
 During the discussion on [PR#10657](https://github.com/sympy/sympy/pull/10657), we came across a bug and a new requirement for which I opened two issues:
 * `hash(Rational(a, b)) should be equal to hash(S(Floating point number))` [#10675](https://github.com/sympy/sympy/issues/10675)
 * `sympify(dict) should give Dict` [#10726](https://github.com/sympy/sympy/issues/10726)
+
+# The Project
+
+## Overview
+
+TODO
+
+## Plan
+
+TODO
+
+## Execution
+
+TODO
+
+## Timeline
+
+TODO
+
+# References
+
+TODO
