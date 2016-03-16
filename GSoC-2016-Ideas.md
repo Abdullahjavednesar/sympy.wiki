@@ -109,7 +109,7 @@ projects below that you would be willing to mentor.
 * Isuru Fernando (isuruf@gmail.com)
 * Abinash Meher (abinashdakshana999@gmail.com)
 * Sudhanshu Mishra (sudmishra01[at]gmail.com)
-* Shivam Vats (shivamvats.iitkgp @ gmail.com
+* Shivam Vats (shivamvats.iitkgp@gmail.com
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
 * Harsh Gupta (gupta.harsh96@gmail.com)
