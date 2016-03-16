@@ -1,13 +1,33 @@
+# About Me
+
 ## Basic Information
 
 * **Name**: Anish Shah
 * **Email**: shah.anish07@gmail.com
-* **University**: [VJTI, India](http://vjti.ac.in)
+* **University**: [VJTI, Mumbai, India](http://vjti.ac.in)
 * **Degree**: Bachelor of Technology, Information Technology
 * **Gitter/IRC**: anishshah
 * **GitHub**: [AnishShah](http://github.com/anishshah)
 * **Blog**: http://anishshah.co
 * **Timezone**: IST (UTC +5:30)
+
+## Personal Background
+
+TODO
+
+# Programming Details
+
+## Platform & Editor
+
+TODO
+
+## Programming Experience
+
+TODO
+
+## Python & SymPy
+
+TODO
 
 ## Contribution to SymPy
 
