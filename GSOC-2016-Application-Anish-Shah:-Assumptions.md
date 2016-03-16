@@ -19,7 +19,7 @@ TODO
 
 ## Platform & Editor
 
-TODO
+I work on Ubuntu 15.10 and Atom is my primary editor. I like Atom because it has a built-in package manager and git integration. Built-in package manager provides packages that add new features to Atom. I have been using Git for quite some time while working on open source projects and on projects for my courses. Git integration in Atom helps a lot as all my software development tools are in one place.
 
 ## Programming Experience
 
