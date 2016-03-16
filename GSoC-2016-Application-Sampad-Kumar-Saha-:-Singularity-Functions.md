@@ -13,7 +13,7 @@
 
 ## Personal Background 
 
-My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods ,Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
+My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university,I got the exposed towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods ,Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
 
 # Programming Details  
 
@@ -241,30 +241,42 @@ _**TODO**_  Simplify, Addition, Derivative, Integration
    
   
       
-### Phase 3 : Implementation of Beam Module using the SingularityFunction Module.   
+### Phase 3 : Implementation of Beam Module using the Singularity Function Module.   
   
-A different module would be created especially to deal with Beam Bending Problems.  
+Solving Beam Bending Problems using Singularity Functions is one of the important aspects of this project.  
+I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would be utilizing the Singularity Function module.   
   
-Classes to be implemented :  
+I would be implementing these classes under the Beam Bending Module.     
   
-- **_`Beam`_**
-      1. Length   
-      2. Young's Modulus  
-      3. Moment of Inertia   
-      4. Apply()    
+- **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
   
-- **_`DistributedLoad`_**  
-      1. Start  
-      2. End  
-      3. Value  
+      - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
+    
+      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input .
   
-- **_`Point Load`_**  
-      1. location  
-      2. Value
+      - `LoadDistribution()` : This method would output the load distribution function in the form of Singularity Functions.  
+  
+      - `ShearForce()` : Using `integrate` this method would output the shear force function in the form of Singularity Functions.  
+  
+      - `BendingMoment()` : Using `integrate` this method would output the bending moment function in the form of Singularity Functions.   
+   
+      - `Slope()` : Using `integrate` this method would output the slope function in the form of Singularity Functions.   
+   
+      - `Deflection()` :Using `integrate` this method would output the deflection curve function in the form of Singularity Functions.   
+   
+  
+- **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs. Attributes of this class will be : 
+      - `Start` :   Denoting the starting point of the applied load.
+      - `End`   :   Denoting the ending point of the applied load.
+      - `Value` :   Denoting the value of the applied load.
+  
+- **_`Point Load`_** :  This class would be used to create a point load object by taking the exact location and  the value of that applied load as inputs. Attributes of this class will be :
+      - `location` : Denoting the exact point on the beam object of the applied load.  
+      - `Value`    : Denoting the value of the applied load. 
      
-- **_`Moment`_**  
-      1. Location
-      2. Value
+- **_`Moment`_**  : This class would be used to create moment objects by taking the exact location and the value of that applied load as inputs. Attributes of this class will be :
+      1. `location` : Used to denote the point on the beam object at which the moment is applied
+      2. `Value`    : Storing the amount of moment applied .
 
 
 The API would look like:-
@@ -272,25 +284,21 @@ The API would look like:-
 ```  
 from sympy import Beam, DistributedLoad, PointLoad    
 b = Beam(length = 1, E = 1.87, I = 12)  
-Load1 = DistrubutedLoad(start=l/2, end=l, value= 50)  
+Load1 = DistrubutedLoad(start=l/2, end=l, value= -x)  
 Load2 = PointLoad(location=l/3, value=60)  
-Load3 = Moment(locaton = 1, value = 40, anticlockwise = True)  
+Load3 = Moment(locaton = 1, value = -40)  
 b.apply(Load1,Load2,Load3)  
 b.loadDistribution    # Outputs the loading function in the form of singularity function  
 b.shearForce          # Outputs the Shear Force  Function  
 b.bendingMoment       # Outputs the bending Moment Function  
 b.slope               # Outputs the Slope Function  
 b.deflection          # Outputs the deflection Function  
-  
-b.plotLoadDistribution   # Outputs the plot of load Distribution Curve  
-b.plotBendingMoment      # Outputs the plot of Bending Moment Curve   
-b.plotDeflection         # Outputs the plot of Deflection Curve   
+     
 ```
     
 ### Phase 4 : Documenting examples  
   
-   
-_**TODO**_   
+    
   
 
   
