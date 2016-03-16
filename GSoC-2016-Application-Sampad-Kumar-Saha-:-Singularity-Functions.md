@@ -282,7 +282,7 @@ I would be implementing these classes under the Beam Bending Module.
 The API would look like:-
          
 ```  
-from sympy import Beam, DistributedLoad, PointLoad    
+from sympy import Beam, DistributedLoad, PointLoad, Moment    
 b = Beam(length = 1, E = 1.87, I = 12)  
 Load1 = DistrubutedLoad(start=l/2, end=l, value= -x)  
 Load2 = PointLoad(location=l/3, value=60)  
@@ -299,7 +299,7 @@ b.deflection          # Outputs the deflection Function
 ### Phase 4 : Documenting examples  
   
     
-  
+_**TODO**_  
 
   
 # Timeline  
