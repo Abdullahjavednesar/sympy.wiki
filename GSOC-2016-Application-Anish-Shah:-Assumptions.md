@@ -32,6 +32,24 @@ Python provides a lot of libraries out of the box. My favourite features are:
 * `unittest` - It provides a base class, TestCase which can be used to write tests easily.
 * `PEP 0008` - Style guide for Python Code to improve code readability.
 
+The first thing that I came across when I used SymPy was `simplify` function. When I first learnt Algebra or Trigonometry in school, we used to have questions about simplifying expressions. Those questions can be solved using just two lines of code with the help of `simplify` function.
+```
+In [1]: from sympy import *
+
+In [2]: from sympy.abc import x
+
+In [3]: expr = (cos(x)-1)/sin(x) - sin(x)/(cos(x)-1)
+
+In [4]: simplify(expr)
+Out[4]: 2/tan(x)
+
+In [5]: numer = 1 - 9/x**2
+
+In [6]: den = 1 + 5/x + 6/x**2
+
+In [7]: simplify(numer/den)
+Out[7]: (x - 3)/(x + 2)
+```
 
 ## Contribution to SymPy
 
