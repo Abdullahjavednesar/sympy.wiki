@@ -2,8 +2,25 @@
 
 * **Name**: Anish Shah
 * **Email**: shah.anish07@gmail.com
-* **University**: VJTI, India
+* **University**: [VJTI, India](http://vjti.ac.in)
+* **Degree**: Bachelor of Technology, Information Technology
 * **Gitter/IRC**: anishshah
 * **GitHub**: [AnishShah](http://github.com/anishshah)
 * **Blog**: http://anishshah.co
 * **Timezone**: IST (UTC +5:30)
+
+## Contribution to SymPy
+
+I started contributing to SymPy in January 2016 and here is the list of all the merged and unmerged pull requests in chronological order:
+
+* **(Merged)** `apply inverse() in simplify` [#10491](https://github.com/sympy/sympy/pull/10491)
+* **(Merged)** `add zeta function to Sum` [#10524](https://github.com/sympy/sympy/pull/10524)
+* **(Merged)** `Simplify FiniteSet in ConditionSet` [#10580](https://github.com/sympy/sympy/pull/10580)
+* **(Merged)** `(t**n).is_algebraic returns None when t is transcendental` [#10605](https://github.com/sympy/sympy/pull/10605)
+* **(Closed)** `assumptions that are wrong in master` [#10616](https://github.com/sympy/sympy/pull/10616)
+* **(Closed)** `fix in assumtions - addition of infinite terms` [#10627](https://github.com/sympy/sympy/pull/10627)
+* **(Unmerged)** `Q.hermitian/Q.antihermitian for matrices` [#10652](https://github.com/sympy/sympy/pull/10652)
+* **(Merged)** `sympify(set) gives FiniteSet` [#10657](https://github.com/sympy/sympy/pull/10657)
+* **(Unmerged)** `Assumptions: Symmetric handlers for actual matrices` [#10704](https://github.com/sympy/sympy/pull/10704)
+* **(Unmerged)** `assumptions for MatrixElement` [#10736](https://github.com/sympy/sympy/pull/10736)
+* **(Merged)** `Remove Support for Python 2.6 and 3.2` [#10778](https://github.com/sympy/sympy/pull/10778)
