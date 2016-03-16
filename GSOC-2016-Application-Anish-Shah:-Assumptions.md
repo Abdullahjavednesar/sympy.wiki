@@ -28,7 +28,10 @@ TODO: ref
 
 ## Python & SymPy
 
-TODO
+Python provides a lot of libraries out of the box. My favourite features are:
+* `unittest` - It provides a base class, TestCase which can be used to write tests easily.
+* `PEP 0008` - Style guide for Python Code to improve code readability.
+
 
 ## Contribution to SymPy
 
