@@ -438,7 +438,7 @@ This includes numerous smaller subprojects.
 
   * improve series expansions
     * [relevant issues](https://github.com/sympy/sympy/labels/series)
-  * formal power series
+  * improve formal power series
   * improve limits - make sure all basic limits work
     * limit of series
   * asymptotic series
@@ -447,20 +447,27 @@ This includes numerous smaller subprojects.
   * All other problems, which are described in wiki page about [series](UD-series) and
     [current situation](UD-series-situation)
 
-  * Some references:
-    * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
-    * "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
-    * "Computing limits of Sequences" by Manuel Kauers
-    * "Symbolic Asymptotics: Functions of Two Variables, Implicit Functions"
-      by Bruno Savly and John Shackell
-    * "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly
-      and John Shackell
-
+  
 **Status**
 
 There is already a fast implementation called `rs_series` in SymPy. This
 project would extend it to work for all functions and then make it the default
 series expansion in SymPy.
+
+SymPy now has support for Formal Power Series (series.formal). The algorithm is more or less
+complete. The module should be made faster. There are also a lot of XFAIL tests that can be made to pass.
+
+A new algorithm for computing limits of sequences has also been added (series.limitseq). There are still XFAIL tests that can be made to pass. 
+
+**Some references**
+
+1. "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
+2. "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
+3. "Computing limits of Sequences" by Manuel Kauers
+4. "Symbolic Asymptotics: Functions of Two Variables, Implicit Functions"
+    by Bruno Savly and John Shackell
+5. "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly
+    and John Shackell
 
 **Involved Software**
 
