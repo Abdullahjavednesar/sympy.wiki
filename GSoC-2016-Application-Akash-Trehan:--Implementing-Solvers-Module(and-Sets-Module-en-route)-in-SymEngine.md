@@ -75,10 +75,6 @@ I was introduced to SymEngine in mid-December 2015 and I have been contributing 
 
 #The Project
 
-##What I want to Achieve
-
-Currently SymEngine lacks any support for Solvers and Sets. My aim through this project is to get a fully functional Sets module and use it for the implementations of the Solvers Module. Also I would improve the Polynomial module by adding Polynomial factorisation and other algorithms to provide support to the Solvers module. Solvers are a necessary part of any Computer Algebra System and since the final aim is to use SymEngine as a core for SymPy, we definitely need this functionality.
-
 ##What excites me
 
 I've been working with SymEngine community from quite some time and want to remain associated with it for long. Making a significant contribution to it by taking up this project would be the best method to achieve this and to develop better understanding with the mentors. Maybe I can be a mentor myself some day.
@@ -107,11 +103,26 @@ For polynomial factorisation there are well written wiki pages on [Polynomial Fa
 
 I have no other commitments this summer. So I'll be able to give a full 50 hours or more per week. 
 
-My summer break starts from 30th April so I can start working full time from that day on. I'll not be taking any vacations. 
+My summer break starts from 24th April so I can start working full time from that day on. I'll not be taking any vacations. 
 
 My classes start around mid-July. That might reduce the time given during weekdays but I'll try to compensate on weekends.
 
 I'll continue to contribute to the project after Summer of Code although I'll not be able to work full time.
+
+##What I want to Achieve
+
+Currently SymEngine lacks any support for Solvers and Sets. My aim through this project is to get a fully functional Sets module and use it for the implementations of the Solvers Module. Also I would improve the Polynomial module by adding Polynomial factorisation and other algorithms to provide support to the Solvers module. Infinity class is also missing in Symengine and is much needed. Solvers are a necessary part of any Computer Algebra System and since the final aim is to use SymEngine as a core for SymPy, we definitely need this functionality.
+
+## The Plan
+
+ Learning from Sympy, I propose to return Set as a solution in cases we know the answer and an unevaluated Solve object in case solvers fail to get an answer or cannot guarantee that it has found all the solutions.
+- Sets can be used to represent all types of solutions.
+
+Since we don't have any support for Sets, these would have to be implemented first. The output of Solve would make heavy use of a lot of functionalities of Sets. The Set capabilities we need to have 
+- Finite Sets - Represent a finite set of discrete numbers.These would be required to represent discrete solutions such as those of Polynomials.
+- Interval - Represents a real interval as a set. These are required for the representations such as range of solutions, domain of the independent variables. 
+- Product Set - Represent a cartesian product of sets.
+- Image Set - Represents the image of a set under a mathematical function
 
 ##Timeline
 
