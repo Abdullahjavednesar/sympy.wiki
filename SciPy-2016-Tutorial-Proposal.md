@@ -42,6 +42,9 @@ Jason is a developer with both the SymPy and PyDy projects. He utilizes both pac
 ### Amit Kumar
 Amit is a developer of SymPy. He is involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 improving the solvers and sets module. Amit has given talks at PyDelhi Conference, assisted the SymPy workshop at PyCon India 2015 and also taught a tutorial on SymPy at FOSSASIA 2016 conference at Singapore. 
 
+### Sartaj Singh
+Sartaj is a developer with SymPy. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'.
+
 ## Please provide detailed setup instructions for all necessary software. * 
 
 ## What skills are needed to successfully participate in your tutorial
