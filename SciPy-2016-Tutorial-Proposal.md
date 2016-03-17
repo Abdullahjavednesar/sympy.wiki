@@ -42,6 +42,21 @@ Jason is a developer with both the SymPy and PyDy projects. He utilizes both pac
 ### Amit Kumar
 Amit is a developer of SymPy. He is involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 improving the solvers and sets module. Amit has given talks at PyDelhi Conference, assisted the SymPy workshop at PyCon India 2015 and also taught a tutorial on SymPy at FOSSASIA 2016 conference at Singapore. 
 
+### Harsh Gupta
+
+Harsh is a SymPy developer and a student at IIT Kharagpur. He started the work
+on the new solveset module as his Google Summer of Code project in 2014, then
+he mentored a student in 2015 to improve and expand the work he started. He is
+interested in all aspects of Free and Open Source Software and a Free Society
+in general. He has interned at Continuum Analytics, he also helped create a
+[web portal highlighting the gender in the biographies on
+Wikipedia](http://wigi.wmflabs.org/). More recently he volunteered with
+[savetheinternet.in](http://savetheinternet.in) coalition which galvanized the
+support for net-neutrality in India ultimately leading to a prohibition on Zero
+Rating.
+
+
+
 ### Sartaj Singh
 Sartaj is a developer with SymPy. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'.
 
