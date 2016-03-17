@@ -23,11 +23,6 @@ I am Sanya Khurana, currently pursuing Masters in Computer Science ( Second Year
 ## Platform And Editor
 I am currently working on MAC OS and I use Sublime Text 2. [TODO] 
 ## Programming Experience
-### Android Applications
-[TODO]
-### iOS Applications
-[TODO]
-### Internships and Other Projects
 [TODO]
 ## Sympy and Python
 [TODO]
