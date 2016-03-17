@@ -32,6 +32,10 @@ I am currently working on MAC OS and I use Sublime Text 2. [TODO]
 ## Sympy and Python
 [TODO]
 ## Contribution to Sympy
+(Issue) [sympify evaluates Div Operation in case of Unary Operator when evaluate = False](https://github.com/sympy/sympy/issues/10773)
+(Merged) [Fixes Issue #10773 and #10560](https://github.com/sympy/sympy/pull/10774)
+(Closed) [Fixing sympify (evaluate = False) for Unary Operators - Issue #10560](https://github.com/sympy/sympy/pull/10769)
+(Unmerged) [Fixed Issue UserWarning plot3d #10612](https://github.com/sympy/sympy/pull/10811)
 [TODO]
 # Project
 ## Idea
