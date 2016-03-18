@@ -65,8 +65,9 @@ however, I am much more comfortable with Git.
 
 Pull Requests:
  
-- Tutorial Documentation Fix [link]
-- [WIP]
+- [Tutorial Documentation Fix](https://github.com/sympy/sympy/pull/10766) [Merged]
+- [Docstring Typo Fix in init_printing()](https://github.com/sympy/sympy/pull/10832) [Merged]
+- [Pass Arbitrary Inputs from init_printing to the printer](https://github.com/sympy/sympy/pull/10833) [WIP]
 
 # The Project
 
