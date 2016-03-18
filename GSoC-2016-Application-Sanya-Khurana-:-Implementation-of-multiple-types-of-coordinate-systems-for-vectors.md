@@ -7,7 +7,7 @@
 
 **Github username**: [sanyagithub](https://github.com/sanyagithub)
 
-**Website** : [www.sanyakhurana.com](www.sanyakhurana.com)
+**Website** : [www.sanyakhurana.com](http://sanyakhurana.com/)
 
 **Country of residence**: India
 
