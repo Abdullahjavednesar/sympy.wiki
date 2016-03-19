@@ -363,12 +363,15 @@ I would like to create an another module `beam_bending` which would be dealing w
   
 - **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
   
-      - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively.    
+      - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively. By default, these attribute will hold values `l`, `E`, `I` respectively.   
     
       - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+
+      - `BoundaryConditions()` : _**TODO**_
+  
      
       - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
-  
+
       - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
       - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
@@ -383,25 +386,25 @@ I would like to create an another module `beam_bending` which would be dealing w
       - `End`   :   Denoting the ending point of the applied load.
       - `Value` :   Denoting the value of the applied load.
   
-- **_`Point Load`_** :  This class would be used to create a point load object by taking the exact location and  the value of that applied load as inputs. Attributes of this class will be :
+- **_`Point Load`_** :  This class would be used to create a point load object by taking the exact location and  the value of that applied load as inputs. Using it a moment can also be represented in the load function. Use `Doublet` as a point load at the loaction of the applied moment. Attributes of this class will be :
       - `location` : Denoting the exact point on the beam object of the applied load.  
       - `Value`    : Denoting the value of the applied load. 
-     
-  
-_**TODO**_  Apply Boundary Conditions
+    
 
 The API would look like:-
          
 ```  
 In  [] : from sympy import Beam, DistributedLoad, PointLoad  
     
-In  [] : b = Beam(length = 4, E = 1.87, I = 12)  
+In  [] : b = Beam(length = 4, E, I)  
   
 In  [] : Load1 = DistrubutedLoad(start = 2, end = 4, value = 6) 
    
-In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))   
+In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))
     
 In  [] : b.apply(Load1,Load2)  
+
+In  [] : b.BoundaryCondition({v(4) : 0})
   
 In  [] : b.loadDistribution    # Outputs the loading function    
 Out [] : 
@@ -418,15 +421,17 @@ Out [] :
          1             2             1  
 3⋅<x - 0>   - 3⋅<x - 2>   + 9⋅<x - 4>   
 
-In  [] : b.slope               # Outputs the Slope Function    
+In  [] : b.slope               # Outputs the Slope Function  
 Out [] :  
-           2          3              2
-1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7
+ 1              2          3              2
+─── (1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7)
+E⋅I
 
-In  [] : b.deflection          # Outputs the deflection Function   
+In  [] : b.deflection          # Outputs the deflection Function 
 Out [] :   
-           3               4              3   
-0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x   
+ 1              3               4              3   
+─── (0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x)
+E⋅I   
 ```
     
 ### Phase 4 : Documenting examples  
