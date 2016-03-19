@@ -13,7 +13,7 @@ I code in C, C++ and Python. I have taken course of Ordinary Differential Equati
 ##Project Idea
 
 ###Abstract
-The current ODE solver in sympy was the work started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy only supports many basic types of differential equations. There are many methods that are not implemented. My project proposal would be dealing with the implementation of three of these features.
+The implementation of the current ODE solver in sympy was started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy's ODE module has many methods to solve differential equations. But there are many methods that are not implemented. My project proposal would be dealing with the implementation of these three features.
 
 * **Implementation of a prototype for separation ansatz**<br><br>
 
@@ -54,7 +54,7 @@ The current ODE solver in sympy was the work started by Aaron Meurer as his GSoC
 * Final Evaluation
 
 **Notes** :-   
-My timeline is realistic. I have final exam during week 2 and week3. So I will cover the work of week 2-3 in week 4-5. I would be able to devote 10 hour per week during the project. I have no other project or internship for the summer. My next semester will start around 10 August. So there won't be any clash with GSoc. 
+I have final exams during week 2 and week3. So I would be able to devote 20-30 hours per week in that period. After week 3 I would be able to devote 40-50 hours per week. I have no other project or internship for the summer. My next semester will start around 10 August. So there won't be any clash with GSoc. 
 
 ##References 
 1. http://en.wikipedia.org/wiki/Lie_group
