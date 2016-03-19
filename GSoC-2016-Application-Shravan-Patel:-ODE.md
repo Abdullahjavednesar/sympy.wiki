@@ -11,7 +11,19 @@ I am Shravan Patel. I am currently pursuing second year B.Tech in Computer Scien
 I code in C, C++ and Python. I have taken course of Ordinary Differential Equations in my 1st semester and worked good in it. I use python since my first semester. I have made two websites as a project using PHP, HTML, CSS and JavaScript. I am intermediate in Python. Code in python is 5 times shorter than code in any other language. That's very cool. In built Dictionary, no memory management, too many standard libraries, For..else syntax and many other things that i liked most. 
 
 ##Project Idea
+
 ###Abstract
+The current ODE solver in sympy was the work started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy only supports many basic types of differential equations. There are many methods that are not implemented. My project proposal would be dealing with the implementation of three of these features.
+
+* **Implementation of a prototype for separation ansatz**<br><br>
+
+
+* **Solving Differential Equations in Terms of Bessel Functions**<br><br>
+
+
+* **Solving second order ODE using Lie Groups**<br><br>
+
+
 ###Inspiration
 ###Theory
 ###Implementation
