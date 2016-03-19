@@ -24,8 +24,9 @@ Ode module have a method to solve second order differential equations which are 
 * **Solving second order ODE using Lie Groups and symmetric method**<br><br>
 In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
 
-
 ###Inspiration
+In beginning, I was finding a organization which require C/C++/Python and Mathematics. I got few such organizations. Because of too many good and interesting ideas related to mathematics, I chose SymPy. As I had taken a course on ODE, I got interest in this project proposal idea.   
+
 ###Theory
 ###Implementation
 ###Examples(Prototype)
