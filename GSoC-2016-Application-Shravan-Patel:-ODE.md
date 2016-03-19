@@ -1,8 +1,8 @@
 #Implementing new methods to solve ODE
 ##Personal Details
-**Name**: Shravan Patel<br/>
-**University**: Indian Institute of Technology, Mandi<br/>
-**Email**: shravanpatel5@gmail.com<br/>
+**Name**: Shravan Patel<br/><br/>
+**University**: Indian Institute of Technology, Mandi<br/><br/>
+**Email**: shravanpatel5@gmail.com<br/><br/>
 **Github**: [shravanpatel5](https://github.com/shravanpatel5)<br/>
 
 ##Background and Programming Skills
