@@ -52,7 +52,7 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 **Week 12 (August 8 - August 16)**
 * Write documentation and fix bugs that may arise
 
-**Week 13 (September 9 - September 16)**
+**Week 13 (August 16 - August 24)**
 * Final Evaluation
 
 **Notes** :-   
