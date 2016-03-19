@@ -64,20 +64,20 @@ I would like to build scalable website and web application.I am very much famili
 
 ##Timeline:
 
-22 Apr - 22 May: Community Bonding Period. 
-23 May - 29 May:
-30 May - 5 June:
-6 June - 12 June:
-13 June - 19 June:
-20 June - 26 June: Mid term evaluation
-27 June - 3 July:
-4 July - 10 July:
-11 July - 17 July:
-18 July - 24 July:
-25 July - 31 July:
-1 August - 7 August:
-8 August - 14 August:
-15 August - 23 August: Final week.Write documentation, clean the code...
+* 22 Apr - 22 May: Community Bonding Period. 
+* 23 May - 29 May:
+* 30 May - 5 June:
+* 6 June - 12 June:
+* 13 June - 19 June:
+* 20 June - 26 June: Mid term evaluation
+* 27 June - 3 July:
+* 4 July - 10 July:
+* 11 July - 17 July:
+* 18 July - 24 July:
+* 25 July - 31 July:
+* 1 August - 7 August:
+* 8 August - 14 August:
+* 15 August - 23 August: Final week.Write documentation, clean the code...
 
 ##References
 * https://spacy.io/
