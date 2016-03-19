@@ -13,13 +13,13 @@ I code in C, C++ and Python. I have taken course of Ordinary Differential Equati
 ##Project Idea
 
 ###Abstract
-The implementation of the current ODE solver in sympy was started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy's ODE module has many methods to solve differential equations. But there are many methods that are not implemented. My project proposal would be dealing with the implementation of these three features.
+The implementation of the current ODE solver in sympy was started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy's ODE solver has many methods to solve differential equations. But there are many methods that are not implemented. My project proposal would be dealing with the implementation of these three features.
 
-* **Implementation of a prototype for separation ansatz**<br><br>
-
+* **Implementation of a function for separation ansatz**<br><br>
+At present, ODE module have a method ode_separable() to solve differential equations which are separable. I would like to make a function which will find out whether an ordinary differential equation is separable or not.
 
 * **Solving Differential Equations in Terms of Bessel Functions**<br><br>
-
+Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
 
 * **Solving second order ODE using Lie Groups**<br><br>
 
