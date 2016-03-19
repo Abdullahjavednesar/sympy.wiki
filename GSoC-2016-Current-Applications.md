@@ -8,6 +8,8 @@ Students, add links to your applications here.
 (https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Akash:--Implementing-Solvers-Module(and-Sets-Module-en-route)-in-SymEngine)
 * [GSoC 2016 Application: Base Class and Increased Efficiency for Equation of Motion Generators](https://github.com/sympy/sympy/wiki/GSoC-2016-Application:-Base-Class-and-Increased-Efficiency-for-Equation-of-Motion-Generators)
 * [[GSoC 2016 Application Gaurav Dhingra: Group Theory]]
+* [GSoC 2016 Application Olu David Gbadebo: Resolving issues and fixing bugs]
+(https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Olu-David-Gbadebo:-Resolving-issues-and-fixing-bugs)
 * [GSoC 2016 Application Vic: Implementing Graph Module in SymEngine(instead of SymPy)](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Vic:-Implementing-Graph-Module-in-SymEngine%28instead-of-SymPy%29)
 * [GSoc 2016 Application Subham Tibra: Implement Holonomic Functions](https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions)
 * [GSoC 2016 Application Aravind Reddy : Efficient EoM Generation using Python and Generalizing the EoM generation classes](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Aravind-Reddy-:-Classical-Mechanics)
