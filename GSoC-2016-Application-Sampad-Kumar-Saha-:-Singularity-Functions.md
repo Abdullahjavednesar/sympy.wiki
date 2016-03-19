@@ -24,8 +24,8 @@ I am using Ubuntu 14.04 LTS as an operating system and Sublime Text as my primar
 ## Experience  
 
 I started learning programming about two years ago with the C language. Then I got introduced to Web Development and have developed some basic web applications.   
-* [Web-Plotter](https://github.com/sampadsaha5/Sudoku)
-* [Sudoku](https://github.com/sampadsaha5/Web-Plotter)<br/>
+* [Web-Plotter](https://github.com/sampadsaha5/Web-Plotter)
+* [Sudoku](https://github.com/sampadsaha5/Sudoku)<br/>
   
 For nearly one year I have started learning object oriented programming and then I got to know about python for being the most widely used high-level, general-purpose scripting language. Its dynamic type system and its pretty cool syntax allows me to express concepts in fewer lines of code.
 
@@ -185,12 +185,13 @@ x                 ⎧       n + 1
   
 ### Differentiation   
   
-Differentiation of Singularity Functions exists for only `n > 0` and it follows the same rule as for Ordinary Function.  
-  
-```
-d  ⎛       n⎞               n-1
-── ⎜<x - a> ⎟  = n ⋅ <x - a>              For n > 0
-dx ⎝        ⎠
+Differentiation of Singularity Functions for `n > 0` follows the same rule as for Ordinary Function. For `n = 0, -1` the power as a coefficient is not multiplied else rest are same.
+    
+```              ⎧             n-1
+d  ⎛       n⎞    ⎪  n ⋅ <x - a>              For n > 0        
+── ⎜<x - a> ⎟  = ⎨  
+dx ⎝        ⎠    ⎪           n-1
+                 ⎩    <x - a>                For n = 0, -1
 ```
 
 
@@ -198,31 +199,44 @@ dx ⎝        ⎠
   
 My work can be divided on four phases.  
   
-### Phase 1 : Improving the existing Discontinuity Functions   
+### Phase 1 : Improving the existing Discontinuity Functions  
   
+There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`.  
   
-   _**TODO**_
+- There is as issue in `DiracDelta`. While doing integral of this `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` it just prints the same whereas following the properties of DiracDelta function it should output `(-1)**n * diff(f(x),x , n).subs(x,a)`.
+   
+```
+In  [4] : integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))
+Out [4] :
+∞                               
+⌠                               
+⎮  f(x)⋅DiracDelta(-a + x, n) dx                 #Got
+⌡                               
+-∞                             
+Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)     #Expected
+```  
+I have planned to start my project by rectifying this issue first.
+  
+_**TODO**_ 
    
     
   
 ### Phase 2 : Implementation of SingularityFunction  
 
-I will be creating a class `SingularityFunction`.  
-     
-`SingularityFunction` Would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
+I will be creating a class `SingularityFunction`. It would be taking a variable `x`, an offset `a`, a power `n` as arguments. 
     
-Adding a print function would make it print like:-
-   
+I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
+       
 ```
-In []  : SingularityFunction(x ,a, n)
+In []  : SingularityFunction(x ,5, 3)
 Out [] :
-       n
-<x - a>
+       3
+<x - 2>
 ```   
   
 We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
 
-```
+```py
 SingularityFunction(x, a, n):
     if(n = -2):
         # Doublet Function, derivative of DiracDelta Function
@@ -234,19 +248,117 @@ SingularityFunction(x, a, n):
         return (x - a)**n*Heaviside(x - a)
 ```  
   
-Now any Singularity Functions can be generated and printed successfully.  
-   
-   
-_**TODO**_  Simplify, Addition, Derivative, Integration    
-   
+Now any Singularity Functions can be generated and printed successfully.I will be implementing some functionalities on singularity functions by defining some new methods :-   
+    
+    
+- _**Addition**_ and _**Substraction**_ : I will be overloading `__add__` operator to implement the addition of singularity functions. The substraction part is pretty straight-forward.We just need to do `f - g  = f + -1*g` .  This will just output the addition and substraction as :- 
+
+```
+In  [] : SingularityFunction(x, 5, -1) + SingularityFunction(x, -6, 0)
+Out [] :  
+       -1          0
+<x - 5>  + <x + 6>
   
-      
-### Phase 3 : Implementation of Beam Module using the Singularity Function Module.   
+In  [] : SingularityFunction(x, 5, -1) - SingularityFunction(x, -6, 0)
+Out [] :
+       -1         0
+<x - 5>  - <x + 6>
+```    
+   
+    
+- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. A pseudocode for implementing the differentiation functionality is as : 
+  
+```py
+ def diff(n):
+    if n == 0 or n == -1 :
+        return SingularityFunction(x, a, n-1)
+    if n > 0 :
+        return n*SingularityFunction(x, a, n-1)
+    else 
+        Error message 
+```
+  
+The Output API would be :- 
+  
+```
+In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
+Out []  :
+       0          -1          3
+<x - 2>  + <x + 5>   + <x - 1>
+
+In  []  : f.diff()
+Out []  : 
+       -1          -2            2
+<x - 2>   + <x + 5>   - 3⋅<x - 1>
+```  
+  
+    
+- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword. A pseudocode is as follows :-   
+  
+```py
+def integrate(n):
+    if (n < 0)
+        return SingularityFunction(x , a, n+1)
+    else 
+        return (1/n+1 * SingularityFunction(x , a, n+1))
+```
+The Output API will be :- 
+
+```
+In  []  : f = SingularityFunction(x, 4, -2) + SingularityFunction(x, 6, -1) - SingularityFunction(x, -7, 3)
+Out []  :
+       -2          -1          3
+<x - 4>   + <x - 6>   + <x + 7>
+
+In  []  : f.integrate()
+Out []  : 
+       -1          0                4
+<x - 4>   + <x - 6>   - 0.25⋅<x + 7>
+``` 
+  
+       
+- _**Continous Piecewise**_ : I will be creating an another instance method `to_piecewise()`.This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. This method would raise an error if the part of that function is having a negetive exponent. 
+  
+A desired API would be :- 
+  
+```
+In  [] : f = SingularityFunction(x, 9, 3) + SingularityFunction(x, -2, 1)
+Out [] :
+       3          1
+<x - 9>  + <x + 2>
+
+In  [] : f.diff().to_piecewise()
+Out [] :
+
+⎧       0              for x < -2                
+⎪                  
+⎪              2                        
+⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2                                    
+⎪                                                      
+⎪          2                 
+⎩  3⋅(x - 9)  + 1      for x ≥ 9            
+                                       
+In  [] : f.integrate().to_piecewise()
+Out [] :
+
+⎧            0                   for x < -2                
+⎪                  
+⎪                 2                     
+⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2                                    
+⎪                                                      
+⎪             4              2  
+⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9    
+
+```  
+  
+  
+### Phase 3 : Implementation of Beam Module using the Singularity Function Module.
+  
+By the time I reach this phase of my project, I'll already have implemented a module for singularity functions in a purely mathematical way.
+  
   
 Solving Beam Bending Problems using Singularity Functions is one of the important aspects of this project.  
-I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would be utilizing the Singularity Function module.   
-  
-I would be implementing these classes under the Beam Bending Module.     
+I would like to create an another module `beam_bending` which would be dealing with the beam bending problems only. This module would internally import and utilize the Singularity Function module. I would be implementing the following classes under the Beam Bending Module.     
   
 - **_`Beam`_** : This class would be used to create a Beam object by taking `l` length, `E` Young's Modulus, `I` Moment of Inertia  as inputs. Some of its attributes and methods are :  
   
@@ -265,7 +377,7 @@ I would be implementing these classes under the Beam Bending Module.
       - `Deflection()` : Integrating the `Slope()`, this method would output the deflection curve in the form of Singularity Functions.   
    
   
-- **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs. Attributes of this class will be : 
+- **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs as tuples. Attributes of this class will be : 
       - `Start` :   Denoting the starting point of the applied load.
       - `End`   :   Denoting the ending point of the applied load.
       - `Value` :   Denoting the value of the applied load.
@@ -274,34 +386,57 @@ I would be implementing these classes under the Beam Bending Module.
       - `location` : Denoting the exact point on the beam object of the applied load.  
       - `Value`    : Denoting the value of the applied load. 
      
-- **_`Moment`_**  : This class would be used to create moment objects by taking the exact location and the value of that applied load as inputs. Attributes of this class will be :
-      1. `location` : Used to denote the point on the beam object at which the moment is applied
-      2. `Value`    : Storing the amount of moment applied .
-
+  
+_**TODO**_  Apply Boundary Conditions
 
 The API would look like:-
          
 ```  
-from sympy import Beam, DistributedLoad, PointLoad, Moment    
-b = Beam(length = 1, E = 1.87, I = 12)  
-Load1 = DistrubutedLoad(start=l/2, end=l, value= -x)  
-Load2 = PointLoad(location=l/3, value=60)  
-Load3 = Moment(locaton = 1, value = -40)  
-b.apply(Load1,Load2,Load3)  
-b.loadDistribution    # Outputs the loading function in the form of singularity function  
-b.shearForce          # Outputs the Shear Force  Function  
-b.bendingMoment       # Outputs the bending Moment Function  
-b.slope               # Outputs the Slope Function  
-b.deflection          # Outputs the deflection Function  
+In  [] : from sympy import Beam, DistributedLoad, PointLoad  
+    
+In  [] : b = Beam(length = 4, E = 1.87, I = 12)  
+  
+In  [] : Load1 = DistrubutedLoad(start = 2, end = 4, value = 6) 
+   
+In  [] : Load2 = PointLoad((location = 0, value = -3),(location = -9, value = 4))   
+    
+In  [] : b.apply(Load1,Load2)  
+  
+In  [] : b.loadDistribution    # Outputs the loading function    
+Out [] : 
+          -1            0             -1
+-3⋅<x - 0>   + 6⋅<x - 2>   - 9⋅<x - 4>  
+
+In  [] : b.shearForce          # Outputs the Shear Force  Function    
+Out [] :
+          0             1             0
+-3⋅<x - 0>   + 6⋅<x - 2>   - 9⋅<x - 4>  
+  
+In  [] : b.bendingMoment       # Outputs the bending Moment Function   
+Out [] :   
+         1             2             1  
+3⋅<x - 0>   - 3⋅<x - 2>   + 9⋅<x - 4>   
+
+In  [] : b.slope               # Outputs the Slope Function    
+Out [] :  
+           2          3              2
+1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  + c
+
+In  [] : b.deflection          # Outputs the deflection Function   
+Out [] :   
      
 ```
     
 ### Phase 4 : Documenting examples  
+   
+_**TODO**_    
   
-      
-_**TODO**_  
+  
+   
 
-    
+
+  
+  
 # Timeline  
 
 _**TODO**_   
