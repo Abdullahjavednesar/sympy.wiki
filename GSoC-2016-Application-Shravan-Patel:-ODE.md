@@ -46,3 +46,5 @@ My timeline is realistic. I have final exam during week 2 and week3. So I will c
 
 ##References 
 1. http://en.wikipedia.org/wiki/Lie_group
+2. http://www4.ujaen.es/~angelcid/Archivos/Papers/IJMEST.pdf
+3. http://www.mathematik.uni-kassel.de/~koepf/Publikationen/DebeerstKoepfvanHoeij.pdf
