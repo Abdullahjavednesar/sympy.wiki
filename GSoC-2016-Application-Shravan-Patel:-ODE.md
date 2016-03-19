@@ -21,7 +21,8 @@ At present, ODE module have a method ode_separable() to solve differential equat
 * **Solving Differential Equations in Terms of Bessel Functions**<br><br>
 Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
 
-* **Solving second order ODE using Lie Groups**<br><br>
+* **Solving second order ODE using Lie Groups and symmetric method**<br><br>
+In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
 
 
 ###Inspiration
