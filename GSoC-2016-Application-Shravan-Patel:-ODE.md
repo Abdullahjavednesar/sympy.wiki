@@ -16,7 +16,7 @@ I code in C, C++ and Python. I have taken course of Ordinary Differential Equati
 The implementation of the current ODE solver in sympy was started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy's ODE solver has many methods to solve differential equations. But there are many methods that are not implemented. My project proposal would be dealing with the implementation of these three features.
 
 * **Implementation of a function for separation ansatz**<br><br>
-At present, ODE module have a method ode_separable() to solve differential equations which are separable. I would like to make a simple and very fast function which will find out whether an ordinary differential equation is separable or not.
+At present, ODE module have a method to solve differential equations which are separable. I would like to make a simple and very fast function which will find out whether an ordinary differential equation is separable or not.
 
 * **Solving Differential Equations in Terms of Bessel Functions**<br><br>
 Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
@@ -29,26 +29,28 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 
 ###Theory
 
-* **Implementation of a function for separation ansatz**<br><br>
-At present, ODE module have a method ode_separable() to solve differential equations which are separable. I would like to make a function which will find out whether an ordinary differential equation is separable or not.
+**Implementation of a function for separation ansatz**<br>
+* Suppose `dy/dx = f(x,y)`. If `f(x,y)` is separable as `f(x,y) = φ(x)*ψ(y)` we can solve it using ode_saperable(). There is a very fast method to check whether `f(x,y)` is separable or not. <br><br>
+(1) Choose any `(x0, y0)` such that `f(x0, y0) != 0`. <br>
+(2) Construct the functions `φ(x) = f(x,y0)/f(x0,y0)` and `ψ(y) = f(x0, y)`. <br>
+(3) The equation is separable if and only if `f(x, y) = φ(x)*ψ(y)`. <br>
 
-* **Solving Differential Equations in Terms of Bessel Functions**<br><br>
-Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
+**Solving Differential Equations in Terms of Bessel Functions**<br>
+* Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
 
-* **Solving second order ODE using Lie Groups and symmetric method**<br><br>
-In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
-
+**Solving second order ODE using Lie Groups and symmetric method**<br>
+* In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
 
 ###Implementation
 
-* **Implementation of a function for separation ansatz**<br><br>
-At present, ODE module have a method ode_separable() to solve differential equations which are separable. I would like to make a function which will find out whether an ordinary differential equation is separable or not.
+**Implementation of a function for separation ansatz**<br>
+* First algorithm is to find `x0` and `y0`  in constant order for which `f(x0,y0)` is not zero. After that `φ(x)` and `ψ(y)` can be easily calculated and then by comparing `f(x,y)` to `φ(x)*ψ(y)` function will return false or `φ(x)` and `ψ(y)` with true. 
 
-* **Solving Differential Equations in Terms of Bessel Functions**<br><br>
-Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
+**Solving Differential Equations in Terms of Bessel Functions**<br>
+* Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
 
-* **Solving second order ODE using Lie Groups and symmetric method**<br><br>
-In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
+**Solving second order ODE using Lie Groups and symmetric method**<br>
+* In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
 
 ##Timeline
 
@@ -58,7 +60,7 @@ In GSoC 2013, Manoj Kumar implemented the method to solve first order differenti
 * Deep study of the Lie Group method for solving second order ODE
 
 **Community bonding period(April 22 - May 22)**
-* The main focus in this period would be implementation of the algorithms.
+* The main focus in this period would be creating the efficient algorithms.
 * During this period I will remain in constant touch with my mentor. I will remain active on IRC and Mailling lists to discuss and finalize on the modifications (if any) that needs to be on existing schemas and design of new schemas. Thus with the help of my mentor I will become absolutely clear about my future goals.
 * If I would get extra time, I would start coding in this phase.
 
