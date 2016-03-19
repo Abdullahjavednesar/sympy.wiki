@@ -187,7 +187,8 @@ x                 ⎧       n + 1
   
 Differentiation of Singularity Functions for `n > 0` follows the same rule as for Ordinary Function. For `n = 0, -1` the power as a coefficient is not multiplied else rest are same.
     
-```              ⎧             n-1
+```
+                 ⎧             n-1
 d  ⎛       n⎞    ⎪  n ⋅ <x - a>              For n > 0        
 ── ⎜<x - a> ⎟  = ⎨  
 dx ⎝        ⎠    ⎪           n-1
@@ -330,24 +331,24 @@ Out [] :
 In  [] : f.diff().to_piecewise()
 Out [] :
 
-⎧       0              for x < -2                
+⎧       0              for x < -2    
 ⎪                  
 ⎪              2                        
-⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2         
-⎪                                     
+⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2 
+⎪
 ⎪          2                 
 ⎩  3⋅(x - 9)  + 1      for x ≥ 9     
                                        
 In  [] : f.integrate().to_piecewise()
 Out [] :
 
-⎧            0                   for x < -2                
+⎧            0                   for x < -2   
 ⎪                  
 ⎪                 2                     
-⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2   
+⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2      
 ⎪                                                      
 ⎪             4              2  
-⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9    
+⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9  
 
 ```  
   
@@ -424,8 +425,8 @@ Out [] :
 
 In  [] : b.deflection          # Outputs the deflection Function   
 Out [] :   
-           3               4              3
-0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x 
+           3               4              3   
+0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x   
 ```
     
 ### Phase 4 : Documenting examples  
