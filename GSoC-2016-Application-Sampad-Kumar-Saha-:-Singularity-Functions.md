@@ -333,10 +333,10 @@ Out [] :
 ⎧       0              for x < -2                
 ⎪                  
 ⎪              2                        
-⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2                                    
-⎪                                                      
+⎨     3⋅(x - 9)        for x < 9 ∧ x ≥ -2         
+⎪                                     
 ⎪          2                 
-⎩  3⋅(x - 9)  + 1      for x ≥ 9            
+⎩  3⋅(x - 9)  + 1      for x ≥ 9     
                                        
 In  [] : f.integrate().to_piecewise()
 Out [] :
@@ -344,7 +344,7 @@ Out [] :
 ⎧            0                   for x < -2                
 ⎪                  
 ⎪                 2                     
-⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2                                    
+⎨      0.5⋅(x + 2)               for x < 9 ∧ x ≥ -2   
 ⎪                                                      
 ⎪             4              2  
 ⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9    
@@ -420,11 +420,12 @@ Out [] :
 In  [] : b.slope               # Outputs the Slope Function    
 Out [] :  
            2          3              2
-1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  + c
+1.5⋅<x - 0>  - <x - 2>  + 4.5⋅<x - 4>  - 7
 
 In  [] : b.deflection          # Outputs the deflection Function   
 Out [] :   
-     
+           3               4              3
+0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x 
 ```
     
 ### Phase 4 : Documenting examples  
