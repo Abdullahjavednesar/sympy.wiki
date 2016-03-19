@@ -60,7 +60,46 @@ server and add all version in `sphinxsidebarwrapper`. i also add `popup` menu fo
 A website is the main face of the project which is the knowledge base where people understand about the project, learn and see the resources and consider a chance to join the community of growing developers and contribute back to the project. It helps reach a wider audience and a well designed website always attracts more users thus increasing the users and the chance of providing feedback and patches to the project. SymPy already has a SymPy Gamma which is a little closer to WolframAlpha. My aim is to implement a WolframAlpha's functionality into Sympy Gamma and SymPy Live. Most important is to add natural language queries parsing for SymPy Gamma and improve parsing for SymPy Gamma.I will add some functionality for user using ipywidgets. User can change variable value and we need to plot according to value change. we need to improve lot of functionality in Sympy Live.
 
 ## Why this project?
-I would like to build scalable website and web application.I am very much familiar with natural language processing.i have been working on NLTK from last one year. I have done Data Analysis and Statistics course on coursera.
+I would like to build scalable website and web application. I am very much familiar with natural language processing. I have been working on NLTK from last one year. I have done Data Analysis and Statistics course on coursera.
+
+#Implementation details
+##SymPy Gamma :
+
+1) I will implement natural language queries support using spaCy NLP. 
+
+2) Sympy gamma can parse some type of inputs(eg. ‘Sin[x]^2’ into ‘sin(x)**2’, ‘x +    sin x’ into ‘x + sin(x)’). But it can’t parse some type of inputs (eg.sinx → expected output   is sin(x)). I type "sin(x*(x + 1)", it automatically guesses that I meant "sin(x*(x + 1)). I will improve this parsing using regular expression syntax tree. In this case first i find a list of precedence levels after this i find list of operators whether it's left, right  or non-associative.
+
+
+3) Wolframalpha have symbol keyboard so that user can make expression easily 
+using keyboard. That’s very useful especially for mobile. I will add all symbol(" ∫ " = integrate, " ∑ " = sum, etc). Users can input those symbols using keyboard and i will parse those symbol to SymPy code. I will do that using mathquill to get the LaTeX code curresponding to user input from keyboard and then I will use Latex2SymPy to convert Latex code to simple expression. If user clicked on “ ∫ ” button then mathquill generate this output “\int” and then I use Latex2Sympy and we get “integrate” as a output.
+
+
+4) i will add “Autocompletion”  (for words like {Integrate, limit,etc} , for brackets) . When user input words i will show you drop down same way as google search doing. I will show only Sympy function name (eg, Limit,integration,etc). I will show you bracket close autocompletion. When user open bracket in their input then i will show close bracket.In this case we need to consider some assumption using regular expression.(eg. If user input “(lim” → in that case we can’t show like this “(lim)” ). We provide checkbox for user to select and they want to use autocomplition or not. We doing autocomplition to sent “AJAX” request to server when user add/remove some value in input box.
+
+
+5) I will add some functionality for user.User can change variable value.etc and we need to plot according to value change.(TODO)
+
+
+6) I will add some shortcut for Math Symbol use in Sympy. I will consider “s” key and other key is correlated with this key.(eg. s+i = integration, s+l = Limit, etc).
+
+
+7) if user click on this button then we display small conversion windows and user can discuss their doubts easily.if user have logged in then we can reply their answer to their email address.
+
+
+8) improve website design using Bootstrap or Materializecss. Website design is very important. Wolfram Alpha website design is much better then Sympy gamma. 
+
+
+##Sympy Live :
+1) SymPy Live has bugs with pickling.i would like to use pickle with panda. panda really helps to speed up when we have big data.
+
+
+2) I will add file upload option.so user can upload file and he don't need to type this file code.
+
+
+3) I will add custom option menu. I add theme change option, Tab space option.etc
+
+4) shortcut (made by user).User can make their own shortcut for Math Symbol using command.
+
 
 ##Timeline:
 
