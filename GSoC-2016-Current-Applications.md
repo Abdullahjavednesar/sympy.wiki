@@ -15,4 +15,4 @@ Students, add links to your applications here.
 * [GSoC 2016 Application Aravind Reddy : Efficient EoM Generation using Python and Generalizing the EoM generation classes](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Aravind-Reddy-:-Classical-Mechanics)
 
 * [GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers:Completing-Solveset](https://github.com/sympy/sympy/wiki/GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers--:-Completing-Solveset)
-* [GSoC 2016 Application Shravan Patel : ODE ](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Shravan-Patel:-ODE)
+
