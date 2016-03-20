@@ -35,6 +35,7 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 `>>> plot3d(x*y, (x, -5, 5), (y, -5, 5))`
 
 
+
 `>>> from sympy import jscode, symbols, Rational, sin, ceiling, Abs`
 
 `>>> x, tau = symbols("x, tau")`
@@ -46,7 +47,6 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 `>>> jscode(sin(x), assign_to="s")`
 
 `'s = Math.sin(x);'`
-
 
 ## Contribution to Sympy
 (**Issue**) [sympify evaluates Div Operation in case of Unary Operator when evaluate = False](https://github.com/sympy/sympy/issues/10773)
