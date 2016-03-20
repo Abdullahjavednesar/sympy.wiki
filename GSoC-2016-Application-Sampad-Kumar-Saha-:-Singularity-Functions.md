@@ -452,16 +452,14 @@ Out [] :
 E⋅I   
 ```
     
-### Phase 4 : Documenting examples  
+### Phase 4 : Documenting tutorials and examples  
    
-_**TODO**_    
+This phase would be the epilouge of my project. By the time I reach this phase, I would have successfully implemented a Singularity Funtion module and a Beam Bending Module. 
+
+Here, I would focus on preparing a documentation of examples and tutorials for both the implemented modules. This documentation would describe each feature of the module, and assists the user in realizing these features. Since,the tutorial approach is considered the most useful for a new user, in which they are guided through almost each and every functionality for accomplishing particular tasks, I would provide plenty of examples on solving the beam problems along with describing every functionality. It is a quite true that people tend to use a software more if the documentations are top notch.       
   
   
    
-
-
-  
-  
 # Timeline  
 
 _**TODO**_   
