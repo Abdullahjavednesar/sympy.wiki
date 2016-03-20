@@ -20,23 +20,31 @@
 I am Sanya Khurana, currently pursuing Masters in Computer Science ( Second Year ). I completed my graduation in B.Sc(H) Computer Science from University of Delhi. I have experience in creating Android/iOS Applications and Web Applications. I am the Founder and Chapter Leader of Lean In India. "Lean In" is an organisation founded by **Sheryl Sandberg, COO of Facebook** which aims to empower women towards their ambitions. I am mentoring in "Learn IT, Girl" Organisation - A global mentorship program for women around the globe to learn a programming language of their choice. This is my first effort to contribution to an Open Source project as I am a newbie to Open source community.
 
 # Programming Experience
-## Platform And Editor
+
 I am currently working on MAC OS and I use Sublime Text 2. I like working on Sublime Text 2 mainly because of its User Interface and functionalities. It is simpler to use than many other editors. I believe good UI is very important for a coder to work efficiently.
-## Programming Experience
+
 I started coding during my graduation, freshman year. I have created many Android and iOS Applications like [Childhood Epilepsy Detection Tool,](https://itunes.apple.com/in/app/childhood-epilepsy-diagnostic/id1078173463?mt=8) ( [Android Version](https://play.google.com/store/apps/details?id=com.weboutsourcing.childhoodepilepsy.childhoodepilepsydiagnostictool) ), [What would you do if you weren't afraid?](https://itunes.apple.com/in/app/nirbhaya-what-would-you-do/id961575159?mt=8) and [Im4Change](https://play.google.com/store/apps/details?id=com.im4change)  . I also created a Student Feedback System for my Campus recently. I am currently working on a Mobile Application Girl-Gorithm that teaches basics of Algorithms and Data Structures to high-school girls to encourage Computer Science Adoption amongst girls. During my graduation I did some Mathematical courses like _Calculus and Matrices_, _Calculus and Geometry_ and _Differential Equations_.
-## Sympy and Python
+
 I started learning Python 6 months ago and simply fell in love with the language. Before python, I worked in Objective C, Java, C/C++, PHP, JavaScript and HTML. I like Python because of its easier syntax and shorter code ( compared to other languages I worked on ). The language is intuitive and easy to learn. It takes lesser time and code to create a functionality in Python.
 I was introduced to Sympy and Open Source at the same time and was thrilled to know that I can contribute to this Computer Algebra System. This is the first Open Source I have contributed to and it was a great learning experience already. I love all the features of Sympy but my favourite ones are : the printing module, plotting module and the vectors module. 
 
 `>>> from sympy.plotting import plot3d`
+
 `>>> x, y = symbols('x y')`
+
 `>>> plot3d(x*y, (x, -5, 5), (y, -5, 5))`
 
+
 `>>> from sympy import jscode, symbols, Rational, sin, ceiling, Abs`
+
 `>>> x, tau = symbols("x, tau")`
+
 `>>> jscode((2*tau)**Rational(7, 2))`
+
 `'8*Math.sqrt(2)*Math.pow(tau, 7/2)'`
+
 `>>> jscode(sin(x), assign_to="s")`
+
 `'s = Math.sin(x);'`
 
 
