@@ -1,9 +1,14 @@
 ##Personal Information
 Name: Zheng Luo/Vic Luo
+
 Github username: htfy96
+
 University: Shanghai Jiaotong University
+
 Email: vicluo96@gmail.com
+
 Timezone: GMT +8
+
 Github: htfy96
 
 I am a second-year university student majoring in Computer Science. The first line of my code was written in 2009. and I have spent lots of time on algorithms and coding since then. Now I work in a school laboratory that focuses on paper citation/coauthor network.
@@ -39,13 +44,16 @@ My summer vacation is from Jun 20th to Sep 10th. I'm going to stay at school and
 
 Here is my schedule:
 
- |Period|Work|
- |:----:|:--:|
- |Before June 20th| Read code of `sympy.assumptions` |
- | June 20th to July 20th | Try to port `assumptions` as a submodule of `SymEngine` and test |
- | July 20th to August 10th | Read books/papers about truth maintenance system as well as other related work |
- | August 10th to August 25th | Improve `assumptions`'s performance through techniques mentioned above|
- | August 25th to September 10th | Testing, benchmarking and bug fix |
+ - Before June 20th:
+Read code of `sympy.assumptions` and SymEngine
+ - June 20th to July 20th:
+ Try to port `sympy.assumptions` as a submodule of `SymEngine` and test 
+ - July 20th to August 10th:
+ Read books/papers about truth maintenance system as well as other related work 
+ - August 10th to August 25th:
+ Improve `assumptions`'s performance through techniques mentioned above
+ - August 25th to September 10th:
+ Testing, benchmarking and bug fix 
 
 ###Contribution
 I reviewed some code in SymEngine and opened https://github.com/symengine/symengine/issues/839 to give some suggestions on code quality. 
