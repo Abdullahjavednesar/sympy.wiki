@@ -38,10 +38,11 @@ application, solve complicated engineering coursework, create a fuzzy speed
 controller for an aircraft and communicate through UDP to a flight simulator to
 run the controller. While using python to make video games I made my own
 library to extend the functionality of the pygame library. My library,
-[pygame_toolbox], is currently hosted on Github and is available through pypi. I
-feel this library best showcases my coding capabilities with object oriented
-design and cleanness/documentation of code. In addition to these projects I
-have also made contributions to python core.
+[pygame_toolbox](https://github.com/jbm950/pygame_toolbox), is currently hosted
+on Github and is available through pypi (majority of the code lies in
+graphics/\__init__.py). I feel this library best showcases my coding
+capabilities with object oriented design and cleanness/documentation of code.
+In addition to these projects I have also made contributions to python core.
 
 The features that I love about python that I feel differentiate it from other
 programming languages is that it is open source, extremely versatile, it is
@@ -66,8 +67,11 @@ however, I am much more comfortable with Git.
 Pull Requests:
  
 - [Tutorial Documentation Fix](https://github.com/sympy/sympy/pull/10766) [Merged]
-- [Docstring Typo Fix in init_printing()](https://github.com/sympy/sympy/pull/10832) [Merged]
-- [Pass Arbitrary Inputs from init_printing to the printer](https://github.com/sympy/sympy/pull/10833) [WIP]
+- [Docstring Typo Fix in
+  init_printing()](https://github.com/sympy/sympy/pull/10832) [Merged]
+- [Pass Arbitrary Inputs from init_printing to the
+  printer](https://github.com/sympy/sympy/pull/10833) [WIP]
+
 
 # The Project
 
@@ -77,11 +81,11 @@ motion generator. The benefits of creating a base class for equations of motion
 generators would include ease of adding additional equations of motion
 generators, making the code more compact and so if an issue is found it can be
 fixed for all methods simultaneously and lastly any speed enhancements of the
-equations of motion generators would also fix all generators simultaneously. In
-addition to this work I would also be working on increasing the
-speed/efficiency of the existing python code for the equations of motion
-generators since I will already be digging into the base functionality of the
-generators.
+equations of motion generators would also affect all generators simultaneously
+rather than having to be implemented on a per generator basis. In addition to
+this work I would also be working on increasing the speed/efficiency of the
+existing python code for the equations of motion generators since I will
+already be digging into the base functionality of the generators.
 
 Just last semester I took a graduate level course on analytical dynamics during
 which we learned the Newton-Euler and Lagrange methods of equation of motion
@@ -91,15 +95,22 @@ Lagrange method and learn additional methods.
 
 Another qualification I have is that I have experience in refactoring and
 making base classes to organize shared functionality from my work with python
-core and from the library I built to work with pygame. This will aid greatly as
-I work towards creating a base class for the equations of motion generators.
+core and from the library I built to work with pygame. When working with python
+core I altered the base class for the Windows web browser and subclassed it to
+allow specific browsers (ie. Google Chrome, Firefox) to pass their own flags.
+With my work on my personal library I created a base class for screens and
+subclassed it to make menus, or a screen that read like a book. This prior work
+with subclassing aid greatly as I abstract the equations of motion generators
+in order to form a generic base class.
 
-[Be more specific with examples of base class/sub-class work]
+Lastly I have implemented python's multiprocessing capabilities while coding
+numerical methods. This is experience I can draw upon as I work to increase the
+speed of the python code any where that seems inherently parallelizable.
 
 My background and qualifications directly point towards this specific project
 and is why I am excited to attempt to implement it. I will be able to put
 in-class theoretical learning to application and work towards creating a
-structure that promotes code growth.
+structure that promotes code growth. In addition, my mechanical engineering background includes an emphasis in control systems and so the equations of motion generators would model the dynamics of the system and streamline the control design.
 
 No previous work has been done in creating a shared base class for the
 equations of motion generators, implementing a Newton-Euler equation of motion
@@ -108,9 +119,18 @@ existing equations of motion generators. There are existing equations of motion
 generators, however, that utilize Kane's and Lagrange's methods for equation of
 motion generation and this will be the starting point for the project.
 
+I have already run a profiler on the `n_link_pendulum_on_cart()` function found
+in the pydy source as it makes use of sympy's `KanesMethod` class. With this
+profile I can prove that the work on speeding the code up for the equations of
+motion generators will have an impact across all of sympy rather than just the
+physics module. For instance, while running `kanes_equations` the code spent
+about 45% of its time in the sympy/matrices module. Therefore in order to speed
+up the equations of motion generator the other parts of sympy will need to be
+made to run more efficiently as well.
+
 Before the project officially begins I will be spending time as I can while
 school is still in session. The school semester is completely over before May
-begins, however and so I would be able to essentially start my project early by
+begins, however, and so I would be able to essentially start my project early by
 about two to three weeks. During this time, I would be familiarizing myself with
 Kane's method of equation of motion generation and beginning work in creating a
 benchmarking tool for use during the project.
@@ -129,9 +149,21 @@ more regularly return at the beginning of the new year.
 
 Week 1 [May 23rd - May 30th]
 
-- Create benchmarking tool that will save run time for different tests to a
-  SQLite database
-    - Result could be introduced as a pull request depending on whether or not
+- Create benchmarking tool to track project progress
+    - The tool will run test code and simulations using both `KanesMethod` and
+      `LagrangesMethod` and save the results in an SQLite data base where each
+      table represents a different test
+    - In addition to the speed results, each row in the table will include information on who ran the tests
+      (probably see if I can access Github username for this), what operating
+      system was used and hardware details of the computer used (CPU speed and
+      RAM)
+    - A profile of portions of the tested code will be saved in a subfolder
+    - A viewer of the results would be made using the matplotlib library
+        - Sub options for viewing results will be added as time allows
+    - Tool will be made such that it is easily extendable
+        - Can be used by other members of the community for their projects
+        - Can be used with the `NewtonEuler` class that will be created later in the project
+    - __PR__: Resulting tool could be introduced as a pull request depending on whether or not
       this is desired in the main code base
 
 - Learn and practice Kane's method so I will have a better understanding of how
@@ -154,20 +186,20 @@ Week 4, 5 [June 13th - June 27th]
   equations of motion generators
     - Keeping attention to enhancing speed and performance of code during
       consolidation
-    - Would be a good time to create a pull request for the base class
+    - __PR__: Would be a good time to create a pull request for the base class
 
 - Complete the midterm evaluation with the functioning base class as the
   deliverable
 
 Week 6, 7 [June 27th - July 11th]
 
-- Look into best practices for coding a `NewtonEulerMethod` class would be and
+- Look into best practices for coding a `NewtonEulerMethod` class and
   begin creation of that class
 
 Week 8, 9 [July 11th - July 25th]
 
 - Complete `NewtonEulerMethod` class
-    - This would be a good time for a pull request of the new method
+    - __PR__: This would be a good time for a pull request of the new method
 
 - Update the documentation explaining the new method
 
@@ -183,3 +215,12 @@ Week 10 - 13 [July 25th - August 23rd]
   would return the greatest results
 
 - Make final preparations for the final evaluation
+    - Final deliverables would include
+        - Equations of motion generator base class
+        - Newton-Euler equations of motion generator class
+        - Benchmarking results
+
+Note: Any spare time during the weeks will be used towards speeding up the python code.
+
+# Comments 
+(This section will be removed from the final application)
