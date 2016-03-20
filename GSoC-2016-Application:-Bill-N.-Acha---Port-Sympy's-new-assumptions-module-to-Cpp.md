@@ -3,7 +3,7 @@
 **University:** [University of Buea, Cameroon](http://ubuea.cm/)  
 **Email:** achabill12@gmail.com  
 **GitHub:** [achabill](https://github.com/achabill)  
-**Blog:** [github.com/achabill/symengine/wiki](https://github.com/achabill/symengine/wiki) (TODO)  
+**Blog:** [github.com/achabill/symengine/wiki](https://github.com/achabill/symengine/wiki)
 **TimeZone:** UTC + 1  
  
 #Personal background
