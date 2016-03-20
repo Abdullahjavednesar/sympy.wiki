@@ -6,6 +6,7 @@ Students, add links to your applications here.
 
 * [GSoC-2016-Application-Akash-Trehan:--Implementing-Solvers-Module(and-Sets-Module-en-route)-in-SymEngine]
 (https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Akash-Trehan:--Implementing-Solvers-Module(and-Sets-Module-en-route)-in-SymEngine)
+* [GSoC 2016-Application:-Bill N. Acha : Port Sympy's new assumptions module to C++](https://github.com/sympy/sympy/wiki/GSoC-2016-Application:-Bill-N.-Acha---Port-Sympy%27s-new-assumptions-module-to-Cpp)
 * [GSoC 2016 Application: Base Class and Increased Efficiency for Equation of Motion Generators](https://github.com/sympy/sympy/wiki/GSoC-2016-Application:-Base-Class-and-Increased-Efficiency-for-Equation-of-Motion-Generators)
 * [[GSoC 2016 Application Gaurav Dhingra: Group Theory]]
 * [GSoC 2016 Application Olu David Gbadebo: Resolving issues and fixing bugs]
