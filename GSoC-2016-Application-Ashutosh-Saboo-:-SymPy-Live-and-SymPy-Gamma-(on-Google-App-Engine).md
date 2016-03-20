@@ -17,6 +17,8 @@ I have been contributing to Open Source since around 2 months now. When I starte
 
 Ever since I started, I have been learning, and trying to give my best to contribute to patches for SymPy. It's been a very good experience, and I look forward to contributing to SymPy. The details of my Pull Requests can be found below-:
 
+All in all, I have submitted **20 PRs**, as a part of my total Open Source Contributions, out of which **14 PRs** are closed as of now. 
+
 ### Contributions to SymPy-:
 
 1. [#10478](https://github.com/sympy/sympy/pull/10478) : Ensured that `factorial2` doesn't go into an `infinite loop` for `fractions and negative integers`.
@@ -33,6 +35,24 @@ I have been mentioned here as well, as a contributor to SymPy 1.0 - [SymPy 1.0 A
 
 * I also try to review certain less complicated PR's, and also follow the discussion of some other PR's as well, which has helped me a lot to learn new things about SymPy in general.
 
+### Contributions to SymPy Gamma-:
+
+1. [#73](https://github.com/sympy/sympy_gamma/pull/73) : Fixed Plot Error.
+
+2. [#76](https://github.com/sympy/sympy_gamma/pull/76) : Corrected Integration Steps for integral evaluation.
+
+3. [#74](https://github.com/sympy/sympy_gamma/pull/74) : Made sure, that the constant multiplies the integral.
+
+4. [#80](https://github.com/sympy/sympy_gamma/pull/80) : Improved PhantomJS tests, Upgraded SymPy to `v0.7.6`.
+
+5. [#75](https://github.com/sympy/sympy_gamma/pull/75) : Ensured that `==` results in `Actual Mathematical` comparison, rather than `structural comparison`. 
+
+Apart from this, I have been pretty active on SymPy Gamma. I have tried to understand the code perfectly, opened certain important issues for SymPy Gamma - [#78](https://github.com/sympy/sympy_gamma/issues/78), [#70](https://github.com/sympy/sympy_gamma/issues/70), [#77](https://github.com/sympy/sympy_gamma/issues/77).
+
+I have also tried to understand other PR's that are currently open like [#32](https://github.com/sympy/sympy_gamma/pull/32).
+
+I have tried to understand the code-base of SymPy Gamma as much as possible, and I feel I have managed to understand it quite successfully. 
+
 ### Contributions to FossAsia-:
 
 Solved **8 Issues** in Total for **FossAsia**. 
@@ -43,9 +63,13 @@ Solved **8 Issues** in Total for **FossAsia**.
 
 3. [#135](https://github.com/fossasia/open-event-webapp/pull/135) : This PR **Solves 3 Issues in Total** . 
 
-I may have solved a less number of issues, but it's definitely been a wonderful learning curve for me, since the time I started contributing to Open Source. 
-
 * In FossAsia, as well I have tried to review several PR's and also follow up on some other PR's as well, which has helped me in learning more about the code-base of FossAsia.
+
+### Contributions to [OiWorld (CarbonFootprintGoogleMaps)](https://github.com/OiWorld/CarbonFootprintGoogleMaps)-:
+
+1. [#38](https://github.com/OiWorld/CarbonFootprintGoogleMaps/pull/38) : Added French Language Support for CarbonFootprintGoogleMaps.
+
+I may have solved a less number of issues, but it's definitely been a wonderful learning curve for me, since the time I started contributing to Open Source. 
 
 ## The Project-:
 
@@ -73,23 +97,34 @@ Here are some ideas which I feel need to be implemented as a part of this projec
 
 We can do, this by implementing non-existing rules in the SymPy Parser by using `re` module in the `parse` function, (which has already been implemented in SymPy here- [SymPy Parser](https://github.com/sympy/sympy/tree/master/sympy/parsing) )to search, for common function names in the user input string, and then calling the relevant function for displaying the output. 
 
-2.**Implementing NLP (Natural Language Processing) in SymPy Gamma** : Wolfram Alpha has this nice feature, that it detects simple English input given by users, and displays the output accordingly. As a part of improvement of SymPy Gamma, I would go about implementing NLP as well, and converting the normal English based input, to the corresponding SymPy input, and then producing the corresponding result. 
+**TODO**2.**Implementing NLP (Natural Language Processing) in SymPy Gamma** : Wolfram Alpha has this nice feature, that it detects simple English input given by users, and displays the output accordingly. As a part of improvement of SymPy Gamma, I would go about implementing NLP as well, and converting the normal English based input, to the corresponding SymPy input, and then producing the corresponding result. 
 
 I will use the [NLTK](http://www.nltk.org/) Library for implementing this. I have already started working on implementing NLP using NLTK - [Speech Analyzer](https://github.com/ashutoshsaboo/speechanalyzer) and [GenSubs](https://github.com/ashutoshsaboo/GenSubs). NLTK seems to be a robust library, with plenty of documentation, as well as support available online, and also has several Open Source Contributors. Keeping that in mind, NLTK will continue to evolve, and hence I prefer to choose NLTK for implementing NLP.
 
 3.**Addition of a Math Input Keyboard** : This is another addition which will ensure the user-friendliness for the users. Wolfram Alpha offers this feature, only to it's paid users. There will be a Math Input keyboard, which will have all the Math symbols, like those of `differentiation`,`integration`,`limit` etc. Users can use those symbols for providing input, and then the symbols will be parsed to SymPy code, which will then produce the corresponding output. This will be in addition, to the text-only input which users can give. 
 
-I will use [MathQuill](http://mathquill.com/), to get the LaTeX code for the Math Input provided by the user, and then I will use [Latex2SymPy](https://github.com/augustt198/latex2sympy) to convert the LaTeX code, to SymPy readable code, and then I will pass it as an input to SymPy Gamma. For this, I will first set up a fixed number of buttons for some popular Math inputs, like `integrate`, `differentiation`, `limit`, `power` etc. Clicking those buttons will enter the MathQuill code for the corresponding button in the input text field of SymPy Gamma using `JavaScript`, and then the MathQuill API will return the LaTeX code for the input given by the user. For instance, if the user clicks on the `power` button, then `^` gets added to the Input box, since `^` corresponds to the `power function in MathQuill`, which will then get converted to LaTeX by the MathQuill Open Source API. 
+**TODO**I will use [MathQuill](http://mathquill.com/), to get the LaTeX code for the Math Input provided by the user, and then I will use [Latex2SymPy](https://github.com/augustt198/latex2sympy) to convert the LaTeX code, to SymPy readable code, and then I will pass it as an input to SymPy Gamma. For this, I will first set up a fixed number of buttons for some popular Math inputs, like `integrate`, `differentiation`, `limit`, `power` etc. Clicking those buttons will enter the MathQuill code for the corresponding button in the input text field of SymPy Gamma using `JavaScript`, and then the MathQuill API will return the LaTeX code for the input given by the user. For instance, if the user clicks on the `power` button, then `^` gets added to the Input box, since `^` corresponds to the `power function in MathQuill`, which will then get converted to LaTeX by the MathQuill Open Source API. 
 
-4.**Improving the Design** : The Design and UI of SymPy Gamma can be improved drastically. For instance, with the plot function in SymPy, when the resulting graph of plot function is displayed, we can add an interactive feature, to ask user to input in what ranges of values does he want the graph to be displayed. Upon entering the values, and submitting the same, the `plot()` function can be called with the constrained initial and final values of `x`, to display the new graph. Design of SymPy Gamma can also be improved.
+4. **Improving the order in which cards are printed** : This has led to several issues, like this - [#45](https://github.com/sympy/sympy_gamma/issues/45). Now, as a part of this, I would improve this design. It needs to be ensured that first, the `result` card gets computed, and then using the `result card's output`, other cards print their outputs. For instance, if I make a query - `diff(sin(x),x)`, then first, diff(sin(x),x) needs to be computed, and then using it's output, the `plot card` must show it's output, to ensure that `plot diff(sin(x),x)` shows the graph of `cos(x)`.
+
+4.**Improving the Design** : The Design and UI of SymPy Gamma can be improved drastically. For instance, with the plot function in SymPy, when the resulting graph of plot function is displayed, we can add an interactive feature, to ask user to input in what ranges of values does he want the graph to be displayed. Upon entering the values, and submitting the same, the `plot()` function can be called with the constrained initial and final values of `x`, to display the new graph. It's also necessary to improve the Design of SymPy Gamma. 
+
+UI can be improved in the following ways-:
+
+* Ensure that the results are copy-able in plain-text. 
+* Addition of iPython Notebook to display the results of a query made on SymPy Gamma.
+* Add a button in the `plot card`. Clicking that button will open up a window, where the user can enter initial and final values of `x` and `y`, and then the graph changes and gets displayed in those ranges of `x` and `y`. 
+* Add a button in the `integral card`. Clicking the same, will open up a new window, will ask the user the initial and final values of the variable, i.e, the range in which the user would like to do definite integration of the function.
 
 I will use [Bootstrap3](https://getbootstrap.com/) to refurnish the design of SymPy Gamma, along with JavaScript and [jQuery](https://jquery.com/) to add necessary features to the User Interface as pointed above. 
 
-5.**Adding a User Login/Register based feature, with additional features like, Save User's Search History, and Feedback System** : These are some of the feature's which Wolfram Alpha offers to it's paid users only. Since SymPy is completely free and open source, I feel these features will be very useful to the users. After, certain of these necessary features (listed above) are implemented, and once SymPy Gamma attains a good popularity (which obviously is our vision for SymPy Gamma) among other users as well, users will gradually start to use it as well. In this feature, the user's search history will be displayed to the user, as well as the user can provide his feedback about SymPy Gamma, and in case if he feels any new feature needs to be implemented and added to SymPy Gamma. I feel, once SymPy Gamma attains a good popularity, users will actually provide constructive feedback, which will also help SymPy in general, to add any necessary feature if required. 
+5.**Adding a User Login/Register based feature, with additional features like, Save User's Search History, and Feedback System** : These are some of the feature's which Wolfram Alpha offers to it's paid users only. Since SymPy is completely free and open source, I feel these features will be very useful to the users. Currently, at this stage, SymPy Gamma already has a Login feature - [Website's top-right corner](http://www.sympygamma.com/), and it also records search queries too. The objective is to design a separate page, displaying the search queries of the user, as well as the Feedback form. Filling the form will submit and save the data, to the Google App Engine database, which can be accessed by the administrators. The User can provide his feedback about SymPy Gamma, and in case if he feels any new feature needs to be implemented and added to SymPy Gamma. I feel, once SymPy Gamma attains a good popularity, users will actually provide constructive feedback, which will also help SymPy in general, to add any necessary feature if required. In addition, to this, the feedback system can also be integrated with all error-ed queries, i.e, As soon as an error pops up in SymPy, then user will have the option of clicking a button, upon clicking which, the user will directly be able to submit the feedback regarding the issue, and the same will get saved to the Database, which the administrators can access.
 
 For implementing this feature, a fully secure login/register feature needs to be implemented. I will use `POST` requests to communicate with the Database containing the User Registration Details while the user wishes to login/register. **Confirmation Mails  with unique randomly generated codes**, will also be sent to user's E Mail ID, using the **SMTP Library**, to ensure spam-free users continue to use SymPy Gamma. The User will be granted access to his account, only upon accepting the confirmation mail. For Additional Security during User Login/Registration, I also will add [Google reCaptcha](https://www.google.com/recaptcha/intro/index.html) to ensure that there are no crawlers, which can simulate this login/registration procedure. In the Database, that saves user's account details, I will add general columns like `User's Full Name`, `User Mail ID`, `Password`, as well as `UserID` - which will be a primary key, which will hold the unique User ID for each user, starting from `1` and it will increment for each new user as he registers by `1`. The `UserID` will be generated by the script itself, and won't be displayed to the user at any point in time. Along with this, for `Saving user's search queries`, we can just add the queries to a new Database with the `UserID`, only if, at the time of searching, the user is logged in, in his account. Here as well, the `UserID` will be the one that was generated for the user, at the time of his registration. For implementing the `Feedback System`, a form based input can be taken from the user, which can then be added to a new database, with `Feedback` in one of the columns, and the same `UserID` (as explained above) in another column. 
 
-6.**Addition of proper Documentation on SymPy Gamma** : Inspired by [Mathics](http://www.mathics.org/) , I liked the ability to view the documentation of supported commands, along with their `implementation procedure (syntax rules)`. It's very user friendly for a user, if he can view the precise documentation on the Web page itself (rather than search for the same online), and most importantly the **precise** documentation, that is, in the exact manner as it's displayed on **Mathics**, rather than the full detailed documentation that SymPy already offers - [SymPy Detailed Documentation](http://docs.sympy.org/latest/index.html). We can add a `link` to the SymPy Detailed Documentation as well, in case if the user wants to have a look at them as well.
+6.**Addition of proper Documentation on SymPy Gamma** : Inspired by [Mathics](http://www.mathics.org/) , I liked the ability to view the documentation of supported commands, along with their `implementation procedure (syntax rules)`. It's very user friendly for a user, if he can view the precise documentation on the Web page itself (rather than search for the same online), and most importantly the **precise** documentation, that is, in the exact manner as it's displayed on **Mathics**, rather than the full detailed documentation that SymPy already offers - [SymPy Detailed Documentation](http://docs.sympy.org/latest/index.html).
+
+A button will be added in every `card`, stating `View Documentation`. Clicking that button, will open up a full screen window, showing the documentation of the `function` that was called in that particular card. We can also add a `link` to the SymPy Detailed Documentation in the Dpcumentation as well, in case if the user wants to have a look at that as well. 
 
 I will try to improve and refurnish, the documentation available on Mathics, and then add it to SymPy Gamma using `HTML and CSS`. 
 
