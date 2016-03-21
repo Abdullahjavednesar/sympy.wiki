@@ -175,7 +175,7 @@ In this period, I'll start working on **Improving the Parser** , **Changing the 
 
 Time to catch up here. 
 
-* I'll spend time towards merging unmerged work.
+* I'll spend time towards getting my unmerged work merged.
 * Documenting about everything that's necessary to be documented.
 
 
@@ -216,3 +216,15 @@ Apart from these, I am currently working on a **Image Processing** project, unde
 I generally prefer to use C/C++ for learning purposes. Although, Since Python is an interpreted language, which has a lot of libraries available, as well as a lot of support online (on help forums like [StackOverflow](https://stackoverflow.com/) ), and hence I prefer it for implementing something new. For prototyping one of the products that I am planning to create under my Image Processing project, I am myself using Python along with OpenCV for prototyping it, and then we plan to use C to finally model it. 
 
 I've been using Git since about 1.5 years (after we completed the back-end of Droplet, as mentioned above), and I feel I have mastered the basics. I am completely adjusted to the Git Workflow now. 
+
+
+
+## Notes-:
+
+* I have my final exams during 1st May to 14th May. After that, I have absolutely no other commitment, hence I'll devote at least 35+ hours/week for working on my project. 
+
+* Some of this proposal, has points suggested by Aaron Meurer, David Li.
+
+* I'll send Pull Requests as soon as possible, so that reviewing the code becomes easier, and hence there are more chances for my code to get merged into the master.
+
+* As I mentioned above, I prefer if my work gets used by people for their own use. Hence, just in case, if my work doesn't get merged by the end of Summer, then I would definitely work towards merging my work beyond summer as well. 
