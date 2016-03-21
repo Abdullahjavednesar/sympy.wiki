@@ -89,15 +89,15 @@ TODO
 
 ## Timeline
 
-*Community Bonding*
+**Community Bonding**
 
-*Week 1, 2, 3*
+**Week 1, 2, 3**
 
-*Week 4, 5, 6*
+**Week 4, 5, 6**
 
-*Week 7, 8, 9*
+**Week 7, 8, 9**
 
-*Week 10, 11, 12*
+**Week 10, 11, 12**
 
 ## Notes
 
