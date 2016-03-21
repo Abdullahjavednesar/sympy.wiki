@@ -36,6 +36,9 @@ I was introduced to Sympy by Abinash Meher. I have started contributing to Sympy
  
 Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr+author%3Asampadsaha5) to all my contributions to Sympy.  
 
+*Comment from Jason: I think it would be best to list and explain your
+contributions in this section instead of simply linking to them.*
+
 # The Project   
 
 ## Overview  
@@ -60,7 +63,6 @@ Out[0] :
 ```
 <br/>
 
-
 * Using _**`SingularityFunction`**_ (Class to be implement in Singularity Function module) :-
 
 
@@ -72,9 +74,10 @@ Out[1] :
 ```
 <br/>
 
+*Comment from Jason: It would be more informative to show what a beam equation
+would look like in Piecewise form. This is a little abstract.*
 
 `SingularityFunction` would be more handy and simpler to use than `Piecewise`.
-
 
 My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations along with a documentation citing examples of using this module for solving beam bending problems.  
   
@@ -88,12 +91,15 @@ Singularity Functions are one of the most important functions which are used in 
 - Circuital analysis in electronic models   
 - Synthesizing different waveforms in communication engineering.  
 
+*Can you show or point to some examples of the non-beam applications?*
+
 But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.  
 
 The best way to tackle this issue would be by implementing a full fledged computer algebra system supporting all the mathematical functionality on Singularity Functions. In this way ,productivity would get significantly increased for solving problems that are more realistic and challenging, by giving more focus to the physical concepts rathen than delegating with the horrendous mathematics involved.    
 
 
-## Theory  
+## Theory
+
 Singularity functions are a class of discontinuous functions that contain singularities, i.e. they are discontinuous at their singular points.    
 
 Adopting MacAuley’s angle-brackets notation, we can represent a Singularity Function as:
@@ -170,6 +176,8 @@ The following are the most widely used Singularity Functions
 The Singularity Functions acts as a Mathematical Switch. For `x >= a` the Switch turns ON i.e. `1`  and for `x < a` the Switch turns OFF i.e. `0` . 
   
        
+*Comment from Jason: This was a nice overview of singularity functions.*
+
 ### Integration   
   
 Integration of the Singularity Functions for `n ≥ 0` follows the same rule as for the Ordinary Functions but for `n ≤ 0` it follows the rules of the Operational Calculus.
@@ -201,7 +209,8 @@ dx ⎝        ⎠    ⎪           n-1
   
 I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing your tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
 
-  
+*Comment from Jason: great idea to do test driven dev.*
+
 ### Phase 1 : Improving the existing Discontinuity Functions  
   
 There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`. I would try to improve them .  
@@ -236,12 +245,18 @@ Out [] :
 ```  
   
 - _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy.   
-     
+
+*Comment from Jason: You will need to make sure everything is backwards
+compatible. See the wiki for our policy.*
+
 <br/>    
   
 ### Phase 2 : Implementation of SingularityFunction  
 
 I would create a class `SingularityFunction` which would inherit both `DiracDelta` and `Heaviside`. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
+
+*Comment from Jason: I'm not sure that you want SingFunc to inherit from these.
+You probably just want it to manage multiple instances of these.*
     
 I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
        
@@ -251,6 +266,8 @@ Out [] :
        3
 <x - 2>
 ```   
+
+*Comment from Jason: The above doesn't match the args.*
   
 We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
 
@@ -312,6 +329,10 @@ Out []  :
   
     
 - _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword. A pseudocode is as follows :-   
+
+*Comment from Jason: In SymPy we have unevaluated instances, e.g. Integral, and
+evaluated ones, Integral.doit() or integrate(). We should follow that structure
+in this package too.*
   
 ```py
 def integrate(n):
@@ -333,6 +354,9 @@ Out []  :
        -1          0                4
 <x - 4>   + <x - 6>   - 0.25⋅<x + 7>
 ``` 
+
+*Comment from Jason: You may want to have the integration constants
+automatically created here. Or maybe not...*
   
        
 - _**Continous Piecewise**_ : I will be creating an another instance method `to_piecewise()`.This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. This method would raise an error if the part of that function is having a negetive exponent. 
@@ -450,6 +474,9 @@ Out [] :
 ─── (0.5⋅<x - 0>  - 0.25⋅<x - 2>  + 1.5⋅<x - 4>  - 7⋅x)
 E⋅I   
 ```
+*Comment from Jason: This looks like a great start. I like the API. We should
+be careful not to get to "class heavy", i.e. classes just for the sake of
+having classes.*
     
 ### Phase 4 : Documenting tutorials and examples  
    
@@ -457,6 +484,12 @@ This phase would be the epilouge of my project. By the time I reach this phase, 
 
 Here, I would focus on preparing a documentation of examples and tutorials for both the implemented modules. This documentation would describe each feature of the module, and assists the user in realizing these features. Since,the tutorial approach is considered the most useful for a new user, in which they are guided through almost each and every functionality for accomplishing particular tasks, I would provide plenty of examples on solving the beam problems along with describing every functionality. It is a quite true that people tend to use a software more if the documentations are top notch.       
   
+
+*Comment from Jason: I recommend doing the testing and documentation along the
+way, not at the end. You will likley not do the docs if you make it this
+secondary issue. Think about what pull requests you want to submit, maybe at
+least one major PR each week. These should be independently standalone PRs with
+tests, docs, and code.*
   
    
 # Timeline (Tentative)   
