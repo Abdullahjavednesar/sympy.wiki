@@ -130,7 +130,7 @@ UI can be improved in the following ways-:
 * Ensure that the results are copy-able in plain-text easily by clicking a button.
 * Addition of iPython Notebook to display the results of a query made on SymPy Gamma, which can be viewed online (Link will be added on the SymPy Gamma results page, as to where the notebook can be viewed online) as well as downloadable, to display the results. The iPython Notebook will contain all the inputs, headings, outputs of all the cards, as well as the plots/graphs.	
 * Add an option `plot card` drop-down, where the user can enter initial and final values of `x` and `y`, and then the graph changes and gets displayed in those ranges of `x` and `y`. 		
-* Ability to save results of cards in `PDF` format, and also the ability to download the results (including all the cards) of a particular query in `PDF` format. 
+* Ability to download the results of a particular query in `PDF` format. 
 
 I have already started working on some of these features. 
 
