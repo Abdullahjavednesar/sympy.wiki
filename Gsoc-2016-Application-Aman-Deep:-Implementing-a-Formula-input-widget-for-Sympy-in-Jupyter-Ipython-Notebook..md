@@ -5,16 +5,16 @@
 **Name:** Aman Deep  
 **College:** National Institute of Technology, Durgapur  
 **Email :** amandeep1024@gmail.com  
-**Github username:** hiamandeep  
+**Github username:** [hiamandeep](https://github.com/hiamandeep)  
 **Blog:** www.techinfected.net  
 
-My Google Groups Idea Discussion Thread: https://groups.google.com/forum/#!topic/sympy/28cWReuChdI  
+**My Google Groups Idea Discussion Thread:** https://groups.google.com/forum/#!topic/sympy/28cWReuChdI  
 
 ##Short Biography
 
-I am from India, Currently in Second year BTECH, studying Information Technology at National Institute of Technology, Durgapur. I have done 5 tasks in Google Code-In 2011. I love working on Ideas. I also write blog on Linux/FOSS (www.techinfected.net).  
+I am from India, Currently in Second year BTech, studying Information Technology at National Institute of Technology, Durgapur. I have done 5 tasks in Google Code-In 2011. I love working on Ideas. I also write blog on Linux/FOSS (www.techinfected.net).  
 
-Apart from coding, I love music, Especially Classic Rock and Heavy Metal. Black Sabbath, Metallica, Led Zeppelin are some of my favourite bands. I also play guitar.
+Apart from coding, I love music, Especially Classic Rock. I also play Guitar.
 
 ##Platform & Editor Experience  
 
@@ -30,7 +30,7 @@ I know C and Python Programming Language.
 In web,  
 I know Javascript, JQuery, Html, Css, Bootstrap, Django, Mysql.  
 
-I have built a website for my club using Django and Bootstrap along with a senior. Live at onlinetreasurehunt.herokuapp.com hosted on heroku.  
+I have built a website for my club using Django and Bootstrap along with a senior. Live at www.onlinetreasurehunt.herokuapp.com hosted on heroku.  
 
 Github repo: https://github.com/hiamandeep/online_treasure_hunt_sammita  
 
@@ -46,13 +46,13 @@ I liked the python language ever since I first used it. I love it for the readab
 
 1. A Basic Gui Calculator in Python Using Tkinter. [Github link](https://github.com/hiamandeep/tkcalc)  
 
-I have also written a blog post describing, usage and how I wrote the code [Link](http://www.techinfected.net/2016/02/make-gui-calculator-in-python-windows-linux.html)
+ I have also written a blog post describing, usage and how I wrote the code [Link](http://www.techinfected.net/2016/02/make-gui-calculator-in-python-windows-linux.html)
 
 2. A Basic Music Player written in Python Using Gstreamer. [Github Repo](https://github.com/hiamandeep/pieplayer)  
 
 3. A keylogger for linux written in Python using pyxhook module. [Github Repo](https://github.com/hiamandeep/py-keylogger)  
 
-I have also written an article on my blog showing usage and explaining code [Link](http://www.techinfected.net/2015/10/how-to-make-simple-basic-keylogger-in-python-for-linux.html)  
+ I have also written an article on my blog showing usage and explaining code [Link](http://www.techinfected.net/2015/10/how-to-make-simple-basic-keylogger-in-python-for-linux.html)  
 
 ##The Project
 Jupyter does not have a user friendly formula input box to get corresponding sympy expressions. It would be really great if one is made. It will increase user experience to a great extent.
@@ -71,10 +71,10 @@ I have used MathQuill for entering and editing the formula, which will then be c
 MathQuill is a WYSIWYG Latex Math Editor. It uses Mozilla Public License.  
 
 The arrow keys or mouse  are used to move the cursor in the input box.   
-For entering Math Symbols, MathQuill takes input in latex. For example: to enter an integration sign in mathquill, the we need to type ‘\int’  
+For entering Math Symbols, MathQuill takes input in latex. For example: to enter an integration sign in mathquill, the we need to type `\int`  
 
 I have already made a prototype MathQuill Widget in Jupyter. It is working fine.  
-Here is the link to the code. LINK   
+Here is the link to the code: http://nbviewer.jupyter.org/gist/hiamandeep/bdbf23e83a554d643371   
 Note: to run the notebook, you will need to download my file from the link and run it locally (First, install Jupyter ) or run it on https://try.jupyter.org/   
 
 
@@ -100,18 +100,18 @@ Simply passing the string containing the Html & javascript from backend to front
 
 Finally, calling the widget shows the MathQuill Input area inside the Jupyter Notebook.  
 
-mathquill=(MyWidget())  
-mathquill      
+    mathquill=(MyWidget())  
+    mathquill      
 
 Here is my code: http://nbviewer.jupyter.org/gist/hiamandeep/e337ca54e6ccf041fe81  
 
 Then, I further Improved the MathQuill Html and Javascript code, and added buttons to the widget to make it user friendly.  
 
-And finally this is my prototype widget code: [LINK]  
+And finally this is my prototype widget code: http://nbviewer.jupyter.org/gist/hiamandeep/bdbf23e83a554d643371  
 
 **Further Plans:**  
 
-Every possible Symbol button will be added. The buttons will be categorised in sections. For example: Numbers, Basic Math, Trigonometry, Calculus and so on. There will be a dropdown menu for accessing the category, hence making it uncluttered. And, the commonly used buttons will also be placed outside.   
+Every possible Symbol button will be added. The buttons will be categorized in sections. For example: Numbers, Basic Math, Trigonometry, Calculus and so on. There will be a dropdown menu for accessing the category, hence making it uncluttered. And, the commonly used buttons will also be placed outside.   
 And of course, the user experience will be improved by designing the interface well.  
 
 So, after I design the complete interface, It will be just a matter of replacing my existing html & javascript code with the new complete code.  
@@ -134,10 +134,10 @@ Sympy2latex works well to a good extent. Though, there are some issues that need
 
 In fact, I submitted an issue regarding the formatting of exponent and it was fixed. PR #6  
  
-Another Issue that I fixed myself was that, MathQuill produces ‘\left’ and ‘\right’, if there is brackets in equation, they are actually latex commands to make sure that the brackets are of the same height of the  expression in html rendered form. 
+Another Issue that I fixed myself was that, MathQuill produces `\left` and `\right` , if there is brackets in equation, they are actually latex commands to make sure that the brackets are of the same height of the  expression in html rendered form. 
 
 But this is unnecessary and only creates problem in conversion, so I edited the mathquill.js file and  removed the ‘\left’ and ‘\right’ from the return statement in latex method. So, the problem is solved.  
-Here is the modified mathquill.js: Link  
+Here is the modified mathquill.js: [Link](https://gist.githubusercontent.com/hiamandeep/c8a5b2d2586691dee62e/raw/a27cf5888024f1c8aff1dcac62c39c534e44340c/mathquill_custom.js)  
 
 Here is an example to show, what I mean.  
 
@@ -222,9 +222,9 @@ In the Process I learnt some basics of Backbone.js (an MVC in Javascript) which 
 * (Open) [PR #10765](https://github.com/sympy/sympy/pull/10765) Updated readme.rst  
 
 ##Bugs/Issues raised  
-* (Closed) PR #6 Exponent Problem.  
-* (Open) PR #7 Fix undefined symbols problems.  
-* (Open) Pr #8 Improve Integration  
+* (Closed) [PR #6](https://github.com/augustt198/latex2sympy/issues/6) Exponent Problem.  
+* (Open) [PR #7](https://github.com/augustt198/latex2sympy/issues/7) Fix undefined symbols problems.  
+* (Open) [PR #8](https://github.com/augustt198/latex2sympy/issues/8) Improve Integration  
 
 
 ##Commitment  
@@ -247,16 +247,16 @@ First of all, I will be working on the conversion of Mathquill expression to sym
 Integrate the widget with the backend.  
 
 
-I will be writing blog describing the progress that I make with the project. Infact I love writing blog. I own one  already (www.techinfected.net)  and I have written 37 posts on technical topics.  
+I will be writing blog describing the progress that I make with the project. In fact I love writing blog. I own one  already (www.techinfected.net)  and I have written 37 posts on technical topics.  
 
 ##References  
 
-* MathQuill Documentation  
-* Jupyter Notebook Documentation   
-* Examples on Custom Ipython Widget   
-* latex2sympy github repo  
-* Discussion on latex2sympy integration with sympy  
-* Antlr4 reference  
+* [MathQuill Documentation](https://github.com/mathquill/mathquill#readmehttp://mathquill.com)  
+* [Jupyter Notebook Documentation](https://jupyter.readthedocs.org/en/latest/)   
+* [Examples on Custom Ipython Widget](https://github.com/ipython/ipython-in-depth/blob/master/examples/Interactive%20Widgets/Custom%20Widget%20-%20Hello%20World.ipynb)   
+* [latex2sympy github repo](https://github.com/augustt198/latex2sympy)  
+* [Discussion on latex2sympy integration with sympy](https://github.com/augustt198/latex2sympy/issues/1)  
+* [Antlr4 reference](https://pragprog.com/book/tpantlr2/the-definitive-antlr-4-reference)  
 
 
 
