@@ -10,6 +10,8 @@
 * [Background and Programming Skills](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#background-and-programming-skills-)
 
 
+
+
 ## Basic Information-:
 
 * **Name:** Ashutosh Saboo
@@ -20,6 +22,8 @@
 * **StackOverflow:** [ashutoshsaboo](https://stackoverflow.com/users/4402874/ashutosh-saboo)
 * **Timezone:** IST (UTC +5:30)
 * **Branch:** Pursuing M.Sc (Hons.) Mathematics + B.Tech Computer Science
+
+
 
 ## Open Source Contributions-:
 
@@ -81,6 +85,8 @@ Solved **8 Issues** in Total for **FossAsia**.
 
 I may have solved a less number of issues, but it's definitely been a wonderful learning curve for me, since the time I started contributing to Open Source. 
 
+
+
 ## The Project-:
 
 ### What I Want to Achieve -:
@@ -96,6 +102,8 @@ Now, the main part of this project, the Natural Language Processing part, i.e, u
 Right from the time I started contributing to Open Source, I have found immense interest in contributing to Open Source. I also prefer to complete things, and it feels good to me, if my work is used by people. Henceforth, I will definitely try my best to continue to improve SymPy Gamma even after GSoC, to ensure that it gets better and even more better for the users. 
 
 Participating in GSoC, will most importantly expose me to the talented open source contributors as well, which will help me a lot, in developing new skills, and learning from them about Problem Solving, in general. 
+
+
 
 ## Project Details and Execution-:
 
@@ -142,16 +150,34 @@ Currently at this stage, SymPy Gamma already saves the search queries and displa
 A button will be added in every `card`, stating `View Documentation`. Clicking that button, will open up a full screen window, showing the documentation of the `function` that was called in that particular card. The same can be viewed on [Link - Documentation Link on Series Representation Card](http://www.wolframalpha.com/input/?i=sin(x)).
 
 		
+
 ## Timeline-:
 
-Now, from my past experiences, things can change in a very small period of time. For example, some bug comes up which has to be fixed before anything more can be done. However, I'll propose a tentative timeline for this one too after discussing the plan of execution with my mentor. This, at least, will help me in keeping track on how much am I lagging.
+Now, from my past experiences, things can change in a very small period of time. For example, some bug comes up which has to be fixed before anything more can be done. However, I'll propose a tentative timeline for this project too after discussing the plan of execution with my mentor. This, at least, will help me in keeping track on how much am I lagging.
 
-**Pre GSoC Period**
+**Community Bonding Period-:**
 
+Since I am already a SymPy, as well as a SymPy Gamma developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. I'll also have exams during this period from `1st May to 14th May`, so my speed might be slow. In this period, I'll start working on the **Feedback System Feature** as well as the **Documentation feature** (both mentioned above in **[6], [7]** respectively).
 
-**Community Bonding Period**
+**Week 1,2,3-:**
 
-Now, Since I am already a SymPy developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. 
+In this period, I'll start working on **Addition of the Math Input Keyboard**, and also, **Supporting LaTeX user-input queries** (both mentioned above in **[3], [2]** respectively).
+
+**Week 4,5,6,7-:**
+
+In this period, I will start working on all the sub-points mentioned in **Improving the UI** part (mentioned in [5] above). In addition to this, I will try to make progress on whatever has been left till now.
+
+**Week 8,9,10-:**
+
+In this period, I'll start working on **Improving the Parser** , **Changing the order in which cards are evaluated** (both mentioned above in [1], [4] respectively). 
+
+**Week 11,12-:**
+
+Time to catch up here. 
+
+* I'll spend time towards merging unmerged work.
+* Documenting about everything that's necessary to be documented.
+
 
 
 ## Background and Programming Skills-:
