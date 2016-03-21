@@ -77,6 +77,25 @@ As part of the project these are the classes I am planning on implementing.
 
 We know that `KanesMethod` and `LagrangesMethod` exist already. I am thinking to implement them as new classes so that no problem arises. These two including `NewtonEulerMethod` will be the subclasses of the `EOMMethod` class. This is the basic structure of classes.
 
+As of now, from the definitions of the two implemented methods the arguments should include:
+* Matrices of the generalized coordinates and speeds (Matrix).   
+* Forcelist (Iterable)   
+* Mass Matrix (Matrix)   
+* Forcing (Matrix)   
+* Mass Matrix Full (Matrix)
+* Forcing Full (Matrix)
+with the previous meanings as defined. 
+
+The properties which are common in both classes are:
+* `mass_matrix()`   
+* `mass_matrix_full()`   
+* `forcing()`   
+* `forcing_full()`   
+* `q()`   
+* `u()`   
+* `force_list()`   
+
+
    
 ##Motivation   
 The main motivation behind this is it gives me a large Object Oriented Programming experience. Here not only my technical but also my other qualifications like my experience in physics are also being tested. 
