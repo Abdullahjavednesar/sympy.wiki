@@ -188,7 +188,7 @@ To find out the data structure that MathQuill uses to store the javascript expre
 
 ####Approach 3:  
 
-Conversion of the latex to Content MathML using SnuggleTex.  
+Conversion of the latex to Content MathML using SnuggleTex, and then converting Content MathML to Sympy expression.  
 
 SnuggleTex has only few content mathml features.   
 
@@ -205,7 +205,7 @@ Work that I have done so far.
   
 1. Made an Interactive Plot in Jupyter Notebook. (Not much related to current idea)  
 
-2. Made A basic MathQuill Widget in Jupyter Notebook.  
+2. Made A basic Prototype MathQuill Widget in Jupyter Notebook.  
 
 In the Process I learnt some basics of Backbone.js (an MVC in Javascript) which is used to make widgets in   Jupyter/Ipython Notebook.  
   
@@ -239,12 +239,20 @@ Community Bonding Period (22nd April to 22nd May ):
 My Semester exams will end on 6th May. So, I can start working after 6th May.  
   
 1st half of the coding period ( 23rd May - 28th June ) :  
-  
-First of all, I will be working on the conversion of Mathquill expression to sympy, Since It is the most   important and challenging part of the project, Then Completing the Widget.  
+
+First of all, I will be working on the conversion of Mathquill expression to sympy, Since It is the most important and challenging part of the project, Then Completing the Widget.  
+
+If I go with Approach 1:  
+
+* I will study the grammar, file PS.g4 (Written in Antlr4), and understand how the lexing is done i.e.  how the expression is broken down into sub-expression and matched with the lexer rules and when the lexing is complete how the parsing is done.
+
+* Study the process_latex.py file, which tells antlr to lex the latex expression, parse it and walk it and attach listener to it.  (the listener listens for a parser rule which gets triggered. ) 
+
+
  
 ( 28th June to 16 August ):  
 
-Integrate the widget with the backend.  
+Improving the the widget.  
 
 
 I will be writing blog describing the progress that I make with the project. In fact I love writing blog. I own one  already (www.techinfected.net)  and I have written 37 posts on technical topics.  
@@ -256,7 +264,8 @@ I will be writing blog describing the progress that I make with the project. In 
 * [Examples on Custom Ipython Widget](https://github.com/ipython/ipython-in-depth/blob/master/examples/Interactive%20Widgets/Custom%20Widget%20-%20Hello%20World.ipynb)   
 * [latex2sympy github repo](https://github.com/augustt198/latex2sympy)  
 * [Discussion on latex2sympy integration with sympy](https://github.com/augustt198/latex2sympy/issues/1)  
-* [Antlr4 reference](https://pragprog.com/book/tpantlr2/the-definitive-antlr-4-reference)  
+* [Antlr4 reference](https://pragprog.com/book/tpantlr2/the-definitive-antlr-4-reference) 
+* [ANTLR 4: using the lexer, parser and listener with example grammar](http://www.theendian.com/blog/antlr-4-lexer-parser-and-listener-with-example-grammar/) 
 
 
 
