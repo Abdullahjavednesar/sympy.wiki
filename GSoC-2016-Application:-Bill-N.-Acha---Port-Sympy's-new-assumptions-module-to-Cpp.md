@@ -136,6 +136,7 @@ Classes:
 * Develope bonding with the community
 * Develop procedures in converting the proposition and assumptions to an SAT problem that can be solved by SAT solvers like pycosat and SMT solver (like Z3).  
 * Work on **patch**
+
 ####Community bonding period
 * Familiarize with mentors and the community
 * Continue inspecting sympys implementation of assumptions module
