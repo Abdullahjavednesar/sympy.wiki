@@ -77,31 +77,72 @@ During the discussion on [PR#10657](https://github.com/sympy/sympy/pull/10657), 
 
 ## Overview
 
-TODO
 
-## Plan
 
-TODO
+## Plan & Execution
 
-## Execution
+1. Remove inconsistencies between new and old assumptions. 
 
-TODO
+```
+In [1]: from sympy import *
+
+In [2]: ask(Q.real(oo))
+Out[2]: False
+
+In [3]: oo.is_real
+Out[3]: True
+```
+
+2. Old assumption should call the new assumption internally.
+
+3. New assumptions
+   - functions
+   - matrices
+
+4. Improve refine
 
 ## Timeline
 
+** Pre GSoC**
+
+Merge open pull requests
+
 **Community Bonding**
+
+facts for new assumptions
+remove inconsistencies
+refine
 
 **Week 1, 2, 3**
 
+remove inconsistencies
+add tests 
+
 **Week 4, 5, 6**
+
+call new assumptions inside old assumptions
+check fail tests
+add new tests
+add benchmarks
 
 **Week 7, 8, 9**
 
+facts for assumptions
+implement assumptions for functions
+tests
+implement assumptions for matrices
+tests
+
 **Week 10, 11, 12**
+
+improve refine
+documentations
 
 ## Notes
 
-TODO
+* I have no other plans for summer and I can contribute full-time for 40+ hours per week.
+
+* I'm in the final semester of my college which ends on 15th May. I have no other commitments till October 2016. So, I would work on my projects even after GSoC period.
 
 # References
 
