@@ -146,69 +146,45 @@ Classes:
 #####week 1 : May 23 - May 30
 * Boolean
 * BooleanFunction
-
-#####week 2 : April 1 - April 7
 * And
 * Or
-* Nor
-
-#####week 3 : April 8 - April 15
 * Not
+
+#####week 2 : June 1 - June 7
 * Implies
 * Equivalent
 
-#####week 4 : April 16 - April 23
+#####week 3 : June 8 - June 20
 * to_cnf
-
-#####week 5 : April 24 - April 29
 * conjucts
 
-#####week 6 : May 1 - May 7
+***
+
+#####Mid-term evaluation: June 20 - June 27
+
+***
+
+#####week 4,5 : July 1 - July 15
 * satisfiable
 
-#####week 7 : May 8 - May 15
-* continue satisfiable
-
-#####week 8 : May 16 - May 23
+#####week 6 : July 16 - July 23
 * AppliedPredicate
 * Predicate
 * AssumptionKeys
 
-#####week 9 : May 24 - May 29
-* Continue AssumptionsKeys
-
-#####week 10 : June 1 - June 7
+#####week 7 : July 24 - July 29
 * AskHandlers
-
-#####week 11 : June 8 - June 15
-* Continue AskHandlers
-
-***
-
-#####week 12 : Mid-term evaluation: June 20 - June 27
-
-***
-
-#####week 13 : July 1 - July 7
 * refine
 
-#####week 14 : July 8 - July 15
+#####week 8 : August 1 - August 7
 * ask
-
-#####week 15 : July 16 - July 23
 * satask
 
-#####week 16 : July 24 - July 29
-* Continue satask
-
-#####week 17 : August 1 - August 7
-* Test and debug
-
-#####week 18 : August 8 - August 15
-* Final checks
+#####week 9 : August 8 - August 15
+* Testing
 
 ***
-#####week 19 : Submit code and Final evaluation
+#####week 10 : Submit code and Final evaluation
 ***
 ####Blog
 During GSoC, I'll maintain a blog at [https://github.com/achabill/symengine/wiki]() where I'll record all work progress.
