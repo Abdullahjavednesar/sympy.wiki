@@ -122,3 +122,9 @@ TODO
 [8]. [Proposition: assumptions for functions #8760](https://github.com/sympy/sympy/issues/8760)
 
 [9]. [New (definite-related) assumptions for matrices #8803](https://github.com/sympy/sympy/issues/8803)
+
+[10]. [No way to set assumptions on matrix symbols #10265](https://github.com/sympy/sympy/issues/10265)
+
+[11]. [Assumptions: Symmetric handlers for actual matrices #10704](https://github.com/sympy/sympy/pull/10704)
+
+[12]. [Q.hermitian/Q.antihermitian for matrices #10652](https://github.com/sympy/sympy/pull/10652)
