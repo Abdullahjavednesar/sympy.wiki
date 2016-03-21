@@ -89,7 +89,15 @@ TODO
 
 ## Timeline
 
-TODO
+*Community Bonding*
+
+*Week 1, 2, 3*
+
+*Week 4, 5, 6*
+
+*Week 7, 8, 9*
+
+*Week 10, 11, 12*
 
 ## Notes
 
@@ -97,4 +105,20 @@ TODO
 
 # References
 
-TODO
+[1]. [GSoC 15: Improving Assumptions](https://groups.google.com/forum/#!topic/sympy/PHR136kdxc4)
+
+[2]. [S.Zero.is_imaginary should be True](https://github.com/sympy/sympy/issues/7649)
+
+[3]. [Proof of concept for the new assumptions](https://github.com/sympy/sympy/pull/2508)
+
+[4]. [Proof of concept: new assumptions check old assumptions for Symbol](https://github.com/sympy/sympy/pull/7925)
+
+[5]. [Add symbol's assumptions to the global_assumptions context](https://github.com/sympy/sympy/pull/7926)
+
+[6]. [Assumptions (wiki)](https://github.com/sympy/sympy/wiki/Assumptions)
+
+[7]. [Since new assumptions `refine` is horribly slow (2000x slower) #9714](https://github.com/sympy/sympy/issues/9714)
+
+[8]. [Proposition: assumptions for functions #8760](https://github.com/sympy/sympy/issues/8760)
+
+[9]. [New (definite-related) assumptions for matrices #8803](https://github.com/sympy/sympy/issues/8803)
