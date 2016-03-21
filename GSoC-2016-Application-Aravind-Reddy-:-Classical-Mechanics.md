@@ -189,6 +189,9 @@ The last two weeks will be dedicated to complete any pending works. This include
   
  This whole week is dedicated to make a clear documentation. 20 hours will be spent to make the documentation and 5 hours will be to recheck any misspells. Once shown to mentor, I will request the mentor to have a look at it and ask for any changes. Changes will be made accordingly. And finally the deliverable and documentation will be provided or submitted on 22nd August one day prior to the deadline. Also all the possible changes to improve the code will be done in this week.   
 
+## Final Deliverables
+  This project will finally complete the `EOMMethod` class. Then there will be three subclasses inheriting from this main class. They are `NewtonEulerMethod`, `KanesMethod` and `LagrangesMethod`. These three can then generate the Equations of Motion for multibody systems with efficient time complexity. Also some models will be generated using the `NewtonEulerMethod` subclass.
+
 #Post GSoC Contribution   
 
 I will continue my contribution to Sympy even after GSoC. My desire is to become one of the mentors in the next GSoC. Though I may not do a great job, I can actively participate in testing part of the Software, that is I try my max to solve the bugs which can be solved with my level of knowledge. 
