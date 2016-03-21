@@ -19,7 +19,7 @@ Ever since I started, I have been learning, and trying to give my best to contri
 
 All in all, I have submitted **20 PRs**, as a part of my total Open Source Contributions, out of which **14 PRs** are closed as of now. 
 
-### Contributions to SymPy-:
+### Contributions to [SymPy](https://github.com/sympy/sympy)-:
 
 1. [#10478](https://github.com/sympy/sympy/pull/10478) : Ensured that `factorial2` doesn't go into an `infinite loop` for `fractions and negative integers`.
 
@@ -35,7 +35,7 @@ I have been mentioned here as well, as a contributor to SymPy 1.0 - [SymPy 1.0 A
 
 * I also try to review certain less complicated PR's, and also follow the discussion of some other PR's as well, which has helped me a lot to learn new things about SymPy in general.
 
-### Contributions to SymPy Gamma-:
+### Contributions to [SymPy Gamma](https://github.com/sympy/sympy_gamma)-:
 
 1. [#73](https://github.com/sympy/sympy_gamma/pull/73) : Fixed Plot Error.
 
@@ -53,7 +53,7 @@ I have also tried to understand other PR's that are currently open like [#32](ht
 
 I have tried to understand the code-base of SymPy Gamma as much as possible, and I feel I have managed to understand it quite successfully. 
 
-### Contributions to FossAsia-:
+### Contributions to [FossAsia](https://github.com/fossasia/open-event-webapp)-:
 
 Solved **8 Issues** in Total for **FossAsia**. 
 
@@ -95,8 +95,6 @@ Here are some ideas which I feel need to be implemented as a part of this projec
 		
 1.**Improving the parser of SymPy Gamma** : For instance, if we type `plot sinx`, then it pops up with an error, and that `plot sin(x)` produces the required result. As a part of this project, I want to go about improving this parsing issue of SymPy Gamma.
 
-At this stage, already David has tried to work on improving the parser, which can be viewed here - [Link](https://groups.google.com/forum/#!searchin/sympy/sympygamma/sympy/2-GOtltf0Wg/SBll6sBsNuoJ). I will try to improve upon this, and ensure that most of the errors, and bugs that result from the above parser get resolved.
-		
 **TODO**We can do, this by implementing non-existing rules in the SymPy Parser by using `re` module in the `parse` function, (which has already been implemented in SymPy here- [SymPy Parser](https://github.com/sympy/sympy/tree/master/sympy/parsing) )to search, for common function names in the user input string, and then calling the relevant function for displaying the output. 		
 		
 2.**Allowing LaTeX queries on SymPy Gamma** : Most of the mathematicians are quite familiar with SymPy Gamma, hence I would like to include this functionality of parsing LaTeX queries. For implementing this, I will use [Latex2SymPy](https://github.com/augustt198/latex2sympy) to parse the LaTeX input given to the user, and then parse it to SymPy code, which can then be evaluated. 
