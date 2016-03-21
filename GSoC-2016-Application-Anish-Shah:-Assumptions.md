@@ -128,3 +128,5 @@ TODO
 [11]. [Assumptions: Symmetric handlers for actual matrices #10704](https://github.com/sympy/sympy/pull/10704)
 
 [12]. [Q.hermitian/Q.antihermitian for matrices #10652](https://github.com/sympy/sympy/pull/10652)
+
+[13]. [Documenting (new) assumptions #2538](https://github.com/sympy/sympy/pull/2538)
