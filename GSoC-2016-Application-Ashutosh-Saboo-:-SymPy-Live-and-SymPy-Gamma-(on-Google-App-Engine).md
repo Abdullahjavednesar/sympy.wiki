@@ -129,13 +129,12 @@ UI can be improved in the following ways-:
 		
 * Ensure that the results are copy-able in plain-text easily by clicking a button.
 * Addition of iPython Notebook to display the results of a query made on SymPy Gamma, which can be viewed online (Link will be added on the SymPy Gamma results page, as to where the notebook can be viewed online) as well as downloadable, to display the results. The iPython Notebook will contain all the inputs, headings, outputs of all the cards, as well as the plots/graphs.	
-* Add a button in the `plot card`. Clicking that button will open up a window, where the user can enter initial and final values of `x` and `y`, and then the graph changes and gets displayed in those ranges of `x` and `y`. 		
-* Ability to download the graphs, in `PNG`, `JPEG`, and `PDF` formats.
+* Add an option `plot card` drop-down, where the user can enter initial and final values of `x` and `y`, and then the graph changes and gets displayed in those ranges of `x` and `y`. 		
 * Ability to save results of cards in `PDF` format, and also the ability to download the results (including all the cards) of a particular query in `PDF` format. 
 
 I have already started working on some of these features. 
 
-* I have implemented a part of the `copy-able plain-text results (mentioned above)`. It can be seen, that it allows the user to copy the text of the output. I am still working to ensure, that all the outputs of the cards can also be copied in plain-text.
+* I have implemented a part of the `copy-able plain-text results (mentioned above)`. The results can be seen at this link - [Link](http://sympy-gamma-testing.appspot.com/input/?i=242/33). It can be seen, that it allows the user to copy the text of the output. I am still working to ensure, that all the outputs of the cards can also be copied in plain-text.
 
 * I have also started working on Integrating the iPython Notebook with SymPy Gamma. The results can be seen here - [iPython Notebook](http://nbviewer.ipython.org/url/sympy-gamma-testing.appspot.com/export_notebook//%3Fi%3Dsimplify%2528%2528x%252A%252A2%2520-%25204%2529/%2528%2528x%252B3%2529%2528x-2%2529%2529%2529), after consulting with [#29](https://github.com/sympy/sympy_gamma/issues/29).I have also started working on adding the functionality of adding graphs/plots to the iPython notebook as well. 
 
