@@ -17,4 +17,6 @@ Students, add links to your applications here.
 * [GSoc 2016 Application Subham Tibra: Implement Holonomic Functions](https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions)
 * [GSoC 2016 Application Aravind Reddy : Efficient EoM Generation using Python and Generalizing the EoM generation classes](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Aravind-Reddy-:-Classical-Mechanics)
 
-* [GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers:Completing-Solveset](https://github.com/sympy/sympy/wiki/GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers--:-Completing-Solveset)
+* [GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers:Completing-Solveset](https://github.com/sympy/sympy/wiki/GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers--:-Completing-Solveset)  
+
+* [Gsoc 2016 Application Aman Deep: Implementing a Formula input widget for Sympy in Jupyter Ipython Notebook](https://github.com/sympy/sympy/wiki/Gsoc-2016-Application-Aman-Deep:-Implementing-a-Formula-input-widget-for-Sympy-in-Jupyter-Ipython-Notebook) 
