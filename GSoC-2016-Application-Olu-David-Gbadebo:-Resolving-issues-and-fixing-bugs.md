@@ -31,3 +31,18 @@ This project excites me because it grants me the privilege to use my knowledge a
 Being able to self teach myself, I had to cover every aspect of the languages that I learn because I could not tell what topic should be skipped. Therefore, my knowledge in web development covers every aspects from the inception of a website in HTML to front-end client-side scripting.
 
 ## Timeline #
+###May 16 - May 20 #
+During last week of school, I would spend more time on GitHub to deeply understand GitHub's issue tracker and get in touch with mentors and others in the community.
+###May 23 - May 27#
+Organize presently unfixed issues with appropriate labels and start providing replying to open issues.
+###May 30 - June 17#
+Continue to reply to and provide solutions to open & unfixed issues.
+###June 20 - June 24#
+Curate success rate and present midterm result.
+###June 27 - August 15#
+Continue to reply to and provide solutions to open & unfixed  issues.
+###August 15 - August 23#
+Curate success rate and present final report.
+
+##What makes me the perfect candidate?#
+For about a year now, I have learned web development and built several websites. Through creating live websites, mock ups, and providing assistants to several other web developers, I have gained substantial experience in web development. My knowledge also covers common syntax errors, possible mistakes, and wrong implementation of JavaScript. Additionally, I have strong written communications skills, as my experience as improve when I worked as a customer service personnel last year.
