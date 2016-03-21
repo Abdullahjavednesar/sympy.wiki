@@ -199,7 +199,8 @@ dx ⎝        ⎠    ⎪           n-1
 
 ## The Plan and Prototype  
   
-I have planned to divide my work into four phases :-   
+I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing your tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
+
   
 ### Phase 1 : Improving the existing Discontinuity Functions  
   
@@ -234,11 +235,9 @@ Out [] :
 ⎩    0            for x > 5 
 ```  
   
-- _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy. 
- 
-_**TODO**_ 
-   
-    
+- _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy.   
+     
+<br/>    
   
 ### Phase 2 : Implementation of SingularityFunction  
 
@@ -383,20 +382,20 @@ I would like to create an another module `beam_bending` which would be dealing w
   
       - `Length`, `Young's Modulus`, `Moment of Inertia`  : The length, Young's Modulus, Moment of Inertia of the a beam object would be stored respectively. By default, these attribute will hold values `l`, `E`, `I` respectively.   
     
-      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating object attributes dynamically.  
+      - `Apply()`  : This method would be applying the loads, passed as an argument, on the beam objects. It will be using `*args` to take variable number of loads as input . This would store all the applied loads in the form of Singularity Functions by creating a beam object attribute dynamically. The attribute would contain each and every load applied on the beam. If at any location the load is represented as a Moment, it will be stored as a doublet function.    
 
-      - `BoundaryConditions()` : _**TODO**_
-  
-     
-      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions.  
+      - `BoundaryConditions()` : This method would take up the initial conditions or the boundary conditions for adding constants of integration while integrating any function and to solve for them. It would take inputs in the form of python dictionary as arguments mentioning the slope or deflection of a beam at a particular location. By default this attribute would have the values _`{v(0) !=  0 , v.diff(0) = 0 }`_  something equivalent to this.
+The input format would be like : _`BoundaryConditions({v(0) : 0, v.diff(0) : 1})`_.     
+    
+      - `LoadDistribution()` : Using the stored load functions produced by `apply()` method, this method would combine and simplify all those load functions into a single expression and will output it as the load distribution function in the form of Singularity Functions. 
 
       - `ShearForce()` : Integrating the `LoadDistribution()` , this method would output the shear force function in the form of Singularity Functions.  
    
-      - `BendingMoment()` : Evaluating `-1*integrate(ShearForce())`, this method would output the bending moment function in the form of Singularity Functions.   
+      - `BendingMoment()` : Evaluating `-1*ShearForce().integrate()`, this method would output the bending moment function in the form of Singularity Functions.   
    
-      - `Slope()` : Evaluating `1/(E*I)*integrate(BendingMoment())`, this method would output the slope function in the form of Singularity Functions.   
+      - `Slope()` : This method would check the Boundary Condition object attribute. Depending on the values of that attribute this method would evaluate `1/(E*I)*BendingMoment().integrate()` and add the constant of integration. Further it would solve for that constant if possible  else it would output the slope function in the form of Singularity Functions keeping the constant in that expression.   
    
-      - `Deflection()` : Integrating the `Slope()`, this method would output the deflection curve in the form of Singularity Functions.   
+      - `Deflection()` : Implementation of this method is almost similar to `Slope()`. Depending on the values of the attribute that stores the boundary condition this method would integrate the `Slope()` and add the constant of integration. This method would output the deflection curve in the form of Singularity Functions along with the value of the constant, if possible, else output expression would have the constants in it.   
    
   
 - **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs as tuples. Attributes of this class will be : 
@@ -460,13 +459,110 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
   
   
    
-# Timeline  
+# Timeline (Tentative)   
+  
+**Any Plans/Commitment (During GSoC)**:- 
+  
+- I am having End Semester Examination from 21 April to 29 April. But this would not be an issue for having Community Bonding. My summer vacations start by 30 April. I would be able to devote 40 - 50 hours a week during the project, since I have no other big commitments other than GSoC.   
+  
+- I might not be able to code for the full time form 25 May  - 29 May (max 4 days) as I have to go for a family vacation. I will be compensating the work during the commmunity bonding period as well as in the other weeks, since I will be free for the whole summer break. I can give a strong assurance that this vacation will not affect the progress of my project. As this project will form the core of all my working and learning throughout the Summer.  
+  
+- My collage reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
+  
+  
+**Commmunity Bonding Period - Week 1 (22 April - 29 May)**  
+  
+**Goal**: Community Bonding  
 
-_**TODO**_   
+* I will have end term examination till last week of April, thereafter I will be productive and can start right away. My principle focus will be to discuss more about the project with mentors and also to figure out how to make more improvement in the `DiracDelta` and `Heaviside`. 
+* This will be a great time to get to know everybody and the fellow students. 
+* I would also start coding in this period, so that I get a head-start and also to compensate the work to be done during my vacation days.
+* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.  
+  
+  
+**Week 2 (30 May - 5 June)**  
+  
+**Goal**: Implement `rewrite_as_piecewise`   
+  
+* This week will be dedicated to implement the `rewrite_as_piecewise` functionality in `DiracDelta` to represent it into a Piecewise form as mentioned in the plan.
+* I would also check if any other improvements are required else I can proceed towards the second phase of my project.
+* I will be writing the tests along with the development. I will also prefer to document the new added functionalities.   
+  
+  
+**Week 3 (6 June - 12 June)**   
+    
+**Goal**: Representation of Singularity Function  
+    
+* By the starting of this week we will be having a fully functional `HeaviSide` and `DiracDelta` class with almost all of its properties implemented.
+* I will use them to represent a singularity function by implementing the class `SingularityFunction`. I would follow the algorithm mentioned earlier to generate a singularity function. I will add print functions to represent it.
+* I will write tests as well the documentation of the newly implemented functionalites.  
 
   
+**Week 4 (13 June - 20 June)**  
+    
+**Goal**: Implement Addition and Substraction   
+
+* By this time, I can define any singularity functions and print them. 
+* I would start implementing additon, aubstraction of singularity functions along with writing tests for these functions.
+* If time permits then I would start with the Differentiation part.  
+  
+  
+**Week 5 - Week 6 (21 June - 5 July)**  
+    
+**Goal**: Implementing Differentiation, Integration and Continous Piecewise  
+  
+* This week involves working with Differentiation at first along with writing its tests.  
+* Further I will move on for Integrating the singularity functions which would probably be easy to implement.  
+* On the later days of these two weeks I would like to implement the Continous Piecewise functionality along with fixing bugs, if any,  in the whole singularity functions module.  
+* I would like to add documents for each and every functionalities.  
+* By the end of this time, I will have a fully functional Singularity Function Module which can be further used.  
+  
+     
+_**Till Mid Term evaluation I will have implemented upto Integration of Singularity Functions. This is my minimum target. If possible then I will move on to implementing  Continous Piecewise functionality before or during mid term.**_  
+  
+  
+**Week 7 - Week 8 (6 July - 19 July)**  
+    
+**Goal**: Start with Implementing Beam Bending Module.   
+  
+* This week I would start with implementing Beam Bending Module. I will import the singularity function module. 
+* Following that, I would start with creating the initial phase of `Beam` class, `DistributedLoad` and `PointLoad` classes too. I will then implement the `apply` method under `Beam` class. `apply` will then store the loads in some dynamically created attributes under the beam object. 
+* I will be writing tests along with all the functionalities.
+* By this week, the beam bending module can define a beam, a distributed load, a point load and also can apply any load to the beam.
+  
+  
+**Week 9 - Week 11 (20 July - 9 Aug)**  
+    
+**Goal**: Complete the Implementation part of Beam Bending Module.
+  
+* I would continue the work of the previous weeks. I will focus on creating a singularity function expression from the stored information of the loads. `LoadDistribution` would output that singularity function expression.
+* Once I am done with `LoadDistribution`, I will work on implementing `ShearForce` and `BendingMoment`.
+* The rest of the time I will devote to implement `BoundaryConditions`, `Slope`, `Deflection`.
+* I will write tests for these implemented functionality. I will fix the bugs and issues.
+* By the end of this time, I will have successfully implemented a Singularity Funtion module and a Beam Bending Module.
+  
+  
+**Week 12 - Week 13 (10 Aug - 24 Aug)**  
+    
+**Goal**: Buffer Period and Wrap Up   
+   
+This week would be a compensation for everything that might delay the completion. This will mostly involve :   
+  
+- Complete Phase IV : Preparing a documentation of examples and tutorials for both the implemented modules. As I have mentioned earlier, a user would use a software more if its documentation is having plenty of examples and tutorials depicting the uses of each and every functionality.  
+- Finish pending tasks as this week is the buffer. 
+- I will be cleaning up the code and refactoring and fix bugs. 
+
+  
+### Post GSoC :   
+     
+- I will be fixing bugs and reviewing pull requests in Sympy and would look after the work done by me.   
+    
+- I am very enthusiastic to learn and work for a open source community.   
+  
+ 
+   
 # References  
 
-[Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
-[Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
-[Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)  
+- [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
+- [Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
+- [Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)  
