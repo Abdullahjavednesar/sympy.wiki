@@ -83,15 +83,15 @@ TODO
 
 1. Remove inconsistencies between new and old assumptions. 
 
-```
-In [1]: from sympy import *
+    ```
+    In [1]: from sympy import *
 
-In [2]: ask(Q.real(oo))
-Out[2]: False
+    In [2]: ask(Q.real(oo))
+    Out[2]: False
 
-In [3]: oo.is_real
-Out[3]: True
-```
+    In [3]: oo.is_real
+    Out[3]: True
+    ```
 
 2. Old assumption should call the new assumption internally.
 
