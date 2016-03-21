@@ -1,5 +1,15 @@
 # SymPy Live and SymPy Gamma (on Google App Engine)
 
+## Table of Contents-:
+
+* [Basic Information](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#basic-information-)
+* [Open Source Contributions](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#open-source-contributions-)
+* [The Project](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#the-project-)
+* [Project Details and Execution](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#project-details-and-execution-)
+* [Timeline](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#timeline-)
+* [Background and Programming Skills](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Ashutosh-Saboo-:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine)#background-and-programming-skills-)
+
+
 ## Basic Information-:
 
 * **Name:** Ashutosh Saboo
@@ -87,7 +97,7 @@ Right from the time I started contributing to Open Source, I have found immense 
 
 Participating in GSoC, will most importantly expose me to the talented open source contributors as well, which will help me a lot, in developing new skills, and learning from them about Problem Solving, in general. 
 
-### Project Details and Execution-:
+## Project Details and Execution-:
 
 The objective of this project is to improve the functionalities involved in SymPy Live or SymPy Gamma. I would personally prefer to go about only improving SymPy Gamma as a part of GSoC. If we manage to add certain necessary functionalities to SymPy Gamma, like Improve the Parser of the site, and implement Natural Language Processing on SymPy Gamma, to ensure that it understand's user's input much more easily, and produces the relevant output, then SymPy Gamma can become much more user-friendly for the general users, as well as since, it has features like it displays the integration steps, which Wolfram offers to only it's paid users, and also that since SymPy as a CAS is getting developed and improved at a good rate, We can surely expect SymPy Gamma to attain a huge popularity in the coming years. Users may even start to prefer SymPy Gamma over Wolfram Alpha in the coming years, because SymPy Gamma offers the users so many features completely free of cost which Wolfram Alpha offers to it's paid customers. If SymPy Gamma is developed and the important features like those that I mentioned above, are added to SymPy Gamma, then SymPy Gamma can get a very good popularity in the coming years. That is the reason why I want to focus solely on SymPy Gamma as a part of this GSoC, and improve it to the best possible. 
 
@@ -133,7 +143,7 @@ Currently at this stage, SymPy Gamma already saves the search queries and displa
 A button will be added in every `card`, stating `View Documentation`. Clicking that button, will open up a full screen window, showing the documentation of the `function` that was called in that particular card. The same can be viewed on [Link - Documentation Link on Series Representation Card](http://www.wolframalpha.com/input/?i=sin(x)).
 
 		
-### Timeline-:
+## Timeline-:
 
 Now, from my past experiences, things can change in a very small period of time. For example, some bug comes up which has to be fixed before anything more can be done. However, I'll propose a tentative timeline for this one too after discussing the plan of execution with my mentor. This, at least, will help me in keeping track on how much am I lagging.
 
@@ -145,7 +155,7 @@ Now, from my past experiences, things can change in a very small period of time.
 Now, Since I am already a SymPy developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. 
 
 
-### Background and Programming Skills-:
+## Background and Programming Skills-:
 
 I am a second year undergraduate student from BITS Pilani, India, currently pursuing M.Sc (Hons.) Mathematics + B.Tech Computer Science. I started getting familiar to the code-base of several Open Source organizations about 3 months ago, and contributing particularly to SymPy as well about 2.5 months ago. 
 
