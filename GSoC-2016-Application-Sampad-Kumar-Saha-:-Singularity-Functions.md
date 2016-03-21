@@ -176,7 +176,10 @@ The following are the most widely used Singularity Functions
 The Singularity Functions acts as a Mathematical Switch. For `x >= a` the Switch turns ON i.e. `1`  and for `x < a` the Switch turns OFF i.e. `0` . 
   
        
-*Comment from Jason: This was a nice overview of singularity functions.*
+*Comment from Jason: This was a nice overview of singularity functions.*  
+  
+*Comment from Sampad: Thank You Jason.*   
+  
 
 ### Integration   
   
@@ -209,8 +212,11 @@ dx ⎝        ⎠    ⎪           n-1
   
 I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing your tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
 
-*Comment from Jason: great idea to do test driven dev.*
-
+*Comment from Jason: great idea to do test driven dev.*  
+  
+*Comment from Sampad: Thank You .*  
+  
+    
 ### Phase 1 : Improving the existing Discontinuity Functions  
   
 There are two existing discontinuity functions in Sympy viz. `Heaviside` and `DiracDelta`. I would try to improve them .  
@@ -247,10 +253,12 @@ Out [] :
 - _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy.   
 
 *Comment from Jason: You will need to make sure everything is backwards
-compatible. See the wiki for our policy.*
-
-<br/>    
+compatible. See the wiki for our policy.*  
   
+*Comment from Jason: Pardon please, I didn't get you.*       
+  
+<br/>      
+    
 ### Phase 2 : Implementation of SingularityFunction  
 
 I would create a class `SingularityFunction` which would inherit both `DiracDelta` and `Heaviside`. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
@@ -264,11 +272,13 @@ I have planned to add a function in the existing printing module in Sympy to pri
 In  []  : SingularityFunction(x ,5, 3)
 Out [] :
        3
-<x - 2>
+<x - 5>
 ```   
 
-*Comment from Jason: The above doesn't match the args.*
+*Comment from Jason: The above doesn't match the args.*  
   
+*Comment from Sampad: Oops. I have rectified it.*  
+    
 We have a previously built `DiracDelta` and `Heaviside`. I will  be using both of them to represent a SingularityFunction. A psuedocode is as follows:
 
 ```py
@@ -356,7 +366,10 @@ Out []  :
 ``` 
 
 *Comment from Jason: You may want to have the integration constants
-automatically created here. Or maybe not...*
+automatically created here. Or maybe not...*  
+  
+*Comment from Sampad: Actually I think that having the integration constants automatically created here will make the integration of singularity functions look different from integration of other functions in sympy.*  
+  
   
        
 - _**Continous Piecewise**_ : I will be creating an another instance method `to_piecewise()`.This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. This method would raise an error if the part of that function is having a negetive exponent. 
@@ -476,7 +489,10 @@ E⋅I
 ```
 *Comment from Jason: This looks like a great start. I like the API. We should
 be careful not to get to "class heavy", i.e. classes just for the sake of
-having classes.*
+having classes.*  
+  
+*Comment from Sampad: Thank you Jason. I will take care of this things. I will not let it be "class heavy".*  
+  
     
 ### Phase 4 : Documenting tutorials and examples  
    
@@ -489,9 +505,12 @@ Here, I would focus on preparing a documentation of examples and tutorials for b
 way, not at the end. You will likley not do the docs if you make it this
 secondary issue. Think about what pull requests you want to submit, maybe at
 least one major PR each week. These should be independently standalone PRs with
-tests, docs, and code.*
+tests, docs, and code.*  
   
-   
+*Comment from Sampad: Actually I will be writing docs of each functions along the way it is implemented. In this phase I particularly want to focus on adding a documentation where there will be many examples of beam bending problems solved using this implemented API. As you have suggested me earlier that it would be very important as well as useful for the users if they have many examples solved in the docs.*   
+  
+  
+    
 # Timeline (Tentative)   
   
 **Any Plans/Commitment (During GSoC)**:- 
