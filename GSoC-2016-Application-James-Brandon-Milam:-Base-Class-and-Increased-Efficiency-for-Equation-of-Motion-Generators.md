@@ -1,9 +1,9 @@
 # Personal Information
 
-__Name__: James Brandon Milam (Prefer Brandon)  
-__College__: University of Florida, Gainesville, Masters in Mechanical Engineering  
-__Email__: jmilam343@gmail.com  
-__Github__: jbm950  
+__Name__: James Brandon Milam (Prefer Brandon)
+__College__: University of Florida, Gainesville, Masters in Mechanical Engineering
+__Email__: jmilam343@gmail.com
+__Github__: jbm950
 
 # Short Bio
 
@@ -198,6 +198,17 @@ and so the amount of time I could continue to devote to sympy would be limited.
 This limitation would only last until December though and I would be able to
 more regularly return at the beginning of the new year.
 
+*Comment from Jason: Please show some psuedo code or what kinds of
+classes/emethods you want to add. Show us that you've looked at and thought
+about our existing code. How will your Newton Euler class look and work? What
+may example code look like for a simple system? What are your plans for
+speeding up the code? What have your learned? What will the general EOM method
+class look like? How will it interact with PyDy.system.System?
+
+Be sure to submit this application to both SymPy and the PSF (PyDy sub-org).
+
+*
+
 # Timeline
 
 Week 1 [May 23rd - May 30th]
@@ -281,6 +292,10 @@ Week 10 - 13 [July 25th - August 23rd]
 
 Note: Any spare time during the weeks will be used towards speeding up the
 python code.
+
+*Comment from Jason: This looks reasonable. Plan for test driven development,
+atomic pull requests that add in minimally viable features that include tests,
+code, and docs.*
 
 # Comments 
 (This section will be removed from the final application)
