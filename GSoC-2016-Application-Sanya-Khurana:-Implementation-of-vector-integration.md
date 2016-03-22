@@ -62,6 +62,7 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 Sympy currently implements only Cartesian Coordinate System. The ideas of this project is to change the vector class such that it has the base class - CoordinateSystem and subclasses - CartesianCoordinateSystem, SphericalCoordinateSystem and CylindricalCoordinateSystem along with the functionality of each Coordinate System
 ## Timeline
 **Community Bonding Period**
+
 I will use this time to revise my Mathematical Skills and prepare a more detailed schedule. I will use this time for investigation. I will not be able to contribute much ( as far as coding is concerned ) because of my University Semester Exams during that time.
 
 **23rd May - 20th June**
