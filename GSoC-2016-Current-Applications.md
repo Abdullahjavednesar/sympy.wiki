@@ -29,3 +29,5 @@ Students, add links to your applications here.
 * [GSoc 2016 Application Subham Tibra: Implement Holonomic Functions](https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions)
 
 * [GSoC 2016 Application Vic: Port SymPy's new assumptions to SymEngine and improve its performance](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Vic:-Port-SymPy's-new-Assumtions-to-SymEngine-and-improve-its-performance)
+
+* [GSoC 2016 Application Bhautik Mavani: SymPy Live and SymPy Gamma (on Google App Engine)](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Bhautik-Mavani:-SymPy-Live-and-SymPy-Gamma-(on-Google-App-Engine))
