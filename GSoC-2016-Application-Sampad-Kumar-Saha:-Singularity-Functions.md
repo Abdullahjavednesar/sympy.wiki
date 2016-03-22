@@ -537,9 +537,11 @@ secondary issue. Think about what pull requests you want to submit, maybe at
 least one major PR each week. These should be independently standalone PRs with
 tests, docs, and code.*  
   
-*Comment from Sampad: Actually I will be writing docs of each functions along the way it is implemented. In this phase I particularly want to focus on adding a documentation where there will be many examples of beam bending problems solved using this implemented API. As you have suggested me earlier that it would be very important as well as useful for the users if they have many examples solved in the docs.*   
+*Comment from Sampad: Actually I will be writing docs of each functions along the way it is implemented. In this phase I particularly want to focus on adding a documentation where there will be many examples of beam bending problems solved using this implemented API. As you have suggested me earlier that it would be very important as well as useful for the users if they have many examples solved in the docs.   
+   
+I will write the tests and docs of each fuctionalities along the way it gets implemented. The phase IV will be devoted to write the documentation and tutorial which would depict how to solve beam bending problems all alone using the singularity function module.*   
   
-  
+    
     
 # Timeline (Tentative)   
   
@@ -558,8 +560,8 @@ tests, docs, and code.*
 
 * I will have end term examination till last week of April, thereafter I will be productive and can start right away. My principle focus will be to discuss more about the project with mentors and also to figure out how to make more improvement in the `DiracDelta` and `Heaviside`. 
 * This will be a great time to get to know everybody and the fellow students. 
-* I would also start coding in this period, so that I get a head-start and also to compensate the work to be done during my vacation days.
-* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.  
+* I would also start coding in this period, so that I get a head-start and also to compensate the work to be done during my vacation days.  I will spend 3-4 hours extra in the last week of the community bonding period in order to achieve the proposed target in my proposal. I will have no problem managing with those extra hours since I will be having Summer break at that time and along with that I have no other commitments. And I will also have fun working those extra hours.  
+* I will fix the issue related with `integrate(f(x)*DiracDelta(x-a, n), (x, -oo, oo))` and rename the `simplify()` method under `DiracDelta` class by this time.    
   
   
 **Week 2 (30 May - 5 June)**  
@@ -568,7 +570,7 @@ tests, docs, and code.*
   
 * This week will be dedicated to implement the `rewrite_as_piecewise` functionality in `DiracDelta` to represent it into a Piecewise form as mentioned in the plan.
 * I would also check if any other improvements are required else I can proceed towards the second phase of my project.
-* I will be writing the tests along with the development. I will also prefer to document the new added functionalities.   
+* I will be writing the tests along with the development. I will also prefer to document the new added functionalities.    
   
   
 **Week 3 (6 June - 12 June)**   
@@ -577,8 +579,7 @@ tests, docs, and code.*
     
 * By the starting of this week we will be having a fully functional `HeaviSide` and `DiracDelta` class with almost all of its properties implemented.
 * I will use them to represent a singularity function by implementing the class `SingularityFunction`. I would follow the algorithm mentioned earlier to generate a singularity function. I will add print functions to represent it.
-* I will write tests as well the documentation of the newly implemented functionalites.  
-
+* I will write tests as well the documentation of the newly implemented functionalites.   
   
 **Week 4 (13 June - 20 June)**  
     
@@ -586,7 +587,7 @@ tests, docs, and code.*
 
 * By this time, I can define any singularity functions and print them. 
 * I would start implementing additon, aubstraction of singularity functions along with writing tests for these functions.
-* If time permits then I would start with the Differentiation part.  
+* If time permits then I would start with the Differentiation part.    
   
   
 **Week 5 - Week 6 (21 June - 5 July)**  
