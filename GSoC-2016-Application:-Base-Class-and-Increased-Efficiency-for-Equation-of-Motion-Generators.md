@@ -62,7 +62,57 @@ however, I am much more comfortable with Git.
 
 # Sympy Use/Involvement
 
-[Favorite Feature with example?]
+Sympy drew me in with its ability to compute and create expressions
+symbolically for design purposes. To show this I will expand on the simple
+mass, spring, damper example in `LagrangesMethod`'s docstring with a simple
+input force, F which produces the following output.
+
+```
+>>> from sympy import *
+>>> from sympy.physics.mechanics import LagrangesMethod, Lagrangian
+>>> from sympy.physics.mechanics import ReferenceFrame, Particle, Point
+>>> from sympy.physics.mechanics import dynamicsymbols, kinetic_energy
+>>> q = dynamicsymbols('q')
+>>> qd = dynamicsymbols('q', 1)
+>>> m, k, c, F = symbols('m k c F')
+>>> N = ReferenceFrame('N')
+>>> P = Point('P')
+>>> P.set_vel(N, qd * N.x)
+>>> Pa = Particle('Pa', P, m)
+>>> Pa.potential_energy = k * q**2 / 2.0
+>>> L = Lagrangian(N, Pa)
+>>> fl = [(P, -c * qd * N.x), (P, F * N.x)]
+>>> l = LagrangesMethod(L, [q], forcelist=fl, frame=N)
+>>> l.form_lagranges_equations()
+>>> print(l.rhs())
+Matrix([[Derivative(q(t), t)], [(F - c*Derivative(q(t), t) - 1.0*k*q(t))/m]])
+```
+
+This set of equations naturally lends to controls analysis because in order to
+better design control laws the dynamics of the system need to be known. With
+some simple by hand re-arranging the output from `LagrangesMethod` can be put
+into state space form (xdot = A*x + B*u). Now with sympy the controllability of
+the system and the natural system response can be determined.
+
+```
+>>> A = Matrix([[0, 1], [-k/m, -c/m]])
+>>> B = Matrix([0, 1/m])
+>>> M = Matrix([B.transpose(), (A*B).transpose()]).transpose()
+>>> print(M.rank())
+2
+>>> eigA = A.eigenvals()
+>>> print(eigA)
+{-c/(2*m) + sqrt(c**2 - 4*k*m)/(2*m): 1, -c/(2*m) - sqrt(c**2 - 4*k*m)/(2*m): 1}
+```
+
+The system is full rank (rank = the number of states, x) and is therefore
+controllable by the input force. Also the eigenvalues are solved symbolically
+and this is where sympy shines over numeric tools such as scipy. As a controls
+engineer, the system response due to choice of damping and spring stiffness for
+a given mass are clearly visible in this symbolic representation, allowing for
+a more streamlined design stage. Obviously this is a simple example but it is 
+these sort of uses that drew me to sympy and is the reason I wish to contribute
+to its development.
 
 Pull Requests:
  
@@ -70,7 +120,7 @@ Pull Requests:
 - [Docstring Typo Fix in
   init_printing()](https://github.com/sympy/sympy/pull/10832) [Merged]
 - [Pass Arbitrary Inputs from init_printing to the
-  printer](https://github.com/sympy/sympy/pull/10833) [WIP]
+  printer](https://github.com/sympy/sympy/pull/10833) [Merged]
 
 
 # The Project
@@ -110,7 +160,10 @@ speed of the python code any where that seems inherently parallelizable.
 My background and qualifications directly point towards this specific project
 and is why I am excited to attempt to implement it. I will be able to put
 in-class theoretical learning to application and work towards creating a
-structure that promotes code growth. In addition, my mechanical engineering background includes an emphasis in control systems and so the equations of motion generators would model the dynamics of the system and streamline the control design.
+structure that promotes code growth. In addition, my mechanical engineering
+background includes an emphasis in control systems and so the equations of
+motion generators would model the dynamics of the system and streamline the
+control design.
 
 No previous work has been done in creating a shared base class for the
 equations of motion generators, implementing a Newton-Euler equation of motion
@@ -153,18 +206,19 @@ Week 1 [May 23rd - May 30th]
     - The tool will run test code and simulations using both `KanesMethod` and
       `LagrangesMethod` and save the results in an SQLite data base where each
       table represents a different test
-    - In addition to the speed results, each row in the table will include information on who ran the tests
-      (probably see if I can access Github username for this), what operating
-      system was used and hardware details of the computer used (CPU speed and
-      RAM)
+    - In addition to the speed results, each row in the table will include
+      information on who ran the tests (probably see if I can access Github
+      username for this), what operating system was used and hardware details
+      of the computer used (CPU speed and RAM)
     - A profile of portions of the tested code will be saved in a subfolder
     - A viewer of the results would be made using the matplotlib library
         - Sub options for viewing results will be added as time allows
     - Tool will be made such that it is easily extendable
         - Can be used by other members of the community for their projects
-        - Can be used with the `NewtonEuler` class that will be created later in the project
-    - __PR__: Resulting tool could be introduced as a pull request depending on whether or not
-      this is desired in the main code base
+        - Can be used with the `NewtonEuler` class that will be created later
+          in the project
+    - __PR__: Resulting tool could be introduced as a pull request depending on
+      whether or not this is desired in the main code base
 
 - Learn and practice Kane's method so I will have a better understanding of how
   the code works
@@ -220,7 +274,8 @@ Week 10 - 13 [July 25th - August 23rd]
         - Newton-Euler equations of motion generator class
         - Benchmarking results
 
-Note: Any spare time during the weeks will be used towards speeding up the python code.
+Note: Any spare time during the weeks will be used towards speeding up the
+python code.
 
 # Comments 
 (This section will be removed from the final application)
