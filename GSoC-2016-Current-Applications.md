@@ -24,7 +24,7 @@ Students, add links to your applications here.
  
 * [GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers:Completing-Solveset](https://github.com/sympy/sympy/wiki/GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers--:-Completing-Solveset)  
 
-*[]()
+*[GSoC 2016 Application Srajan : Polynomial manipulation & Multivariate Polys in SymEngine](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Srajan-:-Polynomial-manipulation-&-Multivariate-Polys-in-Cpp)
 
 * [GSoc 2016 Application Subham Tibra: Implement Holonomic Functions](https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions)
 
