@@ -118,7 +118,8 @@ using keyboard. That’s very useful especially for mobile. I will add all symbo
 * 25 July - 31 July:
 * 1 August - 7 August:
 * 8 August - 14 August:
-* 15 August - 23 August: Final week.Write documentation, clean the code...
+* 15 August - 23 August: Final week. Document the code properly after duly cleaning the code.
+
 
 ##References
 * https://spacy.io/
