@@ -6,11 +6,11 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Akash Trehan: Implementing Solvers Module(and Sets Module en route) in SymEngine]]
 
-* [[Gsoc 2016 Application Aman Deep: Implementing a Formula input widget for Sympy in Jupyter Ipython Notebook]]
+* [[GSoC 2016 Application Aman Deep: Implementing a Formula input widget for Sympy in Jupyter Ipython Notebook]]
 
-* [[GSoC 2016 Application Aravind Reddy : Efficient EoM Generation using Python and Generalizing the EoM generation classes]]
+* [[GSoC 2016 Application Aravind Reddy: Classical Mechanics]]
 
-* [[GSoC 2016 Application Bill N. Acha: Port Sympy's new assumptions module to C++]]
+* [[GSoC 2016 Application Bill N. Acha: Port Sympy's new assumptions module to Cpp]]
 
 * [[GSoC 2016 Application: Base Class and Increased Efficiency for Equation of Motion Generators]]
 
@@ -22,10 +22,24 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Shekhar Prasad Rajak Application: Solvers: Completing Solveset]]
 
-* [[GSoC 2016 Application Srajan Garg: Polynomial manipulation & Multivariate Polys in SymEngine]]
-
 * [[GSoc 2016 Application Subham Tibra: Implement Holonomic Functions]]
 
-* [[GSoC 2016 Application Vic Luo: Port SymPy's new assumptions to SymEngine and improve its performance]]
+* [[GSoC 2016 Application Vic Luo: Port SymPy's new Assumtions to SymEngine and improve its performance]]
 
 * [[GSoC 2016 Application Bhautik Mavani: SymPy Live and SymPy Gamma (on Google App Engine)]]
+
+* [[GSoC 2016 Application Siddharth Bhat: Haskell Bindings to SymPy Engine]]
+
+* [[GSoC 2016 Application Anish Shah: Assumptions]]
+
+* [[GSoC 2016 Application James Brandon Milam: Base Class and Increased Efficiency for Equation of Motion Generators]]
+
+* [[GSoC 2016 Application Kshitij Saraogi: Solvers: Extending Solveset]]
+
+* [[GSoC 2016 Application Sanya Khurana: Implementation of vector integration]]
+
+* [[GSoC 2016 Application Shravan Patel: ODE]]
+
+* [[GSoC 2016 Application Srajan Garg: Polynomial manipulation & Multivariate Polys in Cpp]]
+
+* [[GSoc 2016 Application Subham Tibra: Implement Holonomic Functions]]
