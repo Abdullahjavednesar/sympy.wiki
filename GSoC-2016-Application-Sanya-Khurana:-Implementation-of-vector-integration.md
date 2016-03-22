@@ -57,13 +57,33 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 
 (**Unmerged**) [Fixed Issue UserWarning plot3d #10612](https://github.com/sympy/sympy/pull/10811)
 
-[TODO]
 # Project
 ## Idea
-[TODO]
-## Plan
-[TODO]
+Sympy currently implements only Cartesian Coordinate System. The ideas of this project is to change the vector class such that it has the base class - CoordinateSystem and subclasses - CartesianCoordinateSystem, SphericalCoordinateSystem and CylindricalCoordinateSystem along with the functionality of each Coordinate System
 ## Timeline
-[TODO]
+**Community Bonding Period**
+I will use this time to revise my Mathematical Skills and prepare a more detailed schedule. I will use this time for investigation. I will not be able to contribute much ( as far as coding is concerned ) because of my University Semester Exams during that time.
+**23rd May - 20th June**
+**Basic Implementation and Functionality**
+* Change the current Vector Class
+* Implement classes - SphericalCoordinateSystem, CylindricalCoordinateSystem
+* Implement functionality for each class
+**20th June - 11 July**
+**Test and Documentation**
+* Write tests and documentation for all the work implemented.
+**11 July - 15th August**
+**Vector Integration**
+* Implement Vector Integration Module for each class.
+* Implement function to convert from one Coordinate System to another
+**15th August - 23rd August**
+**Finalizing the Code**
+* Fixing bugs
+* Writing rigorous tests
+* Finalizing documentation
 # References
-[TODO]
+[https://en.wikipedia.org/wiki/Spherical_coordinate_system](https://en.wikipedia.org/wiki/Spherical_coordinate_system)
+[http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx](http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx)
+[https://en.wikipedia.org/wiki/Cylindrical_coordinate_system](https://en.wikipedia.org/wiki/Cylindrical_coordinate_system)
+[http://www.geom.uiuc.edu/docs/reference/CRC-formulas/node42.html](http://www.geom.uiuc.edu/docs/reference/CRC-formulas/node42.html)
+[http://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx](http://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx)
+[https://www.youtube.com/watch?v=83hYvym9X1E&list=PL576C313B98C1419E&index=22](https://www.youtube.com/watch?v=83hYvym9X1E&list=PL576C313B98C1419E&index=22)
