@@ -220,8 +220,7 @@ Week 1 [May 23rd - May 30th]
     - __PR__: Resulting tool could be introduced as a pull request depending on
       whether or not this is desired in the main code base
 
-- Learn and practice Kane's method so I will have a better understanding of how
-  the code works
+- Learn and practice Kane's method of generating equations of motion so that I will have a better understanding of how the code works
 
 - Note: The items listed for week 1 would begin at the beginning of May much
   before the project officially begins
@@ -233,6 +232,7 @@ Week 2, 3 [May 30th - June 13th]
 
 - Create a basic implementation of the base class from which `KanesMethod` and
   `LagrangesMethod` would be subclasses
+    - __PR__: During the design stage of the base class the test code will be written and pull request will be made
 
 Week 4, 5 [June 13th - June 27th]
 
@@ -242,13 +242,17 @@ Week 4, 5 [June 13th - June 27th]
       consolidation
     - __PR__: Would be a good time to create a pull request for the base class
 
-- Complete the midterm evaluation with the functioning base class as the
+- Develop the supporting documentation for the base equations of motion generation class
+    - __PR__: Submit the documentation for the base class
+
+- Complete the midterm evaluation with the functioning base class, test code for the base class and the supporting documentation as the
   deliverable
 
 Week 6, 7 [June 27th - July 11th]
 
 - Look into best practices for coding a `NewtonEulerMethod` class and
-  begin creation of that class
+  begin creation of that class. This will be a general design period and as the desired api is developed, test code will be written to verify the api.
+    - __PR__: Turn in the test code from the design stages of `NewtonEulerMethod`
 
 Week 8, 9 [July 11th - July 25th]
 
@@ -256,6 +260,7 @@ Week 8, 9 [July 11th - July 25th]
     - __PR__: This would be a good time for a pull request of the new method
 
 - Update the documentation explaining the new method
+    - __PR__: Submit the updated documentation for `NewtonEulerMethod`
 
 Week 10 - 13 [July 25th - August 23rd]
 
