@@ -15,6 +15,8 @@ Timezone: Mountain Time (-7 GMT)
 
 Olu David Gbadebo is starting his sophomore year as a computer science major. Due to his interest in extracurricular activities, he self-taught himself web development languages, including HTML, CSS and JavaScript. During the period of learning web development, David understood the values of hard work, commitment and creativity. David's choice to pursue computer science with emphasis on software development was sparked by his first encounter with a computer. At the age of twelve, David had the chance to use a computer for the first time to create a Microsoft Word design for a complimentary card. At that time, David lived with his aunt in Nigerian. He had no hope of studying computer science because computers were not significantly important and unpopular in Nigeria. Fortunately, at 18 years of age, David had the opportunity to immigrate to the United States, where he now has the privilege study computer science. David aspires to be a software developer that utilizes his knowledge to provide support for non-profit organizations.
 
+*Comment from Brandon: I'd suggest using first person in your bio rather than third person (use "I" rather than referring to yourself by name)*
+
 # Program #
 
 ## Platform #
