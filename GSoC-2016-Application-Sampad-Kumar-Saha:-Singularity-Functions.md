@@ -66,14 +66,14 @@ For example :
 * Using _**`Piecewise`**_ :-
 
 ```py
-In [0] : 3*Piecewise(((x-a)**n,x>=a),(0,x<a)) + 4*Piecewise(((x-k)**n,x>=b),(0,x<b)) - 5*Piecewise(((x-m)**n,x>=c),(0,x<c))  
+In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(((x-4)**-1,x>=4),(0,x<4)) - 5*Piecewise(((x--2)**-2,x>=-2),(0,x<-2))  
 Out[0] :
 
-  ⎛⎧       n            ⎞     ⎛⎧       n            ⎞     ⎛⎧       n            ⎞
-  ⎜⎪(x - a)    for x ≥ a⎟     ⎜⎪(x - b)    for x ≥ b⎟     ⎜⎪(x - c)    for x ≥ c⎟
-3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                    ⎟
-  ⎜⎪    0      for x < a⎟     ⎜⎪    0      for x < b⎟     ⎜⎪    0      for x < c⎟
-  ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                    ⎠
+  ⎛⎧       3            ⎞     ⎛⎧       -1           ⎞     ⎛⎧       -2            ⎞
+  ⎜⎪(x - 5)    for x ≥ 5⎟     ⎜⎪(x - 4)    for x ≥ 4⎟     ⎜⎪(x + 2)    for x ≥ -2⎟
+3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                     ⎟
+  ⎜⎪    0      for x < 5⎟     ⎜⎪    0      for x < 4⎟     ⎜⎪    0      for x < -2⎟
+  ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                     ⎠
 ```
 <br/>
 
@@ -81,15 +81,18 @@ Out[0] :
 
 
 ```py
-In [1] : 3*SingularityFunction(x, a, n)  + 4*SingularityFunction(x, b, n) - 5*SingularityFunction(x, c, n)
+In [1] : 3*SingularityFunction(x, 5, 3)  + 4*SingularityFunction(x, 4, -1) - 5*SingularityFunction(x, -2, -2)
 Out[1] : 
-          n            n            n
-3⋅<x - a>  + 4⋅<x - b>  - 5⋅<x - c> 
+         3            -1           -2
+3⋅<x - 5>  + 4⋅<x - 4>  - 5⋅<x + 2> 
 ```
 <br/>
 
 *Comment from Jason: It would be more informative to show what a beam equation
-would look like in Piecewise form. This is a little abstract.*
+would look like in Piecewise form. This is a little abstract.*  
+  
+*Comment from Sampad: I think this type of representation will be fine.*  
+  
 
 `SingularityFunction` would be more handy and simpler to use than `Piecewise`.
 
@@ -115,7 +118,7 @@ Singularity Functions are one of the most important functions which are used in 
  
 *Comment from Jason: Can you show or point to some examples of the non-beam applications?*  
   
-*Comment from Sampad: Yes, I have added them.
+*Comment from Sampad: Yes, I have added them.*  
 
 But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.  
 
@@ -285,11 +288,14 @@ compatible. See the wiki for our policy.*
     
 ### Phase 2 : Implementation of SingularityFunction  
 
-I would create a class `SingularityFunction` which would inherit both `DiracDelta` and `Heaviside`. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
+I would create a class `SingularityFunction` which would import both `DiracDelta` and `Heaviside` internally in order to represent any singularity functions. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
 
 *Comment from Jason: I'm not sure that you want SingFunc to inherit from these.
-You probably just want it to manage multiple instances of these.*
-    
+You probably just want it to manage multiple instances of these.*  
+
+*Comment from Sampad: Yah, you are right. Inherting will not do the work which I want. So I would import them internally.*  
+   
+      
 I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
        
 ```py
