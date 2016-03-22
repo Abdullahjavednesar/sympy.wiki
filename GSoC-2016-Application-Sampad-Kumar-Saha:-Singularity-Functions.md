@@ -3,7 +3,7 @@
 ## Basic Information
 
 **Name:** Sampad Kumar Saha<br/>
-**University:** [Indian Institute of Technology, Kharagpur](http://en.wikipedia.org/wiki/Indian_Institute_of_Technology_Kharagpur)<br/>
+**University:** [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/)<br/>
 **Major:** Mathematics and Computing<br/>
 **Email:** sampadsaha5@gmail.com<br/>
 **IRC:** sampadsaha5<br/>
@@ -13,13 +13,13 @@
 
 ## Personal Background 
 
-My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university,I got the exposed towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods ,Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
+My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university,I got the exposure towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods, Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
 
 # Programming Details  
 
 ## Platform
 
-I am using Ubuntu 14.04 LTS as an operating system and Sublime Text as my primary text editor with some really cool plugins such as DocBlockr, Emmet which really help me to write programs faster. Its multi-edit feature really assit me to search or edit anything quite easily. I am quite familiar with the concept of version control system and have been using Git and GitHub since quite some time and have enough knowledge to carry out the project successfully.   
+I am using Ubuntu 14.04 LTS as an operating system and Sublime Text as my primary text editor with some cool plugins such as DocBlockr, Emmet which really help me to write programs faster. Its multi-edit feature really assit me to search or edit anything quite easily. I am quite familiar with the concept of version control system and have been using Git and GitHub since quite some time and have enough knowledge to carry out the project successfully.   
 
 ## Experience  
 
@@ -66,7 +66,7 @@ For example :
 * Using _**`Piecewise`**_ :-
 
 ```py
-In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(((x-4)**-1,x>=4),(0,x<4)) - 5*Piecewise(((x--2)**-2,x>=-2),(0,x<-2))  
+In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(((x-4)**-1,x>=4),(0,x<4)) - 5*Piecewise(((x+ 2)**-2,x>=-2),(0,x<-2))  
 Out[0] :
 
   ⎛⎧       3            ⎞     ⎛⎧       -1           ⎞     ⎛⎧       -2            ⎞
@@ -537,8 +537,7 @@ secondary issue. Think about what pull requests you want to submit, maybe at
 least one major PR each week. These should be independently standalone PRs with
 tests, docs, and code.*  
   
-*Comment from Sampad: Actually I will be writing docs of each functions along the way it is implemented. In this phase I particularly want to focus on adding a documentation where there will be many examples of beam bending problems solved using this implemented API. As you have suggested me earlier that it would be very important as well as useful for the users if they have many examples solved in the docs.   
-   
+*Comment from Sampad: Actually I will be writing docs of each functions along the way it is implemented. In this phase I particularly want to focus on adding a documentation where there will be many examples of beam bending problems solved using this implemented API. As you have suggested me earlier that it would be very important as well as useful for the users if they have many examples solved in the docs.  
 I will write the tests and docs of each fuctionalities along the way it gets implemented. The phase IV will be devoted to write the documentation and tutorial which would depict how to solve beam bending problems all alone using the singularity function module.*   
   
     
