@@ -17,7 +17,7 @@
 
 # Short Bio
 
-I am Sanya Khurana, currently pursuing Masters in Computer Science ( Second Year ). I completed my graduation in B.Sc(H) Computer Science from University of Delhi. I have experience in creating Android/iOS Applications and Web Applications. I am the Founder and Chapter Leader of Lean In India. "Lean In" is an organisation founded by **Sheryl Sandberg, COO of Facebook** which aims to empower women towards their ambitions. I am mentoring in "Learn IT, Girl" Organisation - A global mentorship program for women around the globe to learn a programming language of their choice. This is my first effort to contribution to an Open Source project as I am a newbie to Open source community.
+I am Sanya Khurana, currently pursuing Masters in Computer Science ( Second Year ). I completed my graduation in B.Sc(H) Computer Science from University of Delhi. I have experience in creating Android/iOS Applications and Web Applications. I am the Founder and Chapter Leader of Lean In India. "Lean In" is an organisation founded by **Sheryl Sandberg, COO of Facebook** which aims to empower women towards their ambitions. I am a mentor in "Learn IT, Girl" Organisation - A global mentor-ship program for women around the globe to learn a programming language of their choice. This is my first effort to contribution to an Open Source project as I am a newbie to Open source community.
 
 # Programming Experience
 
@@ -63,23 +63,32 @@ Sympy currently implements only Cartesian Coordinate System. The ideas of this p
 ## Timeline
 **Community Bonding Period**
 I will use this time to revise my Mathematical Skills and prepare a more detailed schedule. I will use this time for investigation. I will not be able to contribute much ( as far as coding is concerned ) because of my University Semester Exams during that time.
+
 **23rd May - 20th June**
+
 **Basic Implementation and Functionality**
 * Change the current Vector Class
 * Implement classes - SphericalCoordinateSystem, CylindricalCoordinateSystem
 * Implement functionality for each class
+
 **20th June - 11 July**
+
 **Test and Documentation**
 * Write tests and documentation for all the work implemented.
+
 **11 July - 15th August**
+
 **Vector Integration**
 * Implement Vector Integration Module for each class.
 * Implement function to convert from one Coordinate System to another
+
 **15th August - 23rd August**
+
 **Finalizing the Code**
 * Fixing bugs
 * Writing rigorous tests
 * Finalizing documentation
+
 # References
 [https://en.wikipedia.org/wiki/Spherical_coordinate_system](https://en.wikipedia.org/wiki/Spherical_coordinate_system)
 [http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx](http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx)
