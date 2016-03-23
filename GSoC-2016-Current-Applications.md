@@ -3,7 +3,7 @@
 Students, add links to your applications here.
 
 <!-- Please try to keep the proposals alphabetized -->
-
+* [GSOC 2016- Abhishek Verma: Series Expansion](https://github.com/wrat/sympy/wiki/GSOC---2016-Series-Expansion#gsoc-2016--abhishek-verma-series-expansion)
 * [[GSoC 2016 Application Akash Trehan: Implementing Solvers Module(and Sets Module en route) in SymEngine]]
 
 * [[GSoC 2016 Application Aman Deep: Implementing a Formula input widget for Sympy in Jupyter Ipython Notebook]]
