@@ -1,3 +1,4 @@
+**[Note]** : [Updated docs](https://docs.google.com/document/d/13hI7UvPXZwphzspNzlMwaVy2v5c5jFPN4nks0oG3GBU/edit?usp=sharing) 
 # About Me
 
 ## Basic Information
