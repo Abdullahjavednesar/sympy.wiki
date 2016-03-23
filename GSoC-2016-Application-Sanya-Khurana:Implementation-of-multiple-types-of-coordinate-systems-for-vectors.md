@@ -84,8 +84,8 @@ I will use this time to revise my Mathematical Skills and prepare a more detaile
 9. Elliptic cylindrical coordinates
 10. Toroidal coordinates
 11. Bi spherical coordinates
-12. Bipolar cylindrical coordinates 
-13. Conical coordinates 
+12. Bipolar cylindrical coordinates
+13. Conical coordinates
 14. 6-sphere coordinates
 
 * Implement functionality for each class-
