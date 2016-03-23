@@ -12,7 +12,7 @@ I am very new to Sympy :)
 My primary coding platform is Mac OSX, but I also own a computer with
 Windows 8 and Ubuntu 14.04 dual boot which I use for robotic research.
 I use Sublime Text 2 for the majority of my work because of its simplicity,
-flexibility, handy plugins, and its availability across all the platforms. '
+flexibility, handy plugins, and its availability across all the platforms.  
 For the same reason, I also favor vim and use it for ssh sessions etc.
 
 I am proficient in Python, Java, and C. I have made an Android App that captures
