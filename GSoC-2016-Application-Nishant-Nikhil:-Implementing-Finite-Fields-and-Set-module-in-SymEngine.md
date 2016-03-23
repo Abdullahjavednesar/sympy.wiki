@@ -30,7 +30,7 @@ Apart from it, I know web programming and have developed the back-end of [Code-O
 
 I am also familiar with git for version control and have successfully completed large projects, like creating an android app with a team of six people.
 
-#Contributions to SymEngine and SymPy
+#Contributions to SymEngine
 
 * (**Merged**) `Bug fix in polynomial` [#873](https://github.com/symengine/symengine/pull/873) It fixed a small bug in `UnivariateIntPolynomial`'s function `sub_poly`.
 
@@ -39,8 +39,6 @@ I am also familiar with git for version control and have successfully completed 
 * (**Merged**) `Typo Fix` [#860](https://github.com/symengine/symengine/pull/860) It was a minor typo fix, I encountered while implementing sets.
 
 * (**Merged**) `Added basic functionality for Intervals` [#846](https://github.com/symengine/symengine/pull/846) I started this for intervals only, but now this PR has work on `Set` class, `EmptySet` class and `Interval` class.
-
-* (**Merged**) `bug fix in solveset` [#10709](https://github.com/sympy/sympy/pull/10709) Fixed a bug in `solveset`, got acquainted with `solveset` and solved [#10671](https://github.com/sympy/sympy/issues/10671)
 
 * (**Open**) `Bug fix in pow of zero` [#840](https://github.com/symengine/symengine/pull/840) While solving  [#824](https://github.com/symengine/symengine/pull/824), it occurred to me that for `0**(negative number)` we are returning `0`, but it should be an exception throw.
 
@@ -60,6 +58,9 @@ I am also familiar with git for version control and have successfully completed 
 
 * (**Closed**) ` Added cos_table` [#800](https://github.com/symengine/symengine/pull/800) Actually, I misunderstood [#672](https://github.com/symengine/symengine/issues/672), But this led to [#801](https://github.com/symengine/symengine/pull/801) and [#803](https://github.com/symengine/symengine/pull/803) and also made me realise how to approach a problem.
 
+# Contribution to SymPy
+
+* (**Merged**) `bug fix in solveset` [#10709](https://github.com/sympy/sympy/pull/10709) Fixed a bug in `solveset`, got acquainted with `solveset` and solved [#10671](https://github.com/sympy/sympy/issues/10671)
 
 #Project Proposal Information
 
