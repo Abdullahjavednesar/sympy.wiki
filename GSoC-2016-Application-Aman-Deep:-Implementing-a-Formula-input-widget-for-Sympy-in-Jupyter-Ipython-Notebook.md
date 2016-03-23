@@ -57,8 +57,14 @@ I liked the python language ever since I first used it. I love it for the readab
  I have also written an article on my blog showing usage and explaining code [Link](http://www.techinfected.net/2015/10/how-to-make-simple-basic-keylogger-in-python-for-linux.html)  
 
 ##The Project
-Jupyter does not have a user friendly formula input box to get corresponding sympy expressions. It would be really great if one is made. It will increase user experience to a great extent.
+Jupyter is a web-application used to create live-code with explanation text, Image, Plots, equations. It is widely used in teaching purposes, scientific community and other areas.  
+  
+In order to do a symbolic computation using sympy, A user has to enter the equation/formula in sympy   form/expression. If a Formula input widget is created then It will be very easy for the user to enter formula and also edit it.  
 
+Having such a feature will make using Sympy much more easier and will be very useful to the end-users, making things much simpler for them.   
+
+I will be using MathQuill for entering the Mathematical expression and then converting MathQuill expression into an equivalent Sympy expression.  
+  
 **Aim:** To create a formula editing widget in Jupyter/Ipython Notebook
 
 The Project can be divided into 2 major parts:
