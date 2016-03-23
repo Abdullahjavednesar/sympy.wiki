@@ -14,7 +14,7 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Gaurav Dhingra: Group Theory]]
 
-[GSoC 2016 Application Haruki Moriguchi: Ordinary Differential Equations](https://docs.google.com/document/d/1FayCIxgYA64pzcKySp1T5pFLFv7NGAgaB0OMErNgaPE/edit)
+* [GSoC 2016 Application Haruki Moriguchi: Ordinary Differential Equations](https://docs.google.com/document/d/1FayCIxgYA64pzcKySp1T5pFLFv7NGAgaB0OMErNgaPE/edit)
 
 * [[GSoC 2016 Application Olu David Gbadebo: Resolving issues and fixing bugs]]
 
