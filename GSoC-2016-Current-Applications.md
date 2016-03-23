@@ -24,7 +24,7 @@ Students, add links to your applications here.
 
 * [GSoC 2016 Application Rishabh Daal: Risch algorithm for symbolic integration](https://docs.google.com/document/d/11BhoOXhmWZtPAmI79HGgWqdIu00GwY2nvFtlngDeBuM/edit?usp=sharing)
 
-* [GSoc 2016 Application Subham Tibra: Implement Holonomic Functions](https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions)
+* [[GSoc 2016 Application Subham Tibra: Implement Holonomic Functions]]
 
 * [[GSoC 2016 Application Vic Luo: Port SymPy's new Assumtions to SymEngine and improve its performance]]
 
