@@ -71,33 +71,33 @@ I will use this time to revise my Mathematical Skills and prepare a more detaile
 
 **Basic Implementation and Functionality**
 * Change the current Vector Class
-* Implement classes - 
+* Implement subclasses - 
 
-1. Cartesian Coordinate System 
-2. Cylindrical coordinate system
-3. Spherical coordinate system
-4. Parabolic cylindrical coordinates
-5. Paraboloidal coordinates
-6. Oblate spheroidal coordinates
-7. Prolate spheroidal coordinates
-8. Ellipsoidal coordinates
-9. Elliptic cylindrical coordinates
-10. Toroidal coordinates
-11. Bi spherical coordinates
-12. Bipolar cylindrical coordinates
-13. Conical coordinates
-14. 6-sphere coordinates
+     * Cartesian Coordinate System 
+     * Cylindrical coordinate system
+     * Spherical coordinate system
+     * Parabolic cylindrical coordinates
+     * Paraboloidal coordinates
+     * Oblate spheroidal coordinates
+     * Prolate spheroidal coordinates
+     * Ellipsoidal coordinates
+     * Elliptic cylindrical coordinates
+     * Toroidal coordinates
+     * Bi spherical coordinates
+     * Bipolar cylindrical coordinates
+     * Conical coordinates
+     * 6-sphere coordinates
 
 * Implement functionality for each class-
 
-1. Unit Vector
-2. Base Vector and Vector Components 
-3. Addition/Subtraction
-4. Scalar Multiplication
-5. Dot Product
-6. Cross Product 
-7. Triple Product
-8. Triple Vector Product
+     + Unit Vector
+     + Base Vector and Vector Components 
+     + Addition/Subtraction
+     + Scalar Multiplication
+     + Dot Product
+     + Cross Product 
+     + Triple Product
+     + Triple Vector Product
 
 for all Orthogonal Coordinate Systems
 
