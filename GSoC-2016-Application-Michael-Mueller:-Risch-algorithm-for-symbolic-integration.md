@@ -1,0 +1,38 @@
+============================================
+ Implementing the Risch Algorithm in SymPy
+============================================
+
+Background
+----------
+My name is Michael Mueller and I am currently a second-year student at Brown University, studying mathematics and computer science. My mathematical coursework (current or previous) includes abstract algebra, Galois theory/representation theory, single-variable analysis and analysis in several variables, complex analysis, and number theory; my computer science coursework includes courses in algorithms, randomized algorithms, and systems programming.
+
+Last summer, I participated in GSOC with AstroPy (http://www.astropy.org/), a Python library dedicated to astronomy. I worked on implementing table indexing for the main tabular data structure in AstroPy, as well as related functionality. The year before, I also participated in GSOC with Astropy and completed a project to write an optimized C/Cython engine for ``io.ascii`` based on the approach used by Pandas for ``read_csv``. My blog from both summers is viewable at http://muellergsoc.blogspot.com/ and a couple of the primary pull requests involved are at https://github.com/astropy/astropy/pull/2716 and https://github.com/astropy/astropy/pull/3915/files. My mentors were Tom Aldcroft, Erik Bray, and Michael Droettboom.
+
+In addition to math and programming, I enjoy running, reading, and playing or listening to music in my spare time.
+
+Programming Information
+-----------------------
+I run Ubuntu Linux on my laptop, and my preferred editors generally vary by language. For standard text editing and programming in C++, I use emacs. However, I use Eclipse for Java projects and in Python will use either emacs or occasionally IDLE. Although emacs has a bit of a learning curve, I find it very useful as an editor because its numerous commands and macros allow for faster and more powerful editing.
+
+My programming background extends back to 7th grade, when I discovered MIT’s educational programming tool Scratch. After playing around with Scratch and reading more about programming, I used online tutorials to teach myself Java. From making small computer games with friends to trying out programming challenges like Project Euler and Code Golf, I then continued to immerse myself in the world of programming and soon picked up experience with C++ and Python. Since then, I have continued to enjoy programming recreationally. While I haven’t often worked on large programming projects, one project I particularly enjoyed working on was the creation of an OpenGL-based 3D engine in C++ (viewable at https://github.com/amras1/opengl-engine). This project was exciting to work on because it involved learning about graphics programming, which contains interesting mathematical underpinnings (such as matrix transformations and quaternions). I also incorporated simple models of mathematical and physical phenomena in the engine, such as Lindenmayer systems (or L-systems), which allow for the rendering of fractal patterns which imitate such natural objects as plants, and particle systems, which can be used to create interesting effects like fireworks or the flow of a water fountain. Although I didn’t implement very advanced versions of these effects, I enjoyed discovering new intersections between math, physics, and programming. These intricate relationships continue to excite me, and I hope to explore the applications of computer science to other fields in the future. I have also previously worked on an extensible zombie apocalypse text adventure game, which may be viewed at https://github.com/amras1/zombie-text-adventure.
+
+I have been using Python in particular for about four years, and I find it very useful as a language whenever high-level programming is appropriate. Although there is somewhat of a performance hit in using Python compared to more mid-level languages like C or C++, its ease of use and natural syntax have allowed me to program more quickly and with less propensity for error. I particularly enjoy the most distinctive, or “Pythonic”, aspects of Python, such as list comprehensions, generators, and lambda expressions. In fact, I’ve often found that when I return to C++ or Java after using Python for a while, I become annoyed at having to translate one of these features into a more cumbersome syntax. In my opinion, Python’s most useful language feature is the existence of iterables and functions relating to them. ``for i, elem in enumerate(elem_set): foo(elem, i)`` is far clearer and easier to use than the C++ equivalent ``for (std::set<int>::iterator it = elem_set.begin(); it != elem_set.end(); ++it) { foo(*it, it - elem_set.begin()); }`` and standard library functions like ``map()`` and ``zip()`` make it much simpler to operate on elements of a container.
+
+I am fairly comfortable with Cython and git. For patches contributed to SymPy, see https://github.com/sympy/sympy/pull/10889 (fixing a LaTeX printing issue, not yet merged).
+
+Project Details
+---------------
+Abstract
+~~~~~~~~
+
+
+Detailed Description
+~~~~~~~~~~~~~~~~~~~~
+ 
+Timeline
+~~~~~~~~
+:Community bonding period:
+
+Additional Information
+----------------------
+I have a blog from the last two summers (http://muellergsoc.blogspot.com/), which I intend to use again weekly this summer for progress reports. I will also be available for regular contact with my project mentors over the course of the summer through Gitter (handle @amras1), email, phone calls, or any other mutually convenient form of communication.
