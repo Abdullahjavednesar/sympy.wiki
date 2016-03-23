@@ -59,18 +59,47 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 
 # Project
 ## Idea
-Sympy currently implements only Cartesian Coordinate System. The ideas of this project is to change the vector class such that it has the base class - CoordinateSystem and subclasses - CartesianCoordinateSystem, SphericalCoordinateSystem and CylindricalCoordinateSystem along with the functionality of each Coordinate System
+Sympy currently implements only Cartesian Coordinate System. The ideas of this project is to change the vector class such that it has the base class - Orthogonal Coordinate System and their subclasses which are various Coordinate Systems and implement their functionality like - Vector Algebraic Operations and Vector Calculus. We also need to write functions to convert the coordinates from one Coordinate System to another.
+
+
 ## Timeline
 **Community Bonding Period**
 
 I will use this time to revise my Mathematical Skills and prepare a more detailed schedule. I will use this time for investigation. I will not be able to contribute much ( as far as coding is concerned ) because of my University Semester Exams during that time.
 
-**23rd May - 20th June**
+**23rd May - 27th June**
 
 **Basic Implementation and Functionality**
 * Change the current Vector Class
-* Implement classes - SphericalCoordinateSystem, CylindricalCoordinateSystem
-* Implement functionality for each class
+* Implement classes - 
+
+* * Cartesian Coordinate System 
+* * Cylindrical coordinate system
+* * Spherical coordinate system
+* * Parabolic cylindrical coordinates
+* * Paraboloidal coordinates
+* * Oblate spheroidal coordinates
+* * Prolate spheroidal coordinates
+* * Ellipsoidal coordinates
+* * Elliptic cylindrical coordinates
+* * Toroidal coordinates
+* * Bi spherical coordinates
+* * Bipolar cylindrical coordinates 
+* * Conical coordinates 
+* * 6-sphere coordinates
+
+* Implement functionality for each class-
+
+* * Unit Vector
+* * Base Vector and Vector Components 
+* * Addition/Subtraction
+* * Scalar Multiplication
+* * Dot Product
+* * Cross Product 
+* * Triple Product
+* * Triple Vector Product
+
+for all Orthogonal Coordinate Systems
 
 **20th June - 11 July**
 
@@ -79,8 +108,10 @@ I will use this time to revise my Mathematical Skills and prepare a more detaile
 
 **11 July - 15th August**
 
-**Vector Integration**
-* Implement Vector Integration Module for each class.
+**Vector Calculus**
+
+* Implement Vector Differentiation and Integration Module for each class.
+
 * Implement function to convert from one Coordinate System to another
 
 **15th August - 23rd August**
@@ -91,9 +122,3 @@ I will use this time to revise my Mathematical Skills and prepare a more detaile
 * Finalizing documentation
 
 # References
-[https://en.wikipedia.org/wiki/Spherical_coordinate_system](https://en.wikipedia.org/wiki/Spherical_coordinate_system)
-[http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx](http://tutorial.math.lamar.edu/Classes/CalcIII/SphericalCoords.aspx)
-[https://en.wikipedia.org/wiki/Cylindrical_coordinate_system](https://en.wikipedia.org/wiki/Cylindrical_coordinate_system)
-[http://www.geom.uiuc.edu/docs/reference/CRC-formulas/node42.html](http://www.geom.uiuc.edu/docs/reference/CRC-formulas/node42.html)
-[http://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx](http://tutorial.math.lamar.edu/Classes/CalcIII/CylindricalCoords.aspx)
-[https://www.youtube.com/watch?v=83hYvym9X1E&list=PL576C313B98C1419E&index=22](https://www.youtube.com/watch?v=83hYvym9X1E&list=PL576C313B98C1419E&index=22)
