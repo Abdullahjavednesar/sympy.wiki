@@ -163,6 +163,9 @@ Some examples showing conversions from mathquill latex to sympy.
     >>> process_sympy(r"\int2^{(x+3)}dx")
     Integral(2**(x + 3), x)
     >>>
+    >>> process_sympy(r"\int_0^{\infty}\sin xdx")
+    Integral(sin(x), (x, 0, oo))
+    >>>
     >>> process_sympy(r" \lim_{x\to4}\frac{2-\sqrt{x}}{4-x}")
     Limit((-sqrt(x) + 2)/(-x + 4), x, 4)
 
@@ -183,22 +186,27 @@ I won’t have to start from scratch.
 
 ####Approach 2:  
 
-To find out the data structure that MathQuill uses to store the javascript expression tree and then  traversing the expression tree in python with some traversal algorithm should convert the expression into a python expression.  
+To find out the data structure that MathQuill uses to store the javascript expression tree and then traversing the expression tree in python with some traversal algorithm should convert the expression into a python expression.
+
+**Advantage of this approach:**
+This approach is much more desirable, since we won’t have to depend on any other software package (like latex2sympy) and also any parser (like antlr4) is not required here. 
 
 
 ####Approach 3:  
 
 Conversion of the latex to Content MathML using SnuggleTex, and then converting Content MathML to Sympy expression.  
 
-SnuggleTex has only few content mathml features.   
+Conversion of the latex to Content MathML using SnuggleTex and then conversion from Content MathML to Sympy
 
-And I also couldn’t find anything other than SnuggleTex for conversion to Content MathML  
+SnuggleTex has only few content mathml features. 
 
-So there is very less chance that I will go with this approach.  
+And I also couldn’t find anything other than SnuggleTex for conversion to Content MathML
+
+So, there is very less chance that I will go with this approach.  
 
 ##How Do I fit in  
 
-Working on Gui for sympy was my idea and with the help of my mentors, I was shown where and exactly what I should be working on, and I really liked it. I love working on user interfaces. It really excites me that lots of people will be using what I with the help of the opensource community will create. I will be making things lot simpler to many people. I have already made some prototype. I know exactly what to do. I may face problems sometimes but I alway try and try and ultimately I fix the problem.  
+Working on Gui for sympy was my idea and with the help of my mentors, I was shown where and exactly what I should be working on, and I really liked it. I love working on user interfaces. It really excites me that lots of people will be using what I with the help of the opensource community will create. By implementing the widget, I will be making things lot simpler for many people. I have already made some prototype. I know exactly what to do. I may face problems sometimes but I alway try and try and ultimately I fix the problem.   
 
 
 Work that I have done so far.   
@@ -207,11 +215,11 @@ Work that I have done so far.
 
 2. Made A basic Prototype MathQuill Widget in Jupyter Notebook.  
 
-In the Process I learnt some basics of Backbone.js (an MVC in Javascript) which is used to make widgets in   Jupyter/Ipython Notebook.  
+In the Process I learnt some basics of Backbone.js (an MVC in Javascript) which is used to make widgets in   Jupyter/Ipython Notebook. And also some Parsing basics with Antlr4.
   
 
 
-##Patches Submitted  
+##Patches Submitted in Sympy 
   
 * (Open) [PR #10869](https://github.com/sympy/sympy/pull/10869) Added an example of an interactive plot using matplotlib in Jupyter Notebook.   
 * (Open) [PR #10871](https://github.com/sympy/sympy/pull/10871) Made code simpler and fixed compatibility issue with python3  
@@ -221,39 +229,62 @@ In the Process I learnt some basics of Backbone.js (an MVC in Javascript) which 
 * (Open) [PR #10819](https://github.com/sympy/sympy/pull/10819) Fixed missing codes readme.rst  
 * (Open) [PR #10765](https://github.com/sympy/sympy/pull/10765) Updated readme.rst  
 
+##Patches Submitted in latex2sympy:
+
+(Merged) [PR #9](https://github.com/augustt198/latex2sympy/pull/9) corrected the latex expressions for exponents 
+
 ##Bugs/Issues raised  
 * (Closed) [PR #6](https://github.com/augustt198/latex2sympy/issues/6) Exponent Problem.  
 * (Open) [PR #7](https://github.com/augustt198/latex2sympy/issues/7) Fix undefined symbols problems.  
-* (Open) [PR #8](https://github.com/augustt198/latex2sympy/issues/8) Improve Integration  
+* (Closed) [PR #8](https://github.com/augustt198/latex2sympy/issues/8) Improve Integration  
 
 
 ##Commitment  
 
-I will be giving 50 hours a week for my GSoC project.  
-I don’t have any other plans.  
-Even after the Summer of code end, I will still work on my project. Since it will be just the beginning of the   new semester so there won’t be much to study.  
+I will be giving 50 hours or more, a week for my GSoC project.  
+I won’t be taking vacations. I will devote all my time to the project.  
+Even after the Summer of code ends, I will still work on my project. Since it will be just the beginning of the new semester so there won’t be much to study.  
 
 
 ## Schedule  
 Community Bonding Period (22nd April to 22nd May ):  
-My Semester exams will end on 6th May. So, I can start working after 6th May.  
-  
+My exams ends on 6th May. So, I can start working from 7th May.  
+
+**Week 1,2**
+
+Read SymPy Documentation and make myself familiar with all libraries and modules.  
+Go through Sympy Github Repo and make myself familiar with its code base.  
+Interact with Jupyter/Ipython community and get information about implementation of my prototype widget.  
+
 1st half of the coding period ( 23rd May - 28th June ) :  
 
-First of all, I will be working on the conversion of Mathquill expression to sympy, Since It is the most important and challenging part of the project, Then Completing the Widget.  
+**Week 3:**
 
-If I go with Approach 1:  
+First of all, I will be working on the conversion of Mathquill expression to sympy, Since It is the most important and challenging part of the project.
 
-* I will study the grammar, file PS.g4 (Written in Antlr4), and understand how the lexing is done i.e.  how the expression is broken down into sub-expression and matched with the lexer rules and when the lexing is complete how the parsing is done.
+I will have to decide which approach to take for conversion of Mathquill to sympy form.
+Since Approach 2 is much desired, I will do extensive study of the MathQuill.js to see if I can get some tree expression. And based on the progress, I will finally decide whether I should go with Approach 1 or Approach 2.
 
-* Study the process_latex.py file, which tells antlr to lex the latex expression, parse it and walk it and attach listener to it.  (the listener listens for a parser rule which gets triggered. ) 
+**Week 4**
 
+If I go with Approach 1:
+
+* In the latex2sympy package, I will study the grammar file PS.g4 (Written in Antlr4) and understand how the lexing is done i.e.  how the expression is broken down into sub-expression and matched with the lexer rules and when the lexing is complete how the parsing is done.
+
+* Study the process_latex.py file, which tells antlr to lex the latex expression, parse it and walk it and attach listener to it.  (the listener listens for a parser rule which gets triggered). 
+
+**Week 5, 6**  
+
+* Start working on the issues with latex2symy.
+* Try all kinds of complex math expressions to see if it works with all.
 
  
-( 28th June to 16 August ):  
+**( 28th June to 16 August ):**
 
-Improving the the widget.  
+**Week 7,8**
 
+Integrate MathQuill Prototype Widget and latex2sympy. 
+Improve User Interface of the Widget.  
 
 I will be writing blog describing the progress that I make with the project. In fact I love writing blog. I own one  already (www.techinfected.net)  and I have written 37 posts on technical topics.  
 
