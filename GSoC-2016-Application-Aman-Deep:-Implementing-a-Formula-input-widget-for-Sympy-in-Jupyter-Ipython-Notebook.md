@@ -32,7 +32,9 @@ I know Javascript, JQuery, Html, Css, Bootstrap, Django, Mysql.
 
 I have built a website for my club using Django and Bootstrap along with a senior. Live at www.onlinetreasurehunt.herokuapp.com hosted on heroku.  
 
-Github repo: https://github.com/hiamandeep/online_treasure_hunt_sammita  
+Github repo: https://github.com/hiamandeep/online_treasure_hunt_sammita
+
+I have also customized [my blog](www.techinfected.net)’s  template to a great extent.  
 
 I have been using Git and Github for some time. I am acquainted with them.  
 
@@ -132,7 +134,7 @@ So, I will get latex expression from MathQuill and after entering that expressio
 
 Sympy2latex works well to a good extent. Though, there are some issues that needs to be fixed.  
 
-In fact, I submitted an issue regarding the formatting of exponent and it was fixed. PR #6  
+In fact, I submitted an issue regarding the formatting of exponent and integration and they were fixed, [PR #6](https://github.com/augustt198/latex2sympy/issues/6) and [PR #8](https://github.com/augustt198/latex2sympy/issues/8). I also fixed one minor issue [PR #9](https://github.com/augustt198/latex2sympy/pull/9) (Merged)  
  
 Another Issue that I fixed myself was that, MathQuill produces `\left` and `\right` , if there is brackets in equation, they are actually latex commands to make sure that the brackets are of the same height of the  expression in html rendered form. 
 
@@ -146,7 +148,6 @@ For an expression: 1/(a+b)
 MathQuill’s latex:  `\frac{1}{\left(a+b\right)} ` 
 
 Modified MathQuill’s latex: `\frac{1}{a+b}`  
-
 
 
 Some examples showing conversions from mathquill latex to sympy.
@@ -283,7 +284,7 @@ If I go with Approach 1:
 
 **Week 7,8**
 
-Integrate MathQuill Prototype Widget and latex2sympy. 
+Integrate MathQuill Prototype Widget and latex2sympy.   
 Improve User Interface of the Widget.  
 
 I will be writing blog describing the progress that I make with the project. In fact I love writing blog. I own one  already (www.techinfected.net)  and I have written 37 posts on technical topics.  
