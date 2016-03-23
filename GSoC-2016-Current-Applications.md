@@ -43,3 +43,5 @@ Students, add links to your applications here.
 * [[GSoC 2016 Application Shravan Patel: ODE]]
 
 * [[GSoC 2016 Application Srajan Garg: Polynomial manipulation & Multivariate Polys in Cpp]]
+
+* [[GSoC 2016 Application Archit Verma : SymPy Live and SymPy Gamma (on Google App Engine)]]
