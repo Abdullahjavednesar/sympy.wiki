@@ -20,7 +20,7 @@ pictures of food and query a database implemented with Azure to return the calor
 version control system that resembles simplified git (so I am quite familiar with 
 the basic structure of git). For python, I have built an object oriented game that 
 resembles Plants vs Zombies and also several PacMan AI's that complete various
-objectives. I also use python in my research where I try to optimize humanoid robot's
+objectives. I also use python in my undergraduate research where I try to optimize humanoid robot's
 action in respond to natural speech commands.  
 To be completed.
   
