@@ -69,11 +69,11 @@ For example :
 In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(((x-4)**-1,x>=4),(0,x<4)) - 5*Piecewise(((x+ 2)**-2,x>=-2),(0,x<-2))  
 Out[0] :
 
-  ⎛⎧       3            ⎞     ⎛⎧       -1           ⎞     ⎛⎧       -2            ⎞
-  ⎜⎪(x - 5)    for x ≥ 5⎟     ⎜⎪(x - 4)    for x ≥ 4⎟     ⎜⎪(x + 2)    for x ≥ -2⎟
-3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                    ⎟ - 5⋅⎜⎨                     ⎟
-  ⎜⎪    0      for x < 5⎟     ⎜⎪    0      for x < 4⎟     ⎜⎪    0      for x < -2⎟
-  ⎝⎩                    ⎠     ⎝⎩                    ⎠     ⎝⎩                     ⎠
+  ⎛⎧       3            ⎞     ⎛⎧                     ⎞     ⎛⎧                      ⎞
+  ⎜⎪(x - 5)    for x ≥ 5⎟     ⎜⎪ undefined for x = 4 ⎟     ⎜⎪undefined  for x = -2 ⎟
+3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                     ⎟ - 5⋅⎜⎨                      ⎟
+  ⎜⎪    0      for x < 5⎟     ⎜⎪    0      for x != 4⎟     ⎜⎪    0      for x != -2⎟
+  ⎝⎩                    ⎠     ⎝⎩                     ⎠     ⎝⎩                      ⎠
 ```
 <br/>
 
@@ -288,7 +288,7 @@ compatible. See the wiki for our policy.*
     
 ### Phase 2 : Implementation of SingularityFunction  
 
-I would create a class `SingularityFunction` which would import both `DiracDelta` and `Heaviside` internally in order to represent any singularity functions. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
+I would create a class `SingularityFunction` which would inherit `Function` and import both `DiracDelta` and `Heaviside` internally in order to represent any singularity functions. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
 
 *Comment from Jason: I'm not sure that you want SingFunc to inherit from these.
 You probably just want it to manage multiple instances of these.*  
@@ -341,10 +341,10 @@ Out [] :
 ```    
    
     
-- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. I will be adding an instance method `diff()`  for this purpose. A pseudocode for implementing the differentiation functionality is as : 
+- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. The exponent would be reduced by 1 and would be multiplied with the expression before being reduced for `n > 0` while for `n == 0 or n == -1` only the exponent will get reduced by 1. It would follow the structure of `Derivative` that is there in Sympy. We can have unevaluated derivative instances using `evaluate = False` as an argument. I will be adding an instance method `fdiff()`  for the purpose of first differentiation. A pseudocode for implementing the differentiation functionality is as : 
   
 ```py
- def diff(n):
+ def fdiff(n):
     if n == 0 or n == -1 :
         return SingularityFunction(x, a, n-1)
     if n > 0 :
@@ -359,35 +359,50 @@ The Output API would be :-
 In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
 Out []  :
        0          -1          3
-<x - 2>  + <x + 5>   + <x - 1>
-
+<x - 2>  + <x + 5>   + <x - 1>  
+  
+In  []  :f.diff(evaluate = False)
+Out []  :  
+  
+d  ⎛       0          -1          3 ⎞
+── ⎝<x - 2>  + <x + 5>   + <x - 1>  ⎠
+dx    
+               
 In  []  : f.diff()
 Out []  : 
        -1          -2            2
 <x - 2>   + <x + 5>   - 3⋅<x - 1>
 ```  
-  
     
-- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will create an instance method `integrate()` and implement the discussed approach. It will be quite easy and straightforword. A pseudocode is as follows :-   
+    
+- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will follow the structure of integration that is there in Sympy. It will be quite easy and straightforword. I will use `Integral` to output an unevaluated instance and both `Integral.doit()` and  `integrate()` can be used to output an integrated or evaluated instance. The Output would somehow be like polynomial integration for exponent greater than 0 and for exponent being negative only the exponent would increase by 1.   
 
 *Comment from Jason: In SymPy we have unevaluated instances, e.g. Integral, and
 evaluated ones, Integral.doit() or integrate(). We should follow that structure
-in this package too.*
+in this package too.*  
   
-```py
-def integrate(n):
-    if (n < 0)
-        return SingularityFunction(x , a, n+1)
-    else 
-        return (1/n+1 * SingularityFunction(x , a, n+1))
-```
+*Comment from Sampad: Yah sure. I went through the integrals module. I have made changes according to that.*
+    
+
 The Output API will be :- 
 
 ```py
 In  []  : f = SingularityFunction(x, 4, -2) + SingularityFunction(x, 6, -1) - SingularityFunction(x, -7, 3)
 Out []  :
        -2          -1          3
-<x - 4>   + <x - 6>   + <x + 7>
+<x - 4>   + <x - 6>   + <x + 7>  
+  
+In  []  :Integral(f)  
+Out []  :  
+⌠      
+⎮        -2          -1          3    
+⎮ <x - 4>   + <x - 6>   + <x + 7>  dx
+⌡      
+  
+In  []  :Integral(f).doit()  
+Out []  : 
+       -1          0                4
+<x - 4>   + <x - 6>   - 0.25⋅<x + 7>
 
 In  []  : f.integrate()
 Out []  : 
@@ -398,7 +413,7 @@ Out []  :
 *Comment from Jason: You may want to have the integration constants
 automatically created here. Or maybe not...*  
   
-*Comment from Sampad: Actually I think that having the integration constants automatically created here will make the integration of singularity functions look different from integration of other functions in sympy.*  
+*Comment from Sampad: Actually I think that having the integration constants automatically created here will make the integration of singularity functions look different from integration of other functions in sympy. I think that it would be better to add the constants at the time of solving for deflection curve.*  
   
   
        
