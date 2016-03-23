@@ -19,10 +19,10 @@ The implementation of the current ODE solver in sympy was started by Aaron Meure
 At present, ODE module have a method to solve differential equations which are separable. I would like to make a simple and very fast function which will find out whether an ordinary differential equation is separable or not.
 
 * **Solving Differential Equations in Terms of Bessel Functions**<br><br>
-Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
+Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that combines generalized exponents to solve second order differential equations in terms of Bessel functions. 
 
 * **Solving second order ODE using Lie Groups and symmetric method**<br><br>
-In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
+In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project, Ode module would be able to solve second order differential equations using Lie group.
 
 ###Inspiration
 In beginning, I was finding a organization which require C/C++/Python and Mathematics. I got few such organizations. Because of too many good and interesting ideas related to mathematics, I chose SymPy. As I had taken a course on ODE, I got interest in this project proposal idea.   
@@ -36,10 +36,17 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 (3) The equation is separable if and only if `f(x, y) = φ(x)*ψ(y)`. <br>
 
 **Solving Differential Equations in Terms of Bessel Functions**<br>
-* Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
+*  The solutions of the differential equation `x^2(d^2 y)/(dx^2)+x(dy)/(dx)+(x^2-n^2)y=0` are called Bessel functions. `Jν(x)` and `Yν(x)` are called Bessel functions of first and second kind, respectively. For a Bessel function `Z_n(x)`, 
+`Z_(n+1)+Z_(n-1) = ((2n)/x)*Z_n` and `Z_(n+1)-Z_(n-1) = -2(d Z_n)/(dx)`. 
+*   
 
 **Solving second order ODE using Lie Groups and symmetric method**<br>
-* In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
+* In short, in this method we will convert second order differential equation to the canonical system in which solution is independent of x and y. Then we will find the solution of the equation in canonical system and then convert it into original one.
+* Algorithm : 
+* In short, in this method we will find canonical coordinates r and s using infinitesimal ξ and η. Using the canonical coordinates we will convert second order differential equation to the canonical system in which solution is independent of x and y.  
+* Consider a second order differenetial eqation  d^2 y/dx^2 = h(x,y,dy/dx)
+* Find the infinitesimals ξ and η using solving this partial differential equation 
+
 
 ###Implementation
 
@@ -83,7 +90,6 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 * I have final exams during week 2 and week3. So I would be able to devote 15-25 hours per week in that period. After week 3 I would be able to devote 40-50 hours per week. I have no other project or internship for the summer. My next semester will start around 10 August. So there won't be any clash with GSoc. 
 
 ##References 
-1. http://en.wikipedia.org/wiki/Lie_group
-2. http://www4.ujaen.es/~angelcid/Archivos/Papers/IJMEST.pdf
-3. http://www.mathematik.uni-kassel.de/~koepf/Publikationen/DebeerstKoepfvanHoeij.pdf
-4. https://cds.cern.ch/record/323177/files/9703082.pdf 
+1. http://www4.ujaen.es/~angelcid/Archivos/Papers/IJMEST.pdf
+2. http://www.mathematik.uni-kassel.de/~koepf/Publikationen/DebeerstKoepfvanHoeij.pdf
+3. https://cds.cern.ch/record/323177/files/9703082.pdf 
