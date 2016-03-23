@@ -43,9 +43,16 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 **Solving second order ODE using Lie Groups and symmetric method**<br>
 * In short, in this method we will convert second order differential equation to the canonical system in which solution is independent of x and y. Then we will find the solution of the equation in canonical system and then convert it into original one.
 * Algorithm : 
-* In short, in this method we will find canonical coordinates r and s using infinitesimal ξ and η. Using the canonical coordinates we will convert second order differential equation to the canonical system in which solution is independent of x and y.  
 * Consider a second order differenetial eqation  d^2 y/dx^2 = h(x,y,dy/dx)
 * Find the infinitesimals ξ and η using solving this partial differential equation 
+
+(2*y1*(∂^2n/∂y*∂y1) + 2*(∂^2n/∂x*∂y1) - 3*y1*(∂ξ/∂y) - 2*(∂ξ/∂x) - 2*y1*(∂^2ξ/∂x*∂y1) + (∂η/∂y) - 2*y1*y1(∂^2ξ/∂y*∂y1))h
++ (-y1(∂η/∂y) + y1*y1(∂ξ/∂y) + y1(∂ξ/∂x) - (∂η/∂x))*(∂h/∂y1) + (∂^2η/∂x^2) + (∂^2η/∂y^2)*y1*y1 + 
+( y1(∂η/∂y1) + y1*y1(∂ξ/∂y1) - η )*(∂h/∂y) + ( (∂^2η/∂y1^2) - y1(∂^2ξ/∂y1^2) - 2(∂ξ/∂y1) )*h*h +
+( (∂η/∂y1) - y1(∂ξ/∂y1) -ξ )*(∂h/∂x) - (∂^2ξ/∂y^2)*(y1^3) - 2*(∂^2ξ/∂y*∂x)*y1*y1  + 2(∂^2n/∂y*∂x)y1 - y1(∂^2ξ/∂x^2) = 0
+
+
+
 
 
 ###Implementation
