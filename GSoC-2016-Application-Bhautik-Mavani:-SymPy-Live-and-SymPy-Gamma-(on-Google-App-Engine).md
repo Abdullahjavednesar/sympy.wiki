@@ -92,32 +92,25 @@ using keyboard. That’s very useful especially for mobile. I will add all symbo
 
 
 ##Sympy Live :
-1) SymPy Live has bugs with pickling.i would like to use pickle with panda. panda really helps to speed up when we have big data.
+9) SymPy Live has bugs with pickling.i would like to use pickle with panda. panda really helps to speed up when we have big data.
 
 
-2) I will add file upload option.so user can upload file and he don't need to type this file code.
+10) I will add file upload option.so user can upload file and he don't need to type this file code.
 
 
-3) I will add custom option menu. I add theme change option, Tab space option.etc
-
-4) shortcut (made by user).User can make their own shortcut for Math Symbol using command.
+11) I will add custom option menu. I add theme change option, Tab space option.etc
 
 
 ##Timeline:
 
-* 22 Apr - 22 May: Community Bonding Period. 
-* 23 May - 29 May:
-* 30 May - 5 June:
-* 6 June - 12 June:
-* 13 June - 19 June:
-* 20 June - 26 June: Mid term evaluation
-* 27 June - 3 July:
-* 4 July - 10 July:
-* 11 July - 17 July:
-* 18 July - 24 July:
-* 25 July - 31 July:
-* 1 August - 7 August:
-* 8 August - 14 August:
+* 22 Apr - 22 May: Community Bonding Period. Discuss more about the project with mentors, know the community.
+* 20 June - 26 June: Mid term evaluation, complete 70 % NLP implementation.
+* 27 June - 3 July, 4 July - 10 July: complete NLP implementation for Sympy gamma.
+* 11 July - 17 July: Add symbol keyboard[3], Autocompletion[5]
+* 18 July - 24 July: Improve plotting[4]
+* 25 July - 31 July: Solve pickling issue[9],[10],[11]
+* 1 August - 7 August: improve website design[8]
+* 8 August - 14 August: Implement [6], [7]
 * 15 August - 23 August: Final week. Document the code properly after duly cleaning the code.
 
 
