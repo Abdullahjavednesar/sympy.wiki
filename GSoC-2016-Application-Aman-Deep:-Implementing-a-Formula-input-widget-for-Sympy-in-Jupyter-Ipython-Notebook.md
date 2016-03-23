@@ -203,9 +203,7 @@ This approach is much more desirable, since we won’t have to depend on any oth
 
 Conversion of the latex to Content MathML using SnuggleTex, and then converting Content MathML to Sympy expression.  
 
-Conversion of the latex to Content MathML using SnuggleTex and then conversion from Content MathML to Sympy
-
-SnuggleTex has only few content mathml features. 
+But, SnuggleTex has only few content mathml features. 
 
 And I also couldn’t find anything other than SnuggleTex for conversion to Content MathML
 
