@@ -116,7 +116,8 @@ to its development.
 
 Pull Requests:
  
-- [Tutorial Documentation Fix](https://github.com/sympy/sympy/pull/10766) [Merged]
+- [Tutorial Documentation Fix](https://github.com/sympy/sympy/pull/10766)
+  [Merged]
 - [Docstring Typo Fix in
   init_printing()](https://github.com/sympy/sympy/pull/10832) [Merged]
 - [Pass Arbitrary Inputs from init_printing to the
@@ -198,16 +199,52 @@ and so the amount of time I could continue to devote to sympy would be limited.
 This limitation would only last until December though and I would be able to
 more regularly return at the beginning of the new year.
 
+Basic ideas that I currently have for the base class are to round up methods
+that are the same in both `KanesMethod` and `LagrangesMethod` classes. There
+are currently ten methods in these classes with shared names. Of these methods
+there are some that appear to run very differently or make use of different
+attributes (`to_linearlizer`, `mass_matrix`, `mass_matrix_full`, `forcing`,
+`forcing_full`) but there are others that have very similar code with only
+slight variations (`linearize`, `rhs`). For the methods that are more different
+research will need to be done into whether or not these differences stem from
+the use of different naming conventions and processes or if the methods are
+truly different. An attempt will then be made to rewrite these methods such
+that they perform similarly for both classes and could therefore be transferred
+to the base class. For the methods that are very close, the identical code can
+be put in the base class and let the specific equation of motion generators
+modify it as needed such as shown below.
+
+```
+    def rhs():
+        run Lagrange specific code/warnings
+
+        BaseClass.rhs()
+```
+
+In addition to the above mentioned methods, there are some methods that are
+identical (`q`, `u`, `forcelist`) and these would directly lend themselves to
+being placed in the base class. Aside from the methods, any similar attributes
+found between the two classes will also be transferred to the base class.
+
+
+For the `NewtonEulerMethod` class I will attempt to build the same general api as `KanesMethod` and `LagrangesMethod` where creating an instance of the class initializes key information needed to compute the equations of motion and a call to the class method named after the generation method will actually generate the equations of motion.
+
+```
+>>> NEM = NewtonEulerMethod(inputs)
+>>> NEM.newton_euler_equations()
+```
+
+In addition the method should provide the same methods as are shared between
+`KanesMethod` and `LagrangesMethod` as described in detail above.
+
 *Comment from Jason: Please show some psuedo code or what kinds of
-classes/emethods you want to add. Show us that you've looked at and thought
+classes/methods you want to add. Show us that you've looked at and thought
 about our existing code. How will your Newton Euler class look and work? What
 may example code look like for a simple system? What are your plans for
 speeding up the code? What have your learned? What will the general EOM method
 class look like? How will it interact with PyDy.system.System?
 
-Be sure to submit this application to both SymPy and the PSF (PyDy sub-org).
-
-*
+Be sure to submit this application to both SymPy and the PSF (PyDy sub-org).*
 
 # Timeline
 
@@ -231,7 +268,8 @@ Week 1 [May 23rd - May 30th]
     - __PR__: Resulting tool could be introduced as a pull request depending on
       whether or not this is desired in the main code base
 
-- Learn and practice Kane's method of generating equations of motion so that I will have a better understanding of how the code works
+- Learn and practice Kane's method of generating equations of motion so that I
+  will have a better understanding of how the code works
 
 - Note: The items listed for week 1 would begin at the beginning of May much
   before the project officially begins
@@ -243,7 +281,6 @@ Week 2, 3 [May 30th - June 13th]
 
 - Create a basic implementation of the base class from which `KanesMethod` and
   `LagrangesMethod` would be subclasses
-    - __PR__: During the design stage of the base class the test code will be written and pull request will be made
 
 Week 4, 5 [June 13th - June 27th]
 
@@ -251,27 +288,28 @@ Week 4, 5 [June 13th - June 27th]
   equations of motion generators
     - Keeping attention to enhancing speed and performance of code during
       consolidation
-    - __PR__: Would be a good time to create a pull request for the base class
 
-- Develop the supporting documentation for the base equations of motion generation class
-    - __PR__: Submit the documentation for the base class
+- Develop the supporting documentation for the base equations of motion
+  generation class
 
-- Complete the midterm evaluation with the functioning base class, test code for the base class and the supporting documentation as the
-  deliverable
+- Complete the midterm evaluation with the functioning base class, test code
+  for the base class and the supporting documentation as the deliverable
+    - __PR__: Base class code, test code for the base class and documentation
+      for the base class
 
 Week 6, 7 [June 27th - July 11th]
 
-- Look into best practices for coding a `NewtonEulerMethod` class and
-  begin creation of that class. This will be a general design period and as the desired api is developed, test code will be written to verify the api.
-    - __PR__: Turn in the test code from the design stages of `NewtonEulerMethod`
+- Look into best practices for coding a `NewtonEulerMethod` class and begin
+  creation of that class. This will be a general design period and as the
+  desired api is developed, test code will be written to verify the api.
 
 Week 8, 9 [July 11th - July 25th]
 
 - Complete `NewtonEulerMethod` class
-    - __PR__: This would be a good time for a pull request of the new method
 
 - Update the documentation explaining the new method
-    - __PR__: Submit the updated documentation for `NewtonEulerMethod`
+
+- __PR__: `NewtonEulerMethod` class code, test code and documentation
 
 Week 10 - 13 [July 25th - August 23rd]
 
@@ -289,6 +327,7 @@ Week 10 - 13 [July 25th - August 23rd]
         - Equations of motion generator base class
         - Newton-Euler equations of motion generator class
         - Benchmarking results
+    - __PR__: Any remaining items, code, documentation fixes etc.
 
 Note: Any spare time during the weeks will be used towards speeding up the
 python code.
@@ -296,6 +335,8 @@ python code.
 *Comment from Jason: This looks reasonable. Plan for test driven development,
 atomic pull requests that add in minimally viable features that include tests,
 code, and docs.*
+
+# Contingency Plan
 
 # Comments 
 (This section will be removed from the final application)
