@@ -18,6 +18,8 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Olu David Gbadebo: Resolving issues and fixing bugs]]
 
+* [[GSoC 2016 Application Yiding Jiang: Implementation of multiple types of coordinate systems for vectors]]
+
 * [[GSoC 2016 Application Sanya Khurana:Implementation of multiple types of coordinate systems for vectors]]
 
 * [[GSoC 2016 Application Sanya Khurana : Implementation of vector integration]]
