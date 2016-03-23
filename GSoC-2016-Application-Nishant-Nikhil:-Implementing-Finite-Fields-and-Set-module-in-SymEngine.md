@@ -69,7 +69,7 @@ Polynomial factorization is one of the fundamental tools of the computer algebra
 
 Now, comes the problem of factoring the polynomials and then other modular arithmetics and, `gcd` and `lcm`.
 
-Therefore, we need to have a module, which can convert the polynomial into a finite field (or [Galois Field](https://en.wikipedia.org/wiki/Galois_field)), do basic operations of `add`, `mul`, `div` etc. on them and then the algorithms for factorization like:
+Therefore, we need to have a module, which can convert the coefficients of polynomial into a finite field (or [Galois Field](https://en.wikipedia.org/wiki/Galois_field)), do basic operations of `add`, `mul`, `div` etc. on them and then the algorithms for factorization like:
 - [Cantor–Zassenhaus algorithm](https://en.wikipedia.org/wiki/Cantor%E2%80%93Zassenhaus_algorithm)
 - [Berlekamp's algorithm](https://en.wikipedia.org/wiki/Berlekamp's_algorithm)
 
@@ -90,7 +90,7 @@ Help from [here](http://web.eecs.utk.edu/~plank/plank/papers/CS-07-593/)
 
 ### Factorization
 
-For factorization, firstly we will be converting a polynomial to a finite field of suitable domain, do factorization using the specific algorithm, then perform hensel lifting after which we can return the solution.
+For factorization, firstly we will be converting coefficients of a polynomial to a finite field of suitable domain, do factorization using the specific algorithm, then perform hensel lifting after which we can return the solution.
 
 By, suitable domain, we mean an integral domain, i.e. A ring is said to be an integral domain if and only if there are no
 non-trivial zero divisors. That is, if `a,b ∈ R`, such that `ab = R`. Then either `a = 0` or `b = 0`.
@@ -100,7 +100,7 @@ Actually for non-integral domain, factorization is not unique. Example in modulo
 X**2 - 1 = (X - 1)(X + 1) = (X - 3)(X + 3)
 ```
 
-Now, factorization is the first step to a Solver module. And for factorization, firstly we need to make the polynomial square free. 
+Now, factorization is the first step to a Solver module. And for factorization, firstly we need to make the polynomial square free over the field. 
 > If two or more factors of a polynomial are identical to each other, then the polynomial is a multiple of the square of this factor. In the case of univariate polynomials, this results in multiple roots. In this case, then the multiple factor is also a factor of the polynomial's derivative. [Yun's algorithm](https://en.wikipedia.org/wiki/Square-free_polynomial#Yun.27s_algorithm) exploits this to factorize efficiently the polynomial into factors that are not multiple of a square and are therefore called square-free. To factorize the initial polynomial, it suffices to factorize each square-free factor. Square-free factorization is therefore the first step in most polynomial factorization algorithms.
 
 Then we need to perform [Distinct Degree Factorization](https://en.wikipedia.org/wiki/Factorization_of_polynomials_over_finite_fields#Distinct-degree_factorization) and [Equal Degree Factorization](https://en.wikipedia.org/wiki/Factorization_of_polynomials_over_finite_fields#Equal-degree_factorization).<br/>
@@ -114,7 +114,7 @@ In short, a factorization algorithm will have three stages:
 
 ### Factorization in finite field
 
-Firstly, we make the polynomial square free, by repeatedly performing:
+Firstly, we make the polynomial square free over the field, by repeatedly performing:
 ```
 while {
 g(x) = gcd(f(x), f`(x))
@@ -323,7 +323,7 @@ And along with it I will implement `division`, `gcd` and `lcm` for univariate po
 
 * **Week 3** <br/>Implementing a little more advanced algorithm, like:
 	- checking if a polynomial is square free in a field
-	- returning square free polynomial from a given polynomial
+	- returning square free polynomial from a given polynomial (Yun's Algorithm)
 	- all the other algorithms related to square free polynomials.
 
 * **Week 4** <br/>Implementing Berlekamp algorithm
