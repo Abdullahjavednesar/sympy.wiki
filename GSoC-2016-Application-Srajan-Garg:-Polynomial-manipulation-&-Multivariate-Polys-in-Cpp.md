@@ -118,7 +118,7 @@ FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) 
 
 FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A desnse representation will perform poorly for sparse polynomials. eg.
 
-```
+```c++
 x^10000 + x^5000 + 1
 ```
 
@@ -132,7 +132,7 @@ Pirahna is currently used by SymEngine for `SeriesBase` class. It is an optional
 
 Piranha's main class is the `piranha::polynomial` class.
 
-```
+```c++
 piranha::polynomial<Cf, Key>
 
   Cf  : The coefficient type. We may choose to use either
@@ -186,7 +186,7 @@ After converting the `SymEngine::UnivariatePolynomial` to `piranha::polynomial`,
 
 We must first convert the `SymEngine::UnivariatePolynomial` to either `fmpz_poly` or `fmpq_poly` depending on the coefficients and how the rational class spans out. After that, 
 
-```
+```c++
 // do not exist for fmpq
 void fmpz_poly_mul_karatsuba(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)  // Karatsuba algorithm
 void fmpz_poly_mul_KS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Kronecker algorithm
@@ -204,7 +204,7 @@ Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perfo
 
 Currently there is no support for univariate polynomial division in SymEngine. I propose to implement the standard remainder division, which outputs `q` and `r` when `f` is divided by `g`, such that `f = q*g + r` and `deg(r) < deg(f)`. The prototype function will be called in this fashion.
 
-```
+```c++
 (void) div_poly(f, g, outArg(q), outArg(r));
 
 eg. div_poly(x^2 + x + 1, x + 1, q, r);
@@ -222,7 +222,7 @@ This algorithm assumes `g` to be a monic polynomial. What if an input `g` isn't 
 
 After converting to both the polynomials to piranha::polynomial, we can use
 
-```
+```c++
 pair<ppoly, ppoly> udivrem(const ppoly &n, const ppoly &d)
 ```
 
@@ -230,9 +230,9 @@ to fast calculate the remainder and quotient.
 
 #####FLINT
 
-The multiplication functions in flint are very similar.
+The division functions in flint are very similar.
 
-```
+```c++
 // do not exist for fmpq
 void fmpz_poly_divrem_basecase(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)  // trivial division
 void fmpz_poly_divrem_divconquer(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)// using divide & conque
@@ -245,7 +245,7 @@ void fmpz_poly_divrem(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B
 
 The GCD of two polynomials is a polynomial, of the highest possible degree, that is a factor of both the two original polynomials. [This](http://www.cecm.sfu.ca/CAG/theses/soogo.pdf) paper (from page 41 onwards) explains how the simple euclidean algorithm for finding GCD (as learnt in high school) can be extended to polynomials in some field F.  Thus the same algorithm also works Univariate integer polynomials. This algorithm simply put is :
 
-```
+```c++
 GCD(f, g):
 	if deg(f) < deg(g) : swap f, g
 	if g = 0           : return f
@@ -258,14 +258,14 @@ The paper extends the algorithm to a 'Fast Extended Euclidean Algorithm' which i
 
 The LCM of two polynomials is a polynomial, of the lowest possible degree, of which both the polynomials are a factor. The LCM can be easily calculated once the GCD function is implemented.
 
-```
+```c++
 LCM(f, g):
 	return (f * g)/GCD(f, g)
 ```
 
 The function implementation will be of the form :
 
-```
+```c++
 (UnivariateRatPoly) gcd_poly(f, g);
 
 eg.	gcd_poly(x^2 - 1, x + 1)
@@ -280,21 +280,32 @@ eg.	lcm_poly(x^2 - 1, x + 2)
 #####Piranha
 After converting to both the polynomials to `piranha::polynomial`, we can use
 
-```
+```c++
 ppoly gcd(const ppoly &a, const ppoly &b, algorithm)
 ```
 
 to calculate the GCD of the two polynomials. The `algorithm` parameter determines which GCD algorithm piranha will use. Currently it has two algorithms, "Subresultant PRS" and "Heuristic GCD". By default Piranha tries the heuristic algorithm first, and if that fails, it tries the subresultant algorithm. Of course, the LCM can be calculated as mentioned above.
 
 #####FLINT
+The GCD & LCM functions in flint are also pretty straightforward.
 
+```c++
+// do not exist for fmpq
+void fmpz_poly_gcd_subresultant(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B) // GCD Subresultant
+void fmpz_poly_gcd_modular(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)      // GCD Modular
+void fmpz_poly_gcd_heuristic(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)    // GCD Heuristic
+
+// exists for both fmpq and fmpz
+void fmpz_poly_gcd(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // auto best choice
+void fmpz_poly_lcm(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // LCM
+```
 
 
 ###Derivatives and Indefinite Integrals
 
 Helper functions will be made which will return the derivate or indefinite integral of the polynomial with respect to constituent variable. These functions will be relatively easier to implement.
 
-```
+```c++
 (UnivariateRatPoly) derivate(f)
 
 eg.	derivative(2y^3 + y + 1)
@@ -313,7 +324,7 @@ Piranha and FLINT are not required! This is a simple symbolic calculation which 
 
 This method deals with evaluating polynomials at more than one point at a time, and has wide number of applications in maths and physics. Standard evaluation of each of the given points gives rise to a `O(N^2)` algorithm. An almost linear time algorithm exists, as indicated by the paper [here](http://people.mpi-finf.mpg.de/~csaha/lectures/lec6.pdf). Another good explanation is provided [here](https://www.student.cs.uwaterloo.ca/~cs487/handouts/script07.pdf). It uses a divide and conquer algorithm. This will speed up the time to `O(MlogN)` where `M` is the order of time of multiplication. The same algorithm can be used for both Univariate and Multivariate polynomials.
 
-```
+```c++
 (vec_rat) multi_eval_poly(f, {p0, p1, ..})
 
 eg.	f = x^2 - x
@@ -330,7 +341,7 @@ Polynomial interpolation stated simply is : given some points, find a polynomial
 
 The problem of multipoint evaluation and interpolation are solved very similarly, using divide and conquer. The papers provided in multipoint evaluation also cover polynomial interpolation, and provides succinct explanation.
 
-```
+```c++
 (UnivariateRatPoly) interpolate_poly({x0, x1, ..}, {y0, y1, ..})
 
 eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
@@ -401,7 +412,7 @@ There might be even more issues to address, before this scheme actually becomes 
 ###Addition & Subtraction
 Because of this sparse approach, addition and subtraction of multivariate polynomials are trivial. We just need to take care of disappearing variables, as mentioned above.
 
-```
+```c++
 (MultiRatPoly) add_poly(f, g)
 (MultiRatPoly) sub_poly(f, g)
 
@@ -416,7 +427,7 @@ The above methods may also be overloaded for differentiating between univariate 
 ###Partial derivatives and integrals
 As in the univariate case, helper functions will be made which will return the derivate or indefinite integral of the polynomial with respect to a given variable. These functions can then be called by the `diff`/`integrate` method externally.
 
-```
+```c++
 (MultivariateRatPoly) derivate(f, wrt_symbol)
 
 eg.	derivative(x^2*y - x*y, 'x')
@@ -434,7 +445,7 @@ The most common algorithm for multivariate polynomial multiplication is by using
 
 This will require a new method which converts multivariate polynomials to univariate polynomials efficiently (using the given encoding to the variables). Also, I would need evaluation methods ready before multiplication can be done.
 
-```
+```c++
 (MultivariateRat) mul_poly(f, g)
 
 eg.	mul_poly(x*y, x^2 - y + z)
@@ -475,7 +486,7 @@ According to the current polynomial class structure in SymEngine, polynomials wi
 
 The only difference between the `UnivariateInt` and the `UnivariateRat` class will be that the rational class, will store a map from degree to a **pair of numbers**.
 
-```
+```c++
 typedef map<unsigned, pair<intclass, intclass> > map_uint_pair_mpz 
 ```
 
