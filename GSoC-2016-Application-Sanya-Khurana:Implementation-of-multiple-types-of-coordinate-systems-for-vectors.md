@@ -74,20 +74,18 @@ I will use this time to revise my Mathematical Skills and prepare a more detaile
 * Implement subclasses - 
 
      * Cartesian Coordinate System - A Cartesian coordinate system is a coordinate system that specifies each point                uniquely in a plane by a pair of numerical coordinates, which are the signed distances to the point from two fixed perpendicular directed lines, measured in the same unit of length
-     * Cylindrical coordinate system
-     * Spherical coordinate system
-     * Parabolic cylindrical coordinates
-     * Paraboloidal coordinates
-     * Oblate spheroidal coordinates
-     * Prolate spheroidal coordinates
-     * Ellipsoidal coordinates
-     * Elliptic cylindrical coordinates
-     * Toroidal coordinates
-     * Bi spherical coordinates
-     * Bipolar cylindrical coordinates
-     * Conical coordinates
-     * 6-sphere coordinates
-
+     * Cylindrical coordinate system - A cylindrical coordinate system is a three-dimensional coordinate system that specifies point positions by the distance from a chosen reference axis, the direction from the axis relative to a chosen reference direction, and the distance from a chosen reference plane perpendicular to the axis. The latter distance is given as a positive or negative number depending on which side of the reference plane faces the point.
+     * Spherical coordinate system - In mathematics, a spherical coordinate system is a coordinate system for three-dimensional space where the position of a point is specified by three numbers: the radial distance of that point from a fixed origin, its polar angle measured from a fixed zenith direction, and the azimuth angle of its orthogonal projection on a reference plane that passes through the origin and is orthogonal to the zenith, measured from a fixed reference direction on that plane.
+     * Parabolic cylindrical coordinates - In mathematics, parabolic cylindrical coordinates are a three-dimensional orthogonal coordinate system that results from projecting the two-dimensional parabolic coordinate system in the perpendicular z-direction. Hence, the coordinate surfaces are confocal parabolic cylinders.
+     * Paraboloidal coordinates - Paraboloidal coordinates are a three-dimensional orthogonal coordinate system (\lambda, \mu, \nu) that generalizes the two-dimensional parabolic coordinate system. Similar to the related ellipsoidal coordinates, the paraboloidal coordinate system has orthogonal quadratic coordinate surfaces that are not produced by rotating or projecting any two-dimensional orthogonal coordinate system.
+     * Oblate spheroidal coordinates - Oblate spheroidal coordinates are a three-dimensional orthogonal coordinate system that results from rotating the two-dimensional elliptic coordinate system about the non-focal axis of the ellipse, i.e., the symmetry axis that separates the foci. 
+     * Prolate spheroidal coordinates - Prolate spheroidal coordinates are a three-dimensional orthogonal coordinate system that results from rotating the two-dimensional elliptic coordinate system about the focal axis of the ellipse, i.e., the symmetry axis on which the foci are located. Rotation about the other axis produces oblate spheroidal coordinates.
+     * Ellipsoidal coordinates - Ellipsoidal coordinates are a three-dimensional orthogonal coordinate system (\lambda, \mu, \nu) that generalizes the two-dimensional elliptic coordinate system. Unlike most three-dimensional orthogonal coordinate systems that feature quadratic coordinate surfaces, the ellipsoidal coordinate system is not produced by rotating or projecting any two-dimensional orthogonal coordinate system
+     * Elliptic cylindrical coordinates - Elliptic cylindrical coordinates are a three-dimensional orthogonal coordinate system that results from projecting the two-dimensional elliptic coordinate system in the perpendicular z-direction. 
+     * Toroidal coordinates - Toroidal coordinates are a three-dimensional orthogonal coordinate system that results from rotating the two-dimensional bipolar coordinate system about the axis that separates its two foci. Thus, the two foci F_1 and F_2 in bipolar coordinates become a ring of radius a in the xy plane of the toroidal coordinate system; the z-axis is the axis of rotation
+     * Bipolar coordinates - Bipolar coordinates are a two-dimensional orthogonal coordinate system. There are two commonly defined types of bipolar coordinates.[1] The first is based on the Apollonian circles. The curves of constant σ and of τ are circles that intersect at right angles. The coordinates have two foci F1 and F2, which are generally taken to be fixed at (−a, 0) and (a, 0), respectively, on the x-axis of a Cartesian coordinate system. The second system is two-center bipolar coordinates. There is also a third coordinate system that is based on two poles (biangular coordinates).
+     * Conical coordinates - Conical coordinates are a three-dimensional orthogonal coordinate system consisting of concentric spheres (described by their radius r) and by two families of perpendicular cones, aligned along the z- and x-axes, respectively.
+ 
 * Implement functionality for each class-
 
      + Unit Vector
