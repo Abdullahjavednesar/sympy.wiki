@@ -163,6 +163,8 @@ expansion in SymPy. Some things to be implemented are:
 -   Efficiency will be improved by using
     <span>|~p~arallel~d~ict~f~rom~e~xpr|</span> and not sring
 
+*Comment - More details please. Along with few code based examples.*
+
 Improvements to formal power series
 -----------------------------------
 
@@ -199,11 +201,15 @@ complete according to the paper mentioned in the references.
      
     ```
 
+*Comment - Currently fps works by computing a formula for the coefficients. Is this also possible in the multivariate case?*
+
     Example taken from Wolfram.
 
 -   Currently we have support of many binary and unary operations of
     formal power series. But more can be added. Like convolution or
     cauchy product, composition, inversion, composition inverse.
+
+*Comment - How will these work, along with some examples.*
 
 Improvements to limits
 ----------------------
@@ -223,6 +229,8 @@ results at times. Example:
     methods to respective classes to change their form to be evaluated
     by gruntz algorithm, and/or modifications in the gruntz algorithm.
 
+*Comment - A list of issues that you will be targetting will be great.*
+
 -   Errors in limits are also common in expressions involving
     oscillating terms like
 
@@ -239,6 +247,8 @@ results at times. Example:
 
     This one is also not evaluated while wolfram gives 0.
 
+*Comment - How do you plan to compute these?*
+
 -   The functions whose limits can be calculated are limited by the
     functions whose series can be calculated as the algorithm (gruntz)
     uses series.
@@ -253,12 +263,18 @@ results at times. Example:
     This doesn’t evaluate to 0 like it should. So such limits for series
     will also be implemented.
 
+*Comment - This sounds interesting*
+
 Better support for Order term arithmetic
 ----------------------------------------
 This section will work on providing better support for Order term arithmetic, for example, for an expression of the order term of a series around a point that is not 0, like O((x - a)**3)).
 
+*Comment - Details?*
+
 Asymptotic series
 -----------------
+
+*Comment - TODO?*
 
 Why this project and Why me
 ===========================
