@@ -128,12 +128,13 @@ piranha::polynomial<Cf, Key>
         piranha::integer, piranha::rational or SymEngine::integer_class
         depending on the polynomial to be constructed.
 
-  Key : The monomial to be used. (piranha::monomial)
-
+  Key : The monomial to be used
+        piranha::monomial or pirhana::kronecker_monomial
 ```
 
-Most of the conversion to polynomialial can already be seen in the `SeriesBase` module. Anyhow, we'll need to make a dedicated function for the conversion of a SymEngine polynomial instance to a Piranha polynomial instance (and vice versa).
+Most of the conversion to polynomial can already be seen in the `SeriesBase` module. Anyhow, we'll need to make a dedicated function for the conversion of a SymEngine polynomial instance to a Piranha polynomial instance (and vice versa).
 
+// talk a little more about these functions
 ```
 UnivariateIntPolynomial ppoly_to_symunipoly()
 
@@ -152,17 +153,14 @@ Currently in SymEngine, a `UnivariateIntPolynomial` class exists, which captures
 
 ###Multiplication
 
-Currently, the `UnivariateIntPolynomial` class, uses the Kronecker substitution trick to multiply two Univariate Polynomials. To be more precise, the algorithm evaluates the polynomials at a **single** sufficiently large power of 2. After multiplying the values obtained, it is able to interpolate the coefficients of the new polynomial. These [slides](http://web.maths.unsw.edu.au/~davidharvey/talks/kronecker-talk.pdf) call this the KS1 algorithm.
+Currently, the `UnivariateIntPolynomial` class, uses the Kronecker substitution trick to multiply two Univariate Polynomials. This algorithm works only for polynomial with integer coefficients, and will perform poorly for large coefficient polynomials.
 
-There exists another variant of this algorithm, called KS2. The basic idea remains the same, the only difference being that in KS2, polynomial evaluation happens at **four** carefully chosen points. The coefficients of the resulting polynomial are then interpolated using combinations of products from the previous evaluation. This [paper](http://arxiv.org/pdf/0712.4046v1.pdf) also gives an explanation of multi-point Kronecker substitution.
+The Fast Fourier Algorithm for polynomial multiplication can also be added made as an optional core for multiplying `UnivariateIntPolynomial`. This algorithm also has to be used for the class with rational coefficients. This a very famous algorithm and many implementations and resources can be easily found for it.
 
-We can see the relative performance of the KS2 algorithm with respect to KS1 below.
+The actual function format will probably remain the same.
 
-![](http://i.imgur.com/hz1yX6K.png)
-
-Thus, we see that KS2 starts performing significantly better for polynomials with larger length (> 80). Thus I propose that the `mul_poly` implementation will switch between KS1 and KS2 depending on the length of the polynomials.  This will have to be carefully benchmarked, as to find a suitable switching point value.
-
-The actual function format will probably remain the same. In addition to this the Fast Fourier Algorithm for polynomial multiplication mode can also be added made as an optional core for multiplying `UnivariateIntPolynomial`. This a very famous algorithm and many implementations and resources can be easily found for it.
+######Piranha
+After converting to piranha::polynomial, we can directly use the `*` operator to compute the multiplication, as Piranha has overloaded it. (//confirm this) Piranha too uses kronecker substitution, same as SymEngine, so I feel it's better to stick with the SymEngine implementation.
 
 ###Division
 
@@ -181,6 +179,13 @@ As very succinctly explained by this [paper](http://arxiv.org/pdf/1112.4014v1.pd
 with `rev_k(P) = x^k * P(1/x)`. When `k` is the degree of the polynomial, `rev_k` return the polynomial with reversed coefficients. The detailed algorithm is explained in the paper.
 
 This algorithm assumes `g` to be a monic polynomial. What if an input `g` isn't monic? This gives rise to `UnivariateRationalPolynomial` class. I will discuss this later on in the project proposal.
+
+#####Piranha
+After converting to both the polynomials to piranha::polynomial, we can use
+```
+pair<ppoly, ppoly> udivrem(const polynomial &n, const polynomial &d)
+```
+to fast calculate the remainder and quotient.
 
 ###GCD & LCM
 
@@ -257,7 +262,8 @@ The problem of multipoint evaluation and interpolation are solved very similarly
 
 eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
 	2x^2 + x
-``` 
+```
+
 The function will throw an error, when interpolating such a function isn't possible.
 
 ----------
