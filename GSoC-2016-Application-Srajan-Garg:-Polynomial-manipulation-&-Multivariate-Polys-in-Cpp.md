@@ -4,7 +4,8 @@
   * [Platform details](#platform-details)
   * [Programming experience](#programming-experience)
   * [Contributions to SymEngine/Sympy](#contributions-to-symenginesympy)
-* [Project Overview](#the-project)
+* [Project Overview](#project-overview)
+* [Discussions](#discussions)
 * [Univariate Polynomials](#univariate-polynomials)
   * [Overview](#overview-1)
   * [Multiplication](#multiplication)
@@ -95,6 +96,14 @@ SymEngine currently has two univariate polynomial class, which lack much needed 
 Also a good CAS must have fast implementations of multivariate polynomials. I would like to add a efficient multinomial class for SymEngine, following the same pattern as that of the univariate case. I would also like to play with the idea of multivariate polynomials being the **super class** of univariate polynomials. This would ensure that multivariate polynomials are as fast as our univariate polynomials, and univariate polynomials are just a special case with only one variable.
 
 Implementation of a fast and robust polynomial class forwards the progress in other features like Solvers, Integrals and Series Expansions too.
+
+----------
+
+#Discussions
+
+After discussions with [Isuru](https://github.com/isuruf), he explained to me that it is still not sure whether SymEngine should focus on polynomials with integer and rational coefficients. He feel that this should be left for a specialized polynomial library like flint or piranha. I had written most of this proposal before I got to know of this, hence most of my proposal focuses on integer and rational coefficient polynomials. However, if it is decided that flint/piranha are to be used, I can also write wrappers for these libraries to interface with SymEngine.
+
+Also, writing interfaces for the seamless operation of the polynomial classes should not take more than 2 weeks. I have not yet accommodated when I will write these interfaces for Piranha and Flint (as it is not decided, if this even has to be done). Whatever be the case, I will adjust my timeline accordingly.
 
 ----------
 
