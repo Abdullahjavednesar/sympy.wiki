@@ -75,11 +75,15 @@ I have been programming in C++ for the past two years, and have greatly improved
 * [Implemented](https://github.com/symengine/symengine/pull/799) the `min` and `max` functions for SymEngine
 
 * [Implemented](https://github.com/symengine/symengine/pull/865) Horner's method for evaluating univariate polynomials
+
 * [Redid](https://github.com/symengine/symengine/pull/863) the `mul_poly` function of the Univariate class, and also made smaller changes (pending)
 
-*  [Worked](https://github.com/symengine/symengine/pull/733) on creating creating code quality checks through a python script
+* [Set up](https://github.com/symengine/symengine/pull/882) clang-format for SymEngine, to keep consistent formatting throughout the code base (pending)
+
+* [Worked](https://github.com/symengine/symengine/pull/733) on creating creating code quality checks through a python script
 
 * [Fixed](https://github.com/symengine/symengine/pull/854) a minor bug in the `LambertW` function
+
 * [Fixed](https://github.com/sympy/sympy/pull/10708) bug related to printing of sets and intervals in Sympy (pending)
 
 ----------
@@ -133,10 +137,6 @@ with `rev_k(P) = x^k * P(1/x)`. When `k` is the degree of the polynomial, `rev_k
 This algorithm assumes `g` to be a monic polynomial. What if an input `g` isn't monic? This gives rise to `UnivariateRationalPolynomial` class. I will discuss this later on in the project proposal.
 
 ###GCD & LCM
-
-// Need confirmation on this
-
-// ask @bluescarni about the recent implementation of GCD
 
 The GCD of two polynomials is a polynomial, of the highest possible degree, that is a factor of both the two original polynomials. [This](http://www.cecm.sfu.ca/CAG/theses/soogo.pdf) paper (from page 41 onwards) explains how the simple euclidean algorithm for finding GCD (as learnt in high school) can be extended to polynomials in some field F.  Thus the same algorithm also works Univariate integer polynomials. This algorithm simply put is :
 
@@ -288,13 +288,16 @@ If speeds are severly affected by using the multivariate class as a univariate o
 
 ###Implementation of monomial tuples
 
-// Could use more inputs on this
-
-// as mentioned by the ideas page, we can substitute the tuple by packing it into a single integer. But that has it's limitations (we have to use the machine ints, for a fixed size)
-
 The trivial way to implement the dictionary is to construct a map from a tuple of integers (corresponding to the respective powers of each variable in the monomial) to another integer, which corresponds to the coefficient of this monomial. This tuple can be implemented as a `vector` in C++.
 
 For example, `3*x^2*y^4 - x^3` will be represented as `{(2, 4): 3, (3, 0): -1}`, where the tuples are being stored in a `std::vector`.
+
+As mentioned by the ideas page, we can substitute the tuple by packing it into a single integer (say a 128 bit machine int). This provides a faster map (`int` -> `int`), and also some operations become simpler (multiplication fof monomials just becomes addition of integers). But this ideas also has many limitations.
+
+ - If the degree of a particular variable in the monomial exceeds the allocated amount of bits, in the integer
+ - Uneven distribution of bits for variables (say we have 128 bits, and 5 variables)
+
+ There might be even more issues to address, before this scheme actually becomes a reality. Many logistics will have to be mapped before such a optimization can be done. 
 
 
 ###Addition & Subtraction
@@ -397,6 +400,10 @@ Another feature is to implement a dense core for all the classes implemented abo
 This simply involves an array for Univariate polynomials. Sympy also has both the internal implementations for it's polynomial class. It also chooses which implementation to use, depending on the type of polynomial it is dealing with it.  
 
 I will need feedback and ideas from mentors about how this core can be switched from within the class. Also, new functions will have to be defined for dense polynomial representation too. Apart from this, I'll require a function to inter convert the two forms, and also a classifier function which decides which core is better to use for which polynomial.
+
+###Functionality for general coefficient class
+
+The `UnivariatePolynomial` class deals with polynomials with symbolic coefficients. This class is still not complete and is missing functionality like division, interpolation (in terms of symbolic points) and GCD. Though these cannot be optimized like for integer and rational coefficients, a simple implementation is required. Also just like the other classes, this class should have seamless operations with the rest of the SymEngine symbolics. We also need a similar class for the multivariate counterpart, too.
 
 ###SymEngine's own Integer Class
 
