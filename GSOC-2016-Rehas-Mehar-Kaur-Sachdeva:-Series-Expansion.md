@@ -133,7 +133,26 @@ SymPy has <span>|rs~s~eries|</span> which makes use of the efficient
 representation and operations of sparse polynomials for very fast
 multivariate series manipulations. This project would extend it to work
 for all functions. The long-term goal is to make it the default series
-expansion in SymPy.
+expansion in SymPy. Some things to be implemented are:
+* rs_series_inversion
+will be extended to support cases with constant
+term in series.
+* rs_series_reversion
+will be extended to support puiseux series.
+* Univariate series expansion of the nth root will be extended to support
+cases with constant term in series.
+* Implementation of
+rs_log
+is incomplete. Extend it for cases with no
+constant term.
+* Series expansion of principal branch of Lambert W function is not
+implemented for case where polynomials have constant term in series
+variables. Similarly for arcsine.
+* Hadamard exponentiation will be extended for non-rational domains.
+* Efficiency will be improved by using
+_parallel_dict_from_expr
+and
+not sring
 
 Improvements to formal power series
 -----------------------------------
