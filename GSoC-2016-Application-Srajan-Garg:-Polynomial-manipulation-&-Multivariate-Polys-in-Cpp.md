@@ -114,7 +114,15 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 #FLINT
 
-wubba luba dub dub
+FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
+
+FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A desnse representation will perform poorly for sparse polynomials. eg.
+
+```
+x^10000 + x^5000 + 1
+```
+
+Thus besides conversion from `SymEngine::UnivariatePolynomial` to `FLINT:polynomial` we also need to check the sparse-ness of the polynomial. We should only use FLINT if the sparseness is below a certain level.
 
 ----------
 
@@ -341,15 +349,7 @@ Polynomial factorization is useful in all types of computations especially in a 
 Piranha does not currently support polynomial factorization at all.
 
 #####FLINT
-FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
 
-FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A desnse representation will perform poorly for sparse polynomials. eg.
-
-```
-x^10000 + x^5000 + 1
-```
-
-Thus besides conversion from `SymEngine::UnivariatePolynomial` to `FLINT:polynomial` we also need to check the sparse-ness of the polynomial. We should only use FLINT if the sparseness is below a certain level.
 
 ----------
 
