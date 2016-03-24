@@ -24,7 +24,7 @@ SymPy
 
 SymPy is a pure Python library for symbolic mathematics. It aims to become a full-featured computer algebra system (CAS) while keeping the code as simple as possible in order to be comprehensible and easily extensible. SymPy is written entirely in Python and does not require any external libraries.
 
-This tutorial is intended to cover the basics as well as touch on more advanced topics. We will start by showing how to install and configure this Python module. Then we will proceed to the basics of constructing and manipulating mathematical expressions in SymPy. We will also discuss the most common issues and differences from other computer algebra systems, and how to deal with them. In the last part of this tutorial we will show how to solve simple, yet illustrative, mathematical problems with SymPy.
+This tutorial is intended to cover the basics as well as touch on more advanced topics. We will start by showing how to install and configure this Python module. Then we will proceed to the basics of constructing and manipulating mathematical expressions in SymPy. We will also discuss the most common issues and differences from other computer algebra systems, and how to deal with them. In the remaining part of this tutorial we will show how to solve mathematical problems with SymPy.
 
 This knowledge should be enough for attendees to start using SymPy for solving mathematical problems and hacking SymPy's internals (though hacking core modules may require additional expertise).
 
@@ -57,7 +57,7 @@ Rating.
 
 
 ### Sartaj Singh
-Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'. Sartaj also assisted with the SymPy workshop at PyCon India, 2015.
+Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'. Sartaj also assisted with the SymPy workshop at PyCon India, 2015. He has also co-taught courses on Python.
 
 ## Please provide detailed setup instructions for all necessary software. * 
 
@@ -75,7 +75,7 @@ Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved 
 
 ## If other topics are a prerequisite, please explain further. 
 
-TODO
+The tutorial will only assume a basic knowledge of Python. No prior knowledge of SymPy or other Python libraries is required, although it is suggested that attendees be familiar with the jupyter notebook. A mathematical knowledge of calculus is recommended.
 
 ## Please provide a short Python program that can be used to verify whether a participants environment is set up correctly.
 
