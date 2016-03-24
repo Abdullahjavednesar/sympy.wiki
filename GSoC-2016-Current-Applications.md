@@ -55,3 +55,5 @@ Students, add links to your applications here.
 * [[GSoC 2016 Application Archit Verma : SymPy Live and SymPy Gamma (on Google App Engine)]]
 
 * [GSOC 2016- Abhishek Verma: Series Expansion](https://github.com/wrat/sympy/wiki/GSOC---2016-Series-Expansion#gsoc-2016--abhishek-verma-series-expansion)
+
+* [GSOC 2016- Application Nishant Nikhil: Implementing Finite Fields and Set module in SymEngine](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Nishant-Nikhil:-Implementing-Finite-Fields-and-Set-module-in-SymEngine)
