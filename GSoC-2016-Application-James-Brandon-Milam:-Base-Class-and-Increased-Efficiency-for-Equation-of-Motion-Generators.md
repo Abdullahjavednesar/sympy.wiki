@@ -45,7 +45,7 @@ capabilities with object oriented design and cleanness/documentation of code.
 In addition to these projects I have also made contributions to python core.
 
 The features that I love about python that I feel differentiate it from other
-programming languages is that it is open source, extremely versatile, it is
+programming languages are that it is open source, extremely versatile, it is
 dynamically typed and it was created with the specific intention of portraying
 clarity. The most advanced features/standard library functionalities I have
 used are communications through serial ports and UDP, creating and distributing
@@ -90,7 +90,7 @@ Matrix([[Derivative(q(t), t)], [(F - c*Derivative(q(t), t) - 1.0*k*q(t))/m]])
 
 This set of equations naturally lends to controls analysis because in order to
 better design control laws the dynamics of the system need to be known. With
-some simple by hand re-arranging the output from `LagrangesMethod` can be put
+some simple, by hand re-arranging the output from `LagrangesMethod` can be put
 into state space form (xdot = A*x + B*u). Now with sympy the controllability of
 the system and the natural system response can be determined.
 
@@ -134,8 +134,8 @@ generators and making the code more compact and so speed enhancements and bug
 fixes will affect all generators simultaneously rather than having to be
 implemented on a per generator basis. In addition to this work I would also be
 working on increasing the speed/efficiency of the existing python code for the
-equations of motion generators since I will already be digging into the base
-functionality of the generators.
+equations of motion generators since I will already be digging into their base
+functionality.
 
 Just last semester I took a graduate level course on analytical dynamics during
 which we learned how to perform the Newton-Euler and Lagrange methods of
@@ -151,8 +151,8 @@ altered the base class for the Windows web browser and subclassed it to allow
 specific browsers (ie. Google Chrome, Firefox) to pass their own flags.  With
 my work on my personal library I created a base class for screens and
 subclassed it to make menus, or a screen that read like a book. This prior work
-with subclassing aid greatly as I abstract the equations of motion generators
-in order to form a generic base class.
+with subclassing will aid greatly as I abstract the equations of motion
+generators in order to form a generic base class.
 
 Lastly I have implemented python's multiprocessing capabilities while coding
 numerical integration methods. This is experience I can draw upon as I work to
@@ -160,12 +160,12 @@ increase the speed of the python code any where that seems inherently
 parallelizable.
 
 My background and qualifications directly point towards this specific project
-and is why I am excited to attempt to implement it. I will be able to put
-in-class theoretical learning to application and work towards creating a
+and is why I am excited to attempt to implement it. I will be able to translate
+in-class theoretical learning to applications and work towards creating a
 structure that promotes code growth. In addition, my mechanical engineering
-background includes an emphasis in control systems and so the equations of
-motion generators would model the dynamics of the system and streamline the
-control design.
+background includes an emphasis in control systems and so my interest in the
+equations of motion generators is that it would be useful for modeling the
+dynamics of the system and streamline the design process for control engineers.
 
 No previous work has been done in creating a shared base class for the
 equations of motion generators, implementing a Newton-Euler equation of motion
@@ -174,13 +174,13 @@ existing equations of motion generators. There are existing equations of motion
 generators, however, that utilize Kane's and Lagrange's methods for equation of
 motion generation and this will be the starting point for the project.
 
-Basic ideas that I currently have for the base class are to round up methods
+The basic idea that I have for the base class is to round up methods
 that are the same in both `KanesMethod` and `LagrangesMethod` classes. There
 are currently ten methods in these classes with shared names. Of these methods
 there are some that appear to run very differently or make use of different
 attributes (`to_linearlizer`, `mass_matrix`, `mass_matrix_full`, `forcing`,
 `forcing_full`) but there are others that have very similar code with only
-slight variations (`linearize`, `rhs`). For the methods that are more different
+slight variations (`linearize`, `rhs`). For the methods that are more different,
 research will need to be done into whether or not these differences stem from
 the use of different naming conventions and processes or if the methods are
 truly different. An attempt will then be made to rewrite these methods such
@@ -213,24 +213,24 @@ class KanesMethod(BaseClass):
         BaseClass.__init__(base_class_inputs)
 ```
 
-In general the api for `KanesMethod` and `LagrangesMethod` will be entirely
+In general the API for `KanesMethod` and `LagrangesMethod` will be entirely
 preserved as best as possible to allow backwards compatibility. The only
 changes that would be made would be for consistency between the two methods.
-For instance `KanesMethod` the equations of motion are generated by
+For instance in `KanesMethod` the equations of motion are generated by
 `KM.kanes_equations()` whereas `LagrangesMethod` produces the equations of
 motion by `LM.form_lagranges_equation()`. For situations such as these an
 agreed upon consistency would be implemented and the replaced method will issue
-a deprecation warning then call the new method. The other possible api
+a deprecation warning then call the new method. The other possible API
 changes/additions would be in response to looking through
 `pydy.system.System`'s code. In this code there are some methods implemented to
 access attributes of `KanesMethod` that are not currently accessible directly
-from `KanesMethod`'s api. These methods are `_kane_inlist_syms`,
+from `KanesMethod`'s API. These methods are `_kane_inlist_syms`,
 `_kane_undefined_dynamic_symbols` and `_kane_constant_symbols` and would be
 better off implemented in sympy's code. In addition these are methods that can
 be non-generator specific and could possibly be implemented in the base class
 rather than specifically `KanesMethod` or `LagrangesMethod`.
 
-For the `NewtonEulerMethod` class I will attempt to build the same general api
+For the `NewtonEulerMethod` class I will attempt to build the same general API
 as `KanesMethod` and `LagrangesMethod` where creating an instance of the class
 initializes key information needed to compute the equations of motion and a
 call to the class method named after the generation method will actually
@@ -241,11 +241,11 @@ generate the equations of motion.
 >>> NEM.newton_euler_equations()
 ```
 
-In addition the method should in the very least provide the same methods as are
-shared between `KanesMethod` and `LagrangesMethod` as described in detail
-above. I plan on including the example code for a mass-spring-damper system in
-the docstring of the `NewtonEulerMethod` for consistency between the three
-equations of motion generators.
+In addition, `NewtonEulerMethod` should in the very least provide the same
+methods as are shared between `KanesMethod` and `LagrangesMethod` as described
+in detail above. I plan on including the example code for a mass, spring,
+damper system in the docstring of the `NewtonEulerMethod` for consistency
+between the three equations of motion generators.
 
 I have already run a profiler on the `n_link_pendulum_on_cart()` function found
 in the pydy source as it makes use of sympy's `KanesMethod` class. With this
@@ -268,10 +268,10 @@ larger function calls. Lastly I will be making sure the code blocks are written
 efficiently (use elif statements instead of separate if statements or rearrange
 for loops so that unnecessary code is pulled out where applicable). These are
 the sorts of things I will be looking for and will take greater advantage of
-near the end of the project after having been fully immersed in the code for a
-good portion of the summer.
+near the end of the project after having been fully immersed in the code for
+most of the summer.
 
-Before the project officially begins I will be spending time working towards
+Before the project officially begins I will be spending time working on
 the project as I can while school is still in session. The school semester is
 completely over before May begins, however, and so I would be able to
 essentially start my project early by about two to three weeks. During this
@@ -286,7 +286,7 @@ create a huge disturbance in the amount of weekly hours I put in.
 
 After the summer ends I will be beginning my final semester of graduate school
 and so the amount of time I could continue to devote to sympy would be limited.
-This limitation would only last until December though and I would be able to
+This limitation would only last until December, though, and I would be able to
 more regularly return at the beginning of the new year.
 
 # Timeline
@@ -345,8 +345,8 @@ Week 6, 7 [June 27th - July 11th]
 
 - Look into best practices for coding a `NewtonEulerMethod` class and begin
   creation of that class. This will be a general design period and as the
-  desired api is developed. Test code will be written to verify the agreed upon
-  api.
+  desired API is developed. Test code will be written to verify the agreed upon
+  API.
 
 Week 8, 9 [July 11th - July 25th]
 
