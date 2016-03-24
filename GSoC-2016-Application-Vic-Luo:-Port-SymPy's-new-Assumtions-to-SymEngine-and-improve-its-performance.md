@@ -37,23 +37,39 @@ In this proposal I plan to port SynPy's new assumptions module to C++ in SymEngi
  - Before this I have contributed to several open-source projects as a C++ programmer, which could prove that my programming skills are qualified for this position.
 
 ###Previous work
-SymPy has just implemented a new assumptions module, which hasn't been ported to SymEngine yet. Additionally the wiki mentions that the performance could be improved through caching previous logic inference.
+SymPy has just implemented a new assumptions module, which hasn't been ported to SymEngine yet.
+
+According to https://github.com/sympy/sympy/blob/master/sympy/assumptions/ask.py#L1255 , current implementation includes limited optimization and follows the following steps:
+
+ - Transform assumption to a SymPy object, and get its `CNF` by calling `to_cnf`
+ - Extract related predicates in assumption
+ - Return result in some simple cases
+ - Use `satisfiable` to judge `proposition and assumption` /  `~proposition and assumption`
+
+Additionally the wiki mentions that the performance could be improved through caching previous logic inference, and it seems that no cache except known facts exist in repository.
+
+###Project Details
+
+Despite porting current code to Sympy, the following work is planned to be done during GSoC 2016:
+
+ - Improving code quality, including unifying format with clang-format, refactorization, etc
+ - Paralleling inference(based on <thread> of C++11) since `prop and assumption` / `~proposition and assumption` could be judged simultaneously
+ - Bug fixes e.g. `ask(Q.is_true(True), Q.even(x) & Q.odd(x))`
+ - Caching inference result inside `map<pair<assumption, subproposition>, bool >`
 
 ###Schedule
-My summer vacation is from Jun 20th to Sep 10th. I'm going to stay at school and work 40h/week during that time. Before that about 5~10 hours/week could be spent on this project.
+My summer vacation is from June 20th to September 10th. I'm going to stay at school and work 40h/week during that time. Before that about 5~10 hours/week could be spent on this project.
 
 Here is my schedule:
 
- - Before June 20th:
-Read code of `sympy.assumptions` and SymEngine
- - June 20th to July 20th:
- Try to port `sympy.assumptions` as a submodule of `SymEngine` and test 
- - July 20th to August 10th:
- Read books/papers about truth maintenance system as well as other related work 
- - August 10th to August 25th:
- Improve `assumptions`'s performance through techniques mentioned above
- - August 25th to September 10th:
- Testing, benchmarking and bug fix 
+ - May 23rd to June 10th : Reading code of `sympy.assumptions` and SymEngine and porting current implementation to SymEngine
+ - June 10th to June 20th: Bug fixes, writing documentation and improving code quality
+ - June 21st to June 28th : Mid-term evaluation
+ - June 29th to July 6th: Reading papers about inference engine optimization
+ - July 7th to July 21st: Implementing optimization and test
+ - July 22th to July 31st: Writing documentation of optimization and evaluating performance of it
+ - August 1st to August 14th: Code cleanup, fixing issues
+
 
 ###Contribution
 I reviewed some code in SymEngine and opened https://github.com/symengine/symengine/issues/839 to give some suggestions on code quality. 
