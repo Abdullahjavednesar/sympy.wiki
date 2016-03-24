@@ -119,6 +119,11 @@ Contributions {#contributions .unnumbered}
 -   <span>[10883](https://github.com/sympy/sympy/pull/10883)</span> -
     Made limit work with binomial expression.
 
+### Issues Reported {#issues-reported .unnumbered}
+
+-   <span>[10901](https://github.com/sympy/sympy/pull/10901)</span> -
+    Limit of expression with binomial and sin doesn’t evaluate.
+
 The Project
 ===========
 
@@ -134,37 +139,139 @@ representation and operations of sparse polynomials for very fast
 multivariate series manipulations. This project would extend it to work
 for all functions. The long-term goal is to make it the default series
 expansion in SymPy. Some things to be implemented are:
-* rs_series_inversion
-will be extended to support cases with constant
-term in series.
-* rs_series_reversion
-will be extended to support puiseux series.
-* Univariate series expansion of the nth root will be extended to support
-cases with constant term in series.
-* Implementation of
-rs_log
-is incomplete. Extend it for cases with no
-constant term.
-* Series expansion of principal branch of Lambert W function is not
-implemented for case where polynomials have constant term in series
-variables. Similarly for arcsine.
-* Hadamard exponentiation will be extended for non-rational domains.
-* Efficiency will be improved by using
-_parallel_dict_from_expr
-and
-not sring
+
+-   <span>|rs~s~eries~i~nversion|</span> will be extended to support
+    cases with constant term in series.
+
+-   <span>|rs~s~eries~r~eversion|</span> will be extended to support
+    puiseux series.
+
+-   Univariate series expansion of the nth root will be extended to
+    support cases with constant term in series.
+
+-   Implementation of <span>|rs~l~og|</span> is incomplete. Extend it
+    for cases with no constant term.
+
+-   Series expansion of principal branch of Lambert W function is not
+    implemented for case where polynomials have constant term in series
+    variables. Similarly for arcsine.
+
+-   Hadamard exponentiation will be extended for non-rational domains.
+
+-   Efficiency will be improved by using
+    <span>|~p~arallel~d~ict~f~rom~e~xpr|</span> and not sring
 
 Improvements to formal power series
 -----------------------------------
 
+Implementation of Formal Power Series (series.formal) is more or less
+complete according to the paper mentioned in the references.
+
+-   The project will work on making the module faster.
+
+-   There are currently some XFAIL tests in
+    <span>|test~f~ormal.py|</span>. Particularly errors are common with
+    asech(x), truncate and sigma representations of infinte series.
+    Example:
+
+    ``` {.python}
+      >>> f = asech(x)
+      >>> fps(f, x)
+    ```
+
+    $${\lim_{x \to 0^+}\left(\frac{x^{2}}{4} + \log{\left (x \right )} + \operatorname{asech}{\left (x \right )}\right) - \log{\left (x \right )} - \frac{x^{2}}{4} - \frac{3 x^{4}}{64} + \mathcal{O}\left(x^{6}\right)}$$
+
+    As we can see the unevaluated limit which should come out to be
+    log(2) is the error. This error also results in limit calculations
+    which will be discussed in next section. Other errors in this module
+    are also sources of errors in calculation of limits.
+
+-   Implementation of Multivariate formal power series. This will look
+    something like this:
+
+    ``` {.python}
+     >>> fps(sin(x + y), {x, 0, 3}, {y, 0, 3})
+      ( (y-y**3/6 + O[y]**4) + (1-y**2/2 + O[y]**4)*x
+      + (-y/2 + y**3/12 + O[y]**4)*x**2 + (-1/6 + y**2/12 +
+      O[y]**4 ) + O[x]**4) 
+     
+    ```
+
+    Example taken from Wolfram.
+
+-   Currently we have support of many binary and unary operations of
+    formal power series. But more can be added. Like convolution or
+    cauchy product, composition, inversion, composition inverse.
+
 Improvements to limits
 ----------------------
+
+There is large scope of improvement in limits module. There are many
+limits which SymPy is currently unable to evaluate or gives wrong
+results at times. Example:
+
+-   ``` {.python}
+    >>> limit(4*x*hyper([S(1)/2],[S(3)/2, S(3)/2],-x**2), x, oo)
+    This gives error.
+    >>> limit((sin(x)/x)*16**x/(x*binomial(2*x,x)**2), x, oo)
+    ```
+
+    This is not evaluated by SymPy while Wolfram gives 0. Corrections
+    for such type of bugs will usually involve adding rewrite or expand
+    methods to respective classes to change their form to be evaluated
+    by gruntz algorithm, and/or modifications in the gruntz algorithm.
+
+-   Errors in limits are also common in expressions involving
+    oscillating terms like
+
+    ``` {.python}
+    >>> limit(x/sin(x),x,oo)
+    ```
+
+    This is not evaluated by SymPy. But we can return the result like
+    Wolfram returns. (\<-oo, \>oo).
+
+    ``` {.python}
+    >>> limit((sin(x)/x)*16**x/(x*binomial(2*x,x)**2), x, oo)
+    ```
+
+    This one is also not evaluated while wolfram gives 0.
+
+-   The functions whose limits can be calculated are limited by the
+    functions whose series can be calculated as the algorithm (gruntz)
+    uses series.
+
+-   Currently we are unable to evaluate limits of series. Example:
+
+    ``` {.python}
+    >>> s = fps(sin(x), x)
+    >>> limit(s, x, 0)
+    ```
+
+    This doesn’t evaluate to 0 like it should. So such limits for series
+    will also be implemented.
 
 Better support for Order term arithmetic
 ----------------------------------------
 
 Asymptotic series
 -----------------
+
+Why this project and Why me
+===========================
+
+The idea that I’ll get to know a tremendous amount of new concepts in
+Mathematics, in the domain of Series Expansions and others, excites me.
+I am also interested in the optimization algorithms like
+<span>|rs~s~eries|</span> that will be involved in this project. And of
+course, coding up new algorithms and enhancing existing ones is fun.
+This sort of conceptual coding is what I really prefer. Coming to why I
+think I should be chosen. To be honest, I have a long way to go to get a
+deep understanding of SymPy. But I am competent enough for the coding
+aspect. I have only taken basic courses in Series and Sequences
+comprising Taylor series, Laurentz series, Residue Integration, and in
+Group Theory, Linear Algebra and Probability. But I’m willing to take a
+plunge and dedicate my Summer completely to this one beautiful project.
 
 Road-map
 ========
