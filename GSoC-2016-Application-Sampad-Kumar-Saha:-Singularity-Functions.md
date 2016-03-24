@@ -13,7 +13,7 @@
 
 ## Personal Background 
 
-My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university,I got the exposure towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods, Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
+My name is Sampad Kumar Saha, a second year undergraduate student at IIT Kharagpur, India. I am pursuing a degree in Mathematics and Computing. I was very much interested in learning Mathematics since my high schools. After joining the university, I got exposed towards the field of Computer Science. I have taken courses like Probability and Statistics, Discrete Mathematics, Advanced Engineering Mathematics, Numerical Methods, Mechanics of Materials, Programming and Data Stuctures and Design and Analysis of algorithm.
 
 # Programming Details  
 
@@ -32,7 +32,7 @@ For nearly one year I have started learning object oriented programming and then
 
 ## Contribution to Sympy
 
-I was introduced to Sympy by Abinash Meher. I have started contributing to Sympy by fixing easy-to-fix bugs. I have been learning a lot from this great community. Sympy has smooth transition between symbolic and numeric world. Sympy objects can be easily used to create symbolic mathematical expressions to compute limits, integrals, derivatives and to solve equations very efficiently. Its large number of modules provides succor to tackle almost every mathematical problems.   
+I was introduced to Sympy by [Abinash Meher](https://github.com/abinashmeher999). I have started contributing to Sympy by fixing easy-to-fix bugs since then have been learning a lot from this great community. Sympy has smooth transition between symbolic and numeric world. Sympy objects can be easily used to create symbolic mathematical expressions to compute limits, integrals, derivatives and to solve equations very efficiently. Its large number of modules provides succor to tackle almost every mathematical problems.   
  
 Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr+author%3Asampadsaha5) to all my contributions to Sympy.  
   
@@ -63,13 +63,13 @@ For example :
 * Using _**`Piecewise`**_ :-
 
 ```py
-In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(('undefined',x == 4),(0,True)) - 5*Piecewise(('undefined',x == -2),(0,True))  
+In [0] : 3*Piecewise(((x-5)**3,x>=5),(0,x<5)) + 4*Piecewise(('undefined', Eq(x, 4)),(0,True)) - 5*Piecewise(('undefined', Eq(x, -2)),(0,True))  
 Out[0] :
 
   ⎛⎧       3            ⎞     ⎛⎧                     ⎞     ⎛⎧                      ⎞
   ⎜⎪(x - 5)    for x ≥ 5⎟     ⎜⎪ undefined for x = 4 ⎟     ⎜⎪undefined  for x = -2 ⎟
 3⋅⎜⎨                    ⎟ + 4⋅⎜⎨                     ⎟ - 5⋅⎜⎨                      ⎟
-  ⎜⎪    0      for x < 5⎟     ⎜⎪    0      for x != 4⎟     ⎜⎪    0      for x != -2⎟
+  ⎜⎪    0      for x < 5⎟     ⎜⎪    0      otherwise ⎟     ⎜⎪    0      otherwise  ⎟
   ⎝⎩                    ⎠     ⎝⎩                     ⎠     ⎝⎩                      ⎠
 ```
 <br/>
@@ -88,7 +88,7 @@ Out[1] :
   
 `SingularityFunction` would be more handy and simpler to use than `Piecewise`. We cannot represent doublet function or any singularity function having negetive exponents using `Piecewise`.
 
-My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations along with a documentation citing examples of using this module for solving beam bending problems.  
+My proposal aims to add a module to Sympy to represent a Singularity Function and implement different mathematical operations for solving different beam bending problems using the module, along with a documentation citing examples of using this module for solving beam bending problems.  
   
  
 
@@ -114,7 +114,7 @@ Singularity Functions are one of the most important functions which are used in 
      
 But in all these engineering aspects the use of manual calculations is advocated which is very error prone. Sometimes people use small simple functions and many assumptions to promote manual calculations with ease but by this way the problems becomes an over-simplified models which cannot adequately portray physical systems.  
 
-The best way to tackle this issue would be by implementing a full fledged computer algebra system supporting all the mathematical functionality on Singularity Functions. In this way ,productivity would get significantly increased for solving problems that are more realistic and challenging, by giving more focus to the physical concepts rathen than delegating with the horrendous mathematics involved.    
+The best way to tackle this issue would be by implementing a full fledged computer algebra system supporting all the mathematical functionality on Singularity Functions. In this way, productivity would get significantly increased for solving problems that are more realistic and challenging, by giving more focus to the physical concepts rathen than delegating with the horrendous mathematics involved.    
 
 
 ## Theory
@@ -226,7 +226,7 @@ dx ⎝        ⎠    ⎪           n-1
 
 ## The Plan and Prototype  
   
-I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing your tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
+I have planned to divide my work into four phases. I have planned to undergo Test Driven Development where I will be implementing code by writing its tests first, seeing them fail, then writing the code to make the tests pass. This way there will be a perfect match for the ideals and principles of the Agile Development process. After completion of each phase we will have code that can be merged with the codebase, after the tests pass, and used right away.  :-   
 
      
     
@@ -248,19 +248,19 @@ Out [4] : (-1)**n*diff(f(x), x, n).subs(x,a)     #Expected
 ```  
 I have planned to start my project by rectifying this issue first.
   
-- _**Piecewise representation**_ : I would implement a method for both these existing classes to represent them in a piecewise order. I expect it to output as :- 
+- _**Piecewise representation**_ : I would implement a method `_eval_rewrite_as_Piecewise` for DiracDelta to represent it in a piecewise order. I expect the output API as :- 
 
 ```py
+In  [] : x = Symbol('x', real=True)
+
 In  [] : f = DiracDelta(x - 5)
 
-In  [] : f.rewrite_as_piecewise()
+In  [] : f.rewrite(Piecewise)
 Out [] :
 
-⎧    0            for x < 5    
-⎪                                      
-⎨ undefined       for x = 5 
-⎪                         
-⎩    0            for x > 5 
+⎧ undefined       for x = 5                                           
+⎨                           
+⎩    0            otherwise 
 ```  
   
 - _**Rename simplify**_ :- There have been issues like [#7716](https://github.com/sympy/sympy/issues/7716) and [#8798](https://github.com/sympy/sympy/issues/8798), which are being raised because of the simplify method in instance of `DiracDelta`. It needed to be renamed since it doesn't match the API of the usual simplify function existing in Sympy. I have opened a pull request [#10863](https://github.com/sympy/sympy/pull/10863) which would rectify the issues. I will avoid the API breakage and would try to deprecate the old API, if possible. I will discuss about the API change with the community. I will abide by the rules of [Deprecating policy](https://github.com/sympy/sympy/wiki/Deprecating-policy) of Sympy.
@@ -273,7 +273,7 @@ Out [] :
 I would create a class `SingularityFunction` which would inherit `Function` and import both `DiracDelta` and `Heaviside` internally in order to represent any singularity functions. It would take a variable `x`, an offset `a`, a power `n` as arguments. 
       
       
-I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions.I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
+I have planned to add a function in the existing printing module in Sympy to print the Singularity Functions. I will be overloading the `__repr__` and the `__str__` operator. It would be printing as :-   
        
 ```py
 In  []  : SingularityFunction(x ,5, 3)
@@ -297,7 +297,7 @@ SingularityFunction(x, a, n):
         return (x - a)**n*Heaviside(x - a)
 ```  
   
-Now any Singularity Functions can be generated and printed successfully.I will be implementing some functionalities on singularity functions by defining some new methods :-   
+Now any Singularity Functions can be generated and printed successfully. I will implement some functionalities on singularity functions by defining some new methods :-   
     
     
 - _**Addition**_ and _**Substraction**_ : I will be overloading `__add__` operator to implement the addition of singularity functions. The substraction part is pretty straight-forward.We just need to do `f - g  = f + -1*g` .  This will just output the addition and substraction as :- 
@@ -386,17 +386,19 @@ Out []  :
        
     
          
-- _**Continous Piecewise**_ : I will be creating an another instance method `to_piecewise()`.This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. This method would raise an error if the part of that function is having a negetive exponent. 
+- _**Continous Piecewise**_ : I will create a  method `_eval_rewrite_as_Piecewise`. This method would convert a singularity function into its piecewise form. We can use it to get the piecewise output of a function after we perform any mathematical operations on that singularity function. It will output the singularity function into different pieces depending upon the intervals of the variable. The user can get the clear visualization of different functions which all is combined to form that singularity function expression.
   
 A desired API would be :- 
   
 ```py
+In  [] : x = Symbol('x', real=True)
+
 In  [] : f = SingularityFunction(x, 9, 3) + SingularityFunction(x, -2, 1)
 Out [] :
        3          1
 <x - 9>  + <x + 2>
 
-In  [] : f.diff().to_piecewise()
+In  [] : f.diff().rewrite(Piecewise)
 Out [] :
 
 ⎧       0              for x < -2    
@@ -407,7 +409,7 @@ Out [] :
 ⎪          2                 
 ⎩  3⋅(x - 9)  + 1      for x ≥ 9     
                                        
-In  [] : f.integrate().to_piecewise()
+In  [] : f.integrate().rewrite(Piecewise)
 Out [] :
 
 ⎧            0                   for x < -2   
@@ -540,7 +542,7 @@ _**NOTE :**_ Each phase will start with a major pull request, I will be committi
   
 **Goal**: Implement `rewrite_as_piecewise`   
   
-* This week will be dedicated to implement the `rewrite_as_piecewise` functionality in `DiracDelta` to represent it into a Piecewise form as mentioned in the plan.
+* This week will be dedicated to implement the continous piecewise functionality in `DiracDelta` to represent it into a Piecewise form as mentioned in the plan.
 * I would also check if any other improvements are required else I can proceed towards the second phase of my project.
 * I will be writing the tests along with the development. I will also prefer to document the new added functionalities.    
   
@@ -610,14 +612,14 @@ This week would be a compensation for everything that might delay the completion
   
 ### Post GSoC :   
      
-- I will be fixing bugs and reviewing pull requests in Sympy and would look after the work done by me.   
-    
-- I am very enthusiastic to learn and work for a open source community.   
+- I will be fixing bugs and reviewing pull requests in Sympy and would look after the work done by me.        
+- I am very enthusiastic to learn and work for a open source community.    
   
- 
+  
    
 # References  
 
+- [Discussion with Mentors in mailing list](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/sympy/KaI9nYXRWrk/Owc1St9YAwAJ)    
 - [Enhanced Student Learning in Engineering Courses with CAS Technology](http://cei.ust.hk/files/public/sympo/2007/paper_r13-thomashu.pdf)  
 - [Beam Deflections by Discontinuity Functions](http://www.colorado.edu/engineering/CAS/courses.d/Structures.d/IAST.Lect12.d/IAST.Lect12.pdf)  
 - [Singularity Functions](http://www.ce.berkeley.edu/~coby/CE130/sing.pdf)   
