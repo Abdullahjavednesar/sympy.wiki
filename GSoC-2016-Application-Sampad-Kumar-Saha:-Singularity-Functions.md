@@ -8,7 +8,7 @@
 **Email:** sampadsaha5@gmail.com<br/>
 **IRC:** sampadsaha5<br/>
 **Github:** [sampadsaha5](https://www.github.com/sampadsaha5)<br/>
-**Blog:** TODO<br/>
+**Blog:** [sampadblog.wordpress.com](https://sampadblog.wordpress.com/)<br/>
 **Timezone:** IST (UTC +5:30)<br/>
 
 ## Personal Background 
@@ -42,7 +42,7 @@ Here is the [link](https://github.com/sympy/sympy/pulls?utf8=%E2%9C%93&q=is%3Apr
     
 - **(Unmerged)** `[WIP] Adding the condition for changing the latex color dynamically by init_printing() .` [#10729](https://github.com/sympy/sympy/pull/10729) I am trying to add a condition in order to change the latex color dynamically with the background color of console.    
   
-- **(Merged)** `Added test for `Interval(..) in Interval(..) ` [#10741](https://github.com/sympy/sympy/pull/10741).   
+- **(Merged)** `Added test for Interval(..) in Interval(..) ` [#10741](https://github.com/sympy/sympy/pull/10741).   
   
 - **(Merged)** `Fixed a typo` [#10862](https://github.com/sympy/sympy/pull/10862).  
   
@@ -104,7 +104,11 @@ My proposal aims to add a module to Sympy to represent a Singularity Function an
 
 Singularity Functions are one of the most important functions which are used in many aspects of science. We use these functions to :  
 
-- Solve beam bending problems in mechanics     
+- Solve beam bending problems in mechanics.  
+   **_For example_**:   
+      - A Point load can be represented as DiracDelta function.  
+      - A Moment can be represented as Doublet function.  
+    
 - Circuital analysis in electronic models.  
    **_For example_**:  
       - A Unit Step function can be used to denote the current during the on and off position of the switch in a circuit.  
@@ -341,7 +345,7 @@ Out [] :
 ```    
    
     
-- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. The exponent would be reduced by 1 and would be multiplied with the expression before being reduced for `n > 0` while for `n == 0 or n == -1` only the exponent will get reduced by 1. It would follow the structure of `Derivative` that is there in Sympy. We can have unevaluated derivative instances using `evaluate = False` as an argument. I will be adding an instance method `fdiff()`  for the purpose of first differentiation. A pseudocode for implementing the differentiation functionality is as : 
+- _**Differentiation**_ : Differentiation of a singularity function is quite easy and direct. The exponents would be reduced by 1 and would be multiplied with the expression before being reduced for `n > 0` while for `n == 0 or n == -1` only the exponent will get reduced by 1. It would follow the structure of `Derivative` that is there in Sympy. We can have unevaluated derivative instances using `evaluate = False` as an argument. I will be adding an instance method `fdiff()`  for the purpose of first differentiation. A pseudocode for implementing the differentiation functionality is as : 
   
 ```py
  def fdiff(n):
@@ -358,24 +362,29 @@ The Output API would be :-
 ```py
 In  []  : f = SingularityFunction(x, 2, 0) + SingularityFunction(x, -5, -1) - SingularityFunction(x, 1, 3)
 Out []  :
-       0          -1          3
+       1          0           3
 <x - 2>  + <x + 5>   + <x - 1>  
   
 In  []  :f.diff(evaluate = False)
 Out []  :  
   
-d  ⎛       0          -1          3 ⎞
+d  ⎛       1          0           3 ⎞
 ── ⎝<x - 2>  + <x + 5>   + <x - 1>  ⎠
 dx    
                
 In  []  : f.diff()
 Out []  : 
-       -1          -2            2
-<x - 2>   + <x + 5>   - 3⋅<x - 1>
+       0           -1            2
+<x - 2>   + <x + 5>   - 3⋅<x - 1>  
+  
+In  []  : f.diff(x,2)  
+Out []  : 
+       -1          -2            1
+<x - 2>   + <x + 5>   - 6⋅<x - 1>    
 ```  
     
     
-- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will follow the structure of integration that is there in Sympy. It will be quite easy and straightforword. I will use `Integral` to output an unevaluated instance and both `Integral.doit()` and  `integrate()` can be used to output an integrated or evaluated instance. The Output would somehow be like polynomial integration for exponent greater than 0 and for exponent being negative only the exponent would increase by 1.   
+- _**Integration**_ : I have discussed in theory that integration of singularity functions follows different approach for different values of the exponent. I will follow the structure of integration that is there in Sympy. It will be quite easy and straightforword. I will use `Integral` to output an unevaluated instance and both `Integral.doit()` and  `integrate()` can be used to output an integrated or evaluated instance. The Output would somehow be like polynomial integration for exponent greater than 0 and for exponent being negative, only the exponent would increase by 1.   
 
 *Comment from Jason: In SymPy we have unevaluated instances, e.g. Integral, and
 evaluated ones, Integral.doit() or integrate(). We should follow that structure
@@ -449,8 +458,8 @@ Out [] :
 ⎪             4              2  
 ⎩ 0.25⋅(x - 9)  + 0.5⋅(x + 2)    for x ≥ 9  
 
-```  
-  
+```    
+    
   
 ### Phase 3 : Implementation of Beam Module using the Singularity Function Module.
   
@@ -480,7 +489,7 @@ The input format would be like : _`BoundaryConditions({v(0) : 0, v.diff(0) : 1})
       - `Deflection()` : Implementation of this method is almost similar to `Slope()`. Depending on the values of the attribute that stores the boundary condition this method would integrate the `Slope()` and add the constant of integration. This method would output the deflection curve in the form of Singularity Functions along with the value of the constant, if possible, else output expression would have the constants in it.   
    
   
-- **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs as tuples. Attributes of this class will be : 
+- **_`DistributedLoad`_** : This class would be used to create a distributed load object by taking the starting and ending point along with the value of that applied load as inputs as tuples. The values can take any function. It can be polynimial, exponential, trignometric etc. Attributes of this class will be : 
       - `Start` :   Denoting the starting point of the applied load.
       - `End`   :   Denoting the ending point of the applied load.
       - `Value` :   Denoting the value of the applied load.
@@ -541,10 +550,13 @@ having classes.*
     
 ### Phase 4 : Documenting tutorials and examples  
    
-This phase would be the epilouge of my project. By the time I reach this phase, I would have successfully implemented a Singularity Funtion module and a Beam Bending Module. 
+This phase would be the epilouge of my project. By the time I reach this phase, I would have successfully implemented a Singularity Funtion module and a Beam Bending Module along with the tests and docs. 
 
-Here, I would focus on preparing a documentation of examples and tutorials for both the implemented modules. This documentation would describe each feature of the module, and assists the user in realizing these features. Since,the tutorial approach is considered the most useful for a new user, in which they are guided through almost each and every functionality for accomplishing particular tasks, I would provide plenty of examples on solving the beam problems along with describing every functionality. It is a quite true that people tend to use a software more if the documentations are top notch.       
+Here, I would focus on preparing a documentation of examples and tutorials to depict how to use the beam module to solve a beam bending problem all alone. This documentation would describe each feature of the module, and assists the user in realizing these features along with many examples of beam bending problems solved using this implemented API. It would be very important as well as useful for the users if they have many examples solved in the docs. Since,the tutorial approach is considered the most useful for a new user, in which they are guided through almost each and every functionality for accomplishing particular tasks, I would provide plenty of examples on solving the beam problems along with describing every functionality. It is a quite true that people tend to use a software more if the documentations are top notch.       
   
+  
+_**NOTE :**_ Each phase will start with a major pull request, I will be committing in that pull request for each functionalities that will get implemented. At the end of each phase, there will be a independently standalone pull requests with all the docs and tests required for every functionalities. This pull request can be directly merged into the codebase.  
+    
 
 *Comment from Jason: I recommend doing the testing and documentation along the
 way, not at the end. You will likley not do the docs if you make it this
