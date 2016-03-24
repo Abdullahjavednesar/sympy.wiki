@@ -108,7 +108,13 @@ for all Orthogonal Coordinate Systems
 
 **Vector Calculus**
 
-* Implement Vector Differentiation and Integration Module.
+* Implement Vector Differentiation Operations like - 
+     * Gradient - Measures the rate and direction of change in a scalar field.
+     * Curl - Measures the tendency to rotate about a point in a vector field.
+     * Divergence - Measures the scalar of a source or sink at a given point in a vector field.
+     * Vector Laplacian - Measures the difference between the value of the vector field with its average on infinitesimal balls.
+     * Laplacian - Measures the difference between the value of the scalar field with its average on infinitesimal balls.
+
 * Implement function to convert from one Coordinate System to another
 
 **15th August - 23rd August**
