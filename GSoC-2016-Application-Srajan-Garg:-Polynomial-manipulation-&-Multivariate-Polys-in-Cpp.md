@@ -64,8 +64,11 @@ I was already aware of Sympy, and was introduced to SymEngine by [Sumith](https:
 **Editor** : SublimeText 3
 
 ###Programming experience
-// show off more
-I have been programming in C++ for the past two years, and have greatly improved my knowledge from when I began. I am also fairly experienced in Python having used it for about one and a half years. I use C++ in competitive coding exercises. I have also developed an 8 Ball Pool Game using the Box2D physics library. I have also written various python apps/ web-apps which I made mainly for personal use. I am also familiar with git  for version control, and also familiar with most of the workflow associated with it.  Apart from this I am also experienced with makefiles, PHP, MATLAB/Octave and Latex.
+I have been programming in C++ for the past two years, and have greatly improved my knowledge from when I began. I've used C++ mainly for competitive programming contests. I had qualified for the regionals of the ACM ICPC, last year. I have also developed an 8 Ball Pool Game using the Box2D physics library. Also, as a beginner project I had made the solver (plus game) of the popular 2048 game, right on the console! (It used the Monte Carlo algorithm for solving)
+
+I am also fairly experienced in Python having used it for about one and a half years. I have also written various python apps/ web-apps which I made mainly for personal use. One of these is a youtube downloader app, which is used to rip music off of YouTube along with all the metadata and album art (which are scraped off Google). I've also worked at at a startup, which had Django as their primary backend web-framework. I've also developed a small project for IIT Bombay, which helped freshmen find their room-mates before coming to college. 
+
+I am also familiar with git  for version control, and also familiar with most of the workflow associated with it.  Apart from this I am also experienced with makefiles, PHP, MATLAB/Octave and Latex.
 
 ###Contributions to SymEngine/Sympy
 
@@ -116,9 +119,9 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
 
-FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A desnse representation will perform poorly for sparse polynomials. eg.
+FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
 
-```c++
+```
 x^10000 + x^5000 + 1
 ```
 
@@ -132,7 +135,7 @@ Pirahna is currently used by SymEngine for `SeriesBase` class. It is an optional
 
 Piranha's main class is the `piranha::polynomial` class.
 
-```c++
+```
 piranha::polynomial<Cf, Key>
 
   Cf  : The coefficient type. We may choose to use either
@@ -145,7 +148,7 @@ piranha::polynomial<Cf, Key>
 
 Most of the conversion to polynomial can already be seen in the `SeriesBase` module. Anyhow, we'll need to make a dedicated function for the conversion of a SymEngine polynomial instance to a Piranha polynomial instance (and vice versa).
 
-// talk a little more about these functions
+## talk a LOT more about these functions
 ```
 UnivariateIntPolynomial ppoly_to_symunipoly()
 
@@ -186,7 +189,7 @@ After converting the `SymEngine::UnivariatePolynomial` to `piranha::polynomial`,
 
 We must first convert the `SymEngine::UnivariatePolynomial` to either `fmpz_poly` or `fmpq_poly` depending on the coefficients and how the rational class spans out. After that, 
 
-```c++
+```
 // do not exist for fmpq
 void fmpz_poly_mul_karatsuba(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)  // Karatsuba algorithm
 void fmpz_poly_mul_KS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Kronecker algorithm
@@ -204,7 +207,7 @@ Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perfo
 
 Currently there is no support for univariate polynomial division in SymEngine. I propose to implement the standard remainder division, which outputs `q` and `r` when `f` is divided by `g`, such that `f = q*g + r` and `deg(r) < deg(f)`. The prototype function will be called in this fashion.
 
-```c++
+```
 (void) div_poly(f, g, outArg(q), outArg(r));
 
 eg. div_poly(x^2 + x + 1, x + 1, q, r);
@@ -222,7 +225,7 @@ This algorithm assumes `g` to be a monic polynomial. What if an input `g` isn't 
 
 After converting to both the polynomials to piranha::polynomial, we can use
 
-```c++
+```
 pair<ppoly, ppoly> udivrem(const ppoly &n, const ppoly &d)
 ```
 
@@ -232,7 +235,7 @@ to fast calculate the remainder and quotient.
 
 The division functions in flint are very similar.
 
-```c++
+```
 // do not exist for fmpq
 void fmpz_poly_divrem_basecase(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)  // trivial division
 void fmpz_poly_divrem_divconquer(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)// using divide & conque
@@ -245,7 +248,7 @@ void fmpz_poly_divrem(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B
 
 The GCD of two polynomials is a polynomial, of the highest possible degree, that is a factor of both the two original polynomials. [This](http://www.cecm.sfu.ca/CAG/theses/soogo.pdf) paper (from page 41 onwards) explains how the simple euclidean algorithm for finding GCD (as learnt in high school) can be extended to polynomials in some field F.  Thus the same algorithm also works Univariate integer polynomials. This algorithm simply put is :
 
-```c++
+```
 GCD(f, g):
 	if deg(f) < deg(g) : swap f, g
 	if g = 0           : return f
@@ -258,14 +261,14 @@ The paper extends the algorithm to a 'Fast Extended Euclidean Algorithm' which i
 
 The LCM of two polynomials is a polynomial, of the lowest possible degree, of which both the polynomials are a factor. The LCM can be easily calculated once the GCD function is implemented.
 
-```c++
+```
 LCM(f, g):
 	return (f * g)/GCD(f, g)
 ```
 
 The function implementation will be of the form :
 
-```c++
+```
 (UnivariateRatPoly) gcd_poly(f, g);
 
 eg.	gcd_poly(x^2 - 1, x + 1)
@@ -280,7 +283,7 @@ eg.	lcm_poly(x^2 - 1, x + 2)
 #####Piranha
 After converting to both the polynomials to `piranha::polynomial`, we can use
 
-```c++
+```
 ppoly gcd(const ppoly &a, const ppoly &b, algorithm)
 ```
 
@@ -289,7 +292,7 @@ to calculate the GCD of the two polynomials. The `algorithm` parameter determine
 #####FLINT
 The GCD & LCM functions in flint are also pretty straightforward.
 
-```c++
+```
 // do not exist for fmpq
 void fmpz_poly_gcd_subresultant(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B) // GCD Subresultant
 void fmpz_poly_gcd_modular(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)      // GCD Modular
@@ -300,12 +303,11 @@ void fmpz_poly_gcd(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // 
 void fmpz_poly_lcm(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // LCM
 ```
 
-
 ###Derivatives and Indefinite Integrals
 
 Helper functions will be made which will return the derivate or indefinite integral of the polynomial with respect to constituent variable. These functions will be relatively easier to implement.
 
-```c++
+```
 (UnivariateRatPoly) derivate(f)
 
 eg.	derivative(2y^3 + y + 1)
@@ -324,7 +326,7 @@ Piranha and FLINT are not required! This is a simple symbolic calculation which 
 
 This method deals with evaluating polynomials at more than one point at a time, and has wide number of applications in maths and physics. Standard evaluation of each of the given points gives rise to a `O(N^2)` algorithm. An almost linear time algorithm exists, as indicated by the paper [here](http://people.mpi-finf.mpg.de/~csaha/lectures/lec6.pdf). Another good explanation is provided [here](https://www.student.cs.uwaterloo.ca/~cs487/handouts/script07.pdf). It uses a divide and conquer algorithm. This will speed up the time to `O(MlogN)` where `M` is the order of time of multiplication. The same algorithm can be used for both Univariate and Multivariate polynomials.
 
-```c++
+```
 (vec_rat) multi_eval_poly(f, {p0, p1, ..})
 
 eg.	f = x^2 - x
@@ -333,7 +335,7 @@ eg.	f = x^2 - x
 ```
 
 #####Piranha & FLINT
-Piranha and FLINT do not provide fast multipoint evaluation of polynomials as of now!
+Piranha and FLINT do not provide fast multipoint evaluation of univariate integer/rational polynomials as of now! (Though FLINT has multipoint evaluations for polynomials over Zn)
 
 ###Interpolation
 
@@ -341,7 +343,7 @@ Polynomial interpolation stated simply is : given some points, find a polynomial
 
 The problem of multipoint evaluation and interpolation are solved very similarly, using divide and conquer. The papers provided in multipoint evaluation also cover polynomial interpolation, and provides succinct explanation.
 
-```c++
+```
 (UnivariateRatPoly) interpolate_poly({x0, x1, ..}, {y0, y1, ..})
 
 eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
@@ -350,8 +352,16 @@ eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
 
 The function will throw an error, when interpolating such a function isn't possible.
 
-#####Piranha & FLINT
-Piranha and FLINT do not provide fast multipoint evaluation of polynomials as of now!
+#####Piranha
+Piranha does not provide interpolation of polynomials as of now!
+
+#####FLINT
+A simple call to this function can be made after appropriate conversions.
+```
+// works for both fmpz & fmpq
+void fmpz_poly_interpolate_fmpz_vec(fmpz_poly_t poly,fmpz * xs ,fmpz * ys ,slong n)
+```
+`xs` and `ys` are `fmpz/fmpq` pairs of points. It is assumed none of the `xs` are equal. Also, in the `fmpz_poly` implementation, if the resulting polynomial is of non-integer type, the result will be `undefined` (we need to take care of this).
 
 ###Factorization
 Polynomial factorization is useful in all types of computations especially in a future Solver module. I do not plan to implement a factorization module for SymEngine. But I do plan to make wrappers for the other libraries which allow polynomial factorization.
@@ -360,7 +370,29 @@ Polynomial factorization is useful in all types of computations especially in a 
 Piranha does not currently support polynomial factorization at all.
 
 #####FLINT
+FLINT has a special class for integer coefficients polynomials factorization. The `fmpz_poly_factor` class.
 
+```
+void fmpz_poly_factor_init (fmpz_poly_factor_t fac)   // initialising a factor class
+void fmpz_poly_factor_clear (fmpz_poly_factor_t fac)  // releasing the class
+```
+
+Then, we decompose the polynomial in two steps
+
+```
+void fmpz_poly_factor_squarefree(fmpz_poly_factor_t fac, fmpz_poly_t F)   // squarefree decomposition
+void fmpz_poly_factor_zassenhaus(fmpz_poly_factor_t fac, fmpz_poly_t F)   // Zassenhaus factoring
+```
+The factorization is being pushed to the factor class object `fac`.
+##  how to access these factorizations?
+
+
+Also, a function exists to check whether a polynomial is square free or not.
+
+```
+// works for both fmpz/fmpq
+int fmpz_poly_is_squarefree(const fmpz_poly_t poly)
+```
 
 ----------
 
@@ -393,13 +425,13 @@ My main objective is to implement a fast sparse multivariate polynomial class. A
 
 Thus, when only one variable will be declared, it itself uses the whole integer to store the powers (acting like the dictionary in the univariate case). Similarly, all functions in this class are defined for `n` number of variables, and should work when `n=1`. It may be difficult to achieve the speeds of just the univariate class in the multivariate parent class, but the results must be benchmarked, and a trade-off between design and speeds.
 
-If speeds are severly affected by using the multivariate class as a univariate one, I will have to implement separate functions for both the classes, and some functions which combine the two classes together too (discussed later).
+If speeds are severely affected by using the multivariate class as a univariate one, I will have to implement separate functions for both the classes, and some functions which combine the two classes together too (discussed later).
 
 ###Implementation of monomial tuples
 
 The trivial way to implement the dictionary is to construct a map from a tuple of integers (corresponding to the respective powers of each variable in the monomial) to another integer, which corresponds to the coefficient of this monomial. This tuple can be implemented as a `vector` in C++.
 
-For example, `3*x^2*y^4 - x^3` will be represented as `{(2, 4): 3, (3, 0): -1}`, where the tuples are being stored in a `std::vector`.
+For example, `3*x^2*y^4 - x^3` will be represented as `{(2, 4): 3, (3, 0): -1}`, where the tuples are being stored in a `std::vector` or `std::array` (faster).
 
 As mentioned by the ideas page, we can substitute the tuple by packing it into a single integer (say a 128 bit machine int). This provides a faster map (`int` -> `int`), and also some operations become simpler (multiplication fof monomials just becomes addition of integers). But this ideas also has many limitations.
 
@@ -412,7 +444,7 @@ There might be even more issues to address, before this scheme actually becomes 
 ###Addition & Subtraction
 Because of this sparse approach, addition and subtraction of multivariate polynomials are trivial. We just need to take care of disappearing variables, as mentioned above.
 
-```c++
+```
 (MultiRatPoly) add_poly(f, g)
 (MultiRatPoly) sub_poly(f, g)
 
@@ -427,7 +459,7 @@ The above methods may also be overloaded for differentiating between univariate 
 ###Partial derivatives and integrals
 As in the univariate case, helper functions will be made which will return the derivate or indefinite integral of the polynomial with respect to a given variable. These functions can then be called by the `diff`/`integrate` method externally.
 
-```c++
+```
 (MultivariateRatPoly) derivate(f, wrt_symbol)
 
 eg.	derivative(x^2*y - x*y, 'x')
@@ -445,7 +477,7 @@ The most common algorithm for multivariate polynomial multiplication is by using
 
 This will require a new method which converts multivariate polynomials to univariate polynomials efficiently (using the given encoding to the variables). Also, I would need evaluation methods ready before multiplication can be done.
 
-```c++
+```
 (MultivariateRat) mul_poly(f, g)
 
 eg.	mul_poly(x*y, x^2 - y + z)
@@ -486,7 +518,7 @@ According to the current polynomial class structure in SymEngine, polynomials wi
 
 The only difference between the `UnivariateInt` and the `UnivariateRat` class will be that the rational class, will store a map from degree to a **pair of numbers**.
 
-```c++
+```
 typedef map<unsigned, pair<intclass, intclass> > map_uint_pair_mpz 
 ```
 
@@ -498,7 +530,7 @@ The same idea can be used for the Multivariate class as well. Ideally, we should
 
 ###Seamless operation with the rest of SymEngine
 
-As in Sympy, the polynomial class and other symbolics must seamless operate with one another. Whenever basic operations occur between a `Basic` and a `Polynomial`, it must be checked wether the resulting expression can be represented using `Polynomial`. For eg. `add(x, Poly(x**2 + x))` should give `Poly(x**2 +2x)` instead of creating an instance of the `Add` class. For this to happen, we need a helper function `can_be_poly` which will tell us if the other operand can be converted to a polynomial or not. If it can, the result should always be a polynomial for basic operations.
+As in Sympy, the polynomial class and other symbolics must seamless operate with one another. Whenever basic operations occur between a `Basic` and a `Polynomial`, it must be checked whether the resulting expression can be represented using `Polynomial`. For eg. `add(x, Poly(x**2 + x))` should give `Poly(x**2 +2x)` instead of creating an instance of the `Add` class. For this to happen, we need a helper function `can_be_poly` which will tell us if the other operand can be converted to a polynomial or not. If it can, the result should always be a polynomial for basic operations.
 
 The `can_be_poly` function can be even given a form of `convert_to_poly` for constructing polynomial instances out of `Basic` instances consisting of `Mul`,`Pow` and `Add`. Another functionality that can be implemented is a `poly_to_basic` which does the reverse of the above mentioned function. It converts polynomial instances to `Basic`.
 
@@ -548,42 +580,52 @@ I will also maintain a blog so that mentors can regulate my work, and also monit
 * Add in wrappers for Multiplication and Division, using the two libraries
 
 ####Week 4
+
 * Discuss with @certik and @bluescarni about the GCD algorithm, and implement it for the class
 * Implement the derivative and integral functions
 
 ####Week 5
-* Add in wrappers for Factorization of polynomials, using the two libraries
+
 * Add in wrappers for GCD, using the two libraries
+* Add in wrappers for Factorization of polynomials, using FLINT
 
 ####Week 6
+
 * Implement interpolation and multi-point evaluation for the class, also write tests and increase overall coverage of the whole module
 
 ####Week 7
+
 * Wind up all the leftover work for the the whole of the univariate class
 * Finish up basic algorithms and get all wrappers for the univariate class up and running
 * Benchmark the performance of other libraries (via wrappers) with SymEngine's own implementation for each method
 
 ####Week 8
+
 * Work on integrating the univariate polynomial class with the rest of the SymEngine symbolics
 * Start working on the multivariate polynomial class (or refactor it if already merged in by the UC Davis team)
 
 ####Week 9
+
 * Benchmark `MultivariateUniPoly` against `UnivariateIntPoly` extensively, to see if the former can be used as a superclass or not
 * Work on a `MultivaraiteRatPoly`. Again, the progress will depend on how the rational class fared in the univariate counterpart
 
 ####Week 10
+
 * Work on  optimizing the internal structure of the multivariate polynomial
 * Add basic functionality like addition and subtraction
 * Improve test coverage
 
 ####Week 11
+
 * Write function for integrals and derivatives
 * Finish up all required helper functions, so the class is complete as is
 
 ####Week 12
+
 * Write up the remaining functions for the multivariate class including Evaluation, Multiplication and Division
 
 ####Week 13
+
 * Finish off the module, by adding functions to interface multivariate polynomials with the rest of SymEngine
 * Wrap up the whole module, and finish off any leftover work
 * Benchmark the performance of the module, and compare statistics.
