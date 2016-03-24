@@ -44,6 +44,8 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Kshitij Saraogi: Solvers: Extending Solveset]]
 
+* [[GSOC 2016 Rehas Mehar Kaur Sachdeva: Series Expansion]]
+
 * [[GSoC 2016 Application Anish Shah: Assumptions]]
 
 * [[GSoc 2016 Application Subham Tibra: Implement Holonomic Functions]]
