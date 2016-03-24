@@ -8,7 +8,7 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Siddharth Bhat: Haskell Bindings to SymPy Engine]]
 
-* [GSoC 2016 Application Rishabh Daal: Risch algorithm for symbolic integration](https://docs.google.com/document/d/11BhoOXhmWZtPAmI79HGgWqdIu00GwY2nvFtlngDeBuM/edit?usp=sharing)
+* [GSoC 2016 Application Rishabh Daal: Risch algorithm for symbolic integration](https://drive.google.com/file/d/0B5fEq5IWDwUNVEdqMlVmYS1USUE/view?usp=sharing)
 
 * [[GSoC 2016 Application Aman Deep: Implementing a Formula input widget for Sympy in Jupyter Ipython Notebook]]
 
