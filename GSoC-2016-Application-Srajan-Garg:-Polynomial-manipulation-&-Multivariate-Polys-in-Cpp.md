@@ -64,6 +64,7 @@ I was already aware of Sympy, and was introduced to SymEngine by [Sumith](https:
 **Editor** : SublimeText 3
 
 ###Programming experience
+// show off more
 I have been programming in C++ for the past two years, and have greatly improved my knowledge from when I began. I am also fairly experienced in Python having used it for about one and a half years. I use C++ in competitive coding exercises. I have also developed an 8 Ball Pool Game using the Box2D physics library. I have also written various python apps/ web-apps which I made mainly for personal use. I am also familiar with git  for version control, and also familiar with most of the workflow associated with it.  Apart from this I am also experienced with makefiles, PHP, MATLAB/Octave and Latex.
 
 ###Contributions to SymEngine/Sympy
@@ -100,7 +101,7 @@ Also, discussions with the mentors led to possibly wrapping FLINT and Piranha fo
 
 Implementation of a fast and robust polynomial class forwards the progress in other features like Solvers, Integrals and Series Expansions too.
 
-//maybe add in Factorization by flint and piranha
+//poly squaring/powering
 ----------
 
 #Discussions
@@ -143,7 +144,7 @@ UnivariateIntPolynomial ppoly_to_symunipoly()
 ppoly symunipoly_to_ppoly()
 ``` 
 
-Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::polynomials`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
+Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::UnivariatePolynomial`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
 
 ----------
 
@@ -171,10 +172,23 @@ The actual function format will probably remain the same.
 
 #####Piranha
 
-After converting the `SymEngine::polynomials` to `piranha::polynomial`, we can directly use the `*` operator to compute the multiplication, as Piranha has overloaded it. 
+After converting the `SymEngine::UnivariatePolynomial` to `piranha::polynomial`, we can directly use the `*` operator to compute the multiplication, as Piranha has overloaded it. 
 
 #####FLINT
 
+We must first convert the `SymEngine::UnivariatePolynomial` to either `fmpz_poly` or `fmpq_poly` depending on the coefficients and how the rational class spans out. After that, 
+
+```
+// do not exist for fmpq
+void fmpz_poly_mul_karatsuba(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)  // Karatsuba algorithm
+void fmpz_poly_mul_KS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Kronecker algorithm
+void fmpz_poly_mul_SS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Schonhage-Strassen
+
+// exists for both fmpq and fmpz
+void fmpz_poly_mul (fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)            // chooses best one auto
+```
+
+We then convert `res` back to a `SymEngine::UnivariatePolynomial`.
 
 Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perform better than FLINT & Piranha which do not use the multi point kronecker scheme at all. (//confirm this)
 
@@ -208,6 +222,16 @@ to fast calculate the remainder and quotient.
 
 #####FLINT
 
+The multiplication functions in flint are very similar.
+
+```
+// do not exist for fmpq
+void fmpz_poly_divrem_basecase(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)  // trivial division
+void fmpz_poly_divrem_divconquer(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)// using divide & conque
+
+// exists for both fmpq and fmpz
+void fmpz_poly_divrem(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)           // auto best choice
+```
 
 ###GCD & LCM
 
@@ -246,15 +270,16 @@ eg.	lcm_poly(x^2 - 1, x + 2)
 ```
 
 #####Piranha
-After converting to both the polynomials to piranha::polynomial, we can use
-
-#####FLINT
+After converting to both the polynomials to `piranha::polynomial`, we can use
 
 ```
 ppoly gcd(const ppoly &a, const ppoly &b, algorithm)
 ```
 
-to calculate the GCD of the two polynomials. The `algorithm` parameter determines which GCD algorithm piranha will use. Currently it has two algorithms, "Subresultant PRS" and the "Heuristic GCD". By default Piranha tries the heuristic algorithm first, and if that fails, it tries the subresultant algorithm. Of course, the LCM can be calculated as mentioned above.
+to calculate the GCD of the two polynomials. The `algorithm` parameter determines which GCD algorithm piranha will use. Currently it has two algorithms, "Subresultant PRS" and "Heuristic GCD". By default Piranha tries the heuristic algorithm first, and if that fails, it tries the subresultant algorithm. Of course, the LCM can be calculated as mentioned above.
+
+#####FLINT
+
 
 
 ###Derivatives and Indefinite Integrals
@@ -316,6 +341,15 @@ Polynomial factorization is useful in all types of computations especially in a 
 Piranha does not currently support polynomial factorization at all.
 
 #####FLINT
+FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
+
+FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A desnse representation will perform poorly for sparse polynomials. eg.
+
+```
+x^10000 + x^5000 + 1
+```
+
+Thus besides conversion from `SymEngine::UnivariatePolynomial` to `FLINT:polynomial` we also need to check the sparse-ness of the polynomial. We should only use FLINT if the sparseness is below a certain level.
 
 ----------
 
@@ -338,7 +372,9 @@ So, `3*x^2*y^3 + 2*x^3*y^2 + x^2*y - x*y^2 + 3` will be stored in the order
 3   ->  -x*y^2  ->  x^2*y    ->    3*x^2*y^3   ->    2*x^3*y^2
 ```
 
-Also, after taking derivative, evaluating and addition/subtraction of multivariate polynomials, one or more variables may disappear from it, and this too needs to be updated. A helper method can also be made for this purpose, and can be used elsewhere. 
+Also, after taking derivative, evaluating and addition/subtraction of multivariate polynomials, one or more variables may disappear from it, and this too needs to be updated. A helper method can also be made for this purpose, and can be used elsewhere.
+
+FLINT & Piranha currently do not support any operations pertaining to multivariate polynomials yet (though Pirahna is capable of representing them). Thus, no interfacing need be done for these functions.
 
 ###Goal
 
@@ -472,7 +508,7 @@ Though I do not know how this class will be implemented, I plan to help in it's 
 
 #Timeline
 
-I also plan to do an internship at a local startup here in Mumbai, along with the Summer of Code. I will still be able to devote 38 hours a week to this project. I plan to spend 4 hours per weekday and 18 hours on the weekend on getting the project complete.
+I also plan to do an internship at a local startup here in Mumbai, along with the Summer of Code. I will still be able to devote 36 hours a week to this project. I plan to spend 4 hours per weekday and 16 hours on the weekend on getting the project complete.
 My summer break starts at the end of April. While I believe my internship starts in the first week of May. I can use this time to get a head start into the tasks at hand too. Also, I can efficiently use the time before the summers to gather all the necessary information and details on my project, so I can begin work without any delays. My internship will end by July second week, so I dedicatedly work from there onwards too.
 
 I will also maintain a blog so that mentors can regulate my work, and also monitor my progress.
@@ -487,52 +523,57 @@ I will also maintain a blog so that mentors can regulate my work, and also monit
 ####Week 1
 
 * Implement Fast Fourier Transform for multiplication and the above mentioned KS2 algorithm
-* Introduce the `UnivariateRatPolynomial` class and model the functions and methods
+* Add tests and benchmark against old `mul_poly`
 
 ####Week 2
+
+* Introduce the `UnivariateRatPolynomial` class and model the functions and methods
 * Benchmark the `UnivariateRatPolynomial` class against `UnivariateIntPolynomial` on processing only integer coefficient polynomials. This will determine how the class shapes up in the future. From this point on, the functions will be implemented for both the classes (i.e. if `Int` class still exists)
 * Implement the fast division algorithm for the class
 
 ####Week 3
-* Discuss with @certik and @bluescarni about the GCD algorithm, and implement it for the class. The GCD algorithm was recently developed for Pirahna
-* Implement the derivative and integral functions
+
+* Also start setting up basic wrappers to both the libraries
+* Add in wrappers for Multiplication and Division, using the two libraries
 
 ####Week 4
-* Implement interpolation and multi-point evaluation for the class, also write tests and increase overall coverage of the whole module
+* Discuss with @certik and @bluescarni about the GCD algorithm, and implement it for the class
+* Implement the derivative and integral functions
 
 ####Week 5
-* Start working on the factorization of univariate polynomials. Discuss the final implementation scheme for it
-* Parallely, start working on the optional core for the class, i.e. the dense polynomial representation of the class
+* Add in wrappers for Factorization of polynomials, using the two libraries
+* Add in wrappers for GCD, using the two libraries
 
 ####Week 6
-* Wind up all the leftover work for the the whole of the univariate class
-* Finish up basic algorithms for the optional core (dense implementation)
+* Implement interpolation and multi-point evaluation for the class, also write tests and increase overall coverage of the whole module
 
 ####Week 7
+* Wind up all the leftover work for the the whole of the univariate class
+* Finish up basic algorithms and get all wrappers for the univariate class up and running
+* Benchmark the performance of other libraries (via wrappers) with SymEngine's own implementation for each method
+
+####Week 8
 * Work on integrating the univariate polynomial class with the rest of the SymEngine symbolics
 * Start working on the multivariate polynomial class (or refactor it if already merged in by the UC Davis team)
 
-####Week 8
+####Week 9
 * Benchmark `MultivariateUniPoly` against `UnivariateIntPoly` extensively, to see if the former can be used as a superclass or not
 * Work on a `MultivaraiteRatPoly`. Again, the progress will depend on how the rational class fared in the univariate counterpart
 
-####Week 9
+####Week 10
 * Work on  optimizing the internal structure of the multivariate polynomial
 * Add basic functionality like addition and subtraction
 * Improve test coverage
 
-####Week 10
+####Week 11
 * Write function for integrals and derivatives
 * Finish up all required helper functions, so the class is complete as is
 
-####Week 11
+####Week 12
 * Write up the remaining functions for the multivariate class including Evaluation, Multiplication and Division
 
-####Week 12
-* Finish off the module, by adding functions to interface multivariate polynomials with the rest of SymEngine
-* If time permits, start writing the optional core (dense) for the multivariate counterpart and also corresponding functions
-
 ####Week 13
+* Finish off the module, by adding functions to interface multivariate polynomials with the rest of SymEngine
 * Wrap up the whole module, and finish off any leftover work
 * Benchmark the performance of the module, and compare statistics.
 * Noting down where the shortcomings and scopes of improvement for the module
