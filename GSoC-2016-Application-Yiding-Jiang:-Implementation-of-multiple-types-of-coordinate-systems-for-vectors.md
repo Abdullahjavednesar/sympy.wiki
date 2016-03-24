@@ -13,14 +13,14 @@ My primary coding platform is Mac OSX, but I also own a computer with
 Windows 8 and Ubuntu 14.04 dual boot which I use for robotic research.
 I use Sublime Text 2 for the majority of my work because of its simplicity,
 flexibility, handy plugins, and its availability across all the platforms.  
-For the same reason, I also favor vim and use it for ssh sessions etc.
+For the same reason, I also favor vim and use it for ssh sessions.
 
 I am proficient in Python, Java, and C. I have made an Android App that captures
 pictures of food and query a database implemented with Azure to return the calorie content of food, and a local
 version control system that resembles simplified git (so I am quite familiar with 
 the basic structure of git). For python, I have built an object oriented game that 
 resembles Plants vs Zombies and also several PacMan AI's that complete various
-objectives. I also use python in my undergraduate research where I try to optimize humanoid robot's
+objectives. I also use python in my undergraduate research where my task is to optimize humanoid robot's
 action in respond to natural speech commands.  
 To be completed.
   
