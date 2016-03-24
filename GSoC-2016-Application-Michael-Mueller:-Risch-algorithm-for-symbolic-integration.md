@@ -24,7 +24,7 @@ Project Details
 ---------------
 Abstract
 ~~~~~~~~
-
+Integral calculus is a highly important branch of mathematics that has wide-reaching applications to physics, engineering, statistics, and many other fields. However, symbolic integration is often difficult or impossible to do by hand, even for relatively simple functions, and necessary steps in indefinite integration often exceed the scope of elementary integration techniques. The goal of my project will be to complete a SciPy implementation of the Risch algorithm, a powerful procedure that determines whether an integrable function has an elementary antiderivative, and if so, computes the antiderivative.
 
 Detailed Description
 ~~~~~~~~~~~~~~~~~~~~
