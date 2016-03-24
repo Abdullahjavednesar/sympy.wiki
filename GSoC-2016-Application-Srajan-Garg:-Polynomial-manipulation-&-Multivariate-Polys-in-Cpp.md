@@ -265,9 +265,9 @@ SymEngine currently has no class for Multivariate Polynomials. From the discussi
 
 I will make this class for either the rational coefficients or integer coefficients depending on how things have shaped up with the univariate counterpart. The class will have the following structure : 
 
- - A dictionary : The keys of the dictionary can be thought of as the tuple formed by the powers of the variables in each term. The values will be the coefficients associated with said term. The representation of tuples will be discussed below.
- - Symbols : The number of variables, and the symbols associated with them. Also, these variables will be indexed, so there is some sort of ordering within them.
- - Constructor methods and other internal methods.
+* A dictionary : The keys of the dictionary can be thought of as the tuple formed by the powers of the variables in each term. The values will be the coefficients associated with said term. The representation of tuples will be discussed below.
+* Symbols : The number of variables, and the symbols associated with them. Also, these variables will be indexed, so there is some sort of ordering within them.
+* Constructor methods and other internal methods.
 
 Canonicalization will have a very similar approach as the univariate counterpart. The tuples will be stored in increasing order of sum, ties being decided by which term has a smaller power on the variables in order. 
 
@@ -294,10 +294,10 @@ For example, `3*x^2*y^4 - x^3` will be represented as `{(2, 4): 3, (3, 0): -1}`,
 
 As mentioned by the ideas page, we can substitute the tuple by packing it into a single integer (say a 128 bit machine int). This provides a faster map (`int` -> `int`), and also some operations become simpler (multiplication fof monomials just becomes addition of integers). But this ideas also has many limitations.
 
- - If the degree of a particular variable in the monomial exceeds the allocated amount of bits, in the integer
- - Uneven distribution of bits for variables (say we have 128 bits, and 5 variables)
+* If the degree of a particular variable in the monomial exceeds the allocated amount of bits, in the integer
+* Uneven distribution of bits for variables (say we have 128 bits, and 5 variables)
 
- There might be even more issues to address, before this scheme actually becomes a reality. Many logistics will have to be mapped before such a optimization can be done. 
+There might be even more issues to address, before this scheme actually becomes a reality. Many logistics will have to be mapped before such a optimization can be done. 
 
 
 ###Addition & Subtraction
