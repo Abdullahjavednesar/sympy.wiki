@@ -82,6 +82,12 @@ The arrow keys or mouse  are used to move the cursor in the input box.
 For entering Math Symbols, MathQuill takes input in latex. For example: to enter an integration sign in mathquill, the we need to type `\int`  
 
 I have already made a prototype MathQuill Widget in Jupyter. It is working fine.  
+
+Here is a screenshot:  
+  
+  ![widget_prototype](https://3.bp.blogspot.com/-YM5_wqtV17I/VvMybG2HPJI/AAAAAAAABiU/dA6d77hbvBw9IeSmnJ2tK9APlExBZz-vA/s1600/final.png)  
+
+  
 Here is the link to the code: http://nbviewer.jupyter.org/gist/hiamandeep/bdbf23e83a554d643371   
 Note: to run the notebook, you will need to download my file from the link and run it locally (First, install Jupyter ) or run it on https://try.jupyter.org/   
 
