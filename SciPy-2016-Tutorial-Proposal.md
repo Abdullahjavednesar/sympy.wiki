@@ -56,9 +56,8 @@ support for net-neutrality in India ultimately leading to a prohibition on Zero
 Rating.
 
 
-
 ### Sartaj Singh
-Sartaj is a developer with SymPy. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'.
+Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'. Sartaj also assisted with the SymPy workshop at PyCon India, 2015.
 
 ## Please provide detailed setup instructions for all necessary software. * 
 
