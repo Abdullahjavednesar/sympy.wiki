@@ -6,11 +6,31 @@
 **Github**: [shravanpatel5](https://github.com/shravanpatel5)<br/>
 
 ##Background and Programming Skills
-I am Shravan Patel. I am currently pursuing second year B.Tech in Computer Science and Engineering at Indian Institute of Technology, Mandi. My field of interest include Competitive Programming, Mathematics and Electronics.  I am new in Open Source Software Development. I heard my senior telling "Competitive Programming is not everything, you should contribute to Open Source Softwares". That increased my interest in Open Source Software Development. 
+I am Shravan Patel. I am currently pursuing second year B.Tech in Computer Science and Engineering at Indian Institute of Technology, Mandi. My field of interest include Competitive Programming, Mathematics and Electronics. Few months ago, I heard my senior telling "Competitive Programming is not everything, you should contribute to Open Source Softwares". That increased my interest in Open Source Software Development and I started contributing in Open Source Softwares. 
 <br><br> 
-I code in C, C++ and Python. I have taken course of Ordinary Differential Equations in my 1st semester and worked good in it. I use python since my first semester. I have made two websites as a project using PHP, HTML, CSS and JavaScript. I am intermediate in Python. Code in python is 5 times shorter than code in any other language. That's very cool. In built Dictionary, no memory management, too many standard libraries, For..else syntax and many other things that I liked most. 
+I code in C, C++ and Python. I make websites using PHP, HTML, CSS and JavaScript. I have taken course of Ordinary Differential Equations in my 1st semester and worked good in it. I use python since my first semester. I am intermediate in Python. Code in python is 5 times shorter than code in any other language. That's very cool. In built Dictionary, no memory management, too many standard libraries, For..else syntax and many other things that I liked most. 
+<br><br>
+Truly speaking, I started finding lack of any feature in sympy just 1 or 2 weeks ago. I was surprised after knowing that almost all functions of all areas of mathematics are implemented. I installed it on my laptop and started using it. I liked Sympy's integration most. I only had to type an equation and i got an answer.
+```
+>>>integrate(sec(x)-tan(x)*tan(x))
 
-##Project Idea
+x − log(sin(x)−1)/2 + log(sin(x)+1)/2 − sin(x)/cos(x)
+```
+  
+   
+
+##Contributions to sympy
+* Unmerged :  [#10904](https://github.com/sympy/sympy/pull/10904)  <br><br>
+Added some functions for efficiently finding the maximum power of a number x that divides a factorial of y without calculating factorial of y <br>
+e.g. Finding trailing zeros in 10000 factorial<br>
+```
+>>>max_pow_in_factorial(10000,10)
+
+2499
+```
+
+  
+##Project Idea 
 
 ###Abstract
 The implementation of the current ODE solver in sympy was started by Aaron Meurer as his GSoC Project in 2009. Currently, SymPy's ODE solver has many methods to solve differential equations. But there are many methods that are not implemented. My project proposal would be dealing with the implementation of these three features.
