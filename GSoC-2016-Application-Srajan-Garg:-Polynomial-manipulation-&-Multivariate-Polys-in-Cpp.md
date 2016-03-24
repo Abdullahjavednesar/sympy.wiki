@@ -4,8 +4,10 @@
   * [Platform details](#platform-details)
   * [Programming experience](#programming-experience)
   * [Contributions to SymEngine/Sympy](#contributions-to-symenginesympy)
-* [Project Overview](#project-overview)
+* [Project Overview](#the-project)
 * [Discussions](#discussions)
+* [FLINT](#flint)
+* [Piranha](#piranha)
 * [Univariate Polynomials](#univariate-polynomials)
   * [Overview](#overview-1)
   * [Multiplication](#multiplication)
@@ -14,7 +16,6 @@
   * [Derivatives and Indefinite Integrals](#derivatives-and-indefinite-integrals)
   * [Multipoint evaluation](#multipoint-evaluation)
   * [Interpolation](#interpolation)
-  * [Factorization](#factorization)
 * [MultiVariate Polynomials](#multivariate-polynomials)
   * [Overview](#overview-2)
   * [Goal](#goal)
@@ -26,7 +27,7 @@
 * [Additional Goals](#additional-goals)
   * [Class for Rational coefficients (as a replacement)](#class-for-rational-coefficients-as-a-replacement)
   * [Seamless operation with the rest of SymEngine](#seamless-operation-with-the-rest-of-symengine)
-  * [Implement an alternate dense core for the class](#implement-an-alternate-dense-core-for-the-class)
+  * [Functionality for general coefficient class](#functionality-for-general-coefficient-class)
   * [SymEngine's own Integer Class](#symengines-own-integer-class)
 * [Timeline](#timeline)
 
@@ -79,7 +80,7 @@ I have been programming in C++ for the past two years, and have greatly improved
 
 * [Redid](https://github.com/symengine/symengine/pull/863) the `mul_poly` function of the Univariate class, and also made smaller changes (pending)
 
-* [Set up](https://github.com/symengine/symengine/pull/882) clang-format for SymEngine, to keep consistent formatting throughout the code base (pending)
+* [Set up](https://github.com/symengine/symengine/pull/882) clang-format for SymEngine (on Travis), to keep consistent formatting throughout the code base (pending)
 
 * [Worked](https://github.com/symengine/symengine/pull/733) on creating creating code quality checks through a python script
 
@@ -95,15 +96,51 @@ SymEngine currently has two univariate polynomial class, which lack much needed 
 
 Also a good CAS must have fast implementations of multivariate polynomials. I would like to add a efficient multinomial class for SymEngine, following the same pattern as that of the univariate case. I would also like to play with the idea of multivariate polynomials being the **super class** of univariate polynomials. This would ensure that multivariate polynomials are as fast as our univariate polynomials, and univariate polynomials are just a special case with only one variable.
 
+Also, discussions with the mentors led to possibly wrapping FLINT and Piranha for even faster methods for polynomials with integer and rational coefficients (discussed below). I also plan to complete this interfacing with the other two libraries.
+
 Implementation of a fast and robust polynomial class forwards the progress in other features like Solvers, Integrals and Series Expansions too.
 
 ----------
 
 #Discussions
 
-After discussions with [Isuru](https://github.com/isuruf), he explained to me that it is still not sure whether SymEngine should focus on polynomials with integer and rational coefficients. He feel that this should be left for a specialized polynomial library like flint or piranha. I had written most of this proposal before I got to know of this, hence most of my proposal focuses on integer and rational coefficient polynomials. However, if it is decided that flint/piranha are to be used, I can also write wrappers for these libraries to interface with SymEngine.
+After discussions with [Isuru](https://github.com/isuruf), he explained to me that it is still not sure whether SymEngine should focus on polynomials with integer and rational coefficients. He feels that this should be left for a specialized polynomial library like flint or piranha. However, I had written most of this proposal before I got to know of this, hence most of my proposal focuses on integer and rational coefficient polynomials. I believe that SymEngine should have it's own implementations of the methods, with FLINT and Piranha being optional (for even  faster computation). So, the proposal deals with the SymEngine implementation, as well as how it will be interfaced with Piranha and FLINT.
 
-Also, writing interfaces for the seamless operation of the polynomial classes should not take more than 2 weeks. I have not yet accommodated when I will write these interfaces for Piranha and Flint (as it is not decided, if this even has to be done). Whatever be the case, I will adjust my timeline accordingly.
+The main idea here is, if a user really wants fast computations they may optionally install Piranha and/or FLINT. Otherwise, they can use the (a little) slower SymEngine functions. For use with the other libraries, SymEngine's polynomials must be converted to the other libraries' structure before the algorithm can be used.
+
+----------
+
+#FLINT
+
+
+----------
+
+#Piranha
+
+Pirahna is currently used by SymEngine for `SeriesBase` class. It is an optional dependency. Piranha has recently added functionality for many polynomial operations like Division and GCD.
+
+Piranha's main class is the `piranha::polynomial` class.
+
+```
+piranha::polynomial<Cf, Key>
+
+  Cf  : The coefficient type. We may choose to use either
+        piranha::integer, piranha::rational or SymEngine::integer_class
+        depending on the polynomial to be constructed.
+
+  Key : The monomial to be used. (piranha::monomial)
+
+```
+
+Most of the conversion to polynomialial can already be seen in the `SeriesBase` module. Anyhow, we'll need to make a dedicated function for the conversion of a SymEngine polynomial instance to a Piranha polynomial instance (and vice versa).
+
+```
+UnivariateIntPolynomial ppoly_to_symunipoly()
+
+ppoly symunipoly_to_ppoly()
+``` 
+
+Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::polynomials`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
 
 ----------
 
@@ -222,47 +259,6 @@ eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
 	2x^2 + x
 ``` 
 The function will throw an error, when interpolating such a function isn't possible.
-
-###Factorization
-
-Polynomial factorization is useful in all types of computations especially in a future Solver module. Factorization is done in steps, the first two being Square-Free factorization and Distinct-Degree factorization. This does not completely cover the whole topic of polynomial factorization, as it's not the main aim of my project.
-
-#####Square free factorization
-
-A square-free polynomial is a polynomial that is not a multiple of the square of a non unit factor. In layman's terms a square-free polynomial a polynomial with no repeated roots. A square-free factorization of a polynomial is a factorization into powers of square-free factors.
-
-```
-f = f1 * f2^2 * ... * fn^n
-```
-
-where each `fi` is square free. Also, each of them are pairwise co-prime. This is a very common polynomial manipulation problem. I will use the fast and popular Yun's [algorithm](https://en.wikipedia.org/wiki/Square-free_polynomial#Yun.27s_algorithm).  A small write-up on the algorithm is also given in this [paper](http://people.mpi-inf.mpg.de/~csaha/lectures/lec7.pdf).
-
-The result is returned as a list in Sympy, where the first element is `f1`, second element is `f2` and so on. But I believe for larger and sparser polynomials, the square free decomposition may also be sparse. So, another alternative to returning a vector of polynomials, is to return a dictionary. The keys in this dictionary are the powers of each polynomial and the values are the polynomials themselves. This will have to be discussed with mentors.
-
-```
-(list/dict) square_free_factorize(f)
-
-eg. square_free_factorize(x^5 - x^4 + 6x^3 - 6x^2 + 9x - 9)
-	[1, x - 1, x^2 + 3]
-			or
-	{1: x - 1, 2: x^2 +3}
-```
-
-Another useful function will be
-
-```
-(bool) is_square_free(f)
-```
-
-which indicates whether a polynomial is square free or not.
-
-#####Distinct degree factorization
-
-This method splits an already **square-free** polynomial into a product of polynomials whose irreducible factors all have the same degree. [This](https://en.wikipedia.org/wiki/Factorization_of_polynomials_over_finite_fields) wikipedia page provides some pseudo code, while [this](https://www.student.cs.uwaterloo.ca/~cs487/handouts/script10.pdf) lecture discusses the algorithm in detail. The same argument regarding the choice of returned data structure can be made here.
-
-```
-(list/dict) distinct_degree_factorize(f)
-```
 
 ----------
 
@@ -404,15 +400,9 @@ The `can_be_poly` function can be even given a form of `convert_to_poly` for con
 
 This will mainly induce changes in `add`, `sub`, `mul`, `div`, `pow`. These are basically all the operations that can be performed on polynomials, which **may** still result in a polynomial. Only after these seamless operations are implemented, the SymEngine polynomial module can be said to be complete. I will need guidance from mentors on how this integration has to be done, and also have to read up the Sympy code base to see how it's implemented there.
 
-###Implement an alternate dense core for the class
-Another feature is to implement a dense core for all the classes implemented above. 
-This simply involves an array for Univariate polynomials. Sympy also has both the internal implementations for it's polynomial class. It also chooses which implementation to use, depending on the type of polynomial it is dealing with it.  
-
-I will need feedback and ideas from mentors about how this core can be switched from within the class. Also, new functions will have to be defined for dense polynomial representation too. Apart from this, I'll require a function to inter convert the two forms, and also a classifier function which decides which core is better to use for which polynomial.
-
 ###Functionality for general coefficient class
 
-The `UnivariatePolynomial` class deals with polynomials with symbolic coefficients. This class is still not complete and is missing functionality like division, interpolation (in terms of symbolic points) and GCD. Though these cannot be optimized like for integer and rational coefficients, a simple implementation is required. Also just like the other classes, this class should have seamless operations with the rest of the SymEngine symbolics. We also need a similar class for the multivariate counterpart, too.
+The `UnivariatePolynomial` class deals with polynomials with symbolic coefficients. This class is still not complete and is missing functionality like division, interpolation (in terms of symbolic points) and GCD. Though these cannot be optimized like for integer and rational coefficients, a simple implementation is required. Also just like the other classes, this class should have seamless operations with the rest of the SymEngine symbolics. We also need to implement a similar class for the multivariate counterpart, too.
 
 ###SymEngine's own Integer Class
 
