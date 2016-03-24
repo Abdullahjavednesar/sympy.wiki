@@ -100,6 +100,7 @@ Also, discussions with the mentors led to possibly wrapping FLINT and Piranha fo
 
 Implementation of a fast and robust polynomial class forwards the progress in other features like Solvers, Integrals and Series Expansions too.
 
+//maybe add in Factorization by flint and piranha
 ----------
 
 #Discussions
@@ -112,6 +113,7 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 #FLINT
 
+wubba luba dub dub
 
 ----------
 
@@ -153,14 +155,28 @@ Currently in SymEngine, a `UnivariateIntPolynomial` class exists, which captures
 
 ###Multiplication
 
-Currently, the `UnivariateIntPolynomial` class, uses the Kronecker substitution trick to multiply two Univariate Polynomials. This algorithm works only for polynomial with integer coefficients, and will perform poorly for large coefficient polynomials.
+Currently, the `UnivariateIntPolynomial` class, uses the Kronecker substitution trick to multiply two Univariate Polynomials. To be more precise, the algorithm evaluates the polynomials at a **single** sufficiently large power of 2. After multiplying the values obtained, it is able to interpolate the coefficients of the new polynomial. These [slides](http://web.maths.unsw.edu.au/~davidharvey/talks/kronecker-talk.pdf) call this the KS1 algorithm.
+
+There exists another variant of this algorithm, called KS2. The basic idea remains the same, the only difference being that in KS2, polynomial evaluation happens at **four** carefully chosen points. The coefficients of the resulting polynomial are then interpolated using combinations of products from the previous evaluation. This [paper](http://arxiv.org/pdf/0712.4046v1.pdf) also gives an explanation of multi-point Kronecker substitution.
+
+We can see the relative performance of the KS2 algorithm with respect to KS1 below.
+
+![](http://i.imgur.com/hz1yX6K.png)
+
+Thus, we see that KS2 starts performing significantly better for polynomials with larger length (> 80). Thus I propose that the `mul_poly` implementation will switch between KS1 and KS2 depending on the length of the polynomials.  This will have to be carefully benchmarked, as to find a suitable switching point value.
 
 The Fast Fourier Algorithm for polynomial multiplication can also be added made as an optional core for multiplying `UnivariateIntPolynomial`. This algorithm also has to be used for the class with rational coefficients. This a very famous algorithm and many implementations and resources can be easily found for it.
 
 The actual function format will probably remain the same.
 
-######Piranha
-After converting to piranha::polynomial, we can directly use the `*` operator to compute the multiplication, as Piranha has overloaded it. (//confirm this) Piranha too uses kronecker substitution, same as SymEngine, so I feel it's better to stick with the SymEngine implementation.
+#####Piranha
+
+After converting the `SymEngine::polynomials` to `piranha::polynomial`, we can directly use the `*` operator to compute the multiplication, as Piranha has overloaded it. 
+
+#####FLINT
+
+
+Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perform better than FLINT & Piranha which do not use the multi point kronecker scheme at all. (//confirm this)
 
 ###Division
 
@@ -181,11 +197,17 @@ with `rev_k(P) = x^k * P(1/x)`. When `k` is the degree of the polynomial, `rev_k
 This algorithm assumes `g` to be a monic polynomial. What if an input `g` isn't monic? This gives rise to `UnivariateRationalPolynomial` class. I will discuss this later on in the project proposal.
 
 #####Piranha
+
 After converting to both the polynomials to piranha::polynomial, we can use
+
 ```
-pair<ppoly, ppoly> udivrem(const polynomial &n, const polynomial &d)
+pair<ppoly, ppoly> udivrem(const ppoly &n, const ppoly &d)
 ```
+
 to fast calculate the remainder and quotient.
+
+#####FLINT
+
 
 ###GCD & LCM
 
@@ -200,7 +222,7 @@ GCD(f, g):
 
 Where `mod` is calculated using our division algorithm. Since this program is tail recursive, we can also define a iterative function which produces the same result! This algorithm is however `O(N^2)`.
 
-The paper extends the algorithm to a 'Fast Extended Euclidean Algorithm' which not only calculates `r = GCD(f, g)` but also `s, t` such that `r = s*f + t*g`. And this is done via a divide and conquer strategy which reduces the time to almost linear. The complete algorithm has be specified on page 60.
+The paper extends the algorithm to a 'Fast Extended Euclidean Algorithm' which is done through a divide and conquer strategy which reduces the time to almost linear. The complete algorithm has be specified on page 60.
 
 The LCM of two polynomials is a polynomial, of the lowest possible degree, of which both the polynomials are a factor. The LCM can be easily calculated once the GCD function is implemented.
 
@@ -223,6 +245,18 @@ eg.	lcm_poly(x^2 - 1, x + 2)
 	x^3 + 2x^2 - x - 2
 ```
 
+#####Piranha
+After converting to both the polynomials to piranha::polynomial, we can use
+
+#####FLINT
+
+```
+ppoly gcd(const ppoly &a, const ppoly &b, algorithm)
+```
+
+to calculate the GCD of the two polynomials. The `algorithm` parameter determines which GCD algorithm piranha will use. Currently it has two algorithms, "Subresultant PRS" and the "Heuristic GCD". By default Piranha tries the heuristic algorithm first, and if that fails, it tries the subresultant algorithm. Of course, the LCM can be calculated as mentioned above.
+
+
 ###Derivatives and Indefinite Integrals
 
 Helper functions will be made which will return the derivate or indefinite integral of the polynomial with respect to constituent variable. These functions will be relatively easier to implement.
@@ -239,6 +273,9 @@ eg.	iintegral(2y^3 + y + 1)
 	(1/2)y^4 + (1/2)y^2 + y
 ```
 
+#####Piranha & FLINT
+Piranha and FLINT are not required! This is a simple symbolic calculation which is best handled by SymEngine itself.
+
 ###Multipoint evaluation
 
 This method deals with evaluating polynomials at more than one point at a time, and has wide number of applications in maths and physics. Standard evaluation of each of the given points gives rise to a `O(N^2)` algorithm. An almost linear time algorithm exists, as indicated by the paper [here](http://people.mpi-finf.mpg.de/~csaha/lectures/lec6.pdf). Another good explanation is provided [here](https://www.student.cs.uwaterloo.ca/~cs487/handouts/script07.pdf). It uses a divide and conquer algorithm. This will speed up the time to `O(MlogN)` where `M` is the order of time of multiplication. The same algorithm can be used for both Univariate and Multivariate polynomials.
@@ -250,6 +287,9 @@ eg.	f = x^2 - x
 	multi_eval_poly(f, {0, 1, 3, 7})
 	{0, 0, 6, 42}
 ```
+
+#####Piranha & FLINT
+Piranha and FLINT do not provide fast multipoint evaluation of polynomials as of now!
 
 ###Interpolation
 
@@ -265,6 +305,17 @@ eg.	interpolate_poly({0, 1, -1}, {0, 3, 1})
 ```
 
 The function will throw an error, when interpolating such a function isn't possible.
+
+#####Piranha & FLINT
+Piranha and FLINT do not provide fast multipoint evaluation of polynomials as of now!
+
+###Factorization
+Polynomial factorization is useful in all types of computations especially in a future Solver module. I do not plan to implement a factorization module for SymEngine. But I do plan to make wrappers for the other libraries which allow polynomial factorization.
+
+#####Piranha
+Piranha does not currently support polynomial factorization at all.
+
+#####FLINT
 
 ----------
 
