@@ -253,6 +253,7 @@ results at times. Example:
 
 Better support for Order term arithmetic
 ----------------------------------------
+This section will work on providing better support for Order term arithmetic, for example, for an expression of the order term of a series around a point that is not 0, like O((x - a)**3)).
 
 Asymptotic series
 -----------------
