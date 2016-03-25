@@ -58,6 +58,7 @@ I was introduced to Sympy and Open Source at the same time and was thrilled to k
 (**Unmerged**) [Fixed Issue UserWarning plot3d #10612](https://github.com/sympy/sympy/pull/10811)
 
 # Project
+I plan to give 6 hours a day to the project and I do not have any prior commitments. 
 ## Idea
 Sympy currently implements only Cartesian Coordinate System. The ideas of this project is to change the vector class such that it has the base class - Orthogonal Coordinate System and their subclasses which are various Coordinate Systems and implement their functionality like - Vector Algebraic Operations and Vector Calculus. We also need to write functions to convert the coordinates from one Coordinate System to another.
 
@@ -66,9 +67,13 @@ We can implement Vector Algebraic/Calculus Operations in 2 ways -
 First Way - Convert every Coordinate System into Cartesian System and then compute the operation. In this way, the function has to be rewritten for each Coordinate System.
 
 `def class SphericalCoordSys(Vector):`
+
  `def SphericalSysdot(self, other):`
+
    `v1 = convertCartesianSys(self)`
+
    `v2 = convertCartesianSys(other)`
+
    `return v1.CartesianSys(v2)`
 
 Note : This is not the exact code that would be written - just a pseudo code to explain the logic.
@@ -76,7 +81,9 @@ Note : This is not the exact code that would be written - just a pseudo code to 
 Second way - Write generic functions in the super class which can be implemented by each coordinate system.
 
 `def class Vector(BasisDependent):`
+
  `def dot(self,other,angle):`
+
   `return self*other*cos(angle)`
 
 Note : This is not the exact code that would be written - just a pseudo code to explain the logic.
