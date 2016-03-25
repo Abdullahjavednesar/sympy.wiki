@@ -32,7 +32,7 @@ Detailed Description
 
 ![](http://i.imgur.com/0uPbc7u.png)
 
-is a non-elementary function.
+is a non-elementary function. Despite the fact that not certain functions are non-elementary, a large fraction of functions encountered in practice are elementary and thus the Risch algorithm can efficiently answer the question of antidifferentiability for a broad class of input functions.
 Timeline
 --------
 ***Community bonding period (April 22 - May 22)***
