@@ -96,6 +96,8 @@ I am also familiar with git  for version control, and also familiar with most of
 
 * [Fixed](https://github.com/symengine/symengine/pull/854) a minor bug in the `LambertW` function
 
+* [Added](https://github.com/sympy/sympy/pull/10907) few more test cases for hyperbolic functions (pending)
+
 * [Fixed](https://github.com/sympy/sympy/pull/10708) bug related to printing of sets and intervals in Sympy (pending)
 
 ----------
@@ -133,7 +135,34 @@ Also FLINT uses expression templates for lazily evaluating expressions. This mea
 The wrapper deatils and function implementations are given in the FLINT documentation on [page 574](http://www.flintlib.org/flint-2.5.pdf#page=574) for `fmpz_polyxx` and [page 591](http://www.flintlib.org/flint-2.5.pdf#page=591) for `fmpq_polyxx`.
 
 ###Interconversion
+SymEgnine Polynomials can be converted into `fmpz_polyxx` by using strings, or by setting each and every coefficient.
+```
+fmpz_polyxx::fmpz_polyxx(const char * str) // using strings
 
+fmpz_polyxx::fmpz_polyxx(slong alloc_len)           // zero polynomial, allocated space
+void Fmpz_poly_target::set_coeff(slong i, fmpzxx l) // sets ith coefficient to l
+```
+
+Interconversion will be done by iterating over the dictionary of the SymEngine polynomial, either converting into string or setting coefficients one by one. (Will have to test to see which is faster).
+
+```
+fmpz_polyxx new_poly(dict.length());
+
+for(const auto &it : a.get_dict())
+    new_poly.set_coeff(it->first, it->second);
+```
+
+A similar strategy is to be used for conversion back to SymEngine polynomials.
+
+```
+fmpz_polyxx to_conv;       // the poly we want back in SymEngine
+
+for(i = 0; i < to_conv.length(); i++)
+    if (to_conv.get_coeff(i) != 0)
+        dict[i] = to_conv.get_coeff(i);
+```
+
+The SymEngine polynomial can now be constructed from the dictionary created.
 
 ###Shortfalls
 FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
