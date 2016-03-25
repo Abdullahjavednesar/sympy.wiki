@@ -18,20 +18,23 @@ My programming background extends back to 7th grade, when I discovered MIT’s e
 
 I have been using Python in particular for about four years, and I find it very useful as a language whenever high-level programming is appropriate. Although there is somewhat of a performance hit in using Python compared to more mid-level languages like C or C++, its ease of use and natural syntax have allowed me to program more quickly and with less propensity for error. I particularly enjoy the most distinctive, or “Pythonic”, aspects of Python, such as list comprehensions, generators, and lambda expressions. In fact, I’ve often found that when I return to C++ or Java after using Python for a while, I become annoyed at having to translate one of these features into a more cumbersome syntax. In my opinion, Python’s most useful language feature is the existence of iterables and functions relating to them. ``for i, elem in enumerate(elem_set): foo(elem, i)`` is far clearer and easier to use than the C++ equivalent ``for (std::set<int>::iterator it = elem_set.begin(); it != elem_set.end(); ++it) { foo(*it, it - elem_set.begin()); }`` and standard library functions like ``map()`` and ``zip()`` make it much simpler to operate on elements of a container.
 
-I am fairly comfortable with Cython and git. For patches contributed to SymPy, see https://github.com/sympy/sympy/pull/10889 (fixing a LaTeX printing issue, not yet merged).
+I am fairly comfortable with Cython and git. For a patch contributed to SymPy, see https://github.com/sympy/sympy/pull/10889, which fixed a LaTeX printing issue for commutators.
 
 Project Details
 ---------------
 Abstract
 --------
-Integral calculus is a highly important branch of mathematics that has wide-reaching applications to physics, engineering, statistics, and many other fields. However, symbolic integration is often difficult or impossible to do by hand, even for relatively simple functions, and necessary steps in indefinite integration often exceed the scope of elementary integration techniques. The goal of my project will be to complete a SciPy implementation of the Risch algorithm, a powerful procedure that determines whether an integrable function has an elementary antiderivative, and if so, computes the antiderivative.
+Integral calculus is a highly important branch of mathematics that has wide-reaching applications to physics, engineering, statistics, and many other fields. However, symbolic integration is often difficult or impossible to do by hand, even for relatively simple functions, and necessary steps in indefinite integration often exceed the scope of elementary integration techniques. The general approach in SciPy is to use the Risch-Norman algorithm, which is efficient from a time perspective but may fail to compute antiderivatives in certain cases. The goal of my project will be to complete a SciPy implementation of the Risch algorithm, a more powerful procedure that determines whether an integrable function has an elementary antiderivative, and if so, computes the antiderivative.
 
 Detailed Description
 --------------------
  
 Timeline
 --------
-:Community bonding period:
+:Community bonding period (April 22 - May 22)
+I will read through relevant portions of Bronstein's textbook *Symbolic Integration I: Transcendental Functions*, which describes the theory involved in the Risch algorithm.
+:Week 1 (May 23 - May 29)
+
 
 Additional Information
 ----------------------
