@@ -2,7 +2,7 @@
 
 ### SciPy 2016,  Austin, Texas • July 11-17, 2016
 
-* **DUE DATE: March 21, 2015**
+* **DUE DATE: March 25, 2015**
 * [Conference Website](http://scipy2016.scipy.org/ehome/146062/332930/?&&)
 * [Tutorial Submission Instructions](http://scipy2016.scipy.org/ehome/146062/332967/?&&)
 * [Financial Aid](http://scipy2016.scipy.org/ehome/146062/332948/?&&)
