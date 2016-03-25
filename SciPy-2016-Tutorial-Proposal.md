@@ -36,6 +36,11 @@ We expect attendees of this tutorial to have basic knowledge of Python and mathe
 ### Ondřej Čertík
 Ondřej is the original author of SymPy, that he started in 2007. He earned his Ph.D. in Chemical Physics from University of Nevada, Reno in 2012, then he started as a PostDoc at Los Alamos National Laboratory (LANL) and was converted to a staff scientist there a year later. Ondřej uses Fortran and C++ for high performance production codes and Python for visualization, symbolic and numeric computation, and other tasks. He has co-taught a tutorial on SymPy at the SciPy 2013 conference.
 
+
+### Aaron Meurer
+
+Aaron is the lead developer of SymPy. He work with Anthony Scopatz at ERGS. He used to work at Continuum Analytics on Anaconda and the conda package manager. He has co-taught tutorials on SymPy as previous SciPy conferences (2011, 2013, and 2014).
+
 ### Jason K. Moore
 Jason is a developer with both the SymPy and PyDy projects. He utilizes both packages to run optimal control algorithms for biomechanical systems, in particular data driven powered prosthetic designs. He is a strong proponent for Open Science and has a PhD in Mechanical and Aerospace Engineering from UC Davis. Jason has given numerous scientific talks, been an undergraduate lecturer, is a certified Software Carpentry instructor, and lead several scientific computing workshops including tutorials at PyCon and SciPy in the past.
 
@@ -58,6 +63,11 @@ Rating.
 
 ### Sartaj Singh
 Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved with the project for over an year. He also worked on a Google Summer of Code project with SymPy in 2015 'Improving the series package and limits in SymPy'. Sartaj also assisted with the SymPy workshop at PyCon India, 2015. He has also co-taught courses on Python.
+
+### Links to previous tutorials/talks
+* SymPy Tutorial | SciPy 2014: https://www.youtube.com/watch?v=Lgp442bibDM
+* SymPy Tutorial | SciPy 2013: https://www.youtube.com/watch?v=dAgShwIx72c
+* PyDy Tutorial | SciPy 2015: https://www.youtube.com/watch?v=mdo2NYtA-xY
 
 ## Please provide detailed setup instructions for all necessary software. * 
 
