@@ -10,7 +10,7 @@ I am Shravan Patel. I am currently pursuing second year B.Tech in Computer Scien
 <br><br> 
 I code in C, C++ and Python. I make websites using PHP, HTML, CSS and JavaScript. I have taken course of Ordinary Differential Equations in my 1st semester and worked good in it. I use python since my first semester. I am intermediate in Python. Code in python is 5 times shorter than code in any other language. That's very cool. In built Dictionary, no memory management, too many standard libraries, For..else syntax and many other things that I liked most. 
 <br><br>
-Truly speaking, I started finding lack of any feature in sympy just 1 or 2 weeks ago. I was surprised after knowing that almost all functions of all areas of mathematics are implemented. I installed it on my laptop and started using it. I liked Sympy's integration most. I only had to type an equation and i got an answer.
+I started finding lack of any feature in sympy few weeks ago. I was surprised after knowing that almost all functions of all areas of mathematics are implemented. I installed it on my laptop and started using it. I liked Sympy's integration most. I only had to type an equation and i got an answer.
 ```
 >>>integrate(sec(x)-tan(x)*tan(x))
 
@@ -53,12 +53,19 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 * Suppose `dy/dx = f(x,y)`. If `f(x,y)` is separable as `f(x,y) = φ(x)*ψ(y)` we can solve it using ode_saperable(). There is a very fast method to check whether `f(x,y)` is separable or not. <br><br>
 (1) Choose any `(x0, y0)` such that `f(x0, y0) != 0`. <br>
 (2) Construct the functions `φ(x) = f(x,y0)/f(x0,y0)` and `ψ(y) = f(x0, y)`. <br>
-(3) The equation is separable if and only if `f(x, y) = φ(x)*ψ(y)`. <br>
+(3) The equation is separable if and only if `f(x, y) = φ(x)*ψ(y)`. <br><br>
 
-**Solving Differential Equations in Terms of Bessel Functions**<br>
-*  The solutions of the differential equation `x^2(d^2 y)/(dx^2)+x(dy)/(dx)+(x^2-n^2)y=0` are called Bessel functions. `Jν(x)` and `Yν(x)` are called Bessel functions of first and second kind, respectively. For a Bessel function `Z_n(x)`, 
-`Z_(n+1)+Z_(n-1) = ((2n)/x)*Z_n` and `Z_(n+1)-Z_(n-1) = -2(d Z_n)/(dx)`. 
-*   
+**Solving Differential Equations in Terms of Bessel Functions**<br><br>
+  The solutions of the differential equation `x^2(d^2 y)/(dx^2)+x(dy)/(dx)+(x^2-n^2)y=0` are called Bessel functions. `Jν(x)` and `Yν(x)` are called Bessel functions of first and second kind, respectively. For a Bessel function `Z_n(x)`, 
+`Z_(n+1)+Z_(n-1) = ((2n)/x)*Z_n` and `Z_(n+1)-Z_(n-1) = -2(d Z_n)/(dx)`. <br><br>
+  Algorithm : <br> 
+* Suppose `Lin` is our ode. We can compute the singularities of `Lin` by factoring the leading coefficient of `Lin` and the denominators of the other coefficients into linear factors. <br>
+* For each singularity `s`, we compute ` ds = ∆(Lin, s) `. Isolate exp-apparent points with ` ds ∈ Z ` and differ between exp-regular singularities `Sreg` with `ds ∈ C` and exp-irregular singularities `Sirr` with `ds ∈ C[ts−1]\C` . <br>
+* We can use the exponent differences `ds` for `s ∈ Sirr` to compute candidates `F` for the parameter `f` up to a constant `c ∈ k`. <br>
+*  In all cases but the integer case we know at least one zero of `f` by picking some `s0 ∈ Sreg`. So we can also compute the missing constant `c` for each `˜f ∈ F`. <br>
+* The set `N` is a set of candidates for `ν`. When not in the integer case, we compute this finite set. `N` might depend on `f`. <br>
+* For each `f ∈ F` and each `ν ∈ N` compute `M = M(ν, f)`. <br>
+* For each `M` decide if gauge transformation is possible or not. If yes then solve it by a method present in paper. <br>
 
 **Solving second order ODE using Lie Groups and symmetric method**<br>
 <br>
@@ -73,12 +80,11 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 ( y1(∂η/∂y1) + y1*y1(∂ξ/∂y1) - η )*(∂h/∂y) + ( (∂^2η/∂y1^2) - y1(∂^2ξ/∂y1^2) - 2(∂ξ/∂y1) )*h*h +
 ( (∂η/∂y1) - y1(∂ξ/∂y1) -ξ )*(∂h/∂x) - (∂^2ξ/∂y^2)*(y1^3) - 2*(∂^2ξ/∂y*∂x)*y1*y1  + 2(∂^2n/∂y*∂x)y1 - y1(∂^2ξ/∂x^2) = 0 `
 
-* Find r and s.
-* Convert the equation into canonical co-ordinate system. 
+* Find `r` and `s`. The whole method is present in Cheb-Terrab's paper.
 
+* Convert the equation into canonical co-ordinate system. This would reduce it to the separable form, which can be solved using the separable method.
 
-
-
+* Re-substitute `r(x,y)` and `s(x,y)` in terms of `x` and `y`. We would get the solution in the original co-ordinate system.
 
 ###Implementation
 
@@ -86,11 +92,33 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 * First algorithm is to find `x0` and `y0`  in constant order for which `f(x0,y0)` is not zero. After that `φ(x)` and `ψ(y)` can be easily calculated and then by comparing `f(x,y)` to `φ(x)*ψ(y)` function will return false or `φ(x)` and `ψ(y)` with true. 
 
 **Solving Differential Equations in Terms of Bessel Functions**<br>
-* Ode module have a method to solve second order differential equations which are in Liouville form. Bessel equation and Liouville form are similar. This project is aimed to develop a method that can solve second order differential equations in terms of Bessel functions. 
+* First algorithm would be finding singularities of `Lin` as mentioned in theory.
+* In second set of algorithms, I would find a set of exp-irregular singularities `Sirr` with `ds ∈ C[ts−1]\C` 
+* In third algorithm, Candidates of `F` would be calculated.
+* forth set of algorithms would be computing the missing constant `c` for each `˜f ∈ F` as mentioned in theory part. 
+* fifth algorithm would be finding set `N`.
+* In sixth set of algorithms, `M` would be calculated and for each `M` it would be decided if gauge transformation is possible or not.
+* In last algorithm, Ode would be solved. 
 
 **Solving second order ODE using Lie Groups and symmetric method**<br>
-* In GSoC 2013, Manoj Kumar implemented the method to solve first order differential equations using Lie groups. At the end of this project Ode module would be able to solve second order differential equations using Lie group.
+* First and main set of algorithms would be finding `ξ` and `η` from the equation. After that our work is easy. 
+* In second set of algorithms,  I would find `r` and `s` using method present in the Cheb-Terrab's paper.
+* third set of algorithms would be converting the equation into canonical form. After that we can simplify it and solve by hint saperable.
+* In forth set of algorithms I would re-substitute `r(x,y)` and `s(x,y)` in terms of `x` and `y`to get solution of ode in original coordinate system. 
+* User Interface would be like this :
+```
+>>> classify_ode(ode)
 
+('Liegroup2')
+
+>>>infinitesimals2(ode) 
+
+[ξ=0,η=x],[ξ=x,η=y],[ξ=x*x,η=y*x]
+
+>>>dsolve(ode,f(x),hint='liegroup2')
+
+solution of ode
+``` 
 ##Timeline
 
 **Befor April 22**
@@ -104,7 +132,7 @@ In beginning, I was finding a organization which require C/C++/Python and Mathem
 * If I would get extra time, I would start coding in this phase.
 
 **Week 1 - Week 5 (May 23 - June 28)** 
-* Coding
+* Implementing algorithm of 
 
 **Midterm Evaluation**
 * Fix bugs if any
