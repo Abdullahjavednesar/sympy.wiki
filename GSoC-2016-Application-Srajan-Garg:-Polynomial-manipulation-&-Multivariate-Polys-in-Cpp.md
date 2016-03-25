@@ -143,7 +143,7 @@ fmpz_polyxx::fmpz_polyxx(slong alloc_len)           // zero polynomial, allocate
 void Fmpz_poly_target::set_coeff(slong i, fmpzxx l) // sets ith coefficient to l
 ```
 
-Interconversion will be done by iterating over the dictionary of the SymEngine polynomial, either converting into string or setting coefficients one by one. (Will have to test to see which is faster).
+Interconversion will be done by iterating over the dictionary of the SymEngine polynomial, either converting into string or setting coefficients one by one. I will have to test to see which is faster.
 
 ```
 fmpz_polyxx new_poly(dict.length());
@@ -165,7 +165,7 @@ for(i = 0; i < to_conv.length(); i++)
 The SymEngine polynomial can now be constructed from the dictionary created.
 
 ###Shortfalls
-FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
+FLINT polynomial representation is **dense** i.e. it uses an array type of structure internally. We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
 
 ```
 x^10000 + x^5000 + 1
@@ -206,7 +206,7 @@ ppoly symunipoly_to_ppoly()
 Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::UnivariatePolynomial`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
 
 ###Shortfalls
-Piranha uses an unordered map for it's sparse representation of polynomials (hash map). While SymEngine uses ordered maps for the same. Both have their own pros and cons, but some algorithms require a monomial ordering to be efficient (eg. the current GCD algorithm in Piranha is [slow](https://github.com/bluescarni/piranha/pull/52#issuecomment-198114794), due to this reason). Also, conversion back to SymEngine Polynomial might be affected (due to random insertion into an ordered dictionary). 
+Piranha uses an unordered map for it's sparse representation of polynomials (hash map). While SymEngine uses ordered maps for the same. Both have their own pros and cons, but some algorithms require a monomial ordering to be efficient for eg. the current GCD algorithm in Piranha is [slow](https://github.com/bluescarni/piranha/pull/52#issuecomment-198114794), due to this reason. Also, conversion back to SymEngine Polynomial might be affected (due to random insertion into an ordered dictionary). 
 
 Apart from this, Piranha still lacks many of the functions required for polynomial manipulations.
 
