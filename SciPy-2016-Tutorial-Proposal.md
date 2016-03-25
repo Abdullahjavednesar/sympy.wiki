@@ -71,6 +71,13 @@ Sartaj is a developer with SymPy and a student of IIT BHU. He has been involved 
 
 ## Please provide detailed setup instructions for all necessary software. * 
 
+We recommend that the attendees install the Anaconda Python distribution which includes SymPy, NumPy, and IPython. Once Anaconda is installed simply type the following in a terminal to install the necessary packages:
+
+```
+$ conda install numpy ipython-notebook sympy
+```
+Other alternative installation instructions can be found here: http://docs.sympy.org/dev/install.html
+
 ## What skills are needed to successfully participate in your tutorial
 > Please select one:
 
