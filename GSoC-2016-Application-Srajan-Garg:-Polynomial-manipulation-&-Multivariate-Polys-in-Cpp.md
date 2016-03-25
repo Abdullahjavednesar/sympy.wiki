@@ -7,9 +7,15 @@
 * [Project Overview](#the-project)
 * [Discussions](#discussions)
 * [FLINT](#flint)
-* [Piranha](#piranha)
-* [Univariate Polynomials](#univariate-polynomials)
   * [Overview](#overview-1)
+  * [Interconversion](#interconversion-1)
+  * [Shortfalls](#shortfalls-1)
+* [Piranha](#piranha)
+  * [Overview](#overview-2)
+  * [Interconversion](#interconversion-2)
+  * [Shortfalls](#shortfalls-2)
+* [Univariate Polynomials](#univariate-polynomials)
+  * [Overview](#overview-3)
   * [Multiplication](#multiplication)
   * [Division](#division)
   * [GCD &amp; LCM](#gcd--lcm)
@@ -17,7 +23,7 @@
   * [Multipoint evaluation](#multipoint-evaluation)
   * [Interpolation](#interpolation)
 * [Multivariate Polynomials](#multivariate-polynomials)
-  * [Overview](#overview-2)
+  * [Overview](#overview-4)
   * [Goal](#goal)
   * [Implementation of monomial tuples](#implementation-of-monomial-tuples)
   * [Addition &amp; Subtraction](#addition--subtraction)
@@ -116,6 +122,7 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 #FLINT
 
+###Overview
 FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
 
 FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. As FLINT is a C library, it ships wrappers for C++ interfacing in the form of `fmpq_polyxx` and `fmpz_polxx` (which are currently being used by SymEngine). In general, if a FLINT C interface is called `module` and resides in
@@ -125,6 +132,10 @@ Also FLINT uses expression templates for lazily evaluating expressions. This mea
   
 The wrapper deatils and function implementations are given in the FLINT documentation on [page 574](http://www.flintlib.org/flint-2.5.pdf#page=574) for `fmpz_polyxx` and [page 591](http://www.flintlib.org/flint-2.5.pdf#page=591) for `fmpq_polyxx`.
 
+###Interconversion
+
+
+###Shortfalls
 FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
 
 ```
@@ -137,6 +148,7 @@ Thus besides conversion from `SymEngine::UnivariatePolynomial` to `FLINT:polynom
 
 #Piranha
 
+###Overview
 Pirahna is currently used by SymEngine for `SeriesBase` class. It is an optional dependency. Piranha has recently added functionality for many polynomial operations like Division and GCD.
 
 Piranha's main class is the `piranha::polynomial` class.
@@ -152,6 +164,7 @@ piranha::polynomial<Cf, Key>
         piranha::monomial or pirhana::kronecker_monomial
 ```
 
+###Interconversion
 Most of the conversion to polynomial can already be seen in the `SeriesBase` module. Anyhow, we'll need to make a dedicated function for the conversion of a SymEngine polynomial instance to a Piranha polynomial instance (and vice versa).
 
 ## talk a LOT more about these functions
@@ -162,6 +175,9 @@ ppoly symunipoly_to_ppoly()
 ``` 
 
 Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::UnivariatePolynomial`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
+
+###Shortfalls
+
 
 ----------
 
