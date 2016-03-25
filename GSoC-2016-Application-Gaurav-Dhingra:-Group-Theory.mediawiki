@@ -363,7 +363,7 @@ For Magma make <code>sympy.groups.magma.py</code>. Dealing with <code>Magma</cod
 
 '''Data Structure that can be used'''
 
-Lists inside lists. For example to represent: <code>(a*(b*c))*d</code> we can use, <code>[[a, [b, c]], d]</code>. This way we can also operate between Magma elements.
+Tuples inside tuples. For example to represent: <code>(a*(b*c))*d</code> we can use, <code>((a, (b, c)), d)</code>. This way we can also operate between Magma elements. Using tuples rather than lists could be benficial since tuples are immutable, and more efficient while creating new elements rather than modifying the existing ones.
 
 * Currently even SymPy doesn't support operations between non-associative symbols. [[This paper|http://people.cs.clemson.edu/~dpj/albertstuff/albertpapers/5thH.pdf]] describes computation in non-associative algebra 
 * Return corresponding magma if input of more-specific algebraic structure is given.
