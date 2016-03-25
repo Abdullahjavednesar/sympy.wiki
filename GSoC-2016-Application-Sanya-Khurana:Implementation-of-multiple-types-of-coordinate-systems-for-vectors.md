@@ -68,13 +68,13 @@ First Way - Convert every Coordinate System into Cartesian System and then compu
 
 `def class SphericalCoordSys(Vector):`
 
- `def SphericalSysdot(self, other):`
+ ` def SphericalSysdot(self, other):`
 
-   `v1 = convertCartesianSys(self)`
+   `  v1 = convertCartesianSys(self)`
 
-   `v2 = convertCartesianSys(other)`
+   `  v2 = convertCartesianSys(other)`
 
-   `return v1.CartesianSys(v2)`
+   `  return v1.CartesianSys(v2)`
 
 Note : This is not the exact code that would be written - just a pseudo code to explain the logic.
 
@@ -82,9 +82,9 @@ Second way - Write generic functions in the super class which can be implemented
 
 `def class Vector(BasisDependent):`
 
- `def dot(self,other,angle):`
+ ` def dot(self,other,angle):`
 
-  `return self*other*cos(angle)`
+  `  return self*other*cos(angle)`
 
 Note : This is not the exact code that would be written - just a pseudo code to explain the logic.
 
