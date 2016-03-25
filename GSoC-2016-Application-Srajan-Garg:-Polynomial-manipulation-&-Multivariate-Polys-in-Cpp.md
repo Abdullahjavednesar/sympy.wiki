@@ -16,7 +16,7 @@
   * [Derivatives and Indefinite Integrals](#derivatives-and-indefinite-integrals)
   * [Multipoint evaluation](#multipoint-evaluation)
   * [Interpolation](#interpolation)
-* [MultiVariate Polynomials](#multivariate-polynomials)
+* [Multivariate Polynomials](#multivariate-polynomials)
   * [Overview](#overview-2)
   * [Goal](#goal)
   * [Implementation of monomial tuples](#implementation-of-monomial-tuples)
@@ -118,7 +118,14 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
 
-FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
+FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. As FLINT is a C library, it ships wrappers for C++ interfacing in the form of `fmpq_polyxx` and `fmpz_polxx` (which are currently being used by SymEngine). In general, if a FLINT C interface is called `module` and resides in
+`module.h`, then the C++ version is called `modulexx` and resides in `modulexx.h`. All flintxx classes live inside namespace `flint`.
+
+Also FLINT uses expression templates for lazily evaluating expressions. This means that even if `x` and `y` are of type `fmpzxx`(say), then `x + y` will not be of type `fmpzxx`. Instead it will be an object which for most purposes behaves just like `fmpzxx`, but really only expresses the fact that it represents the sum of x and y. For the `poly` classes, this object is called `Fmpz_poly_expr` and `Fmpq_poly_expr`.
+  
+The wrapper deatils and function implementations are given in the FLINT documentation on [page 574](http://www.flintlib.org/flint-2.5.pdf#page=574) for `fmpz_polyxx` and [page 591](http://www.flintlib.org/flint-2.5.pdf#page=591) for `fmpq_polyxx`.
+
+FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
 
 ```
 x^10000 + x^5000 + 1
@@ -190,12 +197,12 @@ We must first convert the `SymEngine::UnivariatePolynomial` to either `fmpz_poly
 
 ```
 // do not exist for fmpq
-void fmpz_poly_mul_karatsuba(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)  // Karatsuba algorithm
-void fmpz_poly_mul_KS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Kronecker algorithm
-void fmpz_poly_mul_SS(fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)         // Schonhage-Strassen
+Fmpz_poly_expr mul_karatsuba (Fmpz_poly_expr , Fmpz_poly_expr)  // Karatsuba algorithm
+Fmpz_poly_expr mul_SS (Fmpz_poly_expr , Fmpz_poly_expr)         // Kronecker algorithm
+Fmpz_poly_expr mul_SS (Fmpz_poly_expr , Fmpz_poly_expr)         // Schonhage-Strassen
 
 // exists for both fmpq and fmpz
-void fmpz_poly_mul (fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)            // chooses best one auto
+Use * operator, which has been overloaded                       // chooses best one auto
 ```
 
 We then convert `res` back to a `SymEngine::UnivariatePolynomial`.
@@ -235,12 +242,9 @@ to fast calculate the remainder and quotient.
 The division functions in flint are very similar.
 
 ```
-// do not exist for fmpq
-void fmpz_poly_divrem_basecase(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)  // trivial division
-void fmpz_poly_divrem_divconquer(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)// using divide & conque
-
 // exists for both fmpq and fmpz
-void fmpz_poly_divrem(fmpz_poly_t Q, fmpz_poly_t R, fmpz_poly_t A ,fmpz_poly_t B)           // auto best choice
+Ltuple <fmpz_polyxx , fmpz_polyxx> _expr divrem (Fmpq_poly_exprA , Fmpq_poly_expr B)        // auto best choice
+Also, the / and the % operators are overloaded, to provide the same functionality
 ```
 
 ###GCD & LCM
@@ -293,13 +297,13 @@ The GCD & LCM functions in flint are also pretty straightforward.
 
 ```
 // do not exist for fmpq
-void fmpz_poly_gcd_subresultant(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B) // GCD Subresultant
-void fmpz_poly_gcd_modular(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)      // GCD Modular
-void fmpz_poly_gcd_heuristic(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)    // GCD Heuristic
+Fmpz_poly_expr gcd_subresultant(Fmpz_poly_expr ,Fmpz_poly_expr) // GCD Subresultant
+Fmpz_poly_expr gcd_modular(Fmpz_poly_expr ,Fmpz_poly_expr)      // GCD Modular
+Fmpz_poly_expr gcd_heuristic(Fmpz_poly_expr ,Fmpz_poly_expr)    // GCD Heuristic
 
 // exists for both fmpq and fmpz
-void fmpz_poly_gcd(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // auto best choice
-void fmpz_poly_lcm(fmpz_poly_t res, fmpz_poly_t A ,fmpz_poly_t B)            // LCM
+Fmpz_poly_expr gcd(Fmpz_poly_expr, Fmpz_poly_expr)              // auto best choice
+Fmpz_poly_expr lcm(Fmpz_poly_expr, Fmpz_poly_expr)              // LCM
 ```
 
 ###Derivatives and Indefinite Integrals
@@ -358,9 +362,9 @@ Piranha does not provide interpolation of polynomials as of now!
 A simple call to this function can be made after appropriate conversions.
 ```
 // works for both fmpz & fmpq
-void fmpz_poly_interpolate_fmpz_vec(fmpz_poly_t poly,fmpz * xs ,fmpz * ys ,slong n)
+static Fmpz_poly_expr fmpz_polyxx::interpolate(Fmpz_vec_expr xs, Fmpz_vec_expr ys)
 ```
-`xs` and `ys` are `fmpz/fmpq` pairs of points. It is assumed none of the `xs` are equal. Also, in the `fmpz_poly` implementation, if the resulting polynomial is of non-integer type, the result will be `undefined` (we need to take care of this).
+`xs` and `ys` are `fmpz/fmpq` vectors containing pairs of points. It is assumed none of the `xs` are equal. Also, in the `fmpz_poly` implementation, if the resulting polynomial is of non-integer type, the result will be `undefined` (we need to take care of this).
 
 ###Factorization
 Polynomial factorization is useful in all types of computations especially in a future Solver module. I do not plan to implement a factorization module for SymEngine. But I do plan to make wrappers for the other libraries which allow polynomial factorization.
@@ -369,33 +373,37 @@ Polynomial factorization is useful in all types of computations especially in a 
 Piranha does not currently support polynomial factorization at all.
 
 #####FLINT
-FLINT has a special class for integer coefficients polynomials factorization. The `fmpz_poly_factor` class.
+FLINT has a special class for integer coefficients polynomials factorization. The `fmpz_poly_factorxx` class
 
 ```
-void fmpz_poly_factor_init (fmpz_poly_factor_t fac)   // initialising a factor class
-void fmpz_poly_factor_clear (fmpz_poly_factor_t fac)  // releasing the class
+fmpz_poly_factorxx :: fmpz_poly_factorxx ()          // initialising a factor class
 ```
 
 Then, we decompose the polynomial in two steps
 
 ```
-void fmpz_poly_factor_squarefree(fmpz_poly_factor_t fac, fmpz_poly_t F)   // squarefree decomposition
-void fmpz_poly_factor_zassenhaus(fmpz_poly_factor_t fac, fmpz_poly_t F)   // Zassenhaus factoring
+void fmpz_poly_factorxx::set_factor_squarefree(Fmpz_poly_expr)   // squarefree decomposition
+void fmpz_poly_factorxx::set_factor_zassenhaus(Fmpz_poly_expr)   // Zassenhaus factoring
 ```
-The factorization is being pushed to the factor class object `fac`.
-##  how to access these factorizations?
 
+The factored objects are bing store in the `factorxx` object we have called the function on. After this we can use the following functions to extract the factorized polynomial.
+
+```
+ulong fmpz_poly_factorxx::size ()               // number of stored factors
+slong fmpz_poly_factorxx::exp(slong i)          // exponent of the ith factor
+fmpz_polyxx_ref fmpz_poly_factorxx::p(slong i)  // the ith factor (polynomial)
+```
 
 Also, a function exists to check whether a polynomial is square free or not.
 
 ```
 // works for both fmpz/fmpq
-int fmpz_poly_is_squarefree(const fmpz_poly_t poly)
+bool Fmpz_poly_expr::is_squarefree()
 ```
 
 ----------
 
-#MultiVariate Polynomials
+#Multivariate Polynomials
 
 ###Overview
 
