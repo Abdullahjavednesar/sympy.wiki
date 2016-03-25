@@ -58,4 +58,4 @@ Students, add links to your applications here.
 
 * [GSOC 2016- Application Nishant Nikhil: Implementing Finite Fields and Set module in SymEngine](https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Nishant-Nikhil:-Implementing-Finite-Fields-and-Set-module-in-SymEngine)
 
-*[GSoC 2016 Application - Akshay Siramdas : Implementing new methods for solving ODEs](https://docs.google.com/document/d/1HmmtEORTDSRJrDGy-oJqrvZwcBZZ7mD0diCtP7I4RYA/edit?usp=sharing)
+* [GSoC 2016 Application - Akshay Siramdas : Implementing new methods for solving ODEs](https://docs.google.com/document/d/1HmmtEORTDSRJrDGy-oJqrvZwcBZZ7mD0diCtP7I4RYA/edit?usp=sharing)
