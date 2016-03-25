@@ -93,6 +93,8 @@ I may have solved a less number of issues, but it's definitely been a wonderful 
 
 Although, SymPy's competition to Wolfram Alpha - [SymPy Live](http://live.sympy.org/) , is very different from the user's end point of view. [SymPy Gamma](http://sympygamma.com/) which was created by Ondřej, is a little closer to Wolfram Alpha, but still can't do things intelligently like Wolfram Alpha does. I would like to pick up the work started by Ondřej, to further improve SymPy Gamma, to ensure that it's able to understand the user's input intelligently, and then produce the corresponding output. I feel, with the growing popularity of SymPy as a CAS (Computer Algebra System), it's really important to improve SymPy Gamma, because that will eventually give so much ease to the end-users, and will also turn out to be a strong alternative to Wolfram Alpha, in the coming years. 
 
+[Here's](https://groups.google.com/forum/#!topic/sympy/kiCMquuqC2s) the link to the topic on the mailing list 
+
 ### What Excites Me -:
 
 Now, As I stated above, Being a Maths and Computer Science undergrad student, I have always had a huge interest in Algebra, be it abstract or non-abstract. I also have been working on Web Development since quite long time now, and I have experimented with different Web Frameworks - like Django, Flask etc. Moreover, I also work on development using Python, Image Processing as well. 
@@ -249,3 +251,5 @@ I've been using Git since about 1.5 years (after we completed the back-end of Dr
 [9]: [Documentation - Jupyter Notebook](https://jupyter.readthedocs.org/en/latest/)
 
 [10]: [iPython Widgets](https://github.com/ipython/ipython-in-depth/blob/master/examples/Interactive%20Widgets/Custom%20Widget%20-%20Hello%20World.ipynb)
+
+[11]: [Topic Discussion on Mailing List](https://groups.google.com/forum/#!topic/sympy/kiCMquuqC2s)
