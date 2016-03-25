@@ -113,7 +113,7 @@ Here are some ideas which I feel need to be implemented as a part of this projec
 		
 1.**Improving the parser of SymPy Gamma** : For instance, if we type `plot sinx`, then it pops up with an error, and that `plot sin(x)` produces the required result. As a part of this project, I want to go about improving this parsing issue of SymPy Gamma.
 
-We can do, this by implementing non-existing rules in the SymPy Parser by using `re` module in the `parse` function, (which has already been implemented in SymPy here- [SymPy Parser](https://github.com/sympy/sympy/tree/master/sympy/parsing) )to search, for common function names in the user input string, and then calling the relevant function for displaying the output. In addition to this, the `string distance comparison function` of [difflib](https://docs.python.org/2/library/difflib.html) can also be used for comparing different strings, and then parsing them. 
+We can do, this by implementing non-existing rules in the SymPy Parser by using `re` module in the `parse` function, (which has already been implemented in SymPy here- [SymPy Parser](https://github.com/sympy/sympy/tree/master/sympy/parsing) )to search, for common function names in the user input string, and then calling the relevant function for displaying the output. In addition to this, the `string distance comparison function` of [difflib](https://docs.python.org/2/library/difflib.html) can also be used for comparing different strings, and then parsing them. I will use, `difflib` to check comparing different strings with a pre-defined set of math functions like `integrate`, `differentiate` etc., and then evaluating the result using the appropriate function.
 		
 2.**Allowing LaTeX queries on SymPy Gamma** : Most of the mathematicians are quite familiar with SymPy Gamma, hence I would like to include this functionality of parsing LaTeX queries. For implementing this, I will use [Latex2SymPy](https://github.com/augustt198/latex2sympy) to parse the LaTeX input given to the user, and then parse it to SymPy code, which can then be evaluated. 
 
@@ -121,30 +121,28 @@ We can do, this by implementing non-existing rules in the SymPy Parser by using 
 		
 I will use [MathQuill](http://mathquill.com/), to get the LaTeX code for the Math Input provided by the user, and then I will use [Latex2SymPy](https://github.com/augustt198/latex2sympy) to convert the LaTeX code, to SymPy readable code, which can then be evaluated by SymPy Gamma. For this, I will first set up a fixed number of buttons (like [Wolfram Alpha](http://www.wolframalpha.com/) does) for some popular Math inputs, like `integrate`, `differentiation`, `limit`, `exponent`, and many more such important buttons etc. Clicking those buttons will enter the MathQuill code for the corresponding button in the input text field of SymPy Gamma using `JavaScript`, and then the MathQuill API will return the LaTeX code for the input given by the user, which will then be used by `Latex2SymPy` to generate the corresponding SymPy code. For instance, if the user clicks on the `exponent` button, then `^` gets added to the Input box, since `^` corresponds to the `power function in MathQuill`, which will then get converted to LaTeX by the MathQuill.
 		
-4.**Improving the order in which cards are printed** : This has led to several issues, like this - [#45](https://github.com/sympy/sympy_gamma/issues/45). Now, as a part of this, I would improve this design. It needs to be ensured that first, the `result` card gets computed, and then using the `result card's output`, other cards print their outputs. For instance, if I make a query - `diff(sin(x),x)`, then first, diff(sin(x),x) needs to be computed, and then using it's output, the `plot card` must show it's output, to ensure that `plot diff(sin(x),x)` shows the graph of `cos(x)`.		
-		
-5.**Improving the User Interface** : The User Interface(UI) of SymPy Gamma can be improved drastically. For instance, with the plot function in SymPy, when the resulting graph of plot function is displayed, we can add an interactive feature, to ask user to input in what ranges of values does he want the graph to be displayed. Upon entering the values, and submitting the same, the `plot()` function can be called with the constrained initial and final values of `x`, to display the new graph.
+4.**Improving the User Interface** : The User Interface(UI) of SymPy Gamma can be improved drastically. For instance, with the plot function in SymPy, when the resulting graph of plot function is displayed, we can add an interactive feature, to ask user to input in what ranges of values does he want the graph to be displayed. Upon entering the values, and submitting the same, the `plot()` function can be called with the constrained initial and final values of `x`, to display the new graph.
 		
 UI can be improved in the following ways-:		
 		
 * Ensure that the results are copy-able in plain-text easily by clicking a button.
 * Addition of iPython Notebook to display the results of a query made on SymPy Gamma, which can be viewed online (Link will be added on the SymPy Gamma results page, as to where the notebook can be viewed online) as well as downloadable, to display the results. The iPython Notebook will contain all the inputs, headings, outputs of all the cards, as well as the plots/graphs.	
 * Add an option `plot card` drop-down, where the user can enter initial and final values of `x` and `y`, and then the graph changes and gets displayed in those ranges of `x` and `y`. 		
-* Ability to download the results of a particular query in `PDF` format. 
+* Ability to download the results of a particular query. 
 
 I have already started working on some of these features. 
 
 * I have implemented a part of the `copy-able plain-text results (mentioned above)`. The results can be seen at this link - [Link](http://sympy-gamma-testing.appspot.com/input/?i=242/33). It can be seen, that it allows the user to copy the text of the output. I am still working to ensure, that all the outputs of the cards can also be copied in plain-text.
 
-* I have also started working on Integrating the iPython Notebook with SymPy Gamma. The results can be seen here - [iPython Notebook](http://nbviewer.ipython.org/url/sympy-gamma-testing.appspot.com/export_notebook//%3Fi%3Dsimplify%2528%2528x%252A%252A2%2520-%25204%2529/%2528%2528x%252B3%2529%2528x-2%2529%2529%2529), after consulting with [#29](https://github.com/sympy/sympy_gamma/issues/29).I have also started working on adding the functionality of adding graphs/plots to the iPython notebook as well. 
+* I have also started working on Integrating the iPython Notebook with SymPy Gamma, which can be viewed in the bottom link of this page - [Link](https://sympy-gamma-testing.appspot.com/input/?i=242/33). The results can be seen here - [iPython Notebook](http://nbviewer.ipython.org/url/sympy-gamma-testing.appspot.com/export_notebook//%3Fi%3Dsimplify%2528%2528x%252A%252A2%2520-%25204%2529/%2528%2528x%252B3%2529%2528x-2%2529%2529%2529), after consulting with [#29](https://github.com/sympy/sympy_gamma/issues/29).I have also started working on adding the functionality of adding graphs/plots to the iPython notebook as well. 
 
-6.**Adding a Feedback System** : Currently, at this stage, SymPy Gamma already has a Login feature - [Website's top-right corner](http://www.sympygamma.com/), and it also records search queries too. The objective is to design a separate page, displaying the search queries of the user, as well as the Feedback form. Filling the form will submit and save the data, to the Google App Engine database, which can be accessed by the administrators. Also, a user can fill the feedback form, irrespective of whether he has logged in or not, and [Google ReCaptcha](https://www.google.com/recaptcha/intro/index.html) can be used to ensure spam-free responses are give. The User can provide his feedback about SymPy Gamma, and in case if he feels any new feature needs to be implemented and added to SymPy Gamma. I feel, once SymPy Gamma attains a good popularity, users will actually provide constructive feedback, which will also help SymPy in general, to add any necessary feature if required. In addition, to this, the feedback system can also be integrated with all error-ed queries, i.e, As soon as an error pops up in SymPy, then user will have the option of clicking a button, upon clicking which, the user will directly be able to submit the feedback regarding the issue, and the same will get saved to the Database, which the administrators can access.		
+5.**Adding a Feedback System** : Currently, at this stage, SymPy Gamma already has a Login feature - [Website's top-right corner](http://www.sympygamma.com/), and it also records search queries too. The objective is to design a separate page, displaying the search queries of the user, as well as the Feedback form. Filling the form will submit and save the data, to the Google App Engine database, which can be accessed by the administrators. Also, a user can fill the feedback form, irrespective of whether he has logged in or not, and [Google ReCaptcha](https://www.google.com/recaptcha/intro/index.html) can be used to ensure spam-free responses are give. The User can provide his feedback about SymPy Gamma, and in case if he feels any new feature needs to be implemented and added to SymPy Gamma. I feel, once SymPy Gamma attains a good popularity, users will actually provide constructive feedback, which will also help SymPy in general, to add any necessary feature if required. In addition, to this, the feedback system can also be integrated with all error-ed queries, i.e, As soon as an error pops up in SymPy, then user will have the option of clicking a button, upon clicking which, the user will directly be able to submit the feedback regarding the issue, and the same will get saved to the Database, which the administrators can access.		
 		
 Currently at this stage, SymPy Gamma already saves the search queries and displays them. For implementing the `Feedback System`, a form based input can be taken from the user, which can then be added to a new database on the GAE (Google App Engine), with `Feedback` in one of the columns, and the same `User's Name`, `User's EMAIL ID` in other columns. Along with this, a button can be added in each card, to report an issue with that card's output, so that, the user can report an issue/feedback for that particular card as well. In addition, to this, whenever SymPy Gamma, returns an error, then there can be a link to post a feedback, which will also feed the entire trace-back of the error in the feedback posted by the user as well. 
 
-* I have already started working on this topic. I have created a separate page - [Support](http://sympy-gamma-testing.appspot.com/support/) - which displays user's search queries, when he is logged in, and also displays a Feedback form. I am working on this to attach the `Send Feedback Option` to each card as well (as explained above). 
+* I have already started working on this topic. I have created a separate page - [Support](http://sympy-gamma-testing.appspot.com/support/) - which displays user's search queries, when he is logged in, and also displays a Feedback form. I am working on this to attach the `Send Feedback Option` to each card as well (as explained above). I will also change, that the user will be able to send the feedback, even in case if he's not logged in.
 		
-7.**Addition of proper Documentation on SymPy Gamma** : Inspired by [Mathics](http://www.mathics.org/) , I liked the ability to view the documentation of supported commands, along with their `implementation procedure (syntax rules)`. It's very user friendly for a user, if he can view the precise documentation on the Web page itself (rather than search for the same online).	
+6.**Displaying proper Documentation on SymPy Gamma** : Inspired by [Mathics](http://www.mathics.org/) , I liked the ability to view the documentation of supported commands, along with their `implementation procedure (syntax rules)`. It's very user friendly for a user, if he can view the precise documentation on the Web page itself (rather than search for the same online).	
 		
 A button will be added in every `card`, stating `View Documentation`. Clicking that button, will open up a full screen window, showing the documentation of the `function` that was called in that particular card. The same can be viewed on [Link - Documentation Link on Series Representation Card](http://www.wolframalpha.com/input/?i=sin(x)).
 
@@ -156,7 +154,7 @@ Now, from my past experiences, things can change in a very small period of time.
 
 **Community Bonding Period-:**
 
-Since I am already a SymPy, as well as a SymPy Gamma developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. I'll also have exams during this period from `1st May to 14th May`, so my speed might be slow. In this period, I'll start working on the **Feedback System Feature** as well as the **Documentation feature** (both mentioned above in **[6], [7]** respectively).
+Since I am already a SymPy, as well as a SymPy Gamma developer, I won't waste much time in learning basic things about SymPy. Instead, I'll use this time to get started working on my project. I'll also have exams during this period from `1st May to 14th May`, so my speed might be slow. In this period, I'll start working on the **Feedback System Feature** as well as the **Documentation feature** (both mentioned above in **[5], [6]** respectively).
 
 **Week 1,2,3-:**
 
@@ -164,11 +162,11 @@ In this period, I'll start working on **Addition of the Math Input Keyboard**, a
 
 **Week 4,5,6,7-:**
 
-In this period, I will start working on all the sub-points mentioned in **Improving the UI** part (mentioned in [5] above). In addition to this, I will try to make progress on whatever has been left till now.
+In this period, I will start working on all the sub-points mentioned in **Improving the UI** part (mentioned in [4] above). In addition to this, I will try to make progress on whatever has been left till now.
 
 **Week 8,9,10-:**
 
-In this period, I'll start working on **Improving the Parser** , **Changing the order in which cards are evaluated** (both mentioned above in [1], [4] respectively). 
+In this period, I'll start working on **Improving the Parser** (mentioned above in [1] respectively). 
 
 **Week 11,12-:**
 
@@ -227,3 +225,27 @@ I've been using Git since about 1.5 years (after we completed the back-end of Dr
 * I'll send Pull Requests as soon as possible, so that reviewing the code becomes easier, and hence there are more chances for my code to get merged into the master.
 
 * As I mentioned above, I prefer if my work gets used by people for their own use. Hence, just in case, if my work doesn't get merged by the end of Summer, then I would definitely work towards merging my work beyond summer as well. 
+
+
+
+## References-:
+
+[1]: [Mathics](https://mathics.github.io/)
+
+[2]: [Documentation - MathQuill](https://github.com/mathquill/mathquill#readmehttp://mathquill.com)
+
+[3]: [My modified version of SymPy Gamma](https://sympy-gamma-testing.appspot.com/)
+
+[4]: [This is the iPython notebook that I have been working on](http://nbviewer.ipython.org/url/sympy-gamma-testing.appspot.com/export_notebook//%3Fi%3Dsimplify%2528%2528x%252A%252A2%2520-%25204%2529/%2528%2528x%252B3%2529%2528x-2%2529%2529%2529)
+
+[5]: [Latex2SymPy](https://github.com/augustt198/latex2sympy)
+
+[6]: [Difflib](https://docs.python.org/2/library/difflib.html)
+
+[7]: [Wolfram Alpha](http://www.wolframalpha.com/)
+
+[8]: [Latex2SymPy integration with SymPy Discussion](https://github.com/augustt198/latex2sympy/issues/1)
+
+[9]: [Documentation - Jupyter Notebook](https://jupyter.readthedocs.org/en/latest/)
+
+[10]: [iPython Widgets](https://github.com/ipython/ipython-in-depth/blob/master/examples/Interactive%20Widgets/Custom%20Widget%20-%20Hello%20World.ipynb)
