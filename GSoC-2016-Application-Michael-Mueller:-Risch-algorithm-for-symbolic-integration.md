@@ -31,9 +31,9 @@ Detailed Description
  
 Timeline
 --------
-:Community bonding period (April 22 - May 22)
+### Community bonding period (April 22 - May 22)
 I will read through relevant portions of Bronstein's textbook *Symbolic Integration I: Transcendental Functions*, which describes the theory involved in the Risch algorithm.
-:Week 1 (May 23 - May 29)
+### Week 1 (May 23 - May 29)
 
 
 Additional Information
