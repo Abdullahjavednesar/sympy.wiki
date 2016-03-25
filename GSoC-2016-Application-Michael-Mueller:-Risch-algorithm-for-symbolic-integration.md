@@ -28,13 +28,31 @@ Integral calculus is a highly important branch of mathematics that has wide-reac
 
 Detailed Description
 --------------------
- 
+ The Risch algorithm allows for symbolic integration of elementary functions, i.e. functions which can be constructed from exponentials, logarithms, constants, and solutions to algebraic equations by a series of arithmetic operations. Not all integrable functions are elementary; for example, the error function
+
+![](http://i.imgur.com/0uPbc7u.png)
+
+is a non-elementary function.
 Timeline
 --------
-_Community bonding period (April 22 - May 22)_
-I will read through relevant portions of Bronstein's textbook *Symbolic Integration I: Transcendental Functions*, which describes the theory involved in the Risch algorithm.
-### Week 1 (May 23 - May 29)
+***Community bonding period (April 22 - May 22)***
 
+I will read through relevant portions of Bronstein's textbook *Symbolic Integration I: Transcendental Functions*, which describes the theory involved in the Risch algorithm.
+
+***Weeks 1-2 (May 30 - June 5)***
+
+***Weeks 3-4 (June 13 - June 19)***
+
+***Weeks 5-6 (June 27 - July 3)***
+
+***Weeks 7-8 (July 11 - July 17)***
+
+***Weeks 9-10 (July 25 - July 31)***
+
+***Weeks 11-12 (August 8 - August 14)***
+
+***Weeks 13 (August 15 - August 23)***
+This is the final week of the program, so I will be done with implementation of functionality. Review code to look for bugs, complete documentation for the Risch algorithm's usage in SciPy, and expand the existing test suite.
 
 Additional Information
 ----------------------
