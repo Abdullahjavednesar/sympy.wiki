@@ -36,6 +36,8 @@ Students, add links to your applications here.
 
 * [[GSoC 2016 Application Michael Mueller: Risch algorithm for symbolic integration]]
 
+* [GSoC 2016 Application Akshay Nagar: Improved ODE and PDE solver](https://docs.google.com/document/d/1nxwBNPlHDEiU4DH4LX9utBXZ0PI2uZbURw5OG2oankk/edit?usp=sharing)
+
 * [[GSoC 2016 Application Shravan Patel: ODE]]
 
 * [[GSoC 2016 Shekhar Prasad Rajak Application: Solvers: Completing Solveset]]
