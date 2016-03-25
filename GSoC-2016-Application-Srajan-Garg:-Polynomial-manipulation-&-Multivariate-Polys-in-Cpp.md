@@ -137,7 +137,7 @@ The wrapper deatils and function implementations are given in the FLINT document
 ###Interconversion
 SymEgnine Polynomials can be converted into `fmpz_polyxx` by using strings, or by setting each and every coefficient.
 ```
-fmpz_polyxx::fmpz_polyxx(const char * str) // using strings
+fmpz_polyxx::fmpz_polyxx(const char * str)          // using strings
 
 fmpz_polyxx::fmpz_polyxx(slong alloc_len)           // zero polynomial, allocated space
 void Fmpz_poly_target::set_coeff(slong i, fmpzxx l) // sets ith coefficient to l
@@ -155,7 +155,7 @@ for(const auto &it : a.get_dict())
 A similar strategy is to be used for conversion back to SymEngine polynomials.
 
 ```
-fmpz_polyxx to_conv;       // the poly we want back in SymEngine
+fmpz_polyxx to_conv;        // the poly we want back in SymEngine
 
 for(i = 0; i < to_conv.length(); i++)
     if (to_conv.get_coeff(i) != 0)
@@ -206,7 +206,9 @@ ppoly symunipoly_to_ppoly()
 Here too, we can play around with the idea of using the rational `piranha::polynomial`, for integer coefficient `SymEngine::UnivariatePolynomial`. If the `UnivariateIntPolynomial` stays, we will have to make a decision, otherwise it will be mandatory to use rational `piranha::polynomials`, as will be discussed later.
 
 ###Shortfalls
+Piranha uses an unordered map for it's sparse representation of polynomials (hash map). While SymEngine uses ordered maps for the same. Both have their own pros and cons, but some algorithms require a monomial ordering to be efficient (eg. the current GCD algorithm in Piranha is [slow](https://github.com/bluescarni/piranha/pull/52#issuecomment-198114794), due to this reason). Also, conversion back to SymEngine Polynomial might be affected (due to random insertion into an ordered dictionary). 
 
+Apart from this, Piranha still lacks many of the functions required for polynomial manipulations.
 
 ----------
 
