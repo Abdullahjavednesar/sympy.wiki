@@ -104,7 +104,6 @@ Also, discussions with the mentors led to possibly wrapping FLINT and Piranha fo
 
 Implementation of a fast and robust polynomial class forwards the progress in other features like Solvers, Integrals and Series Expansions too.
 
-//poly squaring/powering
 ----------
 
 #Discussions
@@ -119,7 +118,7 @@ The main idea here is, if a user really wants fast computations they may optiona
 
 FLINT provides very good [documentation](http://www.flintlib.org/flint-2.5.pdf) of their whole library. 
 
-FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense**. We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
+FLINT provide us with `fmpz_poly` which are polynomials over integer coefficients, and `fmpq_poly` which are polynomials over rational coefficients. FLINT polynomial representation is **dense** (i.e. it uses an array type of structure internally). We use sparse polynomial representation in SymEngine. A dense representation will perform poorly for sparse polynomials. eg.
 
 ```
 x^10000 + x^5000 + 1
@@ -201,7 +200,7 @@ void fmpz_poly_mul (fmpz_poly_t res, fmpz_poly_t poly1, fmpz_poly_t poly2)      
 
 We then convert `res` back to a `SymEngine::UnivariatePolynomial`.
 
-Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perform better than FLINT & Piranha which do not use the multi point kronecker scheme at all. (//confirm this)
+Note : If the KS1/KS2 algorithm is implemented, SymEngine will most likely perform better than FLINT & Piranha which do not use the multi point kronecker scheme at all.
 
 ###Division
 
