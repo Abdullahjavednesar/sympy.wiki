@@ -65,7 +65,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Merged''') <code>solveset(1/exp(x), x) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/9736 #9736]
 * ('''Closed''') <code>singularities((x**2 - 1)/(x**3 - 1), x) returns (1,)</code> [https://github.com/sympy/sympy/pull/9741 #9741]
 * ('''Closed''') <code>solveset_complex(sinh(x), x) returns ImageSet(Lambda(n, n*I*pi), Integers)</code> [https://github.com/sympy/sympy/pull/9750 #9750]
-* ('''Merged''') <code>soleveset title_doc changed</code> [https://github.com/sympy/sympy/pull/9781 #9781]
 * ('''Closed''') <code>[WIP] matrix.rank() with unkown .is_zero raise NotImplementedError</code> [https://github.com/sympy/sympy/pull/9793 #9793]
 * ('''Merged''') <code>solveset_real(x**3+1, x) returns FiniteSet(-1)</code> [https://github.com/sympy/sympy/pull/9804 #9804]
 * ('''Merged''') <code>Complements of FiniteSet with Symbols returned unevaluated</code> [https://github.com/sympy/sympy/pull/9814 #9814]
@@ -105,6 +104,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 * ('''Merged''') <code>Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
 * ('''Merged''') <code>printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
+
 = The Project =
 
 == The Problem and Motivations ==
@@ -113,7 +113,7 @@ It would be awesome to have a Group Theory module. Presently only Combinatorics 
 * How to represent the Finitely Presented Groups, free groups, semi group, free semigroup, monoids, free monoid, magma, free magmas, free abelian group, general Group and examples of groups represented by such presentations like fibonacci group and other group related algebraic structures?
 * How to represent the elements of respective Groups?
 * If respective groups of infinite order are there, then how to deal with those groups?
-* Implement respective algorithms for the computation of normalizers, centeralizers, center, order, subgroups, orbit etc.
+* Implement respective algorithms for the computation of normalizers, centralizers, center, order, subgroups, orbit etc.
 
 Though all Finite Groups are isomorphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
@@ -365,6 +365,15 @@ For Magma make <code>sympy.groups.magma.py</code>. Dealing with <code>Magma</cod
 
 Lists inside lists. For example to represent: <code>(a*(b*c))*d</code> we can use, <code>[[a, [b, c]], d]</code>. This way we can also operate between Magma elements.
 
+* Currently even SymPy doesn't support operations between non-associative symbols. [[This paper|http://people.cs.clemson.edu/~dpj/albertstuff/albertpapers/5thH.pdf]] describes computation in non-associative algebra 
+* Return corresponding magma if input of more-specific algebraic structure is given.
+Example
+
+```
+>>> Magma(Permutation(1, 2, 3), Permutation(4, 5, 2))
+PermutationGroup(Permutation(1, 2, 3), Permutation(4, 5, 2))
+```
+
 '''Printing'''
 
 Magmas will have 4 different printings:
@@ -372,14 +381,6 @@ Magmas will have 4 different printings:
 * for a magma with generators
 * for a magma-with-one with generators
 * for a magma-with-inverses with generators
-* Currently even SymPy doesn't support operations between non-associative symbols. [[This paper|http://people.cs.clemson.edu/~dpj/albertstuff/albertpapers/5thH.pdf]] describes computation in non-associative algebra 
-* Returns corresponding magma if input of more-specific algebraic structure is given.
-Example
-
-```
->>> Magma(Permutation(1, 2, 3), Permutation(4, 5, 2))
-PermutationGroup(Permutation(1, 2, 3), Permutation(4, 5, 2))
-```
 
 === Work on Semigroups and Monoids ===
 
