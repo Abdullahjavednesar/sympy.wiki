@@ -26,13 +26,16 @@ Abstract
 --------
 Integral calculus is a highly important branch of mathematics that has wide-reaching applications to physics, engineering, statistics, and many other fields. However, symbolic integration is often difficult or impossible to do by hand, even for relatively simple functions, and necessary steps in indefinite integration often exceed the scope of elementary integration techniques. The general approach in SciPy is to use the Risch-Norman algorithm, which is efficient from a time perspective but may fail to compute antiderivatives in certain cases. The goal of my project will be to complete a SciPy implementation of the Risch algorithm, a more powerful procedure that determines whether an integrable function has an elementary antiderivative, and if so, computes the antiderivative.
 
-Detailed Description
---------------------
+Description
+-----------
  The Risch algorithm allows for symbolic integration of elementary functions, i.e. functions which can be constructed from exponentials, logarithms, constants, and solutions to algebraic equations by a series of arithmetic operations. Not all integrable functions are elementary; for example, the error function
 
 ![](http://i.imgur.com/0uPbc7u.png)
 
-is a non-elementary function. Despite the fact that not certain functions are non-elementary, a large fraction of functions encountered in practice are elementary and thus the Risch algorithm can efficiently answer the question of antidifferentiability for a broad class of input functions.
+is a non-elementary function. Despite the fact that not certain functions are non-elementary, a large fraction of functions encountered in practice are elementary and thus the Risch algorithm can efficiently answer the question of anti-differentiability for a broad class of input functions.
+
+There is an important distinction to make for the Risch algorithm, between *algebraic* and *transcendental* functions. An algebraic function is one that can be written as the root of a polynomial equation, while a transcendental function is one that cannot. For example, algebraic functions include those involving nth roots, since the function f(x)=x^(1/n) is a root of the polynomial f(x)^n-x=0. Transcendental functions, on the other hand, include the logarithm and the exponential map. For this project I will at first focus on finishing the implementation of the Risch algorithm for transcendental functions, which began with Chetna Gupta's previous GSOC work in 2013 (see https://geekiology.wordpress.com/ and a discussion about the current state of the Risch algorithm in SymPy at https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J).
+
 Timeline
 --------
 ***Community bonding period (April 22 - May 22)***
@@ -40,6 +43,8 @@ Timeline
 I will read through relevant portions of Bronstein's textbook *Symbolic Integration I: Transcendental Functions*, which describes the theory involved in the Risch algorithm.
 
 ***Weeks 1-2 (May 30 - June 5)***
+
+
 
 ***Weeks 3-4 (June 13 - June 19)***
 
