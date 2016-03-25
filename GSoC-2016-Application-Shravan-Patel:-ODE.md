@@ -131,14 +131,30 @@ solution of ode
 * During this period I will remain in constant touch with my mentor. I will remain active on IRC and Mailling lists to discuss and finalize on the modifications (if any) that needs to be on existing schemas and design of new schemas. Thus with the help of my mentor I will become absolutely clear about my future goals.
 * If I would get extra time, I would start coding in this phase.
 
-**Week 1 - Week 5 (May 23 - June 28)** 
-* Implementing algorithm of 
+**Week 1 - Week 3 (May 23 - June 13)** 
+* Code the algorithms of separation ansatz.
+* Pull request of implemented algorithms.
+
+**Week 4 - Week 5 (June 13 - June 27)** 
+* Code first and second set of algorithms of solving ode in term of Bessel Functions.
+* After implementing each set of algorithms, there would be pull request.
 
 **Midterm Evaluation**
 * Fix bugs if any
 
-**Week 6 - Week 11 (May 23 - June 28)** 
-* Coding
+**Week 6 - Week 7 (June 27 - July 11)** 
+* Code third, forth and fifth set of algorithms of solving ode in term of Bessel Functions.
+* Pull request of implemented algorithms.
+
+**Week 8 - Week 9 (July 11 - July 25)** 
+* Code sixth and seventh set of algorithms of solving ode in term of Bessel Functions.
+* Pull request of this two algorithms.
+* Code first set of algorithms of solving second order ODE using Lie Groups.
+* Pull request of this algorithm.
+
+**Week 10 - Week 11 (July 25 - August 8)** 
+* Code second,third and forth set of algorithms of solving second order ODE using Lie Groups.
+* After implementing each set of algorithms, there would be pull request.
 
 **Week 12 (August 8 - August 16)**
 * Write documentation and fix bugs that may arise
@@ -147,9 +163,12 @@ solution of ode
 * Final Evaluation
 
 **Notes** :-   
-* I have final exams during week 2 and week3. So I would be able to devote 15-25 hours per week in that period. After week 3 I would be able to devote 40-50 hours per week. I have no other project or internship for the summer. My next semester will start around 10 August. So there won't be any clash with GSoc. 
+* I have final exams during week 2 and week3. So I would be able to devote 15-25 hours per week in the period of exam. After week 3 I would be able to devote 40-50 hours per week. I have no other project or internship for the summer. My next semester will start around 10 August. So there won't be any clash with GSoC. 
+* Though accepted students proposals will be announced on 22 April, I will read the related PDFs very deeply before April 22 because if I will get selected, it would be very helpful to me in GSoC but in case I won't, it would be useful to me somewhere. 
 
 ##References 
 1. http://www4.ujaen.es/~angelcid/Archivos/Papers/IJMEST.pdf
 2. http://www.mathematik.uni-kassel.de/~koepf/Publikationen/DebeerstKoepfvanHoeij.pdf
 3. https://cds.cern.ch/record/323177/files/9703082.pdf 
+4. http://www.physics.drexel.edu/~bob/LieGroups/LG_16.pdf
+5. https://www.math.washington.edu/~morrow/336_14/papers/zachary.pdf
