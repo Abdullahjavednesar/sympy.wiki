@@ -46,17 +46,25 @@ I will read through relevant portions of Bronstein's textbook *Symbolic Integrat
 
 ***Weeks 1-2 (May 30 - June 5)***
 
-
+For these two weeks, I will work on the algorithms written by Chetna Gupta in 2013, completing any unfinished work and incorporating these results in a framework that will be conducive to future work. This will include completing the pull requests currently on GitHub (see https://github.com/sympy/sympy/pulls/cheatiiit), and fixing merge issues in addition to actual functionality.
 
 ***Weeks 3-4 (June 13 - June 19)***
 
+Refactor existing code where necessary or beneficial. Write an extensive test suite to ensure that code runs as expected, and also improve and write new documentation for Risch-related algorithms both for future reference and as an initial explanation of the algorithm's operation to broad users.
+
 ***Weeks 5-6 (June 27 - July 3)***
+
+Implement new subalgorithms for parts of the Risch algorithm that have not yet been worked on, including all three cases of exponential, logarithmic, and trigonometric functions. Make sure the core algorithms fit together correctly with this new functionality. Work on determining substitutions for the integration of sines and cosines, ensuring that transformations do not result in any singularities.
 
 ***Weeks 7-8 (July 11 - July 17)***
 
+Complete any remaining work necessary for the implementation of the Risch algorithm in the case of transcendental functions. For example, implement the algorithm in the paper "Simplification of real elementary functions" (by Bronstein), viewable at http://dl.acm.org/citation.cfm?id=74566. This will allow for connecting previous algorithms to the integrator. 
+
 ***Weeks 9-10 (July 25 - July 31)***
+Begin work on the Risch algorithm for algebraic functions. Begin writing documentation for this challenge, particularly in case the work is not completed, so that results can be improved upon later and maintained more easily.
 
 ***Weeks 11-12 (August 8 - August 14)***
+Work on extending the Risch algorithm to non-elementary functions, if possible. Otherwise, this will be a buffer period.
 
 ***Weeks 13 (August 15 - August 23)***
 This is the final week of the program, so I will be done with implementation of functionality. Review code to look for bugs, complete documentation for the Risch algorithm's usage in SciPy, and expand the existing test suite.
