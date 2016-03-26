@@ -62,7 +62,7 @@ As per the discussion in in my idea thread, the best Gui would be the Jupyter no
 
 If a Formula input widget is created for Jupyter then It will be very easy for a user to enter a math formula and also be able to edit it, then do any symbolic computation using SymPy. This will make SymPy easier to use, as part of the wider scientific Python ecosystem.  
 
-I have developed a working prototype for this project idea, I have detailed it rigorously in the sections below. It’s also been discussed a lot in my idea thread. 
+**I have developed a working prototype for this project idea, I have detailed it rigorously in the sections below. It’s also been discussed a lot in my idea thread. **
 
 
 I have used MathQuill for entering the Mathematical expression and then converting MathQuill expression into an equivalent Sympy expression. 
