@@ -35,7 +35,7 @@ You should include the following information in your proposal:
 **Title**
 
 
-Please use a succinct title that describes your proposal. Do not include the words "GSoC", "2016", or your name in the proposal title. 
+Please use a succinct title that describes your proposal. **Do not include the words "GSoC", "2016", or your name in the proposal title.**
 
 **You the person**
 
