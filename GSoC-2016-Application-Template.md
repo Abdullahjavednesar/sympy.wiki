@@ -32,13 +32,12 @@ shouldn't worry about it too much.
 
 You should include the following information in your proposal:
 
-Title
-^^^^^
+**Title**
+
 
 Please use a succinct title that describes your proposal. Do not include the words "GSoC", "2016", or your name in the proposal title. 
 
-You the person
-^^^^^^^^^^^^^^
+**You the person**
 
 **Please put this information at the top of your proposal.**
 
@@ -58,8 +57,7 @@ You the person
 Also, please use your full real name in your GSoC portal profile, so that it
 appears in the proposal list.
 
-You the programmer
-^^^^^^^^^^^^^^^^^^
+**You the programmer**
 
 In your project proposal let us know about your programming experience.  Don't
 worry if you don't know SymPy or git.  Many of our students start fresh.
@@ -80,8 +78,7 @@ We will teach you what you need to know.
 * Have you ever used git or another version control system?
 
 
-You and your project
-^^^^^^^^^^^^^^^^^^^^
+**You and your project**
 
 Answer the following questions in your proposal:
 
