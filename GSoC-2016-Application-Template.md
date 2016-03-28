@@ -177,6 +177,3 @@ patch and get it pushed into our current master. To do this:
   feedback in a timely enough manner so that your patch gets merged before the
   acceptance deadline.
 
-..  Ignore this.  These are words to be ignored by Emacs's Ispell spellchecker
-..  LocalWords:  GSoC GitHub IRC FIXME TODO NotImplementedErrors XFAILs PDEs
-..  LocalWords:  Freenode
