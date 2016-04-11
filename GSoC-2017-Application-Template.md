@@ -130,7 +130,13 @@ Patch requirement
 -----------------
 
 In addition to the written proposal, we require every GSoC applicant to write a
-patch and get it pushed into our current master. To do this:
+patch and get it pushed into our current master.
+
+Please note that we take your patches to SymPy into strong consideration when
+reviewing your proposal. This is your best opportunity to prove to us that you
+are capable of doing what is in your proposal.
+
+To do this:
 
 * Set up your platform to develop with SymPy (install git, clone
   https://github.com/sympy/sympy.git, execute tests). The page on our
@@ -176,4 +182,3 @@ patch and get it pushed into our current master. To do this:
   needed to satisfy patch requirements.  It is up to you to respond to our
   feedback in a timely enough manner so that your patch gets merged before the
   acceptance deadline.
-
