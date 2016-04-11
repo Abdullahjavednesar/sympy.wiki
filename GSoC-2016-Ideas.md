@@ -1,71 +1,104 @@
-This is the list of ideas for students wishing to apply for Google Summer of
-Code 2016. For more information on how to apply, see the
-[[GSoC 2016 Student Instructions]]. This list is here for inspiration and to
-give students an idea of what directions may be good for SymPy.
+# Introduction
 
-If you want to pusue an idea listed here, you should contact us on our [mailing
-list](http://groups.google.com/group/sympy) and discuss it. **Be sure to always
-ask about these ideas to get the latest information about what is implemented
-and what exactly has to be done.**
+This is the list of ideas for students wishing to apply for Google Summer of
+Code 2016. For more information on how to apply, see the [GSoC 2016 Student
+Instructions](GSoC-2016-Student-Instructions). This list is here for inspiration and to give students an idea
+of what directions may be good for SymPy.
+
+If you want to pursue an idea listed here, you should contact us on our
+[mailing list](http://groups.google.com/group/sympy) and discuss it. **Be sure
+to always ask about these ideas to get the latest information about what is
+implemented and what exactly has to be done.**
 
 The list is organized as follows:
 
- 1. "High Priority" - projects that are considered important in our roadmap.
- 2. "Detailed Projects: Mathematics" - well developed ideas of interest for us,
- however they do not block the release of the next major version of SymPy.
- These require deep understanding of the mathematics in question.
- 3. "Detailed Projects: Physics" - well developed ideas of interest for us,
- however they do not block the release of the next major version of SymPy. A
- number of well developed modules dealing with classical physics
- are being developed as part of SymPy.
- 4. "Detailed Projects: Computer Science, GUIs, Graphics, Infrastructure" -
- well developed ideas of interest for us, however they do not block the release
- of the next major version of SymPy. These projects do not necessitate deep
- understanding of math. Nonetheless they are just as challenging.
- 5. "Ideas" - list in a "brainstorming" style that has _many_ nice project
- ideas. Each "Detailed Projects" entry was born in this list. Read it carefully
- as the most interesting projects may come from there.
+<dl>
+  <dt>High Priority Projects</dt>
+  <dd>Projects that are considered important in our roadmap.</dd>
+
+  <dt>Mathematics Projects</dt>
+  <dd>Well developed ideas of interest for us, however they do not block the
+  release of the next major version of SymPy. These require deep understanding
+  of the mathematics in question.</dd>
+
+  <dt>Physics Projects</dt>
+  <dd>Well developed ideas of interest for us, however they do not block the
+  release of the next major version of SymPy. A number of well developed
+  modules dealing with classical and modern physics are being developed as part
+  of SymPy.</dd>
+
+  <dt>Computer Science, Graphics, and Infrastructure Projects</dt>
+  <dd>These ideas enhance the core capabilities of SymPy.</dd>
+
+  <dt>User Application Projects</dt>
+  <dd>We support two web applications (SymPy Live and SymPy Gamma) for end
+  users to interact with SymPy and there are many other external applications
+  that utilize SymPy as a library. These project ideas focus on development and
+  improvements of applications for end users.</dd>
+
+  <dt>SymEngine Projects</dt>
+  <dd>These ideas support the C++ based project SymEngine. SymEngine provides
+  core symbolic capabilities at very fast speeds. It will eventually provide an
+  optional core for SymPy to improve its computation speeds.</dt>
+
+  <dt>Idea Prompts</dt>
+  <dd>List in a "brainstorming" style that has <em>many</em> nice project
+  ideas. Each of the above projects were born in this list. Read it carefully
+  as the most interesting projects may come from there.</dd>
+</dl>
 
 The order of ideas in this list has no bearing to the chances of an idea to be
 accepted. All of them are equally good and your chances depend on the quality
-of your application. As already said, you can very well submit your own idea
+of your application. Also do not worry if there are no mentors assigned to a given idea. If the application is good, we will find a mentor. As already said, you can very well submit your own idea
 not listed here.
 
-## Submitting Your Own Idea
+# Submitting Your Own Idea
 
 You can apply with something completely different if you like. The best project
-for you is one you are interested in, and are knowledgeable about.  That way,
+for you is one you are interested in, and are knowledgeable about. That way,
 you will be the most successful in your project and have the most fun doing it,
 while we will be the most confident in your commitment and your ability to
 complete it.
 
 If you do want to suggest your own idea, please [discuss
 it](http://groups.google.com/group/sympy) with us first, so we can determine if
-it is already been implemented, if it is enough work to constitute a Summer's
+it is already been implemented, if it is enough work to constitute a summer's
 worth of coding, if it is not too much work, and if it is within the scope of
 our project.
 
-### Please use the below Idea Template to Mention Ideas
+**Please use the below Idea Template to Mention Ideas:**
 
 ## Title
 
-**Potential Mentors**: (Mentors Involved/will be with the Idea)
+**Idea**
 
-**Status**: (What is the Status of this Idea in the Sympy Community currently, previous work done and Issues)
+(Specify your idea with proper explanation)
 
-**Idea**: (Specify your idea with proper explanation)
+**Status**
 
-**Involved Software**: (Any other Software Involved that works along with your idea)
+(What is the Status of this Idea in the Sympy Community currently, previous
+work done and Issues)
 
-**Difficulty**: (difficulty in working with the idea)
+**Involved Software**
 
-**Prerequisite Knowledge**: (any prerequisite knowledge or approach needed)
+(Any other Software Involved that would be required to implement your idea)
 
+**Difficulty**
 
+(Advanced, Intermediate, or Beginner and any specific comments on the
+difficulty)
+
+**Prerequisite Knowledge**
+
+(Any prerequisite knowledge or approach needed)
 
 # Potential Mentors
 
-If you are willing to mentor, please add yourself here.  Also please register at https://summerofcode.withgoogle.com and add your email that you registered with. Note that GSoC has a new website this year, so even if you mentored before you will need to create a new profile.
+If you are willing to mentor, please add yourself here. Also please register at
+https://summerofcode.withgoogle.com and add your email that you registered
+with. Note that GSoC has a new website this year, so even if you mentored
+before you will need to create a new profile. Finally, list your name with any
+projects below that you would be willing to mentor.
 
 * Aaron Meurer (asmeurer@gmail.com)
 * Ondřej Čertík (ondrej.certik@gmail.com)
@@ -76,58 +109,72 @@ If you are willing to mentor, please add yourself here.  Also please register at
 * Isuru Fernando (isuruf@gmail.com)
 * Abinash Meher (abinashdakshana999@gmail.com)
 * Sudhanshu Mishra (sudmishra01[at]gmail.com)
-* Shivam Vats (shivamvats.iitkgp @ gmail.com
+* Shivam Vats (shivamvats.iitkgp@gmail.com
 * Kalevi Suominen (jksuom@gmail.com)
 * Sean Vig (sean.v.775@gmail.com)
+* Harsh Gupta (gupta.harsh96@gmail.com)
+* Jim Crist (crist042@umn.edu)
+* Sumith (sumith1896@gmail.com)
+* Sartaj Singh (singhsartaj94@gmail.com)
+
 
 # Table of Contents
 
 <!-- Generate the TOC below with (https://github.com/thlorenz/doctoc):
 
-doctoc.js --title " " GSoC-2015-Ideas.md
+doctoc --title " " GSoC-2016-Ideas.md
 
 -->
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
+ 
 
 - [High Priority](#high-priority)
   - [Assumptions](#assumptions)
-- [Detailed Projects: Mathematics](#detailed-projects-mathematics)
+- [Mathematics Projects](#mathematics-projects)
   - [Solvers](#solvers)
   - [Group theory](#group-theory)
   - [Risch algorithm for symbolic integration](#risch-algorithm-for-symbolic-integration)
   - [Ordinary Differential Equations](#ordinary-differential-equations)
   - [Series expansions](#series-expansions)
   - [Cylindrical algebraic decomposition](#cylindrical-algebraic-decomposition)
-  - [Polynomials module](#polynomials-module)
-    - [Efficient Groebner bases and their applications](#efficient-groebner-bases-and-their-applications)
-    - [Multivariate polynomials and factorization](#multivariate-polynomials-and-factorization)
-    - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
+  - [Efficient Groebner bases and their applications](#efficient-groebner-bases-and-their-applications)
+  - [Multivariate polynomials and factorization](#multivariate-polynomials-and-factorization)
+  - [Univariate polynomials over algebraic domains](#univariate-polynomials-over-algebraic-domains)
   - [Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation](#concrete-module-implement-karr-algorithm-a-decision-procedure-for-symbolic-summation)
   - [Linear Algebra: Tensor core](#linear-algebra-tensor-core)
-- [Detailed subprojects in Physics](#detailed-subprojects-in-physics)
-  - [Symbolic Classical Mechanics](#symbolic-classical-mechanics)
-- [Projects for vector package](#projects-for-vector-package)
-- [Detailed subprojects in SymEngine](#detailed-subprojects-in-symengine)
+  - [Implementation of multiple types of coordinate systems for vectors](#implementation-of-multiple-types-of-coordinate-systems-for-vectors)
+  - [Implementation of vector integration](#implementation-of-vector-integration)
+  - [Singularity Functions](#singularity-functions)
+  - [Implement Holonomic Functions](#implement-holonomic-functions)
+- [Physics Projects](#physics-projects)
+  - [Symbolic quantum mechanics (`sympy.physics.quantum`)](#symbolic-quantum-mechanics-sympyphysicsquantum)
+  - [Classical Mechanics: Implement an O(N) Equation of Motions Method](#classical-mechanics-implement-an-on-equation-of-motions-method)
+  - [Classical Mechanics: Efficient Equation of Motion Generation with Python](#classical-mechanics-efficient-equation-of-motion-generation-with-python)
+  - [Classical Mechanics: Efficient Equation of Motion Generation with C++](#classical-mechanics-efficient-equation-of-motion-generation-with-c)
+  - [Classical Mechanics: Generalize the Equation of Motion Generation Classes](#classical-mechanics-generalize-the-equation-of-motion-generation-classes)
+  - [Classical Mechanics: Autolev Parser](#classical-mechanics-autolev-parser)
+- [Computer Science, Graphics, and Infrastructure Projects](#computer-science-graphics-and-infrastructure-projects)
+  - [Code Generation](#code-generation)
+  - [Parsing](#parsing)
+  - [Benchmarks](#benchmarks)
+  - [Improve the plotting module](#improve-the-plotting-module)
+- [User Application Projects](#user-application-projects)
+  - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
+- [SymEngine Projects](#symengine-projects)
   - [Full fledged Calculus module for SymEngine](#full-fledged-calculus-module-for-symengine)
   - [Port SymPy's new Assumptions to C++](#port-sympys-new-assumptions-to-c)
   - [Implement Fast Series Expansion](#implement-fast-series-expansion)
-  - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c++)
+  - [Port SymPy's fast sparse polynomials to C++](#port-sympys-fast-sparse-polynomials-to-c)
   - [Implement solvers for SymEngine](#implement-solvers-for-symengine)
   - [Improve Python wrappers](#improve-python-wrappers)
   - [Improve Ruby wrappers](#improve-ruby-wrappers)
   - [Improve Julia wrappers](#improve-julia-wrappers)
-- [Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics](#detailed-subprojects-in-computer-science-infrastructure-guis-and-graphics)
-  - [Code Generation](#code-generation)
-  - [SymPy subprojects related to GUIs and user interaction](#sympy-subprojects-related-to-guis-and-user-interaction)
-    - [SymPy Live and SymPy Gamma (on Google App Engine)](#sympy-live-and-sympy-gamma-on-google-app-engine)
-  - [Parsing](#parsing)
-  - [Improve the plotting module](#improve-the-plotting-module)
-  - [Benchmarks](#benchmarks)
-- [Other Related Projets](#other-related-projets)
-- [Ideas](#ideas)
+- [Idea Prompts](#idea-prompts)
+- [Other Related Projects](#other-related-projects)
+  - [Theano](#theano)
+  - [PyDy](#pydy)
 - [Non-Ideas](#non-ideas)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -136,38 +183,48 @@ doctoc.js --title " " GSoC-2015-Ideas.md
 
 ## Assumptions
 
-**Potential mentors**: Aaron Meurer, Ondřej Čertík, Sudhanshu Mishra.
+**Idea**
 
-**Status**:
+The project is to completely remove our old assumptions system, replacing it
+with the new one. The difference between the two systems is outlined in the
+first two sections of [this blog
+post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming).
 
-**Idea**: The project is to completely remove our old assumptions system, replacing it
-with the new one.
-
-The difference between the two systems is outlined in the first two sections of [this blog post](http://matthewrocklin.com/blog/work/2013/02/05/Assuming/).  A list of detailed issues can be found at [this issue](https://code.google.com/p/sympy/issues/detail?id=3631).
-
-This project is challenging.  It requires deep understanding of the core of SymPy, basic logical inference, excellent code organization, and attention to performance.  It is also very important and of high value to the SymPy community.
-
-You should take a look at the work started at
-https://github.com/sympy/sympy/pull/2508.
+This project is challenging. It requires deep understanding of the core of
+SymPy, basic logical inference, excellent code organization, and attention to
+performance.  It is also very important and of high value to the SymPy
+community.
 
 Numerous related tasks are mentioned in the "Ideas" section.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+There has been a signficant amount of merged and unmerged work on this topic. A
+list of detailed issues can be found at [this
+issue](https://code.google.com/p/sympy/issues/detail?id=3631). You should take
+a look at the work started at https://github.com/sympy/sympy/pull/2508.
 
-**Prerequisite Knowledge**:
+**Involved Software**
 
-# Detailed Projects: Mathematics
+None
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+Number theory, Boolean algebra, etc.
+
+# Mathematics Projects
 
 ## Solvers
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
-
-**Idea**:SymPy already has a pretty powerful `solve` function. But it has a lot of major
+SymPy already has a pretty powerful `solve` function. But it has a lot of major
 issues
+
 1. It doesn't have a consistent output for various types of solutions
    It needs to return a lot of types of solutions consistently:
    * single solution : ` x == 1`
@@ -181,7 +238,6 @@ issues
    * Relational `x > 0`
    * And the most important case "We don't Know"
 
-
 2. The input API is also a mess, there are a lot of parameter. Many of them
    are not needed and they makes it hard for the user and the developers to
    work on solvers.
@@ -190,9 +246,13 @@ issues
    critical points where it is important to know if it has returned all the
    solutions. `solve` does not guarantee this.
 
+**Status**
+
 During the summer of 2014 Harsh Gupta worked to improve solvers as part of his
 GSoC project. Instead of making changes in the current `solve` function a new
-submodule named `solveset` was written.
+submodule named `solveset` was written. In the summer of 2015 Amit Kumar worked
+on this project to improve solveset, implement complex sets as a part of his
+GSoC project. There is still a lot that can be done.
 
 * `solveset` has a cleaner input and output interface: `solveset` returns a set
   object and a set object take care of all the types of the output. For cases
@@ -213,42 +273,50 @@ submodule named `solveset` was written.
 * `solveset` returns a solution only when it can guarantee that it is returning
   all the solutions.
 
-There had been a lot of discussion during and before the project and you should know why we did what we did. Here are some links:
+There had been a lot of discussion during and before the project and you should
+know why we did what we did. Here are some links:
 
 * [Discussion on the mailing list](https://groups.google.com/forum/#!searchin/sympy/solvers/sympy/Oyz8SkR2fRk/RMpooqwu3oMJ)
 * [Action Plan on solvers](https://github.com/sympy/sympy/pull/2948)
 * [Harsh Gupta's proposal for GSoC 2014](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta:-Solvers)
 * [Harsh's blog for GSoC](http://hargup.github.io/categories/sympy.html)
 * [solveset pull request](https://github.com/sympy/sympy/pull/7523)
+* [Amit's blog for GSoC](http://iamit.in/blog/)
+* [Solveset Documentation](https://github.com/sympy/sympy/blob/master/doc/src/modules/solvers/solveset.rst)
 
 Here's a brief list of things that needs to be done:
 * Solveset only solves a single equations for a single variable. It should be
   capable to solving a system of equations and for more than one variable.
-* Implement more equation solvers for univariate algebraic equations. For example equations solvable by LambertW function
-* Build the set infrastructure: This includes implementing complex sets and
-  functions to handle multidimentional ImageSet etc., This part must go hand in
-  hand with the improvements in the solvers as set module can be a universe in
-  itself. Also there can be fundamental limits on the things you can do.
+* Implement more equation solvers for univariate algebraic equations. For example
+  equations solvable by LambertW function.
+* Build the set infrastructure: This includes implementing functions to handle
+  multidimensional ImageSet etc., This part must go hand in hand with the
+  improvements in the solvers as set module can be a universe in itself. Also
+  there can be fundamental limits on the things you can do.
 
-**Involved Software**:
+**Involved Software**
 
-**Difficulty**: This project is difficult because it requires a good deal of thought in the
-application period. You should have a clear plan of most of what you plan to
-do in your application: waiting until the Summer to do the designing will not
+SymPy
+
+**Difficulty**
+
+This project is difficult because it requires a good deal of thought in the
+application period. You should have a clear plan of most of what you plan to do
+in your application: waiting until the Summer to do the designing will not
 work.
 
-[#8725](https://github.com/sympy/sympy/issues/8725) and [#8711](https://github.com/sympy/sympy/issues/8711)
-can be good entry points.
+[#10006](https://github.com/sympy/sympy/issues/10006) and
+[#8711](https://github.com/sympy/sympy/issues/8711) can be good entry points.
 
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
+
+Algebraic and differential equations
 
 ## Group theory
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
-
-**Idea**:Implement a module to work with groups.  You should take a look at the GAP
+Implement a module to work with groups. You should take a look at the GAP
 library, as this is the canonical group theory computation system right now.
 Some things to think about:
 
@@ -264,65 +332,68 @@ Algorithms to think about implementing:
 
 Also take a look at the Permutation class already implemented in SymPy.
 
+**Status**
+
 Some work is already done on discrete groups. Nonetheless there is still much
 that can be done both for discrete groups and for Lie groups.
 
-**Involved Software**:
+**Difficulty**
 
-**Difficulty**:
-
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
 
 ## Risch algorithm for symbolic integration
 
-**Potential Mentors**:
+**Idea**
 
-**Status**: The algorithm has already been partially implemented, but there
-is plenty of work remaining to do.  Contact Aaron Meurer for more
-information. There was also work done in 2013, which hasn't been
-completely merged yet. A good place to start would be to look at finishing
-this work: https://github.com/sympy/sympy/pulls/cheatiiit. See https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some more details on this project (nothing has changed since that email thread).
+The Risch algorithm is a complete algorithm to integrate any elementary
+function.  Given an elementary function, it will either produce an
+antiderivative, or prove that none exists.  The algorithm described in
+Bronstein's book deals with transcendental functions (functions that do not
+have algebraic functions, so ``log(x)`` is transcendental, but ``sqrt(x)`` and
+``sqrt(log(x))`` are not).
 
-**Idea** The Risch algorithm is a complete algorithm to integrate any
-elementary function.  Given an elementary function, it will either produce
-an antiderivative, or prove that none exists.  The algorithm described in
-Bronstein's book deals with transcendental functions (functions that do
-not have algebraic functions, so ``log(x)`` is transcendental, but
-``sqrt(x)`` and ``sqrt(log(x))`` are not).
+**Status**
 
-  * The project is to continue where Aaron Meurer left off in his 2010 GSoC
-    project, implementing the algorithm from Manuel Bronstein's book,
-    _Symbolic Integration I:  Transcendental Functions_.  If you want to do
-    this project, be sure to ask on the mailing list or our IRC channel to get
-    the status of the current project.
+The project is to continue where Aaron Meurer left off in his 2010 GSoC
+project, implementing the algorithm from Manuel Bronstein's book, _Symbolic
+Integration I:  Transcendental Functions_.  If you want to do this project, be
+sure to ask on the mailing list or our IRC channel to get the status of the
+current project.
 
-**Involved Software**:
+The algorithm has already been partially implemented, but there is plenty of
+work remaining to do.  Contact Aaron Meurer for more information. There was
+also work done in 2013, which hasn't been completely merged yet. A good place
+to start would be to look at finishing this work:
+https://github.com/sympy/sympy/pulls/cheatiiit. See
+https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J for some
+more details on this project (nothing has changed since that email thread).
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge** You should have at least a semester's worth of knowledge
-in abstract algebra.  Knowing more, especially about differential algebra,
-will be beneficial, as you will be starting from the middle of a
-project. Take a look at the first chapter of Bronstein's book (you should
-be able to read it for free via Google Books) and see how much of that you
-already know.  If you are unsure, discuss this with Aaron Meurer (asmeurer).
+**Difficulty**
 
+**Prerequisite Knowledge**
+
+You should have at least a semester's worth of knowledge in abstract algebra.
+Knowing more, especially about differential algebra, will be beneficial, as you
+will be starting from the middle of a project. Take a look at the first chapter
+of Bronstein's book (you should be able to read it for free via Google Books)
+and see how much of that you already know. If you are unsure, discuss this
+with Aaron Meurer (asmeurer).
 
 ## Ordinary Differential Equations
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
-
-**Idea**:Currently, SymPy only supports many basic
-types of differential equations, but there are plenty of methods that are
-not implemented. Maybe support for using Lie groups to help solve ODEs.  See
-[the ODE docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the
-[current source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py)
-for information on what methods are currently implemented.  Also, there is
-limited support for solving systems of ODEs.  You also might want to
-look at
-[Manuel Bronstein's sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
+Currently, SymPy only supports many basic types of differential equations, but
+there are plenty of methods that are not implemented. Maybe support for using
+Lie groups to help solve ODEs. See [the ODE
+docs](http://docs.sympy.org/0.7.1/modules/solvers/ode.html) and the [current
+source](https://github.com/sympy/sympy/blob/master/sympy/solvers/ode.py) for
+information on what methods are currently implemented. Also, there is limited
+support for solving systems of ODEs. You also might want to look at [Manuel
+Bronstein's
+sumit](http://www-sop.inria.fr/cafe/Manuel.Bronstein/sumit/index.html).
 
   * Separation ansatz:
       * "A simple method to find out when an ordinary differential equation is separable" by José ́Ángel Cid
@@ -347,23 +418,27 @@ look at
       * "Non-Liouvillian solutions for second order linear ODEs" by L. Chan, E.S. Cheb-Terrab
       * And probably some more by these authors ...
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+**Difficulty**
+
+Medium
+
+**Prerequisite Knowledge**
+
+Differential equations
 
 ## Series expansions
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
-
-**Idea**:This includes numerous smaller subprojects.
+This includes numerous smaller subprojects.
 
   * improve series expansions
-    * [relevant issues](http://code.google.com/p/sympy/issues/list?q=label:Series)
-  * formal power series
+    * [relevant issues](https://github.com/sympy/sympy/labels/series)
+  * improve formal power series
   * improve limits - make sure all basic limits work
     * limit of series
   * asymptotic series
@@ -372,28 +447,44 @@ look at
   * All other problems, which are described in wiki page about [series](UD-series) and
     [current situation](UD-series-situation)
 
-  * Some references:
-    * "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
-    * "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
-    * "Computing limits of Sequences" by Manuel Kauers
-    * "Symbolic Asymptotics: Functions of Two Variables, Implicit Functions"
-      by Bruno Savly and John Shackell
-    * "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly
-      and John Shackell
+  
+**Status**
 
-**Involved Software**:
+There is already a fast implementation called `rs_series` in SymPy. This
+project would extend it to work for all functions and then make it the default
+series expansion in SymPy.
 
-**Difficulty**:
+SymPy now has support for Formal Power Series (series.formal). The algorithm is more or less
+complete. The module should be made faster. There are also a lot of XFAIL tests that can be made to pass.
 
-**Prerequisite Knowledge**:
+A new algorithm for computing limits of sequences has also been added (series.limitseq). There are still XFAIL tests that can be made to pass. 
+
+**Some references**
+
+1. "Formal Power Series" by Dominik Gruntz and Wolfram Koepf
+2. "A New Algorithm Computing for Asymptotic Series" by Dominik Gruntz
+3. "Computing limits of Sequences" by Manuel Kauers
+4. "Symbolic Asymptotics: Functions of Two Variables, Implicit Functions"
+    by Bruno Savly and John Shackell
+5. "Symbolic Asymptotics: Multiseries of Inverse Functions" by Bruno Savly
+    and John Shackell
+
+**Involved Software**
+
+SymPy
+
+**Difficulty**
+
+Medium
+
+**Prerequisite Knowledge**
+
+Calculus
 
 ## Cylindrical algebraic decomposition
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
-
-**Idea**:
 * Implement the Cylindrical algebraic decomposition algorithm
 * Use CAD to do quantifier elimination
 * Provide an interface for solving systems of polynomial inequalities
@@ -414,124 +505,126 @@ look at
     [[http://www.sfb013.uni-linz.ac.at/uploads/media/SymCompIneq.pdf]]
   * "How To Use Cylindrical Algebraic Decomposition" by Manuel Kauers
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+**Difficulty**
 
-## Polynomials module
+**Prerequisite Knowledge**
 
-### Efficient Groebner bases and their applications
+## Efficient Groebner bases and their applications
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:  Groebner bases computation is one of the most important tools
-in computer algebra, which can be used for computing multivariate
-polynomial LCM and GCD, solving systems of polynomial equations, symbolic
-integration, simplification of rational expressions, etc. Currently there
-is an efficient version of Buchberger algorithm implemented and of the
-F5B algorithm, along with naive multivariate polynomial arithmetic
-in monomial form.
-There is also the FGLM algorithm converting reduced Groebner bases of
-zero-dimensional ideals from one ordering to another.
+Groebner bases computation is one of the most important tools in computer
+algebra, which can be used for computing multivariate polynomial LCM and GCD,
+solving systems of polynomial equations, symbolic integration, simplification
+of rational expressions, etc. Currently there is an efficient version of
+Buchberger algorithm implemented and of the F5B algorithm, along with naive
+multivariate polynomial arithmetic in monomial form. There is also the FGLM
+algorithm converting reduced Groebner bases of zero-dimensional ideals from one
+ordering to another.
 
-**Idea**:  Improve efficiency of Groebner basis algorithm by using better
-selection strategy (e.g. sugar method) and implement Faugere F4
-algorithm and analyze which approach is better in what contexts.
-Implement the generic Groebner walk converting between Groebner basis
-of finite-dimensional ideals; there are efficient algorithms for it,
-by Tran (2000) and Fukuda et al. (2005).
+Improve efficiency of Groebner basis algorithm by using better selection
+strategy (e.g. sugar method) and implement Faugere F4 algorithm and analyze
+which approach is better in what contexts.  Implement the generic Groebner walk
+converting between Groebner basis of finite-dimensional ideals; there are
+efficient algorithms for it, by Tran (2000) and Fukuda et al. (2005).
+
 Apply Groebner bases in integration of rational and transcendental functions
-and simplification of rational expressions modulo a polynomial ideal
-(e.g. trigonometric functions).  **Note: There was a project last year
-relating to Groebner bases.  Please take a look a the source and discuss
-things with us to see what remains to be done.**  **Second Note: Some
-Groebner bases algorithms, in particular F4, require strong linear
+and simplification of rational expressions modulo a polynomial ideal (e.g.
+trigonometric functions).
+
+**Status**
+
+There was a project last year relating to Groebner bases. Please take a look a
+the source and discuss things with us to see what remains to be done.
+
+Some Groebner bases algorithms, in particular F4, require strong linear
 algebra.  Thus, if you want to do that, you may have to first improve our
-matrices (see the ideas relating to this above).**
+matrices (see the ideas relating to this above).
 
-**Involved Software**:
+**Involved Software**
 
-**Difficulty**: (very hard)
+**Difficulty**
 
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
 
-### Multivariate polynomials and factorization
+## Multivariate polynomials and factorization
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:  Factorization of multivariate polynomials is an important tool
-in algebra systems, very useful by its own, also used in symbolic
-integration algorithms, simplification of expressions, partial fractions,
-etc. Currently multivariate factorization algorithm is based on
-Kronecker's method, which is impractical for real life problems. Undergo
-there is implementation of Wang's algorithm, the most widely used method
-for the task.
+Factorization of multivariate polynomials is an important tool in algebra
+systems, very useful by its own, also used in symbolic integration algorithms,
+simplification of expressions, partial fractions, etc. Currently multivariate
+factorization algorithm is based on Kronecker's method, which is impractical
+for real life problems. Undergo there is implementation of Wang's algorithm,
+the most widely used method for the task.
 
-**Idea**:  Start with implementing efficient multivariate polynomial
-arithmetic and GCD algorithm. You do this by improving existing code,
-which is based on recursive dense representation or implement new methods
-based on your research in the field. There are many interesting methods,
-like Yan's geobuckets or heap based algorithms (Monagan & Pearce). Having
-this, implement efficient GCD algorithm over integers, which is not a
-heuristic, e.g. Zippel's SPMOD, Musser's EZ-GCD, Wang's EEZ-GCD. Help with
-implementing Wang's EEZ factorization algorithm or implement your favorite
-method, e.g. Gao's partial differential equations approach. You can go
-further and extend all this to polynomials with coefficients in algebraic
-domains or implement efficient multivariate factorization over finite
-fields.  **Note: Some work on this may already be done.  Take a look at
-sympy/polys/factortools.py in the SymPy source code.**
+Start with implementing efficient multivariate polynomial arithmetic and GCD
+algorithm. You do this by improving existing code, which is based on recursive
+dense representation or implement new methods based on your research in the
+field. There are many interesting methods, like Yan's geobuckets or heap based
+algorithms (Monagan & Pearce). Having this, implement efficient GCD algorithm
+over integers, which is not a heuristic, e.g. Zippel's SPMOD, Musser's EZ-GCD,
+Wang's EEZ-GCD. Help with implementing Wang's EEZ factorization algorithm or
+implement your favorite method, e.g. Gao's partial differential equations
+approach. You can go further and extend all this to polynomials with
+coefficients in algebraic domains or implement efficient multivariate
+factorization over finite fields.
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (quite hard)
+Some work on this may already be done. Take a look at
+`sympy/polys/factortools.py` in the SymPy source code.
 
-**Prerequisite Knowledge**:
+**Involved Software**
 
-### Univariate polynomials over algebraic domains
+**Difficulty**
 
-**Potential Mentors**:
+Advanced
 
-**Status**:  Currently SymPy features efficient univariate polynomial
-arithmetic, GCD and factorization over Galois fields and integers
-(rationals). This is, however, insufficient in solving real life problems,
-and has limited use for symbolic integration and simplification
-algorithms.
+**Prerequisite Knowledge**
 
-**Idea**:  Choose a univariate polynomial representation in which elements
-of algebraic domains will be efficiently encoded. By algebraic domains we
-mean algebraic numbers and algebraic function fields. Having a good
-representation, implement efficient arithmetic and GCD algorithm. You
-should refer to work due to Monagan, Pearce, van Hoeij et. al. Having
-this, implement your favorite algorithm for factorization over discussed
-domains. This will require algorithms for computing minimal polynomials
-(this can be done by using LLL or Groebner bases). You can also go ahead
-and do all this in multivariate case.
+## Univariate polynomials over algebraic domains
 
-**Involved Software**:
+**Idea**
 
-**Difficulty**: (quite hard)
+Choose a univariate polynomial representation in which elements of algebraic
+domains will be efficiently encoded. By algebraic domains we mean algebraic
+numbers and algebraic function fields. Having a good representation, implement
+efficient arithmetic and GCD algorithm. You should refer to work due to
+Monagan, Pearce, van Hoeij et. al. Having this, implement your favorite
+algorithm for factorization over discussed domains. This will require
+algorithms for computing minimal polynomials (this can be done by using LLL or
+Groebner bases). You can also go ahead and do all this in multivariate case.
 
-**Prerequisite Knowledge**:
+**Status**
+
+Currently SymPy features efficient univariate polynomial arithmetic, GCD and
+factorization over Galois fields and integers (rationals). This is, however,
+insufficient in solving real life problems, and has limited use for symbolic
+integration and simplification algorithms.
+
+**Involved Software**
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
 
 ## Concrete module: Implement Karr algorithm, a decision procedure for symbolic summation
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:  SymPy currently features Gosper algorithm and some heuristics
-for computing sums of expressions. Special preference is for summations of
-hypergeometric type. It would be very convenient to support more classes
-of expressions, like (generalized) harmonic numbers etc. There is already
-an complete algorithm rational expression summation.
-
-**Idea**:  Algorithm due to Karr is the most powerful tool in the field of
-symbolic summation, which you will implement in SymPy. There are strong
-similarities between this method and Risch algorithm for the integration
-problem. You will start with implementing the indefinite case and later
-can extend it to support definite summation (see work due to Schneider and
-Kauers). Possibly you will also need to work on solving difference
-equations.
+Algorithm due to Karr is the most powerful tool in the field of symbolic
+summation, which you will implement in SymPy. There are strong similarities
+between this method and Risch algorithm for the integration problem. You will
+start with implementing the indefinite case and later can extend it to support
+definite summation (see work due to Schneider and Kauers). Possibly you will
+also need to work on solving difference equations.
 
 * Some references:
   * "A=B" by Marko Petkovsek, Herbert S. Wilf, Doron Zeilberger
@@ -543,324 +636,480 @@ equations.
   * Carsten Schneider, webpage: [[http://www.risc.jku.at/people/cschneid]]
   * "Algorithmen für mehrfache Summen", by Torsten Sprenger
 
-**Involved Software**:
+**Status**
 
-**Difficulty**: (very hard)
+SymPy currently features Gosper algorithm and some heuristics for computing
+sums of expressions. Special preference is for summations of hypergeometric
+type. It would be very convenient to support more classes of expressions, like
+(generalized) harmonic numbers etc. There is already an complete algorithm
+rational expression summation.
 
-**Prerequisite Knowledge**:
+**Involved Software**
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
 
 ## Linear Algebra: Tensor core
 
-**Potential Mentors**:
+**Idea**
 
-**Status**: SymPy has a number of disconnected projects related to
-Tensor/Linear algebra. These include Matrices, Sparse Matrices, Matrix
-Expressions, Indexed (for code generation), Geometric Algebra, Differential
-Geometry, Tensor Canonicalization, and various projects in Physics.
+Build a Tensor core that can serve as a base to connect these projects and
+others. This core should be able to seamlessly support a broad range of
+applications ranging from very abstract (vector spaces, geometry, multi-linear
+operators) to very numerical (explicit matrices, NumPy integration, code
+generation). This project should include both a general Tensor Expression class
+and a general refactoring of the existing code-base. See
+[[Linear-Algebra-Vision]]. This project requires experience both in abstract
+linear algebra and in good code organization.
 
-**Idea**: Build a Tensor core that can serve as a base to connect these projects and others. This core should be able to seamlessly support a broad range of applications ranging from very abstract (vector spaces, geometry, multi-linear operators) to very numerical (explicit matrices, NumPy integration, code generation). This project should include both a general Tensor Expression class and a general refactoring of the existing code-base. See [[Linear-Algebra-Vision]]. This project requires experience both in abstract linear algebra and in good code organization.
+**Status**
 
-**Involved Software**:
+SymPy has a number of disconnected projects related to Tensor/Linear algebra.
+These include Matrices, Sparse Matrices, Matrix Expressions, Indexed (for code
+generation), Geometric Algebra, Differential Geometry, Tensor Canonicalization,
+and various projects in Physics.
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+**Difficulty**
 
-# Detailed subprojects in Physics
+**Prerequisite Knowledge**
 
-## Symbolic quantum mechanics (`sympy.physics.quantum`)
+## Implementation of multiple types of coordinate systems for vectors
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
+The idea is to have a proper class system for coordinate systems, with a class
+like `CoordinateSystem` abstracting the common architectural elements for all
+types of systems. This class would have subclasses like
+`CartesianCoordinateSystem`, `SphericalCoordinateSystem`, etc. that implement
+the relevant functionality. We would probably need to modify the `Vector` class
+structure too, to allow for different vector behaviours in different systems -
+for example, vectors in spherical systems add differently than vectors in
+rectangular coordinate systems.
 
-**Idea**:In the past, Brian Granger was the maintainer of the `sympy.physics.quantum` subpackage. He has stepped down from this position. Until someone takes over maintenance of this subpackage, we will not be able to mentor any GSoC projects in this area. If you have questions about this, please contact Ondřej Čertík.
+**Status**
 
-**Involved Software**:
-
-**Difficulty**:
-
-**Prerequisite Knowledge**:
-
-## Symbolic Classical Mechanics
-
-**Potential Mentors**: Jim Crist, Gilbert Gede, Sachin Joglekar, Jason Moore
-
-**Status**:
-
-**Idea**:The classical mechanics package is tightly coupled with the PyDy project which
-adds numeric and visualization capabilities to the mechanics package. All of
-the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are listed
-on the PyDy wiki in addition to other projects that are not in the SymPy code
-base but related.
-
-* See https://github.com/pydy/pydy/wiki/GSoC-2015-Ideas
-
-**Involved Software**: SymPy, NumPy, SciPy, Cython
-
-**Difficulty**:
-
-**Prerequisite Knowledge**:
-
-## Projects for vector package
-
-**Potential Mentors**: Sachin Joglekar
-
-**Status**:
-
-**Idea**:The `sympy.vector` package is a new generalized re-implementation of the
+The `sympy.vector` package is a new generalized re-implementation of the
 `sympy.physics.vector` package and will hopefully subsume the later package
 once this matures. The original roadmap for [the vector
 package](https://github.com/sympy/sympy/tree/master/sympy/vector) dealt with
-the ideas expressed in the following projects. Any other ideas are welcome. A
-pull request for the documentation is
-[here](https://github.com/sympy/sympy/pull/7860).
+the ideas expressed in the following projects. Any other ideas are welcome.
 
-**Involved Software**:
+`sympy.vector` currently deals only with Cartesian (rectangular) coordinate
+systems. The basic architecture for coordinate systems and vectors, as well as
+their interaction is ready.
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+Python, Git
 
-## Implementation of multiple types of coordinate systems
+**Difficulty**
 
-**Potential Mentors**:
+Intermediate
 
-**Status**: sympy.vector currently deals only with Cartesian(rectangular)
-coordinate systems. The basic architecture for coordinate systems and
-vectors, as well as their interaction is ready.
-
-**Idea**: The idea is to have a proper class system for coordinate systems,
-with a class like `CoordinateSystem` abstracting the common architectural
-elements for all types of systems. This class would have subclasses like
-`CartesianCoordinateSystem`, `SphericalCoordinateSystem`, etc. that implement
-the relevant functionality. We would probably need to modify the `Vector`
-class structure too, to allow for different vector behaviours in different
-systems - for example, vectors in spherical systems add differently than
-vectors in rectangular coordinate systems.
-
-**Involved Software**:
-
-**Difficulty**: (medium)
-
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
 
 ## Implementation of vector integration
 
-**Potential Mentors**:
+**Idea**
 
-**Status**: sympy.vector supports vector derivatives, but not proper
-functionality for vector integration - over lines, surfaces etc..
+The idea is to build proper helper functions and class structure to support
+vector integration over lines, surfaces and volumes.
 
-**Idea**: The idea is to build proper helper functions and class structure to
-support vector integration over lines, surfaces and volumes. For help,
-Prasoon's [PR](https://github.com/sympy/sympy/pull/2208) with his work in
-GSoC 2013 can be taken as a starting point.
+**Status**
 
-**Involved Software**:
+sympy.vector supports vector derivatives, but not proper functionality for
+vector integration - over lines, surfaces etc. For help, Prasoon's
+[PR](https://github.com/sympy/sympy/pull/2208) with his work in GSoC 2013 can
+be taken as a starting point.
 
-**Difficulty**: (medium)
+**Involved Software**
 
-**Prerequisite Knowledge**:
+Python, Git
 
-# Detailed subprojects in SymEngine
+**Difficulty**
 
-[SymEngine](https://github.com/certik/csympy) is a standalone fast C++ symbolic manipulation library. Optional thin Python wrappers allow easy usage from Python and integration with SymPy.
+Intermediate
 
-Please contact the SymPy list (or Ondřej Čertík) for
-questions about the SymEngine related topics. You can also ask on SymEngine's gitter: https://gitter.im/sympy/csympy and propose something that is not listed below.
+**Prerequisite Knowledge**
 
-## Full fledged Calculus module for SymEngine
+## Singularity Functions
 
-**Potential Mentors**: <to-be-filled>
+**Idea**
 
-**Status**: Integrals, limits are not currently implemented in SymEngine.
+The goal of this project will be to add a package to SymPy which implements
+mathematical singularity functions along with documentation and a variety of
+beam bending example problems.
 
-**Idea**: Integrals are necessary symbolic manipulations and as they can be heavy, it is good to have a dedicated integral module in SymEngine. SymPy has a very good one. The student will have to study and implement heuristics for symbolic integration. There are good literature/books available. Limits are necessary too. Student will be expected to bank on the upcoming series expansion module and implement limits of functions. Adding all this will result in a complete calculus module.
+Singularity functions are a popular tool for solving beam bending stress and
+deflection problems in mechanical design. This is traditionally done by hand
+calculations and can be very tedious and error prone. This process could be
+improved greatly by a CAS implementation of the functions and some high level
+abstractions for constructing beam loading profiles.
 
-**Involved Software**:
+The deliverable would be a unit tested and documented sub-package for SymPy
+singularity functions with an assortment of examples in the documentation.
 
-**Difficulty**: (medium)
+**Status**
 
-**Prerequisite Knowledge**: <to-be-filled>
+There is no previous work on this topic.
 
-## Port SymPy's new Assumptions to C++
+**Involved Software**
 
-**Potential Mentors**: Ralf Stephan
+Python, Git
 
-**Status**: Assumptions are not currently implemented in SymEngine.
+**Difficulty**
 
-**Idea**: Assumptions are used in Computer Algebra Systems for queries and automatic simplification. SymPy has a [new assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module. Port this module to C++ so that assumptions can be used within SymEngine. Fast SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used in the implementation.
+Beginner
 
-**Involved Software**:
+**Prerequisite Knowledge**
 
-**Difficulty**: (medium)
+No specific prerequisite knowledge is necessary but it would help if the
+student had some knowledge of how singularity functions are used to solve beam
+bending problems.
 
-**Prerequisite Knowledge**:
+## Implement Holonomic Functions
 
-## Implement Fast Series Expansion
+**Idea**
 
-**Potential Mentors**: Ralf Stephan
+This project would implement operations on [holonomic
+functions](https://en.wikipedia.org/wiki/Holonomic_function). Operations that
+would be implemented:
 
-**Status**: Series expansion, as implemented in SymEngine, lack several features like full multivariate expansion through differentiation, and the whole function zoo available in SymPy.
+- addition
+- multiplication
+- power
+- application of holonomic function to an algebraic one
+- differentiation
+- integration
+- numerical evaluation for any complex value of `x`
+- converting any symbolic expression tree bottom up (as long as elementary
+  leafs can be converted and as long as the symbolic tree only uses `+`, `*`,
+  `^` and composition)
+- conversion from a hypergeometric function to holonomic
+- calculate formal power series, and use it to convert back to hypergeometric
+  function or a linear combination of hypergeometric functions if possible
 
-**Idea**: Implement all important differentiable symbolic functions from SymPy and use differentiation to provide expansions for them, and for multivariate symbolic expressions.
+Last two points allow to reuse the hypergeometric machinery in SymPy, like
+`hyperexpand`.
 
-**Involved Software**:
+For more information, see Ondřej Čertík's write up:
+https://gist.github.com/certik/847cafaf3111730c5b3f
 
-**Difficulty**: (medium)
+A particular challenge is that one must store the polynomial coefficients and
+initial conditions at a point, by default `x=0`. If the function has a pole at
+`x=0`, one must use some other point, e.g. `x=1`. If there is a pole at `x=1`,
+one mut use `x=2` and so on. How can one multiply or add two holonomic
+functions where initial conditions are given at different points? One way is to
+give up symbolics and numerically integrate the differential equation to obtain
+numerical value at the same point `x` for both expression, then one can add or
+multiply them. The other option is to convert the holonomic function back to more elementary ones (if possible), and then evaluate initial conditions at another point `x` symbolically.
 
-**Prerequisite Knowledge**:
+In order to convert an expression tree, one would simply choose
+such `x`, so that no expression has a pole at it, that way one avoids the
+issue.
 
-## Port SymPy's fast sparse polynomials to C++
+The `+` algorithm is well described here:
+http://www.risc.jku.at/publications/download/risc_2244/DIPLFORM.pdf,
+Example 1.4.2, page 20.
 
-**Potential Mentors**:
+Differentiation is desribed pretty well by the proof of Corollary 1.4.5 (b) on
+page 26.
 
-**Status**: Very preliminary implementation is in `rings.cpp` and `monomials.cpp`.
+Integration is pretty trivial, one just multiplies the Ore polynomial by Dx from
+the right.
 
-**Idea**: The polynomials should support more operations and allow seamless conversion to and from SymEngine's symbolic expression. The sparse polys in SymPy use a tuple of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a dictionary (hashtable) where you simply store the coefficients, so `3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse representation.
-The exponents however can be packed into one integer, e.g. if each requires 8 bits, then you need total of 24 bits and you can use up to 64bit integers (or perhaps 128bit using the __int128 type in C++). So you pack them into one integer, that's called Kronecker substitution, and then you use just that integer as the key in the hashtable, so everything becomes much faster. Also, multiplying two monomials then just becomes adding the ints of exponents, etc. Of course, if the exponents are too large to be packed, then the code needs to notice this and raise an exception, the user then needs to use the tuple representation (std::vector<int> in C++, though std::array is faster, as std::vector is allocating on heap, so Piranha implements its own fast small vector that uses static allocation).
-The integer arithmetic, the coefficients of the monomials, must be very fast. SymPy uses either Python ints (slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use machine integers for small integers and then switch to GMP for large integers. This trick can and should be used for all SymEngine integers, it should speed things up considerably.
-The hashtable should be tailored for this purpose, so [Piranha](https://github.com/bluescarni/piranha/) stores the values directly in the array (if there is only one value in a bucket), only if there is more values in a bucket, it uses a linked list I think. Also, there is a trick to use a 1:1 hash function, Piranha uses that.
-finally, we also need polynomials with rational coefficients and probably rational exponents as well, etc.
+The `+` and `*` algorithms are also briefly described in
+https://hal.inria.fr/inria-00070025/document, page 8, the functions
+`diffeq+diffeq` and `diffeq*diffeq`.
 
-**Involved Software**:
+Some of these algorithms are implemented in the
+[ore_algebra](http://www.risc.jku.at/research/combinat/software/ore_algebra/)
+package for Sage.
 
-**Difficulty**: (medium)
+Mathematica has some support for holonomic functions:
+https://reference.wolfram.com/language/ref/DifferentialRoot.html, but it
+doesn't have all the features above.
 
-**Prerequisite Knowledge**:
 
-## Implement solvers for SymEngine
+One of the applications will be symbolic integration. For a given expression,
+convert to a holonomic function, integrate, and convert back (if possible).
 
-**Potential Mentors**: <to-be-filled>
+Another application will be a series expansion, as one can obtain a recursive
+relation for the coefficients of the Taylor series. There are algorithms to
+find a closed formula from the recurrence. If no formula exists, the recurrence
+relation still allows quick calculation of the series coefficients.
 
-**Status**: Solvers are not present currently in SymEngine
+**Status**
 
-**Idea**: A lot of work is actively going on in SymPy as to the design of solvers. In this project, the student will be expected to implement expression solvers for SymEngine on the lines of SymPy. Atleast implement most of the robust solvers that are done right in SymPy.
+Nothing is implemented yet.
 
-**Involved Software**:
+**Involved Software**
 
-**Difficulty**: (medium)
+SymPy
 
-**Prerequisite Knowledge**:
+**Difficulty**
 
-## Improve Python wrappers
+Intermediate
 
-**Potential Mentors**: Ralf Stephan, Isuru Fernando
+**Prerequisite Knowledge**
 
-**Status**: Currently the basic Python wrappers provide seamless integration with SymPy.
+Differential equations, hypergeometric functions
 
-**Idea**: Make `SymEngine` work with `Sage`. See [this branch](https://github.com/isuruf/sage/tree/symengine) for initial work. This project is not particularly difficult, but one needs to carefully check all corner cases and make sure that `SymEngine` works out of the box in both SymPy and Sage (for example making sure that we can use the plotting facilities in SymPy with SymEngine). As part of it would be to create an SPKG package for Sage and get it into the optional packages section of Sage. Part of the project would also be improving the documentation of the Python wrappers in form of docstrings. The general idea is that after this project is implemented, we can use SymPy for all the functionality (like plots, conversions etc.), and SymEngine only implements very fast symbolic manipulation.
+# Physics Projects
 
-**Involved Software**:
+## Symbolic quantum mechanics (`sympy.physics.quantum`)
 
-**Difficulty**: (easy/medium)
+**Idea**
 
-**Prerequisite Knowledge**:
+In the past, Brian Granger was the maintainer of the `sympy.physics.quantum`
+subpackage. He has stepped down from this position. Until someone takes over
+maintenance of this subpackage, we will not be able to mentor any GSoC projects
+in this area. If you have questions about this, please contact Ondřej Čertík.
 
-## Improve Ruby wrappers
+**Status**
 
-**Potential Mentors**: Abhinash Meher, Isuru Fernando
+**Involved Software**
 
-**Status**: The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abhinash's GSoC. Improve them by wrapping the rest of SymEngine
+**Difficulty**
 
-**Idea**: Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. SciRuby organisation may also accept the student working in this project.
+**Prerequisite Knowledge**
 
-**Involved Software**:
+## Classical Mechanics: Implement an O(N) Equation of Motions Method
 
-**Difficulty**: (easy/medium)
+**Idea**
 
-**Prerequisite Knowledge**:
+Roy Featherstone, Abhi Jain, and others developed recursive methods of forming
+the right hand side of the ordinary differential equations for complex
+multibody systems that have an evaluation time of O(N) instead of O(N^3). This
+project would be dedicated to implementing a symbolic O(N) method to compliment
+the `LagrangesMethod` and `KanesMethod` classes. This would give a significant
+speed boost in numerical evaluation for systems with bodies greater than 20 or
+so.
 
-## Improve Julia wrappers
+**Status**
 
-**Potential Mentors**: Isuru Fernando
+There is no previous work on this topic.
 
-**Status**: The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl), currently support only the very basic SymEngine classes
+**Involved Software**
 
-**Idea**: Same as for Ruby wrappers. Respective Julia sub-organisations may also accept the student working in this project.
+Python, Git
 
-**Involved Software**:
+**Difficulty**
 
-**Difficulty**: (easy/medium)
+Advanced
 
-**Prerequisite Knowledge**:
-# Detailed subprojects in Computer Science, Infrastructure, GUIs and Graphics
+**Prerequisite Knowledge**
+
+This project requires familiarity with multibody dynamics. At the least, one
+should know how to form the equations of motion of complex systems with one
+method. The ideal candidate will have experience forming the equations of
+motion with the aforementioned Featherstone or Jain methods.
+
+## Classical Mechanics: Efficient Equation of Motion Generation with Python
+
+**Idea**
+
+Currently we have basic equation of motion generation with automated Kane's and
+Lagrange's methods. These methods work well but can take many minutes to
+complete for hard problems. The algorithms that derive these equations of
+motion can be improved in both speed of computation and the resulting
+simplification of the equations of motion. This project would involve cleaning
+up the code base, profiling to find the slow functions, and digging into the
+SymPy codebase for trigonometric simpification and other relevant function
+calls to speed up the EoM generation. These modification will help speed up
+both the entire SymPy codebase and the Mechanics package.
+
+**Status**
+
+There is no previous work on this topic.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+There are no prequisites to this project.
+
+## Classical Mechanics: Efficient Equation of Motion Generation with C++
+
+**Idea**
+
+Recently, a C++ implementation of the SymPy core has matured (SymEngine). Use
+of this library could significantly increase the speed of derivation of the
+equations of motion of complex multibody systems. This project would be
+dedicated to ensuring SymEngine worked with all operations typically used in
+the sympy.physics.vector and sympy.physics.mechanics packages. Work is needed
+to add in core data types and algorthims in SymEngine to mimic the equivalent
+in SymPy and work will need to be done to provide seemless wrappers for
+optional use in SymPy. Large benchmark multibody problems would be developed in
+Python to test the speed.
+
+**Status**
+
+There has been some work on this in the SymEngine project. There are some
+benchmarks that test matrix differentiation speed and the like. Please ask on
+the mailing list about the previous work.
+
+**Involved Software**
+
+C++, Python, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+There are no prequisites to this project.
+
+## Classical Mechanics: Generalize the Equation of Motion Generation Classes
+
+**Idea**
+
+We need to create an abstract base class for equations of motion methods
+(LagrangesMethod, KanesMethod) so that new methods are easy to add. This
+project would focus on the generalization and creating at least one new method
+class for example NewtonEulersMethod or HamiltonsMethod. This abstract base
+class would support a standard interface to access the system's states,
+constants, exogenous inputs, mass matrix, right hand side, etc.
+
+**Status**
+
+There has been no work on this project yet.
+
+**Involved Software**
+
+Python, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+This project requires basic understanding of dynamical systems and at least
+understanding of one method of generating the equations of motion for a
+multi-body system.
+
+## Classical Mechanics: Autolev Parser
+
+**Idea**
+
+`sympy.physics.mechanics` is able to solve similar problems that the now
+defunct proprietary program, Autolev, can solve. To help people transition from
+Autolev code to SymPy, it would be nice to have an Autolev parser that could
+generate SymPy code. The results would be checked evaluating the code in the
+two languages and ensuring that the numerical results are the same.
+
+It may be worth looking into using existing parser technology, for example
+[ANTLR](http://www.antlr.org/) may be a good option.
+
+**Status**
+
+There has been no work on this project yet.
+
+**Involved Software**
+
+Python, Git, Autolev, other
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+None
+
+# Computer Science, Graphics, and Infrastructure Projects
 
 ## Code Generation
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:
+The code generation system in SymPy needs an overhaul to make it more intuitive
+and easily extensible. In addition, code generation needs to support more
+backends, e.g. numba, python, javascript, etc. The generated code should be
+highly efficient in terms of execution speed for the given language and the
+generation should run as fast as possible.
 
-**Idea**:Code generation needs to support more backends, e.g. numba, python, javascript, etc. We also need better support for vectorizing (ufuncifying) sequences of expressions that use a common cse() call.
+**Status**
 
-**Involved Software**:
+We have support for a number of backends and basic code gen classes in place.
+There is work on updating the system ongoing. Please ask on the mailing list.
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+Fortran, C, C++, Julia, Rust, Python, LLVM, Javascript, Octave, Matlab, etc.
 
-## SymPy subprojects related to GUIs and user interaction
+**Difficulty**
 
-### SymPy Live and SymPy Gamma (on Google App Engine)
+Intermediate to Advanced
 
-**Potential Mentors**:
-
-**Status**:
-
-**Idea**:WolframAlpha recently released a big update.  You can now pay them and get a
-bunch of features.  They also do things like save your search history.
-
-Right now, our competition to WolframAlpha is SymPy Live
-(http://live.sympy.org/), but this works a little differently.  SymPy Live is
-an exact duplicate of the console version of SymPy, running on the App Engine,
-but WolframAlpha tries to be smart about what the user wants.  A while back,
-Ondřej whipped up a thing called SymPy Gamma (http://sympygamma.com/), which
-is a little closer to WolframAlpha.
-
-The GSoC project would be to improve one or both of these projects.  SymPy Gamma
-could be improved a lot, by making it more intelligent about what output it
-produces for different inputs, making it parse expressions that aren't given
-in exact SymPy syntax (e.g. natural language queries like Wolfram|Alpha allows),
-making it produce plots, perhaps replacing the notebook with an IPython notebook.
-SymPy Live could use a lot of the same features.  Furthermore, SymPy Live has bugs
-with pickling, which could be fixed or eliminated by converting Live to use dill
-instead of pickle and/or by improving the pickling support in SymPy itself.
-
-Many of these things should be implemented in SymPy and simply called from the
-web applications, for example, improved parsing for SymPy Gamma.
-Look at Mathics (http://www.mathics.org/) for inspiration.
-
-**Involved Software**:
-
-**Difficulty**:
-
-**Prerequisite Knowledge**:
+**Prerequisite Knowledge**
 
 ## Parsing
 
-**Potential Mentors**:
+**Idea**
 
-**Status**:  Currently SymPy has the ability to generate Python, C, and Fortran code from SymPy expressions.
+Currently SymPy has the ability to generate Python, C, and Fortran code from
+SymPy expressions.
 
-**Idea**:  It would be very interesting to go the other way. Can we parse
-Python, C, and Fortran code and produce SymPy expressions? This would
-allow SymPy to easily read in, alter, and write out computational
-code. This project would enable many other projects in the future. As a
-first step take a look at the current
-[code generation and autowrap functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally
-this project would create a general framework for parsers and then use
-this system to implement parsers for a few of the languages listed above.
-See the other parsing ideas on this page, as well as [[Parsing]].
+It would be very interesting to go the other way. Can we parse Python, C, and
+Fortran code and produce SymPy expressions? This would allow SymPy to easily
+read in, alter, and write out computational code. This project would enable
+many other projects in the future. As a first step take a look at the current
+[code generation and autowrap
+functionality](http://docs.sympy.org/0.7.1/modules/utilities/). Ideally this
+project would create a general framework for parsers and then use this system
+to implement parsers for a few of the languages listed above.  See the other
+parsing ideas on this page, as well as [[Parsing]].
 
-**Involved Software**:
+**Status**
 
-**Difficulty**:
+**Involved Software**
 
-**Prerequisite Knowledge**:
+**Difficulty**
+
+**Prerequisite Knowledge**
+
+## Benchmarks
+
+**Idea**
+
+Speed is important for SymPy. One issue is that it's difficult to tell what is
+too slow, and, more importantly, if a given change makes things faster or
+slower.
+
+SymPy needs more benchmarks. It also needs an automated system to run them
+(similar to PyPy, you should look at what they are using). That way, when
+someone adds some code that slows things down in an unexpected way, we will
+know about it.
+
+**Status**
+
+We have a setup for benchmarking but it has very few benchamrks.
+
+https://github.com/sympy/sympy_benchmarks
+
+**Involved Software**
+
+**Difficulty**
+
+**Prerequisite Knowledge**
 
 ## Improve the plotting module
+
+**Idea**
 
 A very approximate difficulty guesstimate is given.
 
@@ -893,26 +1142,305 @@ A very approximate difficulty guesstimate is given.
   * Improve textplot so that it can support all kinds of plots using
     ASCII/Unicode characters right in the terminal (with no dependencies).
 
-## Benchmarks
+**Status**
 
-Speed is important for SymPy. One issue is that it's difficult to tell what is
-too slow, and, more importantly, if a given change makes things faster or
-slower.
+**Involved Software**
 
-SymPy needs more benchmarks. It also needs an automated system to run them
-(similar to PyPy, you should look at what they are using). That way, when
-someone adds some code that slows things down in an unexpected
-way, we will know about it.
+HTML, Javascript, CSS, Python
 
-# Other Related Projects
+**Difficulty**
 
-Their is 2 ideas in the
-[Theano GSoC
-ideas list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to SymPy user's. 1) Lower Theano
-overhead (significant for scalars) and 2) generate dynamic
-libraries. They are interesting to SymPy user's via the SymPy -> Theano bridge that allow to compile a SymPy graph for faster execution. If you are interested in them, contact them.
+**Prerequisite Knowledge**
 
-# Ideas
+# User Application Projects
+
+## SymPy Live and SymPy Gamma (on Google App Engine)
+
+**Idea**:
+
+WolframAlpha recently released a big update. You can now pay them and get a
+bunch of features. They also do things like save your search history.
+
+Right now, our competition to WolframAlpha is SymPy Live
+(http://live.sympy.org/), but this works a little differently. SymPy Live is an
+exact duplicate of the console version of SymPy, running on the App Engine, but
+WolframAlpha tries to be smart about what the user wants. A while back, Ondřej
+whipped up a thing called SymPy Gamma (http://sympygamma.com/), which is a
+little closer to WolframAlpha.
+
+The GSoC project would be to improve one or both of these projects. SymPy Gamma
+could be improved a lot, by making it more intelligent about what output it
+produces for different inputs, making it parse expressions that aren't given
+in exact SymPy syntax (e.g. natural language queries like Wolfram|Alpha allows),
+making it produce plots, perhaps replacing the notebook with an IPython notebook.
+SymPy Live could use a lot of the same features. Furthermore, SymPy Live has bugs
+with pickling, which could be fixed or eliminated by converting Live to use dill
+instead of pickle and/or by improving the pickling support in SymPy itself.
+
+Many of these things should be implemented in SymPy and simply called from the
+web applications, for example, improved parsing for SymPy Gamma.
+Look at Mathics (http://www.mathics.org/) for inspiration.
+
+**Status**
+
+**Involved Software**
+
+HTML, Javascript, CSS, Python
+
+**Difficulty**
+
+**Prerequisite Knowledge**
+
+
+# SymEngine Projects
+
+[SymEngine](https://github.com/symengine/symengine) is a standalone fast C++ symbolic
+manipulation library. Optional thin Python wrappers allow easy usage from
+Python and integration with SymPy.
+
+Please contact the [SymEngine](http://groups.google.com/group/symengine) list (or Ondřej Čertík) for questions about the
+SymEngine related topics. You can also ask on SymEngine's gitter:
+https://gitter.im/symengine/symengine and propose something that is not listed
+below.
+
+## Full fledged Calculus module for SymEngine
+
+**Idea**
+
+Integrals are necessary symbolic manipulations and as they can be heavy, it is
+good to have a dedicated integral module in SymEngine. SymPy has a very good
+one. The student will have to study and implement heuristics for symbolic
+integration. There are good literature/books available. Limits are necessary
+too. Student will be expected to bank on the upcoming series expansion module
+and implement limits of functions. Adding all this will result in a complete
+calculus module.
+
+**Status**
+
+Integrals, limits are not currently implemented in SymEngine.
+
+**Involved Software**
+
+C++, Cmake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+
+## Port SymPy's new Assumptions to C++
+
+**Idea**:
+
+Assumptions are used in Computer Algebra Systems for queries and automatic
+simplification. SymPy has a [new
+assumptions](http://docs.sympy.org/dev/modules/assumptions/index.html) module.
+Port this module to C++ so that assumptions can be used within SymEngine. Fast
+SAT solvers like [pycosat](https://github.com/ContinuumIO/pycosat) can be used
+in the implementation.
+
+**Status**
+
+Assumptions are not currently implemented in SymEngine.
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+
+## Implement Fast Series Expansion
+
+**Idea**
+
+Implement all important differentiable symbolic functions from SymPy and use
+differentiation to provide expansions for them, and for multivariate symbolic
+expressions.
+
+**Status**
+
+Series expansion, as implemented in SymEngine, lack several features like full
+multivariate expansion through differentiation, and the whole function zoo
+available in SymPy.
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+Intermediate
+
+## Port SymPy's fast sparse polynomials to C++
+
+**Idea**
+
+The polynomials should support more operations and allow seamless conversion to
+and from SymEngine's symbolic expression. The sparse polys in SymPy use a tuple
+of ints `(5, 2, 3)` to represent the monomial `x^5 y^2 z^3`. Then you have a
+dictionary (hashtable) where you simply store the coefficients, so
+`3x^5y^2z^3+x` becomes `{(5, 2, 3): 3, (1, 0, 0):1}` and that's your sparse
+representation.  The exponents however can be packed into one integer, e.g. if
+each requires 8 bits, then you need total of 24 bits and you can use up to
+64bit integers (or perhaps 128bit using the `__int128` type in C++). So you
+pack them into one integer, that's called Kronecker substitution, and then you
+use just that integer as the key in the hashtable, so everything becomes much
+faster. Also, multiplying two monomials then just becomes adding the ints of
+exponents, etc. Of course, if the exponents are too large to be packed, then
+the code needs to notice this and raise an exception, the user then needs to
+use the tuple representation (std::vector<int> in C++, though std::array is
+faster, as std::vector is allocating on heap, so Piranha implements its own
+fast small vector that uses static allocation).  The integer arithmetic, the
+coefficients of the monomials, must be very fast. SymPy uses either Python ints
+(slow) or gmpy (fast). In C++, we also use GMP, but even faster is to use
+machine integers for small integers and then switch to GMP for large integers.
+This trick can and should be used for all SymEngine integers, it should speed
+things up considerably.  The hashtable should be tailored for this purpose, so
+[Piranha](https://github.com/bluescarni/piranha/) stores the values directly in
+the array (if there is only one value in a bucket), only if there is more
+values in a bucket, it uses a linked list I think. Also, there is a trick to
+use a 1:1 hash function, Piranha uses that.  finally, we also need polynomials
+with rational coefficients and probably rational exponents as well, etc.
+
+**Status**
+
+For now we use Piranha (LGPL) and Flint (GPL) libraries to handle polynomial
+arithmetics. Piranha works very well in general, so it's not as high priority
+to have our own (BSD licensed) implementation.
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+
+## Implement solvers for SymEngine
+
+
+**Idea**
+
+A lot of work is actively going on in SymPy as to the design of solvers. In
+this project, the student will be expected to implement expression solvers for
+SymEngine along the lines of those in SymPy. At least implement most of the
+robust solvers that are done right in SymPy.
+
+**Status**
+
+Solvers are not present currently in SymEngine
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+
+## Improve Python wrappers
+
+**Idea**
+
+Make `SymEngine` work with `Sage`. See [this
+branch](https://github.com/isuruf/sage/tree/symengine) for initial work. This
+project is not particularly difficult, but one needs to carefully check all
+corner cases and make sure that `SymEngine` works out of the box in both SymPy
+and Sage (for example making sure that we can use the plotting facilities in
+SymPy with SymEngine). As part of it would be to create an SPKG package for
+Sage and get it into the optional packages section of Sage. Part of the project
+would also be improving the documentation of the Python wrappers in form of
+docstrings. The general idea is that after this project is implemented, we can
+use SymPy for all the functionality (like plots, conversions etc.), and
+SymEngine only implements very fast symbolic manipulation.
+
+**Status**
+
+Currently the basic Python wrappers provide seamless integration with SymPy.
+
+**Involved Software**
+
+C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+
+## Improve Ruby wrappers
+
+**Idea**
+
+The motivation for SymEngine is to develop the Computer Algebra System once in C++ and then use it from other languages rather than doing the same thing all over again for each language that it is required in. Not all the SymEngine classes present are wrapped in Ruby, student can dive right in and look as to what else needs to be done. Few things that the project involves are:
+  - Extending the C interface of SymEngine library.
+  - Wrapping up the C interface for Ruby using Ruby C API, including error handling.
+  - Designing the Ruby interface.
+  - Integrating IRuby with symengine gem for better printing and preparing new IRuby notebooks.
+  - Integrating the gem with existing gems like `gmp`, `mpfr` and `mpc`.
+  - Making the installation of symengine gem easier.
+
+SciRuby organisation may also accept the student working in this project.
+
+**Status**
+
+The ruby wrappers, [symengine.rb](https://github.com/symengine/symengine.rb), are a result of Abinash's GSoC. Have a look at the [blog post](http://sciruby.com/blog/2015/08/17/ruby-wrappers-for-symengine/). Improve them by wrapping the rest of SymEngine.
+
+**Involved Software**
+
+Ruby, C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+The [Beginner Contributor Guide - Ruby Extensions](https://github.com/symengine/symengine/wiki/Beginner-Contributor-Guide---Ruby-Extensions) and the resources mentioned there contain everything the student needs to know to get started.
+
+## Improve Julia wrappers
+
+
+**Idea**
+
+Same as for Ruby wrappers. Respective Julia sub-organisations may also accept
+the student working in this project.
+
+**Status**
+
+The Julia wrappers, [SymEngine.jl](https://github.com/symengine/SymEngine.jl),
+currently support only the very basic SymEngine classes
+
+**Involved Software**
+
+Julia, C++, CMake, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+
+# Idea Prompts
 
 * Linear algebra
   * Rewrite the Matrices module to be more like the polys module, i.e., allow
@@ -1014,10 +1542,29 @@ libraries. They are interesting to SymPy user's via the SymPy -> Theano bridge t
 * Diophantine Equations: SymPy does have substantial support for solving these, never the less
   there is more work possible to improve the solver.
 
+# Other Related Projects
+
+## Theano
+
+There are 2 ideas in the [Theano GSoC ideas
+list](https://github.com/nouiz/Theano/wiki/Gsoc2015) that are of interest to
+SymPy user's. 1) Lower Theano overhead (significant for scalars) and 2)
+generate dynamic libraries. They are interesting to SymPy user's via the SymPy
+-> Theano bridge that allow to compile a SymPy graph for faster execution. If
+you are interested in them, contact them.
+
+## PyDy
+
+The classical mechanics package is tightly coupled with the PyDy project which
+enhances the mechanics package with numeric and visualization capabilities. All
+of the ideas for `sympy.physics.vector` and `sympy.physics.mechanics` are
+listed on the PyDy wiki in addition to other projects that are not in the SymPy
+code base but related. See https://github.com/pydy/pydy/wiki/GSoC-2016-Ideas.
+
 # Non-Ideas
 
 Every year, people ask about implementing various things that we have already
-decided do not belong in SymPy.  Among these are:
+decided do not belong in SymPy. Among these are:
 
 - Graph theory. The [NetworkX](http://networkx.github.com/) package already
   does a great job of graph theory in Python. If you are interested in working

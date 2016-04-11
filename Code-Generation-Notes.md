@@ -5,6 +5,8 @@ Note that I plan to improve the code generation, so this document may become
 out-of-date (I am writing this on October, 2015). Everything here is based on
 the development version of SymPy (unreleased 1.0).
 
+Here is a link to the relevant mailing list discussion https://groups.google.com/d/msg/sympy/omYuHN68-_U/-hrGmsUgBwAJ.
+
 -- Aaron Meurer
 
 # Code Generation Submodules

@@ -28,6 +28,8 @@ Here are some potential symbolic optimizations for code generation:
 
 - Precomputing constant expressions.
 
+- Change `1.0*x` and `-1.0*x` to `x` and `-x`.
+
 - Reducing the runtime complexity of loops via fast matrix exponentiation. http://kukuruku.co/hub/algorithms/using-the-quick-raise-of-matrices-to-power-to-write-a-very-fast-interpreter-of-a-simple-programming-language
   describes this (note that that blog post is translated from Russian). The
   idea is that simple operations on variables, like addition and

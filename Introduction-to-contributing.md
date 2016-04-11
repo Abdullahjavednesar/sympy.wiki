@@ -14,7 +14,7 @@ The tutorial is also available on video:
 Peruse the documentation
 ========================
 
-Beside the tutorial, there is a lot more information in the documentation. It's probably a good idea to at least browse through the different topics to get an idea of what else is available. For example, the [architecture](http://docs.sympy.org/latest/guide.html#sympy-s-architecture) section gives an overview of how the SymPy code is organized and is useful for a contributor to know about.
+Beside the tutorial, there is a lot more information in the [documentation](http://docs.sympy.org/latest/index.html). It's probably a good idea to at least browse through the different topics to get an idea of what else is available. For example, the [architecture](http://docs.sympy.org/latest/guide.html#sympy-s-architecture) section gives an overview of how the SymPy code is organized and is useful for a contributor to know about.
 
 Setup your development environment
 ==================================
@@ -63,7 +63,7 @@ Both of these end up displayed on the documentation website:
 1. Example rendered prose: http://docs.sympy.org/latest/guide.html and it's corresponding source: https://github.com/sympy/sympy/blob/master/doc/src/guide.rst
 2. Example rendered docstrings: http://docs.sympy.org/latest/modules/core.html and the corresponding source: https://github.com/sympy/sympy/blob/master/sympy/core/sympify.py#L55
 
-* Every function and class in SymPy has a string below call signature explaining the use of the object. This is what is displayed in Python when you type `help(function_name)`.
+\* Every function and class in SymPy has a string below call signature explaining the use of the object. This is what is displayed in Python when you type `help(function_name)`.
 
 SymPy Websites
 --------------

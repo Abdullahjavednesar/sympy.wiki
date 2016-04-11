@@ -1,7 +1,15 @@
-These are the release notes for SymPy 1.0, which has not been released yet.
+These are the release notes for SymPy 1.0.
 
 This version of SymPy has been tested on Python 2.6, 2.7, 3.2, 3.3, 3.4, 3.5, and
 PyPy.
+
+Install SymPy with 
+
+    pip install -U sympy
+
+or if you use Anaconda
+
+    conda install sympy
 
 ## Major changes
 
@@ -11,14 +19,16 @@ section below.
 
 * `mpmath` is now a hard external dependency for SymPy. `sympy.mpmath` will no
 longer work (use `import mpmath`). See
-http://docs.sympy.org/latest/install.html#mpmath]] for more information on how to
+http://docs.sympy.org/latest/install.html#mpmath for more information on how to
 install mpmath.
 
 * The `galgebra` Geometric Algebra module has been removed. The module is now
 maintained separately at https://github.com/brombo/galgebra.
 
-* The new `solveset` function is a planned replacement for `solve`. While
-`solve` is not yet deprecated,
+* The new `solveset` function is a planned replacement for `solve`.
+`solve` is not yet deprecated, since `solveset` hasn't yet fully replicated all the functionality of `solve`. `solveset` offers an improved interface to `solve`.  See http://docs.sympy.org/latest/modules/solvers/solveset.html for more information on `solveset` vs. `solve`.
+
+* This will be the last version of SymPy to support Python 2.6 and 3.2. Both of these Python versions have reached [end-of-life](https://docs.python.org/devguide/#status-of-python-branches). Support for other Python versions will continue at least until they have reached end-of-life.
 
 ## Backwards compatibility breaks and deprecations
 
@@ -103,16 +113,18 @@ True
 False
 ```
 * New module sympy.series.formal for computing formal power series. [PR [#9639](http://github.com/sympy/sympy/pull/9639)]
-* New set class `ConditionSet` was implemented. [PR [#9696]]
+* New set class `ConditionSet` was implemented. [PR [#9696](https://github.com/sympy/sympy/pull/9696)]
 
-* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR #9820]
+* Differential calculus Methods, like is_increasing, is_monotonic, etc were implemented in sympy.calculus.singularities in [PR [#9820](https://github.com/sympy/sympy/pull/9820)]
 
 * New module sympy.series.limitseq for finding limits of terms containing sequences. [PR [#9836](http://github.com/sympy/sympy/pull/9836)]
 
 * New module sympy/polys/subresultants_qq_zz.py :: contains various functions for computing Euclidean, Sturmian and (modified) subresultant polynomial remainder sequences in Q[x] or Z[x]. All methods are based on the recently discovered theorem by Pell and Gordon of 1917 and an extension/generalization of it of 2015.
-[PR #10374]
+[PR [#10374](https://github.com/sympy/sympy/pull/10374)]
 
 ## Minor changes
+
+* `limit(sin(x), x, oo)` now returns `AccumulationBound` object instead of un-evaluated `sin(oo)`. Implemented in [PR [#10051](https://github.com/sympy/sympy/pull/10051)].
 
 * `Point` is now an n-dimensional point and subclassed to `Point2D` and `Poin3D` where appropriate.  `Point` is also now enumerable and can be indexed (e.g., `x=Point(1,2,3); x[0]`)
 
@@ -172,3 +184,170 @@ is True does it return an *orthonormal* set of vectors.
 * `RootOf` now has a new subclass `ComplexRootOf` (abbreviated `CRootOf`). All currently defined functionality is in the subclass. There is a new function ``rootof`` with the same call interface as that of ``RootOf``. It will create objects of ``CRootOf``. New code should use ``rootof`` instead of ``RootOf`` which is planned to become an abstract class.
 
 * The vector module has a new function `orthogonalize` which applies the Gram Schmidt orthogonalization on a sequence of linearly independent vectors and returns a sequence of orthogonal (or orthonormal) vectors. The `projection` method has been added to compute the vector (or scalar) projection of one vector on another vector. (See https://github.com/sympy/sympy/pull/10474#)
+
+## Authors
+
+The following people contributed at least one patch to this release (names are
+given in alphabetical order by last name). A total of 156 people
+contributed to this release. People with a * by their names contributed a
+patch for the first time for this release; 116 people contributed
+for the first time for this release.
+
+Thanks to everyone who contributed to this release!
+
+- Luv Agarwal*
+- Sunny Aggarwal*
+- Kumar Krishna Agrawal*
+- Anton Akhmerov*
+- Alkiviadis G. Akritas
+- Gregory Ashton*
+- Boris Atamanovskiy*
+- Shipra Banga
+- Thomas Baruchel*
+- Oscar Benjamin
+- Alexander Bentkamp*
+- Adam Bloomston*
+- Leonid Blouvshtein
+- Justin Blythe*
+- Francesco Bonazzi
+- Philippe Bouafia*
+- Raoul Bourquin
+- Michael Boyle*
+- Peter Brady
+- Victor Brebenar*
+- Matthew Brett
+- Ray Cathcart*
+- Ondřej Čertík
+- Darshan Chaudhary*
+- Mathew Chong*
+- Chak-Pong Chung*
+- Jim Crist
+- Curious72*
+- Timothy Cyrus*
+- Björn Dahlgren
+- Matthew Davis*
+- Gaurav Dhingra*
+- Tanu Hari Dixit*
+- Ted Dokos*
+- Laura Domine*
+- Joachim Durchholz
+- dustyrockpyle*
+- Nguyen Truong Duy*
+- Isuru Fernando*
+- Dustin Gadal*
+- gadal*
+- Jacob Garber*
+- Guillaume Gay*
+- GitRay*
+- Harshil Goel*
+- GolimarOurHero*
+- Nicolás Guarín-Zapata*
+- Harsh Gupta
+- Michael S. Hansen*
+- Cody Herbst*
+- Thomas Hisch
+- hm
+- Guillaume Jacquenot*
+- Akshat Jain*
+- Sachin Joglekar
+- Robert Johansson
+- Lucas Jones*
+- Alec Kalinin*
+- Jack Kemp*
+- Arafat Dad Khan*
+- Sergey B Kirpichev
+- Yu Kobayashi*
+- Sebastian Koslowski*
+- Devyani Kota*
+- Yury G. Kudryashov*
+- AMiT Kumar*
+- Shashank Kumar*
+- Jayesh Lahori*
+- Tuan Manh Lai*
+- Rich LaSota*
+- Oliver Lee
+- Jerry Li*
+- Jiaxing Liang*
+- Alex Lindsay*
+- Jai Luthra*
+- Jason Ly*
+- Alistair Lynn*
+- Colin B. Macdonald
+- Meghana Madhyastha*
+- mao8*
+- Bhautik Mavani*
+- Eva Charlotte Mayer*
+- Kyle McDaniel*
+- Aaron Meurer
+- Peleg Michaeli
+- Eric Miller*
+- Sudhanshu Mishra
+- Aqnouch Mohammed*
+- Jason Moore
+- Jens Jørgen Mortensen*
+- Aaditya Nair*
+- Duane Nykamp
+- operte*
+- Renato Orsino*
+- Juan Felipe Osorio*
+- Richard Otis*
+- Asish Panda*
+- Mateusz Paprocki
+- Pastafarianist*
+- Mario Pernici
+- Luke Peterson
+- Michał Radwański*
+- Min Ragan-Kelley
+- Shekhar Prasad Rajak*
+- Venkata Ramana*
+- Timothy Reluga
+- Juha Remes*
+- Matthew Rocklin
+- Dzhelil Rufat*
+- Phil Ruffwind*
+- Ashutosh Saboo*
+- Amit Saha
+- Sampad Kumar Saha*
+- Govind Sahai*
+- Kshitij Saraogi*
+- Peter Schmidt*
+- Mridul Seth
+- Keval Shah*
+- Anish Shah*
+- Nishith Shah*
+- Lokesh Sharma*
+- Sahil Shekhawat
+- Jason Siefken*
+- Sartaj Singh*
+- Param Singh*
+- Sourav Singh*
+- Chris Smith
+- Ralf Stephan*
+- Sumith*
+- Kalevi Suominen
+- Chris Swierczewski*
+- David T*
+- Shubham Tibra*
+- Konstantin Togoi*
+- Tschijnmo TSCHAU*
+- Shivam Tyagi*
+- Prashant Tyagi*
+- Sam Tygier*
+- Kaushik Varanasi
+- Shivam Vats*
+- Sandeep Veethu*
+- Ramana Venkata
+- Kevin Ventullo*
+- Archit Verma*
+- Moo VI*
+- Sean Vig
+- Vinay*
+- Mihir Wadwekar*
+- Longqi Wang*
+- Jennifer White*
+- Chai Wah Wu
+- Gao, Xiang*
+- Guo Xingjian*
+- Michael Zingale*
+- Lukas Zorich*
+- Pablo Zubieta*

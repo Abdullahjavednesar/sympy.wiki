@@ -55,6 +55,7 @@ The latest stable release of Sage is Sage 6.2 (6 May 2014). There are more than 
 
 Sage can be used in several ways:
 
+- Cloud (in the browser)
 - Notebook graphical interface
 - Interactive command line
 - Programs (writing interpreted programs)
@@ -97,7 +98,7 @@ Download & Installation
 
 Sympy is distributed in various forms. It is possible to download source tarballs and packages from the Google Code page but it is also possible to clone the main Git repository or browse the code online. The only prerequisite is Python since Sympy is Python-based library. It is recommended to install IPython as well, for a better experience.
 
-Sage can be installed either from a pre-built binary tarball or from source. The binary method is fastest and has fewest prerequisites. The source method may take a long time (from 1 hour to 14 days), depending on the computer (it took about two weeks to build Sage on the T-Mobile G1 Android telephone).
+Sage is completely usable in the browser. Sage can also be installed either from a pre-built binary tarball or from source. The binary method is fastest and has fewest prerequisites. The source method may take a long time (from 1 hour to 14 days), depending on the computer (it took about two weeks to build Sage on the T-Mobile G1 Android telephone).
 
 --------------
 Functionality

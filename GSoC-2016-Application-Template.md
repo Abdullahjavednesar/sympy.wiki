@@ -26,19 +26,19 @@ that the text editor there is not the best for making things look nice
 formatting-wise.  We are more concerned with the content of your application,
 and that it is readable.
 
-You may be able to get equivalent formatting in Melange from the wiki by
+You may be able to get equivalent formatting in the GSoC portal from the wiki by
 copying the webpage contents or messing with the HTML source, but you
 shouldn't worry about it too much.
 
 You should include the following information in your proposal:
 
 Title
-^^^^^
+-----
 
-Please use a succinct title that describes your proposal. Do not include the words "GSoC", "2016", or your name in the proposal title. 
+Please use a succinct title that describes your proposal. **Do not include the words "GSoC", "2016", or your name in the proposal title.**
 
 You the person
-^^^^^^^^^^^^^^
+--------------
 
 **Please put this information at the top of your proposal.**
 
@@ -55,11 +55,11 @@ You the person
   - GitHub username
   - Any other user name you want us to know about
 
-Also, please use your full real name in your Melange profile, so that it
+Also, please use your full real name in your GSoC portal profile, so that it
 appears in the proposal list.
 
 You the programmer
-^^^^^^^^^^^^^^^^^^
+------------------
 
 In your project proposal let us know about your programming experience.  Don't
 worry if you don't know SymPy or git.  Many of our students start fresh.
@@ -81,7 +81,7 @@ We will teach you what you need to know.
 
 
 You and your project
-^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 Answer the following questions in your proposal:
 
@@ -177,6 +177,3 @@ patch and get it pushed into our current master. To do this:
   feedback in a timely enough manner so that your patch gets merged before the
   acceptance deadline.
 
-..  Ignore this.  These are words to be ignored by Emacs's Ispell spellchecker
-..  LocalWords:  GSoC GitHub IRC FIXME TODO NotImplementedErrors XFAILs PDEs
-..  LocalWords:  Freenode

@@ -78,23 +78,72 @@ solving this type of equation is easy with exp form that sympy do, but before re
 
 **fu module** have few basic formulas for trig equations.We can add many [basic formulas](https://en.wikipedia.org/wiki/List_of_trigonometric_identities) in it .
 
+There are many more [trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)like
+
+       >>> Sum(sin(n*pi/n), (n,1,m)).doit()
+       0
+       >>> product(sin(n*pi/n), (n,1,m)).doit()
+        m
+       0      #answer is pi/2
+       >>> asin(x) + acos(x)
+       acos(x) + asin(x)   # ans is pi/2
+
+don't give correct answer.
+
+_11th revision addition:_
+After some more research I found another good way to solve this:
+
+    1 − 2cosθ1 + 2cosθ2 − 2cosθ3 = −0.8
+    1 − 2cos(5*θ1) + 2cos(5*θ2) − 2cos(5*θ3) = 0
+    1 − 2cos(7*θ1) + 2cos(7*θ2) − 2cos(7*θ3) = 0
+
+Replace/substitute `θ1` to `t1` and `expand` `trig = true`.
+Now all is in `cos` ,substitute `cos(t1)` to `x` , `cos(t2)` to `y` ,`cos(t3)` to `z`. collect the equation
+in `(x,y,z)` now it is non-linear equation system, that can be solved using `solver`.
+       
+         eq1=(1 - 2*cos(t1) + 2*cos(t2) - 2*cos(t3) + 0.8).expand(trig=True)
+         eq2=(1 - 2*cos(5*t1) + 2*cos(5*t2) - 2*cos(5*t3) ).expand(trig=True)
+         eq3=(1 - 2*cos(7*t1) + 2*cos(7*t2) - 2*cos(7*t3) ).expand(trig=True)
+ 
+These step should be internal and return directly result.
+
 ## Inverse Trigonometric Function
-
-I also found problem in **inverse trigonometric** functions like :
-
-    >>> solveset(acos(-1/2)-x ,x)
-    {2.0943951023932}
-
-which is not correct and also all the solution is not in radian/degree (in the form of pi) , which is expected.
 
 If solveset is able to solve all types of inverse trig equations then using this we may get a way to solve  `solveset(sin(3*x)-1,x, S.Reals)` this types of problem without converting them into exp form. Using fu module we can convert Mul, divide sin ,cos equation to single argument then it's inverse may lead to proper answer.
 
-    >>> acos(1/2)
-    1.04719755119660
-    >>> asin(-1/2)
-    -0.523598775598299
-need _general solution_ and in the form of `pi`.
+    >>> acos(S(1)/2)
+    pi/3
+    >>> asin(-S(1)/2)
+    -pi/6
+
+so these should return  _general solution_ 
 [Some genral solutions ](http://mathsfirst.massey.ac.nz/Trig/example2.htm)
+
+## Simplified general form for Trigonometric solution
+
+Right now `Sympy` returns not simplified general form.If you paste this `solveset(cos(x) + cos(3*x) + cos(5*x),x)` then you will get 
+
+`ImageSet(Lambda(_n, 2*_n*pi + pi/2), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/2), Integers()) U                       ImageSet(Lambda(_n, 2*_n*pi - 2*pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 2*pi/3), Integers()) U    ImageSet(Lambda(_n, 2*_n*pi - pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/6), Integers())`
+
+which can be simplified as `(2*n +1)*pi/6`, `(2*n -1)*pi/6`. Similarly many other solutions can be simplified.
+I found a solution for this after some discussion in Quora, thanks to active Mathematicians in Quora: 
+
+If we have terms like  `pi/6`, `pi/2`, `5*pi/6`, `7*pi/6`, `3*pi/2`.
+One way of approaching a sequence like this is this:
+* Take differences until the differences are all equal. In this case, the first differences are all pi/3. This indicates that you can fit a linear function in  nn . If it had been necessary to calculate the second differences then one would have had to fit a quadratic function in  nn . And so on. Very often one can calculate all possible differences without reaching equal differences. Then it's necessary to try something else.
+* Since a linear function will work fit  `a*n+b`, where  `a`  and  `b`  are arbitrary constants. To do this, set: `pi/6=a+b` (using the first term) and `pi/2=2*a+b` (using the second term), then solve for  `a`  and  `b` . Now you have a function that should represent all of the terms.
+
+So actually we need a method that can make general from from the given terms.
+Some part of above steps,I tried to implement here : https://github.com/sympy/sympy/pull/10713
+
+Right now `Sympy` 
+
+               >>> solveset(sin(x), x)
+               {2⋅n⋅π | n ∊ ℤ} ∪ {2⋅n⋅π + π | n ∊ ℤ}
+
+but this should be `imageset(Lambda(n, n*pi), S.Integers)`
+
+I opened a PR https://github.com/sympy/sympy/pull/10552 which gives simplified answer for this simple equation, but not for all.It passes [testcase](https://github.com/sympy/sympy/pull/10552/files#diff-85baa04bbf4e1dfd9128782738e45424R736) .If we add above steps then it can returns simplified solution for all.
 
 ##Non linear system
 
@@ -126,6 +175,9 @@ https://github.com/sympy/sympy/pull/1790
 and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for integer solution of `x`,`y`.
 It is easy to implement as we have to find `gcd(a,b)` and `n`,`m`.Some good ways are in below links, I hope 
 these can be converted into code with some good effort.
+After the discussion found that `Diophantine` is implemented in `diophantine` module but not connected with solveset.
+To connect these; `solveset` must be able to pass more than 1 variable for solution.
+Another thing is we can add `Finiteset`, `ConditionSet`, `ImageSet` they are not implemented in `Diophantine`.
 
 **Reference** : 
 * https://en.wikipedia.org/wiki/Diophantine_equation
@@ -153,7 +205,7 @@ Also there is need of `checksol` for inequalities also , so that we can directly
 
 [more examples](http://tutorial.math.lamar.edu/Classes/Alg/SolutionSets.aspx)
 
-##  Solving Exponential Equations
+##  Solving Transcendental Equations
 
 Right now `solver` and `solveset` can't solve  exponential and logarithm equations, like : 
 
@@ -172,7 +224,77 @@ To solve more complicated equations like
 
 
 need some change.It can solve these types of equations `solveset(10**(5-x) - 8,x, S.Reals)`.
-More examples are here : http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
+More examples are here : 
+http://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx
+
+             >>> solveset(x**(2*a) + 2*(x**a) +1,x,S.Reals)
+             ⎧             2⋅a      a        ⎫
+             ⎨x | x ∊ ℂ ∧ x    + 2⋅x  + 1 = 0⎬
+             ⎩                               ⎭
+             >>> solve(x**(2*a) + 2*(x**a) +1,x)
+             ⎡a ____⎤
+             ⎣╲╱ -1 ⎦
+
+Need to implement `log`,`exp` and `Pow` type equation solver efficiently.
+
+          >>> solveset((x+log(x))**2 - 5*(x+log(x)) + 6 ,x)
+         ⎧                               2                   ⎫
+         ⎨x | x ∊ ℂ ∧ -5⋅x + (x + log(x))  - 5⋅log(x) + 6 = 0⎬
+         ⎩                                                   ⎭
+
+so `solveset` can't handle transcendental equation.
+So first need to implement transcendental equation solver in solveset.Then we can solve `solveset(x+log(x)-3,x)`.
+
+          >>> solveset(x+log(x)-3,x)
+          {x | x ∊ ℂ ∧ x + log(x) - 3 = 0}
+
+We can solve above problem by factorizing `(x+log(x))**2 - 5*(x+log(x))`.
+
+We can't solve `solveset(x+ log(x) -2,x)`, basically `LambertW` is not implemented.
+We need to rewrite `_tsolve` for `solveset` using `bivariate.py`.
+
+##  Multivariate polynomial equations
+
+If we have large expression ,that can be factorized then it should be better that, first we factorize the expression and then solve each factor.
+Some good algorithms I found are 
+* http://math.stackexchange.com/questions/543991/factorize-the-polynomial-x3y3z3-3xyz/544042#544042
+* http://math.stackexchange.com/questions/163417/factoring-multivariate-polynomial/549940#549940
+* https://en.wikipedia.org/wiki/Euclidean_algorithm
+
+If we can't factorize then one of the good way is _Solving Symbolic Equations with PRESS_ .
+* http://www.sciencedirect.com/science/article/pii/S0747717189800070
+* http://www.cs.berkeley.edu/~fateman/papers/solving.pdf
+* https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ
+
+Right now solveset can't solve multivariate polynomial equation system .
+For example : 
+    
+
+I found a good way to solve these types of equations in this link (page 9 example 2.2)
+http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf
+
+So here we need to construct a `Res(f1,f2 )` matrix.I hope this method will work for most of the equation.
+After the discussion I found that multivariate polynomial equation system can be solved using `solve_poly_system` in `polysys.py` so need to improve this method and implement in solveset.
+
+As there is no issue in `solve_poly_system` so it is better to call the functions present in `polysys.py` inside the solveset and then convert the solution into the `Set` ,as solveset do.
+
+## Handling large expression and nested operation
+
+Priority : low.
+sympy stuck when it get many symbols and operators in single expression during the execution.but works fine if we do this one by one means 
+              
+            >>> a =10**10
+            >>> a = a**10
+            >>> a =a**10
+            >>> print a
+
+To solve this ,one of the good way can be using [`Expression tree`](http://stackoverflow.com/questions/10769174/evaluating-expression-trees) . [tree construction](http://www.seas.gwu.edu/~drum/cs1112/lectures/module10/suppl/index.html).
+More info 
+* http://stackoverflow.com/questions/13777381/building-an-expression-tree-using-a-stack-and-a-binary-tree-c
+* https://en.wikipedia.org/wiki/Binary_expression_tree
+* ftp://ftp.cs.brown.edu/pub/techreports/90/cs90-35.pdf
+
+This can solve some issue for solvers because in some cases it stuck,it can't store/execute next line for these large expression.Another way can be `split()` which will split the express into token.
 
 ###  Previous discussion 
 

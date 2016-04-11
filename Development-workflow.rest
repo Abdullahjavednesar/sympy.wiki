@@ -36,7 +36,8 @@
       5.1  Manual testing
       5.2  Sympy-bot
       5.3  Requirements for inclusion
-    6  References
+    6  FAQ
+    7  References
 
 Introduction
 ============
@@ -1024,6 +1025,40 @@ before being considered as ready for release.
     - If there are conflicting opinions, the reviewers should reach a consensus.
 - The patch must have been posted for at least 24 hours.
     - Rationale: This gives a chance for everyone to look at the patch.
+
+
+FAQ
+===
+
+1.Where can I find Sympy video tutorials  to get familiar using the software.
+
+Ans: Visit `wiki/introduction-to-contributing <https://github.com/sympy/sympy/wiki/introduction-to-contributing#get-familiar-using-the-software>`_ .You can use any python debuggers like : PuDB, winpdb , pdb or any other, according to your convenience.
+
+2.How can I use Sympy git version directly ?
+
+Ans : Open your terminal::
+
+      $ git clone https://github.com/sympy/sympy.git
+      $ cd sympy
+      $ bin/isympy 
+         (or)
+      $ python setupegg.py develop
+         (or)
+      $ python
+      >>> import sympy
+
+3.How can I test sympy locally?
+
+Ans:
+
+- To test whole codebase use this, in side the folder::
+
+       $ bin/test
+
+
+- To test specific test file run::
+
+        $ bin/test sympy/module_name/tests/test_file_name
 
 
 References
