@@ -180,6 +180,9 @@ When editing this wiki page, please only add an exact equivalent to some hg comm
 |-
 | hg rollback
 | git reset HEAD~
+|-
+| hg backout
+| git revert
 |}
 
 == Setup ==
