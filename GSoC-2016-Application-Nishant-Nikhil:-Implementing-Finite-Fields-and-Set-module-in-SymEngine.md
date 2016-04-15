@@ -8,7 +8,7 @@
 
 **email**           :   nishantiam@gmail.com
 
-**blog**            :   [www.nishnik.github.io](www.nishnik.github.io)
+**blog**            :   [www.nishnik.github.io](http://www.nishnik.github.io)
 
 **github username** :   [nishnik](https://github.com/nishnik)
 
@@ -29,6 +29,8 @@ I am a robotics enthusiast and have been part of [FIRA's MiroSot](http://www.fir
 Apart from it, I know web programming and have developed the back-end of [Code-O-Soccer](http://event.krssg.in/)'s website using PHP and MySQL and am quite comfortable in scraping any website with python, BeautifulSoup and regex coming to my rescue.
 
 I am also familiar with git for version control and have successfully completed large projects, like creating an android app with a team of six people.
+
+My educational background is sufficient for the project. I have taken the following mathematical courses: Discrete Mathematics, Linear Algebra, Numerical Methods, Probability and Statistics, ODE and PDE. programming courses: Programming and Data Structures, Design and Analysis of Algorithms. Furthermore, I am a crypto-enthusiast and have knowledge of finite fields (used in Rijndael(AES)).
 
 #Contributions to SymEngine
 
@@ -71,6 +73,7 @@ Polynomial factorization is one of the fundamental tools of the computer algebra
 Now, comes the problem of factoring the polynomials and then other modular arithmetics and, `gcd` and `lcm`.
 
 Therefore, we need to have a module, which can convert the coefficients of polynomial into a finite field (or [Galois Field](https://en.wikipedia.org/wiki/Galois_field)), do basic operations of `add`, `mul`, `div` etc. on them and then the algorithms for factorization like:
+
 - [Cantor–Zassenhaus algorithm](https://en.wikipedia.org/wiki/Cantor%E2%80%93Zassenhaus_algorithm)
 - [Berlekamp's algorithm](https://en.wikipedia.org/wiki/Berlekamp's_algorithm)
 
@@ -117,12 +120,14 @@ In short, a factorization algorithm will have three stages:
 
 Firstly, we make the polynomial square free over the field, by repeatedly performing:
 ```
-while {
-g(x) = gcd(f(x), f`(x))
+do {
+g(x) = gcd(f(x), f'(x))
 f(x) = f(x)/g(x)
-} do (g(x) != 1)
+} while (g(x) != 1)
 ```
 It will mean that `f(x)` now has only one instance of its factors, i.e. square free.
+
+Here, we have exploited the fact that if there are multiple roots, both `f(x)` and `f'(x)` will have the instance of that root, and hence it will occur in there `gcd`. Dividing by `gcd` will make the polynomial square free.
 
 Furthermore, we have:
 
@@ -136,9 +141,9 @@ We improve it by looking at gcd algorithm and as first step is to compute `(X^p^
 
 So, now we have Distinct degree factors of `f(x)`.
 
-Then we need to find, the factorization of these Distinct degree factors. In Cantor Zassenhaus's, using a bit of Chinese Remainder Theorem reduces to finding `Zero-Divisors` in `Fp(x)/(f(X))`.
+Then we need to find, the factorization of these Distinct degree factors (i.e. Equal Degree Factorization).Using a bit of Chinese Remainder Theorem, this reduces to finding `Zero-Divisors` in `Fp(x)/(f(X))`.
 
-**Cantor Zassenhaus**'s is an probabilistic method for factoring polynomials. It approaches the problem of finding zero divisors by taking some random polynomial, `a(X)` of degree less than `n`. Checks if we are lucky by computing `gcd(a,f)` and checking if it is 1. Else, compute `a(X)^(p^d−1)/2 mod f(X)` using repeated squaring. Now according to its mapping being `-1 or 1` we compute `a+1 or a-1` in the mapping mod f(X).
+**Cantor Zassenhaus**'s is an probabilistic method for factoring polynomials. It approaches the problem of finding zero divisors by taking some random polynomial, `a(X)` of degree less than `n`. Checks if we are lucky by computing `gcd(a,f)` and checking if it is 1. Else, compute `a(X)^(p^d−1)/2 mod f(X)` using repeated squaring. Now according to its mapping being `-1 or 1` we compute `a+1 or a-1` in the mapping mod `f(X)`.
 And that way, repeatedly doing for all the distinct degrees, we get the factorization.
 
 **Berlekamp**'s Algorithm reduces the factorization of a polynomial of degree `m` over `GF(q)` to the solution of about `m(q − 1)/q` linear equations in as many unknowns over `GF(q)`. In Berlekamp's Algorithm, instead of a probabilistic approach, we follow a deterministic approach and construct the matrix of transformation `B`, corresponding to map `a <-> a^p - a` (Frobenius Map). `B` is the *Berlekamp's subalgebra*. Then we use gaussian elimination to find a basis for the Berlekamp's subalgebra. And using Chinese Remainder Theorem, we find out the factors. It also needs gcd computation.
@@ -148,6 +153,37 @@ And that way, repeatedly doing for all the distinct degrees, we get the factoriz
 If `f(x)` is a univariate polynomial over the integers, assumed to be square-free, one starts by computing a bound `B` such that any factor `g(x)` will have coefficients of absolute value bounded by `B`. This way, if `m` is an integer larger than `2B`, and if `g(x)` is known modulo `m`, then `g(x)` can be reconstructed from its image mod `m`.
 
 The factorization proceeds as follows. First, choose a prime number `p` such that the image of `f(x) mod p` remains square-free, and of the same degree as `f(x)`. Then factor `f(x) mod p`. This produces integer polynomials `f_1(x),...,f_r(x)` whose product matches `f(x) mod p`. Next, apply [Hensel lifting](https://en.wikipedia.org/wiki/Hensel's_lemma), this updates the `fi(x)` in such a way that now their product matches `f(x) mod p^a`, where `a` is chosen in such a way that `p^a` is larger than `2B`.
+
+### Hensel Lifting
+
+#### Hensel's Lemma:
+Hensel's lemma states that if a polynomial equation has a simple root modulo a prime number `p`, then this root corresponds to a unique root of the same equation modulo any higher power of `p`, which can be found by iteratively "lifting" the solution modulo successive powers of `p`.
+
+Using the lemma we lift the root of a polynomial from `GF(p^k)` to `GF(p^(k+1))`. Actually a root `s` in `GF(p^(k+1))`, also satisfies the polynomial equation in `GF(p^k)`. That means:
+```r ≡ s mod p^k```
+Now as the new root `s` is congruent to `r`, we have:
+![derivative](https://upload.wikimedia.org/math/0/c/3/0c3fec19795d528d8e52e3b5caa55691.png)
+The lifting will happen peacefully iff `r` is a simple root.
+But if we have a `root mod p^k` at which the `derivative mod p` equals 0, then there is not a unique lifting of a `root mod p^k` to a `root mod p^(k+1)`: either there is no lifting to a `root mod p^(k+1)` or there are multiple choices.
+
+To illustrate the algorithm, I take help of an example:
+Suppose we have to find, square root of 2 in GF(7), ie we have to solve ![x^2 -2 = 0](https://upload.wikimedia.org/math/e/a/d/ead907690dd22c0b2ae864e6ac42440b.png),
+We get a solution at r = 3.
+Then,
+![f(r1)](https://upload.wikimedia.org/math/b/a/c/bace58b179ad441fa375a6e973202019.png)
+And 7 mod 7 equals 0.
+![img2](https://upload.wikimedia.org/math/4/f/b/4fb2ed3f3ee78e9fd42e01abe5f095b4.png)<br/>
+![img3](https://upload.wikimedia.org/math/d/e/3/de31989f57c25d38d0053307ba08db45.png)<br/>
+![img4](https://upload.wikimedia.org/math/d/e/f/def5f36ad0a9a284d5296ebf5c33d10e.png)<br/>
+that is, <br/>
+![img5](https://upload.wikimedia.org/math/7/6/5/7659a908a1838f868c1750c66e965bb3.png)<br/>
+![img6](https://upload.wikimedia.org/math/0/d/a/0da93a6f7923561d032fabdac39bc1d7.png)<br/>
+![img7](https://upload.wikimedia.org/math/c/2/7/c271c6846480e24ab930b03409cde95b.png)<br/>
+
+That is, we get a root at `x = 10` for `GF(7^2)`, i.e. `10^2 - 2 mod 49 = 98 mod 49 = 0`.
+
+I will be implementing these algorithms for SymEngine’s own polynomial class.
+For **flint polynomial class** which already has inbuilt factorization module and finite field implementation, there will be wrapper to call its own inbuilt functions, but for **piranha polynomials** until piranha has its own factorization module, I will write a wrapper which will convert piranha polynomials’ coefficients’ to `vec_int` so that they can also be processed the same way.
 
 ## Implementing Sets:
 
@@ -240,23 +276,25 @@ Sets module have been implemented at `sympy.sets` and following classes have bee
 
 ## Timeline (tentative)
 
-I have my summer vacations starting from 30th April. I am already well-acquainted with the community and will be productive from the day1. In between, I have no other commitments and will be easily able to give 40 - 50 hours a week, but in the 6th week, I have to travel to Germany for 4 days(30th June to July 4), and I will be able to give only 30 hours in that week, but will make up for it by working more than 50+ hours after July 4.
-Furthermore, I am a crypto enthusiast and this project will be intuitive for me to work on, and being a mathematics student, it will be easy for me to implement this.
+I have my summer vacations starting from 30th April. I am already well-acquainted with the community and will be productive from the day1. In between, I have no other commitments and will be easily able to give 40 - 50 hours a week, but in the 6th week, I have to travel to Germany for 4 days(30th June to July 4), and I will be able to give only 30 hours in that week, but will make up for it by working more after July 4. Furthermore, I am a crypto enthusiast and this project will be intuitive for me to work on, and being a mathematics student, it will be easy for me to implement this.
 
 #### Community Bonding period (23rd April -  22nd May)
 
 I have my summer vacation during a great part of this period.
 I will implement all the domains(Real Numbers, Complex Numbers etc.). They will all be Singleton class like `EmptySet`.
-Before actual program start, I aim to send a PR implementing all the Singleton Classes.
+Before actual program starts, I aim to send a PR implementing all the Singleton Classes.
 And along with it I will implement `division`, `gcd` and `lcm` for univariate polynomials.
 
 #### Week 1 to mid-term evaluation
 
 * **Week 1** <br/>It will go in implementing the wrappers for Galois Field
+
 	```
 	vec_int intpoly_to_vec(RCP<const UnivariateIntPolynomial> &a);
 	```
+	
 	And implementations like:
+	
 	```
 	vec_int gf_from_vec(const vec_int &a, int p)
 	{
@@ -267,37 +305,52 @@ And along with it I will implement `division`, `gcd` and `lcm` for univariate po
 		return b;
 	}
 	```
+	
 	and implementing basic operation in field, like:
+	
 	- `add`
+	
 	```
 	gf_add(7x, 5x, 11)
 	  x 
 	```
+	
 	- `subtract`
+	
 	```
 	gf_sub(x**2,9x**2, 11)
 	  3x**2
 	```
+	
 	- `divide`
+	
+
 	```
 	gf_div(x**3 + x + 1, x**2 + x, 11)
 	  [x + 10, 2x + 1] // It will return quotient, remainder
 	```
+	
 	- `multiply`
+	
 	```
 	gf_mul(3x**2 + 2x + 4, 2x**2 + 2x + 2, 5)
 	  x**4 + 3x**2 + 2x + 3
 	```
+	
 	- `negate`
+	
 	```
 	gf_neg(3x**2 + 2x + 4, 5)
 	  2x**2 + 3x + 1
 	```
+	
 	- `pow`
+	
 	```
 	gf_pow(x**2 + x + 1, 3, 5)
 	  x**6 + 3x**5 + x**4 + 2x**3 + x**2 + 3x + 1
 	```
+	
 	And other basic functions.
 
 * **Week 2** <br/>It will go in implementing a little advanced algorithms related to finite field like:
@@ -335,6 +388,7 @@ And along with it I will implement `division`, `gcd` and `lcm` for univariate po
 	Gathen-Shoup
 
 * **Week 8 and 9** <br/>Applying Hensel Lifting and applying Cantor Zassenhaus's to Polynomials.
+	Make sure that it works for flint polynomials and piranha polynomials also.
 
 * **Week 10** <br/>Implementing finite sets and universal set.<br/>
 	Universal set will be a Singleton class like Empty Set, and Finite Set will be a Set with a private member variable which is vector of `RCP<const Number>`.
@@ -361,3 +415,4 @@ And along with it I will implement `division`, `gcd` and `lcm` for univariate po
 * [Wikipedia page of Berlekamp's algorithm](https://en.wikipedia.org/wiki/Berlekamp's_algorithm)
 * [Original paper of Cantor and Zassenhaus](http://web.boun.edu.tr/yilmhuse/birkmath/20042005spr/483/docs/cantorbaba.pdf)
 * [Professor Elwyn Berlekamp page on polynomial factorization](https://math.berkeley.edu/~berlek/poly.html)
+* [Wikipedia page of Hensel’s Lemma](https://en.wikipedia.org/wiki/Hensel%27s_lemma)
