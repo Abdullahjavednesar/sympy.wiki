@@ -50,6 +50,11 @@ The best way to start with the main code base is to fix some existing bugs. Peru
 
 SymPy's code is organized into Python packages and modules. The core code is in the `sympy/core` directory and other packages in the `sympy` directory have more specific code, for example `sympy/printing` handles how SymPy objects are printed to the terminal, in IPython notebooks, or in our web applications.
 
+Project Ideas Page
+------------------
+
+If you are looking for a somewhat larger project to implement, check out the [Project General Ideas](https://github.com/sympy/sympy/wiki/Project-General-Ideas) page. This page is a collection of projects that contributors have come up with but have not yet had the time or opportunity to implement themselves.
+
 Documentation
 -------------
 
