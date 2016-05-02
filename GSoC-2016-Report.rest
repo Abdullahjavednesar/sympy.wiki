@@ -31,10 +31,10 @@ Accepted Students
      - 
    * - GSoC 2016 Application Gaurav Dhingra: Group Theory 
      - Gaurav Dhingra
-     - `@??? <https://github.com/???>`_
-     -
-     - 
-     -
+     - `@gxyd <https://github.com/gxyd>`_
+     - Kalevi Suominen, Aaron Meurer
+     - `GSoC 2016 Application Gaurav Dhingra: Group Theory <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Gaurav-Dhingra:-Group-Theory>`_
+     - https://gxyd.github.io/
      - 
    * - GSoC 2016 Application Shekhar Prasad Rajak: Solvers - Completing Solveset 
      - Shekhar Prasad Rajak
