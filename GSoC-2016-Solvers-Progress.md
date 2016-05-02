@@ -28,7 +28,7 @@
 ## Kshitij's Progress
 
 * Github: [Kshitij Saraogi]
-* Blog  :
+* Blog  : #TODO
 * PR(s) : https://github.com/sympy/sympy/pulls/kshitij10496
 
 | Week # | Goals | Blog Post | Status/PR Links (if any) |
@@ -49,28 +49,49 @@
 | 13 | -- | -- | --
 
 
-## Meeting Shedule
+## Meeting Schedule
 
-### Meeting #1
+### Meeting #01
 * Date: 2, May 2016
-* Time:
-* Attendees: 
+* Time: 6:30 PM - 7:15 PM (IST)
+* Attendees: Amit Kumar, Kshitij Saraogi, Shekhar Prasad Rajak
 * Minutes of Meeting:
-  - Todo
-  - Todo
+  - Plans for the Community Bonding Period  
+Shekhar will remain busy during this period as his college examinations start from Thursday, the 5th of May.  His examinations are expected to end by the 14th of May, and he will be up and running then.  Meanwhile, Kshitij has no upcoming exams and will be contributing full time from Sunday 8th May 2016.
+
+  - Splitting the project  
+We both had proposed to work on a few similar topics in our proposals.     
+As there is a lot of task that's needed to be done, Amit suggested us to split the project among ourselves.  
+    Currently, our two main priorities are implementing the following:
+      * Univariate Transcendental equation solver
+      * Solving multivariate equations  
+
+      Due to his impending exams, Shekhar suggested that he would like to work on the system of nonlinear multivariate equations.  
+      On the other hand, Kshitij will look into the old transcendental equations solver - `tsolve`. The motive is to devise ways to develop a modularized and extensible method for handling such equations.
+
+  - Gitter Channel  
+Amit stressed on the point to make every discussion open to the community for their reviews and guidance. To that end, Kshitij suggested creating a dedicated Gitter channel. After some deliberation, it was decided to create a public Gitter channel specifically for discussion on the Solvers project. Amit took the  responsibility for doing the same. 
+
 * Goals for Shekhar:
-  - Goal #1
-  - Goal #2 ..
+  - Look into implementing a system of multivariate equation solver using `solve_poly_system`.
+  - _Deadline_: Monday 23rd May 2016
+
 * Goals for Kshitij:
-  - Goal #1
-  - Goal #2
+  - Set up a blog as soon as possible.
+  - Audit `tsolve` in the old solver.
+  - Read the [paper](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf) on LambertW function for developing a deeper understanding.
+  - _Deadline_ : Friday 13th May 2016
 
 Pull Requests to review (all): 
+  - [PR #10751](https://github.com/sympy/sympy/pull/10751)@kshitij10496: To be reviewed by @aktech
+  - [PR #10733](https://github.com/sympy/sympy/pull/10733)@Shekharrajak: To be reviwed by @kshitij10496
 
-### Meeting #2
-TBA
+### Meeting #02
+* Date: 9 May, 2016 
+* Time: TBD
 
-[Shekhar Prasad Rajak]: https://github.com/Shekharrajak
-[Kshitij Saraogi]: https://github.com/kshitij10496
+
 [Amit Kumar]: https://github.com/aktech
 [Harsh Gupta]: https://github.com/hargup
+[Kshitij Saraogi]: https://github.com/kshitij10496
+[Shekhar Prasad Rajak]: https://github.com/Shekharrajak
