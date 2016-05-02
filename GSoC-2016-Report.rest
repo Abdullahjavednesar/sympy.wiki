@@ -22,3 +22,45 @@ Accepted Students
      - 
      - http://srajangarg.github.io//
      - 
+   * - Extending solveset 
+     - Kshitij Saraogi
+     - `@kshitij10496 <https://github.com/kshitij10496>`_
+     -
+     - 
+     -
+     - 
+   * - GSoC 2016 Application Gaurav Dhingra: Group Theory 
+     - Gaurav Dhingra
+     - `@??? <https://github.com/???>`_
+     -
+     - 
+     -
+     - 
+   * - GSoC 2016 Application Shekhar Prasad Rajak: Solvers - Completing Solveset 
+     - Shekhar Prasad Rajak
+     - `@??? <https://github.com/???>`_
+     -
+     - 
+     -
+     - 
+   * - Implementation of Holonomic Functions in SymPy 
+     - Shubham Tibra
+     - `@??? <https://github.com/???>`_
+     -
+     - 
+     -
+     - 
+   * - Implementation of Singularity Functions to solve Beam Bending problems 
+     - Sampad Kumar Saha
+     - `@??? <https://github.com/???>`_
+     -
+     - 
+     -
+     - 
+   * - Implementing Finite Fields and Set module in SymEngine 
+     - Nishant Nikhil
+     - `@??? <https://github.com/???>`_
+     -
+     - 
+     -
+     -
