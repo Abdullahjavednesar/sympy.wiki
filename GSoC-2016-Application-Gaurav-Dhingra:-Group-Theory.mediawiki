@@ -14,7 +14,7 @@ github username: [https://github.com/gxyd gxyd]
 
 IRC Handle: gxyd at freenode.net
 
-Blog: https://swaptheworld.wordpress.com
+Blog: https://gxyd.github.io/
 
 Time Zone: IST (UTC +5:30)
 
