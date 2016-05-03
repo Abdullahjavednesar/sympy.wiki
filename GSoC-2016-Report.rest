@@ -45,10 +45,10 @@ Accepted Students
      - 
    * - Implementation of Holonomic Functions in SymPy 
      - Shubham Tibra
-     - `@??? <https://github.com/???>`_
-     -
-     - 
-     -
+     - `@shubhamtibra <https://github.com/shubhamtibra>`_
+     - Kalevi Suominen, Ondrej Certik
+     - `GSoc 2016 Application Subham Tibra: Implement Holonomic Functions <https://github.com/sympy/sympy/wiki/GSoc-2016-Application-Subham-Tibra:-Implement-Holonomic-Functions>`_
+     - https://shubhamtibra.wordpress.com/
      - 
    * - Implementation of Singularity Functions to solve Beam Bending problems 
      - Sampad Kumar Saha
