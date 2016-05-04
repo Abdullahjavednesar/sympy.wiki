@@ -527,7 +527,7 @@ _**NOTE :**_ Each phase will start with a major pull request, I will be committi
   
 - I might not be able to code for the full time form 25 May  - 29 May (max 4 days) as I have to go for a family vacation. I will be compensating the work during the commmunity bonding period as well as in the other weeks, since I will be free for the whole summer break. I can give a strong assurance that this vacation will not affect the progress of my project. As this project will form the core of all my working and learning throughout the Summer.  
   
-- My collage reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
+- My college reopens on July 18 but for the first month I would still be able to devote around 40 hours, since there would be no tests/exams. I can continue with same promptness.  
   
   
 **Commmunity Bonding Period - Week 1 (22 April - 29 May)**  
