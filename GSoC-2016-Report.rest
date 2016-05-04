@@ -52,7 +52,7 @@ Accepted Students
      - 
    * - Implementation of Singularity Functions to solve Beam Bending problems 
      - Sampad Kumar Saha
-     - `@??? <https://github.com/???>`_
+     - `@ampadsaha5 <https://github.com/sampadsaha5>`_
      -
      - 
      -
