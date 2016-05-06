@@ -59,10 +59,10 @@ Accepted Students
      - 
    * - Implementing Finite Fields and Set module in SymEngine 
      - Nishant Nikhil
-     - `@??? <https://github.com/???>`_
-     -
-     - 
-     -
+     - `@nishnik <https://github.com/nishnik>`_
+     - Thilina Rathnayake, Sumith, Ondřej Čertík, Isuru Fernando
+     - `GSoC 2016 Application Nishant Nikhil: Implementing Finite Fields and Set module in SymEngine <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Nishant-Nikhil:-Implementing-Finite-Fields-and-Set-module-in-SymEngine>`_
+     - http://nishnik.github.io/
      -
    * - Base Class and Increased Efficiency for Equation of Motion Generators 
      - James Brandon Milam
