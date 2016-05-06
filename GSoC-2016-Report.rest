@@ -53,10 +53,10 @@ Accepted Students
    * - Implementation of Singularity Functions to solve Beam Bending problems 
      - Sampad Kumar Saha
      - `@sampadsaha5 <https://github.com/sampadsaha5>`_
-     -
-     - 
-     -
-     - 
+     - Jason Moore, Sartaj Singh, Ondřej Čertík
+     - `GSoC 2016 Application Sampad Kumar Saha: Singularity Functions <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Sampad-Kumar-Saha:-Singularity-Functions>`_
+     - https://sampadblog.wordpress.com/
+     - `Improvements to DiracDelta and Heaviside <https://github.com/sympy/sympy/issues/11075>`_
    * - Implementing Finite Fields and Set module in SymEngine 
      - Nishant Nikhil
      - `@nishnik <https://github.com/nishnik>`_
