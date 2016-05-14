@@ -87,8 +87,8 @@ Pull Requests to review (all):
   - [PR #10733](https://github.com/sympy/sympy/pull/10733)@Shekharrajak: To be reviwed by @kshitij10496
 
 ### Meeting #02
-* Date: 9 May, 2016 
-* Time: TBD
+* Date: Sunday 15 May, 2016 
+* Time: 10:00 AM
 
 
 [Amit Kumar]: https://github.com/aktech
