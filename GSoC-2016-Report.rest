@@ -22,12 +22,12 @@ Accepted Students
      - `Adding to SymEngine's Polynomial functionality and interfacing it with FLINT & Piranha <https://storage.googleapis.com/summerofcode-prod.appspot.com/gsoc/core_project/doc/1458928111_report.pdf?Expires=1462301711&GoogleAccessId=summerofcode-prod%40appspot.gserviceaccount.com&Signature=oDdPWFjl%2BtXVbAEXM97yP3uNnscb%2B6KxYxmN3Mkh%2FsuFVoQGZFSIxFD9uGayv4xCsnuV8I%2B76d%2BzyJ2eVZ8Vb5oMrA7zEeUXYheQDHRz4OUtiYrVukobx43ursNwOXAeDqeYMFJ8Oey82NNQuNv38E7mPpZQX6geJLd79HRYmFz22XDoUNAtOqz6vQLLw%2BwIcP4SZhrcieiwnPoWmGYHdWCrkIvg7NdJXmoXzALlq8isPeXyOM%2BRSQ3izygIcMBOMQblfvN05B41prYc0VVMijM8PoY%2Fzf9dUFB4IELgKL1Vrn0Z9ceGzXok4ZMD4tYg3i47T%2FrKzVr1YSK%2BNMkBAQ%3D%3D>`_
      - http://srajangarg.github.io//
      - 
-   * - Extending solveset 
+   * - GSoC 2016 Application Kshitij Saraogi: Extending Solveset 
      - Kshitij Saraogi
      - `@kshitij10496 <https://github.com/kshitij10496>`_
-     -
-     - 
-     -
+     - Amit Kumar, Harsh Gupta, Ondřej Čertík
+     - `GSoC 2016 Application Kshitij Saraogi: Solvers : Extending Solveset <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Kshitij-Saraogi:-Solvers:-Extending-Solveset>`_
+     - http://kshitij10496.github.io
      - 
    * - GSoC 2016 Application Gaurav Dhingra: Group Theory 
      - Gaurav Dhingra
