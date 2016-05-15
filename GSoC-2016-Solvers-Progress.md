@@ -88,9 +88,22 @@ Pull Requests to review (all):
 
 ### Meeting #02
 * Date: Sunday 15 May, 2016 
-* Time: 10:00 AM
+* Time: 10:00 - 11:00AM (IST)
+* Attendees: Harsh Gupta, Amit Kumar, Kshitij Saraogi, Shekhar Prasad Rajak
 
+###### Minutes of Meeting:
 
+Shekhar is starting working on Non Linear System of Equations using `solve_poly_system`(works pretty well).If there is some symbols that can't be solved using `solve_poly_system` solve them using known results(substitution method [Link1](http://www.purplemath.com/modules/syseqgen5.htm), [link3](http://www.purplemath.com/modules/syseqgen6.htm) ) or use this method [Link3](http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf) (Page 9 : 2.2 example) .
+
+Kshitij is working on `_tsolve`. He is posting blog about his idea and implementation part by tonight.
+
+* Goals for Shekhar:
+  - Implementing system of Non linear equations solver using `solve_poly_system`.
+  - _Deadline_: before Thursday:19 May 2016 (PR to be send by tonight- 15 May)
+
+* Goals for Kshitij:
+  - Blog for `_tsolve` and implementation.
+  - _Deadline_ : Thursday 19 May 2016
 [Amit Kumar]: https://github.com/aktech
 [Harsh Gupta]: https://github.com/hargup
 [Kshitij Saraogi]: https://github.com/kshitij10496
