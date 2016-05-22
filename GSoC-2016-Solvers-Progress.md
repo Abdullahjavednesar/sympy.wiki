@@ -146,9 +146,26 @@ Harsh shared an idea of solving this issue as follows:
    5. Substitute these values back into the original `Lambda` function to obtain the intersection set.
 
 
-This was followed by a discussion on the implementation of `nlinsolve` and a method for solving equations for non-symbols. [PR#11128](https://github.com/sympy/sympy/pull/11128). 
+This was followed by a discussion on the implementation of `nlinsolve` and a method for solving equations for non-symbols. [PR#11111](https://github.com/sympy/sympy/pull/11111). 
 
-TODO : Shekhar's part of the discussion.
+Shekhar's part of the discussion : 
+
+1. About the [PR#11128](https://github.com/sympy/sympy/pull/11128) : The PR was not really necessary for solveset right now.
+
+2.[PR#11111](https://github.com/sympy/sympy/pull/11111) `nlinsolve` method was partially created. Remaining part is substitution method(when equations poly and non polynomial) and positive dimensional system.
+
+Shekhar is trying to get solution from `groebner basis` for positive dimensional system.
+
+In substitution method, solveset is used in some steps to solve for individual symbols. So solveset may return Intersection/Imageset
+
+example : 
+
+        In [ ]: solveset(z + exp(2*x) - sin(y),x,S.Reals)
+        Out[ ]: (-∞, ∞) ∩ {log(-(z - sin(y)))}
+
+
+so if we want to check unsolved symbols in the solution then need to check imageset/intersection.
+
 
 * Goals for Kshitij:
   - Write a blog post on `solve_decomposition`
@@ -157,7 +174,8 @@ TODO : Shekhar's part of the discussion.
   - Implement the intersection technique of an `ImageSet` with an `Interval`
 
 * Goals for Shekhar:
-
+  - Edit blog with proper implementation and problems he is facing.
+  - Work on positive dimensional system solver, substitution method.
 
 At the end, Wednesday, 25th May was decided to be the date of the next meeting.
 Time to code !
