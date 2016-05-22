@@ -119,37 +119,32 @@ The meeting started with Kshitij presenting his work in the [PR#11141](https://g
 
 Here are the issues discussed in the meeting:
 
-1. Handling an `EmptySet` returned by `solveset`
-
+1. Handling an `EmptySet` returned by `solveset`  
 This is a design issue with two possible approaches:
   - Returning a `ConditionSet` object stating that this method cannot solve the equation.
   - Returning an `EmptySet` object - specifying that no solutions exist for such an equation.  
 Test cases: `1/ln(x)` and `1/tan(x)`.  
 Harsh suggested that including the infinities(both `S.Infinity` and `S.NegativeInfinity`) in the real domain would be useful for this case and for the overall development of `solveset`.
 
-2. Finding the range of a function
-
+2. Finding the range of a function  
 Sometimes, the range of a function can be used to decide whether an equation is solvable or not.  
 There is no explicit functionality for determining the range in SymPy.  
 For instance, solving for `x` in `cos(x) = 2` should have no solution.   
 As a result, an `EmptySet` object is expected. However, current implementation cannot achieve this.
-
 A possible technique to calculate the range consist of:
   1. Determining the inverse image of the function (if possible) 
   2. Find the domain of the inverted function. 
-
 For this, Amit suggested the use of the `not_empty_in` function.  
 
-3. Intersection of an `ImageSet` with an `Interval`
-
-Following the determination of the range of the function (an `Interval` object), we will need to determine what values satisfy the equation. The ability to compute the intersection of an `ImageSet` with an `Interval` will be needed.
-
+3. Intersection of an `ImageSet` with an `Interval`  
+Following the determination of the range of the function (an `Interval` object), we will need to determine what values satisfy the equation. The ability to compute the intersection of an `ImageSet` with an `Interval` will be needed.  
 Harsh shared an idea of solving this issue as follows:
    1. Extract the `Lambda` function of the `ImageSet`.
    2. Invert the expression of this `Lambda` function for the boundary values of `Interval` object.
    3. These values are used to define a new `Interval` object.
    4. Take the intersection of the `base_set` of the `ImageSet` with the new `Interval` object.
    5. Substitute these values back into the original `Lambda` function to obtain the intersection set.
+
 
 This was followed by a discussion on the implementation of `nlinsolve` and a method for solving equations for non-symbols. [PR#11128](https://github.com/sympy/sympy/pull/11128). 
 
