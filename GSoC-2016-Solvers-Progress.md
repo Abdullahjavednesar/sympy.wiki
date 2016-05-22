@@ -52,10 +52,10 @@
 ## Meeting Schedule
 
 ### Meeting #01
-* Date: 2, May 2016
+* Date: 2nd May, 2016
 * Time: 6:30 PM - 7:15 PM (IST)
 * Attendees: Amit Kumar, Kshitij Saraogi, Shekhar Prasad Rajak
-* Minutes of Meeting:
+###### Minutes of Meeting:
   - Plans for the Community Bonding Period  
 Shekhar will remain busy during this period as his college examinations start from Thursday, the 5th of May.  His examinations are expected to end by the 14th of May, and he will be up and running then.  Meanwhile, Kshitij has no upcoming exams and will be contributing full time from Sunday 8th May 2016.
 
@@ -108,3 +108,61 @@ Kshitij is working on `_tsolve`. He is posting blog about his idea and implement
 [Harsh Gupta]: https://github.com/hargup
 [Kshitij Saraogi]: https://github.com/kshitij10496
 [Shekhar Prasad Rajak]: https://github.com/Shekharrajak
+
+### Meeting #03
+* Date: 22nd May 2016
+* Time: 11:00 AM - 12:15 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+The meeting started with Kshitij presenting his work in the [PR#11141](https://github.com/sympy/sympy/pulls/11141) : the `solve_decomposition` method. 
+
+Here are the issues discussed in the meeting:
+
+1. Handling an `EmptySet` returned by `solveset`
+
+This is a design issue with two possible approaches:
+  - Returning a `ConditionSet` object stating that this method cannot solve the equation.
+  - Returning an `EmptySet` object - specifying that no solutions exist for such an equation.  
+Test cases: `1/ln(x)` and `1/tan(x)`.  
+Harsh suggested that including the infinities(both `S.Infinity` and `S.NegativeInfinity`) in the real domain would be useful for this case and for the overall development of `solveset`.
+
+2. Finding the range of a function
+
+Sometimes, the range of a function can be used to decide whether an equation is solvable or not.  
+There is no explicit functionality for determining the range in SymPy.  
+For instance, solving for `x` in `cos(x) = 2` should have no solution.   
+As a result, an `EmptySet` object is expected. However, current implementation cannot achieve this.
+
+A possible technique to calculate the range consist of:
+  1. Determining the inverse image of the function (if possible) 
+  2. Find the domain of the inverted function. 
+
+For this, Amit suggested the use of the `not_empty_in` function.  
+
+3. Intersection of an `ImageSet` with an `Interval`
+
+Following the determination of the range of the function (an `Interval` object), we will need to determine what values satisfy the equation. The ability to compute the intersection of an `ImageSet` with an `Interval` will be needed.
+
+Harsh shared an idea of solving this issue as follows:
+   1. Extract the `Lambda` function of the `ImageSet`.
+   2. Invert the expression of this `Lambda` function for the boundary values of `Interval` object.
+   3. These values are used to define a new `Interval` object.
+   4. Take the intersection of the `base_set` of the `ImageSet` with the new `Interval` object.
+   5. Substitute these values back into the original `Lambda` function to obtain the intersection set.
+
+This was followed by a discussion on the implementation of `nlinsolve` and a method for solving equations for non-symbols. [PR#11128](https://github.com/sympy/sympy/pull/11128). 
+
+TODO : Shekhar's part of the discussion.
+
+* Goals for Kshitij:
+  - Write a blog post on `solve_decomposition`
+  - Read about the Extended Reals and document the pros and cons of its implementation.
+  - Develop a method for finding the range of a function.
+  - Implement the intersection technique of an `ImageSet` with an `Interval`
+
+* Goals for Shekhar:
+
+
+At the end, Wednesday, 25th May was decided to be the date of the next meeting.
+Time to code !
