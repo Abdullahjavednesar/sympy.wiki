@@ -10,7 +10,7 @@
 
 | Week # | Goals | Blog Post | Status/PR Links (if any) |
 | ---------- | --------------- | ----- | ---------- |
-| Community Bonding | Goals | Blog Post Link | --
+| Community Bonding | nlinsolve | [Blog Post Link](http://s-hacker.info/blog/gsoc16/comm_bonding.html) | [PR #11111](https://github.com/sympy/sympy/pull/11111)[PR #11128](https://github.com/sympy/sympy/pull/11128)
 | 1 | -- | -- | --
 | 2 | -- | -- | --
 | 3 | -- | -- | --
