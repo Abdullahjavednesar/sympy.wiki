@@ -189,13 +189,30 @@ Time to code !
 
 * Kshitij's part of the discussion : 
 
+  - TODO
 
 * Shekhar's part of the discussion : 
 
- 
+  - `nlinsolve` [PR#11111](https://github.com/sympy/sympy/pull/11111) currently it returns solution in same order as the symbols are given for zero dimensional system. But in positive dimensional system and substitution method returns solution is not in same order and also replace `Dict` with tuple in final solution.
+
+- Trigonometric Inequality solver is not giving solution in general form. ex:
+
+```
+In [4]: solveset(2*sin(x)-1<0, x, S.Reals)
+Out[4]: 
+⎛    π⎞   ⎛5⋅π   ⎞
+⎜-∞, ─⎟ ∪ ⎜───, ∞⎟
+⎝    6⎠   ⎝ 6    ⎠
+
+```
+
+We can generalize this to  `(2*π*n - 7*π/6) < x < (2*π*n + π/6)`.
+
 * Goals for Shekhar:
-  - 
+
+  - Make `nlinsolve` free from `Dict` and update the blog.
+  - Search more about trigonometric inequalities.
 
 * Goals for Kshitij:
-  - 
+  - TODO
 
