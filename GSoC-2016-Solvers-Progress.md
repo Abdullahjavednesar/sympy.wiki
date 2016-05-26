@@ -179,3 +179,23 @@ so if we want to check unsolved symbols in the solution then need to check image
 
 At the end, Wednesday, 25th May was decided to be the date of the next meeting.
 Time to code !
+
+### Meeting #04
+* Date: 26 May, 2016
+* Time: 7:30 PM - 8:45 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion : 
+
+
+* Shekhar's part of the discussion : 
+
+ 
+* Goals for Shekhar:
+  - 
+
+* Goals for Kshitij:
+  - 
+
