@@ -142,6 +142,7 @@ page](http://docs.sympy.org), modules (classes, functions) must be listed in alp
 Here is a part of the `doc/src/modules/geometry.txt` file that imports the relevant docstrings from geometry module into documentation:
 
 ```
+~~~~~
 Utils
 ~~~~~
 
@@ -153,6 +154,7 @@ Utils
 
 .. autofunction:: are_similar
 
+~~~~~~
 Points
 ~~~~~~
 
@@ -161,8 +163,9 @@ Points
 .. autoclass:: Point
    :members:
 
+~~~~~
 Lines
-~~~~~~
+~~~~~
 
 .. module:: sympy.geometry.line
 
@@ -178,6 +181,7 @@ Lines
 .. autoclass:: Segment
    :members:
 
+~~~~~~
 Curves
 ~~~~~~
 
@@ -186,6 +190,7 @@ Curves
 .. autoclass:: Curve
    :members:
 
+~~~~~~~~
 Ellipses
 ~~~~~~~~
 
@@ -197,6 +202,7 @@ Ellipses
 .. autoclass:: Circle
    :members:
 
+~~~~~~~~
 Polygons
 ~~~~~~~~
 
