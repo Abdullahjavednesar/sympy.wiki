@@ -189,7 +189,14 @@ Time to code !
 
 * Kshitij's part of the discussion : 
 
-  - TODO
+  - [PR #11149](https://github.com/sympy/sympy/pull/11149) : A very brief review of the PR and its importance in handling intersection operation of certain sets (`Integers`, `Naturals`) with `Intervals`.
+  - [PR #11164](https://github.com/sympy/sympy/pull/11164) : Extended discussion on the various cases of the technique implemented in this PR. A particular, interesting case is that of handling complex values returned after inverting the `Lambda` expression. As only real-valued intervals exist, the way of handling the complex values was discussed.
+  - ***Range***: The `not_empty_in` method cannot be used for our purpose here. We will have to implement a new method here. For this, Harsh and Amit suggested researching the mailing list and previous discussions for ideas. 
+
+
+* Goals for Kshitij:
+  - Implement the feature of handling complex values in PR#11164
+  - Read about the possible ways to implement the range of a function
 
 * Shekhar's part of the discussion : 
 
@@ -212,7 +219,3 @@ We can generalize this to  `(2*π*n - 7*π/6) < x < (2*π*n + π/6)`.
 
   - Make `nlinsolve` free from `Dict` and update the blog.
   - Search more about trigonometric inequalities.
-
-* Goals for Kshitij:
-  - TODO
-
