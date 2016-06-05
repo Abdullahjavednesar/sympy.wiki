@@ -219,3 +219,18 @@ We can generalize this to  `(2*π*n - 7*π/6) < x < (2*π*n + π/6)`.
 
   - Make `nlinsolve` free from `Dict` and update the blog.
   - Search more about trigonometric inequalities.
+
+
+### Meeting #05
+* Date: 29 May, 2016
+* Time: 5:00 PM - 6:30 PM (IST)
+* Attendees: Amit Kumar, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion : 
+ For finding the range of a function, Amit suggested looking into the [PRs#2723](https://github.com/sympy/sympy/pull/2723) and [PR#2925](https://github.com/sympy/sympy/pull/2925).
+Also, [PR#11164](https://github.com/sympy/sympy/pull/11164) is up for review and Amit will try to review it before the next meeting.
+
+* Goals for Kshitij:
+- Try to implement a method for finding the range of a function in a given domain.
