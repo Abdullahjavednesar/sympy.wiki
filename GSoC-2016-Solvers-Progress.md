@@ -235,6 +235,8 @@ Also, [PR#11164](https://github.com/sympy/sympy/pull/11164) is up for review and
 * Goals for Kshitij:
 - Try to implement a method for finding the range of a function in a given domain.
 
+
+
 * Shekhar's part of the discussion : 
 
   - Shekhar was trying to get extended solution for Trigonometric inequality. For that we need to find domain of the
