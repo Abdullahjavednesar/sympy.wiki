@@ -242,7 +242,9 @@ Also, [PR#11164](https://github.com/sympy/sympy/pull/11164) is up for review and
   - Shekhar was trying to get extended solution for Trigonometric inequality. For that we need to find domain of the
 expression. We have to check mainly` sqrt` and denominators. Expressions inside `sqrt` should be greater than zero and `denominator expression = 0` solution should be excluded from the overall domain. We can use `decompogen` to get domain.
 
-  - `nlinsolve` `XFAIL` case `test_issue_2777` was failing because there is need of checking whether solution is making denom = 0. If yes then remove that solution. Need little improvement for these cases.  
+  - `nlinsolve` `XFAIL` case `test_issue_2777` was failing because there is need of checking whether solution is making denom = 0. If yes then remove that solution. Need little improvement for these cases.
+
+  - There is comparison error for one [test case](https://travis-ci.org/sympy/sympy/jobs/134354310#L3763). Amit will try to check that comparison error.
  
 * Goals for Shekhar:
 
