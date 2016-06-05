@@ -28,14 +28,14 @@
 ## Kshitij's Progress
 
 * Github: [Kshitij Saraogi]
-* Blog  : #TODO
+* Blog  : http://kshitij10496.github.io/
 * PR(s) : https://github.com/sympy/sympy/pulls/kshitij10496
 
 | Week # | Goals | Blog Post | Status/PR Links (if any) |
 | ---------- | --------------- | ----- | ------------- |
-| Community Bonding |Goal | Blog Post Link | --
-| 1 | -- | -- | --
-| 2 | -- | -- | --
+| Community Bonding | Audit tsolve method in the old solvers | [Auditing tsolve](http://kshitij10496.github.io/2016/05/15/Auditing-SymPy's-transcendental-solver/) | --
+| 1 | Work on intersections of ImageSet | [The One with Intersection](http://kshitij10496.github.io/2016/05/29/GSoC-Week-01/) | [PR#11149](https://github.com/sympy/sympy/pull/11149), [PR#11164](https://github.com/sympy/sympy/pull/11164)
+| 2 | Method for computing a function's range | [The One with Function Range](http://kshitij10496.github.io/2016/06/04/GSoC-Week-02/) | [PR#11141](https://github.com/sympy/sympy/pull/11141) 
 | 3 | -- | -- | --
 | 4 | -- | -- | --
 | 5 | -- | -- | --
