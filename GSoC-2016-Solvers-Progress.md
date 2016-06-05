@@ -5,7 +5,7 @@
 ## Shekhar's Progress
 
 * Github: [Shekhar Prasad Rajak]
-* Blog Link  : [Link](http://s-hacker.info/blog/gsoc16/subcat.html)
+* Blog Link  : [Link](http://shekharrajak.github.io/)
 * PR(s) : https://github.com/sympy/sympy/pulls/Shekharrajak
 
 | Week # | Goals | Blog Post | Status/PR Links (if any) |
