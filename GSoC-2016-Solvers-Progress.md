@@ -234,3 +234,15 @@ Also, [PR#11164](https://github.com/sympy/sympy/pull/11164) is up for review and
 
 * Goals for Kshitij:
 - Try to implement a method for finding the range of a function in a given domain.
+
+* Shekhar's part of the discussion : 
+
+  - Shekhar was trying to get extended solution for Trigonometric inequality. For that we need to find domain of the
+expression. We have to check mainly` sqrt` and denominators. Expressions inside `sqrt` should be greater than zero and `denominator expression = 0` solution should be excluded from the overall domain. We can use `decompogen` to get domain.
+
+  - `nlinsolve` `XFAIL` case `test_issue_2777` was failing because there is need of checking whether solution is making denom = 0. If yes then remove that solution. Need little improvement for these cases.  
+ 
+* Goals for Shekhar:
+
+  - Improve `nlinsolve` https://github.com/sympy/sympy/pull/11111 
+  - Work on Trigonometric equation/Inequality solver.
