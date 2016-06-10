@@ -13,7 +13,7 @@
 | Community Bonding | nlinsolve | [nlinsolve and non symbol solver](http://shekharrajak.github.io/Community-Bonding-Period/) | [PR #11111](https://github.com/sympy/sympy/pull/11111)[PR #11128](https://github.com/sympy/sympy/pull/11128)
 | 1 | nlinsolve continue | [nlinsolve features](http://shekharrajak.github.io/Coding-Period-Week-1/) | -
 | 2 | Simplified Solution for Trigonometric equation | [Week 2 blog](http://shekharrajak.github.io/Coding-Period_week-2/) | [#11188](https://github.com/sympy/sympy/pull/11188)
-| 3 | -- | -- | --
+| 3 | nonlinsolve and simplified trig soln | [week 3](http://shekharrajak.github.io/Coding-Period-week-3/) | [factor_list PR](https://github.com/sympy/sympy/pull/11201)
 | 4 | -- | -- | --
 | 5 | -- | -- | --
 | 6 | -- | -- | --
