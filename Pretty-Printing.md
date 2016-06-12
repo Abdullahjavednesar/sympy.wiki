@@ -37,7 +37,8 @@ These commands were executed:
 
 
 
-    >>> from sympy import *
+    >>> import sympy as sp
+    >>> sp.init_printing()
     >>> th=Symbol('theta'); ph=Symbol('phi')
     >>> Integral(sin(th)/cos(ph), (th,0,pi), (ph, 0, 2*pi)) #doctest: +USE_UNICODE
     2⋅π π
