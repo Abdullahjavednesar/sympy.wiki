@@ -14,7 +14,7 @@
 | 1 | nlinsolve continue | [nlinsolve features](http://shekharrajak.github.io/Coding-Period-Week-1/) | -
 | 2 | Simplified Solution for Trigonometric equation | [Week 2 blog](http://shekharrajak.github.io/Coding-Period_week-2/) | [#11188](https://github.com/sympy/sympy/pull/11188)
 | 3 | nonlinsolve and simplified trig soln | [week 3](http://shekharrajak.github.io/Coding-Period-week-3/) | [factor_list PR](https://github.com/sympy/sympy/pull/11201)
-| 4 | -- | -- | --
+| 4 | Connecting Diophantine and solveset to get Integer solution| [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/) | [#11234](https://github.com/sympy/sympy/pull/11234)
 | 5 | -- | -- | --
 | 6 | -- | -- | --
 | 7 | -- | -- | --
