@@ -269,11 +269,12 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 * Shekhar's part of the discussion : 
 
-  - TODO
+  - PR [#11188](https://github.com/sympy/sympy/pull/11188) simplified general solution: Found some cases like
+`2*sin(x) - 2*sqrt(3)*cos(x) - sqrt(3)*tan(x) +3` that is easy to solve when we do factor the eq correctly.But solveset is hanging for these types of equations. We first do factor of original eq (Trig eq.) then rewrite in into `exp` form for further steps.
  
 * Goals for Shekhar:
 
-  - TODO
+  - PR [#11188](https://github.com/sympy/sympy/pull/11188) improve the code for more testcases.
 
 ### Meeting #07
 * Date: 10 June, 2016
