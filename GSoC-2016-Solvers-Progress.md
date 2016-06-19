@@ -291,11 +291,17 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 * Shekhar's part of the discussion : 
 
-  - TODO
+  - PR [#11188](https://github.com/sympy/sympy/pull/11188) simplified general solution: `reduce_imageset` function is for reducing number of Imageset. So shift it to `Union` (Imageset union) it is related to `Set`. Some testcases is failing because of Dummy `n`. Use one dummy.
+
+   - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : some testcase is failing because of negative comes inside log check it.
  
 * Goals for Shekhar:
 
-  - TODO
+  - shift code for simplification of imageset into `Union` defined in `sets/sets.py`.
+
+  - Edit testcases of nonlinsolve.
+
+  - Integers solution using diophantine.
 
 
 ### Meeting #08
