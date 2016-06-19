@@ -250,3 +250,72 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
   - Improve `nlinsolve` https://github.com/sympy/sympy/pull/11111 
   - Work on Trigonometric equation/Inequality solver.
+
+
+
+### Meeting #06
+* Date: -- June, 2016
+* Time:  -  (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* TODO
+
+* Goals for Kshitij:
+- TODO.
+
+
+
+* Shekhar's part of the discussion : 
+
+  - TODO
+ 
+* Goals for Shekhar:
+
+  - TODO
+
+### Meeting #07
+* Date: -- June, 2016
+* Time:  -  (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* TODO
+
+* Goals for Kshitij:
+- TODO.
+
+
+
+* Shekhar's part of the discussion : 
+
+  - TODO
+ 
+* Goals for Shekhar:
+
+  - TODO
+
+
+### Meeting #08
+* Date: -- June, 2016
+* Time:  -  (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* TODO
+
+* Goals for Kshitij:
+- TODO.
+
+
+
+* Shekhar's part of the discussion : 
+
+  - TODO
+ 
+* Goals for Shekhar:
+
+  - TODO
