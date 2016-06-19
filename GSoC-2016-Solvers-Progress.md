@@ -314,8 +314,16 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 * Shekhar's part of the discussion : 
 
-  - TODO
+  - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : Need more clear documentation for `substitution` function and comments as well.
+
+  - PR [#11188](https://github.com/sympy/sympy/pull/11188) simplified general solution: I shifted the code to `_union` (ImageSet union) and created new helper function `_union_simplify`.
+
+  - PR [#11234](https://github.com/sympy/sympy/pull/11234) solveset_integers to get solution in S.Integers Domain.
+
+  - PR [#11257](https://github.com/sympy/sympy/pull/11257) There is problems in old solver already issues are opened for simple Trig inequalities one of them is [#9721](https://github.com/sympy/sympy/issues/9721). Created a function `solveset_univariate_trig_inequality` to handle Trig ineq. Work in progress.
+ 
  
 * Goals for Shekhar:
 
-  - TODO
+  - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve - add more testcases and import all cases from old solve. Improve docstring.
+  - PR [#11257](https://github.com/sympy/sympy/pull/11257) work continue improve the code.
