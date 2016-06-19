@@ -254,8 +254,8 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 
 ### Meeting #06
-* Date: -- June, 2016
-* Time:  -  (IST)
+* Date: 5 June, 2016
+* Time:  6:00 - 7:00 PM (IST)
 * Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
 
 ###### Minutes of Meeting:
@@ -276,7 +276,7 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
   - TODO
 
 ### Meeting #07
-* Date: -- June, 2016
+* Date: 10 June, 2016
 * Time:  -  (IST)
 * Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
 
@@ -299,8 +299,8 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 
 ### Meeting #08
-* Date: -- June, 2016
-* Time:  -  (IST)
+* Date: 19 June, 2016
+* Time: 6:30 - 7:45 (IST)
 * Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
 
 ###### Minutes of Meeting:
