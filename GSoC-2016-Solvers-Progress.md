@@ -260,11 +260,13 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 ###### Minutes of Meeting:
 
-* TODO
+* Kshitij's part of the discussion :
+- Discussion on the design of the methods(`function_range` and `continuous_in`) for finding the range of a function.
+- Instead of using the `singularities` function, we are using the general way of finding the singularities.
+- Also, we will deal with domain constraints in case of `sqrt` and `log` functions.
 
 * Goals for Kshitij:
-- TODO.
-
+- Brush up the [PR#11224](https://github.com/sympy/sympy/pull/11224) for review.
 
 
 * Shekhar's part of the discussion : 
@@ -283,12 +285,16 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 ###### Minutes of Meeting:
 
-* TODO
+* Kshitij's part of the discussion :
+
+- Completed the implementation of the methods for finding the domain of a function
+- Few functions such as `1/tan(x)` and `1/log(x)` yield incorrect answers in the `Reals` domain.
+For this Harsh suggested the use of `Extended Reals` as the `domain`. 
+- These functions need to be shifted to the `util` module from the `singularities`. 
 
 * Goals for Kshitij:
-- TODO.
-
-
+- Study extended reals and their applicability.
+- Complete [PR#11224](https://github.com/sympy/sympy/pull/11224).
 
 * Shekhar's part of the discussion : 
 
@@ -312,11 +318,22 @@ expression. We have to check mainly` sqrt` and denominators. Expressions inside 
 
 ###### Minutes of Meeting:
 
-* TODO
+* Kshitij's part of the discussion :
 
+- `solveset(1/tan(x), x, Interval(0, 2*pi))` returns `EmptySet`.  
+Expected answer: `{pi/2, 3*pi/2}`
+This is due to the `check_domain` function which checks the continuity of `tan(x)` at `pi/2` and `3*pi/2`
+Resolution : Try to replace `check_domain` with newly implemented `continuous_domain`.
+
+- Automatic Simplification of expressions such as `x/x` to `1`.
+This leads to incorrect result for domains. 
+For example, domain of `x/x` is `S.Reals - {0}`.
+However, due to automatic simplification, we get `S.Reals` as the result.
+   
 * Goals for Kshitij:
-- TODO.
-
+- Update [PR#11224](https://github.com/sympy/sympy/pull/11224) with the review suggestions.
+- Make a post on the mailing list regarding automatic simplification.
+- Study about Extended Reals.
 
 
 * Shekhar's part of the discussion : 
