@@ -15,7 +15,7 @@
 | 2 | Simplified Solution for Trigonometric equation | [Week 2 blog](http://shekharrajak.github.io/Coding-Period_week-2/) | [#11188](https://github.com/sympy/sympy/pull/11188)
 | 3 | nonlinsolve and simplified trig soln | [week 3](http://shekharrajak.github.io/Coding-Period-week-3/) | [factor_list PR](https://github.com/sympy/sympy/pull/11201)
 | 4 | Connecting Diophantine and solveset to get Integer solution| [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/) | [#11234](https://github.com/sympy/sympy/pull/11234) [#11239](https://github.com/sympy/sympy/pull/11239)
-| 5 | Trig inequality | [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/) | [#11257](https://github.com/sympy/sympy/pull/11257)
+| 5 | Trig inequality | [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/), [week 5](http://shekharrajak.github.io/Coding-Period-week-5/) | [#11257](https://github.com/sympy/sympy/pull/11257),[#11280](https://github.com/sympy/sympy/pull/11280)
 | 6 | -- | -- | --
 | 7 | -- | -- | --
 | 8 | -- | -- | --
