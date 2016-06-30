@@ -41,7 +41,7 @@ Accepted Students
      - `@shekharrajak <https://github.com/shekharrajak>`_
      - Ondřej Čertík, Harsh Gupta, Amit Kumar
      - `GSoC 2016 Shekhar Prasad Rajak Application: Solvers: Completing Solveset <https://github.com/sympy/sympy/wiki/GSoC-2016-Shekhar-Prasad-Rajak-Application:-Solvers:-Completing-Solveset>`_
-     - `Blog link <http://s-hacker.info/blog/gsoc16/subcat.html>`_
+     - `Blog link <http://shekharrajak.github.io/>`_
      - `wiki/GSoC-2016-Solvers-Progress <https://github.com/sympy/sympy/wiki/GSoC-2016-Solvers-Progress>`_
    * - Implementation of Holonomic Functions in SymPy 
      - Shubham Tibra
