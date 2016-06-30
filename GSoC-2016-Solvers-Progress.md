@@ -37,9 +37,7 @@
 | 1 | Work on intersections of ImageSet | [The One with Intersection](http://kshitij10496.github.io/2016/05/29/GSoC-Week-01/) | [PR#11149](https://github.com/sympy/sympy/pull/11149), [PR#11164](https://github.com/sympy/sympy/pull/11164)
 | 2 | Method for computing a function's range | [The One with Function Range (Part I)](http://kshitij10496.github.io/2016/06/04/GSoC-Week-02/) | [PR#11141](https://github.com/sympy/sympy/pull/11141) 
 | 3 | Implementing methods for finding the range of a function | [The One with Function Range (Part II)](http://kshitij10496.github.io/2016/06/10/GSoC-Week-03/) | [PR#11224](https://github.com/sympy/sympy/pull/11224)
-| 4 | -- | -- | --
-| 5 | -- | -- | --
-| 6 | -- | -- | --
+| 4, 5 | Developing the functionality to compute period of function |[The One with Periodicity](http://kshitij10496.github.io/2016/06/24/GSoC-Week-04-05/) | [PR#11277](https://github.com/sympy/sympy/pull/11277) | 6 | -- | -- | --
 | 7 | -- | -- | --
 | 8 | -- | -- | --
 | 9 | -- | -- | --
