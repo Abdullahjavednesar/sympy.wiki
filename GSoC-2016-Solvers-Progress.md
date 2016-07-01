@@ -363,5 +363,20 @@ However, due to automatic simplification, we get `S.Reals` as the result.
  - Update [PR#11277](https://github.com/sympy/sympy/pull/11277) for final review.
  - Look for ways to incorporate removable singularities in the domain.
  
-* Shekhar's part of the discussion : TODO
-* Goals for Shekhar: TODO
+* Shekhar's part of the discussion : 
+
+ - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : Remove dependency (It was using old solvers`_invert` method, because it can accept list of symbols).
+
+ - PR [#11188](https://github.com/sympy/sympy/pull/11188) simplified general solution: This PR passes all the check but sometimes it fails if we run the `bin/test` locally. All the testcases works fine, there might be the problem of Dummy variables. Still finding the solution.  
+ 
+ - PR [#11234](https://github.com/sympy/sympy/pull/11234) `solveset_integers` : to get solution in S.Integers Domain.
+We discussed on this [comment](https://github.com/sympy/sympy/pull/10994#discussion_r61920649). Main point was `solveset` should return complete solution but we don't know exactly whether diophantine is returning all the soln or not. If there is some eq. type for which `diophantine` is not implemented or returns missing soln then `solveset_integers` should return `ConditionSet` for these cases.
+
+  - Also discussed to improve communication skill and write proper comments.
+
+
+* Goals for Shekhar:
+
+  - Read docs and blogs for diophantine module and check for which diophantine eq type soln is incomplete.
+
+  - Complete [#11111](https://github.com/sympy/sympy/pull/11111) (nonlinsolve) , PR [#11188](https://github.com/sympy/sympy/pull/11188) (simplified general solution).
