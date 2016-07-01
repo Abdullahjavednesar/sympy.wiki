@@ -347,3 +347,21 @@ However, due to automatic simplification, we get `S.Reals` as the result.
 
   - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve - add more testcases and import all cases from old solve. Improve docstring.
   - PR [#11257](https://github.com/sympy/sympy/pull/11257) work continue improve the code.
+
+### Meeting #09
+* Date: 26 June, 2016
+* Time: 10:00 PM - 11:15 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion :
+
+  - In order to mitigate the effects of automatic simplification on `solveset` and the domain of After much discussion on singularities and domain, it was decided that removable singularities should be returned as part of the domain( in the result returned by `continuous_domain`). 
+
+* Goals for Kshitij:
+ - Update [PR#11277](https://github.com/sympy/sympy/pull/11277) for final review.
+ - Look for ways to incorporate removable singularities in the domain.
+ 
+* Shekhar's part of the discussion : TODO
+* Goals for Shekhar: TODO
