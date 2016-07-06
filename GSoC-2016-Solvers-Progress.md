@@ -17,7 +17,7 @@
 | 4 | Connecting Diophantine and solveset to get Integer solution| [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/) | [#11234](https://github.com/sympy/sympy/pull/11234) [#11239](https://github.com/sympy/sympy/pull/11239)
 | 5 | Trig inequality | [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/), [week 5](http://shekharrajak.github.io/Coding-Period-week-5/) | [#11257](https://github.com/sympy/sympy/pull/11257),[#11280](https://github.com/sympy/sympy/pull/11280)
 | 6 | Worked on previous PR | [week 6](http://shekharrajak.github.io/Coding-Period-week-6/) | [11334](https://github.com/sympy/sympy/pull/11334)
-| 7 | -- | -- | --
+| 7 | Trigonometric, Ineq and previous PR | [Week 7](http://shekharrajak.github.io/Coding-Period-week-7/) | [#11339](https://github.com/sympy/sympy/pull/11339), [#11343](https://github.com/sympy/sympy/pull/11343)
 | 8 | -- | -- | --
 | 9 | -- | -- | --
 | 10 | -- | -- | --
