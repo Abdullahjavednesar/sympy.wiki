@@ -380,3 +380,34 @@ We discussed on this [comment](https://github.com/sympy/sympy/pull/10994#discuss
   - Read docs and blogs for diophantine module and check for which diophantine eq type soln is incomplete.
 
   - Complete [#11111](https://github.com/sympy/sympy/pull/11111) (nonlinsolve) , PR [#11188](https://github.com/sympy/sympy/pull/11188) (simplified general solution).
+
+
+### Meeting #10
+* Date: 2 July, 2016
+* Time: 10:00 PM - 11:15 PM (IST)
+* Attendees: Amit Kumar, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion :
+
+  -todo
+
+* Goals for Kshitij:
+ -todo
+
+* Shekhar's part of the discussion : 
+
+ - PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : discussed about breaking code into functions to make it more modular and returning `conditionset` when nonlinsolve not able to solve system.
+
+ - PR [#11188](https://github.com/sympy/sympy/pull/11188) simplified general solution: The issue(sometimes pass the testcases, sometimes fails) is fixed now. I think by using [FiniteSet](https://github.com/sympy/sympy/pull/11188/files#diff-7b3e9b0852f1b1d094f87233f56e201fR1205) it will arrange `args` in same order always that fixes the issue.
+ 
+ - PR [#11334](https://github.com/sympy/sympy/pull/11334) `solveset_integers` : to get solution in S.Integers Domain.
+I observed [this](https://github.com/sympy/sympy/pull/11334#issuecomment-230212018) in diophantine.So it seems we need to permute sign only when eq type is `general_sum_of_even_powers`, `homogeneous_ternary_quadratic`, `pythagorean` and updated the PR.
+
+
+* Goals for Shekhar:
+
+  - read diophantine module and get soln for this [comment](https://github.com/sympy/sympy/pull/11334#issuecomment-230105851).
+
+  - Complete [#11111](https://github.com/sympy/sympy/pull/11111) (nonlinsolve) , PR [#11188](https://github.com/sympy/sympy/pull/11188) (simplified general solution).
