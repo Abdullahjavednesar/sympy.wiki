@@ -41,6 +41,18 @@ Calculate 50 digits of \( e^{\pi \sqrt{163}}\) :
  262537412640768743.99999999999925007259719818568888
 ```
 
+### Calculate latex representation for expression
+Suppressing evaluation :
+```py
+>>> latex(S('2*4+10',evaluate=False))
+'2 \\cdot 4 + 10'
+```
+Allowing evaluation
+```python
+>>> latex('exp(x*2)/2')
+'exp(x*2)/2'
+```
+
 ## Algebra
 ### Expand products and powers
 Expand \( (x+y)^2 (x+1)\) :
