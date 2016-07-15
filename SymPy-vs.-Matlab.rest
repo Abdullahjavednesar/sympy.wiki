@@ -3,7 +3,7 @@ SymPy vs Symbolic Math Toolbox
 ==============================
 |SymPy| vs. |Symbolic Math Toolbox|
 
-.. |SymPy| image:: sympy.png 
+.. |SymPy| image:: SymPy.png
 .. |Symbolic Math toolbox| image:: matlab.png
 
 SymPy_ and Symbolic Math Toolbox_ are *Computer algebra systems*.
