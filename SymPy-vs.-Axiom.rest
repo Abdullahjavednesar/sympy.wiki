@@ -4,7 +4,7 @@
 
 |SymPy| vs. |Axiom|
 
-.. |SymPy| image:: sympy.png 
+.. |SymPy| image:: SymPy.png 
 .. |Axiom| image:: axiom.png
 
 SymPy_ and Axiom_ are *Computer algebra systems*.
@@ -22,8 +22,7 @@ SymPy
 
 **Sympy** is a Python library for symbolic computation that aims to become a full-featured computer algebra system and to keep the code simple to promote extensibility and comprehensibility.
 
-SymPy was started by Ondřej Čertík in 2005 and he wrote some code in 2006 as well. In 11 March 2007, SymPy was realeased to the public.
-The latest stable release of SymPy is 0.7.2 (16 October 2012). As of beginning of December 2001 there have been over 150 people who contributed at least one commit to SymPy.
+SymPy was started by Ondřej Čertík in 2005 and he wrote some code in 2006 as well. In 11 March 2007, SymPy was realeased to the public. The latest stable release of SymPy is 1.0 (March 3, 2016). As of beginning of December 2001 there have been over 150 people who contributed at least one commit to SymPy.
 
 SymPy can be used:
 
