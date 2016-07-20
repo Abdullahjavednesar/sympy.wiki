@@ -472,3 +472,9 @@ Simulink clone that generates code.
 https://github.com/jcrist/symcc
 
 Experimental new code printing architecture for SymPy
+
+## Jitcode
+
+http://jitcode.readthedocs.io/en/latest/
+
+Uses sympy to do automatic diff of ode's.
