@@ -18,8 +18,8 @@
 | 5 | Trig inequality | [Week 4](http://shekharrajak.github.io/Coding-Period-week-4/), [week 5](http://shekharrajak.github.io/Coding-Period-week-5/) | [#11257](https://github.com/sympy/sympy/pull/11257),[#11280](https://github.com/sympy/sympy/pull/11280)
 | 6 | Worked on previous PR | [week 6](http://shekharrajak.github.io/Coding-Period-week-6/) | [11334](https://github.com/sympy/sympy/pull/11334)
 | 7 | Trigonometric, Ineq and previous PR | [Week 7](http://shekharrajak.github.io/Coding-Period-week-7/) | [#11339](https://github.com/sympy/sympy/pull/11339), [#11343](https://github.com/sympy/sympy/pull/11343)
-| 8 | -- | -- | --
-| 9 | -- | -- | --
+| 8 | Improving prev PRs and Trig solver | [week 8](http://shekharrajak.github.io/Coding-Period-week-8/) | [#11371](https://github.com/sympy/sympy/pull/11371)
+| 9 | Improving trig and inverse trig basic methods, working on [#2720](https://github.com/sympy/sympy/issues/2720) | -- | [#11409](https://github.com/sympy/sympy/pull/11409)
 | 10 | -- | -- | --
 | 11 | -- | -- | --
 | 12 | -- | -- | --
