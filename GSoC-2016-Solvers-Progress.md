@@ -411,3 +411,41 @@ I observed [this](https://github.com/sympy/sympy/pull/11334#issuecomment-2302120
   - read diophantine module and get soln for this [comment](https://github.com/sympy/sympy/pull/11334#issuecomment-230105851).
 
   - Complete [#11111](https://github.com/sympy/sympy/pull/11111) (nonlinsolve) , PR [#11188](https://github.com/sympy/sympy/pull/11188) (simplified general solution).
+
+
+
+### Meeting #11
+* Date: 06 July, 2016
+* Time: 8:00 PM - 9 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion :
+
+  -todo
+
+* Goals for Kshitij:
+ -todo
+
+* Shekhar's part of the discussion : 
+
+ -  PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : Discussed about how to improve code quality and D.R.Y (Don't repeat yourself), loose coupling concepts in programming.
+
+ - [#11343](https://github.com/sympy/sympy/pull/11343) : No need of defining new attribute `put_values` im imageset.
+
+```
+In [3]: img = ImageSet(Lambda((n, m), n**2 + m) , S.Reals)
+
+In [4]: img.put_values({n: 1, m: 2})
+Out[4]: {3}
+```
+
+One should first check that if value (to be substituted) is in `base_set` of not, if yes then using `imageset.lamda(values_for_lambda_var) ` user can get the value. Edit the PR and in the docstring write about how to substitute a value in lambda variables.
+
+
+* Goals for Shekhar:
+
+  - Improve PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve, PR [#11188](https://github.com/sympy/sympy/pull/11188), PR [#11234](https://github.com/sympy/sympy/pull/11234) `solveset_integers` .
+ 
+  - [#11343](https://github.com/sympy/sympy/pull/11343)  edit this PR.
