@@ -10,7 +10,7 @@ The tutorial is also available on video:
 - [SymPy - Part 1 | SciPy 2014](https://www.youtube.com/watch?v=Lgp442bibDM)
 - [SymPy - Part 2 | SciPy 2014](https://www.youtube.com/watch?v=_PTe10whFKo)
 - [SymPy - Part 3 | SciPy 2014](https://www.youtube.com/watch?v=qleGSnrnxgc)
-- [Symbolic Computation with Python using SymPy | SciPy 2016](Symbolic Compution with Python using SymPy Beginner | SciPy 2016)
+- [Symbolic Computation with Python using SymPy | SciPy 2016](https://www.youtube.com/watch?v=AqnpuGbM6-Q)
 
 Peruse the documentation
 ========================
