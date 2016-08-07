@@ -41,8 +41,7 @@
 | 7 | Implementing method for finding the general period of functions | [The One With Generalised Periodicity](http://kshitij10496.github.io/2016/07/07/GSoC-Week-07/) | [PR#11277](https://github.com/sympy/sympy/pull/11277)
 | 8 | -- | -- | --
 | 9 | Solving inequalities | [The One with Inequalities](http://kshitij10496.github.io/2016/07/24/GSoC-Week-09/) |
-| 10 | -- | -- | --
-| 11 | -- | -- | --
+| 10, 11 | Implementing `solvify` |[The One with solvify](http://kshitij10496.github.io/2016/08/07/GSoC-Week-10-11/) | [PR#11458](https://github.com/sympy/sympy/pull/11458)
 | 12 | -- | -- | --
 | 13 | -- | -- | --
 
