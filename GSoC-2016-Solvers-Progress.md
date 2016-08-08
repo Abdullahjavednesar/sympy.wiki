@@ -448,3 +448,22 @@ One should first check that if value (to be substituted) is in `base_set` of not
   - Improve PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve, PR [#11188](https://github.com/sympy/sympy/pull/11188), PR [#11234](https://github.com/sympy/sympy/pull/11234) `solveset_integers` .
  
   - [#11343](https://github.com/sympy/sympy/pull/11343)  edit this PR.
+
+### Meeting #12
+* Date: 07 August, 2016
+* Time: 11:00 PM - 11:30 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+With the endterm evaluation deadline fast approaching, the motive of the meeting was to discuss our goals for the next couple of weeks. This will help us have a clearly identify the tasks we need to complete so as to achieve a passing grade.
+
+* **Endterm evaluation goals**
+
+  - For Kshitij
+
+  1. Discussion on [PR#11458](https://github.com/sympy/sympy/pull/11458). Getting this merged during the SoC should be a top priority.
+
+  2. Work on `transolve`: transcendental equation solver
+  It is expected of me to complete the `transolve` and open a WIP (atleast) during the next 2 weeks.
+  However, it might not get merged during the official SoC period. If so, it will be my responsibility to see it through even after the SoC is over.
