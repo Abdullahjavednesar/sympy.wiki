@@ -450,6 +450,33 @@ One should first check that if value (to be substituted) is in `base_set` of not
   - [#11343](https://github.com/sympy/sympy/pull/11343)  edit this PR.
 
 ### Meeting #12
+* Date: 25 July, 2016
+* Time: 11:00 PM - 12 PM (IST)
+* Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
+
+###### Minutes of Meeting:
+
+* Kshitij's part of the discussion :
+
+  -todo
+
+* Goals for Kshitij:
+ -todo
+
+* Shekhar's part of the discussion : 
+
+ - Discussed about our deadlines for coding period and previous PR related queries.
+
+ -  PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve : Helper functions was not defined correctly, still need improvement in code quality.
+
+ - We need some kind of eliminate function, like http://reference.wolfram.com/mathematica/ref/Eliminate.html. See also http://stackoverflow.com/q/20826969/161801 , I am trying to use subs and _invert to get answer. May be one can use replace, xreplace, match to eliminate some kind of same sub expression.
+
+* Goals for Shekhar:
+
+  - Improve PR [#11111](https://github.com/sympy/sympy/pull/11111) nonlinsolve, PR [#11188](https://github.com/sympy/sympy/pull/11188), PR [#11234](https://github.com/sympy/sympy/pull/11234) `solveset_integers` .
+
+
+### Meeting #13
 * Date: 07 August, 2016
 * Time: 11:00 PM - 11:30 PM (IST)
 * Attendees: Amit Kumar, Harsh Gupta, Kshitij Saraogi, Shekhar Prasad Rajak
@@ -467,3 +494,54 @@ With the endterm evaluation deadline fast approaching, the motive of the meeting
   2. Work on `transolve`: transcendental equation solver
   It is expected of me to complete the `transolve` and open a WIP (atleast) during the next 2 weeks.
   However, it might not get merged during the official SoC period. If so, it will be my responsibility to see it through even after the SoC is over.
+
+
+###### For Shekhar : 
+
+_Goal for next week_ : 
+
+* Complete nonlinsolve [#11111](https://github.com/sympy/sympy/pull/11111) , Simplified solution for trigonometric equations [#11188](https://github.com/sympy/sympy/pull/11188), Solveset Integers for integer solution :[#11234](https://github.com/sympy/sympy/pull/11234)
+
+* Check coverage_report and improve it.
+
+_Works I mentioned in project_ :
+
+* Improved Trigonometric Equation Solver , Simplified general form for trigonometric solution
+* Nonlinear Multivariate System of Equations
+* Transcendental (Kshitij is working on it)
+* Integer solution of a linear equation
+* Inequalities and Equation solver having functions (Kshitij is working on it)
+
+_Work Completed_ :
+
+* Improved Rewrite for trigonometric functions (https://github.com/sympy/ sympy/pull/11424)
+* Some bug fixes: https://github.com/sympy/ sympy/pull/11409 https://github.com/sympy/      sympy/pull/11343https://github.com/sympy/ sympy/pull/11339 https://github.com/sympy/ sympy/pull/11280 https://github.com/sympy/ sympy/pull/11201
+
+_Work in Progress_ :
+
+* nonlinsolve https://github.com/sympy/sympy/pull/11111
+* Simplified solution for trigonometric equations https://github.com/sympy/sympy/pull/11188
+* Solveset Integers for integer solution : https://github.com/sympy/sympy/pull/11234 , https://github.com/sympy/sympy/pull/11334
+
+_TODO_ :
+
+* After the PR https://github.com/sympy/sympy/pull/11188, we can fix more bugs(Using PR https://github.com/sympy/sympy/pull/10733) of Trig solver.
+ Most of the time solveset don't use inverse trig functions . e.g.
+
+                In [6]: solveset(sin(x)+cos(y),x)
+                Out[6]: {x | x ∊ ℝ ∧ sin(x) + cos(y) = 0}
+                # ans is asin(cos(y)) + n*π, 2*n*pi - asin(cos(y))
+
+also need to add inverse trig formula/identities in `simplify`  
+
+* define helper function for `_solve_trig` which will be called when it find the trig equation of the type `sin(x)*cos(y) + sin(y)*cos(x)` (we first rewrite of the form `sincos` then using `match` we can find equation of the type `p*sin(x) + q*cos(x)` then this helper function will be called. So it will make it `sin(x + y)` (dividing `sqrt(p**2 + q**2)` then get the trig identity form). Using `solve_decompogen` we can solve `sin(x + y)` similarly we can use more trig identities.
+
+* I worked on  https://github.com/sympy/sympy/issues/2720 ( define eliminate()), (after the main project this will be discussed).
+
+_Few more points_ :
+
+* nonlinsolve https://github.com/sympy/sympy/pull/11111 : We have discussed about this PR many times. It is almost done, but there is need of improvement in code quality. it became little messy because `substitution` function  is handling all kind of solution type(ImageSet, FiniteSet, ConditionSet, Intersection, Complement).
+
+* I hope https://github.com/sympy/sympy/pull/11188 and https://github.com/sympy/sympy/pull/11234 , https://github.com/sympy/sympy/pull/11334 will be merged soon.
+
+* I have written blog post for each week. Details regarding my works, issues I faced, ideas, todo part (and works that can be done in future) are in the posts. blog link : http://shekharrajak.github.io/
