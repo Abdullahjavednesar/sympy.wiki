@@ -70,4 +70,4 @@ Accepted Students
      - Angadh Nanjangud, Oliver Lee, Thomas Johnston, and Jason Moore 
      - `Base Class and Increased Efficiency for Equation of Motion Generators <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-James-Brandon-Milam:-Base-Class-and-Increased-Efficiency-for-Equation-of-Motion-Generators>`_
      - http://jbm950.github.io/GSoC/blog/blog_main.html
-     -
+     - http://jbm950.github.io/GSoC-Final-Submission.html
