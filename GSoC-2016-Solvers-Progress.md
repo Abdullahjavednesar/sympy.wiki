@@ -23,7 +23,7 @@
 | 10 | Worked on previous PRs | [Week 10](http://shekharrajak.github.io/Coding-Period-week-10/) | --
 | 11 | Improved previous PR and worked in [eliminate()](https://github.com/sympy/sympy/pull/11424/) | [Week 11](http://shekharrajak.github.io/Coding-Period-week-11/) | [#11485](https://github.com/sympy/sympy/pull/11485)
 | 12 | Worked in previous PR | [Week 12](http://shekharrajak.github.io/Coding-Period-week-12/) | --
-| 13 | -- | -- | --
+| 13 | documentation and tried for merge | [Week 13](http://shekharrajak.github.io/Coding-Period-week-13/) | [#11532](https://github.com/sympy/sympy/pull/11532)
 
 ## Kshitij's Progress
 
