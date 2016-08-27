@@ -370,8 +370,8 @@ Virtual Environments
 ~~~~~~~~~~~~~~~~~
 You may want to take advantage of using virtual environments to isolate your development version of SymPy from any system wide installed versions, e.g. from ``apt-get install python-sympy``. There are two leading virtual environment tools, `virtualenv <https://virtualenv.pypa.io>`_ and `conda <http://conda.pydata.org/>`_. Conda has the advantage that all software installs are binary and that you can easily switch between python versions. Here is an example of using conda to create two development virtual environments, one for python 2.7 and one for python 3.4::
 
-  $ conda create -n sympy-dev-py27 python=2.7 'mpmath>=0.19'
-  $ conda create -n sympy-dev-py34 python=3.4 'mpmath>=0.19'
+  $ conda create -n sympy-dev-py27 python=2.7 mpmath
+  $ conda create -n sympy-dev-py35 python=3.5 mpmath
 
 You now have two environments that you can use for testing your development copy of SymPy. For example, clone your SymPy fork from Github::
 
@@ -389,12 +389,12 @@ Note that on Windows ``source`` is not required in the command. And run the SymP
 After the tests run, then try the tests in the Python 3.4 environment::
 
   (sympy-dev-py27)$ source deactivate
-  $ source activate sympy-dev-py34
-  (sympy-dev-py34)$ bin/test
+  $ source activate sympy-dev-py35
+  (sympy-dev-py35)$ bin/test
 
 You can also install SymPy into the environment if you wish (so you can use the development version from any location on your filesystem)::
 
-  (sympy-dev-py34)$ python setup.py install
+  (sympy-dev-py35)$ python setup.py install
 
 If you prefer virtualenv, the process is similar, except the switch between Python 2 and 3 isn't as simple.
 
