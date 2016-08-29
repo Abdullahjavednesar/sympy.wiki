@@ -1,4 +1,4 @@
-# What is a deprecation
+# What is a deprecation?
 
 Sometimes the API of SymPy must change in an incompatible way. We try to avoid this, because changing API breaks people's code, but it is often deemed worthy to do so. Some reasons APIs are changed can include:
 
