@@ -7,5 +7,6 @@
 # New features
 
 - Tensorflow support in lambdify ([#11439](https://github.com/sympy/sympy/pull/11439))
+- ReferenceFrame.orient() accepts rotation matrices manually ([#11552](https://github.com/sympy/sympy/pull/11552))
 
 # Minor changes
