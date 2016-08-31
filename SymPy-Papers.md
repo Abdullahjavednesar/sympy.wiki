@@ -1,6 +1,8 @@
 Here is an incomplete list of papers and presentations that mention SymPy.  If you know of one that is not here, please add it.  See also [Google Scholar](http://scholar.google.com/scholar?q=sympy&hl=en&btnG=Search&as_sdt=1%2C32&as_sdtp=on).  There is a relevant [issue](http://code.google.com/p/sympy/issues/detail?id=2800) in the issue tracker.  There are some TODOs for this page there.
 
 **Papers using SymPy:**
+- 2016, [PyR@TE 2: A Python tool for computing RGEs at two-loop](http://arxiv.org/pdf/1608.07274.pdf) - Florian Lyonnet, Ingo Schienbein
+- 2016, [Periods, supercongruences, and their motivic lifts](https://www.arxiv.org/pdf/1608.06864v1.pdf) - Julian Rosen
 - 2016, [Bend|P|y: Python framework for computing complex plate-beam systems](
 https://www.researchgate.net/publication/294088608_BENDPY_PYTHON_FRAMEWORK_FOR_COMPUTING_BENDING_OF_COMPLEX_PLATE-BEAM_SYSTEMS) - Mikael Mortensen, Miroslav Kuchta, Kent-Andre Mardal, Joris C G Verschaeve
 - 2016, [Shape morphing Kirigami mechanical metamaterials](http://www.nature.com/articles/srep31067) - Robin M. Neville, Fabrizio Scarpa, Alberto Pirrera
