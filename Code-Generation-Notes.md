@@ -478,3 +478,9 @@ Experimental new code printing architecture for SymPy
 http://jitcode.readthedocs.io/en/latest/
 
 Uses sympy to do automatic diff of ode's.
+
+## Devito
+
+https://arxiv.org/abs/1608.08658
+
+Automated fast finite difference computation. Uses SymPy. 
