@@ -8,5 +8,6 @@
 
 - Tensorflow support in lambdify ([#11439](https://github.com/sympy/sympy/pull/11439))
 - ReferenceFrame.orient() accepts rotation matrices manually ([#11552](https://github.com/sympy/sympy/pull/11552))
+- Solutions to radical equations that return a ComplementSet no longer raise an error and solutions to the same which cannot be affirmatively verified to be solutions are returned in a ConditionSet ([#11537](https://github.com/sympy/sympy/pull/11537))
 
 # Minor changes
