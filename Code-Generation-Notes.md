@@ -484,3 +484,9 @@ Uses sympy to do automatic diff of ode's.
 https://github.com/opesci/devito. https://arxiv.org/abs/1608.08658
 
 Automated fast finite difference computation. Uses SymPy. 
+
+## Brian
+
+Uses SymPy to parse model descriptions and then manipulate the expressions, utlimately code generation is done with SciPy's weave. This solves neural network problems.
+
+http://briansimulator.org/
