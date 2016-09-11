@@ -447,7 +447,7 @@ A Google create lib that allows you to define mathematical ops with graphs that 
 
 https://github.com/coneoproject/COFFEE
 
-COFFEE is a COmpiler For Fast Expression Evaluation.
+COFFEE is a COmpiler For Fast Expression Evaluation. Used as a backend for solving PDEs.
 
 ## SLOPE
 
