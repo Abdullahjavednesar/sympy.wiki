@@ -3,6 +3,9 @@
 # Backwards compatibility breaks and deprecations
 
 - `lambdify` now uses `modules='numpy'` by default if NumPy is installed. Previously it used `modules=['math', 'numpy', 'mpmath', 'sympy']`.  It still uses `modules=['math', 'mpmath', 'sympy']` if NumPy is not installed, although this may change in a future version. If you relied on the old behavior of mixing NumPy and non-NumPy functions, you should explicitly pass the `modules` argument of `lambdify` (the third argument). ([#11468](https://github.com/sympy/sympy/pull/11468))
+- `as_finite_diff` is now deprecated. Users are encouraged to use `Derivative.as_finite_difference` instead.
+A new helper function called `differentiate_finite` helps the user to differentiate an expression and replace
+`Derivative` instances with finite difference approximations.
 
 # New features
 
