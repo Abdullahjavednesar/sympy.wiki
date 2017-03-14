@@ -20,6 +20,7 @@ I have recently switched on to Ubuntu 15.10 from window 8.1 with Sublime Text 3 
 I was introduced to Object Oriented Programming at an early age and I have been coding for more than 7 years now. I started coding in Java and then followed it up with C. I've been introduced to Python in the recent past and it makes thing more simpler and short. Features in Python help me focus more on the algorithms an its implementation. There are a number of things that makes coding in Python more easy and versatile. Many open source Standard libraries in Python adds on to its simplicity. PEP 008, which emphasizes on coding style in Python.
 
 I am familiar with using Git version control system and Github. I have been using them for a long time now and learnt them through practice and in case I get stuck, I read more about it at Stack Overflow, and come up with a solution. I am familiar with SymPy's workflow and have set my development environment.
+
 Contributions to SymPy
 -------
 I started contributing to SymPy in early November 2016 by solving Easy-to-Fix bugs and here is a list of all my contributions so far in chronological order:
@@ -45,5 +46,25 @@ I couldn't successfully finish this (due to my semester exams) so was later cont
 
 - (**Merged**) `Minor spellchecks in finite_diff.py #12244` [#12244](https://github.com/sympy/sympy/pull/12244)
 
-Theory and Motivation
+# The Project
+Advantages of a rule based system
 ------
+A rule based system is aware of the possible cases and hence handles it accordingly. Here are examples how Rubi helps making expressions more simpler, symmetric and hence machine and human friendly taking advantage of its general rule. 
+
+- <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" title="\large \large \large \int \frac{(\sqrt{1 + x} + \sqrt{1 - x})^{}2}{}x \mathrm{\:dx}" /></a>
+
+This is the output we get in Rubi.  
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\large&space;\Rightarrow&space;2&space;\sqrt{&space;1&space;-&space;x^2}&space;-&space;2&space;atanh&space;\sqrt{&space;1&space;-&space;x^2}&space;&plus;&space;2&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\large&space;\Rightarrow&space;2&space;\sqrt{&space;1&space;-&space;x^2}&space;-&space;2&space;atanh&space;\sqrt{&space;1&space;-&space;x^2}&space;&plus;&space;2&space;\log&space;x" title="\large \large \Rightarrow 2 \sqrt{ 1 - x^2} - 2 atanh \sqrt{ 1 - x^2} + 2 \log x" /></a>
+
+It is better simplified, output here consists of three terms, where as other CASs like, Mathematica and Maple provide more sophisticated outputs which are not simplified. 
+
+- <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx}" title="\large \int (x^n) ^\frac{-1}{n}\mathrm{dx}" /></a>
+
+Rubi handles this taking advantage of its general rule.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" title="\large \Rightarrow \frac{x\log x}{ (x^n) ^\frac{-1}{n}}" /></a>
+
+Maple ends up with wrong result.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" title="\large \Rightarrow \log x" /></a>
