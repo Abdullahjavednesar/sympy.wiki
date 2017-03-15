@@ -26,7 +26,7 @@ Contributions to SymPy
 I started contributing to SymPy in early November 2016 by solving Easy-to-Fix bugs and here is a list of all my contributions so far in chronological order:
 
 - (**Closed**) `Improved computation of matrix power to integer #11808` [#11808](https://github.com/sympy/sympy/pull/11808)
-I couldn't successfully finish this (due to my semester exams) so was later continued and **merged** in [#11874](https://github.com/sympy/sympy/pull/11874) `Increase performance of matrix power for 2-dim matrices #11874` by Francesco Bonazzi.
+I couldn't successfully finish this (due to my semester exams) so was later continued and **merged** in [#11874](https://github.com/sympy/sympy/pull/11874) `Increase performance of matrix power for 2-dim matrices #11874` by Francesco Bonazzi. This was my first with SymPy, although I couldn't successfully complete it but, I learnt a lot.
 
 - (**Merged**) `Function gamma pprint issue fix #11919` [#11919](https://github.com/sympy/sympy/pull/11919)
 
@@ -47,9 +47,27 @@ I couldn't successfully finish this (due to my semester exams) so was later cont
 - (**Merged**) `Minor spellchecks in finite_diff.py #12244` [#12244](https://github.com/sympy/sympy/pull/12244)
 
 # The Project
+Overview
+-----
+**Sympy** is a pure python library which aims to provide a full featured **Computer Algebra System** **(CAS)**. Presently there are a number of algorithms that handles integration:
+
+- **sympy.integrals.risch.risch_integrate()** - Uses Risch algorithm works for transcendental equations with exp() and log(). 
+
+- **sympy.integrals.manualintegrate.manualintegrate()** - Similar to manual integration (i.e., as done by hand). Algorithm for manualintegrate is similar to Rubi, it also does pattern matching against some rules. 
+
+- **sympy.integrals.trigonometry.trigintegrate()** - Integrates trigonometric functions. Also uses pattern matching. 
+
+- **sympy.integrals.rationaltools.ratint()** - Integrates rational functions. 
+
+- **sympy.integrals.meijerint.meijerg_definite()** and **sympy.integrals.meijerint.meijerg_indefinite()** - Integration using the Meijer G algorithm (roughly, by translating the integral to a Meijer G-function, integrating, then translating back). 
+
+- **sympy.integrals.heurisch.heurisch()** - The heuristic Risch algorithm. It can be very slow (sometimes hanging the integrator), but there are cases where only it can produce an answer. 
+
+Rubi will be an entirely new inclusion into SymPy. It is proposed to be designed using a descion tree making things more organised and faster   
+
 Advantages of a rule based system
 ------
-A rule based system is aware of the possible cases and hence handles it accordingly. Here are examples how Rubi helps making expressions more simpler, symmetric and hence machine and human friendly taking advantage of its general rule. 
+A rule based system is aware of the possible cases and hence handles it accordingly. Here are examples how Rubi helps making expressions more simpler, symmetric and hence machine and human friendly taking advantage of its general rules. 
 
 - <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" title="\large \large \large \int \frac{(\sqrt{1 + x} + \sqrt{1 - x})^{}2}{}x \mathrm{\:dx}" /></a>
 
@@ -65,6 +83,8 @@ Rubi handles this taking advantage of its general rule.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" title="\large \Rightarrow \frac{x\log x}{ (x^n) ^\frac{-1}{n}}" /></a>
 
-Maple ends up with wrong result.
+Maple ends up with a wrong result.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" title="\large \Rightarrow \log x" /></a>
+
+
