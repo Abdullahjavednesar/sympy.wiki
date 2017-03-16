@@ -26,7 +26,7 @@ Contributions to SymPy
 I started contributing to SymPy in early November 2016 by solving Easy-to-Fix bugs and here is a list of all my contributions so far in chronological order:
 
 - (**Closed**) `Improved computation of matrix power to integer #11808` [#11808](https://github.com/sympy/sympy/pull/11808)
-I couldn't successfully finish this (due to my semester exams) so was later continued and **merged** in [#11874](https://github.com/sympy/sympy/pull/11874) `Increase performance of matrix power for 2-dim matrices #11874` by Francesco Bonazzi. This was my first with SymPy, although I couldn't successfully complete it but, I learnt a lot.
+I couldn't successfully finish this (due to my semester exams) so was later continued and **merged** in [#11874](https://github.com/sympy/sympy/pull/11874) `Increase performance of matrix power for 2-dim matrices #11874`. This was my first experience in SymPy, although I couldn't completely fix it but, I learnt a lot.
 
 - (**Merged**) `Function gamma pprint issue fix #11919` [#11919](https://github.com/sympy/sympy/pull/11919)
 
@@ -63,10 +63,10 @@ Overview
 
 - **sympy.integrals.heurisch.heurisch()** - The heuristic Risch algorithm. It can be very slow (sometimes hanging the integrator), but there are cases where only it can produce an answer. 
 
-Rubi will be an entirely new inclusion into SymPy. It is proposed to be designed using a descion tree making things more organised and faster   
+_Rubi_ will be an entirely new inclusion into SymPy. It utilizes a decision tree for pattern matching making things faster, more organised and easy to maintain.   
 
-Advantages of a rule based system
-------
+### Advantages of a rule based system
+
 A rule based system is aware of the possible cases and hence handles it accordingly. Here are examples how Rubi helps making expressions more simpler, symmetric and hence machine and human friendly taking advantage of its general rules. 
 
 - <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\large&space;\large&space;\int&space;\frac{(\sqrt{1&space;&plus;&space;x}&space;&plus;&space;\sqrt{1&space;-&space;x})^{}2}{}x&space;\mathrm{\:dx}" title="\large \large \large \int \frac{(\sqrt{1 + x} + \sqrt{1 - x})^{}2}{}x \mathrm{\:dx}" /></a>
@@ -75,16 +75,29 @@ This is the output we get in Rubi.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\large&space;\Rightarrow&space;2&space;\sqrt{&space;1&space;-&space;x^2}&space;-&space;2&space;atanh&space;\sqrt{&space;1&space;-&space;x^2}&space;&plus;&space;2&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\large&space;\Rightarrow&space;2&space;\sqrt{&space;1&space;-&space;x^2}&space;-&space;2&space;atanh&space;\sqrt{&space;1&space;-&space;x^2}&space;&plus;&space;2&space;\log&space;x" title="\large \large \Rightarrow 2 \sqrt{ 1 - x^2} - 2 atanh \sqrt{ 1 - x^2} + 2 \log x" /></a>
 
-It is better simplified, output here consists of three terms, where as other CASs like, Mathematica and Maple provide more sophisticated outputs which are not simplified. 
+Output here is simplified and consists of just three terms, where as other CASs like, Mathematica and Maple provide more sophisticated outputs which are not simplified. 
 
-- <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx}" title="\large \int (x^n) ^\frac{-1}{n}\mathrm{dx}" /></a>
+- <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx},\:&space;for&space;\:n=3" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\int&space;(x^n)&space;^\frac{-1}{n}\mathrm{dx},\:&space;for&space;\:n=3" title="\large \int (x^n) ^\frac{-1}{n}\mathrm{dx},\: for \:n=3" /></a>
 
 Rubi handles this taking advantage of its general rule.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^n)&space;^\frac{-1}{n}}" title="\large \Rightarrow \frac{x\log x}{ (x^n) ^\frac{-1}{n}}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^3)&space;^\frac{1}{3}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\frac{x\log&space;x}{&space;(x^3)&space;^\frac{1}{3}}" title="\large \Rightarrow \frac{x\log x}{ (x^3) ^\frac{1}{3}}" /></a>
 
 Maple ends up with a wrong result.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" title="\large \Rightarrow \log x" /></a>
 
+Motivation
+-----
 
+- The rules applying is very robust and fast due to the fast pattern matching and rule applying feature, so it should always be tried first, only if the rules can't do it, then the general algorithms should be used. Later it can be extended by adding more rules (which would be an easy task). Hence, it might actually solve all the integrals eventually. The time consumed in Rubi is basically the time of matching the given expression with the known expression and its transformation, rule application takes almost no time.
+
+- The result of Rubi are expressions that are simpler and more canonical/symmetric (as in the example above).
+
+- The integration algorithm doesn't work like a black box, but rather a set of well defined rules are used, that can be independently verified , even automatically by differentiating the right hand side and comparing.
+
+- Step by step solution can be shown (great for teaching and debugging)
+
+
+The Plan
+-----
