@@ -1,11 +1,16 @@
 # About Me
 Basic Information
 ------
-**Name**: Abdullah Javed Nesar  
-**University**: Indian Institute of Technology, Kharagpur   
-**Email**: abduljaved1994@gmail.com  
-**Github/IRC** : [Abdullahjavednesar](https://github.com/Abdullahjavednesar)  
-**Blog** : #TODO  
+**Name**: Abdullah Javed Nesar
+  
+**University**: [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/)
+   
+**Email**: abduljaved1994@gmail.com
+  
+**Github/IRC** : [Abdullahjavednesar](https://github.com/Abdullahjavednesar)
+  
+**Blog** : #TODO
+  
 **Time Zone** : IST (UTC + 5:30)
 
 Personal Background
@@ -63,7 +68,7 @@ Overview
 
 - **sympy.integrals.heurisch.heurisch()** - The heuristic Risch algorithm. It can be very slow (sometimes hanging the integrator), but there are cases where only it can produce an answer. 
 
-_Rubi_ will be an entirely new inclusion into SymPy. It utilizes a decision tree for pattern matching making things faster, more organised and easy to maintain.   
+_Rubi_ will be an entirely new inclusion into SymPy. It utilizes a decision tree for pattern matching making things faster, more organised and easy to maintain. Although some work is in progress to include some rules to _SymPy_ ```cos```, ```sinh``` and ```cosh``` rules (see [PR #8036](https://github.com/sympy/sympy/pull/8036) initiated by [Ondřej Čertík](https://github.com/certik)).
 
 ### Advantages of a rule based system
 
@@ -98,6 +103,44 @@ Motivation
 
 - Step by step solution can be shown (great for teaching and debugging)
 
-
 The Plan
 -----
+
+**Note** - This is a basic plan which I propose according the discussions in [#12233](https://github.com/sympy/sympy/issues/12233), [#7748](https://github.com/sympy/sympy/issues/7748) and [#7749](https://github.com/sympy/sympy/issues/7749), but may vary as my mentors suggest.
+The important structure of planning out this project includes:
+- An efficient _Pattern Matching Technique_ and _Transformation Rules_, this would be the engine of Rubi, better the Pattern Matcher better id is performance.
+
+- Implementing almost 6000 rules into _**SymPy**_ from _**Rubi 4.10**_, using the Pattern Matcher the given integrand's expression is broken into subexpression and traversing through the Matching tree **a rule** is concluded else **no output** is derived. Once into a rule the respected output is presented.
+ 
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\dpi{150}&space;\fn_jvn&space;\mathrm{New\:&space;Pattern\:&space;Matching}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\dpi{150}&space;\fn_jvn&space;\mathrm{New\:&space;Pattern\:&space;Matching}" title="\mathrm{New\: Pattern\: Matching}" /></a>
+### Overview
+
+Currently, the are two algorithms providing pattern matching in SymPy, the ```.match( )``` provided by SymPy's core and the unify module. ```.match( )``` is mathematically aware, while the unification module provides a structural matching.
+
+In the unification module there is no distinction between expression and pattern, there are just two expressions and wildcards can be placed in both of them. Unification provides a substitution for the wildcards such as the two expressions become the same, while in ordinary pattern matching wildcards can be only in the pattern, not in the expression.
+
+In both modules of _**SymPy**_, the matching acts on the whole expression, not on subexpressions. **_Wolfram Mathematica_** has a powerful matching and term rewriting system, which acts on expression trees by matching subtrees of expressions.
+
+**Drawbacks of current Pattern Matcher** - The current Pattern Matching  algorithm is too weak and fail very often, some instances of failure are:
+```
+In [1]: q = Symbol('q')
+
+In [2]: expr = ((3*5)/q)-5
+
+In [3]: expr.match(((a*b)/q)-b)
+Out[3]: {b_: 5 - 15/q}
+```
+expected output: ```{a_: 3, b_: 5}```
+
+```
+In [1]: b = Wild('b',exclude=[x])
+
+In [2]: m = Wild('m',exclude=[x])
+
+In [3]: expr = (4*x)**2
+
+In [4]: expr.match((b*x)**m)
+```
+expected output: ```{b_: 4, m_: 2}``` got ```None```
+
