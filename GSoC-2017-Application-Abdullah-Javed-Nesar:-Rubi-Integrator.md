@@ -99,59 +99,45 @@ Motivation
 The following summarizes the **advantages of storing mathematical knowledge in the form of a repository**
 based on properly defined transformation rules:
 
-- Human and machine readable. Since rules are defined using mathematical formulas rather than procedural
+- **Human and machine readable** - Since rules are defined using mathematical formulas rather than procedural
 programming constructs, they express a self-contained mathematical fact that can be attractively
 displayed in standard two-dimensional mathematical notation.
 
-- Able to show simplification steps. The successive application of rules exactly corresponds to the steps
+- **Able to show simplification steps** - The successive application of rules exactly corresponds to the steps
 required to simplify an expression. Thus when a rule is applied, it can display itself in standard
 mathematical notation as justification for the step, and then suspend further simplification so the
 partially simplified result is returned.
 
-- Mechanical rule verification. Since the right side of a properly defined rule is just a mathematical
+- **Mechanical rule verification** - Since the right side of a properly defined rule is just a mathematical
 expression, the rules validity can often be mechanically verified. For example, the right side of
 integration rules can be differentiated to see if they equal the integrand on the left.
 
-- Facilitates program development. The fact that properly defined rules are inherently self-contained
+- **Facilitates program development** - The fact that properly defined rules are inherently self-contained
 and free of side-effects makes it easy to test the effect on the system of selectively adding, modifying
 or deleting rules. Although collections of rules may be highly recursive, each individual rule must
 be able to stand on its own, thus making it possible to test it on examples before adding it to the
 collection.
 
-- Platform independent. Since properly defined transformation rules consists only of mathematical
+- **Platform independent** - Since properly defined transformation rules consists only of mathematical
 expressions and pattern matching specifications, the translation of rules from the syntax of one
 computer algebra system to another is relatively straight-forward.
 
-- White box transparency. For the most part, computer algebra systems appear as mysterious black
+- **White box transparency** - For the most part, computer algebra systems appear as mysterious black
 boxes to users with little or no explanation given as to how results are obtained. However, if the
 source file of rules on which a CAS is based were included with the system, it becomes a transparent
 white box, making it possible for users to modify existing rules and even add new ones.
 
-- Fosters community development. The open source nature of a rule-based repository of knowledge
-would foster an active community of users. A website blog dedicated to a repository could provide
-developers the ability to propose new rules and improvements to existing ones. Developers would
-vie with one another to get credit for adding new rules to the repository. Others would shoot down
-defective ones. Thus the system would grow and evolve in Darwinian fashion much the same way
-Wikipedia does.
-
-- An active repository. Encyclopedias and reference manuals, even on-line ones, are inherently passive
-repositories in the sense that users have to find the knowledge required to solve a given problem, and
-then manually apply it. However, given a problem a rule-based repository actively finds and applies
-the knowledge required to solve it. Thus the knowledge in such repositories is in a much more useful
-form.
-
-The Plan
------
+## The Plan
 
 **Note** - This is a basic plan which I propose according to the discussions in [#12233](https://github.com/sympy/sympy/issues/12233), [#7748](https://github.com/sympy/sympy/issues/7748) and [#7749](https://github.com/sympy/sympy/issues/7749), but may vary as my mentors suggest.
 The important structure of planning out this project includes:
 - An efficient _Pattern Matching Technique_ and _Transformation Rules_, this would be the engine of Rubi, better the Pattern Matcher better is the performance.
 
 - Implementing almost 6000 rules into _**SymPy**_ from _**Rubi 4.10**_, using the Pattern Matcher the given integrand's expression is broken into subexpression and traversing through the Matching tree **a rule** is concluded else **no output** is derived. Once into a rule the respected output is presented.
- 
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\dpi{150}&space;\fn_jvn&space;\mathrm{New\:&space;Pattern\:&space;Matching}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\dpi{150}&space;\fn_jvn&space;\mathrm{New\:&space;Pattern\:&space;Matching}" title="\mathrm{New\: Pattern\: Matching}" /></a>
-### Overview
+# New Pattern Matching
+
+## Overview
 
 Currently, the are two algorithms providing pattern matching in SymPy, the ```.match( )``` provided by SymPy's core and the unify module. ```.match( )``` is mathematically aware, while the unification module provides a structural matching.
 
@@ -159,16 +145,7 @@ In the unification module there is no distinction between expression and pattern
 
 In both modules of _**SymPy**_, the matching acts on the whole expression, not on subexpressions. **_Wolfram Mathematica_** has a powerful matching and term rewriting system, which acts on expression trees by matching subtrees of expressions.
 
-**Drawbacks of current Pattern Matcher** - The current Pattern Matching  algorithm is too weak and fail very often, some instances of failure are:
-```
-In [1]: q = Symbol('q')
-
-In [2]: expr = ((3*5)/q)-5
-
-In [3]: expr.match(((a*b)/q)-b)
-Out[3]: {b_: 5 - 15/q}
-```
-expected output: ```{a_: 3, b_: 5}```
+**Drawbacks of current Pattern Matcher** - The current Pattern Matching  algorithm is not powerful enough and fail very often, some instances of failure are:
 
 ```
 In [1]: b = Wild('b',exclude=[x])
@@ -181,9 +158,28 @@ In [4]: expr.match((b*x)**m)
 ```
 expected output: ```{b_: 4, m_: 2}``` got ```None```
 
-The New Pattern Matcher is expected to overcome such flaws and and present the expected output.
+```
+In [78]: a=Wild('a')
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\dpi{150}&space;\fn_jvn&space;\mathrm{Implementing\:&space;Rubi\:&space;Rules}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\dpi{150}&space;\fn_jvn&space;\mathrm{Implementing\:&space;Rubi\:&space;Rules}" title="\mathrm{Implementing\: Rubi\: Rules}" /></a> 
+In [79]: b=Wild('b')
+
+In [80]: m=Wild('m')
+
+In [81]: p=Wild('p')
+
+In [82]: expr = ((q*log(y))/5)**2
+
+In [83]: expr.match((((b*a)/m))**p)
+Out[83]: {m_: log(y)**(-2), p_: 1, a_: 1/25, b_: q**2}
+```
+expected a simpler output: ```{m_: 5, p_: 2, a_: log(y), b_: q}```
+
+The New Pattern Matcher is expected to overcome such flaws.
+We may use:
+![](http://docs.sympy.org/dev/_images/graphviz-a15fbf4039d3f5488f10cf31b136816de047baa7.svg)
+## Basic Idea
+
+# Implementing Rubi Rules
 
 all the rules and categories
  good collection of tests
