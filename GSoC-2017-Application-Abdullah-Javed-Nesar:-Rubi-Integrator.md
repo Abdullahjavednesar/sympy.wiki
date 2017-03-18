@@ -68,7 +68,7 @@ Overview
 
 - **sympy.integrals.heurisch.heurisch()** - The heuristic Risch algorithm. It can be very slow (sometimes hanging the integrator), but there are cases where only it can produce an answer. 
 
-_Rubi_ will be an entirely new inclusion into SymPy. It utilizes a decision tree for pattern matching making things faster, more organised and easy to maintain. Although some work is in progress to include some rules to _SymPy_ ```cos```, ```sinh``` and ```cosh``` rules (see [PR #8036](https://github.com/sympy/sympy/pull/8036) initiated by [Ondřej Čertík](https://github.com/certik)).
+_Rubi_ will be an entirely new inclusion into SymPy. It utilizes a decision tree for pattern matching making things faster, more organised and easy to maintain. Although some work is in progress to include some rules to _SymPy_(```cos```, ```sinh``` and ```cosh``` rules see [PR #8036](https://github.com/sympy/sympy/pull/8036) initiated by [Ondřej Čertík](https://github.com/certik)).
 
 ### Advantages of a rule based system
 
@@ -91,6 +91,10 @@ Rubi handles this taking advantage of its general rule.
 Maple ends up with a wrong result.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\fn_jvn&space;\large&space;\Rightarrow&space;\log&space;x" title="\large \Rightarrow \log x" /></a>
+
+Motivation
+-----
+
 
 The following summarizes the **advantages of storing mathematical knowledge in the form of a repository**
 based on properly defined transformation rules:
@@ -136,21 +140,10 @@ then manually apply it. However, given a problem a rule-based repository activel
 the knowledge required to solve it. Thus the knowledge in such repositories is in a much more useful
 form.
 
-Motivation
------
-
-- The rules applying is very robust and fast due to the fast pattern matching and rule applying feature, so it should always be tried first, only if the rules can't do it, then the general algorithms should be used. Later it can be extended by adding more rules (which would be an easy task). Hence, it might actually solve all the integrals eventually. The time consumed in Rubi is basically the time of matching the given expression with the known expression and its transformation, rule application takes almost no time.
-
-- The result of Rubi are expressions that are simpler and more canonical/symmetric (as in the example above).
-
-- The integration algorithm doesn't work like a black box, but rather a set of well defined rules are used, that can be independently verified , even automatically by differentiating the right hand side and comparing.
-
-- Step by step solution can be shown (great for teaching and debugging)
-
 The Plan
 -----
 
-**Note** - This is a basic plan which I propose according the discussions in [#12233](https://github.com/sympy/sympy/issues/12233), [#7748](https://github.com/sympy/sympy/issues/7748) and [#7749](https://github.com/sympy/sympy/issues/7749), but may vary as my mentors suggest.
+**Note** - This is a basic plan which I propose according to the discussions in [#12233](https://github.com/sympy/sympy/issues/12233), [#7748](https://github.com/sympy/sympy/issues/7748) and [#7749](https://github.com/sympy/sympy/issues/7749), but may vary as my mentors suggest.
 The important structure of planning out this project includes:
 - An efficient _Pattern Matching Technique_ and _Transformation Rules_, this would be the engine of Rubi, better the Pattern Matcher better is the performance.
 
