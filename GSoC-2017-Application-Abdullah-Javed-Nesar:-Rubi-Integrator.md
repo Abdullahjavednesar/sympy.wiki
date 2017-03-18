@@ -144,3 +144,17 @@ In [4]: expr.match((b*x)**m)
 ```
 expected output: ```{b_: 4, m_: 2}``` got ```None```
 
+The New Pattern Matcher is expected to overcome such flaws and and present the expected output.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\dpi{150}&space;\fn_jvn&space;\mathrm{Implementing\:&space;Rubi\:&space;Rules}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\dpi{150}&space;\fn_jvn&space;\mathrm{Implementing\:&space;Rubi\:&space;Rules}" title="\mathrm{Implementing\: Rubi\: Rules}" /></a> 
+
+all the rules and categories
+ good collection of tests
+ work is to just present the correct output once the expression type is obtained
+
+Things that we need:
+
+- #7748
+- Q.free_of(a, x)
+- Q.is_positive(4*b*c-a)
+- Q.is_integer(n)
