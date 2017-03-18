@@ -175,9 +175,9 @@ Out[83]: {m_: log(y)**(-2), p_: 1, a_: 1/25, b_: q**2}
 expected a simpler output: ```{m_: 5, p_: 2, a_: log(y), b_: q}```
 
 The New Pattern Matcher is expected to overcome such flaws.
-We may use:
-![](http://docs.sympy.org/dev/_images/graphviz-a15fbf4039d3f5488f10cf31b136816de047baa7.svg)
 ## Basic Idea
+
+The idea here is to use an if-then-else tree for pattern matching which would be more robust and fast, a new pattern matching is to provide matching on subtrees, enabling more options to be available on wildcards (such as optionality, types allowed to be matched, assumptions on wildcard, filtering conditions, information on whether it has to be a node or a subset of a node's children).
 
 # Implementing Rubi Rules
 
