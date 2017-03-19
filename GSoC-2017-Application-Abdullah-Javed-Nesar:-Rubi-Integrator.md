@@ -400,20 +400,20 @@ Further these rules divided an subdivided.
 Here is a small example how rules will be implemented into _Rubi Module_ in _SymPy_.
 ```
 def Algebraic_1_1(Expr)
-a = wild('a', exclude=[x])
-b = wild('b', exclude=[x])
-m = wild('m', exclude=[x])
-type = match(Expr, [((a + b*x)**m), ((b*x)**m)])
-    if type == ((b*x)**m):
-        if m == -1:
-            return log(x)/b
+    a = wild('a', exclude=[x])
+    b = wild('b', exclude=[x])
+    m = wild('m', exclude=[x])
+    type = match(Expr, [((a + b*x)**m), ((b*x)**m)])
+        if type == ((b*x)**m):
+            if m == -1:
+                return log(x)/b
+            else:
+                return Piecewise((log(x)/b, (m == -1)), ((x**(m+1)/(m+1)*(b**(m)), True))
         else:
-            return Piecewise((log(x)/b, (m == -1)), ((x**(m+1)/(m+1)*(b**(m)), True))
-    else:
-        if (m == -1):
-            return log(a + b*x)/b
-        else: 
-            return Piecewise((log(a + b*x)/b, (m == -1)),((a + b*x)**(m+1)/(b*(m+1)), True))
+            if (m == -1):
+                return log(a + b*x)/b
+            else: 
+                return Piecewise((log(a + b*x)/b, (m == -1)),((a + b*x)**(m+1)/(b*(m+1)), True))
 ```
 all the rules and categories
  good collection of tests
