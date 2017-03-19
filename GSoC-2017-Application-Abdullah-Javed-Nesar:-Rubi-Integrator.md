@@ -405,15 +405,11 @@ def Algebraic_1_1(Expr)
     m = wild('m', exclude=[x])
     type = match(Expr, [((a + b*x)**m), ((b*x)**m)])
         if type == ((b*x)**m):
-            if m == -1:
-                return log(x)/b
-            else:
-                return Piecewise((log(x)/b, (m == -1)), ((x**(m+1)/(m+1)*(b**(m)), True))
-        else:
-            if (m == -1):
-                return log(a + b*x)/b
-            else: 
-                return Piecewise((log(a + b*x)/b, (m == -1)),((a + b*x)**(m+1)/(b*(m+1)), True))
+            a = 0
+        if (m == -1):
+            return log(a + b*x)/b
+        else: 
+            return Piecewise((log(a + b*x)/b, (m == -1)),((a + b*x)**(m+1)/(b*(m+1)), True))
 ```
 all the rules and categories
  good collection of tests
