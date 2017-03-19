@@ -286,6 +286,8 @@ TODO: decide how to distinguish subtypes and exact type matches.
 
 ### Pattern dispatch
 
+**Needs Decision**
+
 Using decorators to define a function `f` to be dispatched according to pattern matching rules:
 
 ```
@@ -305,6 +307,8 @@ So
 ```
 
 ### Predicate dispatch
+
+**Needs Decision**
 
 By `predicate dispatch` it is meant a `pattern dispatch` endowed of conditions.
 
@@ -363,45 +367,18 @@ Orderless is an attribute that can be assigned to a symbol f to indicate that th
 >>> match[2 + x, x + a]
 >>> True
 ```
-Input number `5` has not been muched, because `f[a, b] != f[b, a]`. In input number `7`, `f` has been marked as `Orderless`, so that `f[a, b] == f[b, a]`. The orderless attribute is a bit a problem for SymPy, as the operator's orderlessness may depend on the parameter types. Wolfram Mathematica uses, for example, two distinct operators to denote multiplication and matrix multiplication, and the matrix multiplication is clearly not orderless. SymPy uses the same operator for both (`*`), so the match is more complicated.
 
-### Orderless and SymPy
-
-There is a problem in porting Mathematica's pattern matching into SymPy, as SymPy's `Mul` objects distinguishes between commutative and non-commutative arguments. In Mathematica either all arguments are commutative or none. Mathematica has a distinct product operator for matrices, the `Dot` or `.`, while ordinary product is `Times`. Consider:
+### Allow Feature
 
 ```
-In[1]:= Attributes[Dot]
-Out[1]= {Flat, OneIdentity, Protected}
-
-In[2]:= Attributes[Times]
-Out[2]= {Flat, Listable, NumericFunction, OneIdentity, Orderless, Protected}
+>>> a = Wild('a', exclude=[x])
+>>> b = Wild('b', exclude=[x])
+>>> m = Wild('m', exclude=[x]) 
+>>> match[((5*x)**3), ((a + b*x)**m), allow: a]
+>>> {a_: 0, b_: 5, m_: 3}
 ```
 
-`Dot` does not have the `Orderless` attribute. One way to deal with this would be to assign an equivalent of Mathematica's attributes to the node and its children types. Otherwise the matcher should be able to distinguish between commutative and non-commutative arguments when constructing subsets and subranges.
-
-### Subsets and subranges
-
-In Mathics there is support to generate subsets and subranges lazily, as found in:
-
-https://github.com/poeschko/Mathics/blob/master/mathics/core/util.py
-
-Unfortunately this is GPL-licensed. In calculating subsets, it emerges the problem of commutative/noncommutative arguments, the subset generator should take care of which elements cannot commute and respect their order.
-
-### Typed patterns
-
-In SymPy patterns nodes a classes. This is more complicated with respect to Mathematica, as there are issues with class inheritance. A subclass shall match its parent, but in case its parent's constructor accepts different parameters, strange things may happen. Consider the example:
-
-```
-class A(Basic):
-    def __new__(cls, a):
-        return Basic.__new__(cls, a)
-
-class B(A):
-    def __new__(cls):
-        return Basic.__new__(cls)
-```
-What would happen if `B()` has to match `A(2)`, or vice versa?
-
+```allow: a``` feature helps matching faster by modifying tree pattern from ```Pow(Add(Symbol('a'), Mul(Symbol('b'), Symbol('x'))), Symbol('m'))``` to ```Pow(Mul(Symbol('b'), Symbol('x')), Symbol('m'))```
 # Implementing Rubi Rules
 
 all the rules and categories
