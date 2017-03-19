@@ -399,7 +399,7 @@ These rules are distributed into:
 Further these rules are divided and subdivided into different categories see [here](http://www.apmaths.uwo.ca/~arich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html).
 Here is a small example how rules will be implemented into _Rubi Module_ in _SymPy_.
 ```
-def Algebraic_1_1(Expr)
+def Algebraic_1_1(Expr)               # rule Algebraic_1_1 indicates Algebraic > Linear Product > (a + b*x)**m category
     a = wild('a', exclude=[x])
     b = wild('b', exclude=[x])
     m = wild('m', exclude=[x])
