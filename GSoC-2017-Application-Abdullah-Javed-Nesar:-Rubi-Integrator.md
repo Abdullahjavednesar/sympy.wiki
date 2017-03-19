@@ -396,7 +396,7 @@ These rules are distributed into:
 - **Special functions**
 - **Miscellaneous**
 
-Further these rules divided an subdivided.
+Further these rules are divided and subdivided into different categories see [here](http://www.apmaths.uwo.ca/~arich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html).
 Here is a small example how rules will be implemented into _Rubi Module_ in _SymPy_.
 ```
 def Algebraic_1_1(Expr)
