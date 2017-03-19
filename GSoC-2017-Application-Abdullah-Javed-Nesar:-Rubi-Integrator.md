@@ -232,11 +232,13 @@ Test if the expression is integer:
 Test if an expression is a sum of two or more terms:
 
 ```	
->>> match[(x - 1) (1 + 2 x + 3 x^2), Plus[_, __]]
+>>> match[(x - 1)*(1 + 2*x + 3*x**2), Add[_, __]]
 >>> False	
->>> match[Expand[x (1 + 2 x + 3 x^2)], Plus[_, __]]
+>>> match[Expand[x*(1 + 2*x + 3*x**2)], Add[_, __]] 
 >>> True
 ```
+After expansion ```x*(1 + 2*x + 3*x**2)``` becomes ```(x + 2*x**2 + 3*x**3)``` and tree representation is ```Add(Mul(Integer(3), Pow(Symbol('x'), Integer(3))), Mul(Integer(2), Pow(Symbol('x'), Integer(2))), Symbol('x'))```
+
 ### Multiple patterns
 
 A list of pattern could be provided:
