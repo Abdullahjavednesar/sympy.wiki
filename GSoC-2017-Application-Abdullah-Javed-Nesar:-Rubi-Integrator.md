@@ -237,7 +237,7 @@ Test if an expression is a sum of two or more terms:
 >>> match[Expand[x*(1 + 2*x + 3*x**2)], Add[_, __]] 
 >>> True
 ```
-After expansion ```x*(1 + 2*x + 3*x**2)``` becomes ```(x + 2*x**2 + 3*x**3)``` and tree representation is ```Add(Mul(Integer(3), Pow(Symbol('x'), Integer(3))), Mul(Integer(2), Pow(Symbol('x'), Integer(2))), Symbol('x'))```
+After expansion, ```x*(1 + 2*x + 3*x**2)``` becomes ```(x + 2*x**2 + 3*x**3)``` and tree representation is ```Add(Mul(Integer(3), Pow(Symbol('x'), Integer(3))), Mul(Integer(2), Pow(Symbol('x'), Integer(2))), Symbol('x'))``` therefore returns ```True```.
 
 ### Multiple patterns
 
@@ -380,9 +380,41 @@ Orderless is an attribute that can be assigned to a symbol f to indicate that th
 >>> {a_: 0, b_: 5, m_: 3}
 ```
 
-```allow: a``` feature helps matching faster by modifying tree pattern from ```Pow(Add(Symbol('a'), Mul(Symbol('b'), Symbol('x'))), Symbol('m'))``` to ```Pow(Mul(Symbol('b'), Symbol('x')), Symbol('m'))```
+```allow: a``` feature helps matching faster by modifying tree pattern from ```Pow(Add(Symbol('a'), Mul(Symbol('b'), Symbol('x'))), Symbol('m'))``` to ```Pow(Mul(Symbol('b'), Symbol('x')), Symbol('m'))```.
+
 # Implementing Rubi Rules
 
+There are more than **6000** rules in the current version of **_Rubi_** that needs to be implemented into **_Sympy_**.
+These rules are distributed into:
+- **Algebraic**
+- **Exponential**
+- **Logarithmic**
+- **Trigonometric**
+- **Inverse trigonometric**
+- **Hyperbolic**
+- **Inverse hyperbolic**
+- **Special functions**
+- **Miscellaneous**
+
+Further these rules divided an subdivided.
+Here is a small example how rules will be implemented into _Rubi Module_ in _SymPy_.
+```
+def Algebraic_1_1(Expr)
+a = wild('a', exclude=[x])
+b = wild('b', exclude=[x])
+m = wild('m', exclude=[x])
+type = match(Expr, [((a + b*x)**m), ((b*x)**m)])
+    if type == ((b*x)**m):
+        if m == -1:
+            return log(x)/b
+        else:
+            return Piecewise((log(x)/b, (m == -1)), ((x**(m+1)/(m+1)*(b**(m)), True))
+    else:
+        if (m == -1):
+            return log(a + b*x)/b
+        else: 
+            return Piecewise((log(a + b*x)/b, (m == -1)),((a + b*x)**(m+1)/(b*(m+1)), True))
+```
 all the rules and categories
  good collection of tests
  work is to just present the correct output once the expression type is obtained
