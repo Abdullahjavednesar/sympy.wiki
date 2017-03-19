@@ -184,10 +184,10 @@ The idea here is to use an if-then-else tree for pattern matching which would be
 
 ## Wildcard objects
 
-Create wildcard objects such as
+Create wildcard objects such as WildNode and WildSequence to enhance the usability of the tree while matching.
 
-* WildNode ==> matches a tree node.
-* WildSequence ==> matches a tuple of node siblings.
+* WildNode - matches a tree node.
+* WildSequence - matches a tuple of node siblings.
 
 For example
 ```
@@ -196,12 +196,13 @@ For example
 >>> ws = WildSequence('ws')
 >>> match(f(x, y, z), wn1(x, y, wn2))
 {wn1: f(x, y, z), wn2: z}
->>> match(f(x, y, z), f(ws, wn1))
-{ws: (x, y), wn1: z}
 >>> match(f(x, y, z), ws)
 {ws: f(x, y, z)}
 >>> match(f(x, g(y, z), w), g(ws))
 {ws: (y, z)}
+>>> wn1 = WildNode('wn1', exclude=[x, y])
+>>> match(f(x, y, z), f(ws, wn1))
+{ws: (x, y), wn1: z}
 ```
 
 Example: replace all occurrences of `w_*conjugate(w_)` by `abs(w_)**2`
@@ -221,21 +222,35 @@ WildSequence would work in this case:
 >>> replace(u*o*conjugate(u*o), {ws*conjugate(ws): abs(ws)**2})
 abs(u*o)**2
 ```
+### Checking Pattern Form
 
+Test if the expression is integer:
+```
+>>> match[12345, _Integer]
+>>> True	
+```
+Test if an expression is a sum of two or more terms:
+
+```	
+>>> match[(x - 1) (1 + 2 x + 3 x^2), Plus[_, __]]
+>>> False	
+>>> match[Expand[x (1 + 2 x + 3 x^2)], Plus[_, __]]
+>>> True
+```
 ### Multiple patterns
 
 A list of pattern could be provided:
 
 ```
 >>> match(f(x), [f(wn1), wn2(wn1)])
-{wn1: x}
+{wn1: x}                            # {wn1: x, wn2: f(x)} has lesser priority
 >>> match(g(x), [f(wn1), wn2(wn1)])
 {wn1: x, wn2: g(x)}
 ```
 
 ### Or conditions
 
-Proposal: `PatternOr` function, creates many possible matching patterns, splitting the pattern at the node it is found:
+```PatternOr``` function, creates many possible matching patterns, splitting the pattern at the node it is found:
 
 ```
 >>> match(f(x), [PatternOr(f(wn1), g(wn1))])
@@ -289,14 +304,6 @@ So
 >>> f(3)     # calls second function, with expr=3 and matches={wn1: 3}
 ```
 
-## Some examples from Mathics
-
-Mathics is an open-source clone of Mathematica (Mathics is GPL, unfortunately). In any case, Mathics implements the rewrite capabilities and predicate dispatch of Mathematica.
-
-Mathics' code is open source and available on github for review: https://github.com/poeschko/mathics
-
-Unfortunately, being GPL, it's code cannot be copied into SymPy, it has to be rewritten from scratch.
-
 ### Predicate dispatch
 
 By `predicate dispatch` it is meant a `pattern dispatch` endowed of conditions.
@@ -334,44 +341,6 @@ In[10]:= f[7]
 Out[10]= 3
 ```
 
-#### Mathematica documentation
-
-Mathematica stores information about predicate dispatching in a list, which can be retrieved by the `DownValues` command:
-
-http://reference.wolfram.com/mathematica/ref/DownValues.html
-
-Technically, one could use a more advanced data structure to store pattern expressions in order to have a more efficient predicate dispatching mechanism, like Tries or DAGs, but a simple list would be a good start.
-
-Other information about the definition mechanism in Mathematica:
-
-http://reference.wolfram.com/mathematica/tutorial/ManipulatingValueLists.html
-
-How the ordering of definitions works in Mathematica:
-
-http://reference.wolfram.com/mathematica/tutorial/TheOrderingOfDefinitions.html
-
-The point is, the set of all possible predicate dispatches is a partially ordered set, i.e. for some pairs there is a clearly defined order of priority, for other pairs there is none. In case of ambiguities there can be various solutions, such as either using the first or last defined pattern, or raising an error when calling an ambiguous pattern.
-
-#### Predicate dispatching ambiguities
-
-An example of ambiguous definition:
-```
-In[11]:= g[x_, y_Integer] = 1
-Out[11]= 1
-
-In[12]:= g[x_Integer, y_] = 2
-Out[12]= 2
-```
-
-how it is evaluated:
-```
-In[13]:= g[3/2, 1]
-Out[13]= 1
-
-In[14]:= g[1, 3/2]
-Out[14]= 2
-```
-
 This case is ambiguous, it is set to the last definition:
 ```
 In[15]:= g[1, 1]
@@ -382,15 +351,17 @@ In general, it is better to raise an exception when trying to call a function wi
 
 ### Orderless attribute
 
-Note the attribute `orderless`, which is used to mark the expression heads as having orderless parameters. Some matching examples:
+Orderless is an attribute that can be assigned to a symbol f to indicate that the elements ei in expressions of the form f[e1,e2,…] should automatically be sorted into canonical order. This property is accounted for in pattern matching.
+
 ```
-In[5]:= f[a, b] /. f[b, a] -> {{a}, {b}}
-Out[5]= f[a, b]
-
-In[6]:= SetAttributes[f, Orderless]
-
-In[7]:= f[a, b] /. f[b, a] -> {{a}, {b}}
-Out[7]= {{a}, {b}}
+>>> set_attributes[f, Orderless];
+>>> f[b, a]
+>>> f[a, b]
+```
+```
+>>> a = Symbol('a', Integer = True)
+>>> match[2 + x, x + a]
+>>> True
 ```
 Input number `5` has not been muched, because `f[a, b] != f[b, a]`. In input number `7`, `f` has been marked as `Orderless`, so that `f[a, b] == f[b, a]`. The orderless attribute is a bit a problem for SymPy, as the operator's orderlessness may depend on the parameter types. Wolfram Mathematica uses, for example, two distinct operators to denote multiplication and matrix multiplication, and the matrix multiplication is clearly not orderless. SymPy uses the same operator for both (`*`), so the match is more complicated.
 
