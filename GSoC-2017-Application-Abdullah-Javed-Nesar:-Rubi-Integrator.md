@@ -16,7 +16,7 @@ Basic Information
 Personal Background
 ------
 
-I am Abdullah Javed Nesar, a third year undergraduate student at IIT Kharagpur, India.  I'm pursuing a degree in Mining Engineering. I have taken courses on Probability and Statistics, Advanced Engineering Mathematics, Operation Research, Mechanics of Materials, Programming and Data Structures and Solid Mechanics.
+I am Abdullah Javed Nesar, a third year undergraduate student at IIT Kharagpur, India.  I'm pursuing a degree in Mining Engineering. I have taken courses on Probability and Statistics, Advanced Engineering Mathematics, Operation Research, Mechanics of Materials, Programming and Data Structures, Intelligent Tutoring Systems and Solid Mechanics.
 
 Programming Details
 -------
