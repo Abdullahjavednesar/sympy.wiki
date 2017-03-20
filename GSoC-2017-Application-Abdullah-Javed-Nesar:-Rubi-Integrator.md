@@ -384,6 +384,102 @@ Orderless is an attribute that can be assigned to a symbol f to indicate that th
 
 ```allow: a``` feature helps matching faster by modifying tree pattern from ```Pow(Add(Symbol('a'), Mul(Symbol('b'), Symbol('x'))), Symbol('m'))``` to ```Pow(Mul(Symbol('b'), Symbol('x')), Symbol('m'))```.
 
+# Transformation Rules
+
+expr/.rules	try rules once on each part of expr
+expr//.rules	try rules repeatedly until the result no longer changes
+Single and repeated rule application.
+
+With the single replacement operator /. each rule is tried only once on each part of the expression.
+In[10]:=x**2 + y**6 /. {x -> 2 + a, a -> 3}
+Out[10]=(2 + a)**2 + y**6	
+
+With the repeated replacement operator //. the rules are tried repeatedly until the expression no longer changes.
+In[11]:=x**2 + y**6 //. {x -> 2 + a, a -> 3}
+Out[11]=25 + y**6	
+
+Here the rule is applied only once.
+In[12]:=log[a*b*c*d] /. log[x_ y_] -> log[x] + log[y]
+Out[12]=log[a] + log[b*c*d]
+
+With the repeated replacement operator, the rule is applied repeatedly, until the result no longer changes.
+In[13]:=log[a*b*c*d] //. log[x_ y_] -> log[x] + log[y]
+Out[13]=log[a] + log[b] + log[c] + log[d]
+
+When you use //. (pronounced "slash‐slash‐dot"), the Wolfram Language repeatedly passes through your expression, trying each of the rules given. It goes on doing this until it gets the same result on two successive passes.
+
+If you give a set of rules that is circular, then //. can keep on getting different results forever. In practice, the maximum number of passes that //. makes on a particular expression is determined by the setting for the option MaxIterations. If you want to keep going for as long as possible, you can use ReplaceRepeated[expr,rules,MaxIterations->Infinity]. You can always stop by explicitly interrupting the Wolfram Language.
+
+By setting the option MaxIterations, you can explicitly tell ReplaceRepeated how many times to try the rules you give.
+In[14]:=	
+ Click for copyable input
+
+Out[14]=	
+
+The replacement operators /. and //. share the feature that they try each rule on every subpart of your expression. On the other hand, Replace[expr,rules] tries the rules only on the whole of expr, and not on any of its subparts.
+
+You can use Replace, together with functions like Map and MapAt, to control exactly which parts of an expression a replacement is applied to. Remember that you can use the function ReplacePart[expr,new,pos] to replace part of an expression with a specific object.
+
+The operator /. applies rules to all subparts of an expression.
+In[15]:=	
+ Click for copyable input
+Out[15]=	
+
+Without a level specification, Replace applies rules only to the whole expression.
+In[16]:=	
+ Click for copyable input
+Out[16]=	
+
+No replacement is done here.
+In[17]:=	
+ Click for copyable input
+Out[17]=	
+
+This applies rules down to level 2, and so replaces x.
+In[18]:=	
+ Click for copyable input
+Out[18]=	
+
+expr/.rules	apply rules to all subparts of expr
+Replace[expr,rules]	apply rules to the whole of expr only
+Replace[expr,rules,levspec]	apply rules to parts of expr on levels specified by levspec
+Applying rules to whole expressions.
+
+Replace returns the result from using the first rule that applies.
+In[19]:=	
+ Click for copyable input
+Out[19]=	
+
+ReplaceList gives a list of the results from every rule that applies.
+In[20]:=	
+ Click for copyable input
+Out[20]=	
+
+If a single rule can be applied in several ways, ReplaceList gives a list of all the results.
+In[21]:=	
+ Click for copyable input
+Out[21]=	
+
+This gives a list of ways of breaking the original list in two.
+In[22]:=	
+ Click for copyable input
+✕
+ReplaceList[{a, b, c, d}, {x__, y__} -> g[{x}, {y}]]
+Out[22]=	
+
+This finds all sublists that are flanked by the same element.
+In[23]:=	
+ Click for copyable input
+✕
+ReplaceList[{a, b, c, a, d, b, d}, {___, x_, y__, x_, ___} -> 
+g[x, {y}]]
+Out[23]=	
+
+Replace[expr,rules]	apply rules in one way only
+ReplaceList[expr,rules]	apply rules in all possible ways
+Applying rules in one way or all possible ways.
+
+Related Tutorials
 # Implementing Rubi Rules
 
 There are more than **6000** rules in the current version of **_Rubi_** that needs to be implemented into **_Sympy_**.
