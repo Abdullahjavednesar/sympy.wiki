@@ -39,7 +39,7 @@ I couldn't successfully finish this (due to my semester exams) so was later cont
 
 - (**Merged**) `Q.prime returns None, Integer x Integer can be Prime #11952 ` [#11952](https://github.com/sympy/sympy/pull/11952)
 
-- (**Open**) `Derivative is_real if Function is_real #12041 ` [#12041](https://github.com/sympy/sympy/pull/12041)
+- (**Open**) `Derivative is_real if Function is_real #12041 ` [#12041](https://github.com/sympy/sympy/pull/12041) **Needs decision**
 
 - (**Merged**) `Fixes code quality in tests_sums_products.py #12061 ` [#12061](https://github.com/sympy/sympy/pull/12061)
 
@@ -50,6 +50,8 @@ I couldn't successfully finish this (due to my semester exams) so was later cont
 - (**Merged**) `Fixes typos in holonomic.py, singularityfunction.py and diophantine.py #12184` [#12184](https://github.com/sympy/sympy/pull/12184)
 
 - (**Merged**) `Minor spellchecks in finite_diff.py #12244` [#12244](https://github.com/sympy/sympy/pull/12244)
+
+- (**Merged**) ` Corrected bareis to bareiss in Matrices` [#12363](https://github.com/sympy/sympy/pull/12363)
 
 # The Project
 Overview
@@ -245,7 +247,7 @@ A list of pattern could be provided:
 
 ```
 >>> match(f(x), [f(wn1), wn2(wn1)])
-{wn1: x}                            # {wn1: x, wn2: f(x)} has lesser priority
+{wn1: x}                            # match {wn1: x, wn2: f(x)} has lesser priority
 >>> match(g(x), [f(wn1), wn2(wn1)])
 {wn1: x, wn2: g(x)}
 ```
