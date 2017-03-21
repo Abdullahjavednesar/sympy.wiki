@@ -191,6 +191,42 @@ Create wildcard objects such as WildNode and WildSequence to enhance the usabili
 * WildNode - matches a tree node.
 * WildSequence - matches a tuple of node siblings.
 
+## Alternative: a Match object
+
+A `Match` object could represent an alternative without wildcard classes. Consider
+this example:
+
+```python
+>>> a, b, x, y = symbols("a b x y")
+>>> m = Match(a+sin(b), wild=(b,), wildseq=(a,))
+>>> m.match(3+x+sin(y))
+{a: 3+x, b: y}
+```
+
+No Wildcard objects have been used. That is, first argument of `Match` has
+an expression to match, its parameters define which variables should behave as wildcards and
+which type of wildcards they should be.
+
+### Transformation rules
+
+In order to apply transformations, one may define something similar,
+let's say a `TransformationRule` object:
+
+```python
+>>> a, b, x, y = symbols("a b x y")
+>>> tr = TransformationRule(a+sin(b), sin(a)*cos(b), wild=(b,), wildseq=(a,))
+>>> tr.transform(3+x+sin(y))
+sin(3+x)*cos(y)
+```
+
+or as an alternative declaration:
+
+```python
+m = Match(a+sin(b), wild=(b,), wildseq=(a,))
+tr = TransformationRule(m, sin(a)*cos(b))
+```
+
+## Pattern dispatch
 For example
 ```
 >>> wn1 = WildNode('wn1')
